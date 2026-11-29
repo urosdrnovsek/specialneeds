@@ -876,3 +876,72 @@ body:has(.pr-play) .larger-pictures {
     max-height: 77px;
   }
 }
+
+/* Free play finishes only when the picture goal is reached. */
+.pr-play-footer #prDone:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.pr-done-hint {
+  flex-basis: 100%;
+  font-size: 14px;
+  color: var(--ds-ink-soft, #4e6359);
+}
+.pr-done-ready {
+  animation: pr-ready 1.4s ease-in-out 2;
+}
+@keyframes pr-ready {
+  50% {
+    transform: scale(1.08);
+  }
+}
+.pr-hop-across {
+  animation: pr-hop-across 1.6s ease-out both;
+}
+@keyframes pr-hop-across {
+  0% {
+    transform: translate(-420px, 0);
+  }
+  20% {
+    transform: translate(-340px, -24px);
+  }
+  40% {
+    transform: translate(-250px, 0);
+  }
+  60% {
+    transform: translate(-160px, -24px);
+  }
+  80% {
+    transform: translate(-70px, 0);
+  }
+  100% {
+    transform: none;
+  }
+}
+.pr-finish-art {
+  max-width: 420px;
+  margin: 0 auto;
+}
+.pr-finish-art svg {
+  width: 100%;
+  height: auto;
+}
+/* Ways out of a game stay available but small, in the corners, away from the play area. */
+.pr-play-top .back,
+.reading-play .play-top #readingBack {
+  font-size: 14px;
+  padding: 6px 10px;
+  min-height: 36px;
+  opacity: 0.8;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pr-hop-across,
+  .pr-done-ready {
+    animation: none;
+  }
+}
+:root[data-motion='reduce'] .pr-hop-across,
+:root[data-motion='reduce'] .pr-done-ready {
+  animation: none;
+}

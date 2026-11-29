@@ -40,7 +40,7 @@ const wordQuestGames = [
     'word-picture-pairs',
     'The word-and-picture quilt',
     'pairs',
-    ['cat|cup', 'dog|bag', 'pig|pen', 'hat|mop'],
+    ['cat|cup|hat', 'dog|bag|bed', 'pig|pen|mop', 'hat|mop|dog'],
     'Join printed words with their picture meanings to complete a little quilt.',
     'May support children with decoding and language difficulties when vocabulary and print both need practice.',
     'All cards stay face up; memory is not a requirement. Model unfamiliar vocabulary, then blend the words.'

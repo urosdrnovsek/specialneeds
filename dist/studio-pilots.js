@@ -289,8 +289,8 @@ const studioPilots=[
       {
         "id": "B01",
         "engine": "reading",
-        "title": "Adult blend-and-find",
-        "invitation": "Adult blend-and-find: model a word, then child places its picture beside it",
+        "title": "Adult blend-and-build",
+        "invitation": "Adult blend-and-build: model a word, then build it tile by tile and blend it so Duck can cross",
         "purpose": "Connect decoding with meaning; adult demonstrates first",
         "adultModel": "Model the game\u2019s first word or concept, demonstrate one action, then invite the child to try. Connect decoding with meaning; adult demonstrates first",
         "transfer": "Try the same idea with a new real object or on another day.",
@@ -299,7 +299,7 @@ const studioPilots=[
           "Accept pointing, AAC or an adult-entered response.",
           "Reduce choices or take a break."
         ],
-        "key": "picture-fishing"
+        "key": "word-bridge"
       },
       {
         "id": "B02",

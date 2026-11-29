@@ -131,7 +131,9 @@ function wordQuestChallenge() {
   }
   if (q === 'pairs') {
     heading = 'Join a word and its picture. Finish the little quilt!';
-    body = `<div class="wq-quilt">${w.cards.map((c, i) => `<button data-wq-pair="${i}" class="${w.placed.includes(c.word) ? 'wq-matched' : ''}" ${w.placed.includes(c.word) ? 'disabled' : ''} aria-pressed="${w.picked === i}" aria-label="${c.kind === 'picture' ? 'Picture: ' : ''}${c.word}">${c.kind === 'word' ? wordPlayPaint(c.word) : wordPlayPicture(c.word)}${w.placed.includes(c.word) ? '<b aria-label="matched">✓</b>' : ''}</button>`).join('')}</div><p>Tap a word and its picture, or drag one onto the other. All cards stay visible.</p>`;
+    // The quilt itself: one patch per word, sewn in as each pair is matched.
+    const words = s.item.split('|');
+    body = `<div class="wq-quilt-strip" aria-label="Quilt: ${w.placed.length} of ${words.length} patches sewn">${words.map((_, i) => (w.placed[i] ? `<span class="wq-patch wq-patch-${i % 3}">${wordPlayPicture(w.placed[i])}<b>${readingEscape(w.placed[i])}</b></span>` : '<span class="wq-patch wq-patch-empty" aria-hidden="true">＋</span>')).join('')}</div><div class="wq-quilt wq-quilt-${w.cards.length}">${w.cards.map((c, i) => `<button data-wq-pair="${i}" class="${w.placed.includes(c.word) ? 'wq-matched' : ''}" ${w.placed.includes(c.word) ? 'disabled' : ''} aria-pressed="${w.picked === i}" aria-label="${c.kind === 'picture' ? 'Picture: ' : ''}${c.word}">${c.kind === 'word' ? wordPlayPaint(c.word) : wordPlayPicture(c.word)}${w.placed.includes(c.word) ? '<b aria-label="matched">✓</b>' : ''}</button>`).join('')}</div><p>Tap a word and its picture, or drag one onto the other. All cards stay visible.</p>`;
   }
   if (q === 'sort') {
     heading = 'Read each card. Animal hotel or object store?';
@@ -327,13 +329,14 @@ function wordQuestPair(index, other) {
   }
   if (a.word !== b.word) {
     w.picked = null;
-    return readingWrong('Those cards stay visible. Read the word and compare the picture meanings.');
+    return readingWrong('Not a pair. Read the word again and try another picture.');
   }
   w.placed.push(a.word);
   w.picked = null;
-  if (w.placed.length === 2) readingSuccess('meaning');
+  const left = readingState.item.split('|').length - w.placed.length;
+  if (!left) readingSuccess('meaning');
   else {
-    readingState.message = 'A quilt pair is joined! One pair remains.';
+    readingState.message = `A patch is sewn into the quilt! ${left === 1 ? 'One pair remains.' : left + ' pairs remain.'}`;
     wordPlayRender();
   }
 }

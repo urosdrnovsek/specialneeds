@@ -87,6 +87,8 @@ const root = path.resolve(__dirname, '..');
     await page.locator('#prChoose').click();
   };
   await enter('garden', 0);
+  // A game cannot be finished before its goal: All done starts disabled.
+  assert.equal(await page.locator('#prDone').isDisabled(), true);
   await page.locator('#prWater').click();
   assert.equal(await page.evaluate(() => prState.step), 0);
   await page.locator('#prPlant').click();
@@ -112,6 +114,22 @@ const root = path.resolve(__dirname, '..');
   await page.locator('[data-pr-place="0"]').click();
   assert.deepEqual(await page.evaluate(() => prState.slots), ['spoon', 'bowl', null]);
   assert.equal(await page.locator('[data-pr-picnic="cup"]').count(), 1);
+  // All done stays locked until the table is set.
+  assert.equal(await page.locator('#prDone').isDisabled(), true);
+  await page.locator('[data-pr-picnic="cup"]').click();
+  await page.locator('[data-pr-place="2"]').click();
+  // Table order is now spoon, bowl, cup: pour a drink and serve a snack for the friend.
+  for (const [from, to] of [
+    ['[data-pr-picnic="pitcher"]', '[data-pr-place="2"]'],
+    ['[data-pr-place="2"]', '#mealFriend'],
+    ['[data-pr-picnic="apple"]', '[data-pr-place="1"]'],
+    ['[data-pr-place="0"]', '[data-pr-place="1"]'],
+    ['[data-pr-place="0"]', '#mealFriend']
+  ]) {
+    await page.locator(from).click();
+    await page.locator(to).click();
+  }
+  assert.equal(await page.evaluate(() => prState.meal.ate && prState.meal.drank), true);
   await finish();
   await enter('beads');
   await page.locator('[data-pr-bead="1"]').click();
@@ -123,6 +141,7 @@ const root = path.resolve(__dirname, '..');
   await page.locator('#prFree').click();
   await page.locator('[data-pr-bead="2"]').click();
   assert.deepEqual(await page.evaluate(() => prState.beads), [2]);
+  for (const c of [0, 1]) await page.locator(`[data-pr-bead="${c}"]`).click();
   await finish();
   await enter('train', 1);
   await page.locator('[data-pr-carriage="0"]').click();
@@ -131,6 +150,9 @@ const root = path.resolve(__dirname, '..');
   assert.equal(await page.evaluate(() => prState.complete), true);
   await page.locator('#prTrainNew').click();
   assert.equal(await page.evaluate(() => prState.story), 1);
+  await page.locator('[data-pr-carriage="0"]').click();
+  await page.locator('[data-pr-carriage="1"]').click();
+  await page.locator('#prTrainGo').click();
   await finish();
   await enter('studio');
   await page.locator('[data-pr-action="hold"]').click();
@@ -181,6 +203,7 @@ const root = path.resolve(__dirname, '..');
   assert.equal(await page.locator('[data-pr-cloud]').count(), 0);
   await page.locator('#prCloudReset').click();
   assert.equal(await page.locator('[data-pr-cloud]').count(), 3);
+  for (let i = 0; i < 3; i++) await page.locator('[data-pr-cloud]').first().click();
   await finish();
   await enter('stretch');
   await page.locator('#prStretchWatch').click();
@@ -191,7 +214,7 @@ const root = path.resolve(__dirname, '..');
   await page.reload();
   assert.equal(await page.evaluate(() => Object.keys(prProgress).length), 12);
   assert.equal(await page.locator('[data-pr-game]').count(), 4);
-  await page.locator('#courseNav').click();
+  await page.locator('#prHelpHome').click();
   await page.locator('[data-pr-parent="research"]').click();
   // The early-reading section was added first; open the ADHD section by name.
   await page.locator('.pr-research-section summary', { hasText: 'ADHD / ADD' }).click();
@@ -209,8 +232,9 @@ const root = path.resolve(__dirname, '..');
   );
   await page.locator(`[data-adult-choice="${answerIndex}"]`).click();
   await page.locator('#adultNext').click();
-  assert.equal(await page.locator('#courseNav').innerText(), 'Guidance');
-  await page.locator('#courseNav').click();
+  // Free play uses the main header; the grown-ups' guide is reached from the Free play page.
+  assert.equal(await page.locator('#studioNav').isVisible(), true);
+  await page.evaluate(() => prParents());
   assert.match(await page.locator('h1').innerText(), /parents & teachers/);
   await page.evaluate(() => {
     skillFreePlay = true;
@@ -239,7 +263,7 @@ const root = path.resolve(__dirname, '..');
         await page.locator('#prBack').click();
       }
     }
-    await page.locator('#courseNav').click();
+    await page.locator('#prHelpHome').click();
     for (const tab of ['help', 'research', 'courses']) {
       await page.locator(`[data-pr-parent="${tab}"]`).click();
       assert.equal(
@@ -250,7 +274,7 @@ const root = path.resolve(__dirname, '..');
     }
     await page.locator('#prParentBack').click();
   }
-  await page.locator('#courseNav').click();
+  await page.locator('#prHelpHome').click();
   await page.locator('[data-pr-parent="help"]').click();
   await page.locator('#prReset').locator('..').locator('summary').click();
   await page.locator('#prReset').click();

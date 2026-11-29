@@ -769,3 +769,10 @@ body.studio.ds-library header > nav:not(#studioNav) button {
   font-weight: 650;
   text-decoration: none;
 }
+/* Free play uses the main header too. */
+body.studio.ds-library.ds-free-play #studioNav {
+  display: flex !important;
+}
+body.studio.ds-library.ds-free-play header > nav:not(#studioNav) {
+  display: none !important;
+}

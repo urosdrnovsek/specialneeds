@@ -47,6 +47,35 @@ const SitePlus = (() => {
       '</section>'
     );
   }
+  // A suggestion card that starts the first activity not yet explored, with an honest time guide.
+  function startCard(c) {
+    const first = Math.max(
+        0,
+        c.activities.findIndex((a, i) => !skillExplored(a, c.id, i))
+      ),
+      visit = Prefs.get('visitGoal') || 3;
+    return (
+      '<a class="ds-mini-course ds-start-card" href="#activity/' +
+      c.id +
+      '/' +
+      first +
+      '" data-site-go="#activity/' +
+      c.id +
+      '/' +
+      first +
+      '"><span class="ds-mini-art" aria-hidden="true">' +
+      DesignCovers.course(c) +
+      '</span><span class="ds-mini-copy"><b>' +
+      esc(c.title) +
+      '</b><small>' +
+      esc(c.goal) +
+      '</small><span class="ds-start-meta">' +
+      visit +
+      ' short games · about ' +
+      visit * 3 +
+      ' minutes</span><span class="ds-start-button">Start playing →</span></span></a>'
+    );
+  }
   function courseCard(c, extra = '') {
     return (
       '<a class="ds-mini-course" href="#course/' +
@@ -266,7 +295,10 @@ const SitePlus = (() => {
     const ids = [];
     for (const area of profile.areas || []) {
       const section = parentSupportSections.find(s => s.id === area);
-      for (const id of [...(section?.courses || []), ...(section?.readingCourses || [])]) {
+      // A child who is starting to read begins with letters and sounds; older children with blending.
+      const first =
+        area === 'dyslexia' ? [profile.age === '8plus' ? 'reading-path-blend' : 'reading-path-letters'] : [];
+      for (const id of [...first, ...(section?.courses || []), ...(section?.readingCourses || [])]) {
         const c = course(id);
         if (c && !c.mergedInto && !ids.includes(id)) ids.push(id);
         if (ids.length >= 2 * (profile.areas || []).length) break;
@@ -370,12 +402,22 @@ const SitePlus = (() => {
         'Start with one of these',
         'Pick one. Try one or two activities, then see how it went.'
       ) +
-      '<section class="ds-mini-grid">' +
-      recs.map(c => courseCard(c)).join('') +
+      '<section class="ds-mini-grid ds-start-grid">' +
+      recs.map(c => startCard(c)).join('') +
       '</section><section class="ds-panel"><h2>We set up</h2><ul>' +
       notes.map(n => '<li>' + esc(n) + '</li>').join('') +
-      '</ul><p><a href="#settings" data-site-go="#settings">Change settings →</a> · <a href="#setup" data-site-go="#setup" id="dsSetupAgain">Change answers →</a></p></section>';
+      '</ul>' +
+      (Prefs.get('sound')
+        ? ''
+        : '<p><button type="button" class="secondary" id="dsSoundOn"><span aria-hidden="true">🔈</span> Turn on game sounds</button> <small>Short, quiet sounds for taps and wins. Off by default.</small></p>') +
+      '<p class="ds-link-row"><a class="ds-text-link" href="#settings" data-site-go="#settings">Change settings →</a><a class="ds-text-link" href="#setup" data-site-go="#setup" id="dsSetupAgain">Change answers →</a></p></section>';
     bindLinks();
+    const soundOn = app.querySelector('#dsSoundOn');
+    if (soundOn)
+      soundOn.onclick = () => {
+        Prefs.set('sound', true);
+        soundOn.closest('p').textContent = 'Game sounds are on. You can turn them off in Settings.';
+      };
     app.querySelector('#dsSetupAgain').onclick = e => {
       e.preventDefault();
       setupPage();

@@ -138,6 +138,26 @@ const PlayPlus = (() => {
     document.body.append(b);
     setTimeout(() => b.remove(), 900);
   }
+  // A short word bubble on the picture the child just tapped, so feedback appears where they look.
+  function bubble(target, text, kind) {
+    if (!target?.isConnected) return;
+    document.querySelectorAll('.ds-bubble').forEach(b => b.remove());
+    const r = target.getBoundingClientRect(),
+      b = document.createElement('div');
+    b.className = 'ds-bubble ds-bubble-' + kind;
+    b.setAttribute('aria-hidden', 'true');
+    b.textContent = text;
+    b.style.left = r.left + r.width / 2 + 'px';
+    b.style.top = Math.max(48, r.top + Math.min(40, r.height * 0.3)) + 'px';
+    document.body.append(b);
+    setTimeout(() => b.remove(), 2200);
+    if (kind === 'retry') {
+      target.classList.remove('ds-wiggle');
+      void target.offsetWidth;
+      target.classList.add('ds-wiggle');
+      setTimeout(() => target.classList.remove('ds-wiggle'), 700);
+    }
+  }
   function findByKey(key) {
     if (!key) return null;
     const [attr, value] = key.split('=');
@@ -158,11 +178,13 @@ const PlayPlus = (() => {
         setTimeout(() => target.classList.remove('ds-win'), 700);
       }
       burst((target.isConnected ? target : el).getBoundingClientRect());
+      if (target !== el) bubble(target, T('bubble.good'), 'good');
       Sound.good();
       tried.clear();
     } else if (retry) {
       retries++;
       if (lastTap?.key) tried.add(lastTap.key);
+      bubble(findByKey(lastTap?.key), T('bubble.retry'), 'retry');
       Sound.retry();
     }
   }
@@ -215,7 +237,8 @@ const PlayPlus = (() => {
     'click',
     e => {
       const el = e.target.closest?.(
-        CHOICE + ',.tp-source,[data-pp-canal],[data-calm-spot],[data-calm-detail]'
+        CHOICE +
+          ',.tp-source,[data-pp-canal],[data-calm-spot],[data-calm-detail],.reading-stage button,.pr-board button'
       );
       if (!el || !app.contains(el)) return;
       lastTap = {
@@ -228,6 +251,11 @@ const PlayPlus = (() => {
       Sound.tap();
     },
     true
+  );
+
+  // Hands, tips and bubbles belong to one screen; clear them when the route changes.
+  window.addEventListener('hashchange', () =>
+    document.querySelectorAll('.ds-hand, .ds-tip, .ds-bubble').forEach(el => el.remove())
   );
 
   // ---------- 3. Show me how ----------
@@ -247,12 +275,20 @@ const PlayPlus = (() => {
     const r = el.getBoundingClientRect();
     return { x: r.left + r.width / 2, y: r.top + r.height / 2, r };
   }
+  let pointed = null;
   function tip(text) {
     document.querySelectorAll('.ds-tip').forEach(t => t.remove());
     const d = document.createElement('div');
     d.className = 'ds-tip';
     d.setAttribute('role', 'status');
     d.textContent = text;
+    // Show the tip right under what the hand points at, where the child is already looking.
+    if (pointed?.isConnected) {
+      const r = pointed.getBoundingClientRect();
+      d.classList.add('ds-tip-near');
+      d.style.top = Math.max(12, Math.min(innerHeight - 90, r.bottom + 14)) + 'px';
+    }
+    pointed = null;
     document.body.append(d);
     setTimeout(() => d.remove(), 4200);
   }
@@ -260,6 +296,7 @@ const PlayPlus = (() => {
     targets = targets.filter(Boolean);
     if (!targets.length) return;
     targets[0].scrollIntoView({ block: 'nearest' });
+    pointed = targets[0];
     for (const t of targets) {
       t.classList.add('ds-spot');
       setTimeout(() => t.classList.remove('ds-spot'), 3800);
@@ -290,7 +327,44 @@ const PlayPlus = (() => {
     };
     requestAnimationFrame(next);
   }
+  // Reading games keep their answer in readingState: point at the right picture, the next letter
+  // tile and its box, or a word and its matching picture.
+  function readingTargets() {
+    if (typeof readingState === 'undefined' || !readingState || readingState.done) return null;
+    const stage = q('.reading-play .reading-stage');
+    if (!stage) return null;
+    const s = readingState,
+      ok = el => el && el.offsetParent !== null && !el.disabled,
+      buttons = [...stage.querySelectorAll('button')].filter(ok);
+    if (Array.isArray(s.slots) && Array.isArray(s.bank) && s.word?.tiles) {
+      const i = s.slots.findIndex(v => v === null),
+        used = new Set(s.slots.filter(v => v !== null)),
+        j = s.bank.findIndex((t, k) => t === s.word.tiles[i] && !used.has(k)),
+        tile = stage.querySelector(`[data-reading-tile="${j}"]`),
+        slot = stage.querySelector(`[data-reading-slot="${i}"]`);
+      if (i >= 0 && ok(tile)) return { targets: [tile, slot], text: T('showme.tiles') };
+    }
+    const pic = buttons.find(b => (b.getAttribute('aria-label') || '').startsWith('Picture: '));
+    if (pic) {
+      const w = pic.getAttribute('aria-label').slice(9),
+        word = buttons.find(b => b.getAttribute('aria-label') === w);
+      if (word) return { targets: [word, pic], text: T('showme.pair') };
+    }
+    const answers = [s.item, s.word?.word].filter(v => typeof v === 'string' && v);
+    const hit = buttons.find(
+      b =>
+        [...b.attributes].some(a => a.name.startsWith('data-') && answers.includes(a.value)) ||
+        answers.some(a => (b.getAttribute('aria-label') || '').endsWith(': ' + a))
+    );
+    return hit ? { targets: [hit], text: T('showme.tap') } : null;
+  }
   function showMe() {
+    const reading = readingTargets();
+    if (reading) {
+      pointAt(reading.targets);
+      tip(reading.text);
+      return 'reading';
+    }
     for (const id of MODEL_IDS) {
       const b = q(id);
       if (b && !b.disabled && b.offsetParent !== null) {

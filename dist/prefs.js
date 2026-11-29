@@ -142,6 +142,10 @@ const I18n = (() => {
       'showme.tap': 'Tap a picture to choose it.',
       'showme.drag': 'Move a picture to its place: drag it, or tap it and then tap the place.',
       'showme.here': 'Look here',
+      'showme.pair': 'Tap the word, then tap its picture.',
+      'showme.tiles': 'Move this letter into the next box.',
+      'bubble.retry': 'Not this one. Try another!',
+      'bubble.good': 'Yes!',
       'fb.good': 'Yes!',
       'fb.retry': 'Try again',
       'visit.title': 'That’s today’s visit',
@@ -183,6 +187,10 @@ const I18n = (() => {
       'showme.tap': 'Tapni sliko, da jo izbereš.',
       'showme.drag': 'Premakni sliko na njeno mesto: povleci jo ali jo tapni in nato tapni mesto.',
       'showme.here': 'Poglej sem',
+      'showme.pair': 'Tapni besedo in nato njeno sliko.',
+      'showme.tiles': 'Premakni to črko v naslednje okence.',
+      'bubble.retry': 'Ne ta. Poskusi drugo!',
+      'bubble.good': 'Ja!',
       'fb.good': 'Tako je!',
       'fb.retry': 'Poskusi znova',
       'visit.title': 'To je današnji obisk',
@@ -216,4 +224,44 @@ const I18n = (() => {
     return text.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : '{' + k + '}'));
   }
   return { t, strings, languages: { en: 'English', sl: 'Slovenščina' } };
+})();
+
+// Optional device voice for whole words ("🔊 Say it"). Uses the browser's own speech synthesis, so
+// nothing is downloaded or recorded; buttons are only shown where a voice is available.
+const Speech = (() => {
+  const available = () =>
+    typeof window !== 'undefined' &&
+    'speechSynthesis' in window &&
+    typeof SpeechSynthesisUtterance === 'function';
+  function say(text) {
+    if (!available() || !text) return false;
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(String(text));
+      u.lang = Prefs.get('language') === 'sl' ? 'sl-SI' : 'en-GB';
+      u.rate = 0.8;
+      speechSynthesis.speak(u);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  function button(text, label = 'Say it') {
+    return available()
+      ? `<button type="button" class="say-it" data-say="${String(text).replace(/[&"<>]/g, c => ({ '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;' })[c])}" aria-label="${label}: ${String(text).replace(/[&"<>]/g, '')}"><span aria-hidden="true">🔊</span> ${label}</button>`
+      : '';
+  }
+  if (typeof document !== 'undefined')
+    document.addEventListener('click', e => {
+      const b = e.target.closest?.('[data-say]');
+      if (b) say(b.dataset.say);
+      // "Show the word" toggles for the grown-up, right next to the game.
+      const r = e.target.closest?.('[data-reveal]');
+      if (r && r.nextElementSibling) {
+        const show = r.nextElementSibling.hidden;
+        r.nextElementSibling.hidden = !show;
+        r.setAttribute('aria-expanded', String(show));
+      }
+    });
+  return { available, say, button };
 })();

@@ -100,7 +100,24 @@ const root = path.resolve(__dirname, '..');
   // Completion returns to the exact course, with an optional direct next activity.
   await go('#course/purpose');
   await page.locator('[data-course-activity="0"]').click();
-  await page.locator('#prDone').click();
+  // The picnic finishes once the friend has had a drink and a snack.
+  assert.equal(await page.locator('#prDone').isDisabled(), true);
+  for (const [i, id] of ['cup', 'bowl', 'spoon'].entries()) {
+    await page.locator(`[data-pr-picnic="${id}"]`).click();
+    await page.locator(`[data-pr-place="${i}"]`).click();
+  }
+  for (const [from, to] of [
+    ['[data-pr-picnic="pitcher"]', '[data-pr-place="0"]'],
+    ['[data-pr-place="0"]', '#mealFriend'],
+    ['[data-pr-picnic="apple"]', '[data-pr-place="1"]'],
+    ['[data-pr-place="2"]', '[data-pr-place="1"]'],
+    ['[data-pr-place="2"]', '#mealFriend']
+  ]) {
+    await page.locator(from).click();
+    await page.locator(to).click();
+  }
+  assert.equal(await page.evaluate(() => prState.meal.ate && prState.meal.drank), true);
+  if (await page.locator('#prDone:not([disabled])').count()) await page.locator('#prDone').click();
   assert.equal(await page.locator('#skillNextActivity').count(), 1);
   await page.locator('#skillNextActivity').click();
   assert.equal(await page.evaluate(() => prState.id), 'garden');

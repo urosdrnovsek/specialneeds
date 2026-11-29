@@ -243,6 +243,34 @@ function prPause() {
   prState.paused = true;
   prRender();
 }
+// A game finishes only when its picture goal is reached; open-ended games after the first action.
+function prGoalMet(s) {
+  const drum = [3, 4, 4][s.pattern % 3];
+  return (
+    {
+      garden: !!s.harvested || s.step === 3,
+      bridge: s.crossed,
+      picnic: s.meal ? !!(s.meal.ate && s.meal.drank) : s.slots.every(Boolean),
+      beads: s.free ? s.beads.length >= 3 : s.beads.length === 6,
+      train: s.complete,
+      drums: s.free ? s.beats.length >= 4 : s.beats.length === drum,
+      map: s.path.at(-1) === 3,
+      traffic: s.position === 2,
+      clouds: s.removed.length === 3
+    }[s.id] ?? !!s.touched
+  );
+}
+const prGoalText = {
+  garden: 'Our flower grew, and we picked one for our friend!',
+  bridge: 'Bunny crossed the bridge and found the carrot!',
+  picnic: 'Our friend had a drink and a snack!',
+  beads: 'Your necklace is finished!',
+  train: 'The story train is in order!',
+  drums: 'You played the rhythm!',
+  map: 'You found the path home!',
+  traffic: 'The car finished its journey!',
+  clouds: 'The sky is clear!'
+};
 function prRender(focusId) {
   const s = prState,
     d = playroomGames.find(g => g.id === s.id);
@@ -413,20 +441,21 @@ function prRender(focusId) {
       tool('prStretchNext', 'Another gentle idea');
     tip = pose.tip;
   }
-  app.innerHTML = `<div class="pr-play-top"><button class="back" id="prBack">← Choose a game</button><button class="back" id="prPause">A little pause</button></div><section class="pr-play"><h1>${d.title}</h1><p class="pr-invitation">${invitation}</p><div class="pr-board ${['stretch'].includes(s.id) ? 'pr-pose-board' : ''}">${board}</div><div class="pr-tools">${tools}</div><p class="pr-message" role="status" aria-live="polite">${senEscape(s.message)}</p><div class="pr-play-footer"><button class="secondary" id="prAgain">Start again ↶</button><button class="primary" id="prDone">All done →</button></div><details class="pr-grownup-tip"><summary>For grown-ups · a little tip</summary><p><b>What we practise:</b> ${d.skill}</p><p>${d.tip}</p>${tip ? `<p>${tip}</p>` : ''}<p>These are supportive educational activities, not evaluated treatments or tests. Keep usual communication and movement supports available.</p><button class="back" id="prResearch">More guidance & research →</button></details></section>`;
+  app.innerHTML = `<div class="pr-play-top"><button class="back" id="prBack">← Choose a game</button><button class="back" id="prPause">A little pause</button></div><section class="pr-play"><h1>${d.title}</h1><p class="pr-invitation">${invitation}</p><div class="pr-board ${['stretch'].includes(s.id) ? 'pr-pose-board' : ''}">${board}</div><div class="pr-tools">${tools}</div><p class="pr-message" role="status" aria-live="polite">${senEscape(s.message)}</p><div class="pr-play-footer"><button class="secondary" id="prAgain">Start again ↶</button>${prGoalMet(s) ? '<button class="primary pr-done-ready" id="prDone">All done →</button>' : '<button class="primary" id="prDone" disabled aria-describedby="prDoneHint">All done →</button><span class="pr-done-hint" id="prDoneHint">Finish the picture first.</span>'}</div><details class="pr-grownup-tip"><summary>For grown-ups · a little tip</summary><p><b>What we practise:</b> ${d.skill}</p><p>${d.tip}</p>${tip ? `<p>${tip}</p>` : ''}<p>These are supportive educational activities, not evaluated treatments or tests. Keep usual communication and movement supports available.</p><button class="back" id="prResearch">More guidance & research →</button></details></section>`;
   prNav();
   const bind = (id, fn) => {
     const b = document.getElementById(id);
     if (b) b.onclick = fn;
   };
   const redraw = (f, msg = '') => {
+    s.touched = true;
     s.message = msg;
     prRender(f);
   };
   bind('prBack', prHome);
   bind('prPause', prPause);
   bind('prAgain', () => prStart(s.id));
-  bind('prDone', prFinish);
+  bind('prDone', () => prGoalMet(s) && prFinish());
   bind('prResearch', () => prParents('research'));
   bind('prPlant', () => {
     if (s.step === 0) s.step = 1;
@@ -687,7 +716,7 @@ function prFinish() {
     d = playroomGames.find(x => x.id === id);
   prProgress[id] = { explored: true };
   prSave();
-  app.innerHTML = `<section class="pr-pause"><div>${friendlyMascot()}</div><h1>A lovely place to pause.</h1><p>Thank you for playing your way.</p><div class="calm-controls"><button class="secondary" id="prReplay">Play this again</button><button class="primary" id="prChoose">Choose a game →</button></div><p class="micro">A little play, not a test.</p></section>`;
+  app.innerHTML = `<section class="pr-pause pr-finished"><div class="pr-finish-art">${prFinishArt(id)}</div><h1>${prGoalText[id] || 'You did it!'}</h1><p>Thank you for playing your way.</p><div class="calm-controls"><button class="secondary" id="prReplay">Play this again</button><button class="primary" id="prChoose">Choose a game →</button></div><p class="micro">A little play, not a test.</p></section>`;
   prNav();
   document.querySelector('#prReplay').onclick = () => prStart(id);
   document.querySelector('#prChoose').onclick = prHome;

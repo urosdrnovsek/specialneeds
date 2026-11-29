@@ -72,7 +72,27 @@ const DesignShell = (() => {
   function libraryMode() {
     const on = typeof prLibraryMode !== 'undefined' && (prLibraryMode || skillFreePlay);
     document.body.classList.toggle('ds-library', on);
+    // Free play keeps the main five-tab header, with Free play marked, so it feels like the same app.
+    const opened = typeof AppRouter !== 'undefined' && AppRouter.opened ? AppRouter.opened : location.search;
+    const freePlay = /[?&]library=playroom\b/.test(location.search) || /[?&]library=playroom\b/.test(opened);
+    document.body.classList.toggle('ds-free-play', on && freePlay);
+    const mainNav = document.getElementById('studioNav');
+    if (on && freePlay && mainNav) {
+      for (const a of mainNav.querySelectorAll('a')) {
+        const href = a.getAttribute('href');
+        if (href.startsWith('#')) {
+          a.href = location.pathname + href;
+          a.onclick = null;
+        }
+        if (href.includes('library=playroom')) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      }
+    }
     let back = document.getElementById('dsMainApp');
+    if (on && freePlay) {
+      back?.remove();
+      return;
+    }
     if (on && !back) {
       back = document.createElement('a');
       back.id = 'dsMainApp';

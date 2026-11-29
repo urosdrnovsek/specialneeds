@@ -1486,3 +1486,246 @@ html[data-theme='dark']
     padding-bottom: 24px;
   }
 }
+
+/* Feedback bubbles appear on the picture the child tapped. */
+.ds-bubble {
+  position: fixed;
+  z-index: 60;
+  transform: translate(-50%, -100%);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 18px;
+  pointer-events: none;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.15);
+  animation: ds-bubble 2.2s ease both;
+}
+.ds-bubble-good {
+  background: var(--ds-success, #2f6b4f);
+  color: #fff;
+  font-size: 22px;
+}
+.ds-bubble-retry {
+  background: #fff7e6;
+  color: #6b4a12;
+  border: 2px solid #e2b563;
+}
+@keyframes ds-bubble {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -80%) scale(0.8);
+  }
+  12%,
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -100%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -110%);
+  }
+}
+.ds-wiggle {
+  animation: ds-wiggle 0.6s ease;
+}
+@keyframes ds-wiggle {
+  20%,
+  60% {
+    transform: translateX(-7px) rotate(-2deg);
+  }
+  40%,
+  80% {
+    transform: translateX(7px) rotate(2deg);
+  }
+}
+html[data-motion='reduce'] .ds-bubble,
+html[data-motion='reduce'] .ds-wiggle {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-bubble,
+  .ds-wiggle {
+    animation: none;
+  }
+}
+
+/* "Grown-up says" strip above listening games, and the optional device-voice button. */
+.reading-say {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  max-width: 640px;
+  margin: 8px auto 12px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: var(--ds-butter, #fbf0cf);
+  border: 2px dashed #d8b45c;
+  color: var(--ds-ink, #1f3a31);
+  font-size: 16px;
+}
+.reading-say-pic svg {
+  width: 72px;
+  height: 72px;
+  display: block;
+}
+.reading-say-who {
+  font-weight: 700;
+}
+.reading-say-reveal {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 15px;
+}
+.reading-say-reveal + b {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 24px;
+}
+.say-it {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--ds-accent, #244f91);
+  background: #fff;
+  color: var(--ds-accent, #244f91);
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+.reading-result .say-it {
+  margin-top: 8px;
+}
+html[data-theme='dark'] .reading-say {
+  background: #3a3322;
+  color: #f4ecd8;
+}
+html[data-theme='dark'] .say-it {
+  background: #1d2a26;
+  color: #a9c7ff;
+  border-color: #a9c7ff;
+}
+.ds-tip.ds-tip-near {
+  bottom: auto;
+}
+.reading-say-pic {
+  display: block;
+  width: 72px;
+  height: 72px;
+}
+.reading-say-pic > *,
+.reading-say-pic svg {
+  width: 72px !important;
+  height: 72px !important;
+  display: block;
+}
+
+/* Setup suggestions: a clear start button and time guide; links styled like the rest of the app. */
+.ds-start-meta {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--ds-ink-soft, #4e6359);
+}
+.ds-start-button {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--ds-accent, #244f91);
+  color: #fff;
+  font-weight: 700;
+}
+.ds-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+}
+.ds-text-link {
+  color: var(--ds-accent, #244f91);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html[data-theme='dark'] .ds-text-link {
+  color: #a9c7ff;
+}
+
+/* Tablet widths: drop the tagline so the five tabs and the settings button share one row. */
+@media (min-width: 700px) and (max-width: 1180px) {
+  body.studio #brand small {
+    display: none;
+  }
+  body.studio #studioNav a {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+@media (min-width: 700px) and (max-width: 860px) {
+  body.studio #studioNav a {
+    padding-left: 9px;
+    padding-right: 9px;
+    font-size: 15px;
+  }
+  body.studio #brand {
+    font-size: 22px;
+  }
+}
+
+/* A solved round: the result picture bounces in and sparkles. */
+.reading-result .reading-result-picture {
+  animation: ds-win-pop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  position: relative;
+}
+.reading-result .reading-result-picture::after {
+  content: '✦ ✧ ✦';
+  position: absolute;
+  inset: -6px 0 auto;
+  text-align: center;
+  color: #e3a72f;
+  font-size: 22px;
+  letter-spacing: 40px;
+  animation: ds-sparkle 1.2s ease 0.2s both;
+  pointer-events: none;
+}
+@keyframes ds-win-pop {
+  0% {
+    transform: scale(0.3) translateY(30px);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes ds-sparkle {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.6);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-24px) scale(1.2);
+  }
+}
+html[data-motion='reduce'] .reading-result .reading-result-picture,
+html[data-motion='reduce'] .reading-result .reading-result-picture::after {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reading-result .reading-result-picture,
+  .reading-result .reading-result-picture::after {
+    animation: none;
+  }
+}

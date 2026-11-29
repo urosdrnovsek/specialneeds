@@ -1016,3 +1016,69 @@
     font-size: 32px;
   }
 }
+
+/* Three pairs in three columns; the quilt strip above fills with patches as pairs are matched. */
+.wq-quilt.wq-quilt-6 {
+  grid-template-columns: repeat(3, minmax(96px, 170px));
+}
+.wq-quilt-strip {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin: 6px auto 4px;
+  padding: 6px;
+  width: max-content;
+  max-width: 100%;
+  border: 3px dashed #c99b6c;
+  border-radius: 14px;
+  background: #fff8ec;
+}
+.wq-patch {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  font-size: 15px;
+}
+.wq-patch svg,
+.wq-patch img {
+  width: 54px;
+  height: 54px;
+}
+.wq-patch-empty {
+  color: #c4ad8c;
+  font-size: 24px;
+  background: repeating-linear-gradient(45deg, #fbf1e1 0 8px, #f6e8d2 8px 16px);
+}
+.wq-patch-0 {
+  background: #f6d7c3;
+}
+.wq-patch-1 {
+  background: #d4e6d0;
+}
+.wq-patch-2 {
+  background: #d6e1f3;
+}
+.wq-patch:not(.wq-patch-empty) {
+  animation: wq-sew 0.5s ease;
+}
+@keyframes wq-sew {
+  from {
+    transform: scale(0.4) rotate(-12deg);
+    opacity: 0;
+  }
+}
+@media (max-width: 600px) {
+  .wq-quilt.wq-quilt-6 {
+    grid-template-columns: repeat(3, minmax(80px, 1fr));
+  }
+  .wq-patch {
+    width: 72px;
+    height: 72px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wq-patch:not(.wq-patch-empty) {
+    animation: none;
+  }
+}

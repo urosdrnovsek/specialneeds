@@ -239,17 +239,15 @@ const StudioDesign = {
                   '</span><span><b>' +
                   esc(a.title || skillTitle(a)) +
                   '</b><small>' +
-                  esc(a.purpose || '') +
+                  esc(this.plainInvitation(a)) +
                   '</small><em>' +
                   (a.engine === 'offline'
-                    ? 'Together away from the screen'
-                    : a.engine === 'mission'
-                      ? 'Interactive game'
-                      : a.reused
-                        ? 'Shared adventure game'
-                        : a.instructionMode === 'adult-read'
-                          ? 'Picture play · Adult reads'
-                          : 'Interactive game') +
+                    ? 'Away from the screen · about 5 min'
+                    : a.reused || a.engine === 'support'
+                      ? 'Adventure game · about 5 min'
+                      : a.instructionMode === 'adult-read'
+                        ? 'Picture game · adult reads · 2–4 min'
+                        : 'Game · 2–4 min') +
                   '</em></span><span aria-hidden="true">→</span></button>'
                 );
               })
@@ -259,6 +257,15 @@ const StudioDesign = {
         })
         .join('')
     );
+  },
+  // Parents see what the child will do, in plain words; the teaching purpose stays in the notes.
+  plainInvitation(a) {
+    let text = String(a.invitation || '').trim();
+    const title = String(a.title || '').trim();
+    if (title && text.toLowerCase().startsWith(title.toLowerCase() + ':'))
+      text = text.slice(title.length + 1).trim();
+    if (!text) text = a.purpose || '';
+    return text.charAt(0).toUpperCase() + text.slice(1);
   },
   polishCourse(c, esc) {
     const hero = app.querySelector('.skill-course-hero');

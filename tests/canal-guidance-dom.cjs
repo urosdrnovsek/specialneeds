@@ -205,7 +205,9 @@ for (const shot of snapshots) {
   const duck = center('duck'),
     parcel = center('parcel'),
     boat = center('boat');
-  const duckFeet = duck.y - 50 + (104 / 110) * 100,
+  // Duck's drawn feet sit at 104/110 of its authored box height.
+  const duckBox = parseFloat(d.querySelector('[data-pp-canal="duck"]').style.height) * 4,
+    duckFeet = duck.y - duckBox / 2 + (104 / 110) * duckBox,
     parcelBase = parcel.y - 32 + (85 / 100) * 64;
   const duckSurface = state.duck === 'boat' ? water - 20 : state.duck === 'dock' ? 205 : 277;
   const parcelSurface = state.parcel === 'boat' ? water - 20 : state.parcel === 'delivered' ? 205 : 277;

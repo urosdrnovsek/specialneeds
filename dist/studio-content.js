@@ -23,8 +23,17 @@ const StudioContent = (() => {
       ]
     },
     pairs: {
-      title: 'Short-word picture pairs',
-      items: ['cat|cup', 'dog|bag', 'pig|pen', 'hat|mop', 'bed|map', 'log|rug', 'pan|net', 'cap|mug']
+      title: 'Short-word picture quilts (three pairs)',
+      items: [
+        'cat|cup|hat',
+        'dog|bag|pig',
+        'pen|hat|mop',
+        'bed|map|log',
+        'rug|pan|net',
+        'cap|mug|cat',
+        'dog|pen|map',
+        'log|cup|net'
+      ]
     },
     lists: {
       title: 'Two-item short-word lists',

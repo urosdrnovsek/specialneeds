@@ -370,7 +370,8 @@ const types = {
     // An online visit first lets the worker take control of new pages (clients.claim) before going offline.
     const warm = await context.newPage();
     await warm.goto(origin + '/');
-    assert.equal(await warm.evaluate(() => !!navigator.serviceWorker.controller), true);
+    // clients.claim() can land a moment after load; wait for it rather than checking once.
+    await warm.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 10000 });
     await context.setOffline(true);
     const fresh = await context.newPage();
     await fresh.goto(origin + '/#courses');

@@ -16,7 +16,7 @@ function prLandscape(place = 'garden') {
 function prBridgeArt(s) {
   const built = s?.built || [false, false, false];
   return prSvg(
-    `<path d="M0 164Q100 135 161 175L153 360H0ZM440 175Q525 140 600 165V360H444Z" fill="#d8e4c8"/><path d="M162 105Q300 150 442 103V360H153Z" fill="#b5d4d6"/><path d="M204 153q72 18 177-3M195 304q97 15 196-3" fill="none" stroke="#d8e9e8" stroke-width="7" stroke-linecap="round"/>${built.map((b, i) => `<rect x="${156 + i * 96}" y="222" width="92" height="39" rx="7" fill="${b ? '#c99b6c' : '#d2e4df'}" stroke="${b ? '#8e6b48' : '#83a5a1'}" stroke-width="3" ${b ? '' : 'stroke-dasharray="6 6"'}/>${b ? `<path d="M${169 + i * 96} 237h64M${177 + i * 96} 249h45" stroke="#ad7c50" stroke-width="2"/>` : ''}`).join('')}${prFriend(s?.crossed ? 462 : 39, 104, 84)}${prObject('carrot', 492, 237, 65)}`
+    `<path d="M0 164Q100 135 161 175L153 360H0ZM440 175Q525 140 600 165V360H444Z" fill="#d8e4c8"/><path d="M162 105Q300 150 442 103V360H153Z" fill="#b5d4d6"/><path d="M204 153q72 18 177-3M195 304q97 15 196-3" fill="none" stroke="#d8e9e8" stroke-width="7" stroke-linecap="round"/>${built.map((b, i) => `<rect x="${156 + i * 96}" y="222" width="92" height="39" rx="7" fill="${b ? '#c99b6c' : '#d2e4df'}" stroke="${b ? '#8e6b48' : '#83a5a1'}" stroke-width="3" ${b ? '' : 'stroke-dasharray="6 6"'}/>${b ? `<path d="M${169 + i * 96} 237h64M${177 + i * 96} 249h45" stroke="#ad7c50" stroke-width="2"/>` : ''}`).join('')}${s?.crossed ? `<g class="pr-hop-across">${prFriend(462, 104, 84)}</g>` : prFriend(39, 104, 84)}${prObject('carrot', 492, 237, 65)}`
   );
 }
 function prGardenArt(s) {
@@ -96,4 +96,10 @@ function prCover(id) {
   return prSvg(
     `${prLandscape()}<path d="M104 287L220 217L316 247L445 150" fill="none" stroke="#e2c38e" stroke-width="35" stroke-linecap="round"/>${prObject('house', 414, 66, 105)}${prFriend(62, 155, 70)}`
   );
+}
+// The finish screen shows the finished picture for the game just played.
+function prFinishArt(id) {
+  if (id === 'bridge') return prBridgeArt({ built: [true, true, true], crossed: true });
+  if (id === 'garden') return prGardenArt({ step: 3 });
+  return friendlyMascot();
 }

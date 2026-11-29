@@ -201,9 +201,7 @@ function wordPlayRender() {
 function wordPlayCatch(word) {
   if (!readingCanAct() || !wordPlayActive()) return;
   if (word !== readingState.item)
-    return readingWrong(
-      'That fish stays in the pond. Read the whole word together, then try another picture.'
-    );
+    return readingWrong('Not this fish. Read the word again, then try another one.');
   readingSuccess('meaning');
 }
 function wordPlayLoad(word) {
@@ -211,7 +209,7 @@ function wordPlayLoad(word) {
   const s = readingState,
     w = s.wp;
   if (!s.item.split('|').includes(word))
-    return readingWrong('That card is not on this delivery list. Read one list word together.');
+    return readingWrong('Not on the list. Read a list word again, then try another card.');
   if (w.loaded.includes(word)) return;
   w.loaded.push(word);
   w.selected = null;
@@ -239,7 +237,7 @@ function wordPlayJoin(word) {
   const s = readingState,
     w = s.wp;
   if (word !== s.item.split('|')[w.link])
-    return readingWrong('That picture does not fit this word yet. Read across all the spellings together.');
+    return readingWrong('Not this picture. Read the word again, then try another.');
   w.link++;
   w.selected = null;
   if (w.link === 3) readingSuccess('meaning');
@@ -274,7 +272,7 @@ function wordPlayCheckChunks() {
 function wordPlayMeaning(word) {
   if (!readingCanAct() || !wordPlayActive() || readingState.wp.phase !== 'meaning') return;
   if (word !== readingState.item)
-    return readingWrong('Read the two chunks together again, then check the picture.');
+    return readingWrong('Not this picture. Read the two parts together, then try again.');
   readingSuccess('meaning');
 }
 function wordPlayResult() {
