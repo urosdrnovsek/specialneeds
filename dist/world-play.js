@@ -183,8 +183,22 @@ function worldRender() {
     body = `<div class="world-compare-model">${worldScene(s.index, s.step, s.character, s.variant)}</div><div class="world-compare-options">${[3, 1, 2].map(i => worldPart(i, s.choice === i ? 'selected' : '', `data-world-compare="${i}" aria-label="${senEscape(d.steps[i])}"`)).join('')}</div>`;
   }
   if (mode === 'director') {
-    instruction = 'Choose your cast and setting. Move through the pictures and tell the story your way.';
-    body = `<div class="world-director-stage" id="worldStage">${worldScene(s.index, s.step, s.character, s.variant)}</div><p class="world-story-caption">${senEscape(d.steps[s.step])}</p><div class="world-director-controls"><button class="secondary" id="worldStoryPrev" ${s.step === 0 ? 'disabled' : ''}>← Before</button><button class="primary" id="worldStoryNext" ${s.step === 3 ? 'disabled' : ''}>What happens next? →</button></div><div class="world-cast" aria-label="Choose your story character">${worldCharacters.map((c, i) => `<button data-world-character="${i}" aria-label="${senEscape(c.name)}" aria-pressed="${s.character === i}">${worldCharacterArt(i)}</button>`).join('')}</div><div class="world-setting-controls"><button class="secondary" id="worldChangeSetting">Change the scenery ✨</button><button class="primary" id="worldFinishStory">Save our story →</button></div>`;
+    // The child picks the cast and scenery, then moves the story on by choosing what happens next.
+    const done = s.step === 3,
+      other = (s.index + 7) % worldStories.length,
+      right = s.step % 2 ? 1 : 0,
+      next = [0, 1].map(k =>
+        k === right
+          ? { art: worldScene(s.index, s.step + 1, s.character, s.variant), label: d.steps[s.step + 1] }
+          : {
+              art: worldScene(other, s.step + 1, s.character, s.variant),
+              label: worldStories[other].steps[s.step + 1]
+            }
+      );
+    instruction = done
+      ? 'Our story is complete! Tell it your way, then save it.'
+      : 'Choose your character and scenery. Then pick what happens next to move the story on.';
+    body = `<div class="world-director-stage" id="worldStage">${worldScene(s.index, s.step, s.character, s.variant)}</div><p class="world-story-caption">${senEscape(d.steps[s.step])}</p>${done ? '' : `<p class="world-next-label">What happens next in our story?</p><div class="world-next-options">${next.map((o, k) => `<button class="world-picture" data-world-next="${k}" aria-label="${senEscape(o.label)}">${o.art}</button>`).join('')}</div>`}<p class="world-step-dots" aria-label="Story part ${s.step + 1} of 4">${[0, 1, 2, 3].map(k => `<span class="${k <= s.step ? 'done' : ''}"></span>`).join('')}</p><div class="world-cast" aria-label="Choose your story character">${worldCharacters.map((c, i) => `<button data-world-character="${i}" aria-label="${senEscape(c.name)}" aria-pressed="${s.character === i}">${worldCharacterArt(i)}</button>`).join('')}</div><div class="world-setting-controls"><button class="secondary" id="worldChangeSetting">Change the scenery ✨</button>${done ? '<button class="primary" id="worldFinishStory">Save our story →</button>' : ''}</div>`;
   }
   app.innerHTML = `<div class="play-top"><button class="back" id="worldBack">← Back to the course</button><span class="together-note">♧ Play together</span></div><section class="game-wrap world-play"><div class="world-play-heading"><div><span class="eyebrow">${worldModeNames[mode]}</span><h1>${senEscape(d.title)}</h1><p class="play-invitation">${instruction}</p></div><span class="world-character-badge">${worldCharacterArt(s.character)}</span></div>${s.help === 2 ? '<p class="world-together-banner">Take turns together. A grown-up can show one piece; the child chooses the next.</p>' : ''}${s.hint ? `<aside class="world-example"><b>A picture to keep beside you</b>${worldScene(s.index, 3, s.character, s.variant)}<p>Look at one part, then find its piece. Keep this help as long as useful.</p></aside>` : ''}<div class="world-game-board">${body}</div><p class="world-feedback ${s.finished ? 'success' : ''}" role="status" aria-live="polite">${senEscape(s.message || 'Drag or tap. There is no hurry.')}</p><div class="world-footer"><button class="secondary" id="worldHelp">${s.hint ? 'Hide the extra model' : 'Show me an example'}</button><button class="secondary" id="worldReset">Start this picture again</button><button class="back" id="worldPause">${s.paused ? 'Continue at my pace' : 'Pause automatic progress'}</button><button class="back" id="worldStop">Finish for now</button>${s.finished && s.paused ? '<button class="primary" id="worldContinue">Continue →</button>' : ''}</div><details class="quiet-notes"><summary>For grown-ups · our goal</summary><p>${mode === 'sequence' ? 'Connect four visible events into a meaningful sequence. Model the story first.' : mode === 'puzzle' ? 'Compare parts with a visible whole. Fit pictures using size, position and meaningful details.' : mode === 'pack' ? 'Use a visible plan to collect purposeful items. This is supported planning and vocabulary practice.' : mode === 'compare' ? 'Compare whole scenes, including the action, rather than choosing by one detail.' : 'Explore shared storytelling and communication. Follow the child’s contribution; there is no wrong narration.'}</p><p>Use speech, signs, pointing, or AAC. Repeat, simplify, or stop. These are educational play activities, not a validated intervention or an assessment of reading readiness.</p><p><b>Try away from the screen:</b> ${mode === 'pack' ? 'Pack a few familiar real objects using a short picture list.' : 'Act out or retell one familiar event together, using real objects or photographs.'}</p></details></section>`;
   skillNav();
@@ -213,14 +227,20 @@ function worldRender() {
     else worldRender();
   });
   bind('worldContinue', worldFinish);
-  bind('worldStoryPrev', () => {
-    s.step--;
-    worldRender();
-  });
-  bind('worldStoryNext', () => {
-    s.step++;
-    worldRender();
-  });
+  app.querySelectorAll('[data-world-next]').forEach(
+    b =>
+      (b.onclick = () => {
+        if (+b.dataset.worldNext !== (s.step % 2 ? 1 : 0)) {
+          s.message = 'That picture belongs to a different story. Look at our picture and try another!';
+          worldRender();
+          return;
+        }
+        s.step++;
+        s.message =
+          s.step === 3 ? 'Yes! Our story is complete.' : 'Yes! The story moves on. What happens next?';
+        worldRender();
+      })
+  );
   bind('worldChangeSetting', () => {
     s.variant = (s.variant + 1) % 8;
     worldRender();

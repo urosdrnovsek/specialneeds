@@ -195,9 +195,19 @@ function solve() {
     slider.dispatchEvent(new window.Event('change'));
     flush();
   } else if (['parcel', 'pretend', 'book'].includes(mode)) {
-    click('#readingObserve');
-    assert.equal(state().lastKind, 'shared');
-    assert(!/correct|independent|passed/i.test(state().message));
+    // Read, then choose the meaning: the parcel's picture, the creature's name tag or the page's picture.
+    const answer =
+      mode === 'book'
+        ? `${s.item.includes('dog') ? 'dog' : 'cat'}-${s.item.includes('naps') ? 'nap' : 'sit'}`
+        : s.item;
+    const wrong = [...document.querySelectorAll('[data-reading-choice]')].find(
+      b => b.dataset.readingChoice !== answer
+    );
+    click(`[data-reading-choice="${wrong.dataset.readingChoice}"]`);
+    assert.equal(state().done, false);
+    click(`[data-reading-choice="${answer}"]`);
+    assert.equal(state().lastKind, 'choice');
+    assert(!/independent|passed/i.test(state().message));
   } else if (mode === 'scene') {
     click('#readingProp');
     const answer = s.item === 'cat in bag' ? 'bag' : s.item === 'hat on cat' ? 'cat' : 'mat';

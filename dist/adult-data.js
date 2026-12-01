@@ -34,7 +34,7 @@ const wordCourseGames = [
 }));
 const sentenceCourseGames = [
   ['What is teddy doing?', 'verb', 'Understand an action in a short sentence.'],
-  ['Who is jumping?', 'subject', 'Attend to the person or animal doing an action.'],
+  ['Find who is doing it', 'subject', 'Attend to the person or animal doing an action.'],
   ['What is being pushed?', 'object', 'Attend to the object of an action.'],
   ['Who chases whom?', 'chase', 'Distinguish reversed actor and receiver roles.'],
   ['Who follows whom?', 'follow', 'Track who follows and who leads.'],

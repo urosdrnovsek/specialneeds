@@ -359,6 +359,25 @@ const PlayPlus = (() => {
     return hit ? { targets: [hit], text: T('showme.tap') } : null;
   }
   function showMe() {
+    // Here Around Me: point at the object the game is spying.
+    if (typeof calmState !== 'undefined' && calmState && q('.calm-see-spy') && !calmState.complete) {
+      const want = calmSeeWant(calmState),
+        spot = q(`[data-calm-spot="${calmSeeRoom.indexOf(want)}"]`);
+      if (spot) {
+        pointAt([spot, q('.calm-see-basket')]);
+        tip(T('showme.drag'));
+        return 'spy';
+      }
+    }
+    // Support stories: point at the page that really comes next.
+    if (typeof senState !== 'undefined' && senState?.task?.mode === 'book' && q('[data-sen-next]')) {
+      const right = q(`[data-sen-next="${senState.page % 2 ? 1 : 0}"]`);
+      if (right) {
+        pointAt([right]);
+        tip(T('showme.tap'));
+        return 'story';
+      }
+    }
     const reading = readingTargets();
     if (reading) {
       pointAt(reading.targets);

@@ -220,7 +220,7 @@ const CourseFlow = (() => {
       }
       if (q('.vocabulary-play')) {
         if (vocabularyState) vocabularyState.paused = paused;
-        if (vocabularyState?.mode === 'explore' || vocabularyState?.done) nextLabel('#vocabGameDone');
+        if (vocabularyState?.done) nextLabel('#vocabGameDone');
       }
       if (q('.calm-play')) nextLabel('#calmFinish');
       if (q('.pr-play')) nextLabel('#prDone');

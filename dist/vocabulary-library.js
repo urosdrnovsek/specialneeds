@@ -198,6 +198,12 @@ function vocabularyStart(category, mode = 'explore', target = null) {
     paused: false,
     names: true
   };
+  if (mode === 'explore') {
+    // Meet four words: each picture is named together, then moved onto its own shadow.
+    vocabularyState.shadows = vocabularySample(category, Math.min(4, ids.length), offset);
+    vocabularyState.bank = shuffle([...vocabularyState.shadows]);
+    vocabularyState.placed = [];
+  }
   if (mode === 'pairs') {
     const selected = vocabularySample(category, 3, offset);
     vocabularyState.cards = shuffle(selected.flatMap(id => [{ id }, { id }]));
@@ -318,6 +324,22 @@ function vocabularyPair(index) {
     vocabularyRender();
   }
 }
+function vocabularyShadow(id, shadow) {
+  const s = vocabularyState;
+  if (s.done || s.placed.includes(id)) return;
+  if (id !== shadow) {
+    s.feedback = 'That shadow has a different shape. Try another!';
+    vocabularyRender();
+    return;
+  }
+  s.placed.push(id);
+  s.selection = null;
+  if (s.placed.length === s.shadows.length) vocabularySuccess('Great! Every picture found its shadow.');
+  else {
+    s.feedback = `Yes! The ${vocabularyObjects.get(id).label} is in its place.`;
+    vocabularyRender();
+  }
+}
 function vocabularySort(id, group) {
   const s = vocabularyState;
   if (s.done || s.sorted[id] !== undefined) return;
@@ -338,8 +360,6 @@ function vocabularySort(id, group) {
 function vocabularyRender() {
   const s = vocabularyState;
   if (!s) return;
-  if (s.mode === 'explore')
-    s.target = vocabularyCategoryIds(s.category)[s.current % vocabularyCategoryIds(s.category).length];
   const category = vocabularyCategories.get(s.category),
     activeWords =
       s.mode === 'collect'
@@ -348,16 +368,24 @@ function vocabularyRender() {
           ? [...new Set(s.cards.map(c => c.id))]
           : s.mode === 'sort'
             ? s.groups.flatMap(g => g.ids)
-            : [s.target];
+            : s.mode === 'explore'
+              ? s.shadows
+              : [s.target];
   let body = '',
     instruction = '';
   const pictureButton = (id, attr, selected = false) =>
     `<button class="vocabulary-choice ${selected ? 'selected' : ''}" ${attr} aria-pressed="${!!selected}" aria-label="${senEscape(vocabularyObjects.get(id).label)}" ${s.done ? 'disabled' : ''}>${vocabularyImage(id)}${s.names ? `<span>${senEscape(vocabularyObjects.get(id).label)}</span>` : ''}</button>`;
   if (s.mode === 'explore') {
-    const ids = vocabularyCategoryIds(s.category);
-    s.target = ids[s.current % ids.length];
-    instruction = 'Meet one word. Look, name it together, or find a real example.';
-    body = `<div class="vocabulary-flashcard">${vocabularyImage(s.target)}<h2 ${s.names ? '' : 'hidden'}>${senEscape(vocabularyObjects.get(s.target).label)}</h2></div><div class="calm-controls"><button class="secondary" id="vocabWordPrev">← Previous word</button><button class="primary" id="vocabWordNext">Meet another word →</button></div>`;
+    instruction = 'Name each picture together, then move it onto its shadow.';
+    body = `<div class="vocabulary-shadows" role="group" aria-label="Picture shadows: ${s.placed.length} of ${s.shadows.length} filled">${s.shadows
+      .map(
+        id =>
+          `<button class="vocabulary-shadow ${s.placed.includes(id) ? 'filled' : ''}" data-vocab-shadow="${id}" aria-label="${s.placed.includes(id) ? senEscape(vocabularyObjects.get(id).label) + ' is in its place' : 'A picture shadow'}" ${s.placed.includes(id) || s.done ? 'disabled' : ''}>${vocabularyImage(id)}${s.placed.includes(id) && s.names ? `<span>${senEscape(vocabularyObjects.get(id).label)}</span>` : ''}</button>`
+      )
+      .join('')}</div><div class="vocabulary-options">${s.bank
+      .filter(id => !s.placed.includes(id))
+      .map(id => pictureButton(id, `data-vocab-meet="${id}"`, s.selection === id))
+      .join('')}</div>`;
   }
   if (s.mode === 'find') {
     instruction = 'Find the ' + vocabularyObjects.get(s.target).label + '.';
@@ -410,16 +438,6 @@ function vocabularyRender() {
     if (skillContext) skillCourse(skillContext.courseId);
     else vocabularyLibrary({ category: s.category });
   });
-  bind('vocabWordNext', () => {
-    s.current++;
-    s.feedback = '';
-    vocabularyRender();
-  });
-  bind('vocabWordPrev', () => {
-    s.current =
-      (s.current - 1 + vocabularyCategoryIds(s.category).length) % vocabularyCategoryIds(s.category).length;
-    vocabularyRender();
-  });
   bind('vocabGameNames', () => {
     s.names = !s.names;
     vocabularyRender();
@@ -437,6 +455,20 @@ function vocabularyRender() {
   app
     .querySelectorAll('[data-vocab-choice]')
     .forEach(b => (b.onclick = () => vocabularySelect(b.dataset.vocabChoice)));
+  app.querySelectorAll('[data-vocab-meet]').forEach(
+    b =>
+      (b.onclick = () => {
+        s.selection = b.dataset.vocabMeet;
+        s.feedback = `This is the ${vocabularyObjects.get(s.selection).label}. Where is its shadow?`;
+        vocabularyRender();
+      })
+  );
+  app.querySelectorAll('[data-vocab-shadow]').forEach(
+    b =>
+      (b.onclick = () => {
+        if (s.selection) vocabularyShadow(s.selection, b.dataset.vocabShadow);
+      })
+  );
   app
     .querySelectorAll('[data-vocab-collect]')
     .forEach(b => (b.onclick = () => vocabularyCollect(b.dataset.vocabCollect)));
@@ -502,6 +534,12 @@ TouchPlay.register(bind => {
         s.selectedPair = +b.dataset.vocabPair;
         vocabularyPair(+target.dataset.vocabPair);
       }
+    })
+  );
+  app.querySelectorAll('[data-vocab-meet]').forEach(b =>
+    bind(b, {
+      targets: () => [...app.querySelectorAll('[data-vocab-shadow]:not(:disabled)')],
+      drop: target => vocabularyShadow(b.dataset.vocabMeet, target.dataset.vocabShadow)
     })
   );
   app.querySelectorAll('[data-vocab-sort]').forEach(b =>

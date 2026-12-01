@@ -145,7 +145,14 @@ const root = path.resolve(__dirname, '..');
       await page.locator('[data-world-character="3"]').tap();
       assert.equal(await page.evaluate(() => worldState.character), 3);
       await page.locator('#worldChangeSetting').tap();
-      for (let n = 0; n < 3; n++) await page.locator('#worldStoryNext').tap();
+      assert.equal(await page.locator('#worldFinishStory').count(), 0, 'the story must be told first');
+      const wrongFirst = await page.evaluate(() => (worldState.step % 2 ? 0 : 1));
+      await page.locator(`[data-world-next="${wrongFirst}"]`).tap();
+      assert.equal(await page.evaluate(() => worldState.step), 0, 'a scene from another story does not fit');
+      for (let n = 0; n < 3; n++) {
+        const right = await page.evaluate(() => (worldState.step % 2 ? 1 : 0));
+        await page.locator(`[data-world-next="${right}"]`).tap();
+      }
       assert.equal(await page.evaluate(() => worldState.step), 3);
       const download = page.waitForEvent('download');
       await page.locator('#worldFinishStory').tap();

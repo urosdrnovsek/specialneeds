@@ -236,7 +236,7 @@ function wordQuestChallenge() {
     else
       body += `<div class="wp-chunks">${[1, 2].map(n => `<button data-wq-beat="${n}" class="wq-battery" aria-label="Give ${n} syllable beat${n === 1 ? '' : 's'}"><span aria-hidden="true">${'● '.repeat(n)}</span><b>${n} beat${n === 1 ? '' : 's'}</b></button>`).join('')}</div><p>Listen to your grown-up model the whole word and its syllables. Tap a battery, or drag it to the robot. No clapping, speech or sound is required.</p>`;
   }
-  return `<div class="wp-board wq-board wq-${q}"><h2 class="reading-invitation" tabindex="-1">${heading}</h2>${body}</div>`;
+  return `<div class="wp-board wq-board" data-wq-quest="${q}"><h2 class="reading-invitation" tabindex="-1">${heading}</h2>${body}</div>`;
 }
 function wordQuestCategory(word) {
   return ['cat', 'dog', 'pig', 'fish'].includes(word) ? 'animal' : 'object';

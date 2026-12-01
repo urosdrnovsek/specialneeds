@@ -305,6 +305,12 @@ function senTask(key, index, r, seed) {
         g.kind === 'storymap'
           ? [0, 1, 2, 3].map(stage => ({ story: n, stage }))
           : [0, 1, 2].map(stage => ({ scene, stage }));
+      // Each page is turned by choosing what happens next; the other picture comes from a different story.
+      const otherScene = [0, 6, 7][(n + 1) % 3],
+        otherStory = (n + 1) % pictureStories.length;
+      t.distractors = t.pages.map((_, stage) =>
+        g.kind === 'storymap' ? { story: otherStory, stage } : { scene: otherScene, stage }
+      );
       t.captions =
         g.kind === 'storymap'
           ? [
@@ -317,7 +323,7 @@ function senTask(key, index, r, seed) {
       t.adult =
         g.kind === 'repeating'
           ? 'Share this little story. Repeat a familiar phrase and invite the child to join in however they choose.'
-          : 'Explore each page together, then tell the story in your own way.';
+          : 'Look at each page together. What happens next? Choose the picture to turn the page.';
     }
   }
   if (g.kind === 'tool') {
@@ -463,7 +469,16 @@ function senRender(focusId) {
   // One-tap choice: the pressed picture itself shows the choice (no separate 'Your choice' box).
 
   if (t.mode === 'book') {
-    body += `<div class="sen-book" aria-label="Story page ${s.page + 1} of ${t.pages.length}"><div class="story-frame">${senPicture(t.pages[s.page])}</div><p>${senEscape(t.captions[s.page])}</p><div class="sen-controls"><button class="secondary" id="senPageBack" ${s.page === 0 ? 'disabled' : ''}>← Previous page</button><span>${s.page + 1} / ${t.pages.length}</span><button class="secondary" id="senPageNext" ${s.page === t.pages.length - 1 ? 'disabled' : ''}>Next page →</button></div></div>`;
+    const last = s.page === t.pages.length - 1,
+      choices =
+        s.page % 2
+          ? [t.distractors[s.page + 1], t.pages[s.page + 1]]
+          : [t.pages[s.page + 1], t.distractors[s.page + 1]];
+    body += `<div class="sen-book" aria-label="Story page ${s.page + 1} of ${t.pages.length}"><div class="story-frame">${senPicture(t.pages[s.page])}</div><p class="sen-book-caption">${senEscape(t.captions[s.page])}</p>${
+      last
+        ? `<p class="sen-book-end">The end! Tell the whole story together, in your own way.</p>`
+        : `<p class="sen-book-next">What happens next? Choose the next page.</p><div class="learning-options sen-options sen-next-pages">${choices.map((p, i) => `<button class="learning-option" data-sen-next="${i}" aria-label="Next page ${i + 1}: ${senEscape(senDescription(p))}">${senPicture(p)}</button>`).join('')}</div>`
+    }<div class="sen-controls"><button class="secondary" id="senPageBack" ${s.page === 0 ? 'disabled' : ''}>← Previous page</button><span>Page ${s.page + 1} of ${t.pages.length}</span>${last ? '<button class="secondary" id="senPageNext" disabled>Story finished ✓</button>' : ''}</div></div>`;
   } else if (t.mode === 'counter') {
     body += `<div class="sen-pebbles" role="img" aria-label="${s.count} pebbles">${Array.from({ length: 6 }, (_, i) => `<span class="sound-counter ${i < s.count ? 'filled' : ''}" aria-hidden="true"></span>`).join('')}</div><div class="sen-controls"><button id="senRemove" class="secondary" aria-label="Remove one pebble" ${s.count === 0 || s.done ? 'disabled' : ''}>−</button><button id="senAdd" class="primary" ${s.count === 6 || s.done ? 'disabled' : ''}>＋ A pebble</button></div>`;
   } else if (t.mode === 'compose') {
@@ -523,10 +538,23 @@ function senRender(focusId) {
     s.count--;
     senRender('senRemove');
   });
-  bind('senPageNext', () => {
-    s.page++;
-    senRender(s.page === t.pages.length - 1 ? 'senCheck' : 'senPageNext');
-  });
+  document.querySelectorAll('[data-sen-next]').forEach(
+    b =>
+      (b.onclick = () => {
+        const right = s.page % 2 ? b.dataset.senNext === '1' : b.dataset.senNext === '0';
+        if (!right) {
+          s.response = 'That page is from a different story. Look at our picture again and try another!';
+          senRender('senPageBack');
+          return;
+        }
+        s.page++;
+        s.response =
+          s.page === t.pages.length - 1
+            ? 'Yes! That is how our story ends.'
+            : 'Yes! The page turns. What happens next?';
+        senRender(s.page === t.pages.length - 1 ? 'senCheck' : 'senPageBack');
+      })
+  );
   bind('senPageBack', () => {
     s.page--;
     senRender('senPageBack');

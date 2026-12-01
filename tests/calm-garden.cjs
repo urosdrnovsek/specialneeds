@@ -108,7 +108,11 @@ const root = path.resolve(__dirname, '..');
       for (let n = 0; n < 3; n++) await page.locator(`[data-calm-home="${n}"]`).click();
       await page.locator('#calmPathAgain').click();
       assert.equal(await page.evaluate(() => calmState.path), 0);
-    } else if (['notice', 'comfort', 'ground'].includes(mode)) {
+    } else if (mode === 'ground') {
+      const want = await page.evaluate(() => calmSeeRoom.indexOf(calmSeeWant(calmState)));
+      await page.locator(`[data-calm-spot="${want}"]`).click();
+      assert.equal(await page.evaluate(() => calmState.spotted.length), 1);
+    } else if (['notice', 'comfort'].includes(mode)) {
       await page.locator('[data-calm-open="1"]').click();
       assert.equal(await page.locator('[data-calm-open="1"]').getAttribute('aria-pressed'), 'true');
     } else if (mode === 'breath') {

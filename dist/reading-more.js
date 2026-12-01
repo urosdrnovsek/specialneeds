@@ -120,8 +120,12 @@ function readingMoreCue() {
     return `${g.adult} The intended sentence is “${s.item}”. The child can ask for the printed model.`;
   return `${g.adult} This example: “${s.item}”.`;
 }
-function readingCurveSvg(side) {
-  return `<svg viewBox="0 0 120 145" aria-hidden="true"><path d="M60 30V115" stroke="#d5ddcf" stroke-width="10" stroke-linecap="round"/><ellipse cx="${side === 'left' ? 35 : 85}" cy="67" rx="24" ry="30" fill="none" stroke="#486d63" stroke-width="11"/></svg>`;
+// The stem plus a round part on one side: low for b and d, high for p and q, so each option is a whole letter.
+function readingCurveSvg(side, letter = 'b') {
+  const low = ['b', 'd'].includes(letter),
+    stem = low ? 'M60 18V112' : 'M60 52V138',
+    cy = low ? 84 : 76;
+  return `<svg viewBox="0 0 120 145" aria-hidden="true"><path d="${stem}" stroke="#8a978c" stroke-width="10" stroke-linecap="round"/><ellipse cx="${side === 'left' ? 37 : 83}" cy="${cy}" rx="23" ry="26" fill="none" stroke="#486d63" stroke-width="11"/></svg>`;
 }
 function readingMoreTrain(word, tiles) {
   return `<div class="reading-train-engine" aria-hidden="true"><svg viewBox="0 0 170 100"><path d="M18 42H106V78H18Z" fill="#8faeab"/><path d="M89 18H142V78H89Z" fill="#d8af6f"/><rect x="98" y="27" width="34" height="29" rx="4" fill="#e9f0db"/><path d="M38 42V20H58V42M28 18H68" fill="#7c9697" stroke="#6c8586" stroke-width="5"/><circle cx="44" cy="80" r="16" fill="#617c80"/><circle cx="116" cy="80" r="16" fill="#617c80"/><path d="M4 97H164" stroke="#bdac8b" stroke-width="3"/></svg></div><p class="reading-small">One place for every sound. Keep adjacent consonants separate.</p><div class="reading-train-word" aria-label="${readingEscape(word)}">${tiles.map(t => `<span>${readingPaint(t)}</span>`).join('')}</div>`;
@@ -138,14 +142,14 @@ function readingMoreChallenge() {
   let prompt = '',
     body = '';
   if (mode === 'shape-build') {
-    prompt = 'Robot found a stem. Add the rounded part.';
+    prompt = `Robot found a stem. Which side does the round part go to make ${s.item}?`;
     body = `<div class="reading-repair-model" data-reading-home="choice"><b>${readingPaint(s.item)}</b>${readingDetailSvg(s.item, true)}</div><div class="reading-options">${readingOptions(
       s.item === 'b' || s.item === 'p' ? 'right' : 'left',
       ['left', 'right']
     )
       .map(
         side =>
-          `<button class="reading-choice reading-curve" data-reading-choice="${side}" aria-label="Rounded part on the ${side}">${readingCurveSvg(side)}</button>`
+          `<button class="reading-choice reading-curve" data-reading-choice="${side}" aria-label="Rounded part on the ${side}">${readingCurveSvg(side, s.item)}</button>`
       )
       .join('')}</div>`;
   } else if (mode === 'arch-match') {

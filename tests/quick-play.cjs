@@ -183,7 +183,10 @@ const root = path.resolve(__dirname, '..');
       }
       if (t.mode === 'counter') for (let n = 0; n < t.answer[0]; n++) await page.locator('#senAdd').click();
       else if (t.mode === 'book') {
-        for (let n = 1; n < t.pages.length; n++) await page.locator('#senPageNext').click();
+        for (let n = 1; n < t.pages.length; n++) {
+          const at = await page.evaluate(() => senState.page);
+          await page.locator(`[data-sen-next="${at % 2 ? 1 : 0}"]`).click();
+        }
         await page.locator('#senPageNext').click();
         await settle();
         assert.equal(await page.evaluate(() => senState.round), 1);

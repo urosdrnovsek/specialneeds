@@ -36,8 +36,9 @@ objectPictures.kettle = () =>
   `<path d="M32 50Q60 33 86 50L97 91Q92 107 60 108Q26 105 24 92Z" fill="#7fa59b"/><path d="M83 55Q117 29 111 73L96 84" fill="none" stroke="#587e76" stroke-width="10"/><path d="M29 67L9 45L7 62L26 90" fill="#7fa59b"/><ellipse cx="59" cy="48" rx="28" ry="9" fill="#bad0c5"/>${shapeRect(49, 30, 20, 11, '#577b71')}<path d="M37 65L32 87" fill="none" stroke="#bfd7cc" stroke-width="4"/>`;
 objectPictures.paintbrush = () =>
   `<g transform="rotate(25 60 60)"><path d="M55 45L49 103Q48 113 56 115Q63 114 63 105L65 45Z" fill="#d7ac6b"/>${shapeRect(51, 37, 17, 21, '#b5c8ca', 2)}<path d="M51 38Q44 12 60 5Q73 14 69 38Z" fill="#996f52"/><path d="M52 28Q58 30 69 26L69 38H51Z" fill="#7a9f92" stroke="none"/><path d="M56 65L53 101" stroke="#f4d9a5" stroke-width="2" fill="none"/></g>`;
+// A scrubbing brush seen from the side: wooden back, handle and a row of bristles (not a bun from above).
 objectPictures.brush = () =>
-  `<path d="M20 63L18 91Q58 112 104 89L99 61" fill="#d7bc7b"/><path d="M27 71V91M37 75V96M47 77V98M58 78V99M69 77V98M80 74V95M92 69V90" stroke="#ad9259" stroke-width="2"/><ellipse cx="60" cy="60" rx="43" ry="20" fill="#bc9169"/><path d="M36 56Q58 31 82 53" stroke="#8a6646" stroke-width="11" fill="none"/><path d="M36 54Q58 32 82 51" stroke="#d3ae7e" stroke-width="6" fill="none"/>`;
+  `<path d="M24 70V94M32 70V96M40 70V96M48 70V96M56 70V96M64 70V96M72 70V96M80 70V94" stroke="#c9a24f" stroke-width="5"/>${shapeRect(16, 52, 72, 20, '#b98b5f', 9)}<path d="M84 58Q100 50 112 44" stroke="#8f6845" stroke-width="10" fill="none"/><circle cx="108" cy="46" r="2.5" fill="#fff8ec" stroke="none"/><path d="M24 58H78" stroke="#d6ac7e" stroke-width="3" fill="none"/>`;
 objectPictures.comb = () =>
   `<g transform="rotate(-20 60 60)">${shapeRect(12, 34, 97, 19, '#d58d78', 7)}<path d="M20 52V85M30 52V85M40 52V85M50 52V85M60 52V85M70 52V85M80 52V85M90 52V85M100 52V85" stroke="#b16f61" stroke-width="6"/><path d="M22 40H98" stroke="#edb19a" stroke-width="3" fill="none"/></g>`;
 objectPictures.toothbrush = () =>

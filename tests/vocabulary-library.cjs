@@ -154,12 +154,22 @@ const root = path.resolve(__dirname, '..');
     const mode = await page.evaluate(() => vocabularyState.mode);
     exercised.add(mode);
     if (mode === 'explore') {
-      const first = await page.evaluate(() => vocabularyState.target);
-      await page.locator('#vocabWordNext').tap();
-      assert.notEqual(await page.evaluate(() => vocabularyState.target), first);
-      await page.locator('#vocabGameNames').tap();
-      assert.equal(await page.locator('.vocabulary-flashcard h2').isVisible(), false);
-      await page.locator('#vocabGameDone').tap();
+      // Meet the words: each named picture is moved onto its own shadow.
+      const ids = await page.evaluate(() => vocabularyState.shadows);
+      assert.ok(ids.length >= 3);
+      await page.locator(`[data-vocab-meet="${ids[0]}"]`).tap();
+      await page.locator(`[data-vocab-shadow="${ids[1]}"]`).tap();
+      assert.deepEqual(
+        await page.evaluate(() => vocabularyState.placed),
+        [],
+        'a different shadow does not fit'
+      );
+      for (const id of ids) {
+        await page.locator(`[data-vocab-meet="${id}"]`).tap();
+        await page.locator(`[data-vocab-shadow="${id}"]`).tap();
+      }
+      assert.equal(await page.evaluate(() => vocabularyState.done), true);
+      await page.clock.runFor(1200);
     }
     if (mode === 'find') {
       const s = await page.evaluate(() => ({

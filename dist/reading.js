@@ -333,12 +333,34 @@ function readingChallenge() {
   } else if (mode === 'slide') {
     prompt = 'Join the sounds on the slippery slide.';
     body = readingSlideUI();
-  } else if (mode === 'parcel' || mode === 'pretend') {
-    prompt =
-      mode === 'pretend'
-        ? 'A made-up name for a tiny space potato. Try reading it together.'
-        : 'Read the word together. What is hiding in the parcel?';
-    body = `<div class="reading-big-word">${readingPaint(s.item)}</div><button class="primary reading-reveal" id="readingObserve">${mode === 'pretend' ? 'We tried the name—meet the creature' : 'We tried reading—open the parcel'} →</button><p class="reading-small">Shared practice. The app does not listen to or score pronunciation.</p>`;
+  } else if (mode === 'parcel') {
+    // Read the label, then choose what is inside: the parcel opens on the right picture.
+    prompt = 'Read the label together. What is in the parcel? Choose its picture.';
+    body =
+      `<div class="reading-parcel-label" data-reading-home="choice"><span class="reading-parcel-box" aria-hidden="true">${pictureIcon('gift')}</span><b>${readingPaint(s.item)}</b></div>` +
+      readingButtons(
+        readingOptions(s.item, ['hat', 'mug', 'bed', 'cup', 'pen'].filter(w => w !== s.item).slice(0, 2)),
+        s.item,
+        'picture'
+      );
+  } else if (mode === 'pretend') {
+    // A made-up name: read it, then give the space potato its matching name tag.
+    const names = ['mip', 'tas', 'sop', 'mop', 'tip', 'sap'];
+    prompt = 'This space potato is called… Read its name together, then give it the matching name tag.';
+    body =
+      `<div class="reading-creature-name" data-reading-home="choice"><span class="reading-creature-art" aria-hidden="true">${readingCreatureArt(s.round)}</span><b>${readingPaint(s.item)}</b></div>` +
+      readingButtons(
+        readingOptions(
+          s.item,
+          names
+            .filter(n => n !== s.item && n[0] === s.item[0])
+            .concat(names.filter(n => n !== s.item && n[0] !== s.item[0]))
+            .slice(0, 2)
+        ),
+        s.item,
+        'letter',
+        'reading-word-choice'
+      );
   } else if (mode === 'meaning' || mode === 'note') {
     prompt =
       mode === 'note'
@@ -380,10 +402,19 @@ function readingChallenge() {
       )
       .join('')}</div>`;
   } else if (mode === 'book') {
-    prompt = 'Read a little page together, then turn it.';
+    // Read the page, then choose the picture that shows it; the page turns on the right picture.
+    prompt = 'Read the little page together. Which picture shows it?';
     const animal = s.item.includes('dog') ? 'dog' : 'cat',
-      action = s.item.includes('naps') ? 'nap' : 'sit';
-    body = `<div class="reading-book"><div class="reading-book-picture">${readingActionArt(action, animal)}</div><p>${readingCaption(s.item)}</p></div><button class="primary" id="readingObserve">We read together—turn the page →</button><p class="reading-small">The grown-up supplies unfamiliar spellings. Page turning is not a reading score.</p>`;
+      action = s.item.includes('naps') ? 'nap' : 'sit',
+      other = animal === 'cat' ? 'dog' : 'cat',
+      otherAction = action === 'nap' ? 'sit' : 'nap',
+      choices = readingOptions(`${animal}-${action}`, [`${other}-${action}`, `${animal}-${otherAction}`]);
+    body = `<div class="reading-book reading-book-text" data-reading-home="choice"><p>${readingCaption(s.item)}</p></div><div class="reading-options">${choices
+      .map(v => {
+        const [a, act] = v.split('-');
+        return `<button class="reading-choice" data-reading-choice="${v}" aria-label="Picture: ${a} ${act === 'nap' ? 'naps' : 'sits'}">${readingActionArt(act, a)}</button>`;
+      })
+      .join('')}</div><p class="reading-small">The grown-up supplies unfamiliar spellings such as a.</p>`;
   } else if (mode === 'scene') {
     prompt = 'Read the caption. Move the picture to make it happen.';
     const source = s.item.startsWith('hat') ? 'hat' : 'cat';
@@ -545,6 +576,8 @@ function readingChoose(value) {
   if (g.mode === 'meaning') answer = s.word.picture;
   if (g.mode === 'note') answer = readingWord(s.item.replace(/[.!]/g, '').split(' ').at(-1)).picture;
   if (g.mode === 'ending') answer = s.item.includes('naps') ? 'nap' : s.item.includes('sits') ? 'sit' : 'tap';
+  if (g.mode === 'book')
+    answer = `${s.item.includes('dog') ? 'dog' : 'cat'}-${s.item.includes('naps') ? 'nap' : 'sit'}`;
   const extra = readingMoreAnswer();
   if (extra !== null) answer = extra;
   if (value === answer) readingSuccess('choice');

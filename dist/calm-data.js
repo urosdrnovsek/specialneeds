@@ -67,8 +67,9 @@ const calmActivities = [
     title: 'Here Around Me',
     group: 'Relax',
     mode: 'ground',
-    skill: 'Choose everyday objects to spy, find each one in a room picture, then notice real ones nearby.',
-    invite: 'What shall we spy? Choose a picture, then find it in our room.',
+    skill:
+      'Play I spy: find an everyday object in a room picture from its name or what it is for, then notice real ones nearby.',
+    invite: 'I spy with my little eye… Find it in our room, then put it in the basket.',
     tip: 'Keep eyes open if preferred. The child can name, point to, or use AAC for an object in the room. Touch and sound are optional; do not require a sensory experience.',
     away: 'Notice a familiar object nearby, then choose whether to continue or stop.'
   },

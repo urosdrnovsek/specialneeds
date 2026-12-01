@@ -244,7 +244,7 @@ function learningData(key, index, round, seed) {
       goal: 'What is the character trying to get or do?',
       problem: 'Which picture shows the problem?',
       tool: 'Which object could help in this story?',
-      outcome: 'Which picture shows the outcome?',
+      outcome: 'How does the story end? Choose the last picture.',
       order: 'Put the four story pictures in order.'
     }[question];
     task.reference =
@@ -260,6 +260,15 @@ function learningData(key, index, round, seed) {
     if (question === 'order') {
       task.options = shuffle([0, 1, 2, 3].map(s => ({ id: s, picture: story(s) })));
       task.answer = [0, 1, 2, 3];
+    } else if (question === 'outcome') {
+      // The ending is chosen from the story's own pictures, so the answer depends on the story events.
+      task.reference = [story(1), story(2)];
+      task.options = shuffle([
+        { id: 'end', picture: story(3) },
+        { id: 'problem', picture: story(1) },
+        { id: 'start', picture: story(0) }
+      ]);
+      task.answer = ['end'];
     } else {
       const answer =
         question === 'goal'

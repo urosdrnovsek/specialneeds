@@ -1232,6 +1232,8 @@ body.studio label.ds-option {
   }
   body.ds-playing #app .pr-tool {
     min-width: 0 !important;
+    max-width: none !important;
+    width: 100%;
     min-height: 0 !important;
     height: auto !important;
     padding: 6px !important;
@@ -1728,4 +1730,77 @@ html[data-motion='reduce'] .reading-result .reading-result-picture::after {
   .reading-result .reading-result-picture::after {
     animation: none;
   }
+}
+
+/* Letter colour cue toggle: checkbox and its label on one line (a generic label rule stacked them). */
+body.studio #app .reading-display-option label {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+body.studio #app .reading-display-option input {
+  margin: 0;
+  flex: 0 0 auto;
+}
+/* "Show the word" keeps the word hidden until the grown-up asks for it. */
+.reading-say-reveal + b[hidden] {
+  display: none;
+}
+
+/* Parcel and space-potato rounds: the picture sits beside the word at a sensible size. */
+.reading-parcel-label,
+.reading-creature-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 8px auto 14px;
+  padding: 12px 20px;
+  max-width: 420px;
+  border-radius: 18px;
+  background: #fbf3e2;
+  border: 2px dashed #d9b77c;
+  font-size: 44px;
+}
+.reading-parcel-box,
+.reading-creature-art {
+  display: block;
+  flex: 0 0 auto;
+  width: 96px;
+  height: 96px;
+}
+.reading-parcel-box svg,
+.reading-creature-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.reading-book-text {
+  font-size: 34px;
+}
+
+/* Dark theme for the new game parts. */
+html[data-theme='dark'] .reading-parcel-label,
+html[data-theme='dark'] .reading-creature-name {
+  background: #3a3322;
+  border-color: #8c7a45;
+}
+html[data-theme='dark'] .vocabulary-shadows {
+  background: #2f2a1f;
+}
+html[data-theme='dark'] .vocabulary-shadow {
+  background: #3a3426;
+  border-color: #8c7a45;
+}
+html[data-theme='dark'] .vocabulary-shadow.filled {
+  background: #1f3a2c;
+  border-color: #4f8a64;
+}
+html[data-theme='dark'] .wq-quilt-strip {
+  background: #3a3322;
+  border-color: #8c7a45;
+}
+/* Free play tool pictures never get wider than their button. */
+body.ds-playing #app .pr-tool svg {
+  max-width: 100%;
 }

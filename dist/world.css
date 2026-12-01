@@ -755,3 +755,37 @@
     font-size: 14px;
   }
 }
+
+/* Story director: choose what happens next to move the story on. */
+.world-next-label {
+  margin: 12px 0 6px;
+  font-weight: 700;
+  text-align: center;
+}
+.world-next-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 620px;
+  margin: 0 auto;
+}
+.world-next-options .world-picture svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.world-step-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+.world-step-dots span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ds-line, #dde4d6);
+}
+.world-step-dots .done {
+  background: var(--ds-success, #2f6b4f);
+}

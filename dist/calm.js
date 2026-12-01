@@ -128,6 +128,7 @@ function calmOpen(index) {
     routine: [null, null, null],
     message: '',
     spotted: [],
+    hint: false,
     complete: false
   };
   calmRender();
@@ -176,25 +177,50 @@ function calmPicture(p) {
     return `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="${p.calmLeaf === 0 ? 'M60 15Q110 48 60 106Q10 48 60 15Z' : 'M60 12L72 36L100 32L89 57L108 73L77 80L60 107L43 80L12 73L31 57L20 32L48 36Z'}" fill="${p.color}" stroke="#355447" stroke-width="3"/><path d="M60 31V105" stroke="#355447" stroke-width="2"/></svg>`;
   return pictureIcon(p);
 }
-// "Here Around Me" (I-spy) and "A Slow Little Look" (close-up details) use the child's choice:
-// the chosen object must be found in a room picture, or matched from magnified details, until a clear finish.
-const calmSeeTopics = { notice: ['apple', 'butterfly', 'spoon'], ground: ['flower', 'book', 'cup'] };
-// The room's layout changes on every visit (the same six things, in a new order).
-const calmSeeRoomItems = ['lamp', 'flower', 'teddy', 'cup', 'clock', 'book'];
-let calmSeeRoom = [...calmSeeRoomItems];
+// "A Slow Little Look" (close-up details) uses the child's choice of picture. "Here Around Me" is
+// a real I-spy game: the app spies one thing at a time (first by name, then by what it is for), the
+// child finds it in an illustrated room and it goes into the basket. Three finds fill the basket.
+const calmSeeTopics = { notice: ['apple', 'butterfly', 'spoon'] };
+// Room places, in scene units (600 × 380): centre x, the surface y the object rests on, and size.
+// Pictures keep a little empty space below the object, so each box hangs 10 units below its surface.
+const calmSeeSpots = [
+  { x: 300, y: 112, w: 86, where: 'on the wall' },
+  { x: 86, y: 128, w: 81, where: 'on the top shelf' },
+  { x: 160, y: 128, w: 81, where: 'on the top shelf' },
+  { x: 470, y: 166, w: 75, where: 'on the window sill' },
+  { x: 272, y: 252, w: 81, where: 'on the table' },
+  { x: 348, y: 252, w: 81, where: 'on the table' },
+  { x: 176, y: 344, w: 96, where: 'on the rug' },
+  { x: 432, y: 344, w: 96, where: 'on the rug' }
+];
+// Three tidy rooms; each object only goes where it would really be.
+const calmSeeLayouts = [
+  ['clock', 'book', 'cup', 'flower', 'lamp', 'apple', 'teddy', 'ball'],
+  ['clock', 'teddy', 'lamp', 'flower', 'cup', 'apple', 'ball', 'book'],
+  ['clock', 'cup', 'book', 'apple', 'flower', 'lamp', 'ball', 'teddy']
+];
+const calmSeeClues = {
+  clock: 'tells us the time',
+  lamp: 'gives us light',
+  flower: 'grows in a pot',
+  teddy: 'is soft to hug',
+  cup: 'we can drink from',
+  book: 'we can read',
+  ball: 'we can roll and throw',
+  apple: 'we can eat'
+};
+const calmSeeTargetSets = [
+  ['cup', 'book', 'teddy'],
+  ['ball', 'lamp', 'apple'],
+  ['flower', 'clock', 'cup'],
+  ['book', 'apple', 'ball']
+];
+let calmSeeRoom = [...calmSeeLayouts[0]],
+  calmSeeTargets = [...calmSeeTargetSets[0]];
 function calmSeeShuffleRoom(seed) {
-  const room = [...calmSeeRoomItems];
-  if (!seed) {
-    calmSeeRoom = room; // the first visit keeps the familiar layout
-    return;
-  }
-  let x = (seed % 2147483647) + 1;
-  for (let i = room.length - 1; i > 0; i--) {
-    x = (x * 16807) % 2147483647;
-    const j = x % (i + 1);
-    [room[i], room[j]] = [room[j], room[i]];
-  }
-  calmSeeRoom = room;
+  const n = Math.max(0, seed || 0);
+  calmSeeRoom = [...calmSeeLayouts[n % calmSeeLayouts.length]];
+  calmSeeTargets = [...calmSeeTargetSets[n % calmSeeTargetSets.length]];
 }
 const calmSeeDetails = {
   apple: [
@@ -218,42 +244,39 @@ const calmSeeName = id => calmSeeNames[id] || id;
 function calmSeeCrop(id, r) {
   return pictureIcon(id).replace(/viewBox="[^"]*"/, `viewBox="${r[0]} ${r[1]} ${r[2]} ${r[3]}"`);
 }
-function calmSeeNextOpen(s) {
-  const t = calmSeeTopics.ground;
-  const i = t.findIndex(id => !s.spotted.includes(id));
-  return i < 0 ? 0 : i;
+function calmSeeWant(s) {
+  return calmSeeTargets[s.spotted.length] || null;
+}
+function calmSeeSpyText(s) {
+  const want = calmSeeWant(s);
+  if (!want) return '';
+  return s.spotted.length === 0
+    ? `I spy… a ${calmSeeName(want)}!`
+    : `I spy something that ${calmSeeClues[want]}.`;
 }
 function calmSeeChoose(s, mode, i) {
   if (s.complete) return;
   const id = calmSeeTopics[mode][i];
-  if (mode === 'ground') {
-    if (s.spotted.includes(id)) return;
-    s.selected = i;
-    s.message = `Let’s spy the ${calmSeeName(id)}. Where is it in our room?`;
-  } else {
-    if (s.selected !== i) {
-      s.spotted = [];
-    }
-    s.selected = i;
-    s.message = `Let’s look closely at the ${id}.`;
-  }
+  if (s.selected !== i) s.spotted = [];
+  s.selected = i;
+  s.message = `Let’s look closely at the ${id}.`;
 }
 function calmSeeSpot(s, i) {
-  if (s.selected === null || s.complete) return;
-  const want = calmSeeTopics.ground[s.selected],
+  if (s.complete) return;
+  const want = calmSeeWant(s),
     got = calmSeeRoom[i];
-  if (s.spotted.includes(got)) return;
+  if (!want || !got || s.spotted.includes(got)) return;
   if (got !== want) {
-    s.message = `That is the ${calmSeeName(got)}. Where is the ${calmSeeName(want)}?`;
+    s.message = `Not that one: the ${calmSeeName(got)} ${calmSeeClues[got]}. Try another!`;
     return;
   }
   s.spotted.push(want);
-  s.selected = null;
+  s.hint = false;
   s.step++;
-  s.complete = s.spotted.length === calmSeeTopics.ground.length;
+  s.complete = s.spotted.length === calmSeeTargets.length;
   s.message = s.complete
-    ? 'Our noticing basket is full! Now spy a real flower, book or cup near you.'
-    : `You spied the ${calmSeeName(want)}! It is in our basket. What shall we spy next?`;
+    ? 'Our basket is full! Now look around you. Can you spy something real you can read, hug or drink from?'
+    : `Yes! You spied the ${calmSeeName(want)}. It is in our basket.`;
 }
 function calmSeeOptions(s) {
   const r = s.spotted.length,
@@ -280,6 +303,9 @@ function calmSeeDetail(s, i) {
   if (s.complete)
     s.message = `We noticed three details on the ${chosen}. Can you find one more together on a real ${chosen}?`;
 }
+function calmSeeRoomArt() {
+  return `<svg class="calm-see-room-art" viewBox="0 0 600 380" aria-hidden="true"><rect width="600" height="380" rx="22" fill="#f6eedd"/><rect y="262" width="600" height="118" fill="#e3caa1"/><path d="M0 262H600" stroke="#cdb185" stroke-width="4"/><ellipse cx="304" cy="346" rx="236" ry="26" fill="#a9c4a3"/><ellipse cx="304" cy="346" rx="206" ry="18" fill="none" stroke="#c7dabf" stroke-width="4" stroke-dasharray="10 8"/><rect x="402" y="44" width="136" height="112" rx="8" fill="#cfe6ef" stroke="#a88a63" stroke-width="6"/><path d="M470 44V156M402 100H538" stroke="#a88a63" stroke-width="5"/><rect x="392" y="156" width="156" height="12" rx="4" fill="#b88d5e"/><rect x="40" y="128" width="168" height="12" rx="4" fill="#a97f52"/><rect x="40" y="208" width="168" height="12" rx="4" fill="#a97f52"/><path d="M48 128V262M200 128V262" stroke="#8f6a43" stroke-width="8"/><rect x="58" y="176" width="16" height="32" rx="2" fill="#7fa3c4"/><rect x="77" y="170" width="16" height="38" rx="2" fill="#d98f73"/><rect x="96" y="180" width="14" height="28" rx="2" fill="#9dbf8d"/><rect x="226" y="252" width="176" height="14" rx="5" fill="#b8865a"/><path d="M240 266V326M388 266V326" stroke="#94693f" stroke-width="10" stroke-linecap="round"/><circle cx="300" cy="40" r="4" fill="#8f6a43"/></svg>`;
+}
 function calmSeeGame(s, mode) {
   const topics = calmSeeTopics[mode];
   const chooser = label =>
@@ -290,26 +316,29 @@ function calmSeeGame(s, mode) {
       })
       .join('')}</div>`;
   if (mode === 'ground') {
-    const want = s.selected === null ? null : topics[s.selected];
-    const room = `<div class="calm-see-room" role="group" aria-label="Our room">${calmSeeRoom
+    const want = s.complete ? null : calmSeeWant(s),
+      showPicture = want && (s.spotted.length === 0 || s.hint);
+    const spy = s.complete
+      ? `<div class="calm-spy-card calm-spy-done"><span class="calm-spy-glass" aria-hidden="true">✓</span><b>Our basket is full!</b></div>`
+      : `<div class="calm-spy-card"><span class="calm-spy-glass" aria-hidden="true">🔍</span><b>${calmSeeSpyText(s)}</b>${showPicture ? `<span class="calm-spy-picture" aria-hidden="true">${pictureIcon(want)}</span>` : `<button class="secondary calm-spy-hint" id="calmSpyHint" type="button">Show me a picture</button>`}</div>`;
+    const things = calmSeeRoom
       .map((id, i) => {
-        const gone = s.spotted.includes(id);
+        const p = calmSeeSpots[i],
+          gone = s.spotted.includes(id),
+          style = `left:${(p.x / 600) * 100}%;top:${((p.y - p.w + 10) / 380) * 100}%;width:${(p.w / 600) * 100}%;height:${(p.w / 380) * 100}%`;
         return gone
-          ? `<span class="calm-see-gap" role="img" aria-label="Empty place: the ${calmSeeName(id)} is in the basket"></span>`
-          : `<button class="calm-see-thing" data-calm-spot="${i}" aria-label="${senEscape(calmSeeName(id))}" ${want === null || s.complete ? 'disabled' : ''}>${pictureIcon(id)}</button>`;
+          ? `<span class="calm-see-gap" style="${style}" role="img" aria-label="Empty place: the ${calmSeeName(id)} is in the basket"></span>`
+          : `<button class="calm-see-thing calm-see-${id}" style="${style}" data-calm-spot="${i}" aria-label="${senEscape(calmSeeName(id))}, ${p.where}" ${s.complete ? 'disabled' : ''}>${pictureIcon(id)}</button>`;
       })
-      .join('')}</div>`;
+      .join('');
+    const room = `<div class="calm-see-room" role="group" aria-label="Our room">${calmSeeRoomArt()}${things}</div>`;
     const basket = `<div class="calm-see-basket" role="group" aria-label="Noticing basket: ${s.spotted.length} of 3">${pictureIcon('basket')}<div class="calm-see-slots">${[0, 1, 2].map(i => (s.spotted[i] ? `<span class="filled">${pictureIcon(s.spotted[i])}</span>` : '<span></span>')).join('')}</div></div>`;
     const prompt = s.complete
       ? 'Our basket is full!'
-      : want
-        ? `Find the ${calmSeeName(want)} in our room.`
-        : s.spotted.length
-          ? 'What shall we spy next? Choose a picture.'
-          : 'What shall we spy? Choose a picture, then find it in our room.';
+      : 'I spy with my little eye… Find it in our room, then put it in the basket.';
     return {
       prompt,
-      html: `<div class="calm-see"><div class="calm-see-side"><p class="calm-see-label">${s.spotted.length ? 'Spy next' : 'I spy…'}</p>${chooser('Things to spy')}${basket}</div>${room}</div>`
+      html: `<div class="calm-see calm-see-spy">${spy}${room}${basket}</div>`
     };
   }
   const chosen = s.selected === null ? null : topics[s.selected];
@@ -466,6 +495,10 @@ function calmRender(focus) {
         calmRender('open:' + s.selected);
       })
   );
+  bind('calmSpyHint', () => {
+    s.hint = true;
+    calmRender('calmSpyHint');
+  });
   bind('calmWatchBreath', () => {
     s.watch = !s.watch;
     s.breath = false;
@@ -498,12 +531,13 @@ function calmRender(focus) {
   document.querySelectorAll('[data-calm-spot]').forEach(
     b =>
       (b.onclick = () => {
+        const before = s.spotted.length;
         calmSeeSpot(s, +b.dataset.calmSpot);
         calmRender(
           s.complete
             ? 'calmFinish'
-            : s.selected === null
-              ? 'open:' + calmSeeNextOpen(s)
+            : s.spotted.length > before
+              ? 'spot:' + calmSeeRoom.findIndex(id => !s.spotted.includes(id))
               : 'spot:' + b.dataset.calmSpot
         );
       })

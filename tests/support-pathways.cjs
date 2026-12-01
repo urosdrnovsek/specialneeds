@@ -103,7 +103,10 @@ const root = path.resolve(__dirname, '..');
           const n = task.answer[0];
           for (let x = 0; x < n; x++) await page.locator('#senAdd').click();
         } else if (task.mode === 'book') {
-          for (let n = 1; n < task.pages.length; n++) await page.locator('#senPageNext').click();
+          for (let n = 1; n < task.pages.length; n++) {
+            const at = await page.evaluate(() => senState.page);
+            await page.locator(`[data-sen-next="${at % 2 ? 1 : 0}"]`).click();
+          }
         } else if (task.mode === 'compose') {
           for (let n = 0; n < 3; n++) await page.locator(`[data-compose="${n}:0"]`).click();
         } else if (task.mode === 'order') {

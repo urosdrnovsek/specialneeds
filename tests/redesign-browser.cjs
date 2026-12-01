@@ -92,7 +92,7 @@ const types = {
     await context.close();
   }
 
-  // "Here Around Me": the chosen object must be found in the room; three finds fill the basket.
+  // "Here Around Me": I spy by name, then by use; each find goes into the basket; three fill it.
   {
     const { context, page, errors } = await open(
       { width: 390, height: 844 },
@@ -104,42 +104,33 @@ const types = {
       QuickPlay.pause();
       skillLaunch('comfort', 1);
     });
-    await page.waitForSelector('.calm-see');
-    assert.equal(
-      await page.locator('[data-calm-spot]:not([disabled])').count(),
-      0,
-      'room waits for a choice'
-    );
-    await page.locator('[data-calm-open="1"]').tap();
-    assert.equal(await page.locator('[data-calm-open="1"]').getAttribute('aria-pressed'), 'true');
-    await page.locator('[data-calm-spot="0"]').tap();
-    assert.match(await page.locator('.calm-play .feedback').innerText(), /That is the lamp/);
+    await page.waitForSelector('.calm-see-spy');
+    // The game spies one thing at a time: first by name, then by what it is for.
+    const want = () => page.evaluate(() => calmSeeRoom.indexOf(calmSeeWant(calmState)));
+    assert.match(await page.locator('.calm-spy-card').innerText(), /I spy… a /);
+    const first = await want(),
+      wrong = first === 1 ? 2 : 1;
+    await page.locator(`[data-calm-spot="${wrong}"]`).tap();
+    assert.match(await page.locator('.calm-play .feedback').innerText(), /Not that one/);
     assert.deepEqual(await page.evaluate(() => calmState.spotted), []);
-    await page.locator('[data-calm-spot="5"]').tap();
-    assert.deepEqual(await page.evaluate(() => calmState.spotted), ['book']);
+    await page.locator(`[data-calm-spot="${first}"]`).tap();
+    assert.equal(await page.evaluate(() => calmState.spotted.length), 1);
     assert.equal(await page.locator('.calm-see-gap').count(), 1, 'found object leaves the room');
     assert.equal(await page.locator('.calm-see-slots .filled').count(), 1, 'and goes into the basket');
-    assert.equal(
-      await page.locator('[data-calm-open="1"]').isDisabled(),
-      true,
-      'found objects cannot be chosen again'
-    );
-    await page.locator('[data-calm-open="0"]').tap();
-    const src = await page.locator('[data-calm-spot="1"]').boundingBox(),
+    assert.match(await page.locator('.calm-spy-card').innerText(), /I spy something that/);
+    assert.equal(await page.locator('.calm-spy-picture').count(), 0, 'clue rounds hide the picture');
+    await page.locator('#calmSpyHint').tap();
+    assert.equal(await page.locator('.calm-spy-picture').count(), 1, 'a picture hint is available');
+    const second = await want();
+    const src = await page.locator(`[data-calm-spot="${second}"]`).boundingBox(),
       dst = await page.locator('.calm-see-basket').boundingBox();
     await page.mouse.move(src.x + src.width / 2, src.y + src.height / 2);
     await page.mouse.down();
     await page.mouse.move(src.x + src.width / 2 + 20, src.y + src.height / 2 + 20, { steps: 4 });
     await page.mouse.move(dst.x + dst.width / 2, dst.y + dst.height / 2, { steps: 8 });
     await page.mouse.up();
-    assert.deepEqual(
-      await page.evaluate(() => calmState.spotted),
-      ['book', 'flower'],
-      'drag into the basket works'
-    );
-    await page.locator('[data-calm-open="2"]').tap();
-    await page.keyboard.press('Tab');
-    await page.locator('[data-calm-spot="3"]').focus();
+    assert.equal(await page.evaluate(() => calmState.spotted.length), 2, 'drag into the basket works');
+    await page.locator(`[data-calm-spot="${await want()}"]`).focus();
     await page.keyboard.press('Enter');
     assert.equal(await page.evaluate(() => calmState.complete), true, 'keyboard completes the basket');
     assert.match(await page.locator('.calm-play .play-invitation').innerText(), /basket is full/);

@@ -828,3 +828,57 @@
     line-height: 1.6;
   }
 }
+
+/* Meet the words: picture shadows fill in colour when the matching picture is placed. */
+.vocabulary-shadows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 150px));
+  justify-content: center;
+  gap: 12px;
+  margin: 10px auto 18px;
+  padding: 14px;
+  border-radius: 18px;
+  background: #f3ead6;
+}
+.vocabulary-shadow {
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  aspect-ratio: 1;
+  padding: 10px;
+  border-radius: 14px;
+  border: 2px dashed #c9ad7f;
+  background: #fbf6ea;
+}
+.vocabulary-shadow img,
+.vocabulary-shadow svg {
+  width: 100%;
+  height: 100%;
+  max-height: 100px;
+  object-fit: contain;
+  filter: brightness(0) opacity(0.2);
+}
+.vocabulary-shadow.filled {
+  border-style: solid;
+  border-color: #8fbf9a;
+  background: #eef7ef;
+}
+.vocabulary-shadow.filled img,
+.vocabulary-shadow.filled svg {
+  filter: none;
+  animation: vocab-fill 0.4s ease;
+}
+.vocabulary-shadow span {
+  font-weight: 700;
+}
+@keyframes vocab-fill {
+  from {
+    transform: scale(0.7);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vocabulary-shadow.filled img,
+  .vocabulary-shadow.filled svg {
+    animation: none;
+  }
+}
