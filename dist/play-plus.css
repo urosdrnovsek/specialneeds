@@ -1527,17 +1527,13 @@ html[data-theme='dark']
     transform: translate(-50%, -110%);
   }
 }
+/* A gentle orange ring pulse: it does not move the picture, so taps and layout stay steady. */
 .ds-wiggle {
-  animation: ds-wiggle 0.6s ease;
+  animation: ds-wiggle 0.7s ease 2;
 }
 @keyframes ds-wiggle {
-  20%,
-  60% {
-    transform: translateX(-7px) rotate(-2deg);
-  }
-  40%,
-  80% {
-    transform: translateX(7px) rotate(2deg);
+  50% {
+    box-shadow: 0 0 0 6px rgb(226 151 64 / 0.55);
   }
 }
 html[data-motion='reduce'] .ds-bubble,

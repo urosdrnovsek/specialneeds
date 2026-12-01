@@ -155,7 +155,7 @@ const PlayPlus = (() => {
       target.classList.remove('ds-wiggle');
       void target.offsetWidth;
       target.classList.add('ds-wiggle');
-      setTimeout(() => target.classList.remove('ds-wiggle'), 700);
+      target.addEventListener('animationend', () => target.classList.remove('ds-wiggle'), { once: true });
     }
   }
   function findByKey(key) {
