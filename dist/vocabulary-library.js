@@ -67,7 +67,7 @@ function vocabularyLibrary(options = {}) {
   let ids = f.saved
     ? [...vocabularySaved]
     : category
-      ? vocabularyCategoryIds(category.id)
+      ? vocabularyCategoryIds(category.id, true)
       : vocabularyData.objects.map(o => o.id);
   if (query)
     ids = ids.filter(id => {
@@ -502,7 +502,7 @@ makeAdultTask = function (key, index, round, seed = 0) {
         ['041', '042', '043', '044', '045', '046', '047', '048', '049', '050'],
         ['009', '061', '086', '090']
       ],
-      ids = [...new Set(groups[index].flatMap(vocabularyCategoryIds))],
+      ids = [...new Set(groups[index].flatMap(c => vocabularyCategoryIds(c)))],
       target = ids[(seed * 3 + round) % ids.length],
       others = shuffle(ids.filter(id => id !== target)).slice(0, 2);
     task.options = shuffle([

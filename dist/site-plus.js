@@ -554,12 +554,28 @@ const SitePlus = (() => {
   }
   // Games avoid pictures an adult marked "not recognised", as long as at least four pictures remain.
   if (typeof vocabularyCategoryIds === 'function') {
+    // Pictures that are hard to recognise at a glance (or rare words for young children) are left out of
+    // games by default. The Picture check can bring any of them back by marking it "Recognised".
+    const HARD = new Set([
+      'mitt',
+      'tongs',
+      'sole',
+      'game-mat',
+      'floor-puzzle',
+      'sieve',
+      'duster-brush',
+      'pliers',
+      'biscuit',
+      'dustpan',
+      'grater'
+    ]);
     const baseIds = vocabularyCategoryIds;
     vocabularyCategoryIds = function (category, all) {
       const ids = baseIds(category);
       if (all) return ids;
-      const skip = flagged();
-      if (!skip.size) return ids;
+      const map = read(CHECK) || {},
+        skip = flagged();
+      for (const id of HARD) if (map[id] !== false) skip.add(id);
       const kept = ids.filter(id => !skip.has(id));
       return kept.length >= 4 ? kept : ids;
     };

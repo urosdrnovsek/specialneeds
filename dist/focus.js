@@ -115,18 +115,44 @@ function focusMakeTask(index, round, seed = 0) {
     t.answer = ['yes'];
   };
   if (d.mode === 'select') {
-    const bank =
-      d.theme === 'cup'
-        ? wordPictureBank.kitchen
-        : d.theme === 'toys'
-          ? wordPictureBank.toys
-          : d.theme === 'helpers'
-            ? wordPictureBank.helpers
-            : wordPictureBank.clothing;
-    const id = bank[n % bank.length];
-    t.reference = [id];
-    options(id, [bank[(n + 1) % bank.length], bank[(n + 3) % bank.length]]);
-    t.instruction = 'Look at our model. Choose its matching picture, then check.';
+    // Teddy asks for help with a reason; the child chooses what fits. A picture clue is optional help.
+    const requests = {
+      cup: [
+        ['cup', 'Teddy is thirsty. What can he drink from?'],
+        ['spoon', 'Teddy wants to stir his soup. What can he use?'],
+        ['plate', 'Teddy has a sandwich. What can he put it on?'],
+        ['pan', 'Teddy wants to cook an egg. What does he need?'],
+        ['kettle', 'Teddy wants hot water for tea. What can he use?']
+      ],
+      toys: [
+        ['ball', 'Teddy wants to play catch. What can he throw?'],
+        ['blocks', 'Teddy wants to build a tower. What does he need?'],
+        ['drum', 'Teddy wants to make music. What can he play?'],
+        ['car', 'Teddy wants a toy with wheels. Which one?'],
+        ['puzzle', 'Teddy wants to fit pieces together. Which toy?']
+      ],
+      helpers: [
+        ['brush', 'Teddy’s boots are muddy. What can clean them?'],
+        ['comb', 'Teddy’s fur is messy. What can tidy it?'],
+        ['toothbrush', 'Time to clean teeth. What does Teddy need?'],
+        ['scissors', 'Teddy wants to cut paper. What can he use?'],
+        ['pencil', 'Teddy wants to draw a picture. What can he use?']
+      ],
+      clothing: [
+        ['coat', 'It is cold and windy. What keeps Teddy warm?'],
+        ['hat', 'The sun is hot on Teddy’s head. What can help?'],
+        ['gloves', 'Teddy’s hands are cold. What can he wear?'],
+        ['scarf', 'Teddy’s neck is cold. What can he wear?'],
+        ['shoe', 'Teddy wants to walk outside. What goes on his feet?']
+      ]
+    }[['cup', 'toys', 'helpers'].includes(d.theme) ? d.theme : 'clothing'];
+    const [id, ask] = requests[n % requests.length],
+      others = requests.map(r => r[0]).filter(x => x !== id);
+    t.clue = id;
+    t.request = ask;
+    options(id, [others[n % others.length], others[(n + 2) % others.length]]);
+    t.instruction = 'Teddy needs a little help. Choose the thing that fits, then check.';
+    t.success = `Yes! The ${nameOf(id)} helps Teddy.`;
   }
   if (['shape', 'two', 'switch'].includes(d.mode)) {
     const leaf = (shape, color) => ({ calmLeaf: shape, color }),
@@ -170,6 +196,11 @@ function focusMakeTask(index, round, seed = 0) {
         : d.theme === 'food'
           ? ['apple', 'bread', 'cheese']
           : ['cup', 'spoon', 'apple'];
+    const goals = {
+      rain: 'It is raining and we are going outside. Choose what keeps us dry.',
+      food: 'We are making a lunch box. Choose the food.',
+      picnic: 'We are going on a picnic. Choose what we need to eat and drink.'
+    };
     const targets = ids.slice(0, round === 2 ? 3 : 2);
     t.reference = targets;
     if (d.mode === 'missing') {
@@ -181,19 +212,28 @@ function focusMakeTask(index, round, seed = 0) {
     } else {
       t.options = shuffle([
         ...targets.map((picture, i) => ({ id: 'target' + i, picture })),
-        { id: 'extra', picture: d.theme === 'rain' ? 'ball' : 'hat' }
+        { id: 'extra', picture: d.theme === 'rain' ? 'ball' : 'hat' },
+        { id: 'extra2', picture: d.theme === 'rain' ? 'book' : 'key' }
       ]);
       t.answer = targets.map((_, i) => 'target' + i);
-      t.instruction =
-        'Use the picture plan. Choose each planned item, then check. You can change your choices.';
+      // The goal says what to choose; the picture list stays covered until the child peeks.
+      t.peekable = true;
+      t.instruction = `${goals[d.theme] || goals.picnic} ${targets.length === 3 ? 'We need three things.' : 'We need two things.'}`;
+      t.success = d.theme === 'rain' ? 'Ready! We will stay dry.' : 'All packed! Time to eat.';
     }
   }
   if (d.mode === 'route') {
-    const ids = d.theme === 'return' ? ['book', 'cup', 'flower'] : ['seed', 'wateringcan', 'sprout'];
+    // A routine with a natural order; the pictures are mixed up and the plan is an optional peek.
+    const ids = d.theme === 'return' ? ['toothbrush', 'book', 'bed'] : ['seed', 'wateringcan', 'sprout'];
     t.reference = ids;
-    t.options = ids.map((picture, i) => ({ id: String(i), picture }));
+    t.peekable = true;
+    t.options = shuffle(ids.map((picture, i) => ({ id: String(i), picture })));
     t.answer = ids.map((_, i) => String(i));
-    t.instruction = 'Follow the highlighted next picture, one step at a time. A break keeps your place.';
+    t.instruction =
+      d.theme === 'return'
+        ? 'Getting ready for bed: what do we do first, next and last? Tap the pictures in order.'
+        : 'Growing a flower: what happens first, next and last? Tap the pictures in order.';
+    t.success = d.theme === 'return' ? 'Teeth, story, then sleep. Good night!' : 'Seed, water, and it grows!';
   }
   if (d.mode === 'order') {
     const ids =
@@ -212,8 +252,10 @@ function focusMakeTask(index, round, seed = 0) {
       { id: 'extra', picture: 'key' }
     ]);
     t.answer = ids.map((_, i) => String(i));
-    t.instruction =
-      'Follow this picture plan from left to right. Choose the pictures in that order, then check.';
+    // Look, remember, do: the plan hides when the child starts; a peek is always available.
+    t.memory = true;
+    t.instruction = `Look at the plan and remember it. When you start, it hides. Choose the ${ids.length} pictures in the same order.`;
+    t.success = 'You remembered the plan!';
   }
   if (d.mode === 'classify') {
     const target = ['apple', 'carrot', 'ball'][(seed + round) % 3];
@@ -276,6 +318,8 @@ function focusPlay() {
     help: false,
     paused: false,
     plan: [null, null, null],
+    started: false,
+    peek: false,
     message: ''
   });
   focusRender();
@@ -308,9 +352,15 @@ function focusRender(focus) {
     document.querySelector('#focusResume').focus();
     return;
   }
-  let body = t.reference.length
-    ? `<div class="focus-goal"><span class="micro">${t.mode === 'classify' ? 'Our food rule' : 'Our picture plan / model'}</span><div class="focus-strip">${t.reference.map((p, i) => `<div class="story-frame">${focusPicture(p)}${['order', 'route'].includes(t.mode) ? `<small>${i + 1}</small>` : ''}</div>`).join('')}</div></div>`
+  // The plan can be covered: packing lists and routines until the child peeks, memory plans once started.
+  const coverable = t.peekable || (t.memory && s.started),
+    covered = coverable && !s.peek && !s.done && !s.help,
+    planName = ['collect', 'checklist'].includes(t.mode) ? 'list' : 'plan';
+  let body = t.clue
+    ? `<div class="focus-request"><span class="focus-teddy" aria-hidden="true">${pictureIcon('bear')}</span><p class="focus-bubble">${senEscape(t.request)}</p>${s.peek || s.help || s.done ? `<span class="focus-clue" aria-label="Picture clue: ${senEscape(nameOf(t.clue))}">${focusPicture(t.clue)}</span>` : '<button class="secondary" id="focusPeek">Show a picture clue</button>'}</div>`
     : '';
+  if (t.reference.length)
+    body += `<div class="focus-goal ${covered ? 'focus-covered' : ''}"><span class="micro">${t.mode === 'classify' ? 'Our food rule' : `Our picture ${planName}`}</span><div class="focus-strip">${t.reference.map((p, i) => `<div class="story-frame">${covered ? '<span class="focus-card-back" aria-hidden="true">?</span>' : focusPicture(p)}${['order', 'route'].includes(t.mode) ? `<small>${i + 1}</small>` : ''}</div>`).join('')}</div>${coverable && !s.done ? `<button class="secondary focus-peek" id="focusPeek">${covered ? `Peek at our ${planName}` : 'Hide it again'}</button>` : ''}</div>`;
   if (t.inventory.length)
     body += `<div class="focus-inventory"><span class="micro">${t.mode === 'classify' ? 'Our new item' : 'Already packed'}</span><div class="focus-strip">${t.inventory.map(p => `<div class="story-frame">${focusPicture(p)}</div>`).join('')}</div></div>`;
   // One-tap choice: the pressed picture itself shows the choice (no separate 'Your choice' box).
@@ -321,10 +371,10 @@ function focusRender(focus) {
     body += `<div class="learning-options focus-options">${focusVisibleOptions(s)
       .map(
         o =>
-          `<button class="learning-option ${s.selected.includes(o.id) ? 'selected' : ''} ${s.help && t.answer.includes(o.id) ? 'hinted' : ''} ${t.mode === 'route' && t.answer[s.selected.length] === o.id ? 'hinted' : ''}" data-focus-choice="${o.id}" aria-pressed="${s.selected.includes(o.id)}" aria-label="${senEscape(o.label || 'Picture: ' + (typeof o.picture === 'string' ? nameOf(o.picture) : o.picture.calmLeaf !== undefined ? 'leaf' : senDescription(o.picture)))}" ${s.done || (t.mode === 'order' && s.selected.includes(o.id)) || (t.mode === 'route' && t.answer[s.selected.length] !== o.id) ? 'disabled' : ''}>${focusPicture(o.picture)}${o.label ? `<small>${o.label}</small>` : ''}</button>`
+          `<button class="learning-option ${s.selected.includes(o.id) ? 'selected' : ''} ${s.help && t.answer.includes(o.id) ? 'hinted' : ''}" data-focus-choice="${o.id}" aria-pressed="${s.selected.includes(o.id)}" aria-label="${senEscape(o.label || 'Picture: ' + (typeof o.picture === 'string' ? nameOf(o.picture) : o.picture.calmLeaf !== undefined ? 'leaf' : senDescription(o.picture)))}" ${s.done || (['order', 'route'].includes(t.mode) && s.selected.includes(o.id)) ? 'disabled' : ''}>${focusPicture(o.picture)}${o.label ? `<small>${o.label}</small>` : ''}</button>`
       )
       .join('')}</div>`;
-  if (t.mode === 'order')
+  if (t.mode === 'order' || t.mode === 'route')
     body += `<div class="focus-strip focus-chosen" aria-label="Your chosen order">${t.answer.map((_, i) => `<div class="story-frame">${s.selected[i] !== undefined ? focusPicture(t.options.find(o => o.id === s.selected[i]).picture) : `<span>${i + 1}</span>`}</div>`).join('')}</div>`;
   const ready =
     t.mode === 'route'
@@ -348,12 +398,13 @@ function focusRender(focus) {
     b =>
       (b.onclick = () => {
         const id = b.dataset.focusChoice;
+        if (t.memory) s.started = true;
         if (t.mode === 'order' || t.mode === 'route') s.selected.push(id);
         else if (t.mode === 'collect' || t.mode === 'checklist')
           s.selected = s.selected.includes(id) ? s.selected.filter(x => x !== id) : [...s.selected, id];
         else s.selected = [id];
         s.message = t.mode === 'open' ? t.response[+id] : '';
-        focusRender(t.mode === 'route' ? 'choice:' + t.answer[s.selected.length] : 'choice:' + id);
+        focusRender('choice:' + id);
       })
   );
   document.querySelectorAll('[data-focus-plan]').forEach(
@@ -364,6 +415,10 @@ function focusRender(focus) {
         focusRender('plan:' + b.dataset.focusPlan);
       })
   );
+  bind('focusPeek', () => {
+    s.peek = !s.peek;
+    focusRender('focusPeek');
+  });
   bind('focusFewer', () => {
     s.fewer = !s.fewer;
     s.selected = [];
@@ -375,7 +430,9 @@ function focusRender(focus) {
     s.message =
       t.mode === 'open' || t.mode === 'plan'
         ? 'Explore the choices with your grown-up. Every preference is welcome.'
-        : 'Here is a helping hand. Compare the highlighted choices with the picture plan.';
+        : t.clue
+          ? 'Here is a helping hand: the picture clue, and the choice that fits is highlighted.'
+          : 'Here is a helping hand. Compare the highlighted choices with the picture plan.';
     focusRender('focusHelp');
     document.querySelector('#focusTip').open = true;
   });
@@ -395,10 +452,14 @@ function focusRender(focus) {
       s.done = true;
       s.message = ['open', 'plan'].includes(t.mode)
         ? 'A useful choice to share with your grown-up.'
-        : 'You checked with our plan. Another step or a pause?';
+        : `${t.success || 'You checked with our plan.'} Another step or a pause?`;
     } else {
-      s.message = 'Let’s compare with the plan together. You can change a choice or ask for help.';
-      if (t.mode === 'order') s.selected = [];
+      s.message = t.clue
+        ? 'Not quite. Think about what Teddy needs, then try another!'
+        : t.peekable || t.memory
+          ? `Not quite. Peek at our ${['collect', 'checklist'].includes(t.mode) ? 'list' : 'plan'} if it helps, then try again.`
+          : 'Let’s compare with the plan together. You can change a choice or ask for help.';
+      if (t.mode === 'order' || t.mode === 'route') s.selected = [];
     }
     focusRender(ok ? 'focusNext' : 'focusCheck');
   });

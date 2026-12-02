@@ -481,6 +481,36 @@ function routinePicture(index, stage, v = 0) {
       '<path d="M106 96L137 96M106 125H136" stroke="#e4c77d" stroke-width="11" opacity=".9"/>';
   if (d.id === 'sunny' && stage === 2)
     body = character(60, 59, true) + iconGroup('hat', 54, 20, 74, v) + iconGroup('basket', 139, 97, 57, v);
+  // The spill and the toy car are drawn as whole scenes: every object rests on the table or the ground.
+  if (d.id === 'spill') {
+    const table =
+      '<rect x="34" y="88" width="172" height="10" rx="4" fill="#c79a6b" stroke="#355447" stroke-width="3"/><path d="M48 98V146M192 98V146" stroke="#355447" stroke-width="7" stroke-linecap="round"/>';
+    const upright =
+      '<rect x="58" y="60" width="26" height="28" rx="4" fill="#e9dbc3" stroke="#355447" stroke-width="2.5"/><path d="M84 66Q96 68 84 80" fill="none" stroke="#355447" stroke-width="3"/>';
+    body =
+      stage === 0
+        ? table +
+          '<rect x="56" y="72" width="36" height="16" rx="4" fill="#e9dbc3" stroke="#355447" stroke-width="2.5"/><path d="M64 72Q72 61 80 72" fill="none" stroke="#355447" stroke-width="3"/><ellipse cx="92" cy="80" rx="4" ry="8" fill="#a5c9d6" stroke="#355447" stroke-width="2"/><path d="M92 87Q122 80 150 84Q182 81 206 87Q150 92 92 88Z" fill="#8fc0d4" stroke="#5f97ad" stroke-width="1.5"/><circle cx="205" cy="106" r="3.5" fill="#8fc0d4"/><circle cx="206" cy="122" r="3" fill="#8fc0d4"/><ellipse cx="206" cy="145" rx="12" ry="2.5" fill="#8fc0d4"/>'
+        : stage === 1
+          ? table +
+            upright +
+            '<path d="M150 87Q172 84 196 87Q172 90 150 88Z" fill="#8fc0d4"/><path d="M116 72L152 66L158 86L122 89Z" fill="#b9d4dc" stroke="#355447" stroke-width="2.5"/><path d="M110 58q22-12 44 0M118 50q14-7 28 0" stroke="#96aa91" stroke-width="3" fill="none" stroke-linecap="round"/>'
+          : table +
+            upright +
+            '<rect x="148" y="80" width="34" height="8" rx="3" fill="#b9d4dc" stroke="#355447" stroke-width="2"/><path d="M118 70l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM140 56l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#f0c85a"/>';
+  }
+  if (d.id === 'car') {
+    const car = front =>
+      `<path d="M66 116L80 92H136L150 108H176V128H62Z" fill="#d9905f" stroke="#355447" stroke-width="3"/><rect x="90" y="97" width="38" height="12" rx="3" fill="#dceeee" stroke="#355447" stroke-width="2"/><circle cx="88" cy="132" r="14" fill="#3f5a51"/><circle cx="88" cy="132" r="5" fill="#c9d3cc"/>${front ? '<circle cx="154" cy="132" r="14" fill="#3f5a51"/><circle cx="154" cy="132" r="5" fill="#c9d3cc"/>' : ''}`;
+    const wheel = (x, y) =>
+      `<circle cx="${x}" cy="${y}" r="14" fill="#3f5a51"/><circle cx="${x}" cy="${y}" r="5" fill="#c9d3cc"/>`;
+    body =
+      stage === 0
+        ? `<g transform="rotate(7 88 132)">${car(false)}</g>${wheel(206, 133)}<path d="M190 118l-6-6M222 118l6-6" stroke="#96aa91" stroke-width="3" stroke-linecap="round"/>`
+        : stage === 1
+          ? `${car(false)}<rect x="142" y="128" width="22" height="19" rx="3" fill="#b9a27c" stroke="#355447" stroke-width="2"/>${wheel(200, 133)}<path d="M190 118Q176 110 168 122" fill="none" stroke="#355447" stroke-width="3" stroke-dasharray="5 4"/><path d="M164 116l4 8 6-5" fill="none" stroke="#355447" stroke-width="3" stroke-linecap="round"/>`
+          : `${car(true)}<path d="M24 104H52M14 120H46M28 136H50" stroke="#96aa91" stroke-width="4" stroke-linecap="round"/>`;
+  }
   return sceneFrame(body);
 }
 function storyPicture(index, stage, v = 0) {

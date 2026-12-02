@@ -76,7 +76,8 @@ const root = path.resolve(__dirname, '..');
               throw Error('Bad SVG');
             svg++;
           }
-          if (i === 0) names.add(t.reference[0]);
+          // Game 1 is Teddy's request: its varied target is the picture clue.
+          if (i === 0) names.add(t.clue ?? t.reference[0]);
           if (i === 13) {
             const a = t.options.find(o => t.answer.includes(o.id)).picture;
             const model = t.reference[0];
@@ -88,7 +89,7 @@ const root = path.resolve(__dirname, '..');
     return { tasks, svg, namingVariety: names.size };
   });
   assert.equal(audit.tasks, 180);
-  assert.equal(audit.namingVariety, 9);
+  assert.equal(audit.namingVariety, 5);
   for (let i = 0; i < 20; i++) {
     await page.locator(`[data-focus-game="${i}"]`).click();
     await page.locator('#focusThree').click();
