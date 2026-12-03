@@ -2,7 +2,11 @@
 
 ## The new entrance (Dec 2026)
 
-Opening the app now shows **the welcome circle**: eight children holding hands around a big Play button. Each child lives with something of their own: Leo's wheelchair, Mia's talker (AAC tablet), Sam's ear defenders, Ava's glasses, Noah's hearing aids, Zara's walker, Ben's white cane and Lily's fidget spinner. Tap a friend and they wave, say hello and sing a note. When everyone has been greeted, the circle dances. Then the child presses **Play**.
+Opening the app now shows **the welcome circle**, a page about difference: *“We are all different — and we all play together.”* Eight children with different skin colours, hair and bodies stand in a ring around a big Play button. Each one lives with something of their own: Leo's wheelchair, Mia's talker (AAC tablet), Sam's ear defenders, Ava's glasses, Noah's hearing aids, Zara's walker, Ben's white cane and Lily's fidget spinner.
+
+The friends throw a beach ball to each other. Tap a friend and the ball flies to them in an arc; they catch it, wave, say hello and offer **their own short course** (two activities, then a treat; for example Leo's “Where is it?”, Mia's “Talk with me”, Sam's “Quiet and calm”). The friend comes along in the session. When everyone has been greeted, the circle dances and the ball goes all the way round. Or the child just presses **Play** for the planned session.
+
+**Voice.** The app picks the calmest natural woman's voice the device offers, and speaks a little slower and lower than the default. Grown-ups can choose another voice in Child settings, or record their own.
 
 This redesign follows [docs/redesign-blueprint.md](docs/redesign-blueprint.md):
 

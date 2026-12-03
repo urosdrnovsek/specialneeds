@@ -310,3 +310,20 @@
     height: 34px;
   }
 }
+
+/* The friend who came to play */
+.buddy {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 14px 2px 2px;
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 800;
+}
+.buddy svg {
+  width: 44px;
+}
+.buddy.cheer svg {
+  animation: hop 0.7s ease-out;
+}

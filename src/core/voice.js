@@ -39,18 +39,74 @@ export function say(text, { force = false } = {}) {
   if (!synth || typeof SpeechSynthesisUtterance !== 'function') return Promise.resolve();
   return new Promise(resolve => {
     const u = new SpeechSynthesisUtterance(String(text));
-    u.lang = 'en-GB';
-    u.rate = child.rate || 0.9;
-    u.pitch = 1.05;
+    const voice = chooseVoice();
+    if (voice) u.voice = voice;
+    u.lang = voice?.lang || 'en-GB';
+    // Slow, low and soft: calmer than the browser default.
+    u.rate = child.rate || 0.85;
+    u.pitch = 0.95;
+    u.volume = 0.9;
     u.onend = u.onerror = () => resolve();
     try {
       synth.speak(u);
     } catch {
       resolve();
     }
-    setTimeout(resolve, 6000); // never wait forever on a missing voice
+    setTimeout(resolve, 9000); // never wait forever on a missing voice
   });
 }
+
+// ---------- choosing a calm, natural woman's voice ----------
+// Browsers offer the device's own voices. The natural ("neural", "enhanced", "premium") women's voices
+// sound far less robotic than the defaults, so they are chosen first. A grown-up can pick another
+// voice in Child settings (child.voiceName).
+const WOMEN =
+  /female|woman|samantha|serena|kate|martha|libby|sonia|maisie|hazel|susan|jenny|aria|emma|ava|allison|karen|moira|tessa|fiona|victoria|zira|catherine|natasha|clara|joanna|amy|olivia|siri.*voice 2|google uk english female|google us english/i;
+const MEN =
+  /\bmale\b|daniel|alex\b|fred|arthur|oliver|rishi|george|ryan|guy|thomas|aaron|gordon|lee\b|james|david|mark|brian|eddy|reed|rocko|grandpa|ralph|albert|junior/i;
+const NATURAL = /natural|neural|enhanced|premium|online|wavenet|siri/i;
+const NOVELTY =
+  /bad news|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|organ|superstar|trinoids|whisper|zarvox|bahh|wobble/i;
+
+export function englishVoices() {
+  try {
+    return (globalThis.speechSynthesis?.getVoices() || []).filter(
+      v => /^en([-_]|$)/i.test(v.lang) && !NOVELTY.test(v.name)
+    );
+  } catch {
+    return [];
+  }
+}
+
+function score(v) {
+  let n = 0;
+  if (WOMEN.test(v.name)) n += 40;
+  if (MEN.test(v.name)) n -= 60;
+  if (NATURAL.test(v.name)) n += 30;
+  if (/^en[-_]gb/i.test(v.lang)) n += 8;
+  else if (/^en[-_](us|au|ie|ca|nz)/i.test(v.lang)) n += 4;
+  if (/google/i.test(v.name)) n += 6;
+  if (/compact|espeak/i.test(v.name)) n -= 20;
+  return n;
+}
+
+let cached = null;
+function chooseVoice(wanted = getState().child.voiceName) {
+  const voices = englishVoices();
+  if (!voices.length) return null;
+  if (wanted) {
+    const own = voices.find(v => v.name === wanted);
+    if (own) return own;
+  }
+  if (cached && voices.includes(cached)) return cached;
+  cached = [...voices].sort((a, b) => score(b) - score(a))[0];
+  return cached;
+}
+/** The voice used when the grown-up has not chosen one. */
+export const bestVoiceName = () => chooseVoice('')?.name || '';
+try {
+  globalThis.speechSynthesis?.addEventListener?.('voiceschanged', () => (cached = null));
+} catch {}
 
 export const canSpeak = () => typeof SpeechSynthesisUtterance === 'function' && !!globalThis.speechSynthesis;
 

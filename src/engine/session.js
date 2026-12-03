@@ -33,6 +33,28 @@ export function buildSession(state, seed = Date.now()) {
   };
 }
 
+/** A friend's course: their activities in order (those with something to practise), then the treat. */
+export function courseSession(state, goalIds, seed = Date.now()) {
+  const ids = goalIds.filter(id => {
+    const goal = goalById(id);
+    const entry = state.goals.find(e => e.id === id);
+    return goal && targetsFor(goal, entry, state.child).length > 0;
+  });
+  const list = ids.length ? ids : STARTER_GOALS.slice(0, 2);
+  return {
+    seed,
+    index: 0,
+    reward: null,
+    activities: list.map((id, i) => ({
+      goalId: id,
+      trials: goalById(id).trials,
+      done: 0,
+      bag: [],
+      seed: seed + i * 101
+    }))
+  };
+}
+
 /** A single-activity session, used when a grown-up tries one goal from the library. */
 export function trySession(goalId, seed = Date.now()) {
   const goal = goalById(goalId);

@@ -1,12 +1,17 @@
-// The welcome circle: eight children holding hands in a ring around a big Play button. Each child
+// The welcome circle: eight different children in a ring around a big Play button. Each child
 // lives with something of their own — a wheelchair, a talker, ear defenders, glasses, hearing aids,
 // a walker, a white cane, a fidget spinner. Tap a friend and they wave, say hello and sing a note.
-// When every friend has been greeted the whole circle dances. Then: Play.
+// They throw a ball to each other: tap a friend and the ball flies to them, they catch it, say hello
+// and offer their own short course. When every friend has been greeted the whole circle dances and the
+// ball goes all the way round. The page is about difference: we are all different, and we all play.
 import { html, raw } from '../core/html.js';
 import { getState } from '../core/store.js';
 import { say } from '../core/voice.js';
 import { sound } from '../core/sound.js';
+import { reducedMotion } from '../core/util.js';
 import { KIDS, kidSvg } from '../art/children.js';
+import { goalById } from '../data/goals.js';
+import { TEMPLATES } from '../templates/index.js';
 
 const SKY = `<svg class="sky-art" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <defs><radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6c9"/><stop offset="1" stop-color="#ffd76a"/></radialGradient></defs>
@@ -18,9 +23,108 @@ const SKY = `<svg class="sky-art" viewBox="0 0 1200 800" preserveAspectRatio="xM
   ${[90, 260, 980, 1120, 420, 760].map((x, i) => `<g class="flowerlet" transform="translate(${x} ${700 + (i % 3) * 26})"><path d="M0 0V-26" stroke="#5f9e5f" stroke-width="4"/><circle cy="-30" r="9" fill="${['#ef8fb0', '#ffd76a', '#b98ad9'][i % 3]}"/><circle cy="-30" r="3.5" fill="#fff6c9"/></g>`).join('')}
 </svg>`;
 
+/** The card a friend shows after hello: their short course, one tap away. */
+function offerCard(k) {
+  const goals = k.course.goals.map(goalById);
+  return html`<div class="offer-card">
+    <span class="offer-kid" aria-hidden="true">${raw(kidSvg(k))}</span>
+    <div class="offer-text">
+      <p class="offer-hello">${k.hello}</p>
+      <p><b>${k.name}’s course:</b> ${k.course.title}</p>
+      <ul class="offer-steps" aria-label="In ${k.name}’s course">
+        ${goals.map(
+          g =>
+            html`<li>
+              <span class="offer-icon" aria-hidden="true">${raw(TEMPLATES[g.template].icon)}</span
+              >${g.activity}
+            </li>`
+        )}
+      </ul>
+    </div>
+    <button class="big-btn go offer-go" data-act="withKid" data-arg="${k.id}">▶ Play with ${k.name}</button>
+  </div>`;
+}
+
+// A beach ball the friends throw to each other.
+const BALL = `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#2e3a3f" stroke-width="2"/><path d="M20 2A18 18 0 0 1 36 12L20 20Z" fill="#e2675b"/><path d="M36 12A18 18 0 0 1 34 31L20 20Z" fill="#ffd76a"/><path d="M34 31A18 18 0 0 1 14 37L20 20Z" fill="#4f9fd9"/><path d="M14 37A18 18 0 0 1 3 22L20 20Z" fill="#7cc4a4"/><path d="M3 22A18 18 0 0 1 9 6L20 20Z" fill="#b98ad9"/><circle cx="20" cy="20" r="18" fill="none" stroke="#2e3a3f" stroke-width="2"/><circle cx="20" cy="20" r="3.5" fill="#fff" stroke="#2e3a3f" stroke-width="1.5"/></svg>`;
+
 export function entranceView() {
   const greeted = new Set();
-  let bubbleTimer = null;
+  let bubbleTimer = null,
+    holder = KIDS[Math.floor(Math.random() * KIDS.length)].id,
+    flight = null,
+    observer = null;
+
+  /** Where the ball sits for a friend: in their hands, in ring coordinates. */
+  function spot(kidEl) {
+    const ring = kidEl.closest('.ring').getBoundingClientRect(),
+      r = kidEl.getBoundingClientRect();
+    return { x: r.left - ring.left + r.width / 2, y: r.top - ring.top + r.height * 0.6 };
+  }
+  function place(ball, p) {
+    ball.style.left = p.x + 'px';
+    ball.style.top = p.y + 'px';
+  }
+  function kidEl(root, id) {
+    return root.querySelector(`.ring-kid[data-arg="${id}"]`);
+  }
+  /** Throws the ball from whoever holds it to this friend, then calls caught(). */
+  function throwTo(target, caught) {
+    const ring = target.closest('.ring'),
+      ball = ring.querySelector('.ball'),
+      from = kidEl(ring, holder),
+      id = target.dataset.arg;
+    if (!ball || !from) return caught();
+    flight?.finish();
+    const a = spot(from),
+      b = spot(target),
+      lift = Math.max(40, Math.hypot(b.x - a.x, b.y - a.y) * 0.45);
+    holder = id;
+    if (reducedMotion() || from === target) {
+      place(ball, b);
+      if (from === target && !reducedMotion())
+        ball.animate(
+          [
+            { transform: 'translate(-50%,-50%)' },
+            { transform: 'translate(-50%,-120%)' },
+            { transform: 'translate(-50%,-50%)' }
+          ],
+          { duration: 420, easing: 'ease-out' }
+        );
+      return caught();
+    }
+    const mid = { x: (a.x + b.x) / 2, y: Math.min(a.y, b.y) - lift };
+    flight = ball.animate(
+      [
+        { left: a.x + 'px', top: a.y + 'px', transform: 'translate(-50%,-50%) rotate(0deg)' },
+        {
+          left: mid.x + 'px',
+          top: mid.y + 'px',
+          transform: 'translate(-50%,-50%) rotate(200deg) scale(1.15)',
+          offset: 0.5
+        },
+        { left: b.x + 'px', top: b.y + 'px', transform: 'translate(-50%,-50%) rotate(400deg)' }
+      ],
+      { duration: 650, easing: 'ease-in-out' }
+    );
+    place(ball, b);
+    flight.onfinish = () => {
+      flight = null;
+      sound.pop();
+      caught();
+    };
+  }
+  /** Everyone greeted: the ball goes once around the whole circle. */
+  function passAround(ring, start) {
+    if (reducedMotion()) return;
+    let n = 0;
+    const next = () => {
+      if (!ring.isConnected || n++ >= KIDS.length) return;
+      const el = kidEl(ring, KIDS[(start + n) % KIDS.length].id);
+      throwTo(el, () => setTimeout(next, 60));
+    };
+    next();
+  }
 
   return {
     title: 'Welcome',
@@ -37,6 +141,7 @@ export function entranceView() {
         </header>
         <div class="circle-wrap scan-zone">
           <h1 class="hello" tabindex="-1">${hi}</h1>
+          <p class="motto">We are all different — and we all play together.</p>
           <div class="ring" role="group" aria-label="Friends in the circle">
             <svg class="ring-path" viewBox="0 0 100 100" aria-hidden="true">
               <circle
@@ -75,9 +180,14 @@ export function entranceView() {
               </svg>
               <b>Play</b>
             </button>
+            <span class="ball" aria-hidden="true">${raw(BALL)}</span>
             <p class="kid-bubble" aria-live="polite" hidden></p>
           </div>
-          <p class="entrance-hint">Tap a friend to say hello — then press Play!</p>
+          <div class="entrance-offer" aria-live="polite">
+            <p class="entrance-hint">
+              Tap a friend: they catch the ball and show you their course. Or press Play!
+            </p>
+          </div>
         </div>
       </section>`;
     },
@@ -85,37 +195,57 @@ export function entranceView() {
       kid(id, el) {
         const k = KIDS.find(x => x.id === id),
           i = KIDS.indexOf(k);
-        sound.note(i + 1);
-        el.classList.remove('hello-anim');
-        void el.offsetWidth;
-        el.classList.add('hello-anim', 'met');
         greeted.add(id);
-        const bubble = el.parentElement.querySelector('.kid-bubble');
-        bubble.textContent = k.hello;
-        bubble.hidden = false;
-        bubble.style.setProperty('--i', i);
-        clearTimeout(bubbleTimer);
-        bubbleTimer = setTimeout(() => (bubble.hidden = true), 3200);
+        el.closest('.circle-wrap').querySelector('.entrance-offer').innerHTML = String(offerCard(k));
+        throwTo(el, () => {
+          sound.note(i + 1);
+          el.classList.remove('hello-anim');
+          void el.offsetWidth;
+          el.classList.add('hello-anim', 'met');
+        });
         if (greeted.size === KIDS.length) {
-          const ring = el.closest('.ring');
-          ring.classList.add('party');
-          bubble.textContent = 'Everyone is here! Let’s play!';
-          sound.finish();
-          say('Everyone is here! Let’s play!');
-          setTimeout(() => ring.classList.remove('party'), 4200);
           greeted.clear();
-        } else say(k.hello);
+          const ring = el.closest('.ring'),
+            bubble = ring.querySelector('.kid-bubble');
+          bubble.textContent = 'Everyone is here! We are all different, and we all play together!';
+          bubble.hidden = false;
+          clearTimeout(bubbleTimer);
+          bubbleTimer = setTimeout(() => (bubble.hidden = true), 5200);
+          setTimeout(() => {
+            if (!ring.isConnected) return;
+            ring.classList.add('party');
+            sound.finish();
+            passAround(ring, i);
+          }, 800);
+          setTimeout(() => ring.classList.remove('party'), 5200);
+          say('Everyone is here! We are all different, and we all play together!');
+        } else say(`${k.hello} ${k.offer}`);
       },
       play() {
         sound.right();
         location.hash = '#/play';
+      },
+      withKid(id) {
+        sound.right();
+        location.hash = '#/with/' + id;
       },
       grown() {
         // The router asks the grown-up question when the lock is on.
         location.hash = getState().child.setUp ? '#/grown/today' : '#/setup';
       }
     },
+    mounted(root) {
+      const ring = root.querySelector('.ring'),
+        ball = ring?.querySelector('.ball');
+      if (!ball) return;
+      const settle = () => place(ball, spot(kidEl(ring, holder)));
+      settle();
+      observer = new ResizeObserver(settle);
+      observer.observe(ring);
+    },
     unmount() {
+      observer?.disconnect();
+      flight?.cancel();
       clearTimeout(bubbleTimer);
     }
   };

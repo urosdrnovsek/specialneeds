@@ -1,6 +1,7 @@
-// Spot & Match: the entrance. A small hash router over four places:
+// Spot & Match: the entrance. A small hash router:
 //   #/            the welcome circle
-//   #/play        today's session        #/try/<goal>   one activity, tried by a grown-up
+//   #/play        today's session        #/with/<kid>   a friend's favourite activity
+//   #/try/<goal>  one activity, tried by a grown-up
 //   #/grown/<tab> the grown-ups area     #/setup        first-time setup
 // Older links (#course-…, ?library and the like) belong to the classic library and are sent there.
 import './styles/base.css';
@@ -11,6 +12,7 @@ import './styles/grown.css';
 import { start, mount } from './core/app.js';
 import { getState } from './core/store.js';
 import { goalById } from './data/goals.js';
+import { KIDS } from './art/children.js';
 import { entranceView } from './screens/entrance.js';
 import { playView } from './screens/play.js';
 import { grownView, setupView } from './screens/grown.js';
@@ -47,6 +49,7 @@ function route() {
     return;
   }
   if (place === 'play') return mount(playView());
+  if (place === 'with' && KIDS.some(k => k.id === arg)) return mount(playView({ kid: arg }));
   if (place === 'try' && goalById(arg)) return mount(playView({ tryGoal: arg }));
   if (place === 'grown') {
     unlocked = true;

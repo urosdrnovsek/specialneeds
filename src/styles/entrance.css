@@ -327,3 +327,128 @@
     animation: none !important;
   }
 }
+
+/* "We are all different" */
+.motto {
+  margin: 4px 0 0;
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  font-weight: 800;
+  font-size: clamp(0.95rem, 2.4vw, 1.2rem);
+  color: #6a3d8f;
+  text-align: center;
+}
+
+/* The ball the friends throw to each other */
+.ball {
+  position: absolute;
+  z-index: 3;
+  width: calc(var(--ring) * 0.07);
+  min-width: 26px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.2));
+}
+
+/* A friend's course: one tap away */
+.entrance-offer {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+.offer-card {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14px;
+  max-width: 680px;
+  padding: 10px 16px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: var(--shadow);
+  animation: offer-in 0.35s ease-out;
+}
+.offer-text p {
+  margin: 0;
+}
+.offer-hello {
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+.offer-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.offer-steps li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.offer-icon {
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+.offer-kid {
+  width: 56px;
+  flex: none;
+}
+.offer-go {
+  min-height: 58px;
+  font-size: 1.15rem;
+}
+@keyframes offer-in {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+
+/* Wide screens: the course card stands beside the circle, so the circle keeps its full size. */
+@media (min-width: 1000px) and (min-aspect-ratio: 5/4) {
+  .ring {
+    --ring: min(92vw, calc(100dvh - 210px), 700px);
+  }
+  .entrance-offer {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    width: min(300px, calc((100vw - var(--ring)) / 2 - 40px));
+  }
+  .offer-card {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+  }
+  .offer-kid {
+    width: 70px;
+    align-self: center;
+  }
+  .offer-steps {
+    flex-direction: column;
+  }
+  .entrance-hint {
+    border-radius: 22px;
+  }
+}
+@media (max-width: 520px) {
+  .offer-kid {
+    display: none;
+  }
+  .offer-text {
+    text-align: center;
+  }
+  .offer-steps {
+    justify-content: center;
+  }
+}

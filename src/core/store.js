@@ -13,7 +13,8 @@ export function defaultChild() {
     access: 'touch', // touch | switch | dwell | adult
     voice: true, // speak instructions and words
     sounds: true,
-    rate: 0.9,
+    rate: 0.85,
+    voiceName: '', // '' = the calmest natural woman's voice on this device
     calm: false, // fewer items, plainer screens
     help: 'least', // least: help after a try | errorless: show first, then fade
     rewards: ['bubbles', 'music'],
@@ -58,7 +59,8 @@ function hydrate(saved) {
   return {
     ...base,
     ...saved,
-    child: { ...base.child, ...saved.child },
+    // 0.9 was the earlier default speaking speed; the calmer default is 0.85.
+    child: { ...base.child, ...saved.child, ...(saved.child?.rate === 0.9 ? { rate: 0.85 } : {}) },
     goals: Array.isArray(saved.goals) ? saved.goals.filter(g => g && typeof g.id === 'string') : base.goals,
     trials: Array.isArray(saved.trials) ? saved.trials.slice(-MAX_TRIALS) : [],
     sessions: Array.isArray(saved.sessions) ? saved.sessions.slice(-500) : [],

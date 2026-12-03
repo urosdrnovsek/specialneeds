@@ -11,7 +11,7 @@ import {
   importData,
   resetAll
 } from '../core/store.js';
-import { say, record, voiceKey, canSpeak } from '../core/voice.js';
+import { say, record, voiceKey, canSpeak, englishVoices, bestVoiceName } from '../core/voice.js';
 import { render } from '../core/app.js';
 import { AREAS, GOALS, goalById, targetsFor } from '../data/goals.js';
 import { picture, label, search, photoKey, hasPhoto, exists } from '../data/vocab.js';
@@ -322,7 +322,7 @@ function actions(ui) {
       window.print();
     },
     tryVoice() {
-      say('Hello! Can you find the cup?', { force: true });
+      say('Hello. Shall we play together? Can you find the cup?', { force: true });
     }
   };
 }
@@ -548,12 +548,13 @@ const PAGES = {
             id="f-rate"
             type="range"
             min="0.6"
-            max="1.2"
-            step="0.1"
+            max="1.1"
+            step="0.05"
             value="${c.rate}"
             data-change="field"
             data-key="rate"
         /></label>
+        ${voicePicker(c)}
         <button class="soft-btn" data-act="tryVoice">🔊 Try the voice</button>
         ${canSpeak()
           ? ''
@@ -758,6 +759,38 @@ const PAGES = {
     </div>`;
   }
 };
+
+function voicePicker(c) {
+  const voices = englishVoices();
+  if (!voices.length) return '';
+  const best = bestVoiceName();
+  return html`<label class="field"
+      >Voice
+      <select id="f-voice-name" data-change="field" data-key="voiceName">
+        <option value="" ${c.voiceName ? '' : 'selected'}>
+          Calm woman’s voice (automatic${best ? ': ' + best : ''})
+        </option>
+        ${voices.map(
+          v =>
+            html`<option value="${v.name}" ${c.voiceName === v.name ? 'selected' : ''}>
+              ${v.name} (${v.lang})
+            </option>`
+        )}
+      </select></label
+    >
+    <p class="small">
+      The voices come from this device. The most natural ones are often called “Natural”, “Enhanced” or
+      “Premium”; on iPhone and iPad more can be downloaded in Settings → Accessibility → Spoken Content →
+      Voices. For the warmest sound, record your own voice below.
+    </p>`;
+}
+
+// Device voices arrive a moment after the page loads; refresh the Child page when they do.
+try {
+  globalThis.speechSynthesis?.addEventListener?.('voiceschanged', () => {
+    if (location.hash.startsWith('#/grown/child')) render();
+  });
+} catch {}
 
 function recRow(text, media, ui) {
   const has = !!media[voiceKey(text)];

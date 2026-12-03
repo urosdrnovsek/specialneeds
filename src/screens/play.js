@@ -9,7 +9,7 @@ import { say, stop as stopVoice, voiceKey } from '../core/voice.js';
 import { sound } from '../core/sound.js';
 import { sleep, reducedMotion } from '../core/util.js';
 import { goalById } from '../data/goals.js';
-import { buildSession, trySession } from '../engine/session.js';
+import { buildSession, trySession, courseSession } from '../engine/session.js';
 import { startingLevel, showHelp, HELP_STEPS } from '../engine/help.js';
 import { TEMPLATES } from '../templates/index.js';
 import { REWARDS } from '../rewards/index.js';
@@ -26,9 +26,15 @@ function speak(text, word) {
   return say(text);
 }
 
-export function playView({ tryGoal = null } = {}) {
+export function playView({ tryGoal = null, kid = null } = {}) {
   const state = getState();
-  const session = tryGoal ? trySession(tryGoal) : buildSession(state);
+  // A friend from the circle brings their own activity; it counts as real practice.
+  const friend = !tryGoal && kid ? KIDS.find(k => k.id === kid) || null : null;
+  const session = tryGoal
+    ? trySession(tryGoal)
+    : friend
+      ? courseSession(state, friend.course.goals)
+      : buildSession(state);
   const rewards = (state.child.rewards || []).filter(id => REWARDS[id]);
   let phase = tryGoal || !rewards.length ? 'task' : rewards.length === 1 ? 'task' : 'choose';
   if (!tryGoal && rewards.length === 1) session.reward = rewards[0];
@@ -174,13 +180,18 @@ export function playView({ tryGoal = null } = {}) {
           t: Date.now(),
           n: session.activities.filter(a => a.done >= a.trials).length,
           of: session.activities.length,
-          r: session.reward
+          r: session.reward,
+          ...(friend ? { k: friend.id } : {})
         });
       });
     render(true);
     sound.finish();
     const name = getState().child.name;
-    say(tryGoal ? 'Finished.' : `You did it${name ? ', ' + name : ''}! Well done!`);
+    say(
+      tryGoal
+        ? 'Finished.'
+        : `You did it${name ? ', ' + name : ''}! Well done!${friend ? ` Thank you for playing with ${friend.name}.` : ''}`
+    );
   }
 
   function stopEarly() {
@@ -279,6 +290,11 @@ export function playView({ tryGoal = null } = {}) {
       t = tpl();
     return html`<section class="play task scan-zone" data-template="${t.id}">
       <header class="play-top">
+        ${friend
+          ? html`<span class="buddy ${st.done ? 'cheer' : ''}" aria-label="Playing with ${friend.name}"
+              >${raw(kidSvg(friend))}<b>${friend.name}</b></span
+            >`
+          : ''}
         ${tryGoal
           ? html`<p class="trying">Trying: <b>${g.activity}</b> (not saved to progress)</p>`
           : schedule()}${tokens()}
@@ -414,7 +430,7 @@ export function playView({ tryGoal = null } = {}) {
           go('#/grown/library');
         },
         'again-session'() {
-          mount(playView());
+          mount(playView({ kid }));
         }
       },
       {

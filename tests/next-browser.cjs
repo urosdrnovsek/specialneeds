@@ -148,7 +148,7 @@ function state(child = {}, goals = null) {
     const kids = page.locator('.ring-kid');
     for (let i = 0; i < 8; i++) await kids.nth(i).click();
     assert.match(await page.locator('.kid-bubble').innerText(), /Everyone is here/);
-    assert.equal(await page.locator('.ring.party').count(), 1);
+    await page.waitForSelector('.ring.party');
     await axeCheck(page, 'entrance');
     const body = await page.locator('body').innerText();
     for (const name of RETIRED) assert(!body.includes(name), name);
@@ -158,6 +158,96 @@ function state(child = {}, goals = null) {
     await axeCheck(page, 'play');
     assert.deepEqual(errors, []);
     await context.close();
+  }
+
+  // 1b. Each friend offers their own activity; playing it counts as practice with that friend.
+  {
+    const { context, page, errors } = await open('#/', { seed: state() });
+    await page.click('[data-act="kid"][data-arg="ava"]');
+    assert.match(await page.locator('.offer-card').innerText(), /Ava.*I spy/s);
+    await page.click('[data-act="kid"][data-arg="leo"]');
+    const offer = page.locator('[data-act="withKid"]');
+    assert.equal(await offer.getAttribute('data-arg'), 'leo');
+    assert.match(await offer.innerText(), /Play with Leo/);
+    assert.deepEqual(await page.locator('.offer-steps li').allInnerTexts(), ['Hide the toy', 'Tidy up']);
+    // The ball flies to the friend who was tapped and stays in their hands.
+    await page.waitForTimeout(100);
+    const ball = await page.locator('.ball').boundingBox(),
+      leo = await page.locator('[data-act="kid"][data-arg="leo"]').boundingBox();
+    assert(ball.x > leo.x - 5 && ball.x + ball.width < leo.x + leo.width + 5, 'the ball is with Leo');
+    assert.match(await page.locator('.motto').innerText(), /We are all different/);
+    await offer.click();
+    await page.waitForSelector('.play.task[data-template="place"]');
+    assert.match(await page.locator('.buddy').innerText(), /Leo/);
+    await playThrough(page);
+    const s = await saved(page);
+    assert.deepEqual([...new Set(s.trials.map(t => t.g))], ['in-on-under', 'sort-groups']);
+    assert.equal(s.sessions[0].k, 'leo');
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
+  // 1c. The voice: a calm, natural woman's voice is chosen over robotic or male voices, unless the
+  // grown-up picks another one.
+  {
+    const { context, page, errors } = await open('#/', { seed: state({ voice: true }) });
+    await context.close();
+    const ctx = await browser.newContext();
+    const p2 = await ctx.newPage();
+    await p2.route('https://spot-match.test/**', r => {
+      const n = new URL(r.request().url()).pathname.slice(1) || 'index.html';
+      return r.fulfill({
+        contentType: types[path.extname(n)] || 'text/html',
+        body: fs.readFileSync(path.join(root, 'dist', n))
+      });
+    });
+    await p2.addInitScript(
+      ([key, value]) => {
+        const voices = [
+          { name: 'eSpeak English', lang: 'en' },
+          { name: 'Daniel', lang: 'en-GB' },
+          { name: 'Microsoft Sonia Online (Natural) - English (United Kingdom)', lang: 'en-GB' },
+          { name: 'Google UK English Female', lang: 'en-GB' },
+          { name: 'Zarvox', lang: 'en-US' },
+          { name: 'Thomas', lang: 'fr-FR' }
+        ];
+        window.spoken = [];
+        Object.defineProperty(window, 'speechSynthesis', {
+          value: {
+            getVoices: () => voices,
+            speak: u => {
+              window.spoken.push({ text: u.text, voice: u.voice?.name, rate: u.rate });
+              setTimeout(() => u.onend?.(), 10);
+            },
+            cancel() {},
+            addEventListener() {}
+          }
+        });
+        window.SpeechSynthesisUtterance = function (text) {
+          this.text = text;
+        };
+        if (!sessionStorage.getItem('seeded')) {
+          sessionStorage.setItem('seeded', '1');
+          localStorage.setItem(key, JSON.stringify(value));
+        }
+      },
+      [KEY, state({ voice: true })]
+    );
+    await p2.goto('https://spot-match.test/#/');
+    await p2.click('[data-act="kid"][data-arg="mia"]');
+    let spoken = await p2.evaluate(() => window.spoken);
+    assert.equal(spoken.at(-1).voice, 'Microsoft Sonia Online (Natural) - English (United Kingdom)');
+    assert.match(spoken.at(-1).text, /Hello! I talk with my tablet\. Let’s ask Teddy/);
+    assert(spoken.at(-1).rate <= 0.85);
+    await p2.goto('https://spot-match.test/#/grown/child');
+    await p2.waitForSelector('#f-voice-name');
+    await p2.selectOption('#f-voice-name', 'Google UK English Female');
+    await p2.click('[data-act="tryVoice"]');
+    spoken = await p2.evaluate(() => window.spoken);
+    assert.equal(spoken.at(-1).voice, 'Google UK English Female');
+    assert.equal(await p2.locator('#f-voice-name option', { hasText: 'Zarvox' }).count(), 0);
+    assert.deepEqual(errors, []);
+    await ctx.close();
   }
 
   // 2. Help ladder ("try first, then help"): a try that does not fit adds a step and is recorded.

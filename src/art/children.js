@@ -1,7 +1,8 @@
 // The children of the welcome circle. Each child is drawn from the same parts (so they belong
 // together) with their own skin, hair, clothes and the thing that is part of their life: a
 // wheelchair, a talker (AAC tablet), ear defenders, glasses, hearing aids, a walker, a white cane or a
-// fidget spinner. Every figure stands (or sits) on the ground line y = 192 in a 140 × 200 box.
+// fidget spinner. Each friend also offers a short course of two favourite activities. Every figure
+// stands (or sits) on the ground line y = 192 in a 140 × 200 box.
 
 export const KIDS = [
   {
@@ -13,7 +14,9 @@ export const KIDS = [
     shirt: '#f2b134',
     pants: '#3f6fb5',
     extra: 'wheelchair',
-    hello: 'Hi! I’m Leo. Zoom, zoom!'
+    hello: 'Hi! I’m Leo. Zoom, zoom!',
+    course: { title: 'Where is it?', goals: ['in-on-under', 'sort-groups'] },
+    offer: 'Let’s hide my toy, then tidy up!'
   },
   {
     id: 'mia',
@@ -24,7 +27,9 @@ export const KIDS = [
     shirt: '#7cc4a4',
     pants: '#5b4b8a',
     extra: 'aac',
-    hello: 'Hello! I talk with my tablet.'
+    hello: 'Hello! I talk with my tablet.',
+    course: { title: 'Talk with me', goals: ['ask-want', 'ask-more'] },
+    offer: 'Let’s ask Teddy with my talker!'
   },
   {
     id: 'sam',
@@ -35,7 +40,9 @@ export const KIDS = [
     shirt: '#e2675b',
     pants: '#2f4858',
     extra: 'ear',
-    hello: 'Hi! My ear defenders keep it quiet.'
+    hello: 'Hi! My ear defenders keep it quiet.',
+    course: { title: 'Quiet and calm', goals: ['calm-breathe', 'calm-choose'] },
+    offer: 'Let’s take slow, quiet breaths together.'
   },
   {
     id: 'ava',
@@ -46,7 +53,9 @@ export const KIDS = [
     shirt: '#b98ad9',
     pants: '#f0a34a',
     extra: 'glasses',
-    hello: 'Hello! I can see you!'
+    hello: 'Hello! I can see you!',
+    course: { title: 'Look closely', goals: ['spy-clues', 'know-things'] },
+    offer: 'Let’s look closely and play I spy!'
   },
   {
     id: 'noah',
@@ -57,7 +66,9 @@ export const KIDS = [
     shirt: '#4f9fd9',
     pants: '#5f7d3a',
     extra: 'hearing',
-    hello: 'Hi! I hear you with my hearing aids.'
+    hello: 'Hi! I hear you with my hearing aids.',
+    course: { title: 'First, next, last', goals: ['routines', 'remember-plan'] },
+    offer: 'What comes next? Let’s find out!'
   },
   {
     id: 'zara',
@@ -68,7 +79,9 @@ export const KIDS = [
     shirt: '#ef8fb0',
     pants: '#365f8f',
     extra: 'walker',
-    hello: 'Hello! Step, step, step!'
+    hello: 'Hello! Step, step, step!',
+    course: { title: 'Sort it out', goals: ['sort-groups', 'know-food'] },
+    offer: 'Let’s tidy up together!'
   },
   {
     id: 'ben',
@@ -79,7 +92,9 @@ export const KIDS = [
     shirt: '#55b08a',
     pants: '#36454f',
     extra: 'cane',
-    hello: 'Hi! Tap, tap goes my cane.'
+    hello: 'Hi! Tap, tap goes my cane.',
+    course: { title: 'Shopping trip', goals: ['know-things', 'know-animals'] },
+    offer: 'Let’s go shopping for Teddy!'
   },
   {
     id: 'lily',
@@ -90,7 +105,9 @@ export const KIDS = [
     shirt: '#f4d35e',
     pants: '#8a5bb8',
     extra: 'spinner',
-    hello: 'Hello! Watch my spinner spin!'
+    hello: 'Hello! Watch my spinner spin!',
+    course: { title: 'Letters and words', goals: ['letters', 'build-words'] },
+    offer: 'Let’s find letters and build words!'
   }
 ];
 
