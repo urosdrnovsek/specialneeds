@@ -148,6 +148,27 @@ function state(child = {}, goals = null) {
     const kids = page.locator('.ring-kid');
     for (let i = 0; i < 8; i++) await kids.nth(i).click();
     assert.match(await page.locator('.kid-bubble').innerText(), /Everyone is here/);
+    // The offer card never covers a friend in the circle, at any window size.
+    for (const size of [
+      { width: 1100, height: 820 },
+      { width: 1280, height: 800 },
+      { width: 1440, height: 900 },
+      { width: 820, height: 1180 }
+    ]) {
+      await page.setViewportSize(size);
+      const overlap = await page.evaluate(() => {
+        const card = document.querySelector('.offer-card')?.getBoundingClientRect();
+        if (!card) return [];
+        return [...document.querySelectorAll('.ring-kid')]
+          .filter(k => {
+            const r = k.getBoundingClientRect();
+            return r.left < card.right && r.right > card.left && r.top < card.bottom && r.bottom > card.top;
+          })
+          .map(k => k.dataset.arg);
+      });
+      assert.deepEqual(overlap, [], `offer card covers ${overlap} at ${size.width}x${size.height}`);
+    }
+    await page.setViewportSize({ width: 1100, height: 820 });
     await page.waitForSelector('.ring.party');
     await axeCheck(page, 'entrance');
     const body = await page.locator('body').innerText();
@@ -169,7 +190,11 @@ function state(child = {}, goals = null) {
     const offer = page.locator('[data-act="withKid"]');
     assert.equal(await offer.getAttribute('data-arg'), 'leo');
     assert.match(await offer.innerText(), /Play with Leo/);
-    assert.deepEqual(await page.locator('.offer-steps li').allInnerTexts(), ['Hide the toy', 'Tidy up']);
+    assert.deepEqual(await page.locator('.offer-steps li').allInnerTexts(), [
+      'Hide the toy',
+      'Tidy up',
+      'Catch!'
+    ]);
     // The ball flies to the friend who was tapped and stays in their hands.
     await page.waitForTimeout(100);
     const ball = await page.locator('.ball').boundingBox(),
@@ -181,7 +206,7 @@ function state(child = {}, goals = null) {
     assert.match(await page.locator('.buddy').innerText(), /Leo/);
     await playThrough(page);
     const s = await saved(page);
-    assert.deepEqual([...new Set(s.trials.map(t => t.g))], ['in-on-under', 'sort-groups']);
+    assert.deepEqual([...new Set(s.trials.map(t => t.g))], ['in-on-under', 'sort-groups', 'catch-clues']);
     assert.equal(s.sessions[0].k, 'leo');
     assert.deepEqual(errors, []);
     await context.close();
@@ -237,7 +262,7 @@ function state(child = {}, goals = null) {
     await p2.click('[data-act="kid"][data-arg="mia"]');
     let spoken = await p2.evaluate(() => window.spoken);
     assert.equal(spoken.at(-1).voice, 'Microsoft Sonia Online (Natural) - English (United Kingdom)');
-    assert.match(spoken.at(-1).text, /Hello! I talk with my tablet\. Let’s ask Teddy/);
+    assert.match(spoken.at(-1).text, /Hello! I talk with my tablet\. Let’s talk, find feelings/);
     assert(spoken.at(-1).rate <= 0.85);
     await p2.goto('https://spot-match.test/#/grown/child');
     await p2.waitForSelector('#f-voice-name');
@@ -313,6 +338,125 @@ function state(child = {}, goals = null) {
     assert.deepEqual([...new Set(s.trials.map(t => t.g))].sort(), [...all].sort());
     assert.equal(s.sessions[0].n, 12);
     assert.equal(s.sessions[0].r, 'music');
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
+  // 3b. The newer games: counting, memory pairs, bead patterns, feelings and catch, in one session.
+  {
+    const fresh = ['count-5', 'count-10', 'patterns', 'pairs', 'feelings', 'catch-names', 'catch-clues'];
+    const { context, page, errors } = await open('#/', { seed: state({ activities: 7 }, fresh) });
+    await page.click('[data-act="play"]');
+    await playThrough(page);
+    const s = await saved(page);
+    assert.deepEqual([...new Set(s.trials.map(t => t.g))].sort(), [...fresh].sort());
+    assert(s.trials.every(t => t.ok));
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
+  // 3c. Each new game: real consequences for wrong tries, and drag as well as tap.
+  {
+    const { context, page, errors } = await open('#/try/count-5', { seed: state() });
+    // Count: too few on the plate, then ring the bell: Teddy says how many it is, nothing is finished.
+    await page.waitForSelector('.count');
+    const n = Number(await page.locator('.count-num').innerText());
+    await page.click('[data-act="done"]');
+    assert.equal(await page.locator('.plate .on-plate').count(), 0);
+    assert.equal(await page.locator('.count').count(), 1);
+    // Drag one thing onto the plate, tap the rest, take one back, put it again, ring the bell.
+    const thing = await page.locator('.count-thing').first().boundingBox(),
+      plate = await page.locator('.plate').boundingBox();
+    await page.mouse.move(thing.x + thing.width / 2, thing.y + thing.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(plate.x + plate.width / 2, plate.y + plate.height / 2, { steps: 8 });
+    await page.mouse.up();
+    assert.equal(await page.locator('.plate .on-plate').count(), 1);
+    for (let i = 1; i < n; i++) await page.locator('.count-thing').first().click();
+    assert.equal(await page.locator('.plate-count').innerText(), String(n));
+    await page.locator('.on-plate').last().click();
+    assert.equal(await page.locator('.plate-count').innerText(), String(n - 1));
+    await page.locator('.count-thing').first().click();
+    await page.click('[data-act="done"]');
+    await page.waitForSelector('.stage.cheer');
+    await context.close();
+  }
+  {
+    // Pairs: two different cards stay open (no timer) until the next tap; then they turn back.
+    const { context, page } = await open('#/try/pairs', { seed: state() });
+    await page.waitForSelector('.pairs');
+    const ids = await page.evaluate(() =>
+      [...document.querySelectorAll('.pair-front .pic')].map(p => p.getAttribute('alt'))
+    );
+    const a = 0,
+      b = ids.findIndex(x => x !== ids[0]);
+    await page.click(`[data-act="flip"][data-arg="${a}"]`);
+    await page.click(`[data-act="flip"][data-arg="${b}"]`);
+    await page.waitForTimeout(1500);
+    assert.equal(await page.locator('.pair-card.up').count(), 2, 'a mismatch stays open until the next tap');
+    const c = ids.findIndex((x, i) => i !== a && x === ids[a]);
+    await page.click(`[data-act="flip"][data-arg="${a}"]`);
+    assert.equal(await page.locator('.pair-card.up').count(), 1);
+    await page.click(`[data-act="flip"][data-arg="${c}"]`);
+    assert.equal(await page.locator('.pair-card.matched').count(), 2);
+    await context.close();
+  }
+  {
+    // Patterns: a wrong bead does not go on the string; the right one can be dragged on.
+    const { context, page } = await open('#/try/patterns', { seed: state() });
+    await page.waitForSelector('.pattern');
+    const before = await page.locator('.string-bead:not(.empty)').count();
+    await page.click('[data-act="help"]');
+    const right = await page.locator('.stage .help-glow').getAttribute('data-arg');
+    const wrong = await page
+      .locator(`.bead-choice:not([data-arg="${right}"])`)
+      .first()
+      .getAttribute('data-arg');
+    await page.click(`[data-act="bead"][data-arg="${wrong}"]`);
+    assert.equal(await page.locator('.string-bead:not(.empty)').count(), before);
+    const from = await page.locator(`[data-drag="${right}"]`).boundingBox(),
+      to = await page.locator('[data-drop="string"]').boundingBox();
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 8 });
+    await page.mouse.up();
+    assert.equal(await page.locator('.string-bead:not(.empty)').count(), before + 1);
+    await context.close();
+  }
+  {
+    // Feelings: the friend's face shows the feeling; the answer is followed by what helps.
+    const { context, page } = await open('#/try/feelings', { seed: state() });
+    await page.waitForSelector('.feel');
+    assert(await page.locator('.feel-kid .kid-art').count());
+    await page.click('[data-act="help"]');
+    const right = await page.locator('.stage .help-glow').getAttribute('data-arg');
+    assert.match(await page.locator('.feel-kid .kid-art').getAttribute('class'), new RegExp('mood-' + right));
+    await page.click(`[data-act="feeling"][data-arg="${right}"]`);
+    assert.match(await page.locator('.feel-help').innerText(), /\w/);
+    await context.close();
+  }
+  {
+    // Catch: clues hide names; drag the ball to the right friend and they catch it.
+    const { context, page, errors } = await open('#/try/catch-clues', { seed: state() });
+    await page.waitForSelector('.catch.no-names');
+    const ask = await page.locator('.catch-ask').innerText();
+    assert.match(ask, /friend who/);
+    await page.click('[data-act="help"]');
+    const right = await page.locator('.stage .help-glow').getAttribute('data-arg');
+    const wrong = await page
+      .locator(`.catch .ring-kid:not([data-arg="${right}"])`)
+      .first()
+      .getAttribute('data-arg');
+    await page.click(`[data-act="throw"][data-arg="${wrong}"]`);
+    assert.equal(await page.locator('.catch-ball.flown').count(), 0);
+    const from = await page.locator('[data-drag="ball"]').boundingBox(),
+      to = await page.locator(`[data-drop="${right}"]`).boundingBox();
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 8 });
+    await page.mouse.up();
+    await page.waitForSelector('.catch-ball.flown');
+    assert.match(await page.locator('.feel-help').innerText(), /helps|takes|speaks|make/);
     assert.deepEqual(errors, []);
     await context.close();
   }

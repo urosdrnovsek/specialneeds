@@ -6,5 +6,24 @@ import place from './place.js';
 import spy from './spy.js';
 import ask from './ask.js';
 import calm from './calm.js';
+import count from './count.js';
+import pairs from './pairs.js';
+import pattern from './pattern.js';
+import feel from './feel.js';
+import catchGame from './catch.js';
 
-export const TEMPLATES = { find, sort, sequence, build, place, spy, ask, calm };
+export const TEMPLATES = {
+  find,
+  sort,
+  sequence,
+  build,
+  place,
+  spy,
+  ask,
+  calm,
+  count,
+  pairs,
+  pattern,
+  feel,
+  catch: catchGame
+};

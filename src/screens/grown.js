@@ -21,6 +21,8 @@ import { targetStats, daily, suggestions } from '../engine/progress.js';
 import { HELP_STEPS } from '../engine/help.js';
 import { TEMPLATES } from '../templates/index.js';
 import { REWARDS } from '../rewards/index.js';
+import { KIDS, FEELINGS } from '../art/children.js';
+import { CLUES as KID_CLUES } from '../templates/catch.js';
 
 const TABS = [
   ['today', 'Today'],
@@ -64,6 +66,16 @@ function optionsFor(goal) {
       return DECODABLE;
     case 'calm':
       return [];
+    case 'count':
+      return goal.targets;
+    case 'pairs':
+      return ['2', '3', '4', '6'];
+    case 'pattern':
+      return ['AB', 'AAB', 'ABB', 'ABC'];
+    case 'feel':
+      return FEELINGS;
+    case 'catch':
+      return KIDS.map(k => k.id);
     case 'sequence':
       return goal.variant === 'memory' ? ['2', '3', '4'] : Object.keys(ROUTINES);
     case 'find':
@@ -83,6 +95,14 @@ function targetName(goal, x) {
     return goal.variant === 'memory' ? `${x} pictures` : ROUTINES[x]?.name || x;
   if (goal.variant === 'letter') return `${x} (${LETTER_WORD[x]})`;
   if (goal.template === 'build') return x;
+  if (goal.template === 'count') return `${x} ${x === '1' ? 'thing' : 'things'}`;
+  if (goal.template === 'pairs') return `${x} pairs`;
+  if (goal.template === 'pattern') return `${x.split('').join('-')} pattern`;
+  if (goal.template === 'feel') return x;
+  if (goal.template === 'catch') {
+    const k = KIDS.find(k => k.id === x);
+    return goal.variant === 'clue' ? `${k?.name || x} (${KID_CLUES[x]})` : k?.name || x;
+  }
   return label(x);
 }
 const hasPicture = goal =>

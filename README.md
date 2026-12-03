@@ -2,16 +2,16 @@
 
 ## The new entrance (Dec 2026)
 
-Opening the app now shows **the welcome circle**, a page about difference: *“We are all different — and we all play together.”* Eight children with different skin colours, hair and bodies stand in a ring around a big Play button. Each one lives with something of their own: Leo's wheelchair, Mia's talker (AAC tablet), Sam's ear defenders, Ava's glasses, Noah's hearing aids, Zara's walker, Ben's white cane and Lily's fidget spinner.
+Opening the app now shows **the welcome circle**, a page about difference: _“We are all different — and we all play together.”_ Eight children with different skin colours, hair and bodies stand in a ring around a big Play button. Each one lives with something of their own: Leo's wheelchair, Mia's talker (AAC tablet), Sam's ear defenders, Ava's glasses, Noah's hearing aids, Zara's walker, Ben's white cane and Lily's fidget spinner.
 
-The friends throw a beach ball to each other. Tap a friend and the ball flies to them in an arc; they catch it, wave, say hello and offer **their own short course** (two activities, then a treat; for example Leo's “Where is it?”, Mia's “Talk with me”, Sam's “Quiet and calm”). The friend comes along in the session. When everyone has been greeted, the circle dances and the ball goes all the way round. Or the child just presses **Play** for the planned session.
+The friends throw a beach ball to each other. Tap a friend and the ball flies to them in an arc; they catch it, wave, say hello and offer **their own short course** (two or three activities, then a treat; for example Leo's “Where is it?”, Mia's “Talk and play”, Zara's “Sort and count”). The friend comes along in the session. When everyone has been greeted, the circle dances and the ball goes all the way round. Or the child just presses **Play** for the planned session.
 
 **Voice.** The app picks the calmest natural woman's voice the device offers, and speaks a little slower and lower than the default. Grown-ups can choose another voice in Child settings, or record their own.
 
 This redesign follows [docs/redesign-blueprint.md](docs/redesign-blueprint.md):
 
-- **Planned sessions.** The child chooses a treat (bubbles or the music circle). A picture schedule and token stars show how far there is to go. A few short activities follow, chosen from the child's goals (least recently practised first), then the treat and a celebration. Progression is automatic, nothing is timed, and *Break* and *Stop* are always there.
-- **One task engine, eight activity templates.** The templates are:
+- **Planned sessions.** The child chooses a treat (bubbles or the music circle). A picture schedule and token stars show how far there is to go. A few short activities follow, chosen from the child's goals (least recently practised first), then the treat and a celebration. Progression is automatic, nothing is timed, and _Break_ and _Stop_ are always there.
+- **One task engine, thirteen activity templates.** The templates are:
   - Shopping (find the named thing; there is also a letter shop)
   - Tidy up (sort)
   - What comes next and Remember (put things in order, or follow a picture plan from memory)
@@ -20,13 +20,19 @@ This redesign follows [docs/redesign-blueprint.md](docs/redesign-blueprint.md):
   - I spy (clues)
   - Ask Teddy (an AAC-style "I want …" and "more" board)
   - Calm (breathing flower and candle, or choosing what helps)
+  - Count for Teddy (move exactly 1–10 things onto the plate, each one counted aloud; take one back; ring the bell when ready; a wrong count is described and stays editable)
+  - Memory pairs (2–6 pairs; cards that do not match stay open until the next tap, never on a timer)
+  - Bead patterns (AB, AAB, ABB, ABC; every bead has its own colour _and_ shape and name)
+  - How do they feel? (a friend from the circle shows happy, sad, angry, scared or surprised in a short story; after the answer, the child hears what helps)
+  - Catch! (throw the ball to the friend Teddy names, or to the friend a clue describes, such as “who uses a white cane”; the friend catches it and the child hears how the cane, walker or tablet helps)
 
   Things the child moves can be dragged or tapped. Keyboards, one switch (scanning) and dwell also work.
-- **One help ladder, recorded.** The steps are on their own → glow → point → show. *Try first, then help* adds a step after each try that does not fit. *Show first, then fade* is errorless teaching. Every turn is saved with the most help used and the tries that did not fit.
+
+- **One help ladder, recorded.** The steps are on their own → glow → point → show. _Try first, then help_ adds a step after each try that does not fit. _Show first, then fade_ is errorless teaching. Every turn is saved with the most help used and the tries that did not fit.
 - **Grown-ups area** (with an optional sum lock):
   - **Today:** the plan, carry-over ideas for the day, and honest suggestions.
   - **Child:** access, help style, voice and speed, your own recorded phrases, taught letters, calm mode, and data backup/restore/clear.
-  - **Goals:** 14 goals in six areas; edit targets from the 1,136-picture library, add the child's own photos, record words in your voice.
+  - **Goals:** 21 goals in eight areas; edit targets from the 1,136-picture library, add the child's own photos, record words in your voice.
   - **Progress:** a two-week chart split by help level, a table per target, "check in real life" prompts and print.
   - **Library:** try any activity; the trial is not saved to progress.
   - **Help.**
@@ -35,6 +41,7 @@ This redesign follows [docs/redesign-blueprint.md](docs/redesign-blueprint.md):
 The **classic library** (all earlier courses, games, reading adventures and research notes) is unchanged at `classic.html`. Older links (`#course-…`, `?library=…`) open it automatically, and the new Library tab links to it.
 
 **Code:**
+
 - The new app is plain ES modules in `src/`:
   - `core/`: app shell, store, voice, sound
   - `data/`
@@ -90,7 +97,6 @@ Open http://127.0.0.1:3000. Set `PORT` to change the port and `HOST` to change t
 ## Browser tests
 
 The default adult-led route is covered by `tests/useful-courses.cjs`: all 24 course overviews and direct launches, valid previews, course return/next activity, browser Back, bookmarked reload, downloadable plans, saved notes, and responsive layout. `tests/touch-play.cjs` uses Chromium touch events plus mouse and keyboard to exercise object placement, meal preparation, swaps, routes, scene changes, original-course drag interactions, cancellation, invalid drops, and tap alternatives. The old course suites use the supported fuller-library route; `tests/playroom.cjs` covers optional free play.
-
 
 ```sh
 npm ci
@@ -187,16 +193,13 @@ Serve the contents of `dist/` on any static web host. Keep `index.html`, `style.
 
 These games provide practice opportunities, not a diagnostic assessment, vision therapy, or a proven treatment for dyslexia. Transfer to reading and everyday tasks needs evaluation. Choose activities by observed need rather than diagnosis. Children with vision, motor, attention, or communication needs may need individualized adaptations. AAC access must never depend on completing the games. See the in-app guide for details and source links.
 
-
 ### Faster answer flow
 
 Correct taps or drops now get brief positive feedback and advance after about 0.9 seconds. Ordering, collecting, counting, and building tasks check automatically when complete; mistakes remain available for immediate retry. No Check/Let’s see/Next sequence is needed. Open topic choices finish after one choice and retain its picture on the completion screen. The drop area visibly holds the chosen trains, animals, or picnic picture, including when revised or checked.
 
 Stories and movement remain self-paced. Finishing a story or an open plan uses one action. Automatic progress can be paused in play; Getting started offers an optional step-by-step preference. The `?flow=manual` URL is also available for assisted practice and baseline regression testing. No answer deadline or speed score is introduced. `tests/quick-play.cjs` checks the default flow across the course engines; `tests/choice-stays.cjs` checks retained touch/mouse drops, keyboard/tap, revision, cancellation, and resetting.
 
-
 `tests/startup.cjs` deliberately stalls external font services and verifies that the home page, skill/course navigation, first game, and automatic next round still work.
-
 
 ### Illustrated picture adventures and practical help
 
@@ -208,9 +211,7 @@ The picture library has 24 authored storylines, 12 character designs (including 
 
 `tests/helpful-hands.cjs` reproduces the reported activity using actual Chromium touch events and mouse dragging, checks retained artwork, cancellation, keyboard selection, and applies all three supports to completed puzzles. `tests/worlds.cjs` plays all 24 adventures through five mechanics with touch/mouse/tap/keyboard, checks actual artwork after placement, retries, completion, download, leaving mid-feedback, mobile layout, and the picture gallery. Artwork was exhaustively checked for valid SVG and unique scene bodies across all 9,216 combinations; all 96 canonical story panels were visually reviewed. Physical iOS/Android hardware has not been tested. The app is supplementary educational play, not an evaluated clinical intervention.
 
-
 Default activities now finish after one successful task, rather than forcing three or five near-identical rounds. Repetition is optional. The assisted step-by-step preference retains the longer original practice sets. In guided courses there is one clearly labelled next activity, a return to the course, and direct replay; the old unrelated next-game action no longer competes with course navigation. Picture Adventures alternates five mechanics without adjacent repeats.
-
 
 ### Everyday object vocabulary library
 
@@ -222,7 +223,6 @@ Pictures are reusable static assets under `dist/vocabulary/pictures/`. The share
 
 All 1,136 images were checked for valid SVG, existing files, canvas bounds, and unique drawing geometry after removing colours and text labels. Contact sheets covering every assigned object were visually reviewed and ambiguous/clipped details were corrected. `tests/vocabulary-assets.cjs` verifies these structural invariants and all 100×20 source links. `tests/vocabulary-library.cjs` covers library browsing/search, saved words, downloads, all 20 course activities through 5 mechanics, retained touch/mouse drops, keyboard choices, cancellation, course return, and reuse in existing noun games. Visual resemblance is not a guarantee that every child will recognise a drawing; model unfamiliar words with real objects or photographs too.
 
-
 ### Continuous guided course play
 
 The default guided course now goes from correct-answer feedback straight into the next activity. It records the completed practice and replaces the current activity route without painting an intermediate completion menu. The final activity has one clear course-end screen. Pause/Resume holds automatic progress; Finish for now returns to the course and cancels pending transitions. Self-paced stories, exploratory naming and movement still wait for a single Next activity action. Optional assisted step-by-step mode retains manual pacing.
@@ -231,13 +231,11 @@ Every guided activity has a visible Why we’re playing explanation underneath, 
 
 `tests/course-flow.cjs` exercises the actual default Shape spotter path, a full six-activity course with matching/sorting/pairs, transitions between picture/vocabulary/support engines, wrong-answer retry, Pause/Resume, stopping during feedback, browser Back, course completion, restored keyboard focus, and mobile layout. Individual-engine regression fixtures deliberately pause at task boundaries using the `spotmatch-course-flow=manual` test preference, so they can inspect completion records; the default course flow is tested separately.
 
-
 ### Supported character poses
 
 Sleeping scenes use a separate closed-eye head resting on a pillow, with the body under a duvet. Sitting animals have bent legs and a supporting seat. Shared action scenes use one pair of arms with hands placed against the held prop; pouring, handwashing, and shoe brushing include the person and supporting furniture. Story scenes place wheelchairs beside the bed during sleep.
 
 `tests/natural-scenes.cjs` checks pillow/head and blanket/mattress contact in all four animal illustrations, seats, valid action SVGs, and all twelve story sleepers. The 96 canonical story panels and sleeping/seated character sheets were visually reviewed; automated contact and syntax checks supplement that review, rather than measuring how recognisable a picture is to a child.
-
 
 ### Parent and teacher support home
 
@@ -245,13 +243,11 @@ The default home introduces support for children with special educational needs.
 
 `npm run test:home` runs a DOM-only smoke test using LinkeDOM: loads the actual script sequence, renders all sections, follows all 16 course links and 16 activity links, opens all eight guidance sections, and checks the starter/resume and section-jump controls. This does not verify browser layout, touch interactions, or visual appearance. Browser QA for this update was unavailable because the Sites managed preview browser tool was not exposed in the session.
 
-
 ### Compact support navigation
 
 The home now shows one grid of eight illustrated choices, switched between support needs and skills. It removes the duplicate topic menu, full support articles, repeated skills grid, and large resource banners. A recent-course resume strip appears only when useful. Support cards open bookmarkable `#support/<id>` pages with two immediately playable activities, two course links, and collapsed research/adaptation guidance. The full guidance returns to the chosen support area. Course pages lead with the goal and activities; setup guidance is expandable below the activity list.
 
 The updated DOM-only home test covers all support routes, direct games, course links, research, reload/return navigation, skill view, and resuming. It also checks that the default home does not render the detailed game/research lists. Syntax and DOM checks pass. Browser layout and touch QA were unavailable for this redesign because the Sites managed browser tool was not exposed; updated browser fixtures are retained for use when that tool is available.
-
 
 ### Early-reading starter courses
 
@@ -259,20 +255,20 @@ The existing support home stays compact. Early Reading offers letter forms and b
 
 The early-reading collection contains 12 courses, 36 games and 110 short challenges:
 
-| Course | Games |
-| --- | --- |
-| Getting to know letters | Robot’s wobbly letter workshop; Post for the penguin; Letters in silly outfits |
-| Letters carry sounds | Snake’s disappearing disguise; Special sound delivery; The forgetful robot’s visitors |
-| Hear it, move it, build it | Duck’s sound stepping stones; Pack the sound boxes; One tiny change, one new word |
-| Join the sounds | The slippery sound slide; Build a bridge for a very small duck; Read the ridiculous parcel |
-| Word builders | The word machine has hiccups; Labels for a mixed-up shop; Robot ate a letter! |
-| New words, familiar tools | New signs in Noodle Street; Names for the tiny space potatoes; Two letters, one travelling sound |
-| Words become familiar | The shop that keeps moving; Read it, then let the cat do it; A little book with very silly guests |
-| Read something that matters | You are the story director; A note for a muddled friend; What happens on the next page? |
-| Letters that look alike | Bubble Post: the topsy-turvy delivery van; Tail Detectives: mysteries in the woods; Puppet Theatre: you direct the show |
-| Letter details & neighbour sounds | Robot’s round-part repair shop; The arch-shaped garage; Neighbour sounds at the garden gate |
-| Keep every sound in the word | Who rides at the front or the back?; The every-sound express; One cup, a crowd of cups! |
-| Read, arrange & repair | The jumbled sentence carriages; Which little scene fits?; Robot printed the wrong label! |
+| Course                            | Games                                                                                                                   |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Getting to know letters           | Robot’s wobbly letter workshop; Post for the penguin; Letters in silly outfits                                          |
+| Letters carry sounds              | Snake’s disappearing disguise; Special sound delivery; The forgetful robot’s visitors                                   |
+| Hear it, move it, build it        | Duck’s sound stepping stones; Pack the sound boxes; One tiny change, one new word                                       |
+| Join the sounds                   | The slippery sound slide; Build a bridge for a very small duck; Read the ridiculous parcel                              |
+| Word builders                     | The word machine has hiccups; Labels for a mixed-up shop; Robot ate a letter!                                           |
+| New words, familiar tools         | New signs in Noodle Street; Names for the tiny space potatoes; Two letters, one travelling sound                        |
+| Words become familiar             | The shop that keeps moving; Read it, then let the cat do it; A little book with very silly guests                       |
+| Read something that matters       | You are the story director; A note for a muddled friend; What happens on the next page?                                 |
+| Letters that look alike           | Bubble Post: the topsy-turvy delivery van; Tail Detectives: mysteries in the woods; Puppet Theatre: you direct the show |
+| Letter details & neighbour sounds | Robot’s round-part repair shop; The arch-shaped garage; Neighbour sounds at the garden gate                             |
+| Keep every sound in the word      | Who rides at the front or the back?; The every-sound express; One cup, a crowd of cups!                                 |
+| Read, arrange & repair            | The jumbled sentence carriages; Which little scene fits?; Robot printed the wrong label!                                |
 
 These are English starter examples using selected letters and short words, not a complete alphabet/phonics programme or an evaluated intervention. An adult models sounds, blending, and unfamiliar helper words. There is no recorded voice or speech recognition. Each game exposes the spellings used and a grown-up cue. Pages and parcels record shared practice; built words and selected pictures are separate response types. No independent-reading, diagnostic, or mastery score is produced. Progress stores explored activities and response types locally, without a child name or recorded voice.
 
@@ -284,7 +280,6 @@ Validation: `npm run test:reading` runs default and manual DOM tests covering ev
 
 `npm run test:reading:browser` is a browser QA fixture for actual touch drops, mouse swaps, keyboard interaction, pause/stop, and responsive layouts. It was not executed in this session: the Sites managed browser tool was unavailable. DOM/drop-callback and static-art checks do not verify browser layout, physical touch, pronunciation, retention, or educational effectiveness.
 
-
 ### Optional letter-colour cues and further early reading
 
 Four added courses provide 12 games and 37 challenges around b/d, p/q, m/n, n/u, m/w, taught sound contrasts, word edges, adjacent consonants, plural endings, sentence order and meaning. They appear inside the existing support and skill categories. One newly featured Early Reading game is Bubble post.
@@ -292,7 +287,6 @@ Four added courses provide 12 games and 37 challenges around b/d, p/q, m/n, n/u,
 A consistent dark-colour palette is optional and stored only as a browser display preference. Colour changes do not reset placed tiles or alter answers. Letter form, stem/curve diagrams, labels and text remain available; the Puppet Theatre game deliberately uses ordinary dark print regardless of the stored colour preference. Colour is a practical prompt whose effectiveness in this app has not been evaluated, not a dyslexia treatment. Reversals alone do not diagnose dyslexia. Parent guidance links to W3C colour accessibility guidance and IDA information alongside the existing reading evidence. Adjacent consonants remain separate phonemes, and the plural-ending cue distinguishes /s/ in cats/cups from /z/ in dogs. English q is explained as a letter-form exercise, normally taught with u for spelling.
 
 `reading-more-data.js`, `reading-more.js` and `reading-more.css` extend the existing engine without changing the compact home. DOM checks exercise all 110 reading challenges, retained moves, retries, automatic/manual pacing, research navigation and the colour toggle. Additional checks verify at least 4.5:1 contrast for the letter palette against the actual light tile backgrounds and that plain-print practice stays neutral. The new vector letter models were rasterised and visually reviewed in coloured and plain versions. Live browser layout and physical touch testing remain unverified in this session; the retained browser fixture adds the delivery van, clue-reconstruction and puppet-program drag, colour toggle and sentence-building checks for later execution.
-
 
 ### Three different play worlds for letter lookalikes
 
@@ -309,7 +303,6 @@ Design study: [Teach Your Monster’s official description](https://help.teachyo
 Research context: [Wouters et al. (2013)](https://doi.org/10.1037/a0031311) found learning advantages in the included serious-game studies but did not establish that games were generally more motivating than conventional instruction. [Sailer & Homner (2020)](https://doi.org/10.1007/s10648-019-09498-w) found effects that varied with outcomes and study conditions. These broad findings do not validate these games for children with special educational needs. Explicit teaching, accessible input and an adult’s observations remain essential; engagement and learning need evaluation with intended users.
 
 `tests/reading-adventures-dom.cjs` covers the actual tap handlers and retained drag descriptors across all nine missions: nonlinear routes, wrong-address cargo retention, clue uniqueness, visible wrong reconstructions, program undo/overwrite/swap, colour changes preserving the world, stale-drop cancellation, pause/stop, reset and automatic course continuation. It runs with default and manual pacing. The browser fixture is updated for real touch/mouse/keyboard and narrow layouts but was not executable in this Sites session because the managed browser tool was unavailable. DOM tests and static SVG review do not establish physical touch or browser layout quality.
-
 
 ### Retired reveals and purposeful prereading play
 
@@ -328,7 +321,6 @@ Design references reviewed: [Sago Mini Toolbox](https://sagomini.com/apps/toolbo
 
 `npm run test:purposeful` verifies all replacements through actual DOM handlers and retained drag callbacks in default and manual pacing, meaningful scene changes, wrong-action recovery, stale-event rejection, pause/stop, scoped progress migration, route compatibility and automatic progression. Reading/home regression checks remain separate. Nineteen static SVG states were checked for valid XML, distinct content, and visual clarity. Browser fixtures were updated, but physical touch and responsive browser layout remain unverified when the Sites browser tool is unavailable.
 
-
 ### Direct interaction update
 
 The scripted `ppAction` advance button was removed. Duck, the parcel and boat are selectable and draggable. Boarding/loading can happen in either order. Pump/drain and gate controls change only the lock; they cannot perform the rescue. A crossing leaves passengers and cargo aboard until the child unloads them. Wrong destinations preserve the scene, and return trips remain solvable. The bank, boat and dock support the same actions with tap/select-place or dragging.
@@ -337,11 +329,9 @@ The beach, forest and moon stories now use movable buckets, flags, seeds, wateri
 
 Tests explicitly reject automatic boarding/unloading, check that pumping/opening alone cannot solve the rescue, cover both loading/unloading orders and safe return trips, and verify movable story props and pipe swaps. A scoped completion migration lets the updated activities be tried afresh without clearing other courses. DOM/drop-descriptor checks are not physical pointer or browser-layout validation; an updated dedicated browser fixture is retained for that work when the supported browser tool is available.
 
-
 ### Illustration quality audit
 
 Corrected shared scene contact/proportions and twelve vocabulary drawings after a complete asset-family audit. [Coverage, fixes and repeatable checks](docs/illustration-audit.md) document the visual review separately from the full generated-SVG and geometry checks. `npm run test:art` guards the asset inventory, surface contacts, limb proportions and native viewBoxes.
-
 
 ## Twenty new short-word games
 

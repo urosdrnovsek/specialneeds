@@ -9,7 +9,9 @@ export const AREAS = [
   { id: 'think', name: 'Thinking & order', colour: '#7a9f4f' },
   { id: 'read', name: 'Letters & reading', colour: '#8c6bc4' },
   { id: 'focus', name: 'Attention & plans', colour: '#d1a23b' },
-  { id: 'calm', name: 'Calm & body', colour: '#3f9e9a' }
+  { id: 'calm', name: 'Calm & body', colour: '#3f9e9a' },
+  { id: 'numbers', name: 'Numbers & patterns', colour: '#c4613f' },
+  { id: 'feel', name: 'Feelings & friends', colour: '#c4507f' }
 ];
 
 const g = goal => ({ choices: 3, trials: 3, ...goal });
@@ -221,6 +223,125 @@ export const GOALS = [
     trials: 1
   })
 ];
+
+GOALS.push(
+  g({
+    id: 'count-5',
+    area: 'numbers',
+    template: 'count',
+    title: 'Counts things to 5',
+    activity: 'Count for Teddy',
+    why: 'Gives an exact number of things: counting with one number for each thing.',
+    how: 'Count out loud together as each thing goes on the plate, touching each one. The last number says how many.',
+    away: 'Lay the table together: “We need 3 spoons.”',
+    targets: ['1', '2', '3', '4', '5'],
+    things: [
+      'apple',
+      'strawberry',
+      'cookie',
+      'ball',
+      'building-block',
+      'orange',
+      'carrot',
+      'cupcake',
+      'duck',
+      'egg'
+    ]
+  }),
+  g({
+    id: 'count-10',
+    area: 'numbers',
+    template: 'count',
+    title: 'Counts things to 10',
+    activity: 'Count for Teddy',
+    why: 'Counts larger groups accurately, up to 10.',
+    how: 'Move each thing as you count it, so nothing is counted twice.',
+    away: 'Count stairs, buttons or grapes together.',
+    targets: ['6', '7', '8', '9', '10'],
+    things: [
+      'apple',
+      'strawberry',
+      'cookie',
+      'ball',
+      'building-block',
+      'orange',
+      'carrot',
+      'cupcake',
+      'duck',
+      'egg'
+    ]
+  }),
+  g({
+    id: 'patterns',
+    area: 'numbers',
+    template: 'pattern',
+    title: 'Continues a pattern',
+    activity: 'Bead patterns',
+    why: 'Sees what repeats and what comes next (early maths and reasoning).',
+    how: 'Say the pattern out loud with a rhythm: “red, blue, red, blue…”. Clap it together.',
+    away: 'Make bead strings, or patterns with spoons and forks on the table.',
+    targets: ['AB', 'AAB', 'ABB', 'ABC']
+  }),
+  g({
+    id: 'pairs',
+    area: 'focus',
+    template: 'pairs',
+    title: 'Remembers where things are',
+    activity: 'Memory pairs',
+    why: 'Turns cards to find pairs: visual memory, attention and taking it step by step.',
+    how: 'Start with 2 or 3 pairs. Name each picture as it turns over.',
+    away: 'Play pairs with real socks or shoes.',
+    targets: ['2', '3', '4', '6'],
+    pool: [
+      'apple',
+      'ball',
+      'cup',
+      'duck',
+      'teddy-bear',
+      'banana',
+      'hat',
+      'drum',
+      'flower',
+      'star',
+      'moon',
+      'balloon'
+    ]
+  }),
+  g({
+    id: 'feelings',
+    area: 'feel',
+    template: 'feel',
+    title: 'Knows feelings',
+    activity: 'How do they feel?',
+    why: 'Recognises happy, sad, angry, scared and surprised from a face and a little story, and learns what helps.',
+    how: 'Make the face together in a mirror. Talk about a time you felt that way too.',
+    away: 'Name feelings in the moment: “You look angry. The tower fell down.”',
+    targets: ['happy', 'sad', 'angry', 'scared', 'surprised']
+  }),
+  g({
+    id: 'catch-names',
+    area: 'feel',
+    template: 'catch',
+    title: 'Plays catch with friends: names',
+    activity: 'Catch!',
+    why: 'Listens for a friend’s name and throws the ball to them (listening, turn-taking).',
+    how: 'Play the same game with a real soft ball: say a name, then throw.',
+    away: 'Roll a ball back and forth, saying “my turn, your turn”.',
+    targets: ['leo', 'mia', 'sam', 'ava', 'noah', 'zara', 'ben', 'lily']
+  }),
+  g({
+    id: 'catch-clues',
+    area: 'feel',
+    template: 'catch',
+    variant: 'clue',
+    title: 'Knows how friends are different',
+    activity: 'Catch!',
+    why: 'Finds a friend from a clue about them (“who uses a walker”): listening and learning about difference.',
+    how: 'Talk about what each thing helps with: the cane helps Ben find the way, the tablet helps Mia talk.',
+    away: 'Notice glasses, wheelchairs and hearing aids out and about, and talk about how they help.',
+    targets: ['leo', 'mia', 'sam', 'ava', 'noah', 'zara', 'ben', 'lily']
+  })
+);
 
 export const goalById = id => GOALS.find(goal => goal.id === id);
 export const STARTER_GOALS = ['know-things', 'sort-groups', 'ask-want', 'routines'];

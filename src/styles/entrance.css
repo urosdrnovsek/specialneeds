@@ -129,7 +129,7 @@
   }
 }
 .ring-kid {
-  --a: calc(var(--i) * 45deg - 90deg);
+  --a: calc(var(--i) * var(--step, 45deg) - 90deg);
   position: absolute;
   left: 50%;
   top: 50%;
@@ -415,7 +415,7 @@
 }
 
 /* Wide screens: the course card stands beside the circle, so the circle keeps its full size. */
-@media (min-width: 1000px) and (min-aspect-ratio: 5/4) {
+@media (min-width: 1240px) and (min-aspect-ratio: 5/4) {
   .ring {
     --ring: min(92vw, calc(100dvh - 210px), 700px);
   }

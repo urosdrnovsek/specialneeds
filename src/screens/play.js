@@ -108,6 +108,16 @@ export function playView({ tryGoal = null, kid = null } = {}) {
       if (words) say(words);
       return;
     }
+    if (result === 'miss') {
+      // Part of the game (two memory cards that do not match): counted, but no extra help.
+      st.wrong++;
+      sound.again();
+      render();
+      const words = st.sayNow;
+      st.sayNow = null;
+      if (words) say(words);
+      return;
+    }
     if (result === 'wrong') {
       st.wrong++;
       sound.again();

@@ -1,0 +1,117 @@
+// Count for Teddy: Teddy asks for an exact number of things. The child moves them onto the plate one by
+// one (each is counted out loud), can take one back, and rings the bell when the plate is ready.
+import { html, raw } from '../core/html.js';
+import { picture, label } from '../data/vocab.js';
+import { pickTarget } from '../engine/session.js';
+import { rng } from '../core/util.js';
+import { teddy, ICONS } from '../art/scenes.js';
+
+const plural = (n, id) => `${n} ${label(id)}${n === 1 ? '' : label(id).endsWith('s') ? '' : 's'}`;
+const dots = n =>
+  html`<span class="dots" aria-hidden="true">${Array.from({ length: n }, () => html`<i></i>`)}</span>`;
+
+export default {
+  id: 'count',
+  icon: ICONS.count,
+  make({ goal, state, entry, round, seed, activity }) {
+    const target = pickTarget(state, entry, goal, round, seed, activity.bag);
+    activity.bag.push(target);
+    const r = rng(seed + round * 43),
+      n = Math.max(1, Math.min(10, Number(target) || 3));
+    return {
+      target,
+      n,
+      thing: r.pick(goal.things),
+      pile: Math.min(12, Math.max(3, n + 2 + r.int(2))),
+      moved: []
+    };
+  },
+  say: t => `Teddy wants ${plural(t.n, t.thing)}. Put them on the plate, then ring the bell.`,
+  model: t =>
+    t.moved.length < t.n
+      ? `One more. Count with me: ${t.moved.length + 1}.`
+      : `That is ${t.n}. Ring the bell.`,
+  cue(t) {
+    if (t.moved.length > t.n) return `[data-act="back"][data-arg="${t.moved[t.moved.length - 1]}"]`;
+    if (t.moved.length === t.n) return '[data-act="done"]';
+    const next = Array.from({ length: t.pile }, (_, i) => i).find(i => !t.moved.includes(i));
+    return `[data-act="give"][data-arg="${next}"]`;
+  },
+  view(t, st) {
+    return html`<div class="count">
+      <div class="count-ask">
+        <div class="teddy-wrap">${raw(teddy())}</div>
+        <div class="speech count-speech">
+          <b class="count-num">${t.n}</b> ${picture(t.thing, { cls: 'speech-thing' })}
+          ${st.level >= 3 ? dots(t.n) : ''}
+        </div>
+      </div>
+      <div class="count-table">
+        <div class="pile" aria-label="Things to count">
+          ${Array.from({ length: t.pile }, (_, i) =>
+            t.moved.includes(i)
+              ? html`<span class="pile-gap" aria-hidden="true"></span>`
+              : html`<button
+                  class="thing count-thing"
+                  data-act="give"
+                  data-arg="${i}"
+                  data-drag="${i}"
+                  aria-label="${label(t.thing)}: put on the plate"
+                >
+                  ${picture(t.thing)}
+                </button>`
+          )}
+        </div>
+        <div class="plate-wrap">
+          <div
+            class="plate ${st.wrongId ? 'nope' : ''}"
+            data-drop="plate"
+            role="group"
+            aria-label="Teddy’s plate: ${t.moved.length}"
+          >
+            ${t.moved.map(
+              (i, k) =>
+                html`<button
+                  class="thing on-plate"
+                  data-act="back"
+                  data-arg="${i}"
+                  aria-label="${label(t.thing)} ${k + 1}: take it back"
+                >
+                  ${picture(t.thing)}<span class="count-tag">${k + 1}</span>
+                </button>`
+            )}
+          </div>
+          <p class="plate-count" aria-live="polite">${t.moved.length}</p>
+          <button class="bell-btn" data-act="done" aria-label="Ring the bell: the plate is ready">
+            🔔 Ready
+          </button>
+        </div>
+      </div>
+    </div>`;
+  },
+  act: {
+    give(t, st, arg) {
+      const i = Number(arg);
+      if (t.moved.includes(i) || i >= t.pile) return;
+      t.moved.push(i);
+      st.sayNow = String(t.moved.length);
+      return 'step';
+    },
+    back(t, st, arg) {
+      t.moved = t.moved.filter(i => i !== Number(arg));
+      st.sayNow = String(t.moved.length);
+      return 'step';
+    },
+    done(t, st) {
+      if (t.moved.length === t.n) return 'right';
+      st.wrongId = 'plate';
+      st.wrongSay = `That is ${t.moved.length}. Teddy wants ${t.n}.`;
+      return 'wrong';
+    }
+  },
+  drop(t, st, drag, drop) {
+    return drop === 'plate' ? this.act.give(t, st, drag) : undefined;
+  },
+  praise: t =>
+    `${Array.from({ length: t.n }, (_, i) => i + 1).join(', ')}. Yes! ${plural(t.n, t.thing)} for Teddy. Thank you!`
+};

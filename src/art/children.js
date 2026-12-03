@@ -15,8 +15,8 @@ export const KIDS = [
     pants: '#3f6fb5',
     extra: 'wheelchair',
     hello: 'Hi! I’m Leo. Zoom, zoom!',
-    course: { title: 'Where is it?', goals: ['in-on-under', 'sort-groups'] },
-    offer: 'Let’s hide my toy, then tidy up!'
+    course: { title: 'Where is it?', goals: ['in-on-under', 'sort-groups', 'catch-clues'] },
+    offer: 'Let’s hide my toy, tidy up and play catch!'
   },
   {
     id: 'mia',
@@ -28,8 +28,8 @@ export const KIDS = [
     pants: '#5b4b8a',
     extra: 'aac',
     hello: 'Hello! I talk with my tablet.',
-    course: { title: 'Talk with me', goals: ['ask-want', 'ask-more'] },
-    offer: 'Let’s ask Teddy with my talker!'
+    course: { title: 'Talk and play', goals: ['ask-want', 'feelings', 'catch-names'] },
+    offer: 'Let’s talk, find feelings and play catch!'
   },
   {
     id: 'sam',
@@ -41,7 +41,7 @@ export const KIDS = [
     pants: '#2f4858',
     extra: 'ear',
     hello: 'Hi! My ear defenders keep it quiet.',
-    course: { title: 'Quiet and calm', goals: ['calm-breathe', 'calm-choose'] },
+    course: { title: 'Quiet and calm', goals: ['calm-breathe', 'feelings', 'calm-choose'] },
     offer: 'Let’s take slow, quiet breaths together.'
   },
   {
@@ -54,7 +54,7 @@ export const KIDS = [
     pants: '#f0a34a',
     extra: 'glasses',
     hello: 'Hello! I can see you!',
-    course: { title: 'Look closely', goals: ['spy-clues', 'know-things'] },
+    course: { title: 'Look closely', goals: ['spy-clues', 'pairs', 'know-things'] },
     offer: 'Let’s look closely and play I spy!'
   },
   {
@@ -67,7 +67,7 @@ export const KIDS = [
     pants: '#5f7d3a',
     extra: 'hearing',
     hello: 'Hi! I hear you with my hearing aids.',
-    course: { title: 'First, next, last', goals: ['routines', 'remember-plan'] },
+    course: { title: 'What comes next?', goals: ['routines', 'patterns', 'remember-plan'] },
     offer: 'What comes next? Let’s find out!'
   },
   {
@@ -80,8 +80,8 @@ export const KIDS = [
     pants: '#365f8f',
     extra: 'walker',
     hello: 'Hello! Step, step, step!',
-    course: { title: 'Sort it out', goals: ['sort-groups', 'know-food'] },
-    offer: 'Let’s tidy up together!'
+    course: { title: 'Sort and count', goals: ['sort-groups', 'count-5', 'know-food'] },
+    offer: 'Let’s sort and count together!'
   },
   {
     id: 'ben',
@@ -93,7 +93,7 @@ export const KIDS = [
     pants: '#36454f',
     extra: 'cane',
     hello: 'Hi! Tap, tap goes my cane.',
-    course: { title: 'Shopping trip', goals: ['know-things', 'know-animals'] },
+    course: { title: 'Shopping trip', goals: ['know-things', 'count-5', 'know-animals'] },
     offer: 'Let’s go shopping for Teddy!'
   },
   {
@@ -143,8 +143,31 @@ function hair(k) {
   }
 }
 
-function face(k) {
-  return `<circle cx="70" cy="58" r="31" fill="${k.skin}" stroke="${OUT}" stroke-width="2.5"/>${hair(k)}<g class="kid-eyes"><circle cx="59" cy="58" r="3.6" fill="${OUT}"/><circle cx="81" cy="58" r="3.6" fill="${OUT}"/></g><circle cx="52" cy="68" r="5" fill="#f08a8a" opacity=".35"/><circle cx="88" cy="68" r="5" fill="#f08a8a" opacity=".35"/><path class="kid-smile" d="M61 70Q70 78 79 70" fill="none" stroke="${OUT}" stroke-width="2.6" stroke-linecap="round"/>`;
+// Feelings: eyebrows, eyes and mouth change together; everything else stays the same child.
+const MOODS = {
+  happy: { mouth: 'M60 69Q70 80 80 69', brows: '' },
+  sad: {
+    mouth: 'M61 76Q70 68 79 76',
+    brows: 'M51 51L63 47M77 47L89 51',
+    extra: `<path d="M55 64Q53 69 55 71Q58 71 57 66Z" fill="#7cc4e8"/>`
+  },
+  angry: { mouth: 'M61 75Q70 71 79 75', brows: 'M51 46L64 51M76 51L89 46' },
+  scared: {
+    mouth: 'M62 75Q65 72 68 75T74 75T80 75',
+    brows: 'M51 47Q57 42 63 46M77 46Q83 42 89 47',
+    eyes: 4.6
+  },
+  surprised: { mouth: '', brows: 'M51 45Q57 40 63 44M77 44Q83 40 89 45', eyes: 4.4, open: true }
+};
+export const FEELINGS = Object.keys(MOODS);
+
+function face(k, mood = 'happy') {
+  const m = MOODS[mood] || MOODS.happy;
+  const eyes = m.eyes || 3.6;
+  const mouth = m.open
+    ? `<ellipse class="kid-smile" cx="70" cy="74" rx="5" ry="6.5" fill="${OUT}"/>`
+    : `<path class="kid-smile" d="${m.mouth}" fill="none" stroke="${OUT}" stroke-width="2.6" stroke-linecap="round"/>`;
+  return `<circle cx="70" cy="58" r="31" fill="${k.skin}" stroke="${OUT}" stroke-width="2.5"/>${hair(k)}<g class="kid-eyes"><circle cx="59" cy="58" r="${eyes}" fill="${OUT}"/><circle cx="81" cy="58" r="${eyes}" fill="${OUT}"/></g>${m.brows ? `<path class="kid-brows" d="${m.brows}" fill="none" stroke="${OUT}" stroke-width="2.6" stroke-linecap="round"/>` : ''}<circle cx="52" cy="68" r="5" fill="#f08a8a" opacity=".35"/><circle cx="88" cy="68" r="5" fill="#f08a8a" opacity=".35"/>${mouth}${m.extra || ''}`;
 }
 
 /** Arms: 'wave' (default, open to hold hands), 'hold' (forward, holding something in front). */
@@ -159,8 +182,8 @@ const torso = k =>
 const legs = k =>
   `<rect x="50" y="144" width="16" height="40" rx="6" fill="${k.pants}" stroke="${OUT}" stroke-width="2.5"/><rect x="74" y="144" width="16" height="40" rx="6" fill="${k.pants}" stroke="${OUT}" stroke-width="2.5"/><ellipse cx="57" cy="188" rx="12" ry="5" fill="${OUT}"/><ellipse cx="83" cy="188" rx="12" ry="5" fill="${OUT}"/>`;
 
-function standing(k, pose, front = '') {
-  return `${legs(k)}${torso(k)}<rect x="62" y="84" width="16" height="12" fill="${k.skin}"/>${face(k)}${arms(k, pose)}${front}`;
+function standing(k, pose, front = '', mood) {
+  return `${legs(k)}${torso(k)}<rect x="62" y="84" width="16" height="12" fill="${k.skin}"/>${face(k, mood)}${arms(k, pose)}${front}`;
 }
 
 function extra(k) {
@@ -188,14 +211,13 @@ function extra(k) {
   }
 }
 
-/** One child as an SVG string. */
-export function kidSvg(k) {
+/** One child as an SVG string, with a feeling on their face (happy by default). */
+export function kidSvg(k, mood = 'happy') {
   let body;
   if (k.extra === 'wheelchair') {
     // Seated figure in the chair: thighs forward along the seat, shins down to the footrest.
-    body = `${extra(k)}<path d="M56 140H100V176" fill="none" stroke="${k.pants}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="104" cy="178" rx="10" ry="4.5" fill="${OUT}"/>${torso(k).replace('V146', '')}<rect x="62" y="84" width="16" height="12" fill="${k.skin}"/>${face(k)}${arms(k)}`;
-  } else if (k.extra === 'aac') body = standing(k, 'hold', extra(k));
-  else if (k.extra === 'walker') body = `${standing(k, 'wave')}${extra(k)}`;
-  else body = `${standing(k, 'wave')}${extra(k)}`;
-  return `<svg viewBox="0 0 140 200" aria-hidden="true" class="kid-art kid-${k.extra}"><ellipse cx="70" cy="194" rx="46" ry="5" fill="#2e3a3f" opacity=".12"/>${body}</svg>`;
+    body = `${extra(k)}<path d="M56 140H100V176" fill="none" stroke="${k.pants}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="104" cy="178" rx="10" ry="4.5" fill="${OUT}"/>${torso(k).replace('V146', '')}<rect x="62" y="84" width="16" height="12" fill="${k.skin}"/>${face(k, mood)}${arms(k)}`;
+  } else if (k.extra === 'aac') body = standing(k, 'hold', extra(k), mood);
+  else body = `${standing(k, 'wave', '', mood)}${extra(k)}`;
+  return `<svg viewBox="0 0 140 200" aria-hidden="true" class="kid-art kid-${k.extra} mood-${mood}"><ellipse cx="70" cy="194" rx="46" ry="5" fill="#2e3a3f" opacity=".12"/>${body}</svg>`;
 }
