@@ -1031,6 +1031,7 @@
 /* ---- Bead patterns ---- */
 .pattern {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 22px;
   justify-items: center;
   width: min(100%, 900px);
@@ -1055,7 +1056,9 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: min(84px, 10vw);
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 84px;
   aspect-ratio: 1;
   font-weight: 900;
   font-size: 1.6rem;
@@ -1234,5 +1237,125 @@
 @media (prefers-reduced-motion: reduce) {
   .catch-ball.flown {
     animation: none;
+  }
+}
+
+/* Phones: every game fits the screen without scrolling the answer away. */
+@media (max-width: 640px) {
+  .string {
+    gap: 2px;
+  }
+  .string-bead {
+    font-size: 1.1rem;
+    border-width: 2px;
+  }
+  .bead-box {
+    gap: 8px;
+    padding: 10px;
+  }
+  .bead-choice {
+    width: 74px;
+    padding: 6px;
+    font-size: 0.9rem;
+  }
+  .bead-choice .bead-art {
+    width: 48px;
+  }
+  .plate {
+    min-height: 96px;
+    padding: 10px;
+  }
+  .count {
+    gap: 8px;
+  }
+  .count-ask .teddy-wrap {
+    width: 70px;
+  }
+  .count-table {
+    gap: 8px;
+  }
+  .pile {
+    grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+    gap: 5px;
+    padding: 8px;
+  }
+  .bell-btn {
+    min-height: 48px;
+  }
+  .on-plate {
+    width: 52px;
+  }
+  .plate-count {
+    font-size: 1.5rem;
+  }
+  .feel-choices {
+    gap: 8px;
+  }
+  .feel-choice {
+    width: 104px;
+    padding: 6px;
+    font-size: 1rem;
+  }
+  .feel-face {
+    width: 56px;
+  }
+  .feel-story {
+    font-size: 1.05rem;
+  }
+  .feel-scene {
+    grid-template-columns: minmax(80px, 124px) minmax(56px, 96px);
+    padding: 8px 14px;
+  }
+  .feel-kid .kid-art {
+    min-height: 100px;
+  }
+  .feel {
+    gap: 8px;
+  }
+  .board {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .aac {
+    padding: 4px;
+    font-size: 0.85rem;
+  }
+  .ask-teddy .teddy-wrap {
+    width: 84px;
+  }
+  .calm-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .calm-card {
+    padding: 4px;
+    font-size: 0.85rem;
+  }
+  .seq {
+    gap: 10px;
+  }
+  .seq-slots {
+    gap: 6px;
+  }
+  .slot {
+    padding: 6px 4px;
+    border-radius: 16px;
+  }
+  .slot-empty {
+    font-size: 1.6rem;
+  }
+  .seq-cards {
+    width: 100%;
+    gap: 8px;
+  }
+  .seq-card {
+    width: calc((100% - 24px) / 4);
+    min-width: 0;
+    padding: 5px;
+    border-radius: 16px;
+    font-size: 0.8rem;
+  }
+  .seq-title {
+    font-size: 1.15rem;
   }
 }

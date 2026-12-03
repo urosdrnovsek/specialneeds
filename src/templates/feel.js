@@ -23,11 +23,11 @@ const STORIES = {
     ['toy-car', 'Someone grabbed {n}’s toy car.']
   ],
   scared: [
-    ['cloud', 'There is a big storm with very loud thunder.'],
-    ['moon', '{n} heard a loud bang in the dark.']
+    ['moon', '{n} woke up in the dark and heard a strange noise.'],
+    ['drum', 'Someone banged a big drum right next to {n}.']
   ],
   surprised: [
-    ['box', 'A bunny jumped out of the box!'],
+    ['bunny', 'A bunny suddenly hopped up to {n}!'],
     ['party-hat', 'Everyone jumped out and shouted “Hello, {n}!”']
   ]
 };

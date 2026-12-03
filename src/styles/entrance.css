@@ -107,7 +107,7 @@
 .ring {
   --ring: min(92vw, calc(100dvh - 240px), 700px);
   position: relative;
-  margin: calc(var(--ring) * 0.05) 0 calc(var(--ring) * 0.03);
+  margin: calc(var(--ring) * 0.05) 0 calc(var(--ring) * 0.08);
   width: var(--ring);
   height: var(--ring);
   flex: none;

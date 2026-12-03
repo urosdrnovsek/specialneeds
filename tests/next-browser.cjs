@@ -156,6 +156,7 @@ function state(child = {}, goals = null) {
       { width: 820, height: 1180 }
     ]) {
       await page.setViewportSize(size);
+      await page.waitForTimeout(300); // let the layout settle after the resize
       const overlap = await page.evaluate(() => {
         const card = document.querySelector('.offer-card')?.getBoundingClientRect();
         if (!card) return [];
@@ -622,6 +623,49 @@ function state(child = {}, goals = null) {
       await page.waitForTimeout(250);
       const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       assert(over <= 1, `${hash} scrolls sideways by ${over}px`);
+    }
+    // Every activity fits a phone: nothing inside the game spills sideways, and the game and its
+    // Help button fit on the screen without scrolling (checked at 375 × 740 and 390 × 844).
+    const goalIds = [
+      ...fs
+        .readFileSync(path.join(root, 'src/data/goals.js'), 'utf8')
+        .matchAll(/id: '([a-z0-9-]+)',\s+area:/g)
+    ].map(m => m[1]);
+    assert(goalIds.length >= 21, 'all goals found');
+    for (const size of [
+      { width: 375, height: 740 },
+      { width: 390, height: 844 }
+    ]) {
+      await page.setViewportSize(size);
+      for (const id of goalIds) {
+        await page.goto('https://spot-match.test/#/try/' + id);
+        await page.waitForSelector('.play.task');
+        await page.waitForTimeout(150);
+        const fit = await page.evaluate(() => {
+          const stage = document.querySelector('.stage').getBoundingClientRect();
+          const spill = [...document.querySelectorAll('.stage *')]
+            .filter(e => {
+              const r = e.getBoundingClientRect();
+              return r.width && (r.right > stage.right + 2 || r.left < stage.left - 2);
+            })
+            .map(e => e.className?.baseVal ?? e.className)
+            .slice(0, 3);
+          const help = document.querySelector('[data-act="help"]').getBoundingClientRect();
+          return {
+            spill,
+            sideways: document.documentElement.scrollWidth - innerWidth,
+            helpBottom: help.bottom
+          };
+        });
+        const where = `${id} at ${size.width}x${size.height}`;
+        assert.deepEqual(fit.spill, [], `${where}: spills out of the game`);
+        assert(fit.sideways <= 1, `${where}: scrolls sideways`);
+        assert.equal(await page.locator('.stage .pic.missing').count(), 0, `${where}: a picture is missing`);
+        assert(
+          fit.helpBottom <= size.height,
+          `${where}: Help is below the screen (${Math.round(fit.helpBottom)})`
+        );
+      }
     }
     assert.deepEqual(errors, []);
     await context.close();

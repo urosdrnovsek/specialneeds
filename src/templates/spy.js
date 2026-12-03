@@ -34,7 +34,8 @@ export default {
   view(t, st) {
     return html`<div class="spy">
       <div class="spy-clue">
-        <span class="spy-glass" aria-hidden="true">🔍</span> I spy something that <b>${t.clue}</b>.
+        <span class="spy-glass" aria-hidden="true">🔍</span
+        ><span>I spy something that <b>${t.clue}</b>.</span>
         ${st.level >= 3 ? html`<span class="clue-pic">${picture(t.target)}</span>` : ''}
       </div>
       <div class="spy-room">
