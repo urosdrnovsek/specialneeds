@@ -332,12 +332,26 @@ function state(child = {}, goals = null) {
     });
     await page.click('[data-act="play"]');
     await page.waitForSelector('.choose-reward');
+    // The treat screen shows the games first: the treats are not mistaken for the activities.
+    assert.equal(await page.locator('.choose-games li').count(), 12);
     await page.click('[data-act="reward"][data-arg="music"]');
     await playThrough(page);
     const s = await saved(page);
     assert.deepEqual([...new Set(s.trials.map(t => t.g))].sort(), [...all].sort());
     assert.equal(s.sessions[0].n, 12);
     assert.equal(s.sessions[0].r, 'music');
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
+  // 3a. A friend's course with two treats set up starts straight on the friend's first game.
+  {
+    const { context, page, errors } = await open('#/', { seed: state({ rewards: ['bubbles', 'music'] }) });
+    await page.click('[data-act="kid"][data-arg="zara"]');
+    await page.click('[data-act="withKid"]');
+    await page.waitForSelector('.play.task[data-template="sort"]');
+    assert.equal(await page.locator('.choose-reward').count(), 0);
+    assert.equal(await page.locator('.schedule .sched').count(), 4, 'three games, then the treat');
     assert.deepEqual(errors, []);
     await context.close();
   }

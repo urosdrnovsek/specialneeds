@@ -36,8 +36,11 @@ export function playView({ tryGoal = null, kid = null } = {}) {
       ? courseSession(state, friend.course.goals)
       : buildSession(state);
   const rewards = (state.child.rewards || []).filter(id => REWARDS[id]);
-  let phase = tryGoal || !rewards.length ? 'task' : rewards.length === 1 ? 'task' : 'choose';
-  if (!tryGoal && rewards.length === 1) session.reward = rewards[0];
+  // A friend's course starts straight away with the first game (the treat comes at the end); the
+  // planned session lets the child choose the treat first, while showing the games that come before it.
+  let phase = tryGoal || friend || rewards.length < 2 ? 'task' : 'choose';
+  if (!tryGoal && rewards.length && phase === 'task')
+    session.reward = rewards[(session.seed ?? Date.now()) % rewards.length] || rewards[0];
   let task = null,
     st = null,
     busy = false,
@@ -268,9 +271,18 @@ export function playView({ tryGoal = null, kid = null } = {}) {
 
   function chooseScreen() {
     return html`<section class="play choose-reward scan-zone">
-      <h1 tabindex="-1">First we play, then…</h1>
-      <p class="lead">Choose your treat for the end.</p>
-      <div class="reward-choices">
+      <h1 tabindex="-1">First we play</h1>
+      <ol class="choose-games" aria-label="The games">
+        ${session.activities.map(a => {
+          const g = goalById(a.goalId);
+          return html`<li>
+            <span class="choose-game-icon" aria-hidden="true">${raw(TEMPLATES[g.template].icon)}</span
+            >${g.activity}
+          </li>`;
+        })}
+      </ol>
+      <p class="lead">Then a treat. Which one?</p>
+      <div class="reward-choices small">
         ${rewards.map(
           id =>
             html`<button class="reward-choice" data-act="reward" data-arg="${id}">

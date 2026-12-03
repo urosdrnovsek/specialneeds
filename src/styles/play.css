@@ -327,3 +327,35 @@
 .buddy.cheer svg {
   animation: hop 0.7s ease-out;
 }
+
+/* The treat screen shows the games first, so the treats never look like the activities. */
+.choose-games {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.choose-games li {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: 132px;
+  padding: 12px 8px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  font-weight: 800;
+  text-align: center;
+}
+.choose-game-icon svg {
+  width: 64px;
+  height: 64px;
+}
+.reward-choices.small .reward-choice {
+  width: min(160px, 38vw);
+  padding: 10px;
+  font-size: 1.05rem;
+}
