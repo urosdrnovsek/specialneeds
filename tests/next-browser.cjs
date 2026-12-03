@@ -1,0 +1,389 @@
+// The new entrance app (dist/index.html, built from src/): the welcome circle, a planned session with
+// every activity, the help ladder and its records, tap / drag / keyboard / switch play, the grown-ups
+// area, the parent lock, legacy links, blocked and corrupt storage, and axe checks.
+//   node tests/next-browser.cjs
+const { chromium } = require('playwright');
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const root = path.resolve(__dirname, '..');
+const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
+const types = {
+  '.js': 'application/javascript',
+  '.css': 'text/css',
+  '.svg': 'image/svg+xml',
+  '.json': 'application/json',
+  '.webmanifest': 'application/manifest+json'
+};
+const KEY = 'spotmatch-next-v1';
+const RETIRED = [
+  'Make Something Happen',
+  'Meet a New Word',
+  'My Favourite Adventure',
+  'Choose Our Activity',
+  'Show Me Your Choice',
+  'Describe Without Saying',
+  'Choose Your Adventure',
+  'Comfortable Controls',
+  'Direct the Adventure'
+];
+
+function state(child = {}, goals = null) {
+  return {
+    version: 1,
+    child: {
+      name: 'Maja',
+      access: 'touch',
+      voice: false,
+      sounds: false,
+      rate: 0.9,
+      calm: false,
+      help: 'least',
+      rewards: ['bubbles'],
+      activities: 1,
+      taught: 'satpinmdgockeurhbfl'.split(''),
+      lock: false,
+      setUp: true,
+      ...child
+    },
+    goals: (goals || ['know-things']).map(id => ({ id, on: true, targets: null, learned: [] })),
+    trials: [],
+    sessions: [],
+    real: {}
+  };
+}
+
+(async () => {
+  const browser = await chromium.launch({
+    ...(process.env.CHROMIUM_PATH
+      ? { executablePath: process.env.CHROMIUM_PATH }
+      : fs.existsSync('/usr/bin/chromium')
+        ? { executablePath: '/usr/bin/chromium' }
+        : fs.existsSync('/opt/pw-browsers/chromium')
+          ? { executablePath: '/opt/pw-browsers/chromium' }
+          : {}),
+    headless: true
+  });
+  async function open(
+    hash = '#/',
+    { seed = null, raw = null, blocked = false, viewport = { width: 1100, height: 820 } } = {}
+  ) {
+    const context = await browser.newContext({ viewport, reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    page.setDefaultTimeout(8000);
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await page.route('https://spot-match.test/**', r => {
+      const n = new URL(r.request().url()).pathname.slice(1) || 'index.html';
+      return r.fulfill({
+        contentType: types[path.extname(n)] || 'text/html',
+        body: fs.readFileSync(path.join(root, 'dist', n))
+      });
+    });
+    await page.addInitScript(
+      ([key, value, rawValue, block]) => {
+        if (block) {
+          const fail = () => {
+            throw new DOMException('Blocked', 'SecurityError');
+          };
+          Storage.prototype.getItem = fail;
+          Storage.prototype.setItem = fail;
+          Storage.prototype.removeItem = fail;
+          return;
+        }
+        if (sessionStorage.getItem('seeded')) return;
+        sessionStorage.setItem('seeded', '1');
+        if (rawValue !== null) localStorage.setItem(key, rawValue);
+        else if (value) localStorage.setItem(key, JSON.stringify(value));
+      },
+      [KEY, seed, raw, blocked]
+    );
+    await page.goto('https://spot-match.test/' + hash);
+    return { context, page, errors };
+  }
+  const saved = page => page.evaluate(k => JSON.parse(AppStorage.getItem(k)), KEY);
+  async function axeCheck(page, label) {
+    await page.addScriptTag({ content: axe });
+    const result = await page.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] }));
+    assert.deepEqual(
+      result.violations.map(v => `${label}: ${v.id} ${v.nodes[0]?.target}`),
+      [],
+      label
+    );
+  }
+  /** Plays until the end screen by following the help glow (each turn: Help, then the glowing choice). */
+  async function playThrough(page) {
+    for (let step = 0; step < 700; step++) {
+      if (await page.locator('.end').count()) return;
+      if (await page.locator('[data-act="startNext"]').count()) {
+        await page.click('[data-act="startNext"]');
+        continue;
+      }
+      if (await page.locator('.choose-reward').count()) {
+        await page.locator('[data-act="reward"]').first().click();
+        continue;
+      }
+      if (await page.locator('.reward-screen').count()) {
+        await page.click('[data-act="allDone"]');
+        continue;
+      }
+      const glow = page.locator('.stage .help-glow');
+      if (await glow.count()) {
+        await glow.first().click({ force: true });
+        await page.waitForTimeout(80);
+        continue;
+      }
+      const help = page.locator('[data-act="help"]:not([disabled])');
+      if (await help.count()) await help.click();
+      else await page.waitForTimeout(250);
+    }
+    throw Error('The session did not finish: ' + (await page.locator('#root').innerHTML()).slice(0, 1500));
+  }
+
+  // 1. The welcome circle: eight friends, greetings, the party, Play.
+  {
+    const { context, page, errors } = await open('#/', { seed: state() });
+    assert.equal(await page.locator('.ring-kid').count(), 8);
+    assert.match(await page.locator('h1').innerText(), /Hi, Maja!/);
+    const kids = page.locator('.ring-kid');
+    for (let i = 0; i < 8; i++) await kids.nth(i).click();
+    assert.match(await page.locator('.kid-bubble').innerText(), /Everyone is here/);
+    assert.equal(await page.locator('.ring.party').count(), 1);
+    await axeCheck(page, 'entrance');
+    const body = await page.locator('body').innerText();
+    for (const name of RETIRED) assert(!body.includes(name), name);
+    await page.click('[data-act="play"]');
+    await page.waitForSelector('.play.task');
+    assert.equal(await page.locator('.schedule .sched').count(), 2, 'one activity and the treat');
+    await axeCheck(page, 'play');
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
+  // 2. Help ladder ("try first, then help"): a try that does not fit adds a step and is recorded.
+  {
+    const { context, page, errors } = await open('#/play', { seed: state() });
+    await page.waitForSelector('[data-act="pick"]');
+    const target = await page.evaluate(() => document.querySelector('.speech-word').textContent.trim());
+    const wrong = page
+      .locator('[data-act="pick"]')
+      .filter({ hasNot: page.locator(`img[alt="${target}"]`) })
+      .first();
+    await wrong.click();
+    assert.equal(await page.locator('.stage .help-glow').count(), 1, 'glow after one try that did not fit');
+    assert.equal(await page.locator('.stage').getAttribute('data-help'), '1');
+    await page.click('[data-act="help"]');
+    assert.equal(await page.locator('.stage .help-hand').count(), 1, 'pointing hand at step 2');
+    await page.click('[data-act="help"]');
+    assert.equal(await page.locator('.speech .bubble-pic').count(), 1, 'the picture is shown at step 3');
+    assert(await page.locator('[data-act="help"]').isDisabled());
+    // Keyboard: Enter on the glowing choice.
+    await page.locator('.stage .help-glow').focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(k => JSON.parse(AppStorage.getItem(k)).trials.length === 1, KEY);
+    const [trial] = (await saved(page)).trials;
+    assert.equal(trial.g, 'know-things');
+    assert.equal(trial.x.replace(/-/g, ' '), target, 'the target is saved');
+    assert.equal(trial.p, 3);
+    assert.equal(trial.w, 1);
+    assert.equal(trial.ok, true);
+    await playThrough(page);
+    const after = await saved(page);
+    assert.equal(after.trials.length, 3);
+    assert.equal(after.sessions.length, 1);
+    assert.equal(after.sessions[0].r, 'bubbles');
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
+  // 3. Every activity can be finished, and a full mixed session runs from treat choice to the end.
+  {
+    const all = [
+      'know-things',
+      'sort-groups',
+      'in-on-under',
+      'ask-want',
+      'ask-more',
+      'routines',
+      'spy-clues',
+      'letters',
+      'build-words',
+      'remember-plan',
+      'calm-breathe',
+      'calm-choose'
+    ];
+    const { context, page, errors } = await open('#/', {
+      seed: state({ activities: 12, rewards: ['bubbles', 'music'] }, all)
+    });
+    await page.click('[data-act="play"]');
+    await page.waitForSelector('.choose-reward');
+    await page.click('[data-act="reward"][data-arg="music"]');
+    await playThrough(page);
+    const s = await saved(page);
+    assert.deepEqual([...new Set(s.trials.map(t => t.g))].sort(), [...all].sort());
+    assert.equal(s.sessions[0].n, 12);
+    assert.equal(s.sessions[0].r, 'music');
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
+  // 4. Drag is a second way; tap still works. Sort by dragging, build a word by tapping tiles.
+  {
+    const { context, page, errors } = await open('#/try/sort-groups', { seed: state() });
+    await page.waitForSelector('.sort');
+    await page.click('[data-act="help"]');
+    const home = await page.locator('.stage .help-glow').getAttribute('data-arg');
+    const from = await page.locator('[data-drag="item"]').boundingBox();
+    const to = await page.locator(`[data-drop="${home}"]`).boundingBox();
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(from.x + 40, from.y + 40, { steps: 4 });
+    await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 8 });
+    await page.mouse.up();
+    await page.waitForSelector(`[data-drop="${home}"] .in-home`);
+    await page.goto('https://spot-match.test/#/try/build-words');
+    await page.reload();
+    await page.waitForSelector('.build');
+    const letters = await page.locator('.lslot').count();
+    for (let i = 0; i < letters; i++) {
+      await page.click('[data-act="help"]');
+      await page.locator('.stage .help-glow').click();
+    }
+    await page.waitForSelector('.stage.cheer');
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
+  // 5. One switch: the highlight steps through the choices and Space chooses.
+  {
+    const { context, page, errors } = await open('#/play', {
+      seed: state({ access: 'switch', help: 'errorless' })
+    });
+    await page.waitForSelector('.scan-on');
+    assert.equal(
+      await page.locator('.stage').getAttribute('data-help'),
+      '2',
+      'errorless help starts high for a new target'
+    );
+    for (let i = 0; i < 20; i++) {
+      const on = page.locator('.scan-on');
+      if ((await on.getAttribute('class')).includes('help-glow')) break;
+      await page.waitForTimeout(1850);
+    }
+    await page.keyboard.press(' ');
+    await page.waitForFunction(k => JSON.parse(AppStorage.getItem(k)).trials.length === 1, KEY);
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
+  // 6. Grown-ups: setup, goals, learned is the grown-up's decision, progress, library, lock.
+  {
+    const { context, page, errors } = await open('#/', { seed: null });
+    await page.click('[data-act="grown"]');
+    await page.waitForSelector('.setup');
+    await page.fill('#s-name', 'Ana');
+    await page.press('#s-name', 'Tab');
+    await page.click('[data-act="next"]');
+    await page.click('[data-act="access"][data-arg="dwell"]');
+    await page.click('[data-act="next"]');
+    await page.click('[data-act="goalOn"][data-arg="spy-clues"]');
+    await page.click('[data-act="next"]');
+    await page.click('[data-act="finish"]');
+    await page.waitForSelector('.hero-card');
+    let s = await saved(page);
+    assert.equal(s.child.name, 'Ana');
+    assert.equal(s.child.access, 'dwell');
+    assert(s.goals.find(g => g.id === 'spy-clues').on);
+    await axeCheck(page, 'grown today');
+    for (const tab of ['child', 'goals', 'progress', 'library', 'help']) {
+      await page.click(`.tab[href="#/grown/${tab}"]`);
+      await page.waitForSelector(`.tab.on[href="#/grown/${tab}"]`);
+      await axeCheck(page, 'grown ' + tab);
+    }
+    await page.click('.tab[href="#/grown/goals"]');
+    await page.click('[data-act="openTarget"][data-arg="know-things::cup"]');
+    await page.click('[data-act="learned"][data-arg="know-things::cup"]');
+    s = await saved(page);
+    assert.deepEqual(s.goals.find(g => g.id === 'know-things').learned, ['cup']);
+    await page.click('[data-act="removeTarget"][data-arg="know-things::cup"]');
+    s = await saved(page);
+    assert(!s.goals.find(g => g.id === 'know-things').targets.includes('cup'));
+    await page.click('.tab[href="#/grown/library"]');
+    await page.waitForSelector('.classic-card');
+    assert.equal(await page.locator('a[href="classic.html"]').count(), 1);
+    // The lock: a sum before the grown-ups area.
+    await page.click('.tab[href="#/grown/child"]');
+    await page.check('#f-lock');
+    await page.goto('https://spot-match.test/#/');
+    await page.reload();
+    await page.click('[data-act="grown"]');
+    await page.waitForSelector('.gate');
+    const sum = await page.locator('#gate-q').innerText();
+    const [, a, b] = sum.match(/(\d+) \+ (\d+)/);
+    await page.click(`.gate-answer[data-n="${Number(a) + Number(b)}"]`);
+    await page.waitForSelector('.hero-card');
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
+  // 7. Older links belong to the classic library.
+  {
+    const { context, page } = await open('#course-everyday-words-v2', { seed: state() });
+    await page.waitForURL(/classic\.html#course-everyday-words-v2/);
+    await context.close();
+  }
+
+  // 8. Blocked storage: play still works, and the grown-ups area says honestly that it is not saving.
+  {
+    const { context, page, errors } = await open('#/play', { blocked: true });
+    await page.waitForSelector('.play');
+    await playThrough(page);
+    await page.goto('https://spot-match.test/#/grown/today');
+    await page.waitForSelector('.notice.warn');
+    assert.match(await page.locator('.notice.warn').innerText(), /not saving/);
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
+  // 9. Corrupt saved data: the app starts fresh and the damaged copy is kept aside.
+  {
+    const { context, page, errors } = await open('#/', { raw: '{not json' });
+    await page.waitForSelector('.ring');
+    assert(await page.evaluate(() => AppStorage.status().damaged.length >= 1));
+    await page.click('[data-act="play"]');
+    await page.waitForSelector('.play');
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
+  // 10. Phone width: no sideways scrolling on the entrance, play and grown-ups pages.
+  {
+    const { context, page, errors } = await open('#/', {
+      seed: state(),
+      viewport: { width: 375, height: 740 }
+    });
+    for (const hash of [
+      '#/',
+      '#/play',
+      '#/try/spy-clues',
+      '#/try/ask-want',
+      '#/grown/goals',
+      '#/grown/progress'
+    ]) {
+      await page.goto('https://spot-match.test/' + hash);
+      await page.waitForTimeout(250);
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      assert(over <= 1, `${hash} scrolls sideways by ${over}px`);
+    }
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
+  await browser.close();
+  console.log(
+    'New app: entrance, sessions, activities, help ladder, access, grown-ups, storage and a11y checks passed.'
+  );
+})().catch(error => {
+  console.error(error);
+  process.exit(1);
+});

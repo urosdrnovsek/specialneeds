@@ -1,5 +1,61 @@
 # Spot & Match
 
+## The new entrance (Dec 2026)
+
+Opening the app now shows **the welcome circle**: eight children holding hands around a big Play button. Each child lives with something of their own: Leo's wheelchair, Mia's talker (AAC tablet), Sam's ear defenders, Ava's glasses, Noah's hearing aids, Zara's walker, Ben's white cane and Lily's fidget spinner. Tap a friend and they wave, say hello and sing a note. When everyone has been greeted, the circle dances. Then the child presses **Play**.
+
+This redesign follows [docs/redesign-blueprint.md](docs/redesign-blueprint.md):
+
+- **Planned sessions.** The child chooses a treat (bubbles or the music circle). A picture schedule and token stars show how far there is to go. A few short activities follow, chosen from the child's goals (least recently practised first), then the treat and a celebration. Progression is automatic, nothing is timed, and *Break* and *Stop* are always there.
+- **One task engine, eight activity templates.** The templates are:
+  - Shopping (find the named thing; there is also a letter shop)
+  - Tidy up (sort)
+  - What comes next and Remember (put things in order, or follow a picture plan from memory)
+  - Word builder (only taught letters)
+  - Hide the toy (in / on / under / next to, with real contact and occlusion)
+  - I spy (clues)
+  - Ask Teddy (an AAC-style "I want …" and "more" board)
+  - Calm (breathing flower and candle, or choosing what helps)
+
+  Things the child moves can be dragged or tapped. Keyboards, one switch (scanning) and dwell also work.
+- **One help ladder, recorded.** The steps are on their own → glow → point → show. *Try first, then help* adds a step after each try that does not fit. *Show first, then fade* is errorless teaching. Every turn is saved with the most help used and the tries that did not fit.
+- **Grown-ups area** (with an optional sum lock):
+  - **Today:** the plan, carry-over ideas for the day, and honest suggestions.
+  - **Child:** access, help style, voice and speed, your own recorded phrases, taught letters, calm mode, and data backup/restore/clear.
+  - **Goals:** 14 goals in six areas; edit targets from the 1,136-picture library, add the child's own photos, record words in your voice.
+  - **Progress:** a two-week chart split by help level, a table per target, "check in real life" prompts and print.
+  - **Library:** try any activity; the trial is not saved to progress.
+  - **Help.**
+- **"Learned" is always the grown-up's decision.** The app only suggests checking in real life after three independent turns in a row. It never claims mastery or treatment benefit.
+
+The **classic library** (all earlier courses, games, reading adventures and research notes) is unchanged at `classic.html`. Older links (`#course-…`, `?library=…`) open it automatically, and the new Library tab links to it.
+
+**Code:**
+- The new app is plain ES modules in `src/`:
+  - `core/`: app shell, store, voice, sound
+  - `data/`
+  - `engine/`: session, help, progress
+  - `templates/`
+  - `rewards/`
+  - `screens/`
+  - `art/`
+  - `styles/`
+- `npm run build:next` bundles it with esbuild into `dist/next.js` and `dist/next.css`; both are committed, so `npm start` still needs no build. `npm run dev:next` rebuilds when files change.
+- `npm run check` fails when the bundle is stale.
+- Storage goes through `AppStorage`, with keys `spotmatch-next-v1` (profile, goals, trials) and `spotmatch-next-media-v1` (photos and recordings).
+- `npm run test:next` covers:
+  - the circle
+  - a full 12-activity session
+  - the help ladder records
+  - drag, keyboard and switch
+  - the grown-ups area and lock
+  - legacy links
+  - blocked and corrupt storage
+  - phone width
+  - axe
+
+## About the classic library
+
 > **Review and redesign (Nov 2026):** see [docs/review-2026-11.md](docs/review-2026-11.md) for the review and all redesign passes, and [docs/device-testing.md](docs/device-testing.md) for the real-device checklist. Tooling: `npm run format` (Prettier 3.6.2; never 3.3.x, it corrupts nested arrays in template literals), `npm run stamp` (cache stamps and offline asset list; `npm run check` fails when stale), `npm test` (all suites; set `CHROMIUM_PATH` for a specific browser), `npm run build` (production bundle in `build/`: deploy that folder), `npm run test:a11y`, `python3 scripts/consolidate-colours.py`. Adult settings live in **More → Settings**; start questions in **More → Where do I start?**.
 
 The default home helps parents and teachers choose support for children with special educational needs across eight illustrated support areas. A By skill option opens eight skill categories and 46 guided courses, including 19 early-reading courses. Each course explains its need, goal, activities, adaptations and research rationale; games open directly and normally continue automatically. Adult notes and progress stay in this browser and are not assessment scores. See [the 20 new short-word games](docs/short-word-games.md).

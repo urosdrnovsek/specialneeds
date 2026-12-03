@@ -1,0 +1,329 @@
+/* The welcome circle */
+.entrance {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: linear-gradient(#9fd8f7 0%, #c9ecfb 55%, #e9f7ee 100%);
+  display: flex;
+  flex-direction: column;
+}
+.sky-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+}
+.sky-art .cloud {
+  animation: drift 38s linear infinite alternate;
+}
+.sky-art .c2 {
+  animation-duration: 52s;
+  animation-direction: alternate-reverse;
+}
+.sky-art .sun {
+  transform-origin: 1040px 130px;
+  animation: sunpulse 6s ease-in-out infinite;
+}
+@keyframes drift {
+  to {
+    transform: translateX(120px);
+  }
+}
+@keyframes sunpulse {
+  50% {
+    transform: scale(1.06);
+  }
+}
+.entrance-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px 0;
+}
+.brand {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 900;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+  color: #1d4e6b;
+}
+.brand-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: conic-gradient(#ef8fb0 0 25%, #ffd76a 0 50%, #7cc4a4 0 75%, #4f9fd9 0);
+}
+.grown-btn {
+  min-height: 44px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 2px solid rgba(29, 78, 107, 0.25);
+  background: rgba(255, 255, 255, 0.85);
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #1d4e6b;
+}
+.grown-btn.first {
+  background: #fff;
+  border-color: #1d4e6b;
+}
+.circle-wrap {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px 18px;
+}
+.hello {
+  margin: 0;
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  font-weight: 900;
+  color: #1d4e6b;
+  text-shadow: 0 2px 0 #fff;
+}
+.entrance-hint {
+  margin: 6px 0 0;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  font-weight: 700;
+  color: #2b4a57;
+  text-align: center;
+}
+
+/* The ring: children stand around a circle; the Play button is in the middle. */
+.ring {
+  --ring: min(92vw, calc(100dvh - 240px), 700px);
+  position: relative;
+  margin: calc(var(--ring) * 0.05) 0 calc(var(--ring) * 0.03);
+  width: var(--ring);
+  height: var(--ring);
+  flex: none;
+}
+.ring.small {
+  --ring: min(90vw, calc(100dvh - 230px), 620px);
+  margin: 0 auto;
+}
+.ring-path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: spin 60s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ring-kid {
+  --a: calc(var(--i) * 45deg - 90deg);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--ring) * 0.215);
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 24px;
+  transform: translate(-50%, -54%) rotate(var(--a)) translate(calc(var(--ring) * 0.385))
+    rotate(calc(-1 * var(--a)));
+}
+.ring-kid .kid-art {
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 96%;
+  animation: sway 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.4s);
+}
+@keyframes sway {
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+.ring-kid:hover .kid-art,
+.ring-kid:focus-visible .kid-art {
+  transform: scale(1.06);
+}
+.kid-name {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%);
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 800;
+  font-size: clamp(0.7rem, 1.8vw, 0.95rem);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.08);
+  white-space: nowrap;
+}
+.ring-kid.met .kid-name {
+  background: #ffe9a8;
+}
+.ring-kid.hello-anim .kid-art {
+  animation: hop 0.7s ease-out;
+}
+.ring-kid.hello-anim .kid-arm-r {
+  transform-origin: 94px 102px;
+  animation: wave 0.35s ease-in-out 2;
+}
+@keyframes hop {
+  30% {
+    transform: translateY(-16%) scale(1.06);
+  }
+  60% {
+    transform: translateY(0) scale(0.98, 1.02);
+  }
+}
+@keyframes wave {
+  50% {
+    transform: rotate(-38deg);
+  }
+}
+.kid-wheelchair .kid-wheel {
+  transform-origin: 58px 160px;
+}
+.hello-anim .kid-wheel {
+  animation: roll 0.7s ease-out;
+}
+@keyframes roll {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.kid-spinner .kid-spinner {
+  animation: spin 1.6s linear infinite;
+}
+.hello-anim .kid-spinner {
+  animation-duration: 0.3s;
+}
+.hello-anim .kid-tablet-keys rect {
+  animation: blink 0.5s 2;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.play-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--ring) * 0.36);
+  height: calc(var(--ring) * 0.36);
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: radial-gradient(circle at 35% 30%, #5fd08f, #2f8f5b 62%, #23744a);
+  box-shadow:
+    0 10px 0 #1e5f3d,
+    0 18px 36px rgba(20, 70, 45, 0.35),
+    inset 0 -8px 0 rgba(0, 0, 0, 0.12);
+  transition: transform 0.15s;
+}
+.play-btn svg {
+  width: 46%;
+  margin-top: 4%;
+}
+.play-btn b {
+  font-size: calc(var(--ring) * 0.05);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  margin-top: -4%;
+}
+.play-btn:active {
+  transform: translate(-50%, -46%);
+  box-shadow:
+    0 4px 0 #1e5f3d,
+    0 8px 18px rgba(20, 70, 45, 0.35);
+}
+.play-glow {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 6px solid rgba(255, 255, 255, 0.85);
+  animation: ripple 2.4s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes ripple {
+  from {
+    transform: scale(0.92);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+.kid-bubble {
+  position: absolute;
+  left: 50%;
+  top: 14%;
+  z-index: 4;
+  transform: translateX(-50%);
+  max-width: 70%;
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: 22px;
+  background: #fff;
+  font-weight: 800;
+  text-align: center;
+  box-shadow: var(--shadow);
+  animation: pop-in 0.25s ease-out;
+}
+.kid-bubble[hidden] {
+  display: none;
+}
+@keyframes pop-in {
+  from {
+    transform: translateX(-50%) scale(0.6);
+    opacity: 0;
+  }
+}
+.ring.party .ring-kid .kid-art {
+  animation: party 0.6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * 0.08s);
+}
+.ring.party .ring-path {
+  animation-duration: 6s;
+}
+@keyframes party {
+  to {
+    transform: translateY(-12%) rotate(-4deg);
+  }
+}
+
+@media (max-width: 520px) {
+  .entrance-hint {
+    font-size: 0.9rem;
+  }
+  .ring {
+    --ring: min(94vw, calc(100dvh - 200px));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring-path,
+  .ring-kid .kid-art,
+  .sky-art * {
+    animation: none !important;
+  }
+}

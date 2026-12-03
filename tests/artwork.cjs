@@ -13,7 +13,7 @@ const fs = require('fs'),
   const p = await b.newPage({ viewport: { width: 1680, height: 1500 } });
   const root = path.resolve(__dirname, '../dist');
   await p.route('https://art.test/**', r => {
-    const n = new URL(r.request().url()).pathname.slice(1) || 'index.html';
+    const n = new URL(r.request().url()).pathname.slice(1) || 'classic.html';
     return r.fulfill({
       contentType: n.endsWith('.js')
         ? 'application/javascript'

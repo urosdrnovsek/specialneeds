@@ -17,7 +17,7 @@ const fs = require('fs'),
     external = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.route('https://spot-match.test/**', r => {
-    const n = new URL(r.request().url()).pathname.slice(1) || 'index.html';
+    const n = new URL(r.request().url()).pathname.slice(1) || 'classic.html';
     return r.fulfill({
       contentType: n.endsWith('.js')
         ? 'application/javascript'

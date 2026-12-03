@@ -29,7 +29,7 @@ const types = {
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.route('https://spot-match.test/**', r => {
-      const n = new URL(r.request().url()).pathname.slice(1) || 'index.html';
+      const n = new URL(r.request().url()).pathname.slice(1) || 'classic.html';
       return r.fulfill({
         contentType: types[path.extname(n)] || 'text/html',
         body: fs.readFileSync(path.join(root, 'dist', n))

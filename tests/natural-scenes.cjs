@@ -16,7 +16,7 @@ const { chromium } = require('playwright'),
     errors = [];
   p.on('pageerror', e => errors.push(e.message));
   await p.route('https://natural.test/**', r => {
-    const n = new URL(r.request().url()).pathname.slice(1) || 'index.html';
+    const n = new URL(r.request().url()).pathname.slice(1) || 'classic.html';
     return r.fulfill({
       body: fs.readFileSync(path.join(root, n)),
       contentType: n.endsWith('.js')

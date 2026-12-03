@@ -1,0 +1,173 @@
+// Content for the reading, sequencing, sorting, I-spy and placing templates.
+
+// Short words a child can sound out, each with a picture from the library.
+export const DECODABLE = [
+  'cup',
+  'hat',
+  'bag',
+  'pen',
+  'bed',
+  'sun',
+  'box',
+  'bus',
+  'fan',
+  'jam',
+  'bun',
+  'map',
+  'pan',
+  'pot',
+  'cap',
+  'net',
+  'mug',
+  'tap',
+  'pin',
+  'bin',
+  'rug',
+  'lid',
+  'tub',
+  'fig',
+  'log',
+  'mop'
+];
+// The letters, in a common teaching order, and a picture word for each.
+export const LETTERS = 'satpinmdgockeurhbfljvwxyz'.split('');
+export const LETTER_WORD = {
+  s: 'sun',
+  a: 'apple',
+  t: 'tap',
+  p: 'pen',
+  i: 'ink',
+  n: 'net',
+  m: 'mug',
+  d: 'drum',
+  g: 'glove',
+  o: 'orange',
+  c: 'cup',
+  k: 'kite',
+  e: 'egg',
+  u: 'umbrella',
+  r: 'rug',
+  h: 'hat',
+  b: 'bag',
+  f: 'fan',
+  l: 'lemon',
+  j: 'jam',
+  v: 'violin',
+  w: 'watch',
+  x: 'box',
+  y: 'yogurt',
+  z: 'zucchini'
+};
+
+// Everyday routines: steps that have a real order.
+export const ROUTINES = {
+  'wash-hands': {
+    name: 'Washing hands',
+    steps: [
+      ['tap', 'Turn on the water'],
+      ['soap', 'Rub on the soap'],
+      ['towel', 'Dry your hands']
+    ]
+  },
+  'brush-teeth': {
+    name: 'Brushing teeth',
+    steps: [
+      ['toothpaste', 'Put on toothpaste'],
+      ['toothbrush', 'Brush, brush, brush'],
+      ['cup', 'Rinse with water']
+    ]
+  },
+  'get-dressed': {
+    name: 'Getting ready to go out',
+    steps: [
+      ['sock', 'Socks on'],
+      ['shoe', 'Shoes on'],
+      ['coat', 'Coat on']
+    ]
+  },
+  breakfast: {
+    name: 'Breakfast',
+    steps: [
+      ['bowl', 'Get a bowl'],
+      ['cereal', 'Pour the cereal'],
+      ['milk', 'Add the milk'],
+      ['spoon', 'Eat with a spoon']
+    ]
+  },
+  bedtime: {
+    name: 'Bedtime',
+    steps: [
+      ['bathtub', 'Bath time'],
+      ['pajamas', 'Pyjamas on'],
+      ['storybook', 'A story'],
+      ['bed', 'Sleep tight']
+    ]
+  },
+  garden: {
+    name: 'Growing a flower',
+    steps: [
+      ['seed', 'Plant a seed'],
+      ['watering-can', 'Give it water'],
+      ['flower', 'It grows!']
+    ]
+  },
+  rain: {
+    name: 'A rainy day',
+    steps: [
+      ['raincoat', 'Raincoat on'],
+      ['rain-boot', 'Boots on'],
+      ['umbrella', 'Open the umbrella']
+    ]
+  }
+};
+
+// Two groups to sort into. Each group: a name, a home picture and its members.
+export const GROUPS = {
+  food: {
+    name: 'Food',
+    home: 'basket',
+    members: ['apple', 'banana', 'bread', 'cheese', 'carrot', 'orange', 'cookie', 'pear', 'tomato']
+  },
+  toys: {
+    name: 'Toys',
+    home: 'toy-box',
+    members: ['ball', 'teddy-bear', 'toy-car', 'doll', 'kite', 'toy-train', 'puppet', 'balloon']
+  },
+  clothes: {
+    name: 'Clothes',
+    home: 'closet',
+    members: ['sock', 'shoe', 'hat', 'coat', 'dress', 't-shirt', 'scarf', 'glove']
+  },
+  bathroom: {
+    name: 'Bath time',
+    home: 'bathtub',
+    members: ['soap', 'towel', 'toothbrush', 'sponge', 'shampoo', 'washcloth']
+  },
+  kitchen: {
+    name: 'Kitchen',
+    home: 'cupboard',
+    members: ['plate', 'bowl', 'spoon', 'fork', 'pan', 'kettle', 'mug']
+  }
+};
+
+// I spy: what each thing is for.
+export const CLUES = {
+  cup: 'we drink from',
+  book: 'we read',
+  'teddy-bear': 'is soft to hug',
+  clock: 'tells us the time',
+  lamp: 'gives us light',
+  ball: 'we kick and throw',
+  apple: 'we can eat',
+  umbrella: 'keeps us dry in the rain',
+  toothbrush: 'cleans our teeth',
+  spoon: 'we eat soup with',
+  shoe: 'goes on our foot',
+  key: 'opens a door',
+  drum: 'makes a loud sound',
+  pencil: 'we draw with',
+  towel: 'dries us after a bath',
+  hat: 'goes on our head'
+};
+
+export const PLACES = { in: 'in', on: 'on', under: 'under', next: 'next to' };

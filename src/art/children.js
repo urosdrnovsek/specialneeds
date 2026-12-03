@@ -1,0 +1,184 @@
+// The children of the welcome circle. Each child is drawn from the same parts (so they belong
+// together) with their own skin, hair, clothes and the thing that is part of their life: a
+// wheelchair, a talker (AAC tablet), ear defenders, glasses, hearing aids, a walker, a white cane or a
+// fidget spinner. Every figure stands (or sits) on the ground line y = 192 in a 140 × 200 box.
+
+export const KIDS = [
+  {
+    id: 'leo',
+    name: 'Leo',
+    skin: '#8d5a3b',
+    hair: '#1f1b18',
+    style: 'curly',
+    shirt: '#f2b134',
+    pants: '#3f6fb5',
+    extra: 'wheelchair',
+    hello: 'Hi! I’m Leo. Zoom, zoom!'
+  },
+  {
+    id: 'mia',
+    name: 'Mia',
+    skin: '#f1c6a6',
+    hair: '#c8642e',
+    style: 'bunches',
+    shirt: '#7cc4a4',
+    pants: '#5b4b8a',
+    extra: 'aac',
+    hello: 'Hello! I talk with my tablet.'
+  },
+  {
+    id: 'sam',
+    name: 'Sam',
+    skin: '#c98d62',
+    hair: '#3b2a20',
+    style: 'short',
+    shirt: '#e2675b',
+    pants: '#2f4858',
+    extra: 'ear',
+    hello: 'Hi! My ear defenders keep it quiet.'
+  },
+  {
+    id: 'ava',
+    name: 'Ava',
+    skin: '#5c3a26',
+    hair: '#0f0d0c',
+    style: 'puffs',
+    shirt: '#b98ad9',
+    pants: '#f0a34a',
+    extra: 'glasses',
+    hello: 'Hello! I can see you!'
+  },
+  {
+    id: 'noah',
+    name: 'Noah',
+    skin: '#f6d2b8',
+    hair: '#e8c36a',
+    style: 'short',
+    shirt: '#4f9fd9',
+    pants: '#5f7d3a',
+    extra: 'hearing',
+    hello: 'Hi! I hear you with my hearing aids.'
+  },
+  {
+    id: 'zara',
+    name: 'Zara',
+    skin: '#b97c55',
+    hair: '#2a1b14',
+    style: 'long',
+    shirt: '#ef8fb0',
+    pants: '#365f8f',
+    extra: 'walker',
+    hello: 'Hello! Step, step, step!'
+  },
+  {
+    id: 'ben',
+    name: 'Ben',
+    skin: '#e9b48e',
+    hair: '#6b4128',
+    style: 'spiky',
+    shirt: '#55b08a',
+    pants: '#36454f',
+    extra: 'cane',
+    hello: 'Hi! Tap, tap goes my cane.'
+  },
+  {
+    id: 'lily',
+    name: 'Lily',
+    skin: '#f3cfae',
+    hair: '#2b1d16',
+    style: 'bob',
+    shirt: '#f4d35e',
+    pants: '#8a5bb8',
+    extra: 'spinner',
+    hello: 'Hello! Watch my spinner spin!'
+  }
+];
+
+const OUT = '#2e3a3f';
+
+function hair(k) {
+  const c = k.hair;
+  switch (k.style) {
+    case 'curly':
+      return `<g fill="${c}">${[
+        [48, 34],
+        [60, 26],
+        [74, 24],
+        [88, 28],
+        [98, 38],
+        [42, 46],
+        [102, 50]
+      ]
+        .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="12"/>`)
+        .join('')}</g>`;
+    case 'bunches':
+      return `<path d="M40 56Q40 22 70 22Q100 22 100 56Q92 38 70 36Q48 38 40 56Z" fill="${c}"/><circle cx="32" cy="50" r="11" fill="${c}"/><circle cx="108" cy="50" r="11" fill="${c}"/><circle cx="38" cy="44" r="4" fill="#ef6f8f"/><circle cx="102" cy="44" r="4" fill="#ef6f8f"/>`;
+    case 'puffs':
+      return `<circle cx="44" cy="28" r="15" fill="${c}"/><circle cx="96" cy="28" r="15" fill="${c}"/><path d="M40 56Q40 26 70 26Q100 26 100 56Q90 40 70 40Q50 40 40 56Z" fill="${c}"/>`;
+    case 'long':
+      return `<path d="M36 100Q30 40 70 24Q110 40 104 100L96 100Q98 52 70 40Q42 52 44 100Z" fill="${c}"/><path d="M40 54Q44 28 70 26Q96 28 100 54Q86 40 70 40Q54 40 40 54Z" fill="${c}"/>`;
+    case 'spiky':
+      return `<path d="M40 52L44 30L54 40L60 22L70 36L80 22L86 40L96 30L100 52Q86 38 70 38Q54 38 40 52Z" fill="${c}"/>`;
+    case 'bob':
+      return `<path d="M36 74Q32 26 70 24Q108 26 104 74L94 74Q96 46 70 40Q46 42 46 74Z" fill="${c}"/><path d="M42 50Q54 40 66 44L70 34Q52 30 42 50Z" fill="${c}"/>`;
+    default:
+      return `<path d="M40 54Q42 26 70 24Q98 26 100 54Q88 38 70 38Q52 38 40 54Z" fill="${c}"/>`;
+  }
+}
+
+function face(k) {
+  return `<circle cx="70" cy="58" r="31" fill="${k.skin}" stroke="${OUT}" stroke-width="2.5"/>${hair(k)}<g class="kid-eyes"><circle cx="59" cy="58" r="3.6" fill="${OUT}"/><circle cx="81" cy="58" r="3.6" fill="${OUT}"/></g><circle cx="52" cy="68" r="5" fill="#f08a8a" opacity=".35"/><circle cx="88" cy="68" r="5" fill="#f08a8a" opacity=".35"/><path class="kid-smile" d="M61 70Q70 78 79 70" fill="none" stroke="${OUT}" stroke-width="2.6" stroke-linecap="round"/>`;
+}
+
+/** Arms: 'wave' (default, open to hold hands), 'hold' (forward, holding something in front). */
+function arms(k, pose = 'wave') {
+  if (pose === 'hold')
+    return `<path d="M46 102Q36 122 52 132M94 102Q104 122 88 132" fill="none" stroke="${k.skin}" stroke-width="10" stroke-linecap="round"/>`;
+  return `<path class="kid-arm-l" d="M46 102Q30 116 16 128" fill="none" stroke="${k.skin}" stroke-width="10" stroke-linecap="round"/><path class="kid-arm-r" d="M94 102Q110 116 124 128" fill="none" stroke="${k.skin}" stroke-width="10" stroke-linecap="round"/>`;
+}
+
+const torso = k =>
+  `<path d="M46 96Q70 86 94 96L98 146H42Z" fill="${k.shirt}" stroke="${OUT}" stroke-width="2.5" stroke-linejoin="round"/>`;
+const legs = k =>
+  `<rect x="50" y="144" width="16" height="40" rx="6" fill="${k.pants}" stroke="${OUT}" stroke-width="2.5"/><rect x="74" y="144" width="16" height="40" rx="6" fill="${k.pants}" stroke="${OUT}" stroke-width="2.5"/><ellipse cx="57" cy="188" rx="12" ry="5" fill="${OUT}"/><ellipse cx="83" cy="188" rx="12" ry="5" fill="${OUT}"/>`;
+
+function standing(k, pose, front = '') {
+  return `${legs(k)}${torso(k)}<rect x="62" y="84" width="16" height="12" fill="${k.skin}"/>${face(k)}${arms(k, pose)}${front}`;
+}
+
+function extra(k) {
+  switch (k.extra) {
+    case 'wheelchair':
+      // Seated: hips on the seat (y 140), legs bent over the front, feet on the footrest.
+      return `<g class="kid-wheel"><circle cx="58" cy="160" r="32" fill="none" stroke="${OUT}" stroke-width="5"/><circle cx="58" cy="160" r="25" fill="none" stroke="#9aa8ad" stroke-width="2"/><path d="M58 128V192M26 160H90M35 137L81 183M81 137L35 183" stroke="#9aa8ad" stroke-width="2"/><circle cx="58" cy="160" r="5" fill="${OUT}"/></g><circle cx="112" cy="186" r="6" fill="${OUT}"/><path d="M38 96V142H102V180H116M102 142L112 180" fill="none" stroke="${OUT}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 92L26 86" stroke="${OUT}" stroke-width="5" stroke-linecap="round"/>`;
+    case 'aac':
+      return `<g class="kid-tablet"><rect x="46" y="110" width="48" height="34" rx="5" fill="#e9eef2" stroke="${OUT}" stroke-width="2.5"/><g class="kid-tablet-keys">${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${51 + (i % 3) * 14}" y="${115 + Math.floor(i / 3) * 13}" width="10" height="9" rx="2" fill="${['#f2b134', '#7cc4a4', '#ef8fb0', '#4f9fd9', '#e2675b', '#b98ad9'][i]}"/>`).join('')}</g></g>`;
+    case 'ear':
+      return `<path d="M38 56Q38 18 70 18Q102 18 102 56" fill="none" stroke="#3a7cc2" stroke-width="6" stroke-linecap="round"/><rect x="30" y="48" width="14" height="22" rx="7" fill="#3a7cc2" stroke="${OUT}" stroke-width="2"/><rect x="96" y="48" width="14" height="22" rx="7" fill="#3a7cc2" stroke="${OUT}" stroke-width="2"/>`;
+    case 'glasses':
+      return `<g fill="none" stroke="#8a4fbf" stroke-width="3"><circle cx="59" cy="58" r="9"/><circle cx="81" cy="58" r="9"/></g><path d="M68 58H72M50 56L40 54M90 56L100 54" stroke="#8a4fbf" stroke-width="3"/>`;
+    case 'hearing':
+      return `<path d="M38 54Q32 58 36 68Q40 72 42 66" fill="#f2c36b" stroke="${OUT}" stroke-width="1.5"/><path d="M102 54Q108 58 104 68Q100 72 98 66" fill="#f2c36b" stroke="${OUT}" stroke-width="1.5"/>`;
+    case 'walker':
+      // A small walker with wheels; its frame and wheels rest on the ground line.
+      return `<path d="M18 124V184M122 124V184M18 124H122M18 150H32M108 150H122" fill="none" stroke="#7a8a8f" stroke-width="5" stroke-linecap="round"/><circle cx="18" cy="187" r="5" fill="${OUT}"/><circle cx="122" cy="187" r="5" fill="${OUT}"/>`;
+    case 'cane':
+      return `<path class="kid-cane" d="M124 128L134 190" stroke="#f4f4f4" stroke-width="5" stroke-linecap="round"/><path d="M131 172L134 190" stroke="#d64545" stroke-width="5" stroke-linecap="round"/><path d="M124 128L134 190" fill="none" stroke="${OUT}" stroke-width="1" opacity=".35"/><g fill="#2e3a3f"><circle cx="59" cy="58" r="8"/><circle cx="81" cy="58" r="8"/></g><path d="M67 58H73" stroke="${OUT}" stroke-width="3"/>`;
+    case 'spinner':
+      return `<g class="kid-spinner" transform-origin="124 126"><circle cx="124" cy="116" r="6" fill="#4f9fd9"/><circle cx="115" cy="131" r="6" fill="#e2675b"/><circle cx="133" cy="131" r="6" fill="#7cc4a4"/><circle cx="124" cy="126" r="4" fill="${OUT}"/></g>`;
+    default:
+      return '';
+  }
+}
+
+/** One child as an SVG string. */
+export function kidSvg(k) {
+  let body;
+  if (k.extra === 'wheelchair') {
+    // Seated figure in the chair: thighs forward along the seat, shins down to the footrest.
+    body = `${extra(k)}<path d="M56 140H100V176" fill="none" stroke="${k.pants}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="104" cy="178" rx="10" ry="4.5" fill="${OUT}"/>${torso(k).replace('V146', '')}<rect x="62" y="84" width="16" height="12" fill="${k.skin}"/>${face(k)}${arms(k)}`;
+  } else if (k.extra === 'aac') body = standing(k, 'hold', extra(k));
+  else if (k.extra === 'walker') body = `${standing(k, 'wave')}${extra(k)}`;
+  else body = `${standing(k, 'wave')}${extra(k)}`;
+  return `<svg viewBox="0 0 140 200" aria-hidden="true" class="kid-art kid-${k.extra}"><ellipse cx="70" cy="194" rx="46" ry="5" fill="#2e3a3f" opacity=".12"/>${body}</svg>`;
+}

@@ -1,0 +1,81 @@
+// Shared scene art for the activities: Teddy, the basket, the shop shelf, the room, schedule icons.
+const OUT = '#2e3a3f';
+
+/** Teddy the shop bear, standing on the ground line (y 196) of a 140 × 200 box. */
+export function teddy({ holding = '' } = {}) {
+  const fur = '#c98f5e',
+    light = '#efd2b0';
+  return `<svg viewBox="0 0 140 200" class="teddy" aria-hidden="true"><ellipse cx="70" cy="196" rx="44" ry="5" fill="${OUT}" opacity=".12"/><circle cx="40" cy="30" r="15" fill="${fur}" stroke="${OUT}" stroke-width="2.5"/><circle cx="100" cy="30" r="15" fill="${fur}" stroke="${OUT}" stroke-width="2.5"/><circle cx="40" cy="30" r="7" fill="${light}"/><circle cx="100" cy="30" r="7" fill="${light}"/><rect x="48" y="150" width="18" height="40" rx="8" fill="${fur}" stroke="${OUT}" stroke-width="2.5"/><rect x="74" y="150" width="18" height="40" rx="8" fill="${fur}" stroke="${OUT}" stroke-width="2.5"/><path d="M40 98Q70 84 100 98L104 156H36Z" fill="#5fa8d3" stroke="${OUT}" stroke-width="2.5"/><path d="M54 104H86V130H54Z" fill="#fff4d8" stroke="${OUT}" stroke-width="2"/><circle cx="70" cy="58" r="34" fill="${fur}" stroke="${OUT}" stroke-width="2.5"/><ellipse cx="70" cy="70" rx="17" ry="13" fill="${light}"/><circle cx="58" cy="54" r="4" fill="${OUT}"/><circle cx="82" cy="54" r="4" fill="${OUT}"/><path d="M64 64Q70 60 76 64L70 70Z" fill="${OUT}"/><path d="M62 74Q70 80 78 74" fill="none" stroke="${OUT}" stroke-width="2.5" stroke-linecap="round"/><path d="M40 104Q24 122 34 138M100 104Q116 122 106 138" fill="none" stroke="${fur}" stroke-width="13" stroke-linecap="round"/>${holding}</svg>`;
+}
+
+/** A woven basket; items collected appear above its rim. */
+export const basketArt = `<svg viewBox="0 0 160 110" aria-hidden="true" class="basket-art"><path d="M30 36Q80 -18 130 36" fill="none" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/><path d="M12 40H148L132 104H28Z" fill="#d79a55" stroke="${OUT}" stroke-width="3" stroke-linejoin="round"/><path d="M20 58H140M24 76H136M28 94H132M46 40L52 104M80 40V104M114 40L108 104" stroke="#b37a3e" stroke-width="3"/></svg>`;
+
+export const boxArt = colour =>
+  `<svg viewBox="0 0 160 120" aria-hidden="true" class="box-art"><path d="M14 40H146V112H14Z" fill="${colour}" stroke="${OUT}" stroke-width="3"/><path d="M14 40L34 18H126L146 40" fill="${colour}" stroke="${OUT}" stroke-width="3" stroke-linejoin="round" opacity=".85"/><path d="M14 40H146" stroke="${OUT}" stroke-width="3"/></svg>`;
+
+/** A table with a basket beside it, for in / on / under / next to. Ground line y 300 of 600 × 320. */
+export const placeScene = `<svg viewBox="0 0 600 320" aria-hidden="true" class="place-art"><rect width="600" height="320" rx="24" fill="#eef5fb"/><rect y="250" width="600" height="70" fill="#e3cfa9"/><path d="M0 250H600" stroke="#c9b083" stroke-width="3"/><rect x="290" y="40" width="120" height="90" rx="8" fill="#cfe6f2" stroke="#a88a63" stroke-width="5"/><path d="M350 40V130M290 85H410" stroke="#a88a63" stroke-width="4"/><rect x="50" y="150" width="230" height="18" rx="6" fill="#b8865a" stroke="${OUT}" stroke-width="3"/><path d="M70 168V296M260 168V296" stroke="#8f6a43" stroke-width="12" stroke-linecap="round"/><path d="M420 214H560L546 296H434Z" fill="#d79a55" stroke="${OUT}" stroke-width="3" stroke-linejoin="round"/><path d="M426 240H554M430 266H550M466 214L470 296M524 214L520 296" stroke="#b37a3e" stroke-width="3"/><path d="M440 214Q490 160 540 214" fill="none" stroke="#8a5a2b" stroke-width="6"/></svg>`;
+
+/** The I-spy room: shelves, a window sill, a table and a rug (600 × 380). */
+export const roomScene = `<svg viewBox="0 0 600 380" aria-hidden="true" class="room-art"><rect width="600" height="380" rx="22" fill="#f6eedd"/><rect y="262" width="600" height="118" fill="#e3caa1"/><path d="M0 262H600" stroke="#cdb185" stroke-width="4"/><ellipse cx="304" cy="346" rx="236" ry="26" fill="#a9c4a3"/><rect x="402" y="44" width="136" height="112" rx="8" fill="#cfe6ef" stroke="#a88a63" stroke-width="6"/><path d="M470 44V156M402 100H538" stroke="#a88a63" stroke-width="5"/><rect x="392" y="156" width="156" height="12" rx="4" fill="#b88d5e"/><rect x="40" y="128" width="168" height="12" rx="4" fill="#a97f52"/><rect x="40" y="208" width="168" height="12" rx="4" fill="#a97f52"/><path d="M48 128V262M200 128V262" stroke="#8f6a43" stroke-width="8"/><rect x="226" y="252" width="176" height="14" rx="5" fill="#b8865a"/><path d="M240 266V326M388 266V326" stroke="#94693f" stroke-width="10" stroke-linecap="round"/></svg>`;
+
+// Places in the room (scene units): centre x, the surface y an object rests on, and size.
+export const ROOM_SPOTS = [
+  { x: 86, y: 128, w: 78 },
+  { x: 164, y: 128, w: 78 },
+  { x: 124, y: 208, w: 70 },
+  { x: 470, y: 156, w: 74 },
+  { x: 276, y: 252, w: 78 },
+  { x: 354, y: 252, w: 78 },
+  { x: 170, y: 352, w: 92 },
+  { x: 440, y: 352, w: 92 }
+];
+
+/** The shop: two wooden shelves (600 × 300). Items stand on shelf tops at y 128 and y 268. */
+export const shopScene = `<svg viewBox="0 0 600 300" aria-hidden="true" class="shop-art"><rect width="600" height="300" rx="22" fill="#fbf1de"/><path d="M0 28Q75 4 150 28T300 28T450 28T600 28V0H0Z" fill="#ef8f6b"/><path d="M0 28Q75 4 150 28" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="14 10"/><rect x="20" y="128" width="560" height="14" rx="5" fill="#b8865a" stroke="${OUT}" stroke-width="2"/><rect x="20" y="268" width="560" height="14" rx="5" fill="#b8865a" stroke="${OUT}" stroke-width="2"/></svg>`;
+
+export const star = (filled = true) =>
+  `<svg viewBox="0 0 48 48" aria-hidden="true" class="token-star ${filled ? 'on' : ''}"><path d="M24 4l6 13 14 1.6-10.5 9.4 3.1 13.8L24 34.8 11.4 41.8l3.1-13.8L4 18.6 18 17z" fill="${filled ? '#ffc93c' : '#ffffff'}" stroke="${filled ? '#d99a00' : '#c9d3d6'}" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+
+// Big, friendly icons for the picture schedule and the grown-ups' library.
+const icon = body => `<svg viewBox="0 0 64 64" aria-hidden="true" class="act-icon">${body}</svg>`;
+export const ICONS = {
+  find: icon(
+    '<path d="M14 24H50L46 54H18Z" fill="#d79a55" stroke="#2e3a3f" stroke-width="3"/><path d="M22 24Q32 6 42 24" fill="none" stroke="#8a5a2b" stroke-width="4"/><circle cx="26" cy="20" r="6" fill="#e2675b"/><circle cx="38" cy="18" r="6" fill="#f2b134"/>'
+  ),
+  sort: icon(
+    '<rect x="6" y="30" width="24" height="24" rx="3" fill="#7cc4a4" stroke="#2e3a3f" stroke-width="3"/><rect x="34" y="30" width="24" height="24" rx="3" fill="#4f9fd9" stroke="#2e3a3f" stroke-width="3"/><circle cx="18" cy="20" r="7" fill="#e2675b"/><rect x="40" y="12" width="12" height="12" rx="2" fill="#f2b134"/>'
+  ),
+  sequence: icon(
+    '<rect x="4" y="18" width="16" height="26" rx="3" fill="#fff" stroke="#2e3a3f" stroke-width="3"/><rect x="24" y="18" width="16" height="26" rx="3" fill="#fff" stroke="#2e3a3f" stroke-width="3"/><rect x="44" y="18" width="16" height="26" rx="3" fill="#fff" stroke="#2e3a3f" stroke-width="3"/><text x="12" y="37" font-size="14" text-anchor="middle" font-weight="700" fill="#2e3a3f">1</text><text x="32" y="37" font-size="14" text-anchor="middle" font-weight="700" fill="#2e3a3f">2</text><text x="52" y="37" font-size="14" text-anchor="middle" font-weight="700" fill="#2e3a3f">3</text>'
+  ),
+  build: icon(
+    '<rect x="4" y="22" width="17" height="20" rx="4" fill="#ffe08a" stroke="#2e3a3f" stroke-width="3"/><rect x="24" y="22" width="17" height="20" rx="4" fill="#ffe08a" stroke="#2e3a3f" stroke-width="3"/><rect x="44" y="22" width="17" height="20" rx="4" fill="#ffe08a" stroke="#2e3a3f" stroke-width="3"/><text x="12.5" y="37" font-size="14" text-anchor="middle" font-weight="700" fill="#2e3a3f">c</text><text x="32.5" y="37" font-size="14" text-anchor="middle" font-weight="700" fill="#2e3a3f">a</text><text x="52.5" y="37" font-size="14" text-anchor="middle" font-weight="700" fill="#2e3a3f">t</text>'
+  ),
+  place: icon(
+    '<rect x="6" y="26" width="34" height="6" rx="2" fill="#b8865a"/><path d="M10 32V54M36 32V54" stroke="#8f6a43" stroke-width="5"/><circle cx="23" cy="47" r="7" fill="#e2675b"/><path d="M44 40H60L57 56H47Z" fill="#d79a55" stroke="#2e3a3f" stroke-width="2"/>'
+  ),
+  spy: icon(
+    '<circle cx="26" cy="26" r="16" fill="#cfe6ef" stroke="#2e3a3f" stroke-width="4"/><path d="M38 38L56 56" stroke="#2e3a3f" stroke-width="7" stroke-linecap="round"/><circle cx="21" cy="21" r="5" fill="#fff"/>'
+  ),
+  ask: icon(
+    '<path d="M6 10H58V42H30L18 54V42H6Z" fill="#fff" stroke="#2e3a3f" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="16" width="18" height="20" rx="3" fill="#ef8f6b"/><rect x="34" y="16" width="18" height="20" rx="3" fill="#7cc4a4"/>'
+  ),
+  calm: icon(
+    '<circle cx="32" cy="26" r="8" fill="#f2b134"/>' +
+      [0, 60, 120, 180, 240, 300]
+        .map(a => `<ellipse cx="32" cy="12" rx="6" ry="10" fill="#ef8fb0" transform="rotate(${a} 32 26)"/>`)
+        .join('') +
+      '<circle cx="32" cy="26" r="8" fill="#f2b134"/><path d="M32 34V58M32 48Q42 40 46 44" stroke="#5f9e5f" stroke-width="4" fill="none"/>'
+  ),
+  bubbles: icon(
+    '<circle cx="22" cy="38" r="14" fill="#cdeefc" stroke="#5aa9d6" stroke-width="3"/><circle cx="44" cy="22" r="10" fill="#e7d8ff" stroke="#9c7ad6" stroke-width="3"/><circle cx="46" cy="48" r="7" fill="#d8f5e3" stroke="#5fb88a" stroke-width="3"/><circle cx="17" cy="32" r="3" fill="#fff"/>'
+  ),
+  music: icon(
+    '<path d="M22 46V14L50 8V40" fill="none" stroke="#2e3a3f" stroke-width="4"/><ellipse cx="16" cy="46" rx="8" ry="6" fill="#8a5bb8"/><ellipse cx="44" cy="40" rx="8" ry="6" fill="#e2675b"/>'
+  ),
+  done: icon(
+    '<circle cx="32" cy="32" r="26" fill="#7cc4a4"/><path d="M20 33L29 42L45 24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
+  )
+};

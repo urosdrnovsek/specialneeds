@@ -1,7 +1,8 @@
 'use strict';
-// Production build: one minified stylesheet and one minified script instead of 25+ stylesheets and
-// 90+ scripts. The scripts are classic scripts that share globals, so they are concatenated in
-// index.html order (not module-bundled) and minified without renaming top-level names.
+// Production build. The classic library (classic.html) becomes one minified stylesheet and one
+// minified script instead of 25+ stylesheets and 90+ scripts; its scripts share globals, so they run in
+// classic.html order (not module-bundled) and are minified without renaming top-level names.
+// The new app (index.html) is already bundled by scripts/build-next.cjs; its files are copied as they are.
 // Output: build/ (deploy this folder). Development and tests keep using dist/.
 //   npm run build
 const fs = require('node:fs');
@@ -13,10 +14,10 @@ const esbuild = require('esbuild');
 const root = path.resolve(__dirname, '..');
 const dist = path.join(root, 'dist');
 const out = path.join(root, 'build');
-const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(dist, 'classic.html'), 'utf8');
 const css = [...html.matchAll(/<link rel="stylesheet" href="([\w.-]+\.css)(?:\?v=\w+)?">/g)].map(m => m[1]);
 const js = [...html.matchAll(/<script src="([\w.-]+\.js)(?:\?v=\w+)?"><\/script>/g)].map(m => m[1]);
-if (!css.length || !js.length) throw Error('No assets found in dist/index.html');
+if (!css.length || !js.length) throw Error('No assets found in dist/classic.html');
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
@@ -53,7 +54,15 @@ let page = html
   .replace(/<script src="[\w.-]+\.js(?:\?v=\w+)?"><\/script>/g, '')
   .replace('</head>', '<link rel="stylesheet" href="app.min.css"></head>')
   .replace('</body>', '<script src="app.min.js"></script></body>');
-fs.writeFileSync(path.join(out, 'index.html'), page);
+fs.writeFileSync(path.join(out, 'classic.html'), page);
+
+// The new app: its page and every file it references, unchanged (the bundle is already minified).
+const next = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+for (const [, name] of next.matchAll(/(?:src|href)="([\w./-]+\.(?:js|css))(?:\?v=\w+)?"/g)) {
+  fs.mkdirSync(path.dirname(path.join(out, name)), { recursive: true });
+  fs.copyFileSync(path.join(dist, name), path.join(out, name));
+}
+fs.writeFileSync(path.join(out, 'index.html'), next);
 
 for (const name of ['manifest.webmanifest', 'icon.svg', 'sw.js', 'studio-pilots.json'])
   if (fs.existsSync(path.join(dist, name))) fs.copyFileSync(path.join(dist, name), path.join(out, name));

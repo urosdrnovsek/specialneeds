@@ -19,7 +19,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run check
-      - run: npx prettier --check "dist/*.js" "dist/*.css" "tests/*.cjs" "scripts/*.cjs" "scripts/*.mjs"
+      - run: npx prettier --check "src/**/*.{js,css}" "dist/*.js" "dist/*.css" "tests/*.cjs" "scripts/*.cjs" "scripts/*.mjs"
       - run: npm test
         env:
           CHROMIUM_PATH: ''

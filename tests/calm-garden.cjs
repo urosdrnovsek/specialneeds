@@ -17,7 +17,7 @@ const root = path.resolve(__dirname, '..');
   page.on('pageerror', e => errors.push(e.message));
   await page.addInitScript(() => localStorage.setItem('spotmatch-course-flow', 'manual'));
   await page.route('https://spot-match.test/**', route => {
-    const n = new URL(route.request().url()).pathname.slice(1) || 'index.html';
+    const n = new URL(route.request().url()).pathname.slice(1) || 'classic.html';
     if (
       !/^(?:[a-z-]+\.(?:html|css|js)|vocabulary\/pictures\/[a-z0-9-]+\.svg|vocabulary\/catalog\.json)$/.test(
         n

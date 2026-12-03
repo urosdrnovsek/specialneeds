@@ -9,3 +9,5 @@ dist/studio-pilots.json
 dist/studio-pilots.js
 dist/studio-research.js
 dist/sw.js
+dist/next.js
+dist/next.css

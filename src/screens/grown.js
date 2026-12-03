@@ -1,0 +1,1213 @@
+// The grown-ups area: Today · Child · Goals · Progress · Library · Help, and the first-time setup.
+// Plain words, big targets, everything saved on this device only.
+import { html, raw } from '../core/html.js';
+import {
+  getState,
+  getMedia,
+  update,
+  setMedia,
+  saving,
+  exportData,
+  importData,
+  resetAll
+} from '../core/store.js';
+import { say, record, voiceKey, canSpeak } from '../core/voice.js';
+import { render } from '../core/app.js';
+import { AREAS, GOALS, goalById, targetsFor } from '../data/goals.js';
+import { picture, label, search, photoKey, hasPhoto, exists } from '../data/vocab.js';
+import { LETTERS, LETTER_WORD, ROUTINES, GROUPS, CLUES, PLACES, DECODABLE } from '../data/words.js';
+import { planGoals } from '../engine/session.js';
+import { targetStats, daily, suggestions } from '../engine/progress.js';
+import { HELP_STEPS } from '../engine/help.js';
+import { TEMPLATES } from '../templates/index.js';
+import { REWARDS } from '../rewards/index.js';
+
+const TABS = [
+  ['today', 'Today'],
+  ['child', 'Child'],
+  ['goals', 'Goals'],
+  ['progress', 'Progress'],
+  ['library', 'Library'],
+  ['help', 'Help']
+];
+const ACCESS = [
+  ['touch', 'Touch or mouse', 'Taps and drags. Every drag also works as tap, then tap.'],
+  [
+    'switch',
+    'One switch',
+    'Choices light up one by one; press Space or Enter (or a switch set to it) to choose.'
+  ],
+  [
+    'dwell',
+    'Look or rest to choose',
+    'Resting the pointer on a choice for about a second chooses it (eye gaze and head pointers).'
+  ],
+  ['adult', 'With my help', 'The child points or looks; a grown-up taps for them.']
+];
+const LEVEL_COLOURS = ['#2f8f5b', '#8cc56e', '#f0b54a', '#d9765b'];
+const LEVEL_NAMES = ['On their own', 'With a glow', 'With pointing', 'Shown the answer'];
+const fmtDate = t =>
+  t ? new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '—';
+const entryFor = (state, id) => state.goals.find(e => e.id === id);
+const areaOf = goal => AREAS.find(a => a.id === goal.area);
+
+/** Every target a grown-up may pick for a goal (null = search the whole picture library). */
+function optionsFor(goal) {
+  switch (goal.template) {
+    case 'sort':
+      return Object.keys(GROUPS).flatMap((a, i, all) => all.slice(i + 1).map(b => `${a}|${b}`));
+    case 'place':
+      return Object.keys(PLACES);
+    case 'spy':
+      return Object.keys(CLUES);
+    case 'build':
+      return DECODABLE;
+    case 'calm':
+      return [];
+    case 'sequence':
+      return goal.variant === 'memory' ? ['2', '3', '4'] : Object.keys(ROUTINES);
+    case 'find':
+      return goal.variant === 'letter' ? LETTERS : null;
+    default:
+      return null;
+  }
+}
+function targetName(goal, x) {
+  if (goal.template === 'sort')
+    return x
+      .split('|')
+      .map(g => GROUPS[g]?.name || g)
+      .join(' / ');
+  if (goal.template === 'place') return PLACES[x] || x;
+  if (goal.template === 'sequence')
+    return goal.variant === 'memory' ? `${x} pictures` : ROUTINES[x]?.name || x;
+  if (goal.variant === 'letter') return `${x} (${LETTER_WORD[x]})`;
+  if (goal.template === 'build') return x;
+  return label(x);
+}
+const hasPicture = goal =>
+  ['find', 'spy', 'ask', 'build'].includes(goal.template) && goal.variant !== 'letter';
+
+// ---------- the area shell ----------
+export function grownView(tab = 'today') {
+  if (!TABS.some(([id]) => id === tab)) tab = 'today';
+  const ui = { open: null, query: '', message: '', recording: null, confirmReset: false, progressGoal: null };
+
+  const view = {
+    title: 'Grown-ups',
+    render() {
+      const state = getState();
+      return html`<section class="grown">
+        <header class="grown-top">
+          <a class="back-play" href="#/"><span aria-hidden="true">←</span> Back to the circle</a>
+          <h1 tabindex="-1">
+            Grown-ups${state.child.name ? html` · <span class="child-name">${state.child.name}</span>` : ''}
+          </h1>
+        </header>
+        <nav class="tabs" aria-label="Grown-ups sections">
+          ${TABS.map(
+            ([id, name]) =>
+              html`<a
+                href="#/grown/${id}"
+                class="tab ${id === tab ? 'on' : ''}"
+                ${id === tab ? html`aria-current="page"` : ''}
+                >${name}</a
+              >`
+          )}
+        </nav>
+        ${savingNotice()} ${ui.message ? html`<p class="notice ok" role="status">${ui.message}</p>` : ''}
+        <div class="grown-body">${PAGES[tab](state, ui)}</div>
+      </section>`;
+    },
+    mounted() {
+      ui.message = '';
+    },
+    on: {
+      ...actions(ui),
+      field(value, el) {
+        const key = el.dataset.key;
+        update(s => {
+          s.child[key] = el.type === 'range' || key === 'activities' ? Number(value) : value;
+        });
+        render();
+      },
+      check(value, el) {
+        update(s => {
+          s.child[el.dataset.key] = !!value;
+        });
+        render();
+      },
+      progressGoal(value) {
+        ui.progressGoal = value || null;
+        render();
+      },
+      query(value) {
+        ui.query = value;
+        render();
+      },
+      importFile(files) {
+        const file = files?.[0];
+        if (!file) return;
+        file.text().then(text => {
+          try {
+            importData(text);
+            ui.message = 'Practice file restored.';
+          } catch (e) {
+            ui.message = e.message || 'That file could not be read.';
+          }
+          render();
+        });
+      },
+      photo(files, el) {
+        const file = files?.[0];
+        if (!file) return;
+        shrinkPhoto(file).then(url => {
+          setMedia(photoKey(el.dataset.target), url);
+          ui.message = 'Photo saved on this device.';
+          render();
+        });
+      }
+    }
+  };
+  return view;
+}
+
+function savingNotice() {
+  const s = saving();
+  if (s.persistent && !s.damaged?.length) return '';
+  return html`<p class="notice warn" role="status">
+    ${s.persistent
+      ? 'Some saved practice could not be read and was kept aside safely. New practice is saving normally.'
+      : 'This browser is not saving right now (private mode or blocked storage). Practice works, but it will be forgotten when the page closes. Use Child → Save a copy to keep it.'}
+  </p>`;
+}
+
+// ---------- actions shared by the pages ----------
+function actions(ui) {
+  const toggleIn = (list, x) => (list.includes(x) ? list.filter(y => y !== x) : [...list, x]);
+  const withEntry = (s, id) => {
+    let e = s.goals.find(g => g.id === id);
+    if (!e) s.goals.push((e = { id, on: false, targets: null, learned: [] }));
+    return e;
+  };
+  return {
+    goalOn(id) {
+      update(s => {
+        const e = withEntry(s, id);
+        e.on = !e.on;
+      });
+      render();
+    },
+    openTarget(key) {
+      ui.open = ui.open === key ? null : key;
+      render();
+    },
+    addTarget(arg) {
+      const [id, x] = arg.split('::');
+      update(s => {
+        const e = withEntry(s, id),
+          goal = goalById(id),
+          list = e.targets?.length ? e.targets : [...targetsFor(goal, null, s.child)];
+        if (!list.includes(x)) list.push(x);
+        e.targets = list;
+      });
+      ui.query = '';
+      render();
+    },
+    removeTarget(arg) {
+      const [id, x] = arg.split('::');
+      update(s => {
+        const e = withEntry(s, id),
+          goal = goalById(id),
+          list = (e.targets?.length ? e.targets : [...targetsFor(goal, null, s.child)]).filter(y => y !== x);
+        e.targets = list.length ? list : null;
+      });
+      ui.open = null;
+      render();
+    },
+    resetTargets(id) {
+      update(s => {
+        withEntry(s, id).targets = null;
+      });
+      render();
+    },
+    learned(arg) {
+      const [id, x] = arg.split('::');
+      update(s => {
+        const e = withEntry(s, id);
+        e.learned = toggleIn(e.learned || [], x);
+      });
+      render();
+    },
+    real(arg) {
+      update(s => {
+        if (s.real[arg]) delete s.real[arg];
+        else s.real[arg] = Date.now();
+      });
+      render();
+    },
+    removePhoto(id) {
+      setMedia(photoKey(id), null);
+      render();
+    },
+    async rec(text) {
+      ui.recording = text;
+      render();
+      try {
+        const url = await record(3);
+        setMedia(voiceKey(text), url);
+        ui.message = `Recorded “${text}”.`;
+      } catch {
+        ui.message = 'The microphone is not available. Check the browser’s permission for this page.';
+      }
+      ui.recording = null;
+      render();
+    },
+    listen(text) {
+      say(text, { force: true });
+    },
+    unrecord(text) {
+      setMedia(voiceKey(text), null);
+      render();
+    },
+    access(value) {
+      update(s => {
+        s.child.access = value;
+      });
+      render();
+    },
+    helpStyle(value) {
+      update(s => {
+        s.child.help = value;
+      });
+      render();
+    },
+    reward(id) {
+      update(s => {
+        const next = toggleIn(s.child.rewards, id);
+        s.child.rewards = next.length ? next : s.child.rewards;
+      });
+      render();
+    },
+    letter(l) {
+      update(s => {
+        s.child.taught = LETTERS.filter(x => toggleIn(s.child.taught, l).includes(x));
+      });
+      render();
+    },
+    exportFile() {
+      const blob = new Blob([exportData()], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `spot-and-match-practice-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      ui.message =
+        'A copy of the practice was saved to your downloads. Photos and recordings stay on this device.';
+      render();
+    },
+    askReset() {
+      ui.confirmReset = !ui.confirmReset;
+      render();
+    },
+    reset() {
+      resetAll();
+      ui.confirmReset = false;
+      ui.message = 'Everything was cleared from this device.';
+      render();
+    },
+    print() {
+      window.print();
+    },
+    tryVoice() {
+      say('Hello! Can you find the cup?', { force: true });
+    }
+  };
+}
+
+function shrinkPhoto(file, size = 360) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas'),
+        s = Math.min(img.width, img.height);
+      c.width = c.height = size;
+      c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
+      URL.revokeObjectURL(img.src);
+      resolve(c.toDataURL('image/jpeg', 0.82));
+    };
+    img.onerror = reject;
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+// ---------- pages ----------
+const PAGES = {
+  today(state) {
+    const plan = planGoals(state);
+    const last = state.sessions.slice(-1)[0];
+    const tips = suggestions(state);
+    const calmChoice = state.trials.filter(t => t.g === 'calm-choose').slice(-1)[0];
+    const todayCount = state.trials.filter(
+      t => new Date(t.t).toDateString() === new Date().toDateString()
+    ).length;
+    return html` <div class="card hero-card">
+        <h2>Today’s session</h2>
+        <p>
+          ${plan.length} short ${plan.length === 1 ? 'activity' : 'activities'}, then
+          ${state.child.rewards
+            .map(r => REWARDS[r]?.name.toLowerCase())
+            .filter(Boolean)
+            .join(' or ')}.
+          About ${plan.length * 2}–${plan.length * 3} minutes.
+        </p>
+        <ol class="plan-list">
+          ${plan.map(e => {
+            const g = goalById(e.id);
+            return html`<li>
+              <span class="plan-icon">${raw(TEMPLATES[g.template].icon)}</span
+              ><span><b>${g.activity}</b><small>${g.title}</small></span>
+            </li>`;
+          })}
+        </ol>
+        <a class="big-btn go" href="#/play">▶ Start the session</a>
+        <p class="small">
+          Sit with your child. Say each instruction once, then wait. The Help button gives more help step by
+          step.
+        </p>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h2>So far</h2>
+          <p>
+            ${todayCount ? `${todayCount} turns today.` : 'No turns yet today.'}
+            ${last
+              ? `Last session: ${fmtDate(last.t)}, ${last.n} of ${last.of} activities${last.stopped ? ' (stopped early, which is fine)' : ''}.`
+              : ''}
+          </p>
+          ${calmChoice
+            ? html`<p class="calm-note">
+                ${picture(calmChoice.x)} Last calm choice: <b>${label(calmChoice.x)}</b> (${fmtDate(
+                  calmChoice.t
+                )}).
+                Offer it for real when feelings are big.
+              </p>`
+            : ''}
+          <a href="#/grown/progress">See progress →</a>
+        </div>
+        <div class="card">
+          <h2>Carry it into the day</h2>
+          <ul class="away">
+            ${plan.map(e => html`<li><b>${goalById(e.id).activity}:</b> ${goalById(e.id).away}</li>`)}
+          </ul>
+        </div>
+      </div>
+      ${tips.length
+        ? html`<div class="card">
+            <h2>Worth a look</h2>
+            <ul class="tips">
+              ${tips.map(t => html`<li class="tip-${t.kind}">${t.text}</li>`)}
+            </ul>
+          </div>`
+        : ''}`;
+  },
+
+  child(state, ui) {
+    const c = state.child;
+    const media = getMedia();
+    const phrases = ['well done', 'try again', 'lets play'];
+    return html` <div class="card">
+        <h2>About your child</h2>
+        <div class="fields">
+          <label class="field"
+            >Name (shown on the circle)<input
+              id="f-name"
+              data-change="field"
+              data-key="name"
+              value="${c.name}"
+              maxlength="30"
+              autocomplete="off"
+          /></label>
+          <label class="field"
+            >Age<input
+              id="f-age"
+              data-change="field"
+              data-key="age"
+              value="${c.age}"
+              maxlength="10"
+              inputmode="numeric"
+              autocomplete="off"
+          /></label>
+        </div>
+      </div>
+      <div class="card">
+        <h2>How your child uses the screen</h2>
+        <div class="options">
+          ${ACCESS.map(
+            ([id, name, about]) =>
+              html`<button
+                class="option ${c.access === id ? 'on' : ''}"
+                data-act="access"
+                data-arg="${id}"
+                aria-pressed="${String(!!(c.access === id))}"
+              >
+                <b>${name}</b><small>${about}</small>
+              </button>`
+          )}
+        </div>
+      </div>
+      <div class="card">
+        <h2>Help and session</h2>
+        <div class="options two">
+          <button
+            class="option ${c.help === 'least' ? 'on' : ''}"
+            data-act="helpStyle"
+            data-arg="least"
+            aria-pressed="${String(!!(c.help === 'least'))}"
+          >
+            <b>Try first, then help</b
+            ><small
+              >No help at first. Each try that does not fit, or a press of Help, adds a little more.</small
+            >
+          </button>
+          <button
+            class="option ${c.help === 'errorless' ? 'on' : ''}"
+            data-act="helpStyle"
+            data-arg="errorless"
+            aria-pressed="${String(!!(c.help === 'errorless'))}"
+          >
+            <b>Show first, then fade</b
+            ><small
+              >Help is shown straight away, and fades as your child succeeds. Good for new skills and for
+              children who find mistakes upsetting.</small
+            >
+          </button>
+        </div>
+        <div class="fields">
+          <label class="field"
+            >Activities before the treat
+            <select id="f-acts" data-change="field" data-key="activities">
+              ${[1, 2, 3, 4, 5].map(
+                n => html`<option value="${n}" ${c.activities === n ? 'selected' : ''}>${n}</option>`
+              )}
+            </select></label
+          >
+          <label class="check"
+            ><input
+              type="checkbox"
+              id="f-calm"
+              data-change="check"
+              data-key="calm"
+              ${c.calm ? 'checked' : ''}
+            />
+            Calm mode: fewer choices and a plainer screen</label
+          >
+        </div>
+        <p class="label">Treats to choose from at the end</p>
+        <div class="chips">
+          ${Object.values(REWARDS).map(
+            r =>
+              html`<button
+                class="chip ${c.rewards.includes(r.id) ? 'on' : ''}"
+                data-act="reward"
+                data-arg="${r.id}"
+                aria-pressed="${String(!!c.rewards.includes(r.id))}"
+              >
+                ${r.name}
+              </button>`
+          )}
+        </div>
+      </div>
+      <div class="card">
+        <h2>Voice and sound</h2>
+        <label class="check"
+          ><input
+            type="checkbox"
+            id="f-voice"
+            data-change="check"
+            data-key="voice"
+            ${c.voice ? 'checked' : ''}
+          />
+          Speak instructions and words</label
+        >
+        <label class="check"
+          ><input
+            type="checkbox"
+            id="f-sounds"
+            data-change="check"
+            data-key="sounds"
+            ${c.sounds ? 'checked' : ''}
+          />
+          Soft sounds</label
+        >
+        <label class="field"
+          >Speaking speed
+          <input
+            id="f-rate"
+            type="range"
+            min="0.6"
+            max="1.2"
+            step="0.1"
+            value="${c.rate}"
+            data-change="field"
+            data-key="rate"
+        /></label>
+        <button class="soft-btn" data-act="tryVoice">🔊 Try the voice</button>
+        ${canSpeak()
+          ? ''
+          : html`<p class="small">This browser has no built-in voice. Your own recordings still play.</p>`}
+        <h3>Your own voice</h3>
+        <p class="small">
+          Record these in your voice; they are used instead of the computer voice. Words for each target can
+          be recorded in Goals.
+        </p>
+        <ul class="rec-list">
+          ${phrases.map(p => recRow(p, media, ui))}
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Letters taught so far</h2>
+        <p class="small">
+          Letter and word games only use these letters. Add a letter when it has been taught away from the
+          screen.
+        </p>
+        <div class="chips letters">
+          ${LETTERS.map(
+            l =>
+              html`<button
+                class="chip letter ${c.taught.includes(l) ? 'on' : ''}"
+                data-act="letter"
+                data-arg="${l}"
+                aria-pressed="${String(!!c.taught.includes(l))}"
+              >
+                ${l}
+              </button>`
+          )}
+        </div>
+      </div>
+      <div class="card">
+        <h2>Grown-ups lock</h2>
+        <label class="check"
+          ><input
+            type="checkbox"
+            id="f-lock"
+            data-change="check"
+            data-key="lock"
+            ${c.lock ? 'checked' : ''}
+          />
+          Ask a grown-up question (a small sum) before opening this area</label
+        >
+      </div>
+      <div class="card">
+        <h2>Your data</h2>
+        <p class="small">Everything stays in this browser on this device. Nothing is sent anywhere.</p>
+        <div class="row">
+          <button class="soft-btn" data-act="exportFile">⬇ Save a copy</button>
+          <label class="soft-btn file-btn"
+            >⬆ Restore a copy<input
+              type="file"
+              accept="application/json,.json"
+              data-change="importFile"
+              class="visually-hidden"
+          /></label>
+          <button class="soft-btn danger" data-act="askReset">Clear everything…</button>
+        </div>
+        ${ui.confirmReset
+          ? html`<p class="notice warn">
+              This removes the profile, goals, practice, photos and recordings from this device.
+              <button class="soft-btn danger" data-act="reset">Yes, clear everything</button>
+            </p>`
+          : ''}
+      </div>`;
+  },
+
+  goals(state, ui) {
+    return html` <p class="intro">
+        Choose what to practise. Each session picks the goals practised least recently. Tap a target to see
+        its numbers, add a photo or record the word.
+      </p>
+      ${AREAS.map(area => {
+        const goals = GOALS.filter(g => g.area === area.id);
+        return html`<section class="area" style="--area:${area.colour}">
+          <h2 class="area-name">${area.name}</h2>
+          ${goals.map(g => goalCard(state, ui, g))}
+        </section>`;
+      })}`;
+  },
+
+  progress(state, ui) {
+    const goalId = ui.progressGoal;
+    const days = daily(state, 14, goalId);
+    const entries = state.goals.filter(e => goalById(e.id) && state.trials.some(t => t.g === e.id));
+    return html` <div class="card">
+        <h2>The last two weeks</h2>
+        <label class="field inline"
+          >Show
+          <select id="f-pg" data-change="progressGoal">
+            <option value="">all goals</option>
+            ${GOALS.map(
+              g => html`<option value="${g.id}" ${goalId === g.id ? 'selected' : ''}>${g.title}</option>`
+            )}
+          </select></label
+        >
+        ${chart(days)}
+        <p class="legend">
+          ${LEVEL_NAMES.map((n, i) => html`<span><i style="background:${LEVEL_COLOURS[i]}"></i>${n}</span>`)}
+        </p>
+        <p class="small honest">
+          These numbers show what happened on the screen. Only you can tell whether your child uses a word or
+          skill in everyday life, so “learned” is always your decision.
+        </p>
+        <button class="soft-btn" data-act="print">🖨 Print or save as PDF</button>
+      </div>
+      ${entries.length
+        ? entries.map(e => progressCard(state, e))
+        : html`<div class="card">
+            <p>No practice yet. Start a session from <a href="#/grown/today">Today</a>.</p>
+          </div>`}`;
+  },
+
+  library(state) {
+    return html` <p class="intro">
+        Every activity uses the same help button, the same stars and the same treat at the end. Try one with
+        your child (trying does not change progress), or add it to the plan.
+      </p>
+      ${AREAS.map(
+        area =>
+          html`<section class="area" style="--area:${area.colour}">
+            <h2 class="area-name">${area.name}</h2>
+            <div class="lib-grid">
+              ${GOALS.filter(g => g.area === area.id).map(g => {
+                const on = entryFor(state, g.id)?.on;
+                return html`<article class="lib-card">
+                  <span class="lib-icon">${raw(TEMPLATES[g.template].icon)}</span>
+                  <h3>${g.activity}</h3>
+                  <p>${g.title}</p>
+                  <div class="row">
+                    <a class="soft-btn" href="#/try/${g.id}">▶ Try</a>
+                    <button
+                      class="soft-btn ${on ? 'on' : ''}"
+                      data-act="goalOn"
+                      data-arg="${g.id}"
+                      aria-pressed="${String(!!!!on)}"
+                    >
+                      ${on ? '✓ In the plan' : '+ Add to plan'}
+                    </button>
+                  </div>
+                </article>`;
+              })}
+            </div>
+          </section>`
+      )}
+      <div class="card classic-card">
+        <h2>The classic library</h2>
+        <p>
+          All the earlier games, courses, reading adventures and the research notes are still here, unchanged.
+        </p>
+        <a class="soft-btn" href="classic.html">Open the classic library →</a>
+      </div>`;
+  },
+
+  help() {
+    return html`<div class="card prose">
+      <h2>How a session works</h2>
+      <p>
+        Your child chooses a treat, sees the picture plan at the top, and does a few short activities. Each
+        turn earns a star. At the end comes the treat. There is no timer anywhere: take as long as you need,
+        and use <b>Break</b> whenever it helps.
+      </p>
+      <h2>The help button</h2>
+      <p>
+        Help comes in the same steps everywhere:
+        ${HELP_STEPS.map((s, i) => html`<b>${i}. ${s}</b>${i < 3 ? ' → ' : ''}`)}. With
+        <b>Try first, then help</b>, a try that does not fit adds a step. With <b>Show first, then fade</b>,
+        help starts high and fades as your child succeeds. The most help used is saved with every turn, so
+        progress shows what your child did on their own and what they did with help.
+      </p>
+      <h2>Ways to play</h2>
+      <p>
+        Everything works with a tap. Things that can be dragged can also be tapped: tap the thing, then tap
+        where it goes (or just tap where it goes). Keyboards work with Tab and Enter. For a single switch,
+        choose <b>One switch</b> in Child settings; choices light up in turn and the switch (Space or Enter)
+        chooses. <b>Look or rest to choose</b> suits eye-gaze and head pointers.
+      </p>
+      <h2>Your photos and your voice</h2>
+      <p>
+        Children often understand their own cup better than a drawing of a cup. In Goals, tap a target to add
+        a photo; the shop then shows your photo every other turn. Record a word in your own voice and it is
+        used instead of the computer voice.
+      </p>
+      <h2>What this app is, and what it is not</h2>
+      <p>
+        It is a practice tool for a grown-up and child to use together, built around everyday words, routines,
+        asking, letters and calm. It does not diagnose, and the numbers do not prove that a skill is learned
+        or that the practice helps. Talk to your child’s speech and language therapist, teacher or other
+        professionals about goals; they can set the targets here.
+      </p>
+      <h2>Privacy</h2>
+      <p>
+        No account and no tracking. The profile, practice, photos and recordings are kept in this browser
+        only. Use <b>Save a copy</b> in Child settings to keep a backup or move to another device.
+      </p>
+      <p>
+        <a href="classic.html">The classic library</a> has the earlier games and the research notes behind
+        them.
+      </p>
+    </div>`;
+  }
+};
+
+function recRow(text, media, ui) {
+  const has = !!media[voiceKey(text)];
+  const shown = text === 'lets play' ? 'Let’s play' : text[0].toUpperCase() + text.slice(1);
+  return html`<li class="rec-row">
+    <span>“${shown}”</span> ${ui.recording === text
+      ? html`<span class="recording" role="status">● Recording… speak now</span>`
+      : html`<button class="soft-btn" data-act="rec" data-arg="${text}">
+          🎙 ${has ? 'Record again' : 'Record'}
+        </button>`}
+    ${has
+      ? html`<button class="soft-btn" data-act="listen" data-arg="${text}">▶ Play</button
+          ><button
+            class="soft-btn danger"
+            data-act="unrecord"
+            data-arg="${text}"
+            aria-label="Delete the recording of ${shown}"
+          >
+            ✕
+          </button>`
+      : ''}
+  </li>`;
+}
+
+function goalCard(state, ui, goal) {
+  const entry = entryFor(state, goal.id) || { id: goal.id, on: false, targets: null, learned: [] };
+  const custom = !!entry.targets?.length;
+  const targets = targetsFor(goal, entry, state.child);
+  const stats = new Map(targetStats(state, entry).map(s => [s.target, s]));
+  const options = optionsFor(goal);
+  const media = getMedia();
+  const openKey = ui.open?.startsWith(goal.id + '::') ? ui.open.split('::')[1] : null;
+  return html`<article class="goal ${entry.on ? 'on' : ''}">
+    <header class="goal-head">
+      <span class="goal-icon">${raw(TEMPLATES[goal.template].icon)}</span>
+      <div>
+        <h3>${goal.title}</h3>
+        <p class="small">${goal.activity} · ${goal.why}</p>
+      </div>
+      <button
+        class="switch ${entry.on ? 'on' : ''}"
+        role="switch"
+        aria-checked="${String(!!!!entry.on)}"
+        data-act="goalOn"
+        data-arg="${goal.id}"
+        aria-label="Practise “${goal.title}”"
+      >
+        <span></span>
+      </button>
+    </header>
+    <details class="goal-more">
+      <summary>How to teach it</summary>
+      <p>${goal.how}</p>
+      <p><b>At home:</b> ${goal.away}</p>
+    </details>
+    ${goal.template === 'calm'
+      ? ''
+      : goal.variant === 'letter' && !custom
+        ? html`<p class="small">
+            Uses the letters taught so far (Child settings): ${state.child.taught.join(' ')}.
+          </p>`
+        : html`<div class="targets">
+            <p class="label">
+              Targets
+              ${custom
+                ? html`<button class="link" data-act="resetTargets" data-arg="${goal.id}">
+                    use the defaults
+                  </button>`
+                : html`<span class="small">(defaults)</span>`}
+            </p>
+            <div class="chips">
+              ${targets.map(x => {
+                const s = stats.get(x),
+                  learned = entry.learned?.includes(x);
+                return html`<button
+                  class="chip target ${learned ? 'learned' : ''} ${s?.status === 'ready'
+                    ? 'ready'
+                    : ''} ${openKey === x ? 'open' : ''}"
+                  data-act="openTarget"
+                  data-arg="${goal.id}::${x}"
+                  aria-expanded="${String(!!(openKey === x))}"
+                >
+                  ${learned ? '★ ' : ''}${targetName(goal, x)}${hasPhoto(x) && hasPicture(goal)
+                    ? ' 📷'
+                    : ''}${media[voiceKey(x)] ? ' 🎙' : ''}
+                </button>`;
+              })}
+            </div>
+            ${openKey ? targetPanel(state, ui, goal, entry, openKey, stats.get(openKey)) : ''}
+            ${addTargets(ui, goal, targets, options)}
+          </div>`}
+  </article>`;
+}
+
+function targetPanel(state, ui, goal, entry, x, s) {
+  const learned = entry.learned?.includes(x);
+  const key = `${goal.id}::${x}`;
+  const media = getMedia();
+  return html`<div class="target-panel">
+    ${hasPicture(goal) && exists(x)
+      ? html`<div class="tp-pics">${picture(x)}${hasPhoto(x) ? picture(x, { photo: true }) : ''}</div>`
+      : ''}
+    <div class="tp-body">
+      <h4>${targetName(goal, x)}</h4>
+      <p class="small">
+        ${s?.tries
+          ? `${s.tries} turns. On their own in ${s.ownOfLastFive} of the last ${s.lastFive}. Last: ${fmtDate(s.lastTime)}.`
+          : 'Not practised yet.'}
+      </p>
+      ${s?.status === 'ready'
+        ? html`<p class="small ready-note">
+            Went well 3 times in a row on the screen. Does your child know it in real life too?
+          </p>`
+        : ''}
+      <div class="row">
+        <button
+          class="soft-btn ${learned ? 'on' : ''}"
+          data-act="learned"
+          data-arg="${key}"
+          aria-pressed="${String(!!!!learned)}"
+        >
+          ${learned ? '★ Learned (tap to undo)' : '☆ Mark as learned'}
+        </button>
+        ${hasPicture(goal) && exists(x)
+          ? html`<label class="soft-btn file-btn"
+                >📷 ${hasPhoto(x) ? 'New photo' : 'Add a photo'}<input
+                  type="file"
+                  accept="image/*"
+                  capture="environment"
+                  data-change="photo"
+                  data-target="${x}"
+                  class="visually-hidden"
+              /></label>
+              ${hasPhoto(x)
+                ? html`<button class="soft-btn danger" data-act="removePhoto" data-arg="${x}">
+                    Remove photo
+                  </button>`
+                : ''}`
+          : ''}
+        ${hasPicture(goal) ? recRow(x, media, ui) : ''}
+        <button class="soft-btn danger" data-act="removeTarget" data-arg="${key}">
+          Remove from the list
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function addTargets(ui, goal, targets, options) {
+  if (options) {
+    const left = options.filter(x => !targets.includes(x));
+    if (!left.length) return '';
+    return html`<details class="add">
+      <summary>+ Add targets</summary>
+      <div class="chips">
+        ${left.map(
+          x =>
+            html`<button class="chip add-chip" data-act="addTarget" data-arg="${goal.id}::${x}">
+              + ${targetName(goal, x)}
+            </button>`
+        )}
+      </div>
+    </details>`;
+  }
+  const found =
+    ui.query && ui.open === `search:${goal.id}` ? search(ui.query, 18).filter(x => !targets.includes(x)) : [];
+  return html`<details class="add" ${ui.open === `search:${goal.id}` ? 'open' : ''}>
+    <summary data-act="openTarget" data-arg="search:${goal.id}">+ Add from 1,100 pictures</summary>
+    <label class="field"
+      >Search<input
+        id="q-${goal.id}"
+        type="search"
+        data-change="query"
+        value="${ui.open === `search:${goal.id}` ? ui.query : ''}"
+        placeholder="e.g. cup, dog, slide"
+        autocomplete="off"
+    /></label>
+    <div class="pick-grid">
+      ${found.map(
+        x =>
+          html`<button class="pick" data-act="addTarget" data-arg="${goal.id}::${x}">
+            ${picture(x)}<span>${label(x)}</span>
+          </button>`
+      )}
+    </div>
+    ${ui.query && !found.length ? html`<p class="small">No pictures found for “${ui.query}”.</p>` : ''}
+  </details>`;
+}
+
+function chart(days) {
+  const W = 640,
+    H = 200,
+    pad = 28,
+    max = Math.max(4, ...days.map(d => d.levels.reduce((a, b) => a + b, 0)));
+  const bw = (W - pad * 2) / days.length;
+  const bars = days
+    .map((d, i) => {
+      let y = H - pad;
+      const x = pad + i * bw + bw * 0.18;
+      const parts = d.levels
+        .map((n, lvl) => {
+          if (!n) return '';
+          const h = (n / max) * (H - pad * 2);
+          y -= h;
+          return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw * 0.64).toFixed(1)}" height="${h.toFixed(1)}" fill="${LEVEL_COLOURS[lvl]}"><title>${d.date.toLocaleDateString()}: ${n} ${LEVEL_NAMES[lvl].toLowerCase()}</title></rect>`;
+        })
+        .join('');
+      const lbl =
+        i % 2 === 0 || days.length < 10
+          ? `<text x="${(x + bw * 0.32).toFixed(1)}" y="${H - 8}" text-anchor="middle">${d.date.getDate()}</text>`
+          : '';
+      return parts + lbl;
+    })
+    .join('');
+  const total = days.reduce((n, d) => n + d.levels.reduce((a, b) => a + b, 0), 0);
+  const own = days.reduce((n, d) => n + d.levels[0], 0);
+  return html`<figure class="chart">
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${total} turns in two weeks, ${own} on their own">
+      <path d="M${pad} ${H - pad}H${W - pad}" stroke="currentColor" opacity=".3" />
+      <text x="${pad - 6}" y="${pad + 4}" text-anchor="end">${max}</text>
+      ${raw(bars)}
+    </svg>
+    <figcaption>
+      ${total
+        ? `${total} turns in the last two weeks; ${own} on their own.`
+        : 'No turns in the last two weeks yet.'}
+    </figcaption>
+  </figure>`;
+}
+
+function progressCard(state, entry) {
+  const goal = goalById(entry.id);
+  const rows = targetStats(state, entry).filter(s => s.tries);
+  const STATUS = { new: 'New', learning: 'Practising', ready: 'Check in real life', learned: '★ Learned' };
+  return html`<div class="card progress-goal" style="--area:${areaOf(goal).colour}">
+    <h2>${goal.title} <small>${goal.activity}</small></h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Target</th>
+            <th scope="col">Turns</th>
+            <th scope="col">On their own (last 5)</th>
+            <th scope="col">Help last time</th>
+            <th scope="col">Status</th>
+            <th scope="col">Seen in real life</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map(
+            s =>
+              html`<tr>
+                <th scope="row">${targetName(goal, s.target)}</th>
+                <td>${s.tries}</td>
+                <td>
+                  <span class="meter" aria-hidden="true"
+                    ><i style="width:${(s.ownOfLastFive / Math.max(1, s.lastFive)) * 100}%"></i
+                  ></span>
+                  ${s.ownOfLastFive} of ${s.lastFive}
+                </td>
+                <td>${s.lastHelp === null ? '—' : HELP_STEPS[s.lastHelp]}</td>
+                <td class="status-${s.status}">
+                  ${goal.template === 'ask' || goal.template === 'calm' ? 'Chosen' : STATUS[s.status]}
+                </td>
+                <td>
+                  <label class="check small"
+                    ><input
+                      type="checkbox"
+                      data-act="real"
+                      data-arg="${entry.id}|${s.target}"
+                      ${s.real ? 'checked' : ''}
+                    />
+                    ${s.real ? fmtDate(s.real) : 'Not yet'}</label
+                  >
+                </td>
+              </tr>`
+          )}
+        </tbody>
+      </table>
+    </div>
+    ${goal.template === 'ask'
+      ? html`<p class="small">
+          Any request is right in Ask Teddy, so this shows what your child chose to ask for.
+        </p>`
+      : ''}
+  </div>`;
+}
+
+// ---------- first-time setup ----------
+export function setupView() {
+  let step = 0;
+  const STEPS = ['About your child', 'How they play', 'What to practise', 'The treat'];
+  const view = {
+    title: 'Set up',
+    render() {
+      const state = getState(),
+        c = state.child;
+      const body = [
+        () =>
+          html`<p>This helps the app talk to your child. It stays on this device.</p>
+            <div class="fields">
+              <label class="field"
+                >Your child’s name (optional)<input
+                  id="s-name"
+                  data-change="field"
+                  data-key="name"
+                  value="${c.name}"
+                  maxlength="30"
+                  autocomplete="off"
+              /></label>
+              <label class="field"
+                >Age (optional)<input
+                  id="s-age"
+                  data-change="field"
+                  data-key="age"
+                  value="${c.age}"
+                  maxlength="10"
+                  inputmode="numeric"
+                  autocomplete="off"
+              /></label>
+            </div>`,
+        () =>
+          html`<div class="options">
+              ${ACCESS.map(
+                ([id, name, about]) =>
+                  html`<button
+                    class="option ${c.access === id ? 'on' : ''}"
+                    data-act="access"
+                    data-arg="${id}"
+                    aria-pressed="${String(!!(c.access === id))}"
+                  >
+                    <b>${name}</b><small>${about}</small>
+                  </button>`
+              )}
+            </div>
+            <label class="check"
+              ><input
+                type="checkbox"
+                id="s-voice"
+                data-change="check"
+                data-key="voice"
+                ${c.voice ? 'checked' : ''}
+              />
+              Speak the instructions out loud</label
+            >
+            <label class="check"
+              ><input
+                type="checkbox"
+                id="s-calm"
+                data-change="check"
+                data-key="calm"
+                ${c.calm ? 'checked' : ''}
+              />
+              Calm mode: fewer choices, plainer screen</label
+            >`,
+        () =>
+          html`<p>
+              Pick two to four to start. You can change these any time in Goals, and a therapist or teacher
+              can help you choose.
+            </p>
+            ${AREAS.map(
+              area =>
+                html`<fieldset class="area-pick" style="--area:${area.colour}">
+                  <legend>${area.name}</legend>
+                  ${GOALS.filter(g => g.area === area.id).map(g => {
+                    const on = !!entryFor(state, g.id)?.on;
+                    return html`<button
+                      class="pick-goal ${on ? 'on' : ''}"
+                      data-act="goalOn"
+                      data-arg="${g.id}"
+                      aria-pressed="${String(!!on)}"
+                    >
+                      <span class="pg-icon">${raw(TEMPLATES[g.template].icon)}</span
+                      ><span><b>${g.title}</b><small>${g.activity}</small></span>
+                    </button>`;
+                  })}
+                </fieldset>`
+            )}`,
+        () =>
+          html`<p>At the end of each session your child chooses a treat. Pick the ones to offer.</p>
+            <div class="reward-choices">
+              ${Object.values(REWARDS).map(
+                r =>
+                  html`<button
+                    class="reward-choice ${c.rewards.includes(r.id) ? 'on' : ''}"
+                    data-act="reward"
+                    data-arg="${r.id}"
+                    aria-pressed="${String(!!c.rewards.includes(r.id))}"
+                  >
+                    ${raw(r.icon)}<b>${r.name}</b>
+                  </button>`
+              )}
+            </div>
+            <label class="field"
+              >Activities before the treat
+              <select id="s-acts" data-change="field" data-key="activities">
+                ${[1, 2, 3, 4, 5].map(
+                  n => html`<option value="${n}" ${c.activities === n ? 'selected' : ''}>${n}</option>`
+                )}
+              </select></label
+            >`
+      ][step];
+      return html`<section class="grown setup">
+        <header class="grown-top">
+          <a class="back-play" href="#/"><span aria-hidden="true">←</span> Back to the circle</a>
+          <h1 tabindex="-1">Set up for your child</h1>
+        </header>
+        <ol class="steps" aria-label="Steps">
+          ${STEPS.map(
+            (s, i) =>
+              html`<li
+                class="${i === step ? 'on' : i < step ? 'done' : ''}"
+                ${i === step ? html`aria-current="step"` : ''}
+              >
+                ${s}
+              </li>`
+          )}
+        </ol>
+        <div class="card">
+          <h2>${STEPS[step]}</h2>
+          ${body()}
+          <div class="row wizard-nav">
+            ${step ? html`<button class="soft-btn" data-act="back">← Back</button>` : ''}
+            ${step < STEPS.length - 1
+              ? html`<button class="big-btn go" data-act="next">Next →</button>`
+              : html`<button class="big-btn go" data-act="finish">Finish</button>`}
+          </div>
+        </div>
+      </section>`;
+    },
+    on: {
+      ...actions({}),
+      field: grownView().on.field,
+      check: grownView().on.check,
+      next() {
+        step++;
+        render(true);
+      },
+      back() {
+        step--;
+        render(true);
+      },
+      finish() {
+        update(s => {
+          s.child.setUp = true;
+          if (!s.goals.some(e => e.on)) s.goals.forEach(e => (e.on = true));
+        });
+        location.hash = '#/grown/today';
+      }
+    }
+  };
+  return view;
+}

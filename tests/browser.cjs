@@ -24,7 +24,7 @@ fs.mkdirSync(results, { recursive: true });
   // Serve a controlled fixture through Playwright routing; no external server or live-site access.
   await page.addInitScript(() => localStorage.setItem('spotmatch-course-flow', 'manual'));
   await page.route('https://spot-match.test/**', route => {
-    const name = new URL(route.request().url()).pathname.slice(1) || 'index.html';
+    const name = new URL(route.request().url()).pathname.slice(1) || 'classic.html';
     if (
       !/^(?:[a-z-]+\.(?:html|css|js)|vocabulary\/pictures\/[a-z0-9-]+\.svg|vocabulary\/catalog\.json)$/.test(
         name

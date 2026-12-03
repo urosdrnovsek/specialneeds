@@ -1,0 +1,194 @@
+// The app shell: mounts one screen at a time into #root and routes every interaction to it.
+//   view = { title, render() -> html, on: { act(arg, el, event) }, drop?(drag, drop), mounted?(root), unmount?() }
+// Buttons carry data-act="name" data-arg="value"; form fields carry data-change="name". Draggable things carry data-drag, drop places data-drop.
+// Every drag has a tap path: the same buttons work with a tap, Enter/Space, a switch or dwell.
+import { $$ } from './html.js';
+import { getState } from './store.js';
+
+let root = null,
+  view = null;
+
+export function start(element) {
+  root = element;
+  root.addEventListener('click', onClick);
+  root.addEventListener('pointerdown', onPointerDown);
+  document.addEventListener('keydown', onKey, true);
+  root.addEventListener('change', onChange);
+  root.addEventListener('pointerover', onDwellOver);
+  root.addEventListener('pointerout', onDwellOut);
+}
+
+export function mount(next) {
+  view?.unmount?.();
+  stopScan();
+  view = next;
+  render(true);
+}
+
+/** Re-renders the current screen, keeping keyboard focus on the same control. */
+export function render(fresh = false) {
+  if (!view || !root) return;
+  const active = document.activeElement,
+    key = !fresh && active && root.contains(active) ? focusKey(active) : null;
+  root.innerHTML = String(view.render());
+  if (view.title) document.title = view.title + ' · Spot & Match';
+  if (key) root.querySelector(key)?.focus({ preventScroll: true });
+  else if (fresh) {
+    window.scrollTo(0, 0);
+    root.querySelector('[autofocus], h1')?.focus?.({ preventScroll: true });
+  }
+  view.mounted?.(root);
+  startScan();
+}
+
+function focusKey(el) {
+  const act = el.closest('[data-act]');
+  if (!act) return el.id ? '#' + CSS.escape(el.id) : null;
+  const arg = act.dataset.arg;
+  return (
+    `[data-act="${CSS.escape(act.dataset.act)}"]` +
+    (arg !== undefined ? `[data-arg="${CSS.escape(arg)}"]` : '')
+  );
+}
+
+let suppressClick = false;
+function onClick(event) {
+  if (suppressClick) {
+    suppressClick = false;
+    event.preventDefault();
+    return;
+  }
+  const el = event.target.closest('[data-act]');
+  if (!el || !root.contains(el) || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
+  const fn = view?.on?.[el.dataset.act];
+  if (fn) {
+    event.preventDefault();
+    fn(el.dataset.arg, el, event);
+  }
+}
+
+// Form fields carry data-change="name": view.on[name](value, el) runs when they change.
+function onChange(event) {
+  const el = event.target.closest('[data-change]');
+  if (!el || !root.contains(el)) return;
+  const value = el.type === 'checkbox' ? el.checked : el.type === 'file' ? el.files : el.value;
+  view?.on?.[el.dataset.change]?.(value, el, event);
+}
+
+// ---------- dragging (an optional second way; every drag also works as tap, then tap) ----------
+let drag = null;
+function onPointerDown(event) {
+  const el = event.target.closest('[data-drag]');
+  if (!el || !view?.drop || el.disabled || event.button > 0) return;
+  drag = { el, x: event.clientX, y: event.clientY, id: event.pointerId, ghost: null };
+  el.setPointerCapture?.(event.pointerId);
+  el.addEventListener('pointermove', onPointerMove);
+  el.addEventListener('pointerup', onPointerUp, { once: true });
+  el.addEventListener('pointercancel', cancelDrag, { once: true });
+}
+function onPointerMove(event) {
+  if (!drag) return;
+  const dx = event.clientX - drag.x,
+    dy = event.clientY - drag.y;
+  if (!drag.ghost && Math.hypot(dx, dy) < 10) return;
+  if (!drag.ghost) {
+    const r = drag.el.getBoundingClientRect();
+    drag.ghost = drag.el.cloneNode(true);
+    drag.ghost.classList.add('drag-ghost');
+    drag.ghost.removeAttribute('data-act');
+    Object.assign(drag.ghost.style, {
+      width: r.width + 'px',
+      height: r.height + 'px',
+      left: r.left + 'px',
+      top: r.top + 'px'
+    });
+    document.body.append(drag.ghost);
+    drag.el.classList.add('drag-source');
+    drag.offset = { x: drag.x - r.left, y: drag.y - r.top };
+  }
+  drag.ghost.style.transform = `translate(${dx}px, ${dy}px)`;
+  const over = dropAt(event.clientX, event.clientY);
+  $$('[data-drop].drop-over', root).forEach(d => d !== over && d.classList.remove('drop-over'));
+  over?.classList.add('drop-over');
+}
+function dropAt(x, y) {
+  if (drag?.ghost) drag.ghost.style.visibility = 'hidden';
+  const target = document.elementFromPoint(x, y)?.closest('[data-drop]');
+  if (drag?.ghost) drag.ghost.style.visibility = '';
+  return target && root.contains(target) ? target : null;
+}
+function onPointerUp(event) {
+  if (!drag) return;
+  const moved = !!drag.ghost,
+    target = moved ? dropAt(event.clientX, event.clientY) : null,
+    from = drag.el.dataset.drag;
+  cancelDrag();
+  if (moved) {
+    suppressClick = true;
+    setTimeout(() => (suppressClick = false), 0);
+    if (target) view?.drop?.(from, target.dataset.drop, target);
+  }
+}
+function cancelDrag() {
+  if (!drag) return;
+  drag.el.removeEventListener('pointermove', onPointerMove);
+  drag.el.classList.remove('drag-source');
+  drag.ghost?.remove();
+  $$('.drop-over', root).forEach(d => d.classList.remove('drop-over'));
+  drag = null;
+}
+
+// ---------- switch scanning: one switch (Space/Enter) chooses the highlighted control ----------
+let scanTimer = null,
+  scanIndex = -1;
+const scanTargets = () =>
+  $$('.scan-zone [data-act]:not([disabled]), .scan-zone .scan-extra', root).filter(
+    el => el.offsetParent !== null
+  );
+function startScan() {
+  stopScan();
+  if (getState().child.access !== 'switch' || !root.querySelector('.scan-zone')) return;
+  scanIndex = -1;
+  const step = () => {
+    const list = scanTargets();
+    $$('.scan-on', root).forEach(el => el.classList.remove('scan-on'));
+    if (!list.length) return;
+    scanIndex = (scanIndex + 1) % list.length;
+    list[scanIndex].classList.add('scan-on');
+  };
+  step();
+  scanTimer = setInterval(step, 1800);
+}
+function stopScan() {
+  clearInterval(scanTimer);
+  scanTimer = null;
+}
+function onKey(event) {
+  if (!scanTimer || ![' ', 'Enter'].includes(event.key)) return;
+  const on = root.querySelector('.scan-on');
+  if (!on) return;
+  event.preventDefault();
+  event.stopPropagation();
+  on.click();
+}
+
+// ---------- dwell: resting the pointer on a control for a moment chooses it ----------
+let dwellTimer = null;
+function onDwellOver(event) {
+  if (getState().child.access !== 'dwell') return;
+  const el = event.target.closest('.scan-zone [data-act]');
+  if (!el || el.disabled) return;
+  clearTimeout(dwellTimer);
+  el.classList.add('dwell-on');
+  dwellTimer = setTimeout(() => {
+    el.classList.remove('dwell-on');
+    el.click();
+  }, 1300);
+}
+function onDwellOut(event) {
+  const el = event.target.closest('[data-act]');
+  el?.classList.remove('dwell-on');
+  clearTimeout(dwellTimer);
+}
+
+export const currentView = () => view;

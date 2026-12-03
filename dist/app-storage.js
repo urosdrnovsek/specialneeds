@@ -77,7 +77,22 @@
     // Answers from the optional "Where do I start?" setup.
     'spotmatch-profile-v1': { group: 'settings', check: object },
     // Picture check: picture ids an adult marked as "not recognised" (true) or "recognised" (false).
-    'spotmatch-picture-check-v1': { group: 'settings', check: object }
+    'spotmatch-picture-check-v1': { group: 'settings', check: object },
+    // The new app (index.html): the child's profile, goals, targets, settings and practice records.
+    'spotmatch-next-v1': {
+      group: 'practice',
+      check: v =>
+        object(v) && v.version === 1 && object(v.child) && Array.isArray(v.goals) && Array.isArray(v.trials)
+    },
+    // The new app's photos and voice recordings, made on this device: small data: URLs by name.
+    'spotmatch-next-media-v1': {
+      group: 'collection',
+      check: v =>
+        object(v) &&
+        Object.values(v).every(
+          x => typeof x === 'string' && /^data:(image|audio)\//.test(x) && x.length < 400000
+        )
+    }
   };
   function valid(key, raw) {
     if (raw === null) return true;

@@ -1,0 +1,437 @@
+// The session player. One loop runs every activity:
+//   choose a reward → (activity → trials) × n → reward → finish.
+// Each trial: the template makes a task, the player shows and says it, the child acts (tap, drag,
+// keyboard, switch or dwell), and the help ladder steps in when needed. Every trial is saved with
+// the most help used and the number of tries that did not fit.
+import { html, raw } from '../core/html.js';
+import { getState, getMedia, update } from '../core/store.js';
+import { say, stop as stopVoice, voiceKey } from '../core/voice.js';
+import { sound } from '../core/sound.js';
+import { sleep, reducedMotion } from '../core/util.js';
+import { goalById } from '../data/goals.js';
+import { buildSession, trySession } from '../engine/session.js';
+import { startingLevel, showHelp, HELP_STEPS } from '../engine/help.js';
+import { TEMPLATES } from '../templates/index.js';
+import { REWARDS } from '../rewards/index.js';
+import { KIDS, kidSvg } from '../art/children.js';
+import { star, ICONS } from '../art/scenes.js';
+import { render, mount } from '../core/app.js';
+
+const go = hash => (location.hash = hash);
+
+/** Speaks a phrase, using the grown-up's own recording of a word or phrase when there is one. */
+function speak(text, word) {
+  const media = getMedia();
+  if (word && media[voiceKey(word)]) return say(word);
+  return say(text);
+}
+
+export function playView({ tryGoal = null } = {}) {
+  const state = getState();
+  const session = tryGoal ? trySession(tryGoal) : buildSession(state);
+  const rewards = (state.child.rewards || []).filter(id => REWARDS[id]);
+  let phase = tryGoal || !rewards.length ? 'task' : rewards.length === 1 ? 'task' : 'choose';
+  if (!tryGoal && rewards.length === 1) session.reward = rewards[0];
+  let task = null,
+    st = null,
+    busy = false,
+    paused = false,
+    alive = true,
+    rootEl = null;
+
+  const activity = () => session.activities[session.index];
+  const goal = () => goalById(activity().goalId);
+  const tpl = () => TEMPLATES[goal().template];
+  const entry = () =>
+    getState().goals.find(e => e.id === activity().goalId) || {
+      id: activity().goalId,
+      targets: null,
+      learned: []
+    };
+
+  function newTrial() {
+    const a = activity(),
+      g = goal();
+    task = tpl().make({
+      goal: g,
+      state: getState(),
+      entry: entry(),
+      round: a.done,
+      seed: a.seed,
+      activity: a
+    });
+    const level = startingLevel(getState(), g.id, task.target);
+    st = { level, used: level, wrong: 0, wrongId: null, wrongSay: '', done: false };
+    busy = false;
+  }
+
+  function instruct() {
+    if (!task || paused) return;
+    speak(tpl().say(task, st), tpl().id === 'find' && !task.letter ? task.target : null);
+  }
+
+  function startActivity() {
+    phase = 'task';
+    newTrial();
+    render(true);
+    instruct();
+  }
+
+  function record(ok) {
+    if (tryGoal) return; // a grown-up trying an activity does not change the child's progress
+    const g = goal();
+    update(s => {
+      s.trials.push({ t: Date.now(), g: g.id, x: String(task.target ?? ''), ok, p: st.used, w: st.wrong });
+    });
+  }
+
+  async function onResult(result) {
+    if (!result || !st || st.done) return;
+    const t = tpl();
+    if (result === 'say') {
+      render();
+      instruct();
+      return;
+    }
+    if (result === 'step') {
+      sound.tap();
+      st.wrongId = null;
+      render();
+      const words = st.sayNow || t.stepSay?.(task, st);
+      st.sayNow = null;
+      if (words) say(words);
+      return;
+    }
+    if (result === 'wrong') {
+      st.wrong++;
+      sound.again();
+      st.level = Math.min(3, st.level + 1);
+      st.used = Math.max(st.used, st.level);
+      render();
+      const again = st.wrongSay || 'Not that one.';
+      st.wrongSay = '';
+      await say(st.level >= 3 ? `${again} ${t.model(task, st)}` : `${again} ${t.say(task, st)}`);
+      return;
+    }
+    if (result === 'right') {
+      st.done = true;
+      st.wrongId = null;
+      busy = true;
+      t.after?.(task, st, activity());
+      record(true);
+      activity().done++;
+      sound.right();
+      render();
+      rootEl?.querySelector('.stage')?.classList.add('cheer');
+      const first = st.sayNow;
+      st.sayNow = null;
+      if (first) await say(first);
+      await speak(t.praise(task), getMedia()[voiceKey('well done')] ? 'well done' : null);
+      await sleep(reducedMotion() ? 300 : 700);
+      if (!alive) return;
+      next();
+    }
+  }
+
+  function next() {
+    const a = activity();
+    if (a.done < a.trials) {
+      newTrial();
+      render();
+      instruct();
+      return;
+    }
+    sound.token();
+    session.index++;
+    if (session.index < session.activities.length) {
+      phase = 'between';
+      render(true);
+      say(`Next: ${goal().activity}.`);
+      setTimeout(
+        () => alive && phase === 'between' && !paused && startActivity(),
+        reducedMotion() ? 1200 : 2200
+      );
+      return;
+    }
+    finishWork();
+  }
+
+  function finishWork() {
+    if (tryGoal || !session.reward) return finish();
+    phase = 'reward';
+    render(true);
+    sound.finish();
+    say(
+      `All done! Now it’s time for ${REWARDS[session.reward].name.toLowerCase()}. ${REWARDS[session.reward].intro}`
+    );
+  }
+
+  function finish() {
+    phase = 'end';
+    if (!tryGoal)
+      update(s => {
+        s.sessions.push({
+          t: Date.now(),
+          n: session.activities.filter(a => a.done >= a.trials).length,
+          of: session.activities.length,
+          r: session.reward
+        });
+      });
+    render(true);
+    sound.finish();
+    const name = getState().child.name;
+    say(tryGoal ? 'Finished.' : `You did it${name ? ', ' + name : ''}! Well done!`);
+  }
+
+  function stopEarly() {
+    const a = session.activities.slice(0, session.index + 1);
+    if (!tryGoal && a.some(x => x.done))
+      update(s => {
+        s.sessions.push({
+          t: Date.now(),
+          n: session.activities.filter(x => x.done >= x.trials).length,
+          of: session.activities.length,
+          r: null,
+          stopped: true
+        });
+      });
+    go(tryGoal ? '#/grown/library' : '#/');
+  }
+
+  // ---------- screens ----------
+  function schedule() {
+    const items = session.activities.map((a, i) => {
+      const g = goalById(a.goalId),
+        state =
+          i < session.index
+            ? 'done'
+            : i === session.index && phase !== 'reward' && phase !== 'end'
+              ? 'now'
+              : 'later';
+      return html`<li
+        class="sched ${state}"
+        aria-label="${g.activity}${state === 'done' ? ', done' : state === 'now' ? ', now' : ''}"
+      >
+        <span class="sched-icon">${raw(state === 'done' ? ICONS.done : TEMPLATES[g.template].icon)}</span
+        ><span class="sched-name">${g.activity}</span>
+      </li>`;
+    });
+    if (session.reward)
+      items.push(
+        html`<li
+          class="sched reward-step ${phase === 'reward' ? 'now' : 'later'}"
+          aria-label="Then: ${REWARDS[session.reward].name}"
+        >
+          <span class="sched-icon">${raw(REWARDS[session.reward].icon)}</span
+          ><span class="sched-name">${REWARDS[session.reward].name}</span>
+        </li>`
+      );
+    return html`<ol class="schedule" aria-label="Today’s plan">
+      ${items}
+    </ol>`;
+  }
+
+  function tokens() {
+    const a = activity();
+    if (!a) return '';
+    return html`<div class="tokens" role="img" aria-label="${a.done} of ${a.trials} stars">
+      ${Array.from(
+        { length: a.trials },
+        (_, i) =>
+          html`<span class="token ${i < a.done ? 'got' : ''} ${i === a.done - 1 && st?.done ? 'new' : ''}"
+            >${raw(star(i < a.done))}</span
+          >`
+      )}
+    </div>`;
+  }
+
+  function chooseScreen() {
+    return html`<section class="play choose-reward scan-zone">
+      <h1 tabindex="-1">First we play, then…</h1>
+      <p class="lead">Choose your treat for the end.</p>
+      <div class="reward-choices">
+        ${rewards.map(
+          id =>
+            html`<button class="reward-choice" data-act="reward" data-arg="${id}">
+              ${raw(REWARDS[id].icon)}<b>${REWARDS[id].name}</b>
+            </button>`
+        )}
+      </div>
+      <button class="soft-btn home-btn" data-act="home">🏠 Home</button>
+    </section>`;
+  }
+
+  function betweenScreen() {
+    const g = goal();
+    return html`<section class="play between scan-zone">
+      ${schedule()}
+      <div class="between-card">
+        <p>Next</p>
+        <span class="between-icon">${raw(TEMPLATES[g.template].icon)}</span>
+        <h1 tabindex="-1">${g.activity}</h1>
+        <button class="big-btn go" data-act="startNext">Let’s go</button>
+      </div>
+    </section>`;
+  }
+
+  function taskScreen() {
+    const g = goal(),
+      t = tpl();
+    return html`<section class="play task scan-zone" data-template="${t.id}">
+      <header class="play-top">
+        ${tryGoal
+          ? html`<p class="trying">Trying: <b>${g.activity}</b> (not saved to progress)</p>`
+          : schedule()}${tokens()}
+      </header>
+      <h1 class="visually-hidden" tabindex="-1">${g.activity}</h1>
+      <div class="stage ${st.done ? 'cheer' : ''}" data-help="${st.level}">
+        ${t.view(task, st, activity(), g)}
+      </div>
+      <footer class="play-tools">
+        <button class="tool help-btn" data-act="help" ${st.level >= 3 || st.done ? 'disabled' : ''}>
+          <span aria-hidden="true">✋</span> Help
+        </button>
+        <button class="tool" data-act="again"><span aria-hidden="true">🔊</span> Say again</button>
+        <button class="tool" data-act="pause"><span aria-hidden="true">☁️</span> Break</button>
+        <button class="tool stop" data-act="stop"><span aria-hidden="true">🏠</span> Stop</button>
+        ${st.level
+          ? html`<span class="help-level" aria-live="polite">Help: ${HELP_STEPS[st.level]}</span>`
+          : ''}
+      </footer>
+      ${paused ? breakOverlay() : ''}
+    </section>`;
+  }
+
+  function breakOverlay() {
+    return html`<div class="break" role="dialog" aria-modal="true" aria-label="Break">
+      <div class="break-card">
+        <div class="break-cloud" aria-hidden="true">☁️</div>
+        <h2>Break time</h2>
+        <p>Rest for as long as you need.</p>
+        <button class="big-btn go" data-act="resume" autofocus>Back to play</button>
+        <button class="soft-btn" data-act="stop">Stop for today</button>
+      </div>
+    </div>`;
+  }
+
+  function rewardScreen() {
+    return html`<section class="play reward-screen scan-zone">
+      ${schedule()}
+      <h1 tabindex="-1">${REWARDS[session.reward].intro}</h1>
+      ${REWARDS[session.reward].view()}
+      <button class="big-btn go all-done" data-act="allDone">✔ All done</button>
+    </section>`;
+  }
+
+  function endScreen() {
+    const name = getState().child.name;
+    const done = session.activities.reduce((n, a) => n + a.done, 0);
+    return html`<section class="play end scan-zone">
+      <div class="end-ring" aria-hidden="true">
+        ${KIDS.map((k, i) => html`<span class="end-kid" style="--i:${i}">${raw(kidSvg(k))}</span>`)}
+      </div>
+      <h1 tabindex="-1">${tryGoal ? 'Finished' : `You did it${name ? ', ' + name : ''}!`}</h1>
+      <p class="end-stars" role="img" aria-label="${done} stars">
+        ${Array.from({ length: Math.min(done, 12) }, () => raw(star(true)))}
+      </p>
+      <div class="end-actions">
+        ${tryGoal
+          ? html`<button class="big-btn go" data-act="library">Back to the library</button>`
+          : html`<button class="big-btn go" data-act="home">🏠 Home</button
+              ><button class="soft-btn" data-act="again-session">Play again</button>`}
+      </div>
+    </section>`;
+  }
+
+  return {
+    get title() {
+      return phase === 'task' ? goal().activity : 'Play';
+    },
+    render() {
+      if (phase === 'choose') return chooseScreen();
+      if (phase === 'between') return betweenScreen();
+      if (phase === 'reward') return rewardScreen();
+      if (phase === 'end') return endScreen();
+      if (!task) newTrial();
+      return taskScreen();
+    },
+    mounted(root) {
+      rootEl = root;
+      if (phase === 'task' && st && !st.done)
+        showHelp(root.querySelector('.stage'), tpl().cue(task, st), st.level);
+    },
+    unmount() {
+      alive = false;
+      stopVoice();
+    },
+    on: new Proxy(
+      {
+        reward(id) {
+          session.reward = id;
+          sound.tap();
+          say(`${REWARDS[id].name} at the end. Let’s play!`);
+          startActivity();
+        },
+        startNext() {
+          startActivity();
+        },
+        help() {
+          if (!st || st.done) return;
+          st.level = Math.min(3, st.level + 1);
+          st.used = Math.max(st.used, st.level);
+          render();
+          if (st.level >= 3) say(tpl().model(task, st));
+        },
+        again() {
+          instruct();
+        },
+        pause() {
+          paused = true;
+          stopVoice();
+          render();
+        },
+        resume() {
+          paused = false;
+          render();
+          instruct();
+        },
+        stop() {
+          stopEarly();
+        },
+        pop(arg, el) {
+          REWARDS.bubbles.pop(el, rootEl);
+        },
+        note(arg, el) {
+          REWARDS.music.note(el);
+        },
+        allDone() {
+          finish();
+        },
+        home() {
+          go('#/');
+        },
+        library() {
+          go('#/grown/library');
+        },
+        'again-session'() {
+          mount(playView());
+        }
+      },
+      {
+        // Anything else is an action of the current activity's template.
+        get(target, name) {
+          if (name in target) return target[name];
+          return (arg, el) => {
+            if (phase !== 'task' || busy || paused || !task) return;
+            const fn = tpl().act?.[name];
+            if (fn) onResult(fn.call(tpl().act, task, st, arg, activity(), goal()));
+          };
+        }
+      }
+    ),
+    drop(drag, drop) {
+      if (phase !== 'task' || busy || paused || !task || !tpl().drop) return;
+      onResult(tpl().drop(task, st, drag, drop, activity(), goal()));
+    }
+  };
+}
