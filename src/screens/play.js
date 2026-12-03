@@ -94,6 +94,25 @@ export function playView({ tryGoal = null, kid = null } = {}) {
     });
   }
 
+  /** Shows what was just said as a short caption over the game (for children who cannot hear it,
+   * or when the sound is off). It takes no space in the layout and goes away by itself. */
+  let captionTimer = null;
+  function caption(text) {
+    const stage = rootEl?.querySelector('.stage');
+    if (!stage || !text) return;
+    let el = stage.querySelector('.say-caption');
+    if (!el) {
+      el = document.createElement('p');
+      el.className = 'say-caption';
+      el.setAttribute('aria-hidden', 'true'); // screen readers already hear the spoken words
+      stage.append(el);
+    }
+    el.textContent = text;
+    el.classList.remove('gone');
+    clearTimeout(captionTimer);
+    captionTimer = setTimeout(() => el.classList.add('gone'), 4500);
+  }
+
   async function onResult(result) {
     if (!result || !st || st.done) return;
     const t = tpl();
@@ -108,7 +127,10 @@ export function playView({ tryGoal = null, kid = null } = {}) {
       render();
       const words = st.sayNow || t.stepSay?.(task, st);
       st.sayNow = null;
-      if (words) say(words);
+      if (words) {
+        caption(words);
+        say(words);
+      }
       return;
     }
     if (result === 'miss') {
@@ -118,7 +140,10 @@ export function playView({ tryGoal = null, kid = null } = {}) {
       render();
       const words = st.sayNow;
       st.sayNow = null;
-      if (words) say(words);
+      if (words) {
+        caption(words);
+        say(words);
+      }
       return;
     }
     if (result === 'wrong') {
@@ -129,6 +154,7 @@ export function playView({ tryGoal = null, kid = null } = {}) {
       render();
       const again = st.wrongSay || 'Not that one.';
       st.wrongSay = '';
+      caption(again);
       await say(st.level >= 3 ? `${again} ${t.model(task, st)}` : `${again} ${t.say(task, st)}`);
       return;
     }
@@ -144,6 +170,7 @@ export function playView({ tryGoal = null, kid = null } = {}) {
       rootEl?.querySelector('.stage')?.classList.add('cheer');
       const first = st.sayNow;
       st.sayNow = null;
+      caption(first ? `${first} ${t.praise(task)}` : t.praise(task));
       if (first) await say(first);
       await speak(t.praise(task), getMedia()[voiceKey('well done')] ? 'well done' : null);
       await sleep(reducedMotion() ? 300 : 700);

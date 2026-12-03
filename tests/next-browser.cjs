@@ -378,6 +378,8 @@ function state(child = {}, goals = null) {
     const n = Number(await page.locator('.count-num').innerText());
     await page.click('[data-act="done"]');
     assert.equal(await page.locator('.plate .on-plate').count(), 0);
+    // What Teddy says is also shown as a caption (for children who cannot hear it).
+    assert.match(await page.locator('.say-caption').innerText(), new RegExp(`That is 0\\. Teddy wants ${n}`));
     assert.equal(await page.locator('.count').count(), 1);
     // Drag one thing onto the plate, tap the rest, take one back, put it again, ring the bell.
     const thing = await page.locator('.count-thing').first().boundingBox(),
@@ -464,14 +466,23 @@ function state(child = {}, goals = null) {
       .getAttribute('data-arg');
     await page.click(`[data-act="throw"][data-arg="${wrong}"]`);
     assert.equal(await page.locator('.catch-ball.flown').count(), 0);
+    // Note every "how it helps" line that appears (the next round starts soon after, with no voice).
+    await page.evaluate(() => {
+      window.__seen = [];
+      new MutationObserver(() => {
+        const t = document.querySelector('.catch .feel-help')?.textContent;
+        if (t) window.__seen.push(t);
+      }).observe(document.body, { childList: true, subtree: true });
+    });
     const from = await page.locator('[data-drag="ball"]').boundingBox(),
       to = await page.locator(`[data-drop="${right}"]`).boundingBox();
     await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
     await page.mouse.down();
     await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 8 });
     await page.mouse.up();
-    await page.waitForSelector('.catch-ball.flown');
-    assert.match(await page.locator('.feel-help').innerText(), /helps|takes|speaks|make/);
+    // The friend catches it and the child hears how their aid helps (shown until the next round).
+    await page.waitForSelector('.token.got');
+    assert.match((await page.evaluate(() => window.__seen)).join(' '), /helps|takes|speaks|make/);
     assert.deepEqual(errors, []);
     await context.close();
   }
@@ -634,7 +645,10 @@ function state(child = {}, goals = null) {
     assert(goalIds.length >= 21, 'all goals found');
     for (const size of [
       { width: 375, height: 740 },
-      { width: 390, height: 844 }
+      { width: 390, height: 844 },
+      { width: 1280, height: 800 },
+      { width: 1024, height: 768 },
+      { width: 768, height: 1024 }
     ]) {
       await page.setViewportSize(size);
       for (const id of goalIds) {
@@ -658,6 +672,11 @@ function state(child = {}, goals = null) {
           };
         });
         const where = `${id} at ${size.width}x${size.height}`;
+        if (process.env.FIT_REPORT) {
+          if (fit.spill.length || fit.sideways > 1 || fit.helpBottom > size.height)
+            console.log('FIT', where, JSON.stringify(fit));
+          continue;
+        }
         assert.deepEqual(fit.spill, [], `${where}: spills out of the game`);
         assert(fit.sideways <= 1, `${where}: scrolls sideways`);
         assert.equal(await page.locator('.stage .pic.missing').count(), 0, `${where}: a picture is missing`);

@@ -359,3 +359,26 @@
   padding: 10px;
   font-size: 1.05rem;
 }
+
+/* Captions: what was just said, shown briefly over the top of the game. */
+.say-caption {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 15;
+  max-width: min(92%, 640px);
+  margin: 0;
+  padding: 8px 18px;
+  border-radius: 18px;
+  background: rgba(46, 58, 63, 0.92);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.1rem;
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.say-caption.gone {
+  opacity: 0;
+}
