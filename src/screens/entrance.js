@@ -135,8 +135,11 @@ export function entranceView() {
         ${raw(SKY)}
         <header class="entrance-top">
           <p class="brand"><span class="brand-dot" aria-hidden="true"></span>Spot &amp; Match</p>
+          <button class="games-btn" data-act="games"><span aria-hidden="true">🎲</span> All games</button>
           <button class="grown-btn ${child.setUp ? '' : 'first'}" data-act="grown" aria-label="Grown-ups">
-            <span aria-hidden="true">🔑</span> ${child.setUp ? 'Grown-ups' : 'Grown-ups: set up'}
+            <span aria-hidden="true">🔑</span> Grown-ups${child.setUp
+              ? ''
+              : html`<span class="wide-only">: set up</span>`}
           </button>
         </header>
         <div class="circle-wrap scan-zone">
@@ -185,7 +188,7 @@ export function entranceView() {
           </div>
           <div class="entrance-offer" aria-live="polite">
             <p class="entrance-hint">
-              Tap a friend: they catch the ball and show you their course. Or press Play!
+              Tap a friend: they catch the ball and show you their games. Or press Play!
             </p>
           </div>
         </div>
@@ -224,6 +227,10 @@ export function entranceView() {
       play() {
         sound.right();
         location.hash = '#/play';
+      },
+      games() {
+        sound.right();
+        location.hash = '#/games';
       },
       withKid(id) {
         sound.right();

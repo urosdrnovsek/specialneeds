@@ -213,6 +213,35 @@ function state(child = {}, goals = null) {
     await context.close();
   }
 
+  // 1d. All games: the child opens the games page from the circle and plays any game straight away.
+  {
+    const { context, page, errors } = await open('#/', { seed: state({ rewards: ['bubbles', 'music'] }) });
+    await page.click('[data-act="games"]');
+    await page.waitForSelector('.games');
+    assert.equal(await page.locator('.game-card').count(), 21);
+    await axeCheck(page, 'games');
+    const body = await page.locator('body').innerText();
+    for (const name of RETIRED) assert(!body.includes(name), name);
+    await page.click('[data-act="game"][data-arg="patterns"]');
+    await page.waitForSelector('.play.task[data-template="pattern"]');
+    assert.equal(await page.locator('.choose-reward').count(), 0, 'the game starts straight away');
+    await playThrough(page);
+    const s = await saved(page);
+    assert.deepEqual([...new Set(s.trials.map(t => t.g))], ['patterns']);
+    // Without taught letters the letter games are not offered.
+    await page.evaluate(k => {
+      const v = JSON.parse(AppStorage.getItem(k));
+      v.child.taught = [];
+      AppStorage.setItem(k, JSON.stringify(v));
+    }, KEY);
+    await page.goto('https://spot-match.test/#/games');
+    await page.reload();
+    await page.waitForSelector('.games');
+    assert.equal(await page.locator('[data-arg="letters"], [data-arg="build-words"]').count(), 0);
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
   // 1c. The voice: a calm, natural woman's voice is chosen over robotic or male voices, unless the
   // grown-up picks another one.
   {

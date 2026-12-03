@@ -26,7 +26,7 @@ function speak(text, word) {
   return say(text);
 }
 
-export function playView({ tryGoal = null, kid = null } = {}) {
+export function playView({ tryGoal = null, kid = null, game = null } = {}) {
   const state = getState();
   // A friend from the circle brings their own activity; it counts as real practice.
   const friend = !tryGoal && kid ? KIDS.find(k => k.id === kid) || null : null;
@@ -34,11 +34,13 @@ export function playView({ tryGoal = null, kid = null } = {}) {
     ? trySession(tryGoal)
     : friend
       ? courseSession(state, friend.course.goals)
-      : buildSession(state);
+      : game
+        ? courseSession(state, [game])
+        : buildSession(state);
   const rewards = (state.child.rewards || []).filter(id => REWARDS[id]);
   // A friend's course starts straight away with the first game (the treat comes at the end); the
   // planned session lets the child choose the treat first, while showing the games that come before it.
-  let phase = tryGoal || friend || rewards.length < 2 ? 'task' : 'choose';
+  let phase = tryGoal || friend || game || rewards.length < 2 ? 'task' : 'choose';
   if (!tryGoal && rewards.length && phase === 'task')
     session.reward = rewards[(session.seed ?? Date.now()) % rewards.length] || rewards[0];
   let task = null,
@@ -479,7 +481,7 @@ export function playView({ tryGoal = null, kid = null } = {}) {
           go('#/grown/library');
         },
         'again-session'() {
-          mount(playView({ kid }));
+          mount(playView({ kid, game }));
         }
       },
       {

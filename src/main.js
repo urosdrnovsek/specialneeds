@@ -2,6 +2,7 @@
 //   #/            the welcome circle
 //   #/play        today's session        #/with/<kid>   a friend's favourite activity
 //   #/try/<goal>  one activity, tried by a grown-up
+//   #/games       all games, for the child   #/game/<goal>  play one game (saved as practice)
 //   #/grown/<tab> the grown-ups area     #/setup        first-time setup
 // Older links (#course-…, ?library and the like) belong to the classic library and are sent there.
 import './styles/base.css';
@@ -17,6 +18,7 @@ import { entranceView } from './screens/entrance.js';
 import { playView } from './screens/play.js';
 import { grownView, setupView } from './screens/grown.js';
 import { parentGate } from './screens/gate.js';
+import { gamesView } from './screens/games.js';
 
 function legacyRedirect() {
   const { search, hash } = location;
@@ -51,6 +53,8 @@ function route() {
   if (place === 'play') return mount(playView());
   if (place === 'with' && KIDS.some(k => k.id === arg)) return mount(playView({ kid: arg }));
   if (place === 'try' && goalById(arg)) return mount(playView({ tryGoal: arg }));
+  if (place === 'games') return mount(gamesView());
+  if (place === 'game' && goalById(arg)) return mount(playView({ game: arg }));
   if (place === 'grown') {
     unlocked = true;
     return mount(grownView(arg || 'today'));
