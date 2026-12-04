@@ -996,7 +996,7 @@ function state(child = {}, goals = null) {
     // as a caption long enough to read; "Show again" shows the instruction again.
     const { context, page, errors } = await open('#/try/ask-help', { seed: state({ voice: false }) });
     await page.waitForSelector('.help-game');
-    assert.match(await page.locator('.say-line').innerText(), /\. (Open|Reach) the /);
+    assert.match(await page.locator('.say-line').innerText(), /\. (Open|Reach for) the /);
     assert.match(await page.locator('[data-act="again"]').innerText(), /Show again/);
     await page.click('[data-act="tryit"]');
     assert.match(await page.locator('.say-line').innerText(), /What can you say to Teddy\?/);
