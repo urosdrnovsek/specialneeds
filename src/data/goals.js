@@ -1,7 +1,7 @@
 // The goal library. A goal is what a grown-up wants to practise; it names an activity template, the
 // default targets (words, letters, routines…) and plain-language guidance. Professionals can change the
 // targets for each child.
-import { FIRST_SOUNDS, DECODABLE, LETTERS, ROUTINES, GROUPS, CLUES, PLACES } from './words.js';
+import { FIRST_SOUNDS, DECODABLE, LETTERS, ROUTINES, GROUPS, CLUES, PLACES, SOUND_WORDS } from './words.js';
 
 export const AREAS = [
   { id: 'words', name: 'Words & understanding', colour: '#4f7fd1' },
@@ -466,6 +466,115 @@ GOALS.push(
       'For children with coordination difficulties (DCD), practising the real task with a goal–plan–do–check strategy (CO-OP) and other task-oriented approaches are recommended over general exercises (international DCD recommendations; Blank et al., 2019). The real practice happens away from the screen; the game only guides it.',
     targets: ['throw', 'balance', 'jump', 'catch', 'coat'],
     trials: 1
+  }),
+  g({
+    id: 'ask-help',
+    area: 'talk',
+    template: 'help',
+    title: 'Asks for help instead of getting upset',
+    activity: 'I need help',
+    why: 'Something the child wants is stuck (a jar lid, a high shelf, a stuck zip). The child tries, finds it stuck, and gives Teddy the “Help please” card. Teddy helps right away.',
+    how: 'Have a real “help” card or sign ready too. In daily life, set up small stuck moments on purpose and help quickly when the child asks, in any way (card, sign, word or device).',
+    away: 'When the child gets upset at a stuck thing, calmly show the help sign, wait a moment for them to use it, and then help straight away.',
+    evidence:
+      'Teaching a child a quick, easy way to ask for help or a break instead of getting upset (functional communication training) is one of the best-supported practices for autistic children and children with challenging behaviour (NCAEP review, Hume et al., 2021). The asking has to work in real life every time.',
+    targets: ['jar', 'shelf', 'zip', 'bottle', 'paint']
+  }),
+  g({
+    id: 'story-time',
+    area: 'words',
+    template: 'story',
+    title: 'Shares a picture book and talks about it',
+    activity: 'Story time',
+    why: 'A short picture book read together. On each page the child answers a question with a picture, guesses what happens next, or talks about their own life.',
+    how: 'Read the words aloud (or let the voice read). After the child answers, add a little more: “Yes, a duck! The duck is swimming.” Wait for the child; then praise and repeat what they said.',
+    away: 'With any book: ask “What’s that?”, “What happens next?” and “Have you done that?”, and add a few words to each answer.',
+    evidence:
+      'Shared reading where the grown-up asks questions, expands answers and lets the child do more of the talking (dialogic reading) improves young children’s spoken vocabulary, less so for children at greatest risk (National Early Literacy Panel, 2008; Mol et al., 2008). The talk with the grown-up is the active part.',
+    targets: ['rain', 'picnic', 'birthday', 'bedtime', 'beach'],
+    trials: 1
+  }),
+  g({
+    id: 'watch-do',
+    area: 'calm',
+    template: 'model',
+    title: 'Watches a routine step by step, then does it',
+    activity: 'Watch and do',
+    why: 'Teddy shows an everyday routine (washing hands, brushing teeth, getting ready to go out, setting the table) one step at a time. Then the child does it for real and moves each card into the Done row.',
+    how: 'Do the “Watch” part on the screen, then go to the sink, the door or the table and do the routine. Keep the device nearby so the child can tick off each step after doing it.',
+    away: 'Film yourself or the child doing a routine in short steps on your phone and watch it together before trying it.',
+    evidence:
+      'Video modelling (watching someone do a skill, then doing it) is an evidence-based practice for autistic children (NCAEP review, Hume et al., 2021). This game models with pictures, step by step, rather than with video; a short video of the real routine can be even better.',
+    targets: ['wash', 'teeth', 'out', 'table'],
+    trials: 1
+  }),
+  g({
+    id: 'ten-frame',
+    area: 'numbers',
+    template: 'tenframe',
+    title: 'Makes 10 on a ten-frame',
+    activity: 'Ten-frame',
+    why: 'Put a number of red counters in the ten-frame, check, fill the rest with blue, and find how many more make 10: “7 and 3 make 10.”',
+    how: 'Count out loud together as each counter goes in. Point out the full row of five: “That’s 5, and 2 more is 7.” Use a real egg box or ice-cube tray as a ten-frame too.',
+    away: 'Make 10 with real things: 6 spoons on the table, how many more for 10?',
+    evidence:
+      'Early maths programmes that teach seeing amounts in structured patterns (such as five- and ten-frames) and part–whole relations have good trial evidence for young children, including those at risk of maths difficulties (Building Blocks; Jordan et al., 2012).',
+    targets: ['3', '4', '5', '6', '7', '8', '9']
+  }),
+  g({
+    id: 'story-retell',
+    area: 'talk',
+    template: 'retell',
+    title: 'Retells a story: who, where, problem, ending',
+    activity: 'Tell the story',
+    why: 'Listen to a short story told in five picture cards, put each card in the story map (who, where, problem, what they did, ending) and then tell the story to the grown-up.',
+    how: 'Read each card aloud. During the retell, point to the cards in order and let the child use their own words. Help with “What was the problem?” rather than telling it for them.',
+    away: 'After a trip or a day at school, tell it with the same five questions: who, where, what went wrong, what did you do, how did it end?',
+    evidence:
+      'Teaching story structure with visual story-grammar cards and practising retelling (narrative intervention) is promising for children with language disorders, but the evidence is still emerging (Petersen, 2011). The retelling is done to a person, not to the device.',
+    targets: ['kite', 'sock', 'hat', 'cake', 'bus'],
+    trials: 1
+  }),
+  g({
+    id: 'sound-boxes',
+    area: 'read',
+    template: 'soundbox',
+    title: 'Hears each sound in a word, then spells it',
+    activity: 'Sound boxes',
+    why: 'One box for each sound in a picture word. First push a counter into a box for each sound while saying it (“s … u … n”), then put the letters in the boxes.',
+    how: 'Say the word slowly, stretching each sound, and push a counter for each one together. Some words have letters that go together for one sound (“sh”, “ck”, “ll”). Only words with taught letters are used.',
+    away: 'Use three cups or squares on paper and some coins to push for the sounds in words at home.',
+    evidence:
+      'Teaching children to split words into their sounds, especially together with letters (for example with Elkonin sound boxes), helps early reading and spelling (National Reading Panel, 2000). It works best in short, regular sessions as part of a full reading programme.',
+    targets: null // words with taught letters
+  }),
+  g({
+    id: 'feelings-scale',
+    area: 'feel',
+    template: 'thermo',
+    title: 'Rates how big a feeling is and picks what helps',
+    activity: 'Feelings thermometer',
+    why: 'Something hard happens to a friend (a loud alarm, a lost teddy, a friend says no). The child shows how big the feeling would be on the thermometer, then chooses something that helps; the thermometer goes down.',
+    how: 'Every rating is fine: talk about why. Practise the helpful choices together when calm (breathe, squeeze hands, ask for help), so they are ready when needed.',
+    away: 'Put a simple 1–5 thermometer and the child’s own “what helps” cards on the wall, and use them at calm times first.',
+    evidence:
+      'Recognising how strong a feeling is and planning what to do are parts of CBT programmes for anxiety, which help autistic children in trials (Sukhodolsky et al., 2013; later reviews found smaller effects). Feelings scales on their own are widely used but have little direct research.',
+    targets: ['alarm', 'lost', 'no', 'spill', 'new', 'wait'],
+    trials: 2
+  }),
+  g({
+    id: 'take-turns',
+    area: 'feel',
+    template: 'turns',
+    title: 'Takes turns with a grown-up',
+    activity: 'My turn, your turn',
+    why: 'The child and a grown-up build a tower or a train together, one piece each. Whoever has the star adds a piece and passes the star; after the grown-up’s turn the child shows which piece is new.',
+    how: 'Sit side by side and really play. Say “My turn… your turn” and wait. When the child shows the new piece, look at it together and talk about it.',
+    away: 'Take turns with real blocks, a ball or a toy car, and use the same words: “My turn… your turn.”',
+    evidence:
+      'Play where a grown-up follows the child’s lead and builds turn-taking and shared attention (for example JASPER) has good support for young autistic children (Kasari et al., 2006, 2014; NCAEP review, Hume et al., 2021). The help comes from the grown-up playing along; the app only gives the structure.',
+    targets: ['tower', 'train'],
+    trials: 1
   })
 );
 
@@ -477,6 +586,13 @@ export function targetsFor(goal, entry, child) {
   if (entry?.targets?.length) return entry.targets;
   if (goal.id === 'letters') return goal.letters.filter(l => child.taught.includes(l));
   if (goal.id === 'first-sounds') return Object.keys(FIRST_SOUNDS).filter(l => child.taught.includes(l));
+  if (goal.id === 'sound-boxes')
+    return Object.keys(SOUND_WORDS).filter(w =>
+      SOUND_WORDS[w]
+        .join('')
+        .split('')
+        .every(l => child.taught.includes(l))
+    );
   if (goal.id === 'build-words') return goal.words.filter(w => [...w].every(l => child.taught.includes(l)));
   return goal.targets;
 }

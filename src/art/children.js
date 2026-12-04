@@ -17,8 +17,8 @@ export const KIDS = [
     extra: 'wheelchair',
     hello: 'Hi! I’m Leo. Zoom, zoom!',
     problem: 'I don’t know how to join in at playtime, so I often play on my own.',
-    course: { title: 'Joining in', goals: ['social-words', 'feelings', 'catch-names'] },
-    offer: 'These games help me practise what to say to friends.'
+    course: { title: 'Joining in', goals: ['social-words', 'take-turns', 'catch-names'] },
+    offer: 'These games help me practise what to say to friends and how to take turns.'
   },
   {
     id: 'mia',
@@ -31,8 +31,8 @@ export const KIDS = [
     extra: 'aac',
     hello: 'Hello! I talk with my tablet.',
     problem: 'My friends don’t always understand what I want to say.',
-    course: { title: 'Asking with my tablet', goals: ['ask-want', 'ask-more', 'catch-names'] },
-    offer: 'These games help me ask for what I want.'
+    course: { title: 'Asking with my tablet', goals: ['ask-want', 'ask-help', 'ask-more'] },
+    offer: 'These games help me ask for what I want, and ask for help when I’m stuck.'
   },
   {
     id: 'sam',
@@ -45,8 +45,8 @@ export const KIDS = [
     extra: 'ear',
     hello: 'Hi! My ear defenders keep it quiet.',
     problem: 'When the classroom gets loud, my body feels too much and I can’t calm down.',
-    course: { title: 'Calm body', goals: ['calm-breathe', 'feelings', 'calm-choose'] },
-    offer: 'These games help me calm my body and say how I feel.'
+    course: { title: 'Calm body', goals: ['feelings-scale', 'calm-breathe', 'feelings'] },
+    offer: 'These games help me notice how big my feelings are, calm my body and say how I feel.'
   },
   {
     id: 'ava',
@@ -59,8 +59,8 @@ export const KIDS = [
     extra: 'glasses',
     hello: 'Hello! I can see you!',
     problem: 'Numbers get muddled in my head when we do maths.',
-    course: { title: 'Number games', goals: ['number-track', 'count-5', 'patterns'] },
-    offer: 'These games help me count on and see how numbers go.'
+    course: { title: 'Number games', goals: ['ten-frame', 'number-track', 'count-5'] },
+    offer: 'These games help me see numbers, make 10 and count on.'
   },
   {
     id: 'noah',
@@ -73,8 +73,8 @@ export const KIDS = [
     extra: 'hearing',
     hello: 'Hi! I hear you with my hearing aids.',
     problem: 'The teacher says lots of words I don’t know, and then I don’t know what to do.',
-    course: { title: 'Words and directions', goals: ['know-things', 'in-on-under', 'spy-clues'] },
-    offer: 'These games help me learn words and follow directions.'
+    course: { title: 'Words and stories', goals: ['story-time', 'story-retell', 'in-on-under'] },
+    offer: 'These games help me learn words, enjoy stories, tell them back and follow directions.'
   },
   {
     id: 'zara',
@@ -87,8 +87,8 @@ export const KIDS = [
     extra: 'walker',
     hello: 'Hello! Step, step, step!',
     problem: 'Letters and sounds are tricky for me when we learn to read.',
-    course: { title: 'Sounds and letters', goals: ['first-sounds', 'letters', 'build-words'] },
-    offer: 'These games help me hear sounds and match them to letters.'
+    course: { title: 'Sounds and letters', goals: ['first-sounds', 'sound-boxes', 'build-words'] },
+    offer: 'These games help me hear each sound in a word and match it to letters.'
   },
   {
     id: 'ben',
@@ -101,8 +101,8 @@ export const KIDS = [
     extra: 'cane',
     hello: 'Hi! Tap, tap goes my cane.',
     problem: 'My body doesn’t do what I plan. Catching, balancing and zipping my coat are hard.',
-    course: { title: 'Plan and move', goals: ['move-plan', 'pack-bag', 'routines'] },
-    offer: 'These games help me plan a move, do it for real and check it.'
+    course: { title: 'Plan and move', goals: ['move-plan', 'watch-do', 'pack-bag'] },
+    offer: 'These games help me plan a move, do everyday jobs step by step and check them.'
   },
   {
     id: 'lily',

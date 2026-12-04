@@ -290,7 +290,40 @@
   align-items: center;
 }
 
+/* What the app says, always written above the game, for a grown-up to read aloud when the voice is
+   off (or for anyone who cannot hear it). */
+.say-line {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 16px;
+  background: #fff;
+  border: 2px solid var(--line);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.say-tag {
+  flex: none;
+}
+
 @media (max-width: 640px) {
+  .say-line {
+    padding: 4px 10px;
+    font-size: 0.9rem;
+    border-radius: 12px;
+  }
+  .play-tools {
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  .help-level {
+    display: none;
+  }
   .sched-name {
     display: none;
   }
@@ -298,9 +331,10 @@
     padding: 4px;
   }
   .tool {
-    padding: 6px 14px;
-    font-size: 0.95rem;
-    min-height: 52px;
+    padding: 6px 8px;
+    font-size: 0.86rem;
+    min-height: 50px;
+    white-space: nowrap;
   }
   .tool.stop {
     margin-left: 0;

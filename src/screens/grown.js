@@ -23,7 +23,8 @@ import {
   CLUES,
   PLACES,
   DECODABLE,
-  FIRST_SOUNDS
+  FIRST_SOUNDS,
+  SOUND_WORDS
 } from '../data/words.js';
 import { planGoals } from '../engine/session.js';
 import { targetStats, daily, suggestions } from '../engine/progress.js';
@@ -35,6 +36,12 @@ import { CLUES as KID_CLUES } from '../templates/catch.js';
 import { TRIPS } from '../templates/pack.js';
 import { SCENES } from '../templates/social.js';
 import { MOVES } from '../templates/move.js';
+import { STUCK } from '../templates/help.js';
+import { BOOKS } from '../templates/story.js';
+import { SHOWS } from '../templates/model.js';
+import { TALES } from '../templates/retell.js';
+import { WORRIES } from '../templates/thermo.js';
+import { BUILDS } from '../templates/turns.js';
 
 const TABS = [
   ['today', 'Today'],
@@ -104,6 +111,22 @@ function optionsFor(goal) {
       return Object.keys(SCENES);
     case 'move':
       return Object.keys(MOVES);
+    case 'help':
+      return Object.keys(STUCK);
+    case 'story':
+      return Object.keys(BOOKS);
+    case 'model':
+      return Object.keys(SHOWS);
+    case 'tenframe':
+      return ['3', '4', '5', '6', '7', '8', '9'];
+    case 'retell':
+      return Object.keys(TALES);
+    case 'soundbox':
+      return Object.keys(SOUND_WORDS);
+    case 'thermo':
+      return Object.keys(WORRIES);
+    case 'turns':
+      return Object.keys(BUILDS);
     case 'find':
       return goal.variant === 'letter' ? LETTERS : null;
     default:
@@ -125,6 +148,14 @@ function targetName(goal, x) {
   if (goal.template === 'pack') return TRIPS[x]?.name || x;
   if (goal.template === 'social') return SCENES[x]?.name || x;
   if (goal.template === 'move') return MOVES[x]?.name || x;
+  if (goal.template === 'help') return STUCK[x]?.name || x;
+  if (goal.template === 'story') return BOOKS[x]?.title || x;
+  if (goal.template === 'model') return SHOWS[x]?.name || x;
+  if (goal.template === 'tenframe') return `${x} and ${10 - x} make 10`;
+  if (goal.template === 'retell') return TALES[x]?.title || x;
+  if (goal.template === 'soundbox') return `${x} (${(SOUND_WORDS[x] || []).join('-')})`;
+  if (goal.template === 'thermo') return WORRIES[x]?.text || x;
+  if (goal.template === 'turns') return `Build ${BUILDS[x]?.name || x}`;
   if (goal.variant === 'letter') return `${x} (${LETTER_WORD[x]})`;
   if (goal.template === 'build') return x;
   if (goal.template === 'count') return `${x} ${x === '1' ? 'thing' : 'things'}`;

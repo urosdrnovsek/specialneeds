@@ -99,6 +99,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
   /** Shows what was just said as a short caption over the game (for children who cannot hear it,
    * or when the sound is off). It takes no space in the layout and goes away by itself. */
   let captionTimer = null;
+  const voiceOn = () => !!getState().child.voice;
   function caption(text) {
     const stage = rootEl?.querySelector('.stage');
     if (!stage || !text) return;
@@ -112,7 +113,10 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
     el.textContent = text;
     el.classList.remove('gone');
     clearTimeout(captionTimer);
-    captionTimer = setTimeout(() => el.classList.add('gone'), 4500);
+    // With the voice off, the words arrive only as text: the caption stays long enough to read
+    // aloud (it never takes taps, and the instruction itself stays in the bar above the game).
+    const wait = voiceOn() ? 4500 : Math.max(6000, 2500 + text.length * 70);
+    captionTimer = setTimeout(() => el.classList.add('gone'), wait);
   }
 
   async function onResult(result) {
@@ -156,7 +160,8 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       render();
       const again = st.wrongSay || 'Not that one.';
       st.wrongSay = '';
-      caption(again);
+      // The caption carries the hint; the instruction itself is always on the line above the game.
+      caption(st.level >= 3 ? `${again} ${t.model(task, st)}` : again);
       await say(st.level >= 3 ? `${again} ${t.model(task, st)}` : `${again} ${t.say(task, st)}`);
       return;
     }
@@ -347,10 +352,15 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
             >`
           : ''}
         ${tryGoal
-          ? html`<p class="trying">Trying: <b>${g.activity}</b> (not saved to progress)</p>`
+          ? html`<p class="trying">
+              Trying: <b>${g.activity}</b><span class="wide-only"> (not saved to progress)</span>
+            </p>`
           : schedule()}${tokens()}
       </header>
       <h1 class="visually-hidden" tabindex="-1">${g.activity}</h1>
+      <p class="say-line" ${voiceOn() ? '' : html`aria-live="polite"`}>
+        <span class="say-tag" aria-hidden="true">💬</span><span class="say-text">${t.say(task, st)}</span>
+      </p>
       <div class="stage ${st.done ? 'cheer' : ''}" data-help="${st.level}">
         ${t.view(task, st, activity(), g)}
       </div>
@@ -358,7 +368,11 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
         <button class="tool help-btn" data-act="help" ${st.level >= 3 || st.done ? 'disabled' : ''}>
           <span aria-hidden="true">✋</span> Help
         </button>
-        <button class="tool" data-act="again"><span aria-hidden="true">🔊</span> Say again</button>
+        <button class="tool" data-act="again">
+          ${voiceOn()
+            ? html`<span aria-hidden="true">🔊</span> Say again`
+            : html`<span aria-hidden="true">💬</span> Show again`}
+        </button>
         <button class="tool" data-act="pause"><span aria-hidden="true">☁️</span> Break</button>
         <button class="tool stop" data-act="stop"><span aria-hidden="true">🏠</span> Stop</button>
         ${st.level
@@ -447,9 +461,13 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
           st.level = Math.min(3, st.level + 1);
           st.used = Math.max(st.used, st.level);
           render();
-          if (st.level >= 3) say(tpl().model(task, st));
+          if (st.level >= 3) {
+            caption(tpl().model(task, st));
+            say(tpl().model(task, st));
+          }
         },
         again() {
+          if (!voiceOn() && task) caption(tpl().say(task, st));
           instruct();
         },
         pause() {

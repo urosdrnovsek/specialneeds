@@ -18,6 +18,14 @@ import sounds from './sounds.js';
 import pack from './pack.js';
 import social from './social.js';
 import move from './move.js';
+import help from './help.js';
+import story from './story.js';
+import model from './model.js';
+import tenframe from './tenframe.js';
+import retell from './retell.js';
+import soundbox from './soundbox.js';
+import thermo from './thermo.js';
+import turns from './turns.js';
 
 export const TEMPLATES = {
   find,
@@ -39,5 +47,13 @@ export const TEMPLATES = {
   sounds,
   pack,
   social,
-  move
+  move,
+  help,
+  story,
+  model,
+  tenframe,
+  retell,
+  soundbox,
+  thermo,
+  turns
 };

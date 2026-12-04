@@ -13,16 +13,16 @@ occupational therapist or psychologist which goals are right for them.
 
 ## The friends, their problems and their games
 
-| Friend | At school… | Games | What the games practise |
-| --- | --- | --- | --- |
-| Lily | "I keep looking around. I can't keep my mind on the work the teacher gives me." | Star hunt, Teddy says, Memory pairs | Careful looking and checking your own work; keeping spoken instructions in mind |
-| Sam | "When the classroom gets loud, my body feels too much and I can't calm down." | Breathe, How do they feel?, My calm choice | A slow breath to follow; naming feelings; telling a grown-up what helps |
-| Mia | "My friends don't always understand what I want to say." | Ask Teddy, More blocks, Catch! | Building requests on a picture board (like an AAC device) |
-| Leo | "I don't know how to join in at playtime, so I often play on my own." | What could I say?, How do they feel?, Catch! | Words for joining in, waiting, saying sorry; reading friends' faces |
-| Ava | "Numbers get muddled in my head when we do maths." | Number track, Count for Teddy, Bead patterns | Counting on along a straight number track; counting objects; patterns |
-| Noah | "The teacher says lots of words I don't know, and then I don't know what to do." | Shopping, Hide the toy, I spy | Everyday words; position words in directions; what things are for |
-| Zara | "Letters and sounds are tricky for me when we learn to read." | Sound match, Letter shop, Word builder | First sounds with letters; letter names and sounds; building words |
-| Ben | "My body doesn't do what I plan. Catching, balancing and zipping my coat are hard." | Plan it, do it, Pack my bag, What comes next | Real movements with Goal, Plan, Do, Check; using a picture checklist; routines in order |
+| Friend | At school…                                                                          | Games                                            | What the games practise                                                                                        |
+| ------ | ----------------------------------------------------------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Lily   | "I keep looking around. I can't keep my mind on the work the teacher gives me."     | Star hunt, Teddy says, Memory pairs              | Careful looking and checking your own work; keeping spoken instructions in mind                                |
+| Sam    | "When the classroom gets loud, my body feels too much and I can't calm down."       | Feelings thermometer, Breathe, How do they feel? | How big a feeling is and what helps; a slow breath to follow; naming feelings                                  |
+| Mia    | "My friends don't always understand what I want to say."                            | Ask Teddy, I need help, More blocks              | Building requests on a picture board (like an AAC device); asking for help instead of getting upset            |
+| Leo    | "I don't know how to join in at playtime, so I often play on my own."               | What could I say?, My turn, your turn, Catch!    | Words for joining in, waiting, saying sorry; taking turns with a grown-up and looking at the same thing        |
+| Ava    | "Numbers get muddled in my head when we do maths."                                  | Ten-frame, Number track, Count for Teddy         | Seeing amounts on a ten-frame and making 10; counting on along a number track; counting objects                |
+| Noah   | "The teacher says lots of words I don't know, and then I don't know what to do."    | Story time, Tell the story, Hide the toy         | Talking about a shared picture book; retelling a story with who/where/problem/ending cards; position words     |
+| Zara   | "Letters and sounds are tricky for me when we learn to read."                       | Sound match, Sound boxes, Word builder           | First sounds with letters; every sound in a word (Elkonin boxes); building words                               |
+| Ben    | "My body doesn't do what I plan. Catching, balancing and zipping my coat are hard." | Plan it, do it, Watch and do, Pack my bag        | Real movements with Goal, Plan, Do, Check; watching a routine step by step, then doing it; a picture checklist |
 
 The friends' aids (wheelchair, tablet, ear defenders, glasses, hearing aids, walker, cane, spinner)
 are part of who they are. They are not linked to the problems: a child with glasses is not shown as
@@ -72,6 +72,12 @@ the evidence does not support them ([Griffiths et al., 2016](https://pubmed.ncbi
   Checklists and self-management for organisation have modest evidence and work when used every day
   ([IRIS Center](https://iris.peabody.vanderbilt.edu/module/ef2/cresource/q1/p08/)).
 - **What comes next** practises real routines in order, like a visual schedule (NCAEP, 2020).
+- **Watch and do** shows an everyday routine (washing hands, brushing teeth, getting ready to go out,
+  setting the table) one step at a time, then the child does it for real and moves each card to the
+  Done row in Teddy's order. Video modelling is an evidence-based practice for autistic children
+  (NCAEP, 2020; [Hume et al., 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8510990/)).
+  **Limits:** this game models with still pictures, not video, and the app cannot see the child do the
+  routine. A short video of the real routine, filmed at home, may work better.
 
 ## Calm and feelings (Sam, Leo)
 
@@ -80,6 +86,22 @@ the evidence does not support them ([Griffiths et al., 2016](https://pubmed.ncbi
   ([review](https://pubmed.ncbi.nlm.nih.gov/35704507/)). Watching is always fine.
 - **How do they feel?** Emotion recognition training improves recognising emotions in pictures, with
   limited carry-over to everyday life ([review](https://pubmed.ncbi.nlm.nih.gov/34974069)).
+- **Feelings thermometer** asks how big a feeling would be when something hard happens to a friend
+  (a loud alarm, a lost teddy, a friend saying no), then the child chooses something that helps and
+  the thermometer goes down; unhelpful choices (hitting, running away) are explained. Every rating is
+  accepted. Recognising how strong a feeling is and planning coping steps are parts of CBT programmes
+  for anxiety, which have good support for autistic children
+  ([Sukhodolsky et al., 2013](https://pubmed.ncbi.nlm.nih.gov/24167175/); later reviews found smaller
+  effects, especially in children's own ratings: [a later review](https://pmc.ncbi.nlm.nih.gov/articles/PMC8487131)). **Limits:** feelings scales
+  on their own are widely used but have little direct research; practise the helpful steps at calm
+  times, not only in the game.
+- **My turn, your turn** (Leo): the child and a grown-up build a tower or a train one piece each,
+  passing a turn star; after the grown-up's turn the child shows which piece is new, so both look at
+  the same thing. Adult-mediated play that builds turn-taking and joint attention, such as JASPER, has
+  good support for young autistic children
+  (Kasari et al., 2006, 2014; JASPER is among the practices with sufficient evidence in the
+  [NCAEP review, Hume et al., 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8510990/)). **Limits:** the help comes from the grown-up
+  playing along; the app only gives the structure, and it does not measure joint attention.
 - **What could I say?** Short picture stories about joining in, waiting for a turn, helping and saying
   sorry, with the friend's face showing what happens. Social narratives and social skills training are
   evidence-based practices for autistic children (NCAEP, 2020); practising the same words in real play
@@ -91,6 +113,13 @@ the evidence does not support them ([Griffiths et al., 2016](https://pubmed.ncbi
   the grown-up points to symbols while talking — helps children understand and use symbols
   ([Biggs, Carter & Gilson, 2018](https://pubs.asha.org/doi/10.1044/2018_JSLHR-L-17-0132)). Use the
   child's own AAC system for real requests; this game does not replace it.
+- **I need help**: something the child wants is stuck (a jar lid, a high shelf, a stuck zip). The child
+  tries, sees it is stuck, and gives Teddy the "Help please" card; Teddy helps straight away. Other
+  board words get a natural answer, not a "wrong". Teaching a quick, easy way to ask for help or a
+  break instead of getting upset (functional communication training) is one of the best-supported
+  practices ([NCAEP, 2020](https://ncaep.fpg.unc.edu/wp-content/uploads/EBP-Report-2020.pdf);
+  [Tiger, Hanley & Bruzek, 2008](https://pmc.ncbi.nlm.nih.gov/articles/PMC2846575/)). **Limits:** it
+  works when asking gets a quick response in real life every time; the game only rehearses it.
 
 ## Numbers (Ava)
 
@@ -100,11 +129,34 @@ the evidence does not support them ([Griffiths et al., 2016](https://pubmed.ncbi
   ([Ramani & Siegler, 2008](https://pubmed.ncbi.nlm.nih.gov/18801120/);
   [WWC review of a follow-up study](https://ies.ed.gov/ncee/WWC/Study/73725)). Effects were measured
   shortly after playing.
+- **Ten-frame**: put a number of red counters in the frame, check, fill the rest with blue and find
+  how many more make 10 ("7 and 3 make 10"). Seeing amounts in a structured five-and-ten pattern and
+  part–whole relations are central to early maths programmes with good trial evidence
+  (Building Blocks, [WWC](https://ies.ed.gov/ncee/WWC/Study/63798); a number sense intervention for
+  kindergartners at risk, [Jordan et al., 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC4389641)).
+  Effects were measured soon after teaching. The game itself has not been
+  studied.
 - **Count for Teddy** and **Bead patterns** are the kind of activity found in early maths programmes
   such as Building Blocks, which improved maths in trials
   ([WWC](https://ies.ed.gov/ncee/WWC/Study/63798)). The games themselves have not been studied.
 
-## Words and directions (Noah)
+## Words, stories and directions (Noah)
+
+- **Story time** is a short picture book to share. Each page has a question to answer with a picture,
+  a guess about what happens next (any guess is fine), or a question about the child's own life that
+  the grown-up and child talk about. After an answer the book adds a little more. Shared reading where
+  the adult asks questions, expands answers and lets the child talk more (dialogic reading) improves
+  young children's spoken vocabulary
+  ([National Early Literacy Panel, 2008](https://www.nichd.nih.gov/publications/pubs/Documents/NELPReport09.pdf);
+  [Mol et al., 2008](https://doi.org/10.1080/10409280701838603)). **Limits:** the gains were mainly in
+  expressive vocabulary and smaller for children at greatest risk; the talk with the grown-up is the
+  active part, not the screen.
+- **Tell the story**: listen to a story told in five cards, build the story map (who, where, problem,
+  what they did, ending) and retell it to the grown-up. Narrative intervention with visual
+  story-grammar cards and retelling is promising for children with language disorders, but a
+  systematic review rated the evidence as emerging (Petersen, 2011, _Communication Disorders
+  Quarterly_ 32(4)). **Limits:** the app cannot hear the retelling; the grown-up listens and taps when
+  it is done.
 
 - **Shopping** and **I spy** teach word meanings with pictures and clues. Vocabulary interventions
   with young children have a good average effect ([Marulis & Neuman, 2010](https://journals.sagepub.com/doi/10.3102/0034654310377087)),
@@ -119,12 +171,21 @@ the evidence does not support them ([Griffiths et al., 2016](https://pubmed.ncbi
   awareness taught with letters helps early reading and spelling
   ([National Reading Panel](https://www.nichd.nih.gov/publications/pubs/nrp/findings)). Every word
   starts with the plain sound of its letter (no "sh", "ch" or silent letters).
+- **Sound boxes** (Elkonin boxes): one box for each sound in a picture word. First push a counter
+  into a box for each sound while saying it, then put the letters in the boxes. Words like "ship" and
+  "duck" have three sounds but four letters, and the game says so. Segmenting words into sounds with
+  letters is part of the phonemic awareness teaching found effective by the National Reading Panel.
+  Only words made of taught letters are used. The app cannot hear the child; the grown-up listens.
 - **Letter shop** and **Word builder** practise letter sounds and building short words, part of
   systematic phonics (National Reading Panel). Only letters the grown-up marks as taught are used.
 
 ## How the games are built
 
 - Every game has a clear goal, things to move, a visible result and an end.
+- **Every game works without the voice.** The current instruction is always written in a bar above
+  the game, so a grown-up can read it aloud; what the app says after a try also appears as a caption,
+  shown long enough to read when the voice is off. With the voice off, the "Say again" button becomes
+  "Show again".
 - Every game can be played by dragging **or** by tapping (pick up, then tap where it goes), and with
   a keyboard or switch. Nothing is timed.
 - Mistakes show what happened ("The scarf is not on the list"), then the help ladder steps in:

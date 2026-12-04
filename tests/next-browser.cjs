@@ -207,14 +207,14 @@ function state(child = {}, goals = null) {
       /At school:.*looking around.*Star hunt.*Teddy says/s
     );
     await page.click('[data-act="kid"][data-arg="ava"]');
-    assert.match(await page.locator('.offer-card').innerText(), /maths.*Ava’s games.*Number track/s);
+    assert.match(await page.locator('.offer-card').innerText(), /maths.*Ava’s games.*Ten-frame/s);
     await page.click('[data-act="kid"][data-arg="leo"]');
     const offer = page.locator('[data-act="withKid"]');
     assert.equal(await offer.getAttribute('data-arg'), 'leo');
     assert.match(await offer.innerText(), /Play with Leo/);
     assert.deepEqual(await page.locator('.offer-steps li').allInnerTexts(), [
       'What could I say?',
-      'How do they feel?',
+      'My turn, your turn',
       'Catch!'
     ]);
     // The ball flies to the friend who was tapped and stays in their hands.
@@ -228,7 +228,7 @@ function state(child = {}, goals = null) {
     assert.match(await page.locator('.buddy').innerText(), /Leo/);
     await playThrough(page);
     const s = await saved(page);
-    assert.deepEqual([...new Set(s.trials.map(t => t.g))], ['social-words', 'feelings', 'catch-names']);
+    assert.deepEqual([...new Set(s.trials.map(t => t.g))], ['social-words', 'take-turns', 'catch-names']);
     assert.equal(s.sessions[0].k, 'leo');
     assert.deepEqual(errors, []);
     await context.close();
@@ -239,7 +239,7 @@ function state(child = {}, goals = null) {
     const { context, page, errors } = await open('#/', { seed: state({ rewards: ['bubbles', 'music'] }) });
     await page.click('[data-act="games"]');
     await page.waitForSelector('.games');
-    assert.equal(await page.locator('.game-card').count(), 27);
+    assert.equal(await page.locator('.game-card').count(), 35);
     await axeCheck(page, 'games');
     const body = await page.locator('body').innerText();
     for (const name of RETIRED) assert(!body.includes(name), name);
@@ -719,6 +719,188 @@ function state(child = {}, goals = null) {
     const right = await page.locator('.feel-choice.help-glow').getAttribute('data-arg');
     await dragTo(page, `.feel-choice[data-arg="${right}"]`, '.feel-kid');
     await page.waitForSelector('.feel-choice.chosen');
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
+  // 3f. The research games added for each friend (asking for help, shared reading, watch and do,
+  // ten-frames, story retell, sound boxes, feelings thermometer, turn-taking): all can be finished.
+  {
+    const fresh = [
+      'ask-help',
+      'story-time',
+      'watch-do',
+      'ten-frame',
+      'story-retell',
+      'sound-boxes',
+      'feelings-scale',
+      'take-turns'
+    ];
+    const { context, page, errors } = await open('#/', { seed: state({ activities: 8 }, fresh) });
+    await page.click('[data-act="play"]');
+    await playThrough(page);
+    const s = await saved(page);
+    assert.deepEqual([...new Set(s.trials.map(t => t.g))].sort(), [...fresh].sort());
+    assert(s.trials.every(t => t.ok));
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  {
+    // With the voice off every instruction is written in the bar above the game, and feedback stays
+    // as a caption long enough to read; "Show again" shows the instruction again.
+    const { context, page, errors } = await open('#/try/ask-help', { seed: state({ voice: false }) });
+    await page.waitForSelector('.help-game');
+    assert.match(await page.locator('.say-line').innerText(), /Get .*\. (Open|Reach)/);
+    assert.match(await page.locator('[data-act="again"]').innerText(), /Show again/);
+    await page.click('[data-act="tryit"]');
+    assert.match(await page.locator('.say-line').innerText(), /What can you say to Teddy\?/);
+    // Another word gets a natural answer, not a "wrong": the thing is still stuck.
+    const other = page.locator('.help-word:not([data-arg="help"])').first();
+    await other.click();
+    assert.match(await caption(page), /still|away/);
+    await page.waitForTimeout(4800);
+    assert.equal(await page.locator('.say-caption.gone').count(), 0, 'the caption is still there to read');
+    await page.click('[data-act="again"]');
+    assert.match(await caption(page), /What can you say to Teddy\?/);
+    await dragTo(page, '.help-word[data-arg="help"]', '.help-teddy');
+    await page.waitForSelector('.help-prize');
+    await page.waitForSelector('.stage.cheer');
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  {
+    // Story time: a wrong picture is named; the right one can be dragged onto the page, and the
+    // book then says a little more; talk pages are confirmed by the grown-up.
+    const { context, page, errors } = await open('#/try/story-time', { seed: state() });
+    await page.waitForSelector('.story');
+    for (let i = 0; i < 3; i++) await page.click('[data-act="help"]');
+    const right = await page.locator('.story-choice.help-glow').getAttribute('data-arg');
+    await page.click(`.story-choice:not([data-arg="${right}"])`);
+    assert.match(await caption(page), /Look at the picture again/);
+    await dragTo(page, `.story-choice[data-arg="${right}"]`, '.story-page');
+    await page.waitForSelector('.story-more');
+    await page.click('[data-act="turn"]');
+    assert.match(await page.locator('.story-head').innerText(), /page 2 of 4/);
+    await context.close();
+  }
+  {
+    // Watch and do: watch every step, then the steps must go in Teddy's order (drag or tap).
+    const { context, page, errors } = await open('#/try/watch-do', { seed: state() });
+    await page.waitForSelector('.model');
+    while (await page.locator('.model-step').count()) await page.click('[data-act="next"]');
+    await page.click('.model-card:not([data-arg="0"])');
+    assert.match(await caption(page), /Teddy did .* first/);
+    await dragTo(page, '.model-card[data-arg="0"]', '.model-done');
+    assert.equal(await page.locator('.model-done li.filled').count(), 1);
+    while (await page.locator('.model-card').count())
+      await page.locator('.model-card').evaluateAll(cards => {
+        const i = Math.min(...cards.map(c => +c.dataset.arg));
+        cards.find(c => +c.dataset.arg === i).click();
+      });
+    await page.waitForSelector('.stage.cheer');
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  {
+    // Ten-frame: a wrong count is described and stays to fix; counters can be dragged in.
+    const { context, page, errors } = await open('#/try/ten-frame', { seed: state() });
+    await page.waitForSelector('.tenframe');
+    const n = Number(await page.locator('.tf-count b').nth(1).innerText());
+    await dragTo(page, '.tf-pot.red', '.tf-frame');
+    assert.equal(await page.locator('.tf-frame .tf-counter.red').count(), 1);
+    await page.click('[data-act="check"]');
+    assert.match(await caption(page), new RegExp(`That is 1\\. We need ${n}`));
+    for (let i = 1; i < n; i++) await page.click('[data-act="addRed"]');
+    await page.click('[data-act="check"]');
+    while (await page.locator('[data-act="addBlue"]').count()) await page.click('[data-act="addBlue"]');
+    await page.click(`[data-act="many"][data-arg="${10 - n === 1 ? 2 : 1}"]`);
+    assert.match(await caption(page), /Count the blue/);
+    await page.click(`[data-act="many"][data-arg="${10 - n}"]`);
+    assert.match(
+      await page.locator('.tf-sum').innerText(),
+      new RegExp(`${n}\\s*\\+\\s*${10 - n}\\s*=\\s*10`)
+    );
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  {
+    // Story retell: cards go into the story map in story-grammar order; the retelling is to a person.
+    const { context, page, errors } = await open('#/try/story-retell', { seed: state() });
+    await page.waitForSelector('.retell');
+    while (await page.locator('.retell-big').count()) await page.click('[data-act="next"]');
+    await page.click('.retell-card:not([data-arg="0"])');
+    assert.match(await caption(page), /That card is the .*Who is the story about\?/);
+    await dragTo(page, '.retell-card[data-arg="0"]', '.retell-map');
+    for (let i = 1; i < 5; i++) await page.click(`.retell-card[data-arg="${i}"]`);
+    assert.equal(await page.locator('.retell-map.tell li').count(), 5);
+    await page.click('[data-act="told"]');
+    await page.waitForSelector('.stage.cheer');
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  {
+    // Sound boxes: one counter per sound (dragged or tapped), then letters in order; only words
+    // made of taught letters are used.
+    const { context, page, errors } = await open('#/try/sound-boxes', {
+      seed: state({ taught: 'satpin'.split('') })
+    });
+    await page.waitForSelector('.soundbox');
+    const boxes = await page.locator('.sb-box').count();
+    await dragTo(page, '.sb-pot', '.sb-boxes');
+    assert.equal(await page.locator('.sb-box .sb-counter:not(.faint)').count(), 1);
+    for (let i = 1; i < boxes; i++) await page.click('[data-act="push"]');
+    await page.waitForSelector('.sb-tile');
+    for (let i = 0; i < 3; i++) await page.click('[data-act="help"]');
+    const right = await page.locator('.sb-tile.help-glow').getAttribute('data-arg');
+    const wrong = page.locator(`.sb-tile:not([data-arg="${right}"])`).first();
+    const said = (await wrong.innerText()).trim();
+    if ((await page.locator('.sb-tile').allInnerTexts()).filter(x => x.trim() === said).length === 1) {
+      await wrong.click();
+      assert.match(await caption(page), new RegExp(`That says /${said}/`));
+    }
+    const word = (await page.locator('.sb-word b').innerText()).trim();
+    assert(
+      [...word].every(l => 'satpin'.includes(l)),
+      word
+    );
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  {
+    // Feelings thermometer: any rating is accepted (the marker can be dragged); an unhelpful choice
+    // is explained; a helpful one brings the thermometer down.
+    const { context, page, errors } = await open('#/try/feelings-scale', { seed: state() });
+    await page.waitForSelector('.thermo');
+    await dragTo(page, '.thermo-marker', '.thermo-step[data-arg="4"]');
+    await page.waitForSelector('.thermo-card');
+    assert.equal(await page.locator('.thermo-step.here').getAttribute('data-arg'), '4');
+    const cards = await page.locator('.thermo-card').allInnerTexts();
+    const bad = cards.findIndex(c => /Hit|Shout|Run away|Throw/.test(c));
+    await page.locator('.thermo-card').nth(bad).click();
+    assert.match(await caption(page), /What else could help\?/);
+    const good = page.locator('.thermo-card').nth(bad === 0 ? 1 : 0);
+    await dragTo(page, `.thermo-card[data-arg="${await good.getAttribute('data-arg')}"]`, '.thermo-scene');
+    await page.waitForSelector('.stage.cheer');
+    assert.equal(await page.locator('.thermo-step.here').getAttribute('data-arg'), '2');
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  {
+    // My turn, your turn: only the player with the star can add a piece; after the grown-up's turn
+    // the child shows the new piece; the star is passed by dragging or tapping.
+    const { context, page, errors } = await open('#/try/take-turns', { seed: state() });
+    await page.waitForSelector('.turns');
+    assert.equal(await page.locator('.turns-tray.adult [data-act="add"]:not([disabled])').count(), 0);
+    await dragTo(page, '.turns-tray.child [data-arg="child:blue"]', '.turns-build');
+    assert.equal(await page.locator('.turns-stack .turns-piece').count(), 1);
+    await dragTo(page, '.turns-tray.child .turn-star', '.turns-tray.adult');
+    await page.click('.turns-tray.adult [data-arg="adult:red"]');
+    await page.click('.turns-stack .turns-piece >> nth=0');
+    assert.match(await caption(page), /already there/);
+    await page.click('.turns-stack .turns-piece >> nth=1');
+    assert.match(await caption(page), /grown-up added a red/);
+    await page.click('[data-act="pass"]');
+    assert.equal(await page.locator('.turns-tray.child.now').count(), 1);
     assert.deepEqual(errors, []);
     await context.close();
   }

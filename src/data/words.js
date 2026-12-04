@@ -192,3 +192,34 @@ export const CLUES = {
 };
 
 export const PLACES = { in: 'in', on: 'on', under: 'under', next: 'next to' };
+
+// Sound boxes: picture words split into their sounds (one box per sound, so "ship" has 3 boxes and
+// "duck" has 3, although they have 4 letters). Only words whose letters are all taught are used.
+export const SOUND_WORDS = {
+  sun: ['s', 'u', 'n'],
+  cup: ['c', 'u', 'p'],
+  bed: ['b', 'e', 'd'],
+  pen: ['p', 'e', 'n'],
+  map: ['m', 'a', 'p'],
+  hat: ['h', 'a', 't'],
+  mug: ['m', 'u', 'g'],
+  pin: ['p', 'i', 'n'],
+  rug: ['r', 'u', 'g'],
+  net: ['n', 'e', 't'],
+  bus: ['b', 'u', 's'],
+  jam: ['j', 'a', 'm'],
+  pot: ['p', 'o', 't'],
+  mop: ['m', 'o', 'p'],
+  log: ['l', 'o', 'g'],
+  ship: ['sh', 'i', 'p'],
+  sock: ['s', 'o', 'ck'],
+  duck: ['d', 'u', 'ck'],
+  bell: ['b', 'e', 'll'],
+  shell: ['sh', 'e', 'll'],
+  drum: ['d', 'r', 'u', 'm'],
+  flag: ['f', 'l', 'a', 'g'],
+  lamp: ['l', 'a', 'm', 'p'],
+  tent: ['t', 'e', 'n', 't'],
+  desk: ['d', 'e', 's', 'k'],
+  milk: ['m', 'i', 'l', 'k']
+};
