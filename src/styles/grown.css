@@ -203,7 +203,9 @@
   border: 2px solid var(--line);
   background: #fff;
   font-weight: 700;
-  text-transform: capitalize;
+}
+.chip::first-letter {
+  text-transform: uppercase;
 }
 .chip.on {
   background: #e4f4ea;
@@ -357,7 +359,9 @@
 .tp-body h4 {
   margin: 0 0 4px;
   font-size: 1.1rem;
-  text-transform: capitalize;
+}
+.tp-body h4::first-letter {
+  text-transform: uppercase;
 }
 .ready-note {
   color: #6b4a00;
@@ -377,7 +381,9 @@
   border: 2px solid var(--line);
   background: #fff;
   font-size: 0.85rem;
-  text-transform: capitalize;
+}
+.pick::first-letter {
+  text-transform: uppercase;
 }
 .chart svg {
   width: 100%;
@@ -430,7 +436,9 @@ td {
   vertical-align: middle;
 }
 tbody th {
-  text-transform: capitalize;
+}
+tbody th::first-letter {
+  text-transform: uppercase;
 }
 .meter {
   display: inline-block;
