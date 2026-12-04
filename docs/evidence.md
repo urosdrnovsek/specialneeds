@@ -185,6 +185,11 @@ the evidence does not support them ([Griffiths et al., 2016](https://pubmed.ncbi
 
 ## How the games are built
 
+- **Why?** Under every game, next to Help, Say again and Break, a "Why?" button opens a panel for
+  grown-ups: what the game practises, what the research says (with links to the studies above), how
+  to help, and what to try away from the screen. The game waits while it is open. The panel also says
+  plainly that the app only sees taps and drags and cannot tell whether a child has learned a skill.
+
 - Every game has a clear goal, things to move, a visible result and an end.
 - **Every game works without the voice.** The current instruction is always written in a bar above
   the game, so a grown-up can read it aloud; what the app says after a try also appears as a caption,

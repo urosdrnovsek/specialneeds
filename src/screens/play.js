@@ -9,6 +9,7 @@ import { say, stop as stopVoice, voiceKey } from '../core/voice.js';
 import { sound } from '../core/sound.js';
 import { sleep, reducedMotion } from '../core/util.js';
 import { goalById } from '../data/goals.js';
+import { SOURCES } from '../data/sources.js';
 import { buildSession, trySession, courseSession } from '../engine/session.js';
 import { startingLevel, showHelp, HELP_STEPS } from '../engine/help.js';
 import { TEMPLATES } from '../templates/index.js';
@@ -47,6 +48,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
     st = null,
     busy = false,
     paused = false,
+    whyOpen = false,
     alive = true,
     rootEl = null;
 
@@ -380,13 +382,58 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
             : html`<span aria-hidden="true">💬</span> Show again`}
         </button>
         <button class="tool" data-act="pause"><span aria-hidden="true">☁️</span> Break</button>
+        <button class="tool why-btn" data-act="why" aria-label="Why this game? Notes for grown-ups">
+          <span aria-hidden="true">📖</span> Why?
+        </button>
         <button class="tool stop" data-act="stop"><span aria-hidden="true">🏠</span> Stop</button>
         ${st.level
           ? html`<span class="help-level" aria-live="polite">Help: ${HELP_STEPS[st.level]}</span>`
           : ''}
       </footer>
-      ${paused ? breakOverlay() : ''}
+      ${paused ? (whyOpen ? whyOverlay() : breakOverlay()) : ''}
     </section>`;
+  }
+
+  // For grown-ups: why this game, what the research says (with the studies), how to help, and what
+  // the app cannot tell. The game waits while it is open.
+  function whyOverlay() {
+    const g = goal(),
+      sources = SOURCES[g.id] || [];
+    return html`<div class="break why" role="dialog" aria-modal="true" aria-labelledby="why-title">
+      <div class="break-card why-card">
+        <p class="why-for">For grown-ups</p>
+        <h2 id="why-title">Why “${g.activity}”?</h2>
+        <section>
+          <h3>What it practises</h3>
+          <p>${g.why}</p>
+        </section>
+        <section>
+          <h3>What the research says</h3>
+          <p>${g.evidence}</p>
+          ${sources.length
+            ? html`<ul class="why-sources">
+                ${sources.map(
+                  ([name, url]) =>
+                    html`<li><a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a></li>`
+                )}
+              </ul>`
+            : ''}
+        </section>
+        <section>
+          <h3>How to help</h3>
+          <p>${g.how}</p>
+        </section>
+        <section>
+          <h3>Away from the screen</h3>
+          <p>${g.away}</p>
+        </section>
+        <p class="why-limits">
+          The app only sees taps and drags. It cannot tell whether a child has learned a skill or whether a
+          game helps them; that is for you and the child’s teacher or therapist to judge.
+        </p>
+        <button class="big-btn go" data-act="resume" autofocus>Back to play</button>
+      </div>
+    </div>`;
   }
 
   function breakOverlay() {
@@ -478,11 +525,19 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
         },
         pause() {
           paused = true;
+          whyOpen = false;
+          stopVoice();
+          render();
+        },
+        why() {
+          paused = true;
+          whyOpen = true;
           stopVoice();
           render();
         },
         resume() {
           paused = false;
+          whyOpen = false;
           render();
           instruct();
         },

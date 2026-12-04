@@ -547,6 +547,26 @@ function state(child = {}, goals = null) {
     await context.close();
   }
   {
+    // Why?: a grown-ups' panel explains the game with the research and its sources; the game waits
+    // underneath, and "Back to play" returns to the same step.
+    const { context, page, errors } = await open('#/try/ask-want', { seed: state() });
+    await page.waitForSelector('.ask.want');
+    await page.click('[data-act="why"]');
+    await page.waitForSelector('.why-card');
+    const text = await page.locator('.why-card').innerText();
+    for (const part of [/What it practises/, /What the research says/, /How to help/, /Away from the screen/])
+      assert.match(text, part);
+    assert.match(text, /cannot tell whether a child has learned/);
+    const link = page.locator('.why-sources a').first();
+    assert.match(await link.getAttribute('href'), /^https:\/\//);
+    assert.equal(await link.getAttribute('target'), '_blank');
+    await page.click('[data-act="resume"]');
+    assert.equal(await page.locator('.why-card').count(), 0);
+    assert(await page.locator('[data-act="core"]').count());
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  {
     // More: each "more" adds one; at the top the tower can be knocked down (it does not end itself).
     const { context, page, errors } = await open('#/try/ask-more', { seed: state() });
     await page.waitForSelector('.ask.more');
