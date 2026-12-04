@@ -200,7 +200,15 @@ export function entranceView() {
         const k = KIDS.find(x => x.id === id),
           i = KIDS.indexOf(k);
         greeted.add(id);
-        el.closest('.circle-wrap').querySelector('.entrance-offer').innerHTML = String(offerCard(k));
+        const offerEl = el.closest('.circle-wrap').querySelector('.entrance-offer');
+        offerEl.innerHTML = String(offerCard(k));
+        // On smaller screens the card is below the circle: bring it into view once the ball is caught.
+        setTimeout(() => {
+          const card = offerEl.querySelector('.offer-card');
+          const r = card?.getBoundingClientRect();
+          if (r && r.bottom > innerHeight)
+            card.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
+        }, 900);
         throwTo(el, () => {
           sound.note(i + 1);
           el.classList.remove('hello-anim');
