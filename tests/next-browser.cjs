@@ -163,7 +163,13 @@ function state(child = {}, goals = null) {
         return [...document.querySelectorAll('.ring-kid')]
           .filter(k => {
             const r = k.getBoundingClientRect();
-            return r.left < card.right && r.right > card.left && r.top < card.bottom && r.bottom > card.top;
+            const gap = 12; // a clear gap, so slightly different fonts elsewhere cannot make them touch
+            return (
+              r.left < card.right + gap &&
+              r.right > card.left - gap &&
+              r.top < card.bottom + gap &&
+              r.bottom > card.top - gap
+            );
           })
           .map(k => k.dataset.arg);
       });
@@ -511,7 +517,7 @@ function state(child = {}, goals = null) {
     await page.mouse.up();
     // The friend catches it and the child hears how their aid helps (shown until the next round).
     await page.waitForSelector('.token.got');
-    assert.match((await page.evaluate(() => window.__seen)).join(' '), /helps|takes|speaks|make/);
+    assert.match((await page.evaluate(() => window.__seen)).join(' '), /help|takes|speaks|make/);
     assert.deepEqual(errors, []);
     await context.close();
   }

@@ -416,14 +416,34 @@
 
 /* Wide screens: the course card stands beside the circle, so the circle keeps its full size. */
 @media (min-width: 1240px) and (min-aspect-ratio: 5/4) {
+  /* Wide screens: the friend's card gets its own column beside the ring, so it can never cover
+     a friend, whatever the fonts or the window size. */
+  .circle-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(92vw, calc(100dvh - 210px), 700px) minmax(0, 1fr);
+    grid-template-areas:
+      'hello hello hello'
+      'motto motto motto'
+      '. ring offer';
+    justify-items: center;
+    align-content: center;
+  }
+  .hello {
+    grid-area: hello;
+  }
+  .motto {
+    grid-area: motto;
+  }
   .ring {
     --ring: min(92vw, calc(100dvh - 210px), 700px);
+    grid-area: ring;
   }
   .entrance-offer {
-    position: absolute;
-    right: 24px;
-    bottom: 24px;
-    width: min(300px, calc((100vw - var(--ring)) / 2 - 40px));
+    grid-area: offer;
+    align-self: center;
+    width: min(300px, calc(100% - 24px));
+    max-height: calc(100dvh - 200px);
+    overflow: auto;
   }
   .offer-card {
     flex-direction: column;

@@ -104,6 +104,16 @@ const root = path.resolve(__dirname, '..');
   async function advance() {
     await page.clock.runFor(1500);
   }
+  // With the page clock paused, an entrance animation can keep a button "unstable" for Playwright.
+  // Try a normal click first; if the button never settles, press it anyway (the answer is checked after).
+  async function press(locator) {
+    try {
+      await locator.click({ timeout: 2500 });
+    } catch (error) {
+      if (error.name !== 'TimeoutError') throw error;
+      await locator.click({ force: true });
+    }
+  }
   for (const key of ['words', 'sentences', 'sounds'])
     for (let i = 0; i < 20; i++) {
       await page.evaluate(
@@ -120,10 +130,10 @@ const root = path.resolve(__dirname, '..');
         answer: adultState.answer,
         options: adultState.options
       }));
-      if (s.mode === 'counter') for (let n = 0; n < s.answer[0]; n++) await page.locator('#adultAdd').click();
+      if (s.mode === 'counter') for (let n = 0; n < s.answer[0]; n++) await press(page.locator('#adultAdd'));
       else
         for (const id of s.answer) {
-          await page.locator(`[data-adult-choice="${s.options.findIndex(o => o.id === id)}"]`).click();
+          await press(page.locator(`[data-adult-choice="${s.options.findIndex(o => o.id === id)}"]`));
         }
       await settle();
       assert.equal(await page.evaluate(() => adultState.answered), true, `adult ${key}/${i}`);
@@ -150,11 +160,11 @@ const root = path.resolve(__dirname, '..');
         options: learningState.options
       }));
       if (s.mode === 'repair') {
-        await page.locator('[data-slot="0"]').click();
-        await page.locator('[data-slot="1"]').click();
+        await press(page.locator('[data-slot="0"]'));
+        await press(page.locator('[data-slot="1"]'));
       } else
         for (const id of s.answer)
-          await page.locator(`[data-learning-choice="${s.options.findIndex(o => o.id === id)}"]`).click();
+          await press(page.locator(`[data-learning-choice="${s.options.findIndex(o => o.id === id)}"]`));
       await settle();
       assert.equal(await page.evaluate(() => learningState.answered), true, `learning ${key}/${i}`);
       assert.equal(await page.locator('#learningNext').isVisible(), false);
@@ -181,23 +191,23 @@ const root = path.resolve(__dirname, '..');
         tested++;
         continue;
       }
-      if (t.mode === 'counter') for (let n = 0; n < t.answer[0]; n++) await page.locator('#senAdd').click();
+      if (t.mode === 'counter') for (let n = 0; n < t.answer[0]; n++) await press(page.locator('#senAdd'));
       else if (t.mode === 'book') {
         for (let n = 1; n < t.pages.length; n++) {
           const at = await page.evaluate(() => senState.page);
-          await page.locator(`[data-sen-next="${at % 2 ? 1 : 0}"]`).click();
+          await press(page.locator(`[data-sen-next="${at % 2 ? 1 : 0}"]`));
         }
-        await page.locator('#senPageNext').click();
+        await press(page.locator('#senPageNext'));
         await settle();
         assert.equal(await page.evaluate(() => senState.round), 1);
         assert.equal(await page.locator('#senAgain').count(), 1);
         tested++;
         continue;
       } else if (t.mode === 'compose') {
-        for (let n = 0; n < 3; n++) await page.locator(`[data-compose="${n}:0"]`).click();
-        await page.locator('#senCheck').click();
+        for (let n = 0; n < 3; n++) await press(page.locator(`[data-compose="${n}:0"]`));
+        await press(page.locator('#senCheck'));
       } else {
-        if (t.mode === 'place') await page.locator('#senPick').click();
+        if (t.mode === 'place') await press(page.locator('#senPick'));
         const ids = t.mode === 'explore' ? [t.options[0].id] : t.answer;
         for (const id of ids)
           await page.locator(`[data-sen-choice="${t.options.findIndex(o => o.id === id)}"]`).tap();
