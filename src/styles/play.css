@@ -330,11 +330,15 @@
   .sched {
     padding: 4px;
   }
+  /* The four tools always share one row: a label may wrap onto two lines rather than push the
+     page sideways (fonts differ between devices). */
   .tool {
-    padding: 6px 8px;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 6px 6px;
     font-size: 0.86rem;
+    line-height: 1.1;
     min-height: 50px;
-    white-space: nowrap;
   }
   .tool.stop {
     margin-left: 0;
@@ -496,5 +500,12 @@
   .game-icon svg {
     width: 56px;
     height: 56px;
+  }
+}
+
+/* Narrow phones: the tool icons go, the words stay. */
+@media (max-width: 400px) {
+  .play-tools .tool > span[aria-hidden] {
+    display: none;
   }
 }
