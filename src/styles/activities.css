@@ -1380,28 +1380,114 @@ button.more-play {
 }
 
 /* ---- Music circle ---- */
+.reward.music {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.music-modes {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.music-mode.on {
+  background: #ffe9a8;
+  border-color: #e9c24a;
+  font-weight: 800;
+}
+.music-off {
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: #fff7e0;
+  font-weight: 700;
+}
+.music-ring .ring-kid::before {
+  content: '';
+  position: absolute;
+  inset: 8% 4% 0;
+  border-radius: 50%;
+  background: var(--c);
+  opacity: 0;
+  transform: scale(0.6);
+}
+.music-ring .ring-kid.sing::before {
+  animation: halo 0.7s ease-out;
+}
+.music-ring .ring-kid.lead::before {
+  opacity: 0.55;
+  transform: scale(1.05);
+  transition: 0.15s;
+}
+@keyframes halo {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
 .music .ring-kid.sing .kid-art {
-  animation: hop 0.6s ease-out;
+  animation: music-jump 0.55s ease-out;
+}
+@keyframes music-jump {
+  35% {
+    transform: translateY(-16%) scale(1.08);
+  }
+  70% {
+    transform: translateY(2%) scale(0.98, 1.02);
+  }
+}
+.band-tag {
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  transform: translateX(-50%);
+  font-size: clamp(1rem, 3.4vw, 1.6rem);
+  background: #fff;
+  border-radius: 999px;
+  padding: 0 6px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.08);
 }
 .note-float {
   position: absolute;
   top: 0;
-  right: 10%;
-  font-size: 2rem;
-  color: #8a5bb8;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: none;
+}
+.note-float i {
+  font-style: normal;
+  font-size: clamp(1.2rem, 3.6vw, 2.2rem);
+  font-weight: 900;
+  color: var(--c);
+  -webkit-text-stroke: 1px #2e3a3f;
   opacity: 0;
 }
-.ring-kid.sing .note-float {
-  animation: note-up 0.9s ease-out;
+.ring-kid.sing .note-float i {
+  animation: note-up 1s ease-out;
+}
+.ring-kid.sing .note-float i:nth-child(2) {
+  animation-delay: 0.08s;
+}
+.ring-kid.sing .note-float i:nth-child(3) {
+  animation-delay: 0.16s;
 }
 @keyframes note-up {
   from {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) rotate(-10deg);
   }
   to {
     opacity: 0;
-    transform: translateY(-50px);
+    transform: translateY(-70px) rotate(12deg);
   }
 }
 .ring-centre {
@@ -1414,6 +1500,48 @@ button.more-play {
   border-radius: 50%;
   background: #fff;
   box-shadow: var(--shadow);
+}
+.music-centre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: calc(var(--ring) * 0.4);
+  aspect-ratio: 1;
+  text-align: center;
+}
+.music-centre .music-icon {
+  width: 46%;
+}
+.song-mode .music-centre .music-icon {
+  width: 26%;
+}
+.song-status {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(0.75rem, 2.2vw, 1.05rem);
+  line-height: 1.2;
+}
+.song-status:empty {
+  display: none;
+}
+.song-again[hidden] {
+  display: none;
+}
+.song-again {
+  padding: 4px 10px;
+  font-size: clamp(0.7rem, 2vw, 0.95rem);
+}
+@media (prefers-reduced-motion: reduce) {
+  .music .ring-kid.sing .kid-art,
+  .ring-kid.sing .note-float i {
+    animation-duration: 0.01s;
+  }
+  .music-ring .ring-kid.sing::before {
+    animation: none;
+    opacity: 0.5;
+  }
 }
 
 /* ---- Small screens ---- */
@@ -2455,6 +2583,55 @@ button.more-play {
   border: 3px solid #e6dccb;
   font-size: 1.05rem;
 }
+/* The sound hunt: more pictures to search, so everything is a little smaller. */
+.hunt-sounds .sound-home {
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 100%;
+  gap: 10px;
+}
+.hunt-sounds .sound-pics {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.hunt-sounds .sound-pic,
+.hunt-sounds .sound-pic.empty {
+  width: clamp(54px, 11vw, 96px);
+  font-size: 0.9rem;
+}
+.hunt-sounds .sound-choices {
+  gap: 10px;
+  max-width: 900px;
+}
+.hunt-sounds .sound-choice {
+  width: clamp(80px, 16vw, 128px);
+  padding: 4px;
+  font-size: 0.95rem;
+}
+@media (max-width: 640px) {
+  .hunt-sounds {
+    gap: 8px;
+  }
+  .hunt-sounds .sound-home {
+    padding: 6px 10px;
+  }
+  .hunt-sounds .sound-letter {
+    font-size: 2.6rem;
+  }
+  .hunt-sounds .sound-pic,
+  .hunt-sounds .sound-pic.empty {
+    width: 50px;
+    font-size: 0.75rem;
+  }
+  .hunt-sounds .sound-choices {
+    gap: 6px;
+  }
+  .hunt-sounds .sound-choice {
+    width: 74px;
+    font-size: 0.8rem;
+  }
+}
 
 /* ---- Pack my bag ---- */
 .pack {
@@ -2798,6 +2975,11 @@ button.more-play {
 .move-teddy {
   width: 84px;
 }
+.move-teddy.actor-wrap {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, 250px);
+}
 .move-teddy .teddy {
   display: block;
   width: 100%;
@@ -2945,6 +3127,10 @@ button.more-play {
   }
   .move-teddy {
     width: 44px;
+  }
+  .move-teddy.actor-wrap {
+    grid-column: auto;
+    width: 118px;
   }
   .move-prop {
     width: 40px;
@@ -3327,6 +3513,223 @@ button.more-play {
 .model-teddy .teddy {
   display: block;
   width: 100%;
+}
+/* Teddy acting out a step: the arms swing to the place, then keep doing the action. */
+.model-teddy.actor-wrap {
+  width: clamp(190px, 30vw, 270px);
+}
+.actor {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.actor .t-arm {
+  transform-box: view-box;
+  transform-origin: 100px 104px;
+  animation: t-reach 0.7s 0.2s ease-out both;
+}
+.actor .t-arm-l {
+  transform-origin: 40px 104px;
+}
+.actor .t-hold {
+  transform-box: view-box;
+  animation: t-hold 0.7s 0.2s ease-out both;
+}
+.actor .t-arm.rub {
+  animation:
+    t-reach 0.7s 0.2s ease-out both,
+    t-rub 0.45s 0.9s ease-in-out infinite alternate;
+}
+.actor .t-arm.scrub {
+  animation:
+    t-reach 0.7s 0.2s ease-out both,
+    t-scrub 0.22s 0.9s ease-in-out infinite alternate;
+}
+@keyframes t-reach {
+  from {
+    transform: rotate(var(--from, 0deg));
+  }
+  to {
+    transform: rotate(var(--rot));
+  }
+}
+@keyframes t-hold {
+  from {
+    transform: rotate(var(--from-back, 0deg));
+  }
+  to {
+    transform: rotate(var(--back));
+  }
+}
+@keyframes t-rub {
+  from {
+    transform: rotate(calc(var(--rot) - 7deg));
+  }
+  to {
+    transform: rotate(calc(var(--rot) + 7deg));
+  }
+}
+@keyframes t-scrub {
+  from {
+    transform: rotate(calc(var(--rot) - 5deg));
+  }
+  to {
+    transform: rotate(calc(var(--rot) + 5deg));
+  }
+}
+.actor .t-drop {
+  animation: t-drop 0.6s calc(var(--i) * 0.2s + 0.8s) linear infinite both;
+}
+@keyframes t-drop {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+}
+.actor .t-bubble {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: t-bubble 1.2s calc(var(--i) * 0.3s + 0.9s) ease-in-out infinite both;
+}
+@keyframes t-bubble {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-14px) scale(1.1);
+    opacity: 0;
+  }
+}
+.actor .t-new {
+  animation: t-pop 0.6s 0.3s ease-out both;
+}
+.actor .t-hat.t-new {
+  animation: t-hat 0.7s 0.2s ease-in both;
+}
+.actor .t-laid.t-new {
+  animation: t-slide 0.8s 0.9s ease-in-out both;
+}
+@keyframes t-pop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes t-hat {
+  from {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes t-slide {
+  from {
+    transform: translate(var(--dx), var(--dy));
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.actor.hop .actor-bear {
+  animation: t-hop 0.5s 1s ease-out both;
+}
+@keyframes t-hop {
+  40% {
+    transform: translateY(-10px);
+  }
+  to {
+    transform: none;
+  }
+}
+/* Plan it, do it: things that fly, the look line, counting, zipping, jumping. */
+.actor .t-look {
+  animation: t-pop 0.6s 0.2s ease-out both;
+}
+.actor .t-fly {
+  animation: t-fly 2.2s 0.9s ease-in-out infinite both;
+}
+@keyframes t-fly {
+  0% {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 1;
+  }
+  45% {
+    transform: translate(calc(var(--dx) * 0.5), calc(var(--dy) * 0.5 + var(--lift)));
+  }
+  75%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+.actor .t-count {
+  animation: t-pop 0.3s calc(var(--i) * 0.7s + 0.6s) ease-out both;
+}
+.actor .t-leg {
+  transform-box: view-box;
+}
+.actor .t-leg.lift {
+  animation: t-reach 0.6s 0.5s ease-out both;
+}
+.actor .t-zip {
+  stroke-dasharray: 64;
+  animation: t-zip 1.2s 0.4s ease-in-out both;
+}
+@keyframes t-zip {
+  from {
+    stroke-dashoffset: 64;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.actor.crouch .actor-bear {
+  transform-box: view-box;
+  transform-origin: 70px 196px;
+  animation: t-crouch 0.6s 0.3s ease-out both;
+}
+@keyframes t-crouch {
+  to {
+    transform: scaleY(0.9);
+  }
+}
+.actor.jump .actor-bear {
+  animation: t-jump 2s 0.8s ease-in-out infinite both;
+}
+@keyframes t-jump {
+  0% {
+    transform: none;
+  }
+  40% {
+    transform: translate(55px, -44px);
+  }
+  70%,
+  100% {
+    transform: translate(110px, 0);
+  }
+}
+.actor.landed .actor-bear {
+  transform: translate(110px, 0);
+}
+.model-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
 }
 .model-step {
   display: flex;
@@ -4050,6 +4453,9 @@ button.more-play {
   .model-teddy {
     width: 96px;
   }
+  .model-teddy.actor-wrap {
+    width: 150px;
+  }
   .model-title,
   .retell-title {
     font-size: 0.95rem;
@@ -4268,4 +4674,246 @@ button.more-play {
   .turns-build.train .turns-piece.stacked {
     width: 38px;
   }
+}
+
+/* ---- Spot the difference ---- */
+.spotdiff {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.spot-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1.1rem;
+}
+.spot-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 3px solid #e2675b;
+}
+.spot-dot.on {
+  background: #e2675b;
+}
+.spot-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  width: min(100%, 940px, calc((100dvh - 300px) * 3.2));
+}
+.spot-pic {
+  position: relative;
+}
+.shelf-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.spot-place {
+  position: absolute;
+  width: 22%;
+  height: 34%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 0 1%;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+.spot-place .pic {
+  width: 74%;
+  height: auto;
+}
+.spot-place.circled::after {
+  content: '';
+  position: absolute;
+  inset: -2% 2%;
+  border: 4px solid #e2675b;
+  border-radius: 50%;
+  animation: hop 0.5s ease-out;
+}
+.spot-pair.hint-top .spot-pic::before,
+.spot-pair.hint-bottom .spot-pic::before {
+  content: '';
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  height: 46%;
+  border-radius: 14px;
+  background: rgba(255, 214, 92, 0.28);
+  outline: 3px dashed #e0b43a;
+  pointer-events: none;
+}
+.spot-pair.hint-top .spot-pic::before {
+  top: 3%;
+}
+.spot-pair.hint-bottom .spot-pic::before {
+  top: 51%;
+}
+@media (max-width: 640px) {
+  .spot-pair {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, 330px);
+    gap: 8px;
+  }
+}
+
+/* ---- Remember the pattern ---- */
+.memgrid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.grid-count {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.grid-board {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 22px;
+  background: #e9f0f7;
+  width: min(86vw, 360px, calc(100dvh - 400px));
+  min-width: 210px;
+}
+.grid-board.size-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.grid-board.size-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.grid-cell {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 10%;
+  border: 3px solid #c9d6e2;
+  border-radius: 14px;
+  background: #fff;
+}
+.grid-cell:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.grid-cell .token-star {
+  width: 100%;
+  height: auto;
+  animation: hop 0.4s ease-out;
+}
+.grid-board.look .grid-cell.on {
+  background: #fff8dd;
+}
+.grid-cell.good {
+  border-color: #6fb98f;
+  background: #eaf7ef;
+}
+.grid-cell.wrong {
+  border-color: #e2675b;
+  background: #fdecea;
+}
+.grid-pile {
+  display: flex;
+  gap: 4px;
+  min-height: 34px;
+  margin: 0;
+}
+.grid-pile .token-star {
+  width: 30px;
+}
+
+/* ---- Flower garden (a treat) ---- */
+.reward.garden {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 860px);
+  padding: 14px;
+  border-radius: 26px;
+  background: linear-gradient(#e8f6ff 0 62%, #cfe8bf 62%);
+}
+.garden-status {
+  min-height: 1.6em;
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+}
+.garden-tools {
+  display: flex;
+  gap: 14px;
+}
+.garden-tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 96px;
+  padding: 6px;
+  border: 3px solid #d9cfbd;
+  border-radius: 20px;
+  background: #fff;
+  font-size: 1rem;
+}
+.garden-tool svg {
+  width: 60px;
+  height: 60px;
+}
+.garden-tool.held {
+  border-color: var(--go);
+  box-shadow: 0 0 0 4px rgba(35, 119, 74, 0.25);
+  transform: translateY(-4px);
+}
+.garden-pots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.garden-pot {
+  position: relative;
+  width: clamp(58px, 15vw, 132px);
+  padding: 0;
+  border: 3px dashed transparent;
+  border-radius: 18px;
+  background: none;
+}
+.garden-pot.drop-over {
+  border-color: var(--go);
+}
+.garden-pot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.garden-pot .bloom {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hop 0.7s ease-out;
+}
+.garden-water {
+  position: absolute;
+  inset: 0;
+  animation: t-drop 0.8s ease-in both;
+}
+@media (max-width: 640px) {
+  .garden-pots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+  }
+  .garden-pot {
+    width: 100%;
+  }
+}
+.garden.bloomed .garden-status {
+  color: var(--go-dark);
+  animation: hop 0.8s ease-out;
 }

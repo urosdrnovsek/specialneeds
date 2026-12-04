@@ -615,6 +615,15 @@ const PAGES = {
           />
           Speak instructions and words</label
         >
+        <label class="field"
+          >How much the voice says
+          <select id="f-talk" data-change="field" data-key="talk">
+            <option value="short" ${c.talk !== 'all' ? 'selected' : ''}>
+              Only instructions and short words (recommended)
+            </option>
+            <option value="all" ${c.talk === 'all' ? 'selected' : ''}>Everything, including feedback</option>
+          </select></label
+        >
         <label class="check"
           ><input
             type="checkbox"

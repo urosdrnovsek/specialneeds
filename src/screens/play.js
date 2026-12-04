@@ -42,8 +42,11 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
   // A friend's course starts straight away with the first game (the treat comes at the end); the
   // planned session lets the child choose the treat first, while showing the games that come before it.
   let phase = tryGoal || friend || game || rewards.length < 2 ? 'task' : 'choose';
-  if (!tryGoal && rewards.length && phase === 'task')
-    session.reward = rewards[(session.seed ?? Date.now()) % rewards.length] || rewards[0];
+  // Treats take turns: the one after the treat of the last session, so play does not always end the same way.
+  if (!tryGoal && rewards.length && phase === 'task') {
+    const last = [...state.sessions].reverse().find(x => x.r)?.r;
+    session.reward = rewards[(rewards.indexOf(last) + 1) % rewards.length] || rewards[0];
+  }
   let task = null,
     st = null,
     busy = false,
@@ -102,6 +105,12 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
    * or when the sound is off). It takes no space in the layout and goes away by itself. */
   let captionTimer = null;
   const voiceOn = () => !!getState().child.voice;
+  // "Short" voice (the default): only the instructions and short words such as counting are spoken;
+  // feedback sentences are written as captions and marked with a sound. A robotic voice reading every
+  // sentence aloud tires children (and grown-ups) quickly.
+  const chatty = () => getState().child.talk === 'all';
+  const brief = words => chatty() || String(words).trim().split(/\s+/).length <= 4;
+  const CHEERS = ['Yes!', 'Well done!', 'Great!', 'You did it!'];
   function caption(text, force = false) {
     const stage = rootEl?.querySelector('.stage');
     if (!stage || !text) return;
@@ -143,7 +152,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       st.sayNow = null;
       if (words) {
         caption(words);
-        say(words);
+        if (brief(words)) say(words);
       }
       return;
     }
@@ -156,7 +165,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       st.sayNow = null;
       if (words) {
         caption(words);
-        say(words);
+        if (brief(words)) say(words);
       }
       return;
     }
@@ -170,7 +179,9 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       st.wrongSay = '';
       // The caption carries the hint; the instruction itself is always on the line above the game.
       caption(st.level >= 3 ? `${again} ${t.model(task, st)}` : again);
-      await say(st.level >= 3 ? `${again} ${t.model(task, st)}` : `${again} ${t.say(task, st)}`);
+      if (chatty())
+        await say(st.level >= 3 ? `${again} ${t.model(task, st)}` : `${again} ${t.say(task, st)}`);
+      else if (st.level >= 3) await say(t.model(task, st));
       return;
     }
     if (result === 'right') {
@@ -186,8 +197,18 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       const first = st.sayNow;
       st.sayNow = null;
       caption(first ? `${first} ${t.praise(task)}` : t.praise(task));
-      if (first) await say(first);
-      await speak(t.praise(task), getMedia()[voiceKey('well done')] ? 'well done' : null);
+      if (chatty()) {
+        if (first) await say(first);
+        await speak(t.praise(task), getMedia()[voiceKey('well done')] ? 'well done' : null);
+      } else {
+        if (first && brief(first)) await say(first);
+        await speak(
+          CHEERS[activity().done % CHEERS.length],
+          getMedia()[voiceKey('well done')] ? 'well done' : null
+        );
+        // Give a reader time to see the written praise before the next round.
+        await sleep(reducedMotion() ? 600 : 1400);
+      }
       await sleep(reducedMotion() ? 300 : 700);
       if (!alive) return;
       next();
@@ -548,7 +569,19 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
           REWARDS.bubbles.pop(el, rootEl);
         },
         note(arg, el) {
-          REWARDS.music.note(el);
+          REWARDS.music.note(el, rootEl);
+        },
+        musicMode(arg) {
+          REWARDS.music.mode(arg, rootEl);
+        },
+        songAgain() {
+          REWARDS.music.replay(rootEl);
+        },
+        gardenTool(arg) {
+          REWARDS.garden.tool(arg, rootEl);
+        },
+        pot(arg) {
+          REWARDS.garden.pot(Number(arg), rootEl);
         },
         allDone() {
           finish();
@@ -576,6 +609,8 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       }
     ),
     drop(drag, drop) {
+      if (phase === 'reward' && REWARDS[session.reward]?.drop)
+        return REWARDS[session.reward].drop(drag, drop, rootEl);
       if (phase !== 'task' || busy || paused || !task || !tpl().drop) return;
       onResult(tpl().drop(task, st, drag, drop, activity(), goal()));
     }

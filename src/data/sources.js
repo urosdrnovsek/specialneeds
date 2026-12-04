@@ -33,6 +33,11 @@ export const SOURCES = {
   'count-5': [MATHS],
   'count-10': [MATHS],
   patterns: [MATHS],
+  'spot-diff': [
+    CORTESE,
+    ['Bruhn, McDaniel & Kreigh, 2020', 'https://journals.sagepub.com/doi/10.3102/0034654319857038']
+  ],
+  'star-grid': [['Melby-Lervåg & Hulme, 2013', 'https://doi.org/10.1037/a0028228'], CORTESE],
   pairs: [CORTESE, ['Cortese et al., 2023 update', 'https://link.springer.com/10.1038/s41380-023-02000-7']],
   feelings: [['Review of emotion recognition training', 'https://pubmed.ncbi.nlm.nih.gov/34974069']],
   'star-hunt': [

@@ -1,7 +1,7 @@
 # What the games are based on
 
-Each friend in the welcome circle describes a problem they have at school and offers three games
-for it. This page sets out, for grown-ups, what research supports each kind of practice, and how far
+Each friend in the welcome circle describes a problem they have at school and offers four or five
+games for it. This page sets out, for grown-ups, what research supports each kind of practice, and how far
 that support goes.
 
 **Read this first.** These are short practice games. None of them has been tested as a treatment, and
@@ -13,16 +13,16 @@ occupational therapist or psychologist which goals are right for them.
 
 ## The friends, their problems and their games
 
-| Friend | At school…                                                                          | Games                                            | What the games practise                                                                                        |
-| ------ | ----------------------------------------------------------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| Lily   | "I keep looking around. I can't keep my mind on the work the teacher gives me."     | Star hunt, Teddy says, Memory pairs              | Careful looking and checking your own work; keeping spoken instructions in mind                                |
-| Sam    | "When the classroom gets loud, my body feels too much and I can't calm down."       | Feelings thermometer, Breathe, How do they feel? | How big a feeling is and what helps; a slow breath to follow; naming feelings                                  |
-| Mia    | "My friends don't always understand what I want to say."                            | Ask Teddy, I need help, More, more, more!        | Building requests on a picture board (like an AAC device); asking for help instead of getting upset            |
-| Leo    | "I don't know how to join in at playtime, so I often play on my own."               | What could I say?, My turn, your turn, Catch!    | Words for joining in, waiting, saying sorry; taking turns with a grown-up and looking at the same thing        |
-| Ava    | "Numbers get muddled in my head when we do maths."                                  | Ten-frame, Number track, Count for Teddy         | Seeing amounts on a ten-frame and making 10; counting on along a number track; counting objects                |
-| Noah   | "The teacher says lots of words I don't know, and then I don't know what to do."    | Story time, Tell the story, Hide the toy         | Talking about a shared picture book; retelling a story with who/where/problem/ending cards; position words     |
-| Zara   | "Letters and sounds are tricky for me when we learn to read."                       | Sound match, Sound boxes, Word builder           | First sounds with letters; every sound in a word (Elkonin boxes); building words                               |
-| Ben    | "My body doesn't do what I plan. Catching, balancing and zipping my coat are hard." | Plan it, do it, Watch and do, Pack my bag        | Real movements with Goal, Plan, Do, Check; watching a routine step by step, then doing it; a picture checklist |
+| Friend | At school…                                                                          | Games                                                                            | What the games practise                                                                                                                             |
+| ------ | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lily   | "I keep looking around. I can't keep my mind on the work the teacher gives me."     | Star hunt, Spot the difference, Teddy says, Remember the pattern, Memory pairs   | Careful looking and checking your own work; comparing place by place; keeping instructions and places in mind                                       |
+| Sam    | "When the classroom gets loud, my body feels too much and I can't calm down."       | Feelings thermometer, Breathe, How do they feel?, My calm choice                 | How big a feeling is and what helps; a slow breath to follow; naming feelings; choosing what helps me calm                                          |
+| Mia    | "My friends don't always understand what I want to say."                            | Ask Teddy, I need help, More, more, more!, Food shopping, Shopping               | Building requests on a picture board (like an AAC device); asking for help instead of getting upset; everyday words                                 |
+| Leo    | "I don't know how to join in at playtime, so I often play on my own."               | What could I say?, My turn, your turn, Catch!, How do they feel?, Catch the clue | Words for joining in, waiting, saying sorry; taking turns; looking at the same thing; noticing feelings and differences                             |
+| Ava    | "Numbers get muddled in my head when we do maths."                                  | Ten-frame, Number track, Count for Teddy, Bead patterns, Count to 10             | Seeing amounts on a ten-frame and making 10; counting on along a number track; counting objects; patterns                                           |
+| Noah   | "The teacher says lots of words I don't know, and then I don't know what to do."    | Story time, Tell the story, Hide the toy, I spy, Toy shop                        | Talking about a shared picture book; retelling a story; position words; describing words; naming things                                             |
+| Zara   | "Letters and sounds are tricky for me when we learn to read."                       | Sound match, Sound boxes, Letter shop, Word builder                              | First sounds with letters (a sound hunt); every sound in a word (Elkonin boxes); letters; building words                                            |
+| Ben    | "My body doesn't do what I plan. Catching, balancing and zipping my coat are hard." | Plan it, do it, Watch and do, Pack my bag, What comes next                       | Real movements with Goal, Plan, Do, Check, shown by Teddy first; watching a routine step by step, then doing it; a picture checklist; routine order |
 
 The friends' aids (wheelchair, tablet, ear defenders, glasses, hearing aids, walker, cane, spinner)
 are part of who they are. They are not linked to the problems: a child with glasses is not shown as
@@ -41,6 +41,15 @@ the evidence does not support them ([Griffiths et al., 2016](https://pubmed.ncbi
   raters did not know who had trained ([Cortese et al., 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4382075);
   [2023 update](https://link.springer.com/10.1038/s41380-023-02000-7)). This is why the games' notes
   ask grown-ups to use the same checking routine on real class work.
+- **Spot the difference** compares two pictures of Teddy's shelves, place by place, to find what has
+  gone or changed (2, then 3, then 4 differences). The useful part for class is the checking routine
+  ("left, then right; same? next place"), not the game itself
+  ([Cortese et al., 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4382075)).
+- **Remember the pattern** shows stars in a grid; the child looks as long as they like, hides them,
+  then puts them back. Naming the places ("top corner, middle") is the strategy taught. Working
+  memory games improve the trained task, with little or no transfer to attention or school work
+  ([Melby-Lervåg & Hulme, 2013](https://doi.org/10.1037/a0028228)), so it is short practice, not a
+  treatment.
 - **Teddy says** practises following spoken instructions of 1–3 steps by doing them with objects.
   Children recall instructions better when they act them out or see them demonstrated
   ([Waterman et al., 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5529483)). A classroom working
@@ -51,7 +60,8 @@ the evidence does not support them ([Griffiths et al., 2016](https://pubmed.ncbi
 ## Movement and coordination (Ben)
 
 - **Plan it, do it** guides a real movement away from the screen: throw a beanbag into a box,
-  stand on one foot, jump over a rope, catch a soft ball, or zip up a coat. It follows the
+  stand on one foot, jump over a rope, catch a soft ball, or zip up a coat. Teddy shows each step as
+  it goes into the plan and while the child does it. It follows the
   Goal–Plan–Do–Check strategy of CO-OP: the child builds the plan from step cards in order, then gets
   up and does each step for real, saying it as they go, then checks. If it was tricky, they change
   the plan (stand closer, hold a chair) and try again. For children with developmental coordination
@@ -76,8 +86,9 @@ the evidence does not support them ([Griffiths et al., 2016](https://pubmed.ncbi
   setting the table) one step at a time, then the child does it for real and moves each card to the
   Done row in Teddy's order. Video modelling is an evidence-based practice for autistic children
   (NCAEP, 2020; [Hume et al., 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8510990/)).
-  **Limits:** this game models with still pictures, not video, and the app cannot see the child do the
-  routine. A short video of the real routine, filmed at home, may work better.
+  Teddy acts out each step (reaching for the tap, rubbing soapy paws, brushing, putting on a coat,
+  laying the table), and "Watch again" replays it. **Limits:** this is a simple animation, not video of
+  a real person, and the app cannot see the child do the routine. A short video of the real routine, filmed at home, may work better.
 
 ## Calm and feelings (Sam, Leo)
 

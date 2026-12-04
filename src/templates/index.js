@@ -26,6 +26,8 @@ import retell from './retell.js';
 import soundbox from './soundbox.js';
 import thermo from './thermo.js';
 import turns from './turns.js';
+import spot from './spotdiff.js';
+import grid from './memgrid.js';
 
 export const TEMPLATES = {
   find,
@@ -48,6 +50,8 @@ export const TEMPLATES = {
   pack,
   social,
   move,
+  spot,
+  grid,
   help,
   story,
   model,

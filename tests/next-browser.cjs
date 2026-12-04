@@ -215,7 +215,9 @@ function state(child = {}, goals = null) {
     assert.deepEqual(await page.locator('.offer-steps li').allInnerTexts(), [
       'What could I say?',
       'My turn, your turn',
-      'Catch!'
+      'Catch!',
+      'How do they feel?',
+      'Catch the clue'
     ]);
     // The ball flies to the friend who was tapped and stays in their hands.
     await page.waitForTimeout(100);
@@ -228,7 +230,10 @@ function state(child = {}, goals = null) {
     assert.match(await page.locator('.buddy').innerText(), /Leo/);
     await playThrough(page);
     const s = await saved(page);
-    assert.deepEqual([...new Set(s.trials.map(t => t.g))], ['social-words', 'take-turns', 'catch-names']);
+    assert.deepEqual(
+      [...new Set(s.trials.map(t => t.g))],
+      ['social-words', 'take-turns', 'catch-names', 'feelings', 'catch-clues']
+    );
     assert.equal(s.sessions[0].k, 'leo');
     assert.deepEqual(errors, []);
     await context.close();
@@ -239,7 +244,7 @@ function state(child = {}, goals = null) {
     const { context, page, errors } = await open('#/', { seed: state({ rewards: ['bubbles', 'music'] }) });
     await page.click('[data-act="games"]');
     await page.waitForSelector('.games');
-    assert.equal(await page.locator('.game-card').count(), 35);
+    assert.equal(await page.locator('.game-card').count(), 37);
     await axeCheck(page, 'games');
     const body = await page.locator('body').innerText();
     for (const name of RETIRED) assert(!body.includes(name), name);
@@ -404,7 +409,154 @@ function state(child = {}, goals = null) {
     await page.click('[data-act="withKid"]');
     await page.waitForSelector('.play.task[data-template="sounds"]');
     assert.equal(await page.locator('.choose-reward').count(), 0);
-    assert.equal(await page.locator('.schedule .sched').count(), 4, 'three games, then the treat');
+    assert.equal(await page.locator('.schedule .sched').count(), 5, 'four games, then the treat');
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
+  // 3a2. Treats take turns: after a session that ended with bubbles, the next one ends with music.
+  {
+    const seed = state({ rewards: ['bubbles', 'music', 'garden'] });
+    seed.sessions = [{ t: Date.now() - 1000, n: 3, r: 'bubbles' }];
+    const { context, page, errors } = await open('#/', { seed });
+    await page.click('[data-act="kid"][data-arg="lily"]');
+    await page.click('[data-act="withKid"]');
+    await page.waitForSelector('.play.task');
+    assert.equal(await page.locator('.reward-step[aria-label="Then: Music circle"]').count(), 1);
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
+  // 3a3. The flower garden treat: seeds first, then water twice; drag or tap, select then place.
+  {
+    const { context, page, errors } = await open('#/', {
+      seed: state({ rewards: ['garden'], activities: 1 }, ['count-5'])
+    });
+    await page.click('[data-act="play"]');
+    for (let i = 0; i < 200 && !(await page.locator('.reward-screen').count()); i++) {
+      const glow = page.locator('.stage .help-glow');
+      if (await glow.count()) await tap(glow.first(), { force: true });
+      else await tap(page.locator('[data-act="help"]:not([disabled])').first());
+      await page.waitForTimeout(80);
+    }
+    await page.waitForSelector('.garden');
+    await page.click('.garden-pot[data-arg="0"]');
+    assert.match(await page.locator('.garden-status').innerText(), /seeds first/);
+    await dragTo(page, '.garden-tool[data-arg="seeds"]', '.garden-pot[data-arg="0"]');
+    assert.equal(await page.locator('.garden-pot[data-arg="0"]').getAttribute('aria-label'), 'Pot 1: a seed');
+    await page.click('.garden-tool[data-arg="seeds"]');
+    for (const i of [1, 2, 3, 4]) await page.click(`.garden-pot[data-arg="${i}"]`);
+    await page.click('.garden-pot[data-arg="0"]');
+    assert.match(await page.locator('.garden-status').innerText(), /needs water/);
+    await page.click('.garden-tool[data-arg="water"]');
+    for (const round of [1, 2])
+      for (const i of [0, 1, 2, 3, 4]) await page.click(`.garden-pot[data-arg="${i}"]`);
+    await page.waitForSelector('.garden.bloomed');
+    assert.equal(await page.locator('.garden-pot .bloom').count(), 5);
+    await page.click('[data-act="allDone"]');
+    await page.waitForSelector('.end');
+    assert.equal((await saved(page)).sessions.at(-1).r, 'garden');
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
+  // 3a3b. The music circle: with sounds off it says so; "Copy the song" plays a tune friend by friend,
+  // and playing it back in the same order is celebrated and grows the song.
+  {
+    const { context, page, errors } = await open('#/', {
+      seed: state({ rewards: ['music'], activities: 1 }, ['count-5'])
+    });
+    await page.click('[data-act="play"]');
+    for (let i = 0; i < 200 && !(await page.locator('.reward-screen').count()); i++) {
+      const glow = page.locator('.stage .help-glow');
+      if (await glow.count()) await tap(glow.first(), { force: true });
+      else await tap(page.locator('[data-act="help"]:not([disabled])').first());
+      await page.waitForTimeout(80);
+    }
+    await page.waitForSelector('.music');
+    assert.equal(await page.locator('.music-off').count(), 1, 'sounds off is explained');
+    await page.evaluate(() => {
+      window.leads = [];
+      new MutationObserver(list =>
+        list.forEach(m => {
+          const was = (m.oldValue || '').split(' ').includes('lead');
+          if (!was && m.target.classList.contains('lead')) window.leads.push(m.target.dataset.arg);
+        })
+      ).observe(document.querySelector('.music-ring'), {
+        subtree: true,
+        attributeFilter: ['class'],
+        attributeOldValue: true
+      });
+    });
+    await page.click('[data-act="musicMode"][data-arg="song"]');
+    await page.waitForSelector('.song-status:has-text("Your turn")', { timeout: 10000 });
+    const leads = await page.evaluate(() => window.leads);
+    assert.equal(leads.length, 2, 'the first song has 2 notes');
+    for (const k of leads) await page.click(`.ring-kid[data-arg="${k}"]`);
+    await page.waitForSelector('.song-status:has-text("You copied the song")');
+    await page.waitForSelector('.song-status:has-text("3 notes")', { timeout: 12000 });
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
+  // 3a4. Spot the difference: a place that is the same says so; the changed places are circled.
+  {
+    const { context, page, errors } = await open('#/try/spot-diff', { seed: state() });
+    await page.waitForSelector('.spotdiff');
+    const labels = side =>
+      page.locator(`.spot-${side} .spot-place`).evaluateAll(b => b.map(x => x.getAttribute('aria-label')));
+    const left = await labels('left'),
+      right = await labels('right');
+    const diff = right.map((l, i) => (l !== left[i] ? i : -1)).filter(i => i >= 0);
+    const same = right.findIndex((l, i) => l === left[i]);
+    assert.equal(diff.length, 2);
+    await page.click(`.spot-right .spot-place[data-arg="${same}"]`);
+    assert.match(await page.locator('.say-caption').innerText(), /look the same/);
+    await page.click(`.spot-left .spot-place[data-arg="${diff[0]}"]`);
+    assert.equal(await page.locator('.spot-place.circled').count(), 2, 'circled in both pictures');
+    await page.click(`.spot-right .spot-place[data-arg="${diff[1]}"]`);
+    await page.waitForSelector('.spot-count:has-text("0 of 3 found")', { timeout: 8000 });
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
+  // 3a5. Remember the pattern: the child hides the stars when ready; a wrong place is shown, then retried.
+  {
+    const { context, page, errors } = await open('#/try/star-grid', { seed: state() });
+    await page.waitForSelector('.memgrid');
+    const stars = await page.locator('.grid-cell.on').evaluateAll(b => b.map(x => x.dataset.arg));
+    assert.equal(stars.length, 3);
+    const empty = await page.locator('.grid-cell:not(.on)').first().getAttribute('data-arg');
+    await page.click('[data-act="hide"]');
+    assert.equal(await page.locator('.grid-cell.on').count(), 0, 'the stars are hidden');
+    await page.click(`.grid-cell[data-arg="${empty}"]`);
+    for (const c of stars.slice(1)) await page.click(`.grid-cell[data-arg="${c}"]`);
+    await page.waitForSelector('.grid-cell.wrong');
+    await page.click('[data-act="lookAgain"]');
+    await page.waitForSelector('[data-act="hide"]');
+    assert.equal(await page.locator('.grid-cell.on').count(), 3, 'the stars are shown again');
+    await page.click('[data-act="hide"]');
+    for (const c of stars) await page.click(`.grid-cell[data-arg="${c}"]`);
+    await page.waitForSelector('.memgrid .grid-count:has-text("4 stars")', { timeout: 8000 });
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
+  // 3a6. Teddy acts out the steps: Watch and do and Plan it, do it show Teddy moving, not standing.
+  {
+    const { context, page, errors } = await open('#/try/watch-do', { seed: state() });
+    await page.waitForSelector('.model .actor .t-arm');
+    const before = await page.locator('.actor-wrap').getAttribute('data-step');
+    await page.click('[data-act="replay"]');
+    assert.notEqual(
+      await page.locator('.actor-wrap').getAttribute('data-step'),
+      before,
+      'watch again restarts'
+    );
+    await page.click('[data-act="next"]');
+    await page.waitForSelector('.actor-wrap[data-step^="1-"]');
+    await page.goto('https://spot-match.test/#/try/move-plan');
+    await page.waitForSelector('.move .actor');
     assert.deepEqual(errors, []);
     await context.close();
   }
@@ -725,7 +877,7 @@ function state(child = {}, goals = null) {
     await context.close();
   }
   {
-    // Sound match: a wrong picture says its own first letter; the right one is dragged to the letter.
+    // Sound match (a sound hunt): a wrong picture says its own first letter; the right ones go in the sack.
     const { context, page, errors } = await open('#/try/first-sounds', { seed: state() });
     await page.waitForSelector('.sounds');
     const letter = (await page.locator('.sound-letter').innerText()).trim();
@@ -738,6 +890,7 @@ function state(child = {}, goals = null) {
     assert.match(await caption(page), new RegExp(`${wrong} starts with ${wrong[0]}`, 'i'));
     await dragTo(page, `.sound-choice[aria-label="${right}"]`, '.sound-home');
     await page.waitForSelector('.sound-pic.new');
+    assert.equal(await page.locator('.sound-pic.empty').count(), 1, 'one more to find');
     assert.deepEqual(errors, []);
     await context.close();
   }

@@ -48,7 +48,7 @@ export const GOALS = [
     area: 'words',
     template: 'find',
     title: 'Knows foods',
-    activity: 'Shopping',
+    activity: 'Food shopping',
     why: 'Understands the names of everyday foods.',
     how: 'Name the food during snack time too. Offer real foods to touch and taste when it is safe.',
     away: 'Unpack the shopping together and name each food.',
@@ -281,7 +281,7 @@ GOALS.push(
     area: 'numbers',
     template: 'count',
     title: 'Counts things to 10',
-    activity: 'Count for Teddy',
+    activity: 'Count to 10',
     why: 'Counts larger groups accurately, up to 10.',
     how: 'Move each thing as you count it, so nothing is counted twice.',
     away: 'Count stairs, buttons or grapes together.',
@@ -373,7 +373,7 @@ GOALS.push(
     template: 'catch',
     variant: 'clue',
     title: 'Knows how friends are different',
-    activity: 'Catch!',
+    activity: 'Catch the clue',
     why: 'Finds a friend from a clue about them (“who uses a walker”): listening and learning about difference.',
     how: 'Talk about what each thing helps with: the cane helps Ben find the way, the tablet helps Mia talk.',
     away: 'Notice glasses, wheelchairs and hearing aids out and about, and talk about how they help.',
@@ -384,6 +384,34 @@ GOALS.push(
 );
 
 GOALS.push(
+  g({
+    id: 'spot-diff',
+    area: 'focus',
+    template: 'spot',
+    title: 'Compares carefully, place by place',
+    activity: 'Spot the difference',
+    why: 'Finds what has gone or changed between two pictures of Teddy’s shelves, checking one place at a time (careful looking and comparing). Later rounds have more differences.',
+    how: 'Teach the strategy out loud: “Left, then right. Same? Next place.” Point along each shelf together. Praise careful checking, not speed. There is no timer.',
+    away: 'Copy a short line of letters or a drawing, then check it place by place against the original.',
+    evidence:
+      'Spot-the-difference practises careful visual comparison. Attention games on their own mostly improve the game itself, not attention in class (Cortese et al., 2015); the useful part to carry into class is the checking routine, as in self-monitoring, which improves on-task behaviour for many children with attention difficulties (Bruhn et al., 2020 review).',
+    targets: ['2', '3', '4'],
+    trials: 3
+  }),
+  g({
+    id: 'star-grid',
+    area: 'focus',
+    template: 'grid',
+    title: 'Holds a picture in mind',
+    activity: 'Remember the pattern',
+    why: 'Looks at where the stars are for as long as needed, hides them, then puts them back (visual memory, and using a strategy such as naming the places). Later rounds have more stars and a bigger grid.',
+    how: 'Before hiding, help the child say where the stars are (“top corner, middle, bottom”): naming helps remembering. The child chooses when to hide; there is no timer.',
+    away: 'Hide 3 toys under cups and ask where each one is; or copy a short pattern of blocks from memory.',
+    evidence:
+      'Memory games like this improve the game itself; reviews find little or no transfer to attention or school work (Melby-Lervåg & Hulme, 2013; Cortese et al., 2015). Use it as a short, enjoyable practice of a strategy (naming where things are), not as a treatment.',
+    targets: ['3', '4', '5'],
+    trials: 3
+  }),
   g({
     id: 'star-hunt',
     area: 'focus',
@@ -465,7 +493,7 @@ GOALS.push(
     evidence:
       'For children with coordination difficulties (DCD), practising the real task with a goal–plan–do–check strategy (CO-OP) and other task-oriented approaches are recommended over general exercises (international DCD recommendations; Blank et al., 2019). The real practice happens away from the screen; the game only guides it.',
     targets: ['throw', 'balance', 'jump', 'catch', 'coat'],
-    trials: 1
+    trials: 2
   }),
   g({
     id: 'ask-help',
@@ -506,7 +534,7 @@ GOALS.push(
     evidence:
       'Video modelling (watching someone do a skill, then doing it) is an evidence-based practice for autistic children (NCAEP review, Hume et al., 2021). This game models with pictures, step by step, rather than with video; a short video of the real routine can be even better.',
     targets: ['wash', 'teeth', 'out', 'table'],
-    trials: 1
+    trials: 2
   }),
   g({
     id: 'ten-frame',

@@ -5,10 +5,10 @@
 // it work? If it was tricky they change the plan (stand closer, hold a chair) and try again.
 // The app cannot see the movement: "I did it" is the child's own check, never a measurement.
 import { html, raw } from '../core/html.js';
-import { picture } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
 import { rng } from '../core/util.js';
-import { teddy, ICONS } from '../art/scenes.js';
+import { ICONS } from '../art/scenes.js';
+import { arm, legs, paw, pic, stage, OUT_LINE } from '../art/actor.js';
 
 export const MOVES = {
   throw: {
@@ -84,6 +84,81 @@ export const MOVES = {
   }
 };
 
+// Teddy shows each step of the move. Scene units: Teddy stands at 0-140, the floor is at y 196.
+const look = (x, y) =>
+  `<path class="t-look" d="M82 54L${x} ${y}" stroke="#7aa6c9" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round" fill="none"/>`;
+const fly = (id, [x0, y0], [x, y], size, lift = 40) =>
+  `<g class="t-fly" style="--dx:${Math.round(x0 - x)}px;--dy:${Math.round(y0 - y)}px;--lift:${-lift}px">${pic(id, x - size / 2, y - size / 2, size)}</g>`;
+const ROPE = `<path d="M110 193q5 -5 10 0t10 0t10 0" fill="none" stroke="#d9534f" stroke-width="5" stroke-linecap="round"/>`;
+const COAT = '#3f8f5f';
+const coat = (open, zip) =>
+  open
+    ? `<path d="M38 98Q54 92 62 92L60 158H32Z" fill="${COAT}" stroke="${OUT_LINE}" stroke-width="2.5"/><path d="M102 98Q86 92 78 92L80 158H108Z" fill="${COAT}" stroke="${OUT_LINE}" stroke-width="2.5"/>`
+    : `<path d="M38 98Q70 86 102 98L108 158H32Z" fill="${COAT}" stroke="${OUT_LINE}" stroke-width="2.5"/><path class="${zip ? 't-zip' : ''}" d="M70 156V92" stroke="#d9e3e8" stroke-width="3" stroke-dasharray="3 2"/>`;
+
+export const SHOW = {
+  throw: [
+    () => ({ arms: arm('l') + arm('r', 0, { hold: 'beanbag', size: 30 }), back: look(196, 168) }),
+    () => ({ arms: arm('l') + arm('r', -160, { hold: 'beanbag', size: 30 }) }),
+    () => ({
+      arms: arm('l') + arm('r', -78, { from: -160 }),
+      back: fly('beanbag', paw('r', -160), [196, 170], 26, 60)
+    })
+  ],
+  balance: [
+    () => ({
+      arms: arm('l') + arm('r'),
+      back: `<circle cx="214" cy="40" r="9" fill="#ffc93c"/>` + look(206, 42)
+    }),
+    () => ({ arms: arm('l', -80) + arm('r', -80) }),
+    () => ({
+      arms: arm('l', -80) + arm('r', -80),
+      legs: legs({ lift: 32 }),
+      front: [1, 2, 3, 4, 5]
+        .map(
+          n =>
+            `<text class="t-count" style="--i:${n}" x="${140 + n * 16}" y="40" font-size="18" font-weight="800" fill="#3f8f5f">${n}</text>`
+        )
+        .join('')
+    })
+  ],
+  jump: [
+    () => ({ arms: arm('l') + arm('r'), legs: legs({ close: 4 }), back: ROPE }),
+    () => ({ arms: arm('l', -35) + arm('r', -35), legs: legs({ close: 4 }), back: ROPE, cls: 'crouch' }),
+    () => ({ arms: arm('l', -125) + arm('r', -125), legs: legs({ close: 4 }), back: ROPE, cls: 'jump' }),
+    () => ({ arms: arm('l', -35) + arm('r', -35), legs: legs({ close: 4 }), back: ROPE, cls: 'landed' })
+  ],
+  catch: [
+    () => ({ arms: arm('l', 45) + arm('r', 45) }),
+    () => ({
+      arms: arm('l', 45) + arm('r', 45),
+      back: look(206, 64),
+      front: fly('ball', [224, 40], [70, 112], 30, 30)
+    }),
+    () => ({ arms: arm('l', 59) + arm('r', 59), holding: pic('ball', 54, 104, 32) })
+  ],
+  coat: [
+    () => ({ arms: arm('l', 0, { sleeve: COAT }) + arm('r', 0, { sleeve: COAT }), wear: coat(true) }),
+    () => ({ arms: arm('l', 59, { sleeve: COAT }) + arm('r', 59, { sleeve: COAT }), wear: coat(false) }),
+    () => ({
+      arms: arm('l', 59, { sleeve: COAT }) + arm('r', 125, { sleeve: COAT, from: 59 }),
+      wear: coat(false, true)
+    })
+  ]
+};
+
+/** Teddy showing step `i` of a move (the step being planned or done now). */
+export function moveActor(target, i) {
+  const steps = SHOW[target] || SHOW.throw;
+  // Before the plan has a step, Teddy just stands ready (holding the beanbag for the throw).
+  const spec =
+    i < 0
+      ? { arms: arm('l') + arm('r', 0, target === 'throw' ? { hold: 'beanbag', size: 30 } : {}) }
+      : steps[Math.min(steps.length - 1, i)]();
+  const props = target === 'throw' ? pic('box', 168, 148, 56) : '';
+  return stage({ ...spec, back: props + (spec.back || ''), cls: spec.cls || '' });
+}
+
 export default {
   id: 'move',
   icon: ICONS.move,
@@ -107,12 +182,10 @@ export default {
   },
   say(t) {
     if (t.phase === 'plan')
-      return t.plan.length
-        ? 'What comes next in the plan?'
-        : `Goal: ${t.m.goal} Let’s make a plan. What do we do first?`;
-    if (t.phase === 'do') return `Now do it for real! ${stepList(t)[t.doing]}. Tap “Done” when you have.`;
-    if (t.phase === 'check') return 'Check: did it work?';
-    return 'What could make it easier? Choose one thing to change in the plan.';
+      return t.plan.length ? 'What comes next in the plan?' : `${t.m.goal} What do we do first?`;
+    if (t.phase === 'do') return `Your turn: ${stepList(t)[t.doing]}.`;
+    if (t.phase === 'check') return 'Did it work?';
+    return 'What could make it easier?';
   },
   model(t) {
     if (t.phase === 'plan') return `First: ${t.m.steps[t.plan.length]?.[1] || ''}.`;
@@ -131,9 +204,8 @@ export default {
     const steps = stepList(t, true);
     return html`<div class="move">
       <div class="move-goal">
-        <span class="move-teddy">${raw(teddy())}</span>
-        <span class="move-props"
-          >${t.m.props.map(id => html`<span class="move-prop">${picture(id)}</span>`)}</span
+        <span class="move-teddy actor-wrap" data-step="${t.phase}-${shownStep(t)}-${t.tries}"
+          >${raw(moveActor(t.target, shownStep(t)))}</span
         >
         <p><b>Goal:</b> ${t.m.goal}</p>
       </div>
@@ -230,7 +302,7 @@ export default {
       if (t.plan.length === t.m.steps.length) {
         t.phase = 'do';
         t.doing = 0;
-        st.sayNow = `That’s the plan! Now do it for real. Step 1: ${stepList(t)[0]}.`;
+        st.sayNow = `Your turn: ${stepList(t)[0]}.`;
       }
       return 'step';
     },
@@ -239,12 +311,12 @@ export default {
       const list = stepList(t);
       t.doing++;
       if (t.doing < list.length) {
-        st.sayNow = `Step ${t.doing + 1}: ${list[t.doing]}.`;
+        st.sayNow = `${list[t.doing]}.`;
         return 'step';
       }
       t.phase = 'check';
       t.tries++;
-      st.sayNow = 'Check: did it work?';
+      st.sayNow = 'Did it work?';
       return 'step';
     },
     worked(t) {
@@ -260,7 +332,7 @@ export default {
         return 'right';
       }
       t.phase = 'tip';
-      st.sayNow = 'That’s OK. What could make it easier? Choose one thing to change.';
+      st.sayNow = 'That’s OK. What could make it easier?';
       return 'step';
     },
     tip(t, st, arg) {
@@ -270,7 +342,7 @@ export default {
       t.tips.push(tip[1]);
       t.phase = 'do';
       t.doing = 0;
-      st.sayNow = `New plan: ${tip[1]}. Then try again, step by step.`;
+      st.sayNow = `New plan: ${tip[1]}.`;
       return 'step';
     }
   },
@@ -283,6 +355,13 @@ export default {
       ? 'You made a plan, tried it and checked it. That is how moves get easier.'
       : `Goal, plan, do, check: you did it! ${t.m.name}!`
 };
+
+/** The step Teddy shows: the last one put in the plan, the one being done, or the whole move done. */
+function shownStep(t) {
+  if (t.phase === 'plan') return t.plan.length - 1;
+  if (t.phase === 'do') return Math.max(0, t.doing - t.tips.length);
+  return t.m.steps.length - 1;
+}
 
 /** The plan as it is now: the chosen changes first, then the steps. [icon, words, isTip] */
 function stepList(t, full = false) {

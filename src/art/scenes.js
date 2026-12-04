@@ -3,16 +3,18 @@ const OUT = '#2e3a3f';
 
 /** Teddy the shop bear, standing on the ground line (y 196) of a 140 × 200 box. */
 // mood: 'happy' (default smile), 'ok' (a straight mouth) or 'upset' (a frown with worried brows).
-export function teddy({ holding = '', mood = 'happy' } = {}) {
+// arms: replaces Teddy's two hanging arms (used by Watch and do, where Teddy's arms move).
+export const TEDDY_FUR = '#c98f5e';
+export function teddy({ holding = '', mood = 'happy', arms, legs, behind = '', wear = '' } = {}) {
   const fur = '#c98f5e',
     light = '#efd2b0';
-  return `<svg viewBox="0 0 140 200" class="teddy" aria-hidden="true"><ellipse cx="70" cy="196" rx="44" ry="5" fill="${OUT}" opacity=".12"/><circle cx="40" cy="30" r="15" fill="${fur}" stroke="${OUT}" stroke-width="2.5"/><circle cx="100" cy="30" r="15" fill="${fur}" stroke="${OUT}" stroke-width="2.5"/><circle cx="40" cy="30" r="7" fill="${light}"/><circle cx="100" cy="30" r="7" fill="${light}"/><rect x="48" y="150" width="18" height="40" rx="8" fill="${fur}" stroke="${OUT}" stroke-width="2.5"/><rect x="74" y="150" width="18" height="40" rx="8" fill="${fur}" stroke="${OUT}" stroke-width="2.5"/><path d="M40 98Q70 84 100 98L104 156H36Z" fill="#5fa8d3" stroke="${OUT}" stroke-width="2.5"/><path d="M54 104H86V130H54Z" fill="#fff4d8" stroke="${OUT}" stroke-width="2"/><circle cx="70" cy="58" r="34" fill="${fur}" stroke="${OUT}" stroke-width="2.5"/><ellipse cx="70" cy="70" rx="17" ry="13" fill="${light}"/><circle cx="58" cy="54" r="4" fill="${OUT}"/><circle cx="82" cy="54" r="4" fill="${OUT}"/><path d="M64 64Q70 60 76 64L70 70Z" fill="${OUT}"/>${
+  return `<svg viewBox="0 0 140 200" class="teddy" aria-hidden="true"><ellipse cx="70" cy="196" rx="44" ry="5" fill="${OUT}" opacity=".12"/>${behind}<circle cx="40" cy="30" r="15" fill="${fur}" stroke="${OUT}" stroke-width="2.5"/><circle cx="100" cy="30" r="15" fill="${fur}" stroke="${OUT}" stroke-width="2.5"/><circle cx="40" cy="30" r="7" fill="${light}"/><circle cx="100" cy="30" r="7" fill="${light}"/>${legs ?? `<rect x="48" y="150" width="18" height="40" rx="8" fill="${fur}" stroke="${OUT}" stroke-width="2.5"/><rect x="74" y="150" width="18" height="40" rx="8" fill="${fur}" stroke="${OUT}" stroke-width="2.5"/>`}<path d="M40 98Q70 84 100 98L104 156H36Z" fill="#5fa8d3" stroke="${OUT}" stroke-width="2.5"/><path d="M54 104H86V130H54Z" fill="#fff4d8" stroke="${OUT}" stroke-width="2"/><circle cx="70" cy="58" r="34" fill="${fur}" stroke="${OUT}" stroke-width="2.5"/><ellipse cx="70" cy="70" rx="17" ry="13" fill="${light}"/><circle cx="58" cy="54" r="4" fill="${OUT}"/><circle cx="82" cy="54" r="4" fill="${OUT}"/><path d="M64 64Q70 60 76 64L70 70Z" fill="${OUT}"/>${
     mood === 'upset'
       ? `<path d="M62 78Q70 72 78 78" fill="none" stroke="${OUT}" stroke-width="2.5" stroke-linecap="round"/><path d="M50 47L61 43M90 47L79 43" stroke="${OUT}" stroke-width="2.5" stroke-linecap="round"/>`
       : mood === 'ok'
         ? `<path d="M63 76H77" stroke="${OUT}" stroke-width="2.5" stroke-linecap="round"/>`
         : `<path d="M62 74Q70 80 78 74" fill="none" stroke="${OUT}" stroke-width="2.5" stroke-linecap="round"/>`
-  }<path d="M40 104Q24 122 34 138M100 104Q116 122 106 138" fill="none" stroke="${fur}" stroke-width="13" stroke-linecap="round"/>${holding}</svg>`;
+  }${wear}${arms ?? `<path d="M40 104Q24 122 34 138M100 104Q116 122 106 138" fill="none" stroke="${fur}" stroke-width="13" stroke-linecap="round"/>`}${holding}</svg>`;
 }
 
 /** A woven basket; items collected appear above its rim. */
@@ -96,6 +98,15 @@ export const ICONS = {
   ),
   catch: icon(
     '<path d="M10 50Q32 2 54 30" fill="none" stroke="#2e3a3f" stroke-width="2.5" stroke-dasharray="4 4"/><circle cx="50" cy="40" r="10" fill="#fff" stroke="#2e3a3f" stroke-width="3"/><path d="M50 30A10 10 0 0 1 59 36L50 40Z" fill="#e2675b"/><path d="M41 36A10 10 0 0 1 50 30V40Z" fill="#4f9fd9"/><path d="M50 50A10 10 0 0 1 41 44L50 40Z" fill="#ffd76a"/>'
+  ),
+  garden: icon(
+    '<path d="M32 50V24" stroke="#4f9a5a" stroke-width="4"/><path d="M32 40Q22 34 20 38Q24 44 32 42" fill="#6dbb6d"/><circle cx="32" cy="18" r="10" fill="#ef8fb0" stroke="#2e3a3f" stroke-width="2.5"/><circle cx="32" cy="18" r="4" fill="#f2c53d"/><path d="M18 46H46L42 60H22Z" fill="#d9774a" stroke="#2e3a3f" stroke-width="3" stroke-linejoin="round"/>'
+  ),
+  spot: icon(
+    '<rect x="4" y="12" width="26" height="36" rx="4" fill="#f6eedd" stroke="#2e3a3f" stroke-width="3"/><rect x="34" y="12" width="26" height="36" rx="4" fill="#f6eedd" stroke="#2e3a3f" stroke-width="3"/><circle cx="17" cy="26" r="6" fill="#e2675b"/><circle cx="47" cy="26" r="9" fill="none" stroke="#e2675b" stroke-width="3" stroke-dasharray="4 3"/><rect x="11" y="36" width="12" height="8" rx="2" fill="#4f9fd9"/><rect x="41" y="36" width="12" height="8" rx="2" fill="#4f9fd9"/>'
+  ),
+  grid: icon(
+    '<rect x="8" y="8" width="48" height="48" rx="6" fill="#fff" stroke="#2e3a3f" stroke-width="3"/><path d="M24 8V56M40 8V56M8 24H56M8 40H56" stroke="#2e3a3f" stroke-width="2.5"/><path d="M16 11L18 15L22 15.5L19 18L20 22L16 20L12 22L13 18L10 15.5L14 15Z" fill="#f2c53d" stroke="#b98d12" stroke-width="1.2"/><path d="M48 27L50 31L54 31.5L51 34L52 38L48 36L44 38L45 34L42 31.5L46 31Z" fill="#f2c53d" stroke="#b98d12" stroke-width="1.2"/><path d="M32 43L34 47L38 47.5L35 50L36 54L32 52L28 54L29 50L26 47.5L30 47Z" fill="#f2c53d" stroke="#b98d12" stroke-width="1.2"/>'
   ),
   hunt: icon(
     '<path d="M24 8L28.7 18.5L40 19.6L31.5 27.2L34 38.4L24 32.6L14 38.4L16.5 27.2L8 19.6L19.3 18.5Z" fill="#f2c53d" stroke="#2e3a3f" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="40" r="12" fill="none" stroke="#2e3a3f" stroke-width="4"/><path d="M49 49L58 58" stroke="#2e3a3f" stroke-width="6" stroke-linecap="round"/>'

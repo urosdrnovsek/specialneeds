@@ -33,6 +33,12 @@ export function picture(id, { photo = false, cls = '' } = {}) {
   />`;
 }
 
+/** The address of a word's picture (for drawing it inside a scene). */
+export function pictureUrl(id) {
+  const o = index().get(id);
+  return o ? `${o.image}?v=${o.revision || 1}` : '';
+}
+
 export function categoryIds(categoryId) {
   const c = data().categories.find(x => x.id === categoryId);
   return c ? [...new Set(c.entries.map(e => e.objectId))] : [];

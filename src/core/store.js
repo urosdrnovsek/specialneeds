@@ -12,12 +12,13 @@ export function defaultChild() {
     age: '',
     access: 'touch', // touch | switch | dwell | adult
     voice: true, // speak instructions and words
+    talk: 'short', // short: the voice says only the instructions (and short words); all: everything
     sounds: true,
     rate: 0.85,
     voiceName: '', // '' = the calmest natural woman's voice on this device
     calm: false, // fewer items, plainer screens
     help: 'least', // least: help after a try | errorless: show first, then fade
-    rewards: ['bubbles', 'music'],
+    rewards: ['bubbles', 'music', 'garden'],
     activities: 3, // activities per session before the reward
     taught: ['s', 'a', 't', 'p', 'i', 'n', 'm', 'd', 'g', 'o', 'c', 'k', 'e', 'u', 'r', 'h', 'b', 'f', 'l'],
     lock: false, // hold to open the grown-ups area
@@ -60,7 +61,13 @@ function hydrate(saved) {
     ...base,
     ...saved,
     // 0.9 was the earlier default speaking speed; the calmer default is 0.85.
-    child: { ...base.child, ...saved.child, ...(saved.child?.rate === 0.9 ? { rate: 0.85 } : {}) },
+    child: {
+      ...base.child,
+      ...saved.child,
+      ...(saved.child?.rate === 0.9 ? { rate: 0.85 } : {}),
+      // The garden treat was added later: saves that still have the old default treats get it too.
+      ...(String(saved.child?.rewards) === 'bubbles,music' ? { rewards: base.child.rewards } : {})
+    },
     goals: Array.isArray(saved.goals) ? saved.goals.filter(g => g && typeof g.id === 'string') : base.goals,
     trials: Array.isArray(saved.trials) ? saved.trials.slice(-MAX_TRIALS) : [],
     sessions: Array.isArray(saved.sessions) ? saved.sessions.slice(-500) : [],
