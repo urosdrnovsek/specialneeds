@@ -111,30 +111,39 @@ function state(child = {}, goals = null) {
       label
     );
   }
+  /** Clicks if the button is still there. Screens move on by themselves (the "Next" card after a
+   * moment, a new round after praise), so a button can vanish mid-click: that is not a failure. */
+  async function tap(locator, options = {}) {
+    try {
+      await locator.click({ timeout: 2000, ...options });
+    } catch (error) {
+      if (error.name !== 'TimeoutError') throw error;
+    }
+  }
   /** Plays until the end screen by following the help glow (each turn: Help, then the glowing choice). */
   async function playThrough(page) {
     for (let step = 0; step < 700; step++) {
       if (await page.locator('.end').count()) return;
       if (await page.locator('[data-act="startNext"]').count()) {
-        await page.click('[data-act="startNext"]');
+        await tap(page.locator('[data-act="startNext"]'));
         continue;
       }
       if (await page.locator('.choose-reward').count()) {
-        await page.locator('[data-act="reward"]').first().click();
+        await tap(page.locator('[data-act="reward"]').first());
         continue;
       }
       if (await page.locator('.reward-screen').count()) {
-        await page.click('[data-act="allDone"]');
+        await tap(page.locator('[data-act="allDone"]'));
         continue;
       }
       const glow = page.locator('.stage .help-glow');
       if (await glow.count()) {
-        await glow.first().click({ force: true });
+        await tap(glow.first(), { force: true });
         await page.waitForTimeout(80);
         continue;
       }
       const help = page.locator('[data-act="help"]:not([disabled])');
-      if (await help.count()) await help.click();
+      if (await help.count()) await tap(help.first());
       else await page.waitForTimeout(250);
     }
     throw Error('The session did not finish: ' + (await page.locator('#root').innerHTML()).slice(0, 1500));
