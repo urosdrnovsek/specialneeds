@@ -79,6 +79,7 @@ export default {
       if (t.at) return;
       if (p !== t.target) {
         st.wrongId = p;
+        st.wrongSay = `That is ${SPOTS[p].words}. Put the ${label(t.toy)} ${SPOTS[t.target].words}.`;
         return 'wrong';
       }
       t.at = p;

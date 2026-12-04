@@ -5,6 +5,16 @@ import { targetsFor } from '../data/goals.js';
 import { rng } from '../core/util.js';
 import { ICONS } from '../art/scenes.js';
 
+// How each group is said in a sentence (“the soap goes with the bath things”).
+const SAID = {
+  food: 'food',
+  toys: 'toys',
+  clothes: 'clothes',
+  bathroom: 'bath things',
+  kitchen: 'kitchen things'
+};
+const said = (goal, gid) => SAID[gid] || goal?.groups[gid]?.name.toLowerCase() || 'others';
+
 export default {
   id: 'sort',
   icon: ICONS.sort,
@@ -21,7 +31,7 @@ export default {
       groups: [a, b],
       item,
       answer: home,
-      answerName: goal.groups[home].name.toLowerCase(),
+      answerName: said(goal, home),
       target: activity.pair
     };
   },
@@ -63,9 +73,10 @@ export default {
     </div>`;
   },
   act: {
-    bin(t, st, gid, activity) {
+    bin(t, st, gid, activity, goal) {
       if (gid !== t.answer) {
         st.wrongId = gid;
+        st.wrongSay = `The ${label(t.item)} does not go with the ${said(goal, gid)}. Where does it go?`;
         return 'wrong';
       }
       activity.bins[gid].push(t.item);
@@ -73,8 +84,8 @@ export default {
     },
     hear: () => 'say'
   },
-  drop(t, st, drag, drop, activity) {
-    return this.act.bin(t, st, drop, activity);
+  drop(t, st, drag, drop, activity, goal) {
+    return this.act.bin(t, st, drop, activity, goal);
   },
-  praise: t => `Yes! ${label(t.item)} goes there.`
+  praise: t => `Yes! The ${label(t.item)} goes with the ${t.answerName}.`
 };

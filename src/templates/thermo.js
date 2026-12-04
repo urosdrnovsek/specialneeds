@@ -180,6 +180,6 @@ export default {
   },
   praise(t) {
     const [, words] = t.chosen === 'own' ? t.w.own : HELPS[t.chosen];
-    return `${words}. That helps! ${t.kid.name} feels calmer now: ${t.calmed === 1 ? 'calm' : `down to ${t.calmed}`}.`;
+    return `${words}. That helps! ${t.kid.name} feels ${t.calmed === 1 ? 'calm again' : `calmer now: down to ${t.calmed}, ${name(t.calmed)}`}.`;
   }
 };

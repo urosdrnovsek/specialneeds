@@ -88,7 +88,8 @@ export default {
     };
   },
   say(t) {
-    if (t.phase === 'listen') return `${t.tale.title}. ${words(t, PARTS[t.heard][0])}`;
+    if (t.phase === 'listen')
+      return t.heard ? words(t, PARTS[t.heard][0]) : `Listen: “${t.tale.title}”. ${words(t, 'who')}`;
     if (t.phase === 'build') return `Build the story map. ${PARTS[t.placed][3]} Find that card.`;
     return 'Now tell the whole story to your grown-up. Use the cards to help you.';
   },

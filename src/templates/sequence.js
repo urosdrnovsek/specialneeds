@@ -76,6 +76,7 @@ export default {
       const i = Number(arg);
       if (i !== t.placed.length) {
         st.wrongId = arg;
+        st.wrongSay = `${t.steps[i][1]} comes later. What comes ${t.placed.length ? 'next' : 'first'}?`;
         return 'wrong';
       }
       t.placed.push(i);
@@ -86,5 +87,6 @@ export default {
     return drop === 'slot' ? this.act.card(t, st, drag) : undefined;
   },
   stepSay: t => t.steps[t.placed.length - 1]?.[1],
-  praise: t => `Yes! ${t.steps.map(s => s[1]).join(', then ')}.`
+  praise: t =>
+    `Yes! ${t.steps.map((s, i) => (i ? s[1].charAt(0).toLowerCase() + s[1].slice(1) : s[1])).join(', then ')}.`
 };

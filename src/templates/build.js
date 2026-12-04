@@ -73,6 +73,7 @@ export default {
       // Any tile with the right letter fits (a word may contain the same letter twice).
       if (tile.l !== t.letters[t.placed.length]) {
         st.wrongId = arg;
+        st.wrongSay = `That says /${tile.l}/. Listen: ${t.letters.join(' … ')}.`;
         return 'wrong';
       }
       t.placed.push(tile.k);

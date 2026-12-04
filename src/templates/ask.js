@@ -111,7 +111,7 @@ export default {
       const words = [hasCore ? (t.more ? 'more' : 'I want') : '', thing ? label(thing) : '']
         .filter(Boolean)
         .join(' ');
-      st.sayNow = words;
+      st.sayNow = words ? `${words[0].toUpperCase()}${words.slice(1)}.` : '';
       if (t.more ? hasCore : hasCore && thing) {
         if (!t.more) t.target = thing;
         st.giving = true;
@@ -130,5 +130,5 @@ export default {
     activity.bag.push(t.target);
   },
   praise: t =>
-    t.more ? `More ${label(t.target)}! Here you are.` : `You want the ${label(t.target)}. Here you are!`
+    t.more ? `Here are more ${label(t.target)}s!` : `You want the ${label(t.target)}. Here you are!`
 };

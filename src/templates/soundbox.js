@@ -28,7 +28,7 @@ export default {
     if (t.phase === 'push')
       return t.filled
         ? `Next sound. Push a counter into the next box. (${slow(t.sounds)})`
-        : `${word}. How many sounds? Say each sound as you push a counter into a box: ${slow(t.sounds)}.`;
+        : `${word[0].toUpperCase()}${word.slice(1)}. How many sounds? Say each sound as you push a counter into a box: ${slow(t.sounds)}.`;
     return `Now the letters. Which letter makes the ${t.used.length === 0 ? 'first' : t.used.length === t.sounds.length - 1 ? 'last' : 'next'} sound in “${word}”?`;
   },
   model(t) {
@@ -120,10 +120,10 @@ export default {
   },
   praise(t) {
     const word = label(t.target);
-    const note =
-      t.sounds.join('').length > t.sounds.length
-        ? ` ${t.sounds.length} sounds, ${word.length} letters: “${t.sounds.find(s => s.length > 1)}” is one sound.`
-        : '';
+    const pairs = t.sounds.filter(s => s.length > 1).map(s => `“${s}”`);
+    const note = pairs.length
+      ? ` ${t.sounds.length} sounds, ${word.length} letters: ${pairs.join(' and ')} ${pairs.length > 1 ? 'are one sound each' : 'is one sound'}.`
+      : '';
     return `${t.sounds.join(' – ')}: ${word}!${note}`;
   }
 };

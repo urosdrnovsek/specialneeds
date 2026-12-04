@@ -89,7 +89,9 @@ export default {
       if (t.caught) return;
       if (id !== t.target) {
         st.wrongId = id;
-        st.wrongSay = `That is ${name(id)}.`;
+        st.wrongSay = t.clue
+          ? `That is ${name(id)}. Find the friend ${CLUES[t.target]}.`
+          : `That is ${name(id)}. Where is ${name(t.target)}?`;
         return 'wrong';
       }
       t.caught = id;

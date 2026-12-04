@@ -644,7 +644,7 @@ function state(child = {}, goals = null) {
     const right = labels.find(l => l[0] === letter),
       wrong = labels.find(l => l[0] !== letter);
     await page.click(`.sound-choice[aria-label="${wrong}"]`);
-    assert.match(await caption(page), new RegExp(`${wrong} starts with ${wrong[0]}`));
+    assert.match(await caption(page), new RegExp(`${wrong} starts with ${wrong[0]}`, 'i'));
     await dragTo(page, `.sound-choice[aria-label="${right}"]`, '.sound-home');
     await page.waitForSelector('.sound-pic.new');
     assert.deepEqual(errors, []);
@@ -757,7 +757,7 @@ function state(child = {}, goals = null) {
     // Another word gets a natural answer, not a "wrong": the thing is still stuck.
     const other = page.locator('.help-word:not([data-arg="help"])').first();
     await other.click();
-    assert.match(await caption(page), /still|away/);
+    assert.match(await caption(page), /does not know|away|I see it/);
     await page.waitForTimeout(4800);
     assert.equal(await page.locator('.say-caption.gone').count(), 0, 'the caption is still there to read');
     await page.click('[data-act="again"]');
@@ -901,6 +901,44 @@ function state(child = {}, goals = null) {
     assert.match(await caption(page), /grown-up added a red/);
     await page.click('[data-act="pass"]');
     assert.equal(await page.locator('.turns-tray.child.now').count(), 1);
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
+  {
+    // A wrong pick says what was picked and what to look for; words already in the bar above the
+    // game are not repeated as a caption.
+    const { context, page, errors } = await open('#/try/know-things', { seed: state() });
+    await page.waitForSelector('.shop');
+    const want = (await page.locator('.speech-word').innerText()).trim();
+    const name = await page.evaluate(
+      w =>
+        [...document.querySelectorAll('[data-act="pick"]')]
+          .map(b => b.getAttribute('aria-label'))
+          .find(l => l !== w),
+      want
+    );
+    await page.click(`[data-act="pick"][aria-label="${name}"]`);
+    assert.match(await caption(page), new RegExp(`That is the ${name}\\. Find the ${want}\\.`));
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  {
+    // Story pictures match the words: the umbrella flies up, then lands in the tree; Teddy is under
+    // the blanket.
+    const seed = state({}, ['story-time']);
+    seed.goals[0].targets = ['rain'];
+    const { context, page, errors } = await open('#/try/story-time', { seed });
+    await page.waitForSelector('.story');
+    for (let pg = 0; pg < 2; pg++) {
+      while (!(await page.locator('.story-choice.help-glow').count())) await page.click('[data-act="help"]');
+      await page.click('.story-choice.help-glow');
+      await page.click('[data-act="turn"]');
+    }
+    assert.equal(await page.locator('.story-thing.flying').count(), 1);
+    await page.click('.story-choice >> nth=0');
+    await page.click('[data-act="turn"]');
+    assert.equal(await page.locator('.story-thing.combo .story-in').count(), 1);
     assert.deepEqual(errors, []);
     await context.close();
   }

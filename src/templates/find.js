@@ -84,6 +84,9 @@ export default {
     pick(t, st, id, activity) {
       if (id !== t.target) {
         st.wrongId = id;
+        st.wrongSay = t.letter
+          ? `That is the letter ${id}. Find the letter ${t.target}.`
+          : `That is the ${label(id)}. Find the ${label(t.target)}.`;
         return 'wrong';
       }
       activity.bag.push(id);

@@ -9,12 +9,12 @@ import { rng } from '../core/util.js';
 import { ICONS } from '../art/scenes.js';
 
 export const TRIPS = {
-  school: { name: 'School day', need: ['lunchbox', 'water-bottle', 'book', 'pencil'] },
-  swim: { name: 'Swimming', need: ['swimsuit', 'towel', 'goggles'] },
-  rain: { name: 'Rainy walk', need: ['raincoat', 'umbrella', 'boot'] },
-  picnic: { name: 'Picnic', need: ['sandwich', 'apple', 'water-bottle', 'blanket'] },
-  snow: { name: 'Snowy day', need: ['coat', 'scarf', 'mitten'] },
-  art: { name: 'Art club', need: ['crayon', 'scissors', 'glue', 'paintbrush'] }
+  school: { name: 'School day', for: 'school', need: ['lunchbox', 'water-bottle', 'book', 'pencil'] },
+  swim: { name: 'Swimming', for: 'swimming', need: ['swimsuit', 'towel', 'goggles'] },
+  rain: { name: 'Rainy walk', for: 'a rainy walk', need: ['raincoat', 'umbrella', 'boot'] },
+  picnic: { name: 'Picnic', for: 'a picnic', need: ['sandwich', 'apple', 'water-bottle', 'blanket'] },
+  snow: { name: 'Snowy day', for: 'a snowy day', need: ['coat', 'scarf', 'mitten'] },
+  art: { name: 'Art club', for: 'art club', need: ['crayon', 'scissors', 'glue', 'paintbrush'] }
 };
 const EXTRAS = ['ball', 'teddy-bear', 'drum', 'kite', 'toy-car', 'sun-hat', 'sunglasses'];
 
@@ -40,6 +40,7 @@ export default {
     return {
       target,
       name: trip.name,
+      for: trip.for,
       need: trip.need,
       shelf: r.shuffle([...trip.need, ...extras]),
       packed: [],
@@ -49,7 +50,7 @@ export default {
   },
   say: t =>
     t.packed.length
-      ? `Look at your list. What else do we need for ${t.name.toLowerCase()}?`
+      ? `Look at your list. What else do we need for ${t.for}?`
       : `${t.name}! Look at the list and pack the bag. Then close the bag.`,
   model: t => {
     const left = t.need.find(id => !t.packed.includes(id));
@@ -120,7 +121,7 @@ export default {
       }
       t.packed.push(id);
       if (t.check) t.check = t.need.find(x => !t.packed.includes(x)) || null;
-      st.sayNow = `${label(id)}. Tick!`;
+      st.sayNow = `The ${label(id)}: tick!`;
       return 'step';
     },
     close(t, st) {
@@ -141,5 +142,5 @@ export default {
   drop(t, st, drag, drop) {
     return drop === 'bag' ? this.act.pack(t, st, drag) : undefined;
   },
-  praise: t => `The bag is ready for ${t.name.toLowerCase()}. You checked your list!`
+  praise: t => `The bag is ready for ${t.for}. You checked your list!`
 };

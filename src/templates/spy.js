@@ -61,7 +61,7 @@ export default {
       if (t.found) return;
       if (id !== t.target) {
         st.wrongId = id;
-        st.wrongSay = `That is the ${label(id)}.`;
+        st.wrongSay = `That is the ${label(id)}. I spy something that ${t.clue}.`;
         return 'wrong';
       }
       t.found = true;
@@ -71,5 +71,5 @@ export default {
   drop(t, st, drag, drop) {
     return drop === 'clue' ? this.act.spy(t, st, drag) : undefined;
   },
-  praise: t => `Yes! The ${label(t.target)} ${t.clue}.`
+  praise: t => `Yes! The ${label(t.target)} is something that ${t.clue}.`
 };

@@ -17,6 +17,9 @@ const PLACES = {
 };
 const stepWords = s => `${PLACES[s.place].verb} the ${label(s.thing)} ${PLACES[s.place].words}`;
 
+// “Put the apple in the box, then give the hat to Teddy”: one sentence, so later steps start small.
+const chain = parts => parts.map((p, i) => (i ? p.charAt(0).toLowerCase() + p.slice(1) : p)).join(', then ');
+
 export default {
   id: 'follow',
   icon: ICONS.follow,
@@ -41,8 +44,8 @@ export default {
   },
   say: t =>
     t.done
-      ? `Teddy said: ${t.steps.map(stepWords).join(', then ')}. What’s next?`
-      : `Listen. Teddy says: ${t.steps.map(stepWords).join(', then ')}.`,
+      ? `Teddy said: ${chain(t.steps.map(stepWords))}. What’s next?`
+      : `Listen. Teddy says: ${chain(t.steps.map(stepWords))}.`,
   model: t => {
     const s = t.steps[t.done];
     return s ? `${stepWords(s)}. Like this.` : '';
@@ -152,5 +155,5 @@ export default {
     return this.act.place(t, st, drop);
   },
   stepSay: t => t.said,
-  praise: t => `You did it all, in order: ${t.steps.map(stepWords).join(', then ')}.`
+  praise: t => `You did it all, in order: ${chain(t.steps.map(stepWords))}.`
 };

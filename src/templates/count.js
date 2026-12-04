@@ -26,7 +26,8 @@ export default {
       moved: []
     };
   },
-  say: t => `Teddy wants ${plural(t.n, t.thing)}. Put them on the plate, then ring the bell.`,
+  say: t =>
+    `Teddy wants ${plural(t.n, t.thing)}. ${t.n === 1 ? 'Put it' : 'Put them'} on the plate, then ring the bell.`,
   model: t =>
     t.moved.length < t.n
       ? `One more. Count with me: ${t.moved.length + 1}.`

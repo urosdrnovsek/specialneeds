@@ -40,7 +40,7 @@ export const GOALS = [
       'teddy-bear',
       'banana',
       'toothbrush',
-      'chair'
+      'key'
     ]
   }),
   g({

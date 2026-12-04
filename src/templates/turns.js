@@ -33,7 +33,9 @@ export default {
     const p = t.b.piece;
     if (t.phase === 'look') return `What did your grown-up add? Show the new ${p}.`;
     if (t.phase === 'pass')
-      return `Now pass the turn star to ${t.turn === 'child' ? 'your grown-up' : 'the child'}.`;
+      return t.turn === 'child'
+        ? 'Now pass the turn star to your grown-up.'
+        : 'Grown-up: pass the turn star back to the child.';
     return t.turn === 'child'
       ? `Your turn! Choose a ${p} and put it ${t.pieces.length ? t.b.where : 'down'}.`
       : `Grown-up’s turn. Grown-up: choose a ${p} and put it ${t.pieces.length ? t.b.where : 'down'}.`;
@@ -140,7 +142,7 @@ export default {
         return 'miss';
       }
       t.phase = 'pass';
-      st.sayNow = `Yes! The grown-up added a ${t.pieces[i].colour} ${t.b.piece}. Now pass the star back.`;
+      st.sayNow = `Yes! The grown-up added a ${t.pieces[i].colour} ${t.b.piece}.`;
       return 'step';
     },
     pass(t) {

@@ -100,10 +100,16 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
    * or when the sound is off). It takes no space in the layout and goes away by itself. */
   let captionTimer = null;
   const voiceOn = () => !!getState().child.voice;
-  function caption(text) {
+  function caption(text, force = false) {
     const stage = rootEl?.querySelector('.stage');
     if (!stage || !text) return;
     let el = stage.querySelector('.say-caption');
+    // Words already written in the bar above the game are not shown a second time.
+    const bar = rootEl.querySelector('.say-text')?.textContent || '';
+    if (!force && bar.includes(text.trim())) {
+      el?.classList.add('gone');
+      return;
+    }
     if (!el) {
       el = document.createElement('p');
       el.className = 'say-caption';
@@ -467,7 +473,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
           }
         },
         again() {
-          if (!voiceOn() && task) caption(tpl().say(task, st));
+          if (!voiceOn() && task) caption(tpl().say(task, st), true);
           instruct();
         },
         pause() {

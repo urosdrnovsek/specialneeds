@@ -80,6 +80,7 @@ export default {
     bead(t, st, name) {
       if (name !== t.beads[t.shown]) {
         st.wrongId = name;
+        st.wrongSay = `Not ${name}. Say the pattern: ${t.beads.slice(0, t.shown).join(', ')}, …`;
         return 'wrong';
       }
       t.shown++;

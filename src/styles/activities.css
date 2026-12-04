@@ -2422,6 +2422,25 @@
 }
 
 /* I need help */
+.help-want {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 4px 14px 4px 6px;
+  border: 3px solid #e8d49a;
+  border-radius: 999px;
+  background: #fff7e0;
+  font-size: 1.05rem;
+}
+.help-want-pic {
+  width: 44px;
+}
+.help-want-pic .pic {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 .help-game {
   width: 100%;
   max-width: 900px;
@@ -2561,6 +2580,40 @@
 }
 .story-thing {
   width: clamp(60px, 10vw, 100px);
+}
+.story-thing.big {
+  width: clamp(90px, 15vw, 150px);
+}
+.story-thing.combo {
+  position: relative;
+}
+/* Up in the air: raised above the ground line and tipped by the wind. */
+.story-thing.flying {
+  align-self: flex-start;
+  transform: rotate(-28deg);
+}
+/* Caught in the tree: the umbrella sits among the leaves at the top of the tree. */
+.story-in {
+  position: absolute;
+  top: -6%;
+  left: 30%;
+  width: 52%;
+  transform: rotate(24deg);
+}
+/* Under the blanket: the blanket covers the lower part, so only the top peeks out. */
+.story-cover {
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  bottom: -6%;
+  height: 62%;
+  overflow: hidden;
+}
+.story-cover .pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .story-text {
   margin: 8px 0 0;
@@ -3286,6 +3339,12 @@
 @media (max-width: 640px) {
   .help-scene {
     gap: 16px;
+  }
+  .help-want {
+    font-size: 0.92rem;
+  }
+  .help-want-pic {
+    width: 34px;
   }
   .help-thing {
     width: 110px;

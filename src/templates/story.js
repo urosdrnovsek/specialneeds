@@ -33,14 +33,14 @@ export const BOOKS = {
       },
       {
         mood: 'sad',
-        show: ['umbrella'],
+        show: [{ id: 'umbrella', fly: true }],
         text: 'Whoosh! The wind blows. The umbrella flies up into the air.',
         prompt: ['guess', 'What do you think happens next?', ['tree', 'boat', 'bench']],
         more: 'Good guess! Let’s turn the page and see.'
       },
       {
         mood: 'happy',
-        show: ['tree', 'umbrella'],
+        show: [{ id: 'umbrella', in: 'tree' }],
         text: 'The umbrella lands in a tree. Mia’s dad gets it down. They go home for a warm drink.',
         prompt: ['talk', 'What do you like to do when it rains? Tell your grown-up.'],
         more: ''
@@ -94,7 +94,7 @@ export const BOOKS = {
       },
       {
         mood: 'happy',
-        show: ['cake', 'candle'],
+        show: ['cake'],
         text: 'Here comes the cake with five candles. Everyone sings.',
         prompt: ['pick', 'What is on top of the cake?', ['candle', 'hat', 'book'], 'candle'],
         more: 'Candles! Ava blows them out. Whoosh!'
@@ -135,15 +135,15 @@ export const BOOKS = {
       },
       {
         mood: 'scared',
-        show: ['bed', 'book'],
+        show: ['shelf', 'toy-box'],
         text: 'Noah looks on the shelf and in the toy box. No Teddy.',
-        prompt: ['guess', 'Where do you think Teddy is?', ['bed', 'bus', 'tree']],
+        prompt: ['guess', 'Where do you think Teddy is?', ['blanket', 'bus', 'tree']],
         more: 'Good guess! Let’s turn the page and see.'
       },
       {
         mood: 'happy',
-        show: ['teddy-bear', 'bed'],
-        text: 'Teddy is under the bed! Noah gives Teddy a big hug and goes to sleep.',
+        show: [{ id: 'teddy-bear', under: 'blanket' }],
+        text: 'Teddy is under the blanket! Noah gives Teddy a big hug and goes to sleep.',
         prompt: ['talk', 'What helps you go to sleep at night?'],
         more: ''
       }
@@ -162,10 +162,10 @@ export const BOOKS = {
       },
       {
         mood: 'happy',
-        show: ['sand', 'shell'],
-        text: 'Zara builds a sandcastle and puts shells on the top.',
-        prompt: ['pick', 'What does Zara put on the sandcastle?', ['shell', 'bread', 'clock'], 'shell'],
-        more: 'Shells! Pretty shells from the beach.'
+        show: ['sandcastle', 'shell'],
+        text: 'Zara builds a big sandcastle. Next to it, Zara finds something pretty.',
+        prompt: ['pick', 'What does Zara find on the sand?', ['shell', 'bread', 'clock'], 'shell'],
+        more: 'A shell! A pretty shell from the beach.'
       },
       {
         mood: 'surprised',
@@ -184,6 +184,20 @@ export const BOOKS = {
     ]
   }
 };
+
+// A picture on the page. Some show where a thing is: up in the air, caught in a tree's leaves, or
+// tucked under a blanket with only the top showing (the words on the page say the same).
+function thing(x) {
+  if (typeof x === 'string') return html`<span class="story-thing">${picture(x)}</span>`;
+  if (x.fly) return html`<span class="story-thing flying">${picture(x.id)}</span>`;
+  if (x.in)
+    return html`<span class="story-thing big combo"
+      >${picture(x.in)}<span class="story-in">${picture(x.id)}</span></span
+    >`;
+  return html`<span class="story-thing combo"
+    >${picture(x.id)}<span class="story-cover">${picture(x.under)}</span></span
+  >`;
+}
 
 export default {
   id: 'story',
@@ -206,12 +220,16 @@ export default {
   },
   say(t) {
     const p = t.book.pages[t.page];
-    if (t.answered) return p.more ? `${p.more} Turn the page.` : 'Turn the page.';
+    const last = t.page === t.book.pages.length - 1;
+    if (t.answered) {
+      if (last) return 'That is the end of the story. Tap “The end”.';
+      return p.prompt[0] === 'guess' ? p.more : `${p.more} Turn the page.`;
+    }
     return `${p.text} ${p.prompt[1]}`;
   },
   model(t) {
     const p = t.book.pages[t.page];
-    if (t.answered) return 'Turn the page.';
+    if (t.answered) return t.page === t.book.pages.length - 1 ? 'Tap “The end”.' : 'Turn the page.';
     if (p.prompt[0] === 'pick') return `It is the ${label(p.prompt[3])}.`;
     if (p.prompt[0] === 'guess') return 'Any guess is fine. Choose one.';
     return 'Talk about it together, then tap “We talked about it”.';
@@ -233,7 +251,7 @@ export default {
           <p class="story-head"><b>${t.book.title}</b> · page ${t.page + 1} of ${t.book.pages.length}</p>
           <div class="story-pic">
             <span class="story-kid">${raw(kidSvg(t.kid, p.mood))}</span>
-            ${p.show.map(id => html`<span class="story-thing">${picture(id)}</span>`)}
+            ${p.show.map(thing)}
           </div>
           <p class="story-text">${p.text}</p>
           ${t.answered && p.more ? html`<p class="story-more">${p.more}</p>` : ''}

@@ -12,6 +12,8 @@ import { FIRST_SOUNDS } from '../data/words.js';
 // Letters that make the same first sound must never be the wrong answer for each other.
 const SAME = { c: 'k', k: 'c' };
 
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
 export default {
   id: 'sounds',
   icon: ICONS.sounds,
@@ -33,7 +35,7 @@ export default {
     `${t.target}, like ${label(t.anchor)}. Which one starts like ${label(t.anchor)}: ${t.choices
       .map(label)
       .join(', or ')}?`,
-  model: t => `${label(t.anchor)}, ${label(t.answer)}. They both start with ${t.target}.`,
+  model: t => `${cap(label(t.anchor))}, ${label(t.answer)}. They both start with ${t.target}.`,
   cue: t => `[data-act="pick"][data-arg="${t.answer}"]`,
   view(t, st) {
     return html`<div class="sounds">
@@ -74,7 +76,7 @@ export default {
       if (t.matched) return;
       if (id !== t.answer) {
         st.wrongId = id;
-        st.wrongSay = `${label(id)} starts with ${id[0]}.`;
+        st.wrongSay = `${cap(label(id))} starts with ${id[0]}.`;
         return 'wrong';
       }
       t.matched = true;
@@ -84,5 +86,5 @@ export default {
   drop(t, st, drag, drop) {
     return drop === 'letter' ? this.act.pick(t, st, drag) : undefined;
   },
-  praise: t => `Yes! ${label(t.anchor)}, ${label(t.answer)}. They both start with ${t.target}.`
+  praise: t => `Yes! ${cap(label(t.anchor))}, ${label(t.answer)}. They both start with ${t.target}.`
 };

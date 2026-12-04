@@ -58,9 +58,9 @@ export const STUCK = {
 };
 const WORDS = {
   help: ['✋', 'Help please', ''],
-  more: ['➕', 'More', 'More? Teddy does not know what you need more of. The {t} is still stuck.'],
+  more: ['➕', 'More', 'More? Teddy does not know what you need. {stuck}'],
   done: ['🏁', 'All done', 'All done? Teddy puts the {t} away… but you still want it!'],
-  look: ['👀', 'Look', 'Teddy looks. “Yes, I see it.” The {t} is still stuck.']
+  look: ['👀', 'Look', 'Teddy looks. “Yes, I see it.” {stuck}']
 };
 
 export default {
@@ -80,6 +80,11 @@ export default {
   cue: t => (t.tried ? '[data-act="word"][data-arg="help"]' : '[data-act="tryit"]'),
   view(t, st) {
     return html`<div class="help-game">
+      ${t.helped
+        ? ''
+        : html`<p class="help-want">
+            <span class="help-want-pic">${picture(t.s.prize)}</span>You want: <b>the ${label(t.s.prize)}</b>
+          </p>`}
       <div class="help-scene">
         <button
           class="help-thing ${t.tried && !t.helped ? 'stuck' : ''} ${t.helped ? 'open' : ''} ${st.wobble
@@ -122,7 +127,9 @@ export default {
       st.wobble = false;
       if (w !== 'help') {
         st.wrongId = w;
-        st.sayNow = WORDS[w][2].replace('{t}', label(t.s.thing));
+        st.sayNow = !t.tried
+          ? `${WORDS[w][1]}? First try it yourself: ${t.s.tryIt.toLowerCase()}.`
+          : WORDS[w][2].replace('{t}', label(t.s.thing)).replace('{stuck}', t.s.stuck);
         return 'miss';
       }
       t.tried = true;
