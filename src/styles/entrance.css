@@ -379,6 +379,19 @@
   font-weight: 800;
   font-size: 1.05rem;
 }
+.offer-problem {
+  margin: 4px 0 !important;
+  padding: 6px 10px;
+  border-radius: 14px;
+  background: var(--paper-2, #fff7e6);
+  border: 2px dashed #e0b23a;
+  font-style: italic;
+}
+.offer-at {
+  font-style: normal;
+  font-weight: 800;
+  color: #8a5a10;
+}
 .offer-steps {
   display: flex;
   flex-wrap: wrap;

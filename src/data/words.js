@@ -59,6 +59,27 @@ export const LETTER_WORD = {
   z: 'zucchini'
 };
 
+// Sound match: words that start with the plain sound of their letter (no “sh”, “ch” or silent letters).
+// The first word of each list is the picture word shown with the letter.
+export const FIRST_SOUNDS = {
+  s: ['sun', 'sock', 'soap', 'sink', 'sofa'],
+  a: ['apple', 'anchor'],
+  t: ['tap', 'tent', 'tub', 'tie', 'table', 'toast'],
+  p: ['pen', 'pan', 'pot', 'pear', 'pillow', 'pencil', 'puppy'],
+  n: ['net', 'nail', 'napkin', 'necklace'],
+  m: ['mug', 'mop', 'map', 'moon', 'milk', 'monkey', 'mitten'],
+  d: ['duck', 'drum', 'door', 'doll', 'dice', 'desk'],
+  g: ['gate', 'goggles', 'guitar'],
+  c: ['cup', 'cap', 'can', 'cake', 'carrot', 'coat', 'comb'],
+  k: ['kite', 'key', 'kettle', 'kitten'],
+  e: ['egg', 'elephant', 'envelope'],
+  r: ['rug', 'ring', 'rope', 'rocket', 'rake', 'rose'],
+  h: ['hat', 'hammer', 'hook', 'horn', 'helmet', 'hose'],
+  b: ['bag', 'bed', 'box', 'book', 'bus', 'banana', 'bell', 'bucket'],
+  f: ['fan', 'fork', 'fig', 'feather', 'fence', 'flag'],
+  l: ['lemon', 'lamp', 'lid', 'log', 'lion', 'leaf', 'ladder', 'lock']
+};
+
 // Everyday routines: steps that have a real order.
 export const ROUTINES = {
   'wash-hands': {

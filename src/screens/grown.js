@@ -15,7 +15,16 @@ import { say, record, voiceKey, canSpeak, englishVoices, bestVoiceName } from '.
 import { render } from '../core/app.js';
 import { AREAS, GOALS, goalById, targetsFor } from '../data/goals.js';
 import { picture, label, search, photoKey, hasPhoto, exists } from '../data/vocab.js';
-import { LETTERS, LETTER_WORD, ROUTINES, GROUPS, CLUES, PLACES, DECODABLE } from '../data/words.js';
+import {
+  LETTERS,
+  LETTER_WORD,
+  ROUTINES,
+  GROUPS,
+  CLUES,
+  PLACES,
+  DECODABLE,
+  FIRST_SOUNDS
+} from '../data/words.js';
 import { planGoals } from '../engine/session.js';
 import { targetStats, daily, suggestions } from '../engine/progress.js';
 import { HELP_STEPS } from '../engine/help.js';
@@ -23,6 +32,8 @@ import { TEMPLATES } from '../templates/index.js';
 import { REWARDS } from '../rewards/index.js';
 import { KIDS, FEELINGS } from '../art/children.js';
 import { CLUES as KID_CLUES } from '../templates/catch.js';
+import { TRIPS } from '../templates/pack.js';
+import { SCENES } from '../templates/social.js';
 
 const TABS = [
   ['today', 'Today'],
@@ -77,7 +88,19 @@ function optionsFor(goal) {
     case 'catch':
       return KIDS.map(k => k.id);
     case 'sequence':
-      return goal.variant === 'memory' ? ['2', '3', '4'] : Object.keys(ROUTINES);
+      return Object.keys(ROUTINES);
+    case 'follow':
+      return ['1', '2', '3'];
+    case 'hunt':
+      return ['9', '12', '16'];
+    case 'track':
+      return ['5', '10'];
+    case 'sounds':
+      return Object.keys(FIRST_SOUNDS);
+    case 'pack':
+      return Object.keys(TRIPS);
+    case 'social':
+      return Object.keys(SCENES);
     case 'find':
       return goal.variant === 'letter' ? LETTERS : null;
     default:
@@ -91,8 +114,13 @@ function targetName(goal, x) {
       .map(g => GROUPS[g]?.name || g)
       .join(' / ');
   if (goal.template === 'place') return PLACES[x] || x;
-  if (goal.template === 'sequence')
-    return goal.variant === 'memory' ? `${x} pictures` : ROUTINES[x]?.name || x;
+  if (goal.template === 'sequence') return ROUTINES[x]?.name || x;
+  if (goal.template === 'follow') return `${x} ${x === '1' ? 'step' : 'steps'}`;
+  if (goal.template === 'hunt') return `${x} pictures`;
+  if (goal.template === 'track') return `track to ${x}`;
+  if (goal.template === 'sounds') return `${x} (like ${FIRST_SOUNDS[x]?.[0] || ''})`;
+  if (goal.template === 'pack') return TRIPS[x]?.name || x;
+  if (goal.template === 'social') return SCENES[x]?.name || x;
   if (goal.variant === 'letter') return `${x} (${LETTER_WORD[x]})`;
   if (goal.template === 'build') return x;
   if (goal.template === 'count') return `${x} ${x === '1' ? 'thing' : 'things'}`;
@@ -865,6 +893,7 @@ function goalCard(state, ui, goal) {
       <summary>How to teach it</summary>
       <p>${goal.how}</p>
       <p><b>At home:</b> ${goal.away}</p>
+      ${goal.evidence ? html`<p class="evidence"><b>What the research says:</b> ${goal.evidence}</p>` : ''}
     </details>
     ${goal.template === 'calm'
       ? ''

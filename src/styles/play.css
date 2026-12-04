@@ -382,6 +382,18 @@
 .say-caption.gone {
   opacity: 0;
 }
+/* Phones: the game fills the stage, and its top holds the instruction (a checklist, a story), so
+   the caption sits low and small. It never takes taps. */
+@media (max-width: 640px) {
+  .say-caption {
+    top: auto;
+    bottom: 6px;
+    width: 92%;
+    padding: 6px 12px;
+    font-size: 0.92rem;
+    background: rgba(46, 58, 63, 0.88);
+  }
+}
 
 /* ---- All games ---- */
 .games {

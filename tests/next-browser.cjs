@@ -197,18 +197,24 @@ function state(child = {}, goals = null) {
     await context.close();
   }
 
-  // 1b. Each friend offers their own activity; playing it counts as practice with that friend.
+  // 1b. Each friend tells what is hard for them at school and offers games that help with it;
+  // playing them counts as practice with that friend.
   {
     const { context, page, errors } = await open('#/', { seed: state() });
+    await page.click('[data-act="kid"][data-arg="lily"]');
+    assert.match(
+      await page.locator('.offer-card').innerText(),
+      /At school:.*looking around.*Star hunt.*Teddy says/s
+    );
     await page.click('[data-act="kid"][data-arg="ava"]');
-    assert.match(await page.locator('.offer-card').innerText(), /Ava.*I spy/s);
+    assert.match(await page.locator('.offer-card').innerText(), /maths.*Ava’s games.*Number track/s);
     await page.click('[data-act="kid"][data-arg="leo"]');
     const offer = page.locator('[data-act="withKid"]');
     assert.equal(await offer.getAttribute('data-arg'), 'leo');
     assert.match(await offer.innerText(), /Play with Leo/);
     assert.deepEqual(await page.locator('.offer-steps li').allInnerTexts(), [
-      'Hide the toy',
-      'Tidy up',
+      'What could I say?',
+      'How do they feel?',
       'Catch!'
     ]);
     // The ball flies to the friend who was tapped and stays in their hands.
@@ -218,11 +224,11 @@ function state(child = {}, goals = null) {
     assert(ball.x > leo.x - 5 && ball.x + ball.width < leo.x + leo.width + 5, 'the ball is with Leo');
     assert.match(await page.locator('.motto').innerText(), /We are all different/);
     await offer.click();
-    await page.waitForSelector('.play.task[data-template="place"]');
+    await page.waitForSelector('.play.task[data-template="social"]');
     assert.match(await page.locator('.buddy').innerText(), /Leo/);
     await playThrough(page);
     const s = await saved(page);
-    assert.deepEqual([...new Set(s.trials.map(t => t.g))], ['in-on-under', 'sort-groups', 'catch-clues']);
+    assert.deepEqual([...new Set(s.trials.map(t => t.g))], ['social-words', 'feelings', 'catch-names']);
     assert.equal(s.sessions[0].k, 'leo');
     assert.deepEqual(errors, []);
     await context.close();
@@ -233,7 +239,7 @@ function state(child = {}, goals = null) {
     const { context, page, errors } = await open('#/', { seed: state({ rewards: ['bubbles', 'music'] }) });
     await page.click('[data-act="games"]');
     await page.waitForSelector('.games');
-    assert.equal(await page.locator('.game-card').count(), 21);
+    assert.equal(await page.locator('.game-card').count(), 26);
     await axeCheck(page, 'games');
     const body = await page.locator('body').innerText();
     for (const name of RETIRED) assert(!body.includes(name), name);
@@ -252,7 +258,10 @@ function state(child = {}, goals = null) {
     await page.goto('https://spot-match.test/#/games');
     await page.reload();
     await page.waitForSelector('.games');
-    assert.equal(await page.locator('[data-arg="letters"], [data-arg="build-words"]').count(), 0);
+    assert.equal(
+      await page.locator('[data-arg="letters"], [data-arg="build-words"], [data-arg="first-sounds"]').count(),
+      0
+    );
     assert.deepEqual(errors, []);
     await context.close();
   }
@@ -307,7 +316,7 @@ function state(child = {}, goals = null) {
     await p2.click('[data-act="kid"][data-arg="mia"]');
     let spoken = await p2.evaluate(() => window.spoken);
     assert.equal(spoken.at(-1).voice, 'Microsoft Sonia Online (Natural) - English (United Kingdom)');
-    assert.match(spoken.at(-1).text, /Hello! I talk with my tablet\. Let’s talk, find feelings/);
+    assert.match(spoken.at(-1).text, /Hello! I talk with my tablet\. My friends don’t always understand/);
     assert(spoken.at(-1).rate <= 0.85);
     await p2.goto('https://spot-match.test/#/grown/child');
     await p2.waitForSelector('#f-voice-name');
@@ -368,22 +377,21 @@ function state(child = {}, goals = null) {
       'spy-clues',
       'letters',
       'build-words',
-      'remember-plan',
       'calm-breathe',
       'calm-choose'
     ];
     const { context, page, errors } = await open('#/', {
-      seed: state({ activities: 12, rewards: ['bubbles', 'music'] }, all)
+      seed: state({ activities: 11, rewards: ['bubbles', 'music'] }, all)
     });
     await page.click('[data-act="play"]');
     await page.waitForSelector('.choose-reward');
     // The treat screen shows the games first: the treats are not mistaken for the activities.
-    assert.equal(await page.locator('.choose-games li').count(), 12);
+    assert.equal(await page.locator('.choose-games li').count(), 11);
     await page.click('[data-act="reward"][data-arg="music"]');
     await playThrough(page);
     const s = await saved(page);
     assert.deepEqual([...new Set(s.trials.map(t => t.g))].sort(), [...all].sort());
-    assert.equal(s.sessions[0].n, 12);
+    assert.equal(s.sessions[0].n, 11);
     assert.equal(s.sessions[0].r, 'music');
     assert.deepEqual(errors, []);
     await context.close();
@@ -394,7 +402,7 @@ function state(child = {}, goals = null) {
     const { context, page, errors } = await open('#/', { seed: state({ rewards: ['bubbles', 'music'] }) });
     await page.click('[data-act="kid"][data-arg="zara"]');
     await page.click('[data-act="withKid"]');
-    await page.waitForSelector('.play.task[data-template="sort"]');
+    await page.waitForSelector('.play.task[data-template="sounds"]');
     assert.equal(await page.locator('.choose-reward').count(), 0);
     assert.equal(await page.locator('.schedule .sched').count(), 4, 'three games, then the treat');
     assert.deepEqual(errors, []);
@@ -527,6 +535,158 @@ function state(child = {}, goals = null) {
     // The friend catches it and the child hears how their aid helps (shown until the next round).
     await page.waitForSelector('.token.got');
     assert.match((await page.evaluate(() => window.__seen)).join(' '), /help|takes|speaks|make/);
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
+  // 3d. The games for each friend's school problem, in one session: all can be finished.
+  {
+    const fresh = ['star-hunt', 'pack-bag', 'number-track', 'first-sounds', 'social-words', 'remember-plan'];
+    const { context, page, errors } = await open('#/', { seed: state({ activities: 6 }, fresh) });
+    await page.click('[data-act="play"]');
+    await playThrough(page);
+    const s = await saved(page);
+    assert.deepEqual([...new Set(s.trials.map(t => t.g))].sort(), [...fresh].sort());
+    assert(s.trials.every(t => t.ok));
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
+  // 3e. Each of those games: real consequences, and drag as well as tap.
+  async function dragTo(page, from, to) {
+    const a = await page.locator(from).first().boundingBox(),
+      b = await page.locator(to).first().boundingBox();
+    await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(a.x + a.width / 2 + 20, a.y + a.height / 2 + 20, { steps: 4 });
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 8 });
+    await page.mouse.up();
+  }
+  const caption = page => page.locator('.say-caption').innerText();
+  {
+    // Star hunt: finishing too soon lights the row to check; a look-alike is named; drag into the jar.
+    const { context, page, errors } = await open('#/try/star-hunt', { seed: state() });
+    await page.waitForSelector('.hunt');
+    const want = (await page.locator('.hunt-card b').innerText()).trim();
+    await page.click('[data-act="done"]');
+    assert.equal((await page.locator('.hunt-item.checking').count()) > 0, true, 'the row to check is lit');
+    assert.match(await caption(page), /row by row/);
+    const odd = page.locator(`.hunt-item:not([aria-label="${want}"])`).first();
+    await odd.click();
+    assert.match(await caption(page), new RegExp(`We are looking for ${want}s`));
+    await dragTo(page, `.hunt-item[aria-label="${want}"]`, '.hunt-jar');
+    assert.equal(await page.locator('.jar-item').count(), 1);
+    while (await page.locator(`.hunt-item[aria-label="${want}"]`).count())
+      await page.locator(`.hunt-item[aria-label="${want}"]`).first().click();
+    await page.click('[data-act="done"]');
+    await page.waitForSelector('.stage.cheer');
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  {
+    // Teddy says: the help shows the steps as pictures; a wrong place sends the thing back; drag works.
+    const { context, page, errors } = await open('#/try/remember-plan', { seed: state() });
+    await page.waitForSelector('.follow');
+    assert.equal(await page.locator('.follow-steps').count(), 0, 'the steps are heard, not shown');
+    await page.click('[data-act="help"]');
+    const first = await page.locator('.follow-steps li').first().innerText();
+    const [, thing, where] = first.match(/the (.+?) (in the box|in the basket|to Teddy)/);
+    const place = { 'in the box': 'box', 'in the basket': 'basket', 'to Teddy': 'teddy' }[where];
+    const other = ['box', 'basket', 'teddy'].find(p => p !== place);
+    await page.click(`[data-act="thing"][aria-label="${thing}"]`);
+    await page.click(`[data-act="place"][data-arg="${other}"]`);
+    assert.equal(await page.locator('.in-it').count(), 0);
+    assert.equal(await page.locator(`[data-act="thing"][aria-label="${thing}"]`).count(), 1);
+    await dragTo(
+      page,
+      `[data-act="thing"][aria-label="${thing}"]`,
+      `[data-act="place"][data-arg="${place}"]`
+    );
+    assert.equal(
+      await page.locator(`[data-arg="${place}"] .in-it`).count(),
+      1,
+      'it is in/with the right place'
+    );
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  {
+    // Number track: spin first; a wrong square says how to count on; the counter can be dragged.
+    const { context, page, errors } = await open('#/try/number-track', { seed: state() });
+    await page.waitForSelector('.track');
+    await page.click('[data-act="square"][data-arg="1"]');
+    assert.match(await caption(page), /Spin the spinner first/);
+    await page.click('[data-act="spin"]');
+    const roll = Number((await page.locator('.spinner').getAttribute('aria-label')).match(/\d/)[0]);
+    await page.click(`[data-act="square"][data-arg="${roll + 2}"]`);
+    assert.match(await caption(page), /Count on from the start/);
+    await dragTo(page, '.track-me', `[data-act="square"][data-arg="${roll}"]`);
+    assert.equal(await page.locator(`[data-act="square"][data-arg="${roll}"] .track-me`).count(), 1);
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  {
+    // Sound match: a wrong picture says its own first letter; the right one is dragged to the letter.
+    const { context, page, errors } = await open('#/try/first-sounds', { seed: state() });
+    await page.waitForSelector('.sounds');
+    const letter = (await page.locator('.sound-letter').innerText()).trim();
+    const labels = await page
+      .locator('.sound-choice')
+      .evaluateAll(b => b.map(x => x.getAttribute('aria-label')));
+    const right = labels.find(l => l[0] === letter),
+      wrong = labels.find(l => l[0] !== letter);
+    await page.click(`.sound-choice[aria-label="${wrong}"]`);
+    assert.match(await caption(page), new RegExp(`${wrong} starts with ${wrong[0]}`));
+    await dragTo(page, `.sound-choice[aria-label="${right}"]`, '.sound-home');
+    await page.waitForSelector('.sound-pic.new');
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  {
+    // Pack my bag: what is not on the list stays out; closing too soon checks the list; drag packs.
+    const { context, page, errors } = await open('#/try/pack-bag', { seed: state() });
+    await page.waitForSelector('.pack');
+    const need = await page.locator('.pack-need').evaluateAll(n => n.map(x => x.getAttribute('aria-label')));
+    const extra = (
+      await page.locator('.pack-thing').evaluateAll(b => b.map(x => x.getAttribute('aria-label')))
+    ).find(l => !need.includes(l));
+    await page.click(`.pack-thing[aria-label="${extra}"]`);
+    assert.match(await caption(page), /not on the list/);
+    assert.equal(await page.locator('.bag-item').count(), 0);
+    await page.click('[data-act="close"]');
+    assert.equal(await page.locator('.pack-need.checking').count(), 1);
+    assert.equal(await page.locator('.pack-bag.closed').count(), 0);
+    await dragTo(page, `.pack-thing[aria-label="${need[0]}"]`, '.pack-bag');
+    assert.equal(await page.locator('.pack-need.ticked').count(), 1);
+    for (const id of need.slice(1)) await page.click(`.pack-thing[aria-label="${id}"]`);
+    await page.click('[data-act="close"]');
+    await page.waitForSelector('.pack-bag.closed');
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  {
+    // What could I say?: an unkind choice shows the friend's feelings; the kind words are dragged over.
+    const { context, page, errors } = await open('#/try/social-words', { seed: state() });
+    await page.waitForSelector('.social');
+    await page.click('[data-act="choose"]:not([data-arg="0"])');
+    await page.waitForSelector('.social-then:not(.good)');
+    assert.match(await caption(page), /try something else/);
+    await dragTo(page, '[data-act="choose"][data-arg="0"]', '.social-kid.me');
+    await page.waitForSelector('.social-then.good');
+    await page.waitForSelector('.stage.cheer');
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  {
+    // I spy and How do they feel can be played by dragging too.
+    const { context, page, errors } = await open('#/try/feelings', { seed: state() });
+    await page.waitForSelector('.feel');
+    await page.click('[data-act="help"]');
+    await page.click('[data-act="help"]');
+    await page.click('[data-act="help"]');
+    const right = await page.locator('.feel-choice.help-glow').getAttribute('data-arg');
+    await dragTo(page, `.feel-choice[data-arg="${right}"]`, '.feel-kid');
+    await page.waitForSelector('.feel-choice.chosen');
     assert.deepEqual(errors, []);
     await context.close();
   }

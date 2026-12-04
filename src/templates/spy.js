@@ -33,7 +33,7 @@ export default {
   cue: t => `[data-act="spy"][data-arg="${t.target}"]`,
   view(t, st) {
     return html`<div class="spy">
-      <div class="spy-clue">
+      <div class="spy-clue" data-drop="clue">
         <span class="spy-glass" aria-hidden="true">🔍</span
         ><span>I spy something that <b>${t.clue}</b>.</span>
         ${st.level >= 3 ? html`<span class="clue-pic">${picture(t.target)}</span>` : ''}
@@ -47,6 +47,7 @@ export default {
             style="left:${(spot.x / 600) * 100 - w / 2}%;bottom:${100 - (spot.y / 380) * 100}%;width:${w}%"
             data-act="spy"
             data-arg="${id}"
+            data-drag="${id}"
             aria-label="${label(id)}"
           >
             ${picture(id)}
@@ -66,6 +67,9 @@ export default {
       t.found = true;
       return 'right';
     }
+  },
+  drop(t, st, drag, drop) {
+    return drop === 'clue' ? this.act.spy(t, st, drag) : undefined;
   },
   praise: t => `Yes! The ${label(t.target)} ${t.clue}.`
 };

@@ -83,7 +83,7 @@ export default {
   view(t, st) {
     return html`<div class="feel">
       <div class="feel-scene">
-        <span class="feel-kid">${raw(kidSvg(t.friend, t.target))}</span>
+        <span class="feel-kid" data-drop="kid">${raw(kidSvg(t.friend, t.target))}</span>
         <span class="feel-prop">${picture(t.prop)}</span>
         <p class="feel-story">${t.story}</p>
       </div>
@@ -97,6 +97,7 @@ export default {
                 : ''}"
               data-act="feeling"
               data-arg="${f}"
+              data-drag="${f}"
             >
               ${raw(feelFace(f))}<b>${f}</b>
             </button>`
@@ -116,6 +117,9 @@ export default {
       t.answered = true;
       return 'right';
     }
+  },
+  drop(t, st, drag, drop) {
+    return drop === 'kid' ? this.act.feeling(t, st, drag) : undefined;
   },
   praise: t => `Yes. ${t.friend.name} feels ${t.target}. ${HELPS[t.target]}`
 };

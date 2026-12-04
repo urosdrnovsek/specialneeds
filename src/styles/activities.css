@@ -17,6 +17,9 @@
 }
 [data-drag] {
   cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 /* ---- Shopping ---- */
@@ -1360,5 +1363,815 @@
   }
   .seq-title {
     font-size: 1.15rem;
+  }
+}
+
+/* ---- Star hunt ---- */
+.hunt {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'card card' 'grid side';
+  gap: 10px 16px;
+  align-items: center;
+}
+.hunt-card {
+  grid-area: card;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px;
+  border-radius: 18px;
+  background: #fff7e0;
+  border: 3px solid #e8d49a;
+  font-size: 1.2rem;
+}
+.hunt-look {
+  width: 46px;
+}
+.hunt-grid {
+  grid-area: grid;
+  justify-self: center;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 8px;
+  width: min(100%, calc(var(--cols) * 92px), calc((100dvh - 300px) * var(--cols) / 4.4));
+}
+.hunt-item {
+  aspect-ratio: 1;
+  border: 3px solid #e6dccb;
+  border-radius: 16px;
+  background: #fff;
+  padding: 8%;
+  transition:
+    transform 0.15s,
+    opacity 0.2s;
+}
+.hunt-item.found {
+  opacity: 0.25;
+  border-style: dashed;
+  background: #f1fbf4;
+}
+.hunt-item.checking {
+  border-color: #e0b23a;
+  background: #fff6d6;
+  box-shadow: 0 0 0 4px rgba(224, 178, 58, 0.35);
+}
+.hunt-item:not(.found):hover {
+  transform: scale(1.06);
+}
+.hunt-shape {
+  display: block;
+  width: 100%;
+}
+.hunt-side {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 170px;
+}
+.hunt-jar {
+  position: relative;
+  width: 130px;
+  min-height: 130px;
+  padding: 26px 10px 10px;
+  border: 4px solid #8fb7c9;
+  border-top-width: 10px;
+  border-radius: 18px 18px 30px 30px;
+  background: rgba(207, 230, 239, 0.45);
+}
+.jar-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+}
+.jar-item {
+  width: 30px;
+  animation: hop 0.5s ease-out;
+}
+.jar-count {
+  position: absolute;
+  top: -22px;
+  right: -14px;
+  min-width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--go);
+  color: #fff;
+  font-size: 1.3rem;
+}
+.hunt-done {
+  font-size: 1rem;
+  padding: 12px 14px;
+  min-height: var(--tap);
+}
+
+/* ---- Teddy says ---- */
+.follow {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.follow-says {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: 18px;
+  background: #f3f7ff;
+  border: 3px solid #cfdcf5;
+  font-size: 1.1rem;
+}
+.follow-bubble {
+  font-size: 1.6rem;
+}
+.follow-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.follow-steps li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.98rem;
+}
+.follow-steps li .pic {
+  width: 34px;
+}
+.follow-steps li.did {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+.follow-steps li.now {
+  font-weight: 800;
+}
+.follow-places {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: min(100%, 720px);
+}
+.follow-place {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 8px;
+  border: 3px dashed transparent;
+  border-radius: 20px;
+  background: #fbf6ec;
+  font-size: 1.05rem;
+}
+.follow-place.ready {
+  border-color: #9fc7a9;
+}
+.follow-cont {
+  position: relative;
+  width: min(100%, 150px);
+  display: block;
+}
+.follow-cont svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  z-index: 1;
+}
+.cont-items {
+  position: absolute;
+  inset: -4% 10% auto;
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  z-index: 0;
+}
+.in-it {
+  width: 46%;
+  max-width: 56px;
+}
+.follow-teddy {
+  position: relative;
+  width: min(100%, 110px);
+  display: block;
+}
+.follow-teddy .teddy {
+  display: block;
+  width: 100%;
+}
+/* Teddy holds what he is given: between his paws, in front of his tummy. */
+.teddy-holds {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  top: 48%;
+  display: flex;
+  justify-content: center;
+}
+.teddy-holds .in-it {
+  width: 60%;
+  margin: 0 -14%;
+}
+.follow-mat {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 14px;
+  min-height: 96px;
+  border-radius: 22px;
+  background: #e9f2e2;
+  width: min(100%, 720px);
+}
+.follow-thing {
+  width: 84px;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 3px 0 rgba(35, 50, 58, 0.12);
+  transition: transform 0.15s;
+}
+.follow-thing.held {
+  transform: translateY(-10px) scale(1.08);
+  box-shadow:
+    0 0 0 4px var(--go),
+    0 10px 18px rgba(35, 50, 58, 0.2);
+}
+
+/* ---- Number track ---- */
+.track {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.track-top {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 104px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 22px;
+  background: #fff3cf;
+  box-shadow: 0 4px 0 #e0c27a;
+  font-size: 1.2rem;
+}
+.spin-face {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: #fff;
+  border: 3px solid #2e3a3f;
+  font-size: 2rem;
+}
+.spinner:not(.spun) .spin-face {
+  animation: wobble 1.6s ease-in-out infinite;
+}
+.spinner.spun {
+  background: #e9f6ee;
+  box-shadow: 0 4px 0 #9fc7a9;
+}
+.spinner:disabled {
+  opacity: 1;
+  cursor: default;
+}
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+.spin-dots {
+  width: 80%;
+}
+.track-goal {
+  margin: 0;
+  font-size: 1.3rem;
+}
+.track-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) repeat(var(--n), minmax(0, 1fr));
+  gap: 4px;
+  width: min(100%, 980px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.track-start,
+.track-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.track-start {
+  align-items: center;
+  font-size: 0.85rem;
+}
+.track-sq {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 0.8;
+  border: 3px solid #2e3a3f;
+  border-radius: 12px;
+  background: #ffe9a8;
+  font-size: clamp(1rem, 3.2vw, 1.8rem);
+  padding: 0;
+}
+.track-cell:nth-child(odd) .track-sq {
+  background: #cfe6ef;
+}
+.track-sq.past {
+  filter: saturate(0.5) brightness(1.05);
+}
+.track-sq.last {
+  background: #ffd0c2;
+}
+.track-sq b {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6%;
+}
+.track-me {
+  position: absolute;
+  left: 50%;
+  bottom: 42%;
+  width: min(90%, 60px);
+  transform: translateX(-50%);
+  cursor: grab;
+  animation: hop 0.5s ease-out;
+}
+.track-start .track-me {
+  position: static;
+  transform: none;
+  width: min(100%, 60px);
+}
+.track-counter {
+  display: block;
+  width: 100%;
+}
+
+/* ---- Sound match ---- */
+.sounds {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.sound-home {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 18px;
+  border-radius: 26px;
+  background: #f4efff;
+  border: 4px dashed #b9a5e3;
+}
+.sound-letter {
+  font-size: clamp(3.4rem, 10vw, 5.4rem);
+  line-height: 1;
+  color: #6d4fb0;
+  min-width: 1.2em;
+  text-align: center;
+}
+.sound-pics {
+  display: flex;
+  gap: 12px;
+}
+.sound-pic {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: clamp(80px, 18vw, 120px);
+  font-style: normal;
+}
+.sound-pic i {
+  font-style: normal;
+  font-weight: 700;
+}
+.sound-pic.empty {
+  aspect-ratio: 1;
+  justify-content: center;
+  border: 3px dashed #b9a5e3;
+  border-radius: 18px;
+  font-size: 2.4rem;
+  color: #9a86c8;
+}
+.sound-pic.new {
+  animation: hop 0.6s ease-out;
+}
+.sound-choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+.sound-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: clamp(96px, 24vw, 150px);
+  padding: 8px;
+  border-radius: 20px;
+  background: #fff;
+  border: 3px solid #e6dccb;
+  font-size: 1.05rem;
+}
+
+/* ---- Pack my bag ---- */
+.pack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.pack-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 16px;
+  background: #fff;
+  border: 3px solid #cfdcf5;
+  box-shadow: 4px 4px 0 #cfdcf5;
+}
+.pack-title {
+  font-size: 1.1rem;
+  margin-right: 4px;
+}
+.pack-need {
+  position: relative;
+  width: 58px;
+  padding: 3px;
+  border-radius: 12px;
+  border: 2px solid #e6dccb;
+}
+.pack-need i {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #9fc7a9;
+  color: var(--go);
+  font-style: normal;
+  font-weight: 900;
+}
+.pack-need.ticked {
+  background: #eaf7ee;
+}
+.pack-need.ticked i {
+  background: var(--go);
+  color: #fff;
+}
+.pack-need.checking {
+  border-color: #e0b23a;
+  box-shadow: 0 0 0 4px rgba(224, 178, 58, 0.4);
+}
+.pack-room {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 16px;
+  width: min(100%, 860px);
+}
+.pack-shelf {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  border-bottom: 12px solid #b8865a;
+  border-radius: 12px 12px 4px 4px;
+  background: #fbf1de;
+  min-height: 100px;
+}
+.pack-thing {
+  width: 82px;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 3px 0 rgba(35, 50, 58, 0.12);
+}
+.pack-bag {
+  position: relative;
+  width: 190px;
+  aspect-ratio: 200 / 170;
+}
+.pack-bag svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Packed things sit inside the bag: their lower half is hidden behind its front. */
+.bag-items {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 22%;
+  display: flex;
+  justify-content: center;
+}
+.bag-item {
+  width: 34%;
+  margin: 0 -6%;
+}
+.bag-front {
+  pointer-events: none;
+}
+.pack-bag.closed {
+  animation: hop 0.6s ease-out;
+}
+.pack-close {
+  min-height: var(--tap);
+}
+
+/* ---- What could I say? ---- */
+.social {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.social-story,
+.social-q {
+  margin: 0;
+  font-size: 1.15rem;
+  text-align: center;
+}
+.social-scene {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  width: min(100%, 640px);
+}
+.social-kid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 32%;
+  max-width: 170px;
+  padding-top: 64px;
+}
+.social-kid .kid-art {
+  width: 100%;
+}
+.social-kid.me {
+  border-radius: 22px;
+  border: 3px dashed #cfdcf5;
+}
+.social-prop {
+  width: 18%;
+  max-width: 80px;
+  margin-bottom: 1.6em; /* rests on the same ground line as the children's feet, above their names */
+}
+.social-said,
+.social-then {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(46vw, 230px);
+  padding: 6px 10px;
+  border-radius: 14px;
+  background: #fff;
+  border: 3px solid #2e3a3f;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  animation: hop 0.5s ease-out;
+  z-index: 2;
+}
+.social-then {
+  background: #ffe7e2;
+  border-color: #c4613f;
+}
+.social-then.good {
+  background: #e6f6ea;
+  border-color: var(--go);
+}
+.social-choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: min(100%, 860px);
+}
+.social-choice {
+  flex: 1 1 200px;
+  max-width: 280px;
+  min-height: var(--tap);
+  padding: 10px 14px;
+  border-radius: 20px;
+  border: 3px solid #2e3a3f;
+  background: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  box-shadow: 0 4px 0 rgba(35, 50, 58, 0.15);
+}
+.social-result {
+  display: none;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: #ffe7e2;
+  border: 2px solid #c4613f;
+  font-size: 0.95rem;
+  text-align: center;
+}
+.social-result.good {
+  background: #e6f6ea;
+  border-color: var(--go);
+}
+.social-choice.chosen {
+  background: #e6f6ea;
+  border-color: var(--go);
+}
+
+@media (max-width: 640px) {
+  .hunt {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'card' 'grid' 'side';
+  }
+  .hunt-grid {
+    width: min(100%, calc(var(--cols) * 80px), calc((100dvh - 360px) * var(--cols) / 4.4));
+  }
+  .hunt-side {
+    flex-direction: row;
+    width: auto;
+  }
+  .hunt-jar {
+    width: 96px;
+    min-height: 70px;
+    padding: 14px 6px 6px;
+  }
+  .jar-item {
+    width: 20px;
+  }
+  .follow-thing,
+  .pack-thing {
+    width: 64px;
+  }
+  .follow-place {
+    padding: 4px;
+    font-size: 0.9rem;
+  }
+  .follow-mat {
+    min-height: 80px;
+    padding: 8px;
+  }
+  .track-top {
+    gap: 12px;
+  }
+  .track-board {
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 2px;
+  }
+  .track-start {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 6px;
+    min-height: 0;
+  }
+  .track-start .track-me {
+    width: 40px;
+  }
+  .track-sq {
+    border-width: 2px;
+    border-radius: 8px;
+    aspect-ratio: 0.6;
+  }
+  .pack-room {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .pack-bag {
+    width: 140px;
+  }
+  .pack-need {
+    width: 46px;
+  }
+  .social-story,
+  .social-q {
+    font-size: 1rem;
+  }
+  /* Phones: what was said and what happened go in one line under the picture, not in bubbles. */
+  .social-kid {
+    padding-top: 0;
+    width: 30%;
+  }
+  .social-said,
+  .social-then {
+    display: none;
+  }
+  .social-result {
+    display: block;
+  }
+  .social-choice {
+    flex-basis: 100%;
+    max-width: none;
+    min-height: 52px;
+    padding: 8px 12px;
+  }
+}
+
+/* Big screens: the new games grow to use the stage (still fitting 1024 × 768). */
+@media (min-width: 900px) and (min-height: 700px) {
+  .hunt-grid {
+    width: min(100%, calc(var(--cols) * 118px), calc((100dvh - 300px) * var(--cols) / 4.4));
+  }
+  .hunt-jar {
+    width: 150px;
+    min-height: 160px;
+  }
+  .follow-places {
+    width: min(100%, 860px);
+  }
+  .follow-cont {
+    width: min(100%, 190px);
+  }
+  .follow-teddy {
+    width: min(100%, 120px);
+  }
+  .follow-thing {
+    width: 104px;
+  }
+  .follow-mat {
+    width: min(100%, 860px);
+  }
+  .sound-choice {
+    width: 170px;
+    font-size: 1.2rem;
+  }
+  .sound-pic {
+    width: 140px;
+  }
+  .pack-thing {
+    width: 104px;
+  }
+  .pack-need {
+    width: 72px;
+  }
+  .pack-bag {
+    width: 250px;
+  }
+  .pack-room {
+    width: min(100%, 980px);
+  }
+  .social-kid {
+    max-width: 210px;
+  }
+  .social-prop {
+    max-width: 100px;
+  }
+  .social-story,
+  .social-q {
+    font-size: 1.3rem;
+  }
+  .social-said,
+  .social-then {
+    font-size: 1.05rem;
+    max-width: 260px;
+  }
+  .track-board {
+    width: min(100%, 1000px);
   }
 }

@@ -23,14 +23,15 @@ const SKY = `<svg class="sky-art" viewBox="0 0 1200 800" preserveAspectRatio="xM
   ${[90, 260, 980, 1120, 420, 760].map((x, i) => `<g class="flowerlet" transform="translate(${x} ${700 + (i % 3) * 26})"><path d="M0 0V-26" stroke="#5f9e5f" stroke-width="4"/><circle cy="-30" r="9" fill="${['#ef8fb0', '#ffd76a', '#b98ad9'][i % 3]}"/><circle cy="-30" r="3.5" fill="#fff6c9"/></g>`).join('')}
 </svg>`;
 
-/** The card a friend shows after hello: their short course, one tap away. */
+/** The card a friend shows after hello: what is hard for them at school, and the games that help. */
 function offerCard(k) {
   const goals = k.course.goals.map(goalById);
   return html`<div class="offer-card">
     <span class="offer-kid" aria-hidden="true">${raw(kidSvg(k))}</span>
     <div class="offer-text">
       <p class="offer-hello">${k.hello}</p>
-      <p><b>${k.name}’s course:</b> ${k.course.title}</p>
+      <p class="offer-problem"><span class="offer-at">At school:</span> “${k.problem}”</p>
+      <p><b>${k.name}’s games:</b> ${k.course.title}</p>
       <ul class="offer-steps" aria-label="In ${k.name}’s course">
         ${goals.map(
           g =>
@@ -222,7 +223,7 @@ export function entranceView() {
           }, 800);
           setTimeout(() => ring.classList.remove('party'), 5200);
           say('Everyone is here! We are all different, and we all play together!');
-        } else say(`${k.hello} ${k.offer}`);
+        } else say(`${k.hello} ${k.problem} ${k.offer}`);
       },
       play() {
         sound.right();

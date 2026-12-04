@@ -11,6 +11,12 @@ import pairs from './pairs.js';
 import pattern from './pattern.js';
 import feel from './feel.js';
 import catchGame from './catch.js';
+import hunt from './hunt.js';
+import follow from './follow.js';
+import track from './track.js';
+import sounds from './sounds.js';
+import pack from './pack.js';
+import social from './social.js';
 
 export const TEMPLATES = {
   find,
@@ -25,5 +31,11 @@ export const TEMPLATES = {
   pairs,
   pattern,
   feel,
-  catch: catchGame
+  catch: catchGame,
+  hunt,
+  follow,
+  track,
+  sounds,
+  pack,
+  social
 };

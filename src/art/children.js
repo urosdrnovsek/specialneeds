@@ -1,8 +1,9 @@
 // The children of the welcome circle. Each child is drawn from the same parts (so they belong
 // together) with their own skin, hair, clothes and the thing that is part of their life: a
 // wheelchair, a talker (AAC tablet), ear defenders, glasses, hearing aids, a walker, a white cane or a
-// fidget spinner. Each friend also offers a short course of two favourite activities. Every figure
-// stands (or sits) on the ground line y = 192 in a 140 × 200 box.
+// fidget spinner. Each friend tells about something that is hard for them at school and offers a short
+// course of games that help with it. Every figure stands (or sits) on the ground line y = 192 in a
+// 140 × 200 box.
 
 export const KIDS = [
   {
@@ -15,8 +16,9 @@ export const KIDS = [
     pants: '#3f6fb5',
     extra: 'wheelchair',
     hello: 'Hi! I’m Leo. Zoom, zoom!',
-    course: { title: 'Where is it?', goals: ['in-on-under', 'sort-groups', 'catch-clues'] },
-    offer: 'Let’s hide my toy, tidy up and play catch!'
+    problem: 'I don’t know how to join in at playtime, so I often play on my own.',
+    course: { title: 'Joining in', goals: ['social-words', 'feelings', 'catch-names'] },
+    offer: 'These games help me practise what to say to friends.'
   },
   {
     id: 'mia',
@@ -28,8 +30,9 @@ export const KIDS = [
     pants: '#5b4b8a',
     extra: 'aac',
     hello: 'Hello! I talk with my tablet.',
-    course: { title: 'Talk and play', goals: ['ask-want', 'feelings', 'catch-names'] },
-    offer: 'Let’s talk, find feelings and play catch!'
+    problem: 'My friends don’t always understand what I want to say.',
+    course: { title: 'Asking with my tablet', goals: ['ask-want', 'ask-more', 'catch-names'] },
+    offer: 'These games help me ask for what I want.'
   },
   {
     id: 'sam',
@@ -41,8 +44,9 @@ export const KIDS = [
     pants: '#2f4858',
     extra: 'ear',
     hello: 'Hi! My ear defenders keep it quiet.',
-    course: { title: 'Quiet and calm', goals: ['calm-breathe', 'feelings', 'calm-choose'] },
-    offer: 'Let’s take slow, quiet breaths together.'
+    problem: 'When the classroom gets loud, my body feels too much and I can’t calm down.',
+    course: { title: 'Calm body', goals: ['calm-breathe', 'feelings', 'calm-choose'] },
+    offer: 'These games help me calm my body and say how I feel.'
   },
   {
     id: 'ava',
@@ -54,8 +58,9 @@ export const KIDS = [
     pants: '#f0a34a',
     extra: 'glasses',
     hello: 'Hello! I can see you!',
-    course: { title: 'Look closely', goals: ['spy-clues', 'pairs', 'know-things'] },
-    offer: 'Let’s look closely and play I spy!'
+    problem: 'Numbers get muddled in my head when we do maths.',
+    course: { title: 'Number games', goals: ['number-track', 'count-5', 'patterns'] },
+    offer: 'These games help me count on and see how numbers go.'
   },
   {
     id: 'noah',
@@ -67,8 +72,9 @@ export const KIDS = [
     pants: '#5f7d3a',
     extra: 'hearing',
     hello: 'Hi! I hear you with my hearing aids.',
-    course: { title: 'What comes next?', goals: ['routines', 'patterns', 'remember-plan'] },
-    offer: 'What comes next? Let’s find out!'
+    problem: 'The teacher says lots of words I don’t know, and then I don’t know what to do.',
+    course: { title: 'Words and directions', goals: ['know-things', 'in-on-under', 'spy-clues'] },
+    offer: 'These games help me learn words and follow directions.'
   },
   {
     id: 'zara',
@@ -80,8 +86,9 @@ export const KIDS = [
     pants: '#365f8f',
     extra: 'walker',
     hello: 'Hello! Step, step, step!',
-    course: { title: 'Sort and count', goals: ['sort-groups', 'count-5', 'know-food'] },
-    offer: 'Let’s sort and count together!'
+    problem: 'Letters and sounds are tricky for me when we learn to read.',
+    course: { title: 'Sounds and letters', goals: ['first-sounds', 'letters', 'build-words'] },
+    offer: 'These games help me hear sounds and match them to letters.'
   },
   {
     id: 'ben',
@@ -93,8 +100,9 @@ export const KIDS = [
     pants: '#36454f',
     extra: 'cane',
     hello: 'Hi! Tap, tap goes my cane.',
-    course: { title: 'Shopping trip', goals: ['know-things', 'count-5', 'know-animals'] },
-    offer: 'Let’s go shopping for Teddy!'
+    problem: 'I forget what I need and what comes next, so I am never ready.',
+    course: { title: 'Getting ready', goals: ['pack-bag', 'routines', 'remember-plan'] },
+    offer: 'These games help me plan and get ready, step by step.'
   },
   {
     id: 'lily',
@@ -106,8 +114,9 @@ export const KIDS = [
     pants: '#8a5bb8',
     extra: 'spinner',
     hello: 'Hello! Watch my spinner spin!',
-    course: { title: 'Letters and words', goals: ['letters', 'build-words'] },
-    offer: 'Let’s find letters and build words!'
+    problem: 'In class I keep looking around. I can’t keep my mind on the work the teacher gives me.',
+    course: { title: 'Focus games', goals: ['star-hunt', 'remember-plan', 'pairs'] },
+    offer: 'These games help me look carefully, listen and check my work.'
   }
 ];
 

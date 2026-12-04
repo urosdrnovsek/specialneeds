@@ -1,7 +1,7 @@
 // The goal library. A goal is what a grown-up wants to practise; it names an activity template, the
 // default targets (words, letters, routines…) and plain-language guidance. Professionals can change the
 // targets for each child.
-import { DECODABLE, LETTERS, ROUTINES, GROUPS, CLUES, PLACES } from './words.js';
+import { FIRST_SOUNDS, DECODABLE, LETTERS, ROUTINES, GROUPS, CLUES, PLACES } from './words.js';
 
 export const AREAS = [
   { id: 'words', name: 'Words & understanding', colour: '#4f7fd1' },
@@ -26,6 +26,8 @@ export const GOALS = [
     why: 'Finds a named object among others: understanding words (receptive vocabulary).',
     how: 'Say the word once, then wait. If the child is unsure, the help button shows the way, step by step.',
     away: 'At home, ask for the same things: “Can you give me the cup?”',
+    evidence:
+      'Teaching word meanings directly, with pictures, real things and repeated chances to use them, helps young children learn words (Marulis & Neuman, 2010, a review of 67 studies). The words still need to be used in everyday life.',
     targets: [
       'cup',
       'ball',
@@ -50,6 +52,8 @@ export const GOALS = [
     why: 'Understands the names of everyday foods.',
     how: 'Name the food during snack time too. Offer real foods to touch and taste when it is safe.',
     away: 'Unpack the shopping together and name each food.',
+    evidence:
+      'Teaching word meanings directly, with pictures and real things, helps young children learn words (Marulis & Neuman, 2010). Name the real foods at snack time too.',
     targets: [
       'apple',
       'banana',
@@ -74,6 +78,8 @@ export const GOALS = [
     why: 'Understands the names of common animals (shown as soft toys).',
     how: 'Make the animal’s sound together after each find.',
     away: 'Find the same animals in a picture book or at the park.',
+    evidence:
+      'Teaching word meanings directly, with pictures and repeated use, helps young children learn words (Marulis & Neuman, 2010).',
     targets: [
       'puppy',
       'kitten',
@@ -96,6 +102,8 @@ export const GOALS = [
     why: 'Understands categories: food, toys, clothes, bath time, kitchen.',
     how: 'Name the group as each thing goes in: “Banana is food.”',
     away: 'Tidy toys and clothes into different boxes at home.',
+    evidence:
+      'Talking about what things are for and which group they belong to is a common part of vocabulary teaching; there is no study of this game itself.',
     targets: ['food|toys', 'clothes|food', 'bathroom|kitchen', 'toys|clothes'],
     groups: GROUPS
   }),
@@ -108,6 +116,8 @@ export const GOALS = [
     why: 'Follows an instruction with a position word.',
     how: 'Start with “in” and “on”. Add “under” and “next to” when those are easy.',
     away: 'Play hide-and-find with a teddy: “Put teddy under the table.”',
+    evidence:
+      'Position words are often taught to children with language difficulties, but the research on how best to teach them is limited and indirect. Act them out with real toys too.',
     targets: Object.keys(PLACES)
   }),
   g({
@@ -119,6 +129,8 @@ export const GOALS = [
     why: 'Builds a two-symbol request, like on an AAC device: “I want” + a thing.',
     how: 'Model it first: tap “I want” and a toy while you say it. Any toy the child asks for is right.',
     away: 'Keep favourite things in sight but out of reach, and wait for a request (spoken, signed or pointed).',
+    evidence:
+      'Grown-ups modelling on the child’s own picture board or device while they talk (aided language modelling) helps children use and understand symbols (Biggs et al., 2018; Sennott et al., 2016). Use the child’s real AAC system for real requests.',
     targets: ['ball', 'teddy-bear', 'toy-car', 'balloon', 'drum', 'apple', 'kite', 'puppet'],
     choices: 4
   }),
@@ -132,6 +144,8 @@ export const GOALS = [
     why: 'Uses “more” to keep a game going, one of the most useful early words.',
     how: 'Pause the game and wait. Model “more” on the board while you say it.',
     away: 'At snack time, give a little and wait for “more”.',
+    evidence:
+      'Aided language modelling (pointing to symbols while you talk) helps children learn to use them (Sennott et al., 2016). Use the child’s real AAC system in real play.',
     targets: ['building-block', 'ball', 'apple', 'balloon'],
     choices: 3
   }),
@@ -144,6 +158,8 @@ export const GOALS = [
     why: 'Understands the order of everyday routines (first, next, last).',
     how: 'Say the steps with “first … then …”. Use the same words at home.',
     away: 'Take photos of a real routine and put them in order together.',
+    evidence:
+      'Visual schedules and other visual supports are an established evidence-based practice for autistic children (NCAEP, 2020). The real routine at home or school matters more than the game.',
     targets: Object.keys(ROUTINES),
     routines: ROUTINES
   }),
@@ -156,6 +172,8 @@ export const GOALS = [
     why: 'Understands what things are for (“something we drink from”).',
     how: 'Give the clue, wait, then the help button shows a picture.',
     away: 'Play I spy at home: “I spy something we sit on.”',
+    evidence:
+      'Talking about what things are for builds word knowledge (Marulis & Neuman, 2010); there is no study of this game itself.',
     targets: Object.keys(CLUES),
     clues: CLUES
   }),
@@ -169,6 +187,8 @@ export const GOALS = [
     why: 'Finds a letter by its name, with a picture word to help (s, like sun).',
     how: 'Choose the letters already taught in Settings. Say the letter’s sound as well as its name.',
     away: 'Find the same letters on signs and packets.',
+    evidence:
+      'Knowing letters and their sounds is one of the strongest early predictors of reading, and systematic phonics teaching helps (National Reading Panel, 2000).',
     targets: null, // the taught letters
     letters: LETTERS
   }),
@@ -181,21 +201,23 @@ export const GOALS = [
     why: 'Puts letters in order to make a short word (sounding out and spelling).',
     how: 'Only words made of taught letters are used. Say each sound as a letter goes in, then blend.',
     away: 'Make the same words with magnetic letters on the fridge.',
+    evidence:
+      'Systematic phonics, including building words from letter sounds, helps children learn to read and spell (National Reading Panel, 2000). Use it alongside a full reading programme.',
     targets: null, // decodable words from the taught letters
     words: DECODABLE
   }),
   g({
     id: 'remember-plan',
     area: 'focus',
-    template: 'sequence',
-    variant: 'memory',
-    title: 'Remembers a short plan',
-    activity: 'Remember',
-    why: 'Holds a short picture plan in mind and follows it (working memory and planning).',
-    how: 'Look at the plan together and say it. It hides when the child starts; “peek” is always allowed.',
-    away: 'Give a two-step job with a picture plan: “Shoes, then coat.”',
-    targets: ['2', '3'],
-    pool: ['cup', 'ball', 'book', 'apple', 'shoe', 'hat', 'spoon', 'teddy-bear', 'sock', 'banana']
+    template: 'follow',
+    title: 'Remembers and follows instructions',
+    activity: 'Teddy says',
+    why: 'Listens to an instruction with 1, 2 or 3 steps, keeps it in mind and does it in order (working memory for classroom instructions).',
+    how: 'Say the instruction once, then wait. Start with 1 or 2 steps. If the child is stuck, the help button shows the steps as pictures, then shows the way.',
+    away: 'Give real two-step jobs and show them while you say them: “Put your cup in the sink, then get your shoes.”',
+    evidence:
+      'Children remember spoken instructions better when they carry them out or see them shown (Waterman et al., 2017). Computer memory training improves the trained game but has not been shown to improve following instructions in class (Gathercole et al., 2019; Cortese et al., 2015), so practise with real classroom instructions too.',
+    targets: ['1', '2', '3']
   }),
   g({
     id: 'calm-breathe',
@@ -206,6 +228,8 @@ export const GOALS = [
     why: 'Practises a slow, comfortable breath with a picture to follow.',
     how: 'Breathe with the child. Stop if it feels uncomfortable; watching is fine too.',
     away: 'Use the same “smell the flower, blow the candle” breath before a hard moment.',
+    evidence:
+      'Slow breathing can lower stress in the moment, but studies show short-term effects only and mixed results for children. Never insist; watching is fine.',
     targets: ['flower'],
     trials: 1
   }),
@@ -219,6 +243,8 @@ export const GOALS = [
     why: 'Tells a grown-up what helps when feelings are big.',
     how: 'Offer the chosen thing for real when you can.',
     away: 'Keep a small calm-choice card on the fridge.',
+    evidence:
+      'Visual supports help children communicate and cope (NCAEP, 2020). A chosen calm item only helps if it is really available when feelings are big.',
     targets: ['choose'],
     trials: 1
   })
@@ -234,6 +260,8 @@ GOALS.push(
     why: 'Gives an exact number of things: counting with one number for each thing.',
     how: 'Count out loud together as each thing goes on the plate, touching each one. The last number says how many.',
     away: 'Lay the table together: “We need 3 spoons.”',
+    evidence:
+      'Counting games that practise one number for each thing and “the last number says how many” are part of early maths programmes such as Building Blocks, which improved maths in trials (Clements & Sarama, 2008).',
     targets: ['1', '2', '3', '4', '5'],
     things: [
       'apple',
@@ -257,6 +285,8 @@ GOALS.push(
     why: 'Counts larger groups accurately, up to 10.',
     how: 'Move each thing as you count it, so nothing is counted twice.',
     away: 'Count stairs, buttons or grapes together.',
+    evidence:
+      'Counting practice is part of early maths programmes such as Building Blocks, which improved maths in trials (Clements & Sarama, 2008).',
     targets: ['6', '7', '8', '9', '10'],
     things: [
       'apple',
@@ -280,6 +310,8 @@ GOALS.push(
     why: 'Sees what repeats and what comes next (early maths and reasoning).',
     how: 'Say the pattern out loud with a rhythm: “red, blue, red, blue…”. Clap it together.',
     away: 'Make bead strings, or patterns with spoons and forks on the table.',
+    evidence:
+      'Pattern activities are part of early maths programmes such as Building Blocks (Clements & Sarama, 2008); there is no study of this game itself.',
     targets: ['AB', 'AAB', 'ABB', 'ABC']
   }),
   g({
@@ -291,6 +323,8 @@ GOALS.push(
     why: 'Turns cards to find pairs: visual memory, attention and taking it step by step.',
     how: 'Start with 2 or 3 pairs. Name each picture as it turns over.',
     away: 'Play pairs with real socks or shoes.',
+    evidence:
+      'Memory games make children better at memory games; studies of memory and attention training show little improvement in schoolwork or attention in class (Cortese et al., 2015). Play it for fun and turn-taking.',
     targets: ['2', '3', '4', '6'],
     pool: [
       'apple',
@@ -316,6 +350,8 @@ GOALS.push(
     why: 'Recognises happy, sad, angry, scared and surprised from a face and a little story, and learns what helps.',
     how: 'Make the face together in a mirror. Talk about a time you felt that way too.',
     away: 'Name feelings in the moment: “You look angry. The tower fell down.”',
+    evidence:
+      'Teaching children to recognise feelings improves recognising feelings in pictures, but it carries over to real life only a little (review, 2022). Talk about real feelings when they happen.',
     targets: ['happy', 'sad', 'angry', 'scared', 'surprised']
   }),
   g({
@@ -327,6 +363,8 @@ GOALS.push(
     why: 'Listens for a friend’s name and throws the ball to them (listening, turn-taking).',
     how: 'Play the same game with a real soft ball: say a name, then throw.',
     away: 'Roll a ball back and forth, saying “my turn, your turn”.',
+    evidence:
+      'A listening and turn-taking game; there is no study of this game itself. Play it with a real ball too.',
     targets: ['leo', 'mia', 'sam', 'ava', 'noah', 'zara', 'ben', 'lily']
   }),
   g({
@@ -339,7 +377,81 @@ GOALS.push(
     why: 'Finds a friend from a clue about them (“who uses a walker”): listening and learning about difference.',
     how: 'Talk about what each thing helps with: the cane helps Ben find the way, the tablet helps Mia talk.',
     away: 'Notice glasses, wheelchairs and hearing aids out and about, and talk about how they help.',
+    evidence:
+      'A game for talking about difference and the aids friends use; there is no study of this game itself.',
     targets: ['leo', 'mia', 'sam', 'ava', 'noah', 'zara', 'ben', 'lily']
+  })
+);
+
+GOALS.push(
+  g({
+    id: 'star-hunt',
+    area: 'focus',
+    template: 'hunt',
+    title: 'Looks carefully and checks',
+    activity: 'Star hunt',
+    why: 'Finds every matching picture among look-alikes, then checks row by row before saying “finished” (careful looking and checking your own work).',
+    how: 'Teach the check: “Did I look at every row?” Say it together. Praise the checking, not speed. There is no timer.',
+    away: 'Use the same check on worksheets: point along each row before saying “finished”.',
+    evidence:
+      'Teaching children to check and record their own work (self-monitoring) improves on-task behaviour in class for many children with attention difficulties (Bruhn et al., 2020 review). Attention games on their own mostly improve the game itself, not attention in class (Cortese et al., 2015), so use the checking routine in real class work.',
+    targets: ['9', '12', '16'],
+    trials: 2
+  }),
+  g({
+    id: 'pack-bag',
+    area: 'focus',
+    template: 'pack',
+    title: 'Uses a checklist to get ready',
+    activity: 'Pack my bag',
+    why: 'Follows a picture checklist to pack for a trip, leaves out what is not needed, and checks the list before closing the bag (planning and organising).',
+    how: 'Point to each picture on the list and say it. If the child closes the bag too soon, the game checks the list with them.',
+    away: 'Make a real picture checklist for the school bag and check it together each evening.',
+    evidence:
+      'Visual supports such as picture checklists and schedules are an established evidence-based practice for autistic children (NCAEP, 2020). Checklists and self-management help organisation in class for children with attention difficulties; results are modest and depend on using them every day.',
+    targets: ['school', 'swim', 'rain', 'picnic', 'snow', 'art'],
+    trials: 2
+  }),
+  g({
+    id: 'number-track',
+    area: 'numbers',
+    template: 'track',
+    title: 'Counts on along a number track',
+    activity: 'Number track',
+    why: 'Plays a board game on a straight, numbered track: spin 1 or 2, move on and say the numbers on the squares (number order and size).',
+    how: 'Say the numbers on the squares as the counter moves (“5, 6”), not “1, 2”. Play it as a real board game when you can.',
+    away: 'Play snakes and ladders, or draw a 1 to 10 track with chalk and hop along it.',
+    evidence:
+      'Playing a linear number board game for a few short sessions improved preschool children’s number line estimates, counting on and number comparison (Ramani & Siegler, 2008). Effects were measured soon after playing.',
+    targets: ['5', '10'],
+    trials: 1
+  }),
+  g({
+    id: 'first-sounds',
+    area: 'read',
+    template: 'sounds',
+    title: 'Hears the first sound in a word',
+    activity: 'Sound match',
+    why: 'Matches pictures that start with the same sound, with the letter in sight (s, like sun: sock).',
+    how: 'Say the words slowly and stretch the first sound: “sss-un, sss-ock”. Only the letters already taught are used.',
+    away: 'Play “I spy something that starts with sss” at home, with the letter written down.',
+    evidence:
+      'Teaching children to hear sounds in words, especially together with letters, helps early reading and spelling (National Reading Panel, 2000). It works best in short, regular sessions as part of a full reading programme.',
+    targets: null, // the taught letters that have pictures
+    trials: 3
+  }),
+  g({
+    id: 'social-words',
+    area: 'feel',
+    template: 'social',
+    title: 'Knows what to say to friends',
+    activity: 'What could I say?',
+    why: 'Chooses what to say in a playground moment (joining in, waiting for a turn, saying sorry) and sees how the friend feels.',
+    how: 'Read the story together. Talk about the friend’s face after each choice. Then practise the same words in real play.',
+    away: 'Before playtime, choose one sentence to try (“Can I play too?”), then talk about how it went.',
+    evidence:
+      'Social narratives and social skills training are established evidence-based practices for autistic children (NCAEP, 2020). Skills learned on a screen do not carry over to the playground by themselves, so practise them in real play with a grown-up nearby.',
+    targets: ['join', 'turn', 'fall', 'drawing', 'bump']
   })
 );
 
@@ -350,6 +462,7 @@ export const STARTER_GOALS = ['know-things', 'sort-groups', 'ask-want', 'routine
 export function targetsFor(goal, entry, child) {
   if (entry?.targets?.length) return entry.targets;
   if (goal.id === 'letters') return goal.letters.filter(l => child.taught.includes(l));
+  if (goal.id === 'first-sounds') return Object.keys(FIRST_SOUNDS).filter(l => child.taught.includes(l));
   if (goal.id === 'build-words') return goal.words.filter(w => [...w].every(l => child.taught.includes(l)));
   return goal.targets;
 }
