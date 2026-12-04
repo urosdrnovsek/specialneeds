@@ -694,7 +694,8 @@ function state(child = {}, goals = null) {
     assert.match(await page.locator('.ask-given').innerText(), /You asked for the/);
     await page.click('[data-act="no"]');
     await page.waitForSelector('.ask-hand');
-    assert.match(await page.locator('.hand-label').innerText(), new RegExp(want.replace(/-/g, ' '), 'i'));
+    // The label names the toy (a “toy-car” is called “the car”).
+    assert.match(await page.locator('.hand-label').innerText(), new RegExp(want.split('-').at(-1), 'i'));
     assert.deepEqual(errors, []);
     await context.close();
   }
