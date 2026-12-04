@@ -2118,6 +2118,228 @@
   }
 }
 
+/* ---- Plan it, do it ---- */
+.move {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-areas: 'goal steps' 'act act';
+  gap: 12px 18px;
+  align-items: center;
+  max-width: 980px;
+}
+.move-goal {
+  grid-area: goal;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: end;
+  gap: 4px 10px;
+  padding: 10px 14px;
+  border-radius: 22px;
+  background: #eef7f6;
+}
+.move-goal p {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 1.15rem;
+}
+.move-teddy {
+  width: 84px;
+}
+.move-teddy .teddy {
+  display: block;
+  width: 100%;
+}
+.move-props {
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+}
+.move-prop {
+  width: 70px;
+}
+.move-steps {
+  grid-area: steps;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.move-phases {
+  display: flex;
+  gap: 6px;
+}
+.move-phases b {
+  flex: 1;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: #eef1f3;
+  color: #5c6b72;
+  text-align: center;
+  font-size: 0.95rem;
+}
+.move-phases b.past {
+  background: #d9efe1;
+  color: var(--go-dark);
+}
+.move-phases b.now {
+  background: var(--go);
+  color: #fff;
+}
+.move-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 18px;
+}
+.move-plan[data-drop] {
+  outline: 3px dashed #9fc7a9;
+}
+.move-slot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 10px;
+  border: 3px dashed #cfdcf5;
+  border-radius: 14px;
+  background: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.move-slot.filled {
+  border-style: solid;
+  border-color: #cfdcf5;
+}
+.move-slot.next {
+  border-color: #9fc7a9;
+  background: #f4fbf6;
+}
+.move-slot.tip {
+  background: #fff7e0;
+  border-color: #e8d49a;
+}
+.move-slot.doing {
+  border-color: var(--go);
+  box-shadow: 0 0 0 4px rgba(35, 119, 74, 0.25);
+  font-size: 1.2rem;
+}
+.move-slot.did {
+  opacity: 0.55;
+}
+.move-num {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #2e3a3f;
+  color: #fff;
+  font-size: 0.9rem;
+}
+.move-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.move-act {
+  grid-area: act;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+.move-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+  padding: 8px 14px;
+  border: 3px solid #2e3a3f;
+  border-radius: 18px;
+  background: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  box-shadow: 0 4px 0 rgba(35, 50, 58, 0.15);
+}
+.move-card.tip {
+  background: #fff7e0;
+}
+.move-now {
+  flex-basis: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 1.2rem;
+}
+.move-tricky {
+  min-height: var(--tap);
+}
+@media (max-width: 640px) {
+  .move {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'goal' 'steps' 'act';
+    gap: 8px;
+  }
+  .move-goal {
+    grid-template-columns: auto auto 1fr;
+    padding: 6px 10px;
+  }
+  .move-goal p {
+    grid-column: auto;
+    font-size: 0.98rem;
+  }
+  .move-teddy {
+    width: 44px;
+  }
+  .move-prop {
+    width: 40px;
+  }
+  .move-plan {
+    gap: 4px;
+    padding: 2px;
+  }
+  .move-slot {
+    min-height: 34px;
+    padding: 2px 8px;
+    font-size: 0.9rem;
+    gap: 6px;
+  }
+  .move-slot.doing {
+    font-size: 1rem;
+  }
+  .move-num {
+    width: 22px;
+    height: 22px;
+    font-size: 0.8rem;
+  }
+  .move-icon {
+    font-size: 1.2rem;
+  }
+  .move-act {
+    gap: 6px;
+  }
+  .move-card {
+    flex: 1 1 calc(50% - 6px);
+    min-height: 48px;
+    padding: 4px 8px;
+    font-size: 0.88rem;
+    text-align: left;
+  }
+  .move-act .big-btn {
+    min-height: 52px;
+    padding: 8px 20px;
+  }
+  .move-phases b {
+    font-size: 0.85rem;
+  }
+  .move-now {
+    font-size: 1.05rem;
+  }
+}
+
 /* Big screens: the new games grow to use the stage (still fitting 1024 × 768). */
 @media (min-width: 900px) and (min-height: 700px) {
   .hunt-grid {

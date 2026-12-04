@@ -17,6 +17,7 @@ import track from './track.js';
 import sounds from './sounds.js';
 import pack from './pack.js';
 import social from './social.js';
+import move from './move.js';
 
 export const TEMPLATES = {
   find,
@@ -37,5 +38,6 @@ export const TEMPLATES = {
   track,
   sounds,
   pack,
-  social
+  social,
+  move
 };

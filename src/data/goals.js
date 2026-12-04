@@ -452,6 +452,20 @@ GOALS.push(
     evidence:
       'Social narratives and social skills training are established evidence-based practices for autistic children (NCAEP, 2020). Skills learned on a screen do not carry over to the playground by themselves, so practise them in real play with a grown-up nearby.',
     targets: ['join', 'turn', 'fall', 'drawing', 'bump']
+  }),
+  g({
+    id: 'move-plan',
+    area: 'calm',
+    template: 'move',
+    title: 'Plans a movement, does it and checks',
+    activity: 'Plan it, do it',
+    why: 'Learns a real movement (throwing, balancing, jumping, catching, zipping a coat) with Goal, Plan, Do, Check: build the plan, do it for real while saying each step, then check and change the plan if it was tricky.',
+    how: 'Have the things ready (a beanbag and a box, a soft ball, a coat). Stay close and do the moves together. The app cannot see the movement: “I did it” is the child’s own check, so watch and talk about it.',
+    away: 'Use the same four words for any hard everyday task: “What’s the goal? What’s the plan? Do it. Check: did it work?”',
+    evidence:
+      'For children with coordination difficulties (DCD), practising the real task with a goal–plan–do–check strategy (CO-OP) and other task-oriented approaches are recommended over general exercises (international DCD recommendations; Blank et al., 2019). The real practice happens away from the screen; the game only guides it.',
+    targets: ['throw', 'balance', 'jump', 'catch', 'coat'],
+    trials: 1
   })
 );
 

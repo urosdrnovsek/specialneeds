@@ -34,6 +34,7 @@ import { KIDS, FEELINGS } from '../art/children.js';
 import { CLUES as KID_CLUES } from '../templates/catch.js';
 import { TRIPS } from '../templates/pack.js';
 import { SCENES } from '../templates/social.js';
+import { MOVES } from '../templates/move.js';
 
 const TABS = [
   ['today', 'Today'],
@@ -101,6 +102,8 @@ function optionsFor(goal) {
       return Object.keys(TRIPS);
     case 'social':
       return Object.keys(SCENES);
+    case 'move':
+      return Object.keys(MOVES);
     case 'find':
       return goal.variant === 'letter' ? LETTERS : null;
     default:
@@ -121,6 +124,7 @@ function targetName(goal, x) {
   if (goal.template === 'sounds') return `${x} (like ${FIRST_SOUNDS[x]?.[0] || ''})`;
   if (goal.template === 'pack') return TRIPS[x]?.name || x;
   if (goal.template === 'social') return SCENES[x]?.name || x;
+  if (goal.template === 'move') return MOVES[x]?.name || x;
   if (goal.variant === 'letter') return `${x} (${LETTER_WORD[x]})`;
   if (goal.template === 'build') return x;
   if (goal.template === 'count') return `${x} ${x === '1' ? 'thing' : 'things'}`;

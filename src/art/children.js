@@ -100,9 +100,9 @@ export const KIDS = [
     pants: '#36454f',
     extra: 'cane',
     hello: 'Hi! Tap, tap goes my cane.',
-    problem: 'I forget what I need and what comes next, so I am never ready.',
-    course: { title: 'Getting ready', goals: ['pack-bag', 'routines', 'remember-plan'] },
-    offer: 'These games help me plan and get ready, step by step.'
+    problem: 'My body doesn’t do what I plan. Catching, balancing and zipping my coat are hard.',
+    course: { title: 'Plan and move', goals: ['move-plan', 'pack-bag', 'routines'] },
+    offer: 'These games help me plan a move, do it for real and check it.'
   },
   {
     id: 'lily',

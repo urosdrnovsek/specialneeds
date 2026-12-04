@@ -239,7 +239,7 @@ function state(child = {}, goals = null) {
     const { context, page, errors } = await open('#/', { seed: state({ rewards: ['bubbles', 'music'] }) });
     await page.click('[data-act="games"]');
     await page.waitForSelector('.games');
-    assert.equal(await page.locator('.game-card').count(), 26);
+    assert.equal(await page.locator('.game-card').count(), 27);
     await axeCheck(page, 'games');
     const body = await page.locator('body').innerText();
     for (const name of RETIRED) assert(!body.includes(name), name);
@@ -541,8 +541,16 @@ function state(child = {}, goals = null) {
 
   // 3d. The games for each friend's school problem, in one session: all can be finished.
   {
-    const fresh = ['star-hunt', 'pack-bag', 'number-track', 'first-sounds', 'social-words', 'remember-plan'];
-    const { context, page, errors } = await open('#/', { seed: state({ activities: 6 }, fresh) });
+    const fresh = [
+      'star-hunt',
+      'pack-bag',
+      'number-track',
+      'first-sounds',
+      'social-words',
+      'remember-plan',
+      'move-plan'
+    ];
+    const { context, page, errors } = await open('#/', { seed: state({ activities: 7 }, fresh) });
     await page.click('[data-act="play"]');
     await playThrough(page);
     const s = await saved(page);
@@ -673,6 +681,30 @@ function state(child = {}, goals = null) {
     assert.match(await caption(page), /try something else/);
     await dragTo(page, '[data-act="choose"][data-arg="0"]', '.social-kid.me');
     await page.waitForSelector('.social-then.good');
+    await page.waitForSelector('.stage.cheer');
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  {
+    // Plan it, do it: build the plan in order (drag or tap), do each step for real, check; if it
+    // was tricky, change the plan with a tip and try again. The app never claims to see the movement.
+    const { context, page, errors } = await open('#/try/move-plan', { seed: state() });
+    await page.waitForSelector('.move');
+    const n = await page.locator('[data-act="card"]').count();
+    const wrongCard = page.locator('[data-act="card"]:not([data-arg="0"])').first();
+    await wrongCard.click();
+    assert.match(await caption(page), /Not yet\. First:/);
+    await dragTo(page, '[data-act="card"][data-arg="0"]', '.move-slot.next');
+    assert.equal(await page.locator('.move-slot.filled').count(), 1);
+    for (let i = 1; i < n; i++) await page.click(`[data-act="card"][data-arg="${i}"]`);
+    await page.waitForSelector('[data-act="did"]');
+    assert.equal(await page.locator('.move-phases .now').innerText(), 'Do');
+    for (let i = 0; i < n; i++) await page.click('[data-act="did"]');
+    await page.click('[data-act="tricky"]');
+    await dragTo(page, '[data-act="tip"]', '.move-plan');
+    assert.equal(await page.locator('.move-slot.tip').count(), 1, 'the change is now step 1 of the plan');
+    for (let i = 0; i <= n; i++) await page.click('[data-act="did"]');
+    await page.click('[data-act="worked"]');
     await page.waitForSelector('.stage.cheer');
     assert.deepEqual(errors, []);
     await context.close();

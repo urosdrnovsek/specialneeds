@@ -4,14 +4,14 @@
 
 Opening the app now shows **the welcome circle**, a page about difference: _“We are all different — and we all play together.”_ Eight children with different skin colours, hair and bodies stand in a ring around a big Play button. Each one lives with something of their own: Leo's wheelchair, Mia's talker (AAC tablet), Sam's ear defenders, Ava's glasses, Noah's hearing aids, Zara's walker, Ben's white cane and Lily's fidget spinner.
 
-The friends throw a beach ball to each other. Tap a friend and the ball flies to them in an arc; they catch it, wave, say hello, tell **a problem they have at school** in their own words, and offer **three games that help with it** (then a treat). For example Lily: _“In class I keep looking around. I can't keep my mind on the work the teacher gives me”_ → Star hunt, Teddy says, Memory pairs. Leo finds joining in at playtime hard, Sam can't calm down when the class is loud, Mia's friends don't always understand what Mia says, Ava's numbers get muddled, Noah doesn't know the teacher's words, Zara finds letters and sounds tricky, and Ben is never ready. The games were chosen from what research supports for each need, with honest limits: see [docs/evidence.md](docs/evidence.md). The aids are part of who the friends are and are not linked to their problems. The friend comes along in the session. When everyone has been greeted, the circle dances and the ball goes all the way round. Or the child just presses **Play** for the planned session, or opens **All games** (top of the circle) to pick any game directly; a game played from there is saved as normal practice and ends with the child's treat. What the app says after a try is also shown as a short caption, for children who cannot hear it or play with the sound off.
+The friends throw a beach ball to each other. Tap a friend and the ball flies to them in an arc; they catch it, wave, say hello, tell **a problem they have at school** in their own words, and offer **three games that help with it** (then a treat). For example Lily: _“In class I keep looking around. I can't keep my mind on the work the teacher gives me”_ → Star hunt, Teddy says, Memory pairs. Leo finds joining in at playtime hard, Sam can't calm down when the class is loud, Mia's friends don't always understand what Mia says, Ava's numbers get muddled, Noah doesn't know the teacher's words, Zara finds letters and sounds tricky, and Ben's body doesn't do what Ben plans (catching, balancing, zipping a coat). The games were chosen from what research supports for each need, with honest limits: see [docs/evidence.md](docs/evidence.md). The aids are part of who the friends are and are not linked to their problems. The friend comes along in the session. When everyone has been greeted, the circle dances and the ball goes all the way round. Or the child just presses **Play** for the planned session, or opens **All games** (top of the circle) to pick any game directly; a game played from there is saved as normal practice and ends with the child's treat. What the app says after a try is also shown as a short caption, for children who cannot hear it or play with the sound off.
 
 **Voice.** The app picks the calmest natural woman's voice the device offers, and speaks a little slower and lower than the default. Grown-ups can choose another voice in Child settings, or record their own.
 
 This redesign follows [docs/redesign-blueprint.md](docs/redesign-blueprint.md):
 
 - **Planned sessions.** The child chooses a treat (bubbles or the music circle). A picture schedule and token stars show how far there is to go. A few short activities follow, chosen from the child's goals (least recently practised first), then the treat and a celebration. Progression is automatic, nothing is timed, and _Break_ and _Stop_ are always there.
-- **One task engine, nineteen activity templates.** The templates are:
+- **One task engine, twenty activity templates.** The templates are:
   - Shopping (find the named thing; there is also a letter shop)
   - Tidy up (sort)
   - What comes next (put a real routine in order)
@@ -30,6 +30,7 @@ This redesign follows [docs/redesign-blueprint.md](docs/redesign-blueprint.md):
   - Number track (a straight 1–10 board game: spin 1 or 2, move the counter and say the numbers on the squares)
   - Sound match (“s, like sun: which one starts like sun?” with the letter in sight; only taught letters)
   - What could I say? (joining in, waiting for a turn, helping, saying sorry: give the speech bubble to the child in the story and see the friend's face)
+  - Plan it, do it (a real movement away from the screen: throw, balance, jump, catch, zip a coat. Goal, Plan, Do, Check: build the plan from step cards, do each step for real, check; if it was tricky, change the plan and try again. The app cannot see the movement, so “I did it” is the child's own check)
   - Catch! (throw the ball to the friend Teddy names, or to the friend a clue describes, such as “who uses a white cane”; the friend catches it and the child hears how the cane, walker or tablet helps)
 
   Things the child moves can be dragged or tapped. Keyboards, one switch (scanning) and dwell also work.
@@ -38,7 +39,7 @@ This redesign follows [docs/redesign-blueprint.md](docs/redesign-blueprint.md):
 - **Grown-ups area** (with an optional sum lock):
   - **Today:** the plan, carry-over ideas for the day, and honest suggestions.
   - **Child:** access, help style, voice and speed, your own recorded phrases, taught letters, calm mode, and data backup/restore/clear.
-  - **Goals:** 26 goals in eight areas, each with “What the research says”; edit targets from the 1,136-picture library, add the child's own photos, record words in your voice.
+  - **Goals:** 27 goals in eight areas, each with “What the research says”; edit targets from the 1,136-picture library, add the child's own photos, record words in your voice.
   - **Progress:** a two-week chart split by help level, a table per target, "check in real life" prompts and print.
   - **Library:** try any activity; the trial is not saved to progress.
   - **Help.**

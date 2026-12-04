@@ -22,7 +22,7 @@ occupational therapist or psychologist which goals are right for them.
 | Ava | "Numbers get muddled in my head when we do maths." | Number track, Count for Teddy, Bead patterns | Counting on along a straight number track; counting objects; patterns |
 | Noah | "The teacher says lots of words I don't know, and then I don't know what to do." | Shopping, Hide the toy, I spy | Everyday words; position words in directions; what things are for |
 | Zara | "Letters and sounds are tricky for me when we learn to read." | Sound match, Letter shop, Word builder | First sounds with letters; letter names and sounds; building words |
-| Ben | "I forget what I need and what comes next, so I am never ready." | Pack my bag, What comes next, Teddy says | Using a picture checklist; routines in order; following steps |
+| Ben | "My body doesn't do what I plan. Catching, balancing and zipping my coat are hard." | Plan it, do it, Pack my bag, What comes next | Real movements with Goal, Plan, Do, Check; using a picture checklist; routines in order |
 
 The friends' aids (wheelchair, tablet, ear defenders, glasses, hearing aids, walker, cane, spinner)
 are part of who they are. They are not linked to the problems: a child with glasses is not shown as
@@ -47,6 +47,22 @@ the evidence does not support them ([Griffiths et al., 2016](https://pubmed.ncbi
   memory training trial did not improve following instructions in class
   ([Gathercole et al., 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC4232921/)), so the game is
   practice, not training. The steps are spoken; pictures of the steps appear only as help.
+
+## Movement and coordination (Ben)
+
+- **Plan it, do it** guides a real movement away from the screen: throw a beanbag into a box,
+  stand on one foot, jump over a rope, catch a soft ball, or zip up a coat. It follows the
+  Goal–Plan–Do–Check strategy of CO-OP: the child builds the plan from step cards in order, then gets
+  up and does each step for real, saying it as they go, then checks. If it was tricky, they change
+  the plan (stand closer, hold a chair) and try again. For children with developmental coordination
+  disorder (DCD), task-oriented approaches that practise the real task, including CO-OP, are
+  recommended over general exercises or process training
+  ([Blank et al., 2019, international recommendations](https://onlinelibrary.wiley.com/doi/10.1111/dmcn.14132);
+  [CO-OP review](https://pmc.ncbi.nlm.nih.gov/articles/PMC9082975)).
+- **Limits.** The app cannot see the movement. "Yes, I did it!" is the child's own check, not a
+  measurement, and it is never used to judge motor skill. CO-OP is delivered by a trained therapist
+  over several sessions; this game is a home-practice prompt, not the therapy. Stay close, have the
+  things ready and keep the space safe.
 
 ## Planning and getting ready (Ben)
 
@@ -105,12 +121,6 @@ the evidence does not support them ([Griffiths et al., 2016](https://pubmed.ncbi
   starts with the plain sound of its letter (no "sh", "ch" or silent letters).
 - **Letter shop** and **Word builder** practise letter sounds and building short words, part of
   systematic phonics (National Reading Panel). Only letters the grown-up marks as taught are used.
-
-## Movement and coordination
-
-There is no motor game here yet. For children with coordination difficulties (DCD), task-oriented
-approaches such as CO-OP, practised on the real task with a therapist, are recommended
-([review](https://pmc.ncbi.nlm.nih.gov/articles/PMC9082975)); a tapping game is not a substitute.
 
 ## How the games are built
 
