@@ -1303,31 +1303,31 @@
     font-size: 1rem;
   }
   .feel-face {
-    width: 56px;
+    width: 50px;
   }
   .feel-story {
-    font-size: 1.05rem;
+    font-size: 1rem;
   }
   .feel-scene {
     grid-template-columns: minmax(80px, 124px) minmax(56px, 96px);
     padding: 8px 14px;
   }
   .feel-kid .kid-art {
-    min-height: 100px;
+    min-height: 88px;
   }
   .feel {
-    gap: 8px;
+    gap: 6px;
   }
   .board {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+    gap: 6px;
   }
   .aac {
     padding: 4px;
     font-size: 0.85rem;
   }
   .ask-teddy .teddy-wrap {
-    width: 84px;
+    width: 72px;
   }
   .calm-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2084,10 +2084,15 @@
     justify-items: center;
   }
   .pack-bag {
-    width: 140px;
+    width: 118px;
   }
   .pack-need {
-    width: 46px;
+    width: 42px;
+  }
+  .pack-shelf {
+    padding: 8px;
+    gap: 8px;
+    min-height: 0;
   }
   .social-story,
   .social-q {
