@@ -454,44 +454,38 @@
   animation: hop 0.7s ease-out;
 }
 
+.till {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 150px;
+  padding: 6px 12px;
+  border-radius: 18px;
+  border: 3px dashed #6fb98f;
+  background: #eaf7ef;
+  font-size: 1.1rem;
+  animation: glow-soft 1.6s ease-in-out infinite;
+}
+.till .pic,
+.till img {
+  width: 64px;
+}
+.basket.to-pay {
+  cursor: grab;
+  touch-action: none;
+}
+.thing.bought {
+  visibility: hidden;
+}
 /* ---- Ask Teddy ---- */
 .ask {
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: 18px;
   align-items: center;
-}
-.ask-teddy {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-.ask-teddy .teddy-wrap {
-  width: min(200px, 100%);
-}
-.my-things,
-.tower {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px;
-  min-height: 60px;
-}
-.my-thing {
-  width: 56px;
-  animation: drop-in 0.45s ease-out;
-}
-.tower {
-  flex-direction: column-reverse;
-  flex-wrap: nowrap;
-  align-items: center;
-}
-.tower-block {
-  width: 64px;
-  margin-top: -18px;
-  animation: drop-in 0.4s ease-out;
 }
 .ask-board {
   display: flex;
@@ -578,6 +572,436 @@
 }
 .aac.core svg {
   width: 74%;
+}
+
+/* Ask Teddy: playroom with a high shelf, play spots and Teddy */
+.ask-room {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 360px;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 22px;
+  background: linear-gradient(#fdf6ea 0 62%, #f1e2c9 62%);
+  min-width: 0;
+}
+.ask-shelf {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  min-height: 64px;
+  padding: 4px 8px 6px;
+  border-bottom: 8px solid #b98a5a;
+  border-radius: 4px;
+}
+.shelf-toy {
+  width: 72px;
+}
+.ask-floor {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 10px;
+}
+.room-spot {
+  position: relative;
+  width: 128px;
+  padding: 4px;
+  border-radius: 18px;
+  border: 3px dashed transparent;
+  background: none;
+}
+.room-spot.spot-teddy {
+  width: 150px;
+}
+.room-spot.target {
+  border-color: #6fb98f;
+  background: #eaf7ef;
+  animation: glow-soft 1.6s ease-in-out infinite;
+}
+@keyframes glow-soft {
+  50% {
+    box-shadow: 0 0 0 6px rgba(111, 185, 143, 0.35);
+  }
+}
+.room-toy {
+  position: absolute;
+  width: 64px;
+  left: 50%;
+  top: 30%;
+  transform: translate(-50%, -50%);
+}
+.room-toy.at-hoop {
+  top: 34%;
+  width: 40px;
+}
+.room-toy.at-bed {
+  top: 38%;
+  left: 36%;
+  width: 44px;
+}
+.room-toy.at-plate {
+  top: 46%;
+  width: 40px;
+}
+.room-toy.at-cloud {
+  top: 18%;
+  left: 70%;
+}
+.room-toy.at-ramp {
+  top: auto;
+  bottom: 0;
+  left: 82%;
+  width: 46px;
+}
+.room-toy.at-teddy {
+  top: 50%;
+  left: 88%;
+  width: 46px;
+}
+.room-toy.at-teddy + .room-toy.at-teddy {
+  left: 12%;
+}
+.room-toy.new.at-hoop {
+  animation: into-hoop 0.8s ease-in;
+}
+.room-toy.new.at-ramp {
+  animation: down-ramp 0.9s ease-in;
+}
+.room-toy.new.at-cloud {
+  animation: fly-up 1s ease-out;
+}
+.room-toy.new.at-bed,
+.room-toy.new.at-plate,
+.room-toy.new.at-teddy {
+  animation: drop-in 0.45s ease-out;
+}
+@keyframes into-hoop {
+  from {
+    transform: translate(-50%, -260%);
+  }
+}
+@keyframes down-ramp {
+  from {
+    left: 12%;
+    bottom: 78%;
+  }
+}
+@keyframes fly-up {
+  from {
+    transform: translate(-50%, 120%) rotate(-20deg);
+  }
+}
+.spot-teddy .teddy-wrap {
+  display: block;
+  width: 100%;
+}
+.teddy-wrap.dance svg {
+  animation: hop 0.5s ease-out;
+}
+.teddy-wrap.dance.d1 svg {
+  transform: rotate(-6deg);
+}
+.teddy-wrap.dance.d0 svg {
+  transform: rotate(6deg);
+}
+.room-spot.spot-drum {
+  width: 84px;
+}
+.ask-hand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 22px;
+  border: 4px solid #cbd8e6;
+  background: #f4f8fc;
+}
+.hand-label {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.2rem;
+  text-align: center;
+}
+.hand-toy {
+  width: 130px;
+  padding: 8px;
+  border-radius: 22px;
+  border: 3px solid #e1d5c0;
+  background: #fff;
+  box-shadow: 0 5px 0 #e1d5c0;
+  animation: drop-in 0.45s ease-out;
+  touch-action: none;
+}
+.hand-toy.held {
+  border-color: #6fb98f;
+  transform: translateY(-8px) scale(1.06);
+  box-shadow: 0 12px 0 #6fb98f;
+}
+.hand-toy.hit {
+  animation: drum-hit 0.25s ease-out;
+}
+.hand-toy.hit.h0 {
+  animation-name: drum-hit2;
+}
+@keyframes drum-hit {
+  50% {
+    transform: scale(0.9);
+  }
+}
+@keyframes drum-hit2 {
+  50% {
+    transform: scale(0.9);
+  }
+}
+.beats {
+  display: flex;
+  gap: 10px;
+}
+.beats span {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 3px solid #e9c24a;
+}
+.beats span.on {
+  background: #e9c24a;
+}
+.ask-given {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 22px;
+  background: #fff7e0;
+  border: 3px solid #e9c24a;
+}
+.ask-given p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.given-toy {
+  width: 80px;
+  flex: none;
+  animation: drop-in 0.45s ease-out;
+}
+.board.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.aac.core.no {
+  background: #fde8e5;
+  border-color: #e2675b;
+  box-shadow: 0 5px 0 #e2675b;
+}
+.aac.core.yes {
+  background: #e4f6ec;
+  border-color: #6fb98f;
+  box-shadow: 0 5px 0 #6fb98f;
+}
+.aac.core.no svg,
+.aac.core.yes svg {
+  width: 56px;
+}
+/* More, more, more */
+.ask.more .board {
+  grid-template-columns: minmax(0, 140px);
+  justify-content: center;
+}
+.more-scene {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 22px;
+  background: linear-gradient(#e8f3fb 0 78%, #d9ecd0 78%);
+  min-height: 300px;
+  overflow: hidden;
+}
+.more-goal {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  font-weight: 700;
+  background: #fff;
+  border-radius: 12px;
+  padding: 2px 10px;
+}
+.more-play {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+button.more-play {
+  border-radius: 20px;
+  animation: glow-soft 1.6s ease-in-out infinite;
+}
+.more-play .teddy-wrap {
+  width: 120px;
+}
+.more-scene {
+  align-items: flex-end;
+}
+.more-teddy {
+  position: relative;
+  display: block;
+  width: 120px;
+}
+.more-teddy .teddy-wrap {
+  display: block;
+  width: 120px;
+}
+/* Teddy's right paw is at (91, 118) in the 120px-wide drawing; the strings meet at (40, 198) of 160x200. */
+.more-bunch {
+  position: absolute;
+  width: 160px;
+  height: 200px;
+  left: 51px;
+  top: -80px;
+  overflow: visible;
+}
+.more-bunch .bln {
+  animation: drop-in 0.4s ease-out;
+}
+.more-tower {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+  width: 72px;
+  height: calc(var(--need) * 34px);
+  border-top: 4px dashed #9fb6c9;
+}
+.blk {
+  display: block;
+  flex: none;
+  width: 64px;
+  height: 34px;
+  margin: 0 auto;
+  border-radius: 6px;
+  border: 2.5px solid #2e3a3f;
+  background: var(--c);
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.12);
+  animation: drop-in 0.4s ease-out;
+}
+.more-apples {
+  width: 112px;
+  height: 96px;
+}
+.ask.more.k-tower.gone .blk {
+  animation: tumble 0.8s ease-in forwards;
+}
+.ask.more.k-tower.gone .blk:nth-child(odd) {
+  animation-name: tumble-left;
+}
+.ask.more.k-bunch.gone .more-play {
+  animation: float-away 1.6s ease-in forwards;
+}
+.ask.more.k-basket.gone .teddy-wrap svg {
+  animation: hop 0.7s ease-out;
+}
+@keyframes tumble {
+  to {
+    transform: translate(70px, calc(var(--i) * 30px + 40px)) rotate(80deg);
+  }
+}
+@keyframes tumble-left {
+  to {
+    transform: translate(-70px, calc(var(--i) * 30px + 40px)) rotate(-80deg);
+  }
+}
+@keyframes float-away {
+  to {
+    transform: translateY(-120px);
+  }
+}
+@media (max-width: 640px) {
+  .ask-room {
+    min-height: 0;
+    padding: 6px;
+    gap: 4px;
+  }
+  .ask .strip {
+    min-height: 70px;
+    padding: 6px;
+    gap: 6px;
+  }
+  .ask .strip-card {
+    width: 64px;
+    font-size: 0.75rem;
+  }
+  .ask .strip-card svg,
+  .ask .strip-card img {
+    width: 36px;
+  }
+  .ask .speak,
+  .ask .clear {
+    min-width: 48px;
+    min-height: 48px;
+    font-size: 1.3rem;
+  }
+  .ask .board {
+    grid-template-columns: repeat(auto-fit, minmax(58px, 1fr));
+    gap: 6px;
+  }
+  .ask .board.two {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ask .aac {
+    font-size: 0.72rem;
+  }
+  .ask-board {
+    gap: 8px;
+  }
+  .ask-shelf {
+    min-height: 46px;
+  }
+  .shelf-toy {
+    width: 48px;
+  }
+  .room-spot {
+    width: 74px;
+  }
+  .room-spot.spot-teddy {
+    width: 78px;
+  }
+  .room-spot.spot-drum {
+    width: 56px;
+  }
+  .room-toy {
+    width: 44px;
+  }
+  .hand-toy {
+    width: 96px;
+  }
+  .hand-label {
+    font-size: 1rem;
+  }
+  .ask-given .given-toy {
+    width: 56px;
+  }
+  .ask-given p {
+    font-size: 0.95rem;
+  }
+  .more-scene {
+    min-height: 230px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .room-spot.target,
+  button.more-play {
+    animation: none;
+  }
+  .room-toy.new,
+  .ask.more.gone .blk,
+  .ask.more.gone .more-play {
+    animation: none !important;
+  }
 }
 
 /* ---- Calm ---- */
@@ -667,26 +1091,174 @@
   font-size: 1.05rem;
 }
 .calm-card.chosen {
-  width: clamp(150px, 26vw, 220px);
-  box-shadow: 0 6px 0 #bfe3df;
-}
-.calm-card.chosen b {
-  text-transform: none;
-}
-.give-row {
-  display: flex;
-  align-items: flex-end;
-  gap: clamp(18px, 6vw, 70px);
-}
-.teddy-hands {
-  width: clamp(150px, 24vw, 220px);
-  border-radius: 24px;
+  border-color: #6fb98f;
+  background: #e4f6ec;
+  transform: translateY(-6px);
+  box-shadow: 0 8px 0 #6fb98f;
 }
 .calm-choose {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+}
+.calm-choose .calm-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.calm-room {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 22px;
+  background: #f1fbfa;
+}
+.calm-worry {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.calm-worry-pic {
+  width: 52px;
+  flex: none;
+}
+.calm-stage {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 18px;
+}
+.calm-target {
+  border: 3px dashed transparent;
+  border-radius: 22px;
+  background: none;
+  padding: 4px;
+}
+.calm-target.ready {
+  border-color: #6fb98f;
+  background: #eaf7ef;
+  animation: glow-soft 1.6s ease-in-out infinite;
+}
+.calm-target:disabled {
+  opacity: 1;
+}
+.calm-teddy {
+  position: relative;
+  display: block;
+  width: 160px;
+}
+.calm-teddy > svg {
+  display: block;
+  width: 100%;
+}
+/* The thing Teddy uses: on the head (headphones), around the body (blanket), held against the chest
+   by both arms (arms), or in the right paw (paw). Teddy's arms end at y 138 of 200, x 34 and 106. */
+.calm-used {
+  position: absolute;
+  animation: drop-in 0.45s ease-out;
+}
+.at-head .calm-used {
+  width: 72%;
+  left: 14%;
+  top: -3%;
+}
+/* Held items: 72 wide, centred between the paws at (34, 138) and (106, 138), so both paws touch it. */
+.at-arms .calm-used {
+  width: 52%;
+  left: 24%;
+  top: 51%;
+}
+.at-paw .calm-used {
+  width: 26%;
+  left: 63%;
+  top: 58%;
+}
+.calm-meter {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 6px;
+}
+.calm-meter span {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 3px solid #cbd8e6;
+  background: #fff;
+}
+.calm-meter span.on.l3 {
+  background: #e2675b;
+}
+.calm-meter span.on.l2 {
+  background: #f2c53d;
+}
+.calm-meter span.on.l1 {
+  background: #7cc4a4;
+}
+.calm-breaths {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.calm-breaths p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.breath-bubble {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  border: 4px solid #9fd3cf;
+  background: radial-gradient(circle at 35% 30%, #fff, #dff3f1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+.breath-bubble span {
+  font-size: 3rem;
+}
+.breath-bubble.b0,
+.breath-bubble.b1 {
+  animation: breathe-slow 2.4s ease-in-out;
+}
+@keyframes breathe-slow {
+  40% {
+    transform: scale(1.18);
+  }
+}
+@media (max-width: 640px) {
+  .feel-kind {
+    padding: 8px;
+    gap: 6px;
+    font-size: 0.9rem;
+  }
+  .feel-kind span {
+    font-size: 1.5rem;
+  }
+  .calm-choose {
+    grid-template-columns: 1fr;
+  }
+  .calm-teddy {
+    width: 110px;
+  }
+  .breath-bubble {
+    width: 130px;
+    height: 130px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .calm-target.ready,
+  .breath-bubble {
+    animation: none !important;
+  }
 }
 
 /* ---- Bubbles ---- */
@@ -816,12 +1388,6 @@
   }
   .ask {
     grid-template-columns: 1fr;
-  }
-  .ask-teddy {
-    flex-direction: row;
-  }
-  .ask-teddy .teddy-wrap {
-    width: 110px;
   }
   .calm-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1172,6 +1738,46 @@
 .feel-face {
   width: 76px;
 }
+.feel-named {
+  display: inline-block;
+  vertical-align: middle;
+}
+.feel-named .feel-face {
+  width: 36px;
+}
+.feel-kinds {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 12px;
+}
+.feel-kind {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  max-width: 300px;
+  padding: 12px 16px;
+  border: 3px solid #e1d5c0;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 4px 0 #e1d5c0;
+  font-size: 1.1rem;
+  text-align: left;
+}
+.feel-kind span {
+  font-size: 2rem;
+}
+.feel-kind.chosen {
+  border-color: #7cc4a4;
+  background: #eef9f2;
+  box-shadow: 0 4px 0 #7cc4a4;
+}
+.feel-kid.helped {
+  animation: hop 0.7s ease-out;
+}
 .feel-help {
   margin: 0;
   padding: 10px 18px;
@@ -1327,9 +1933,6 @@
   .aac {
     padding: 4px;
     font-size: 0.85rem;
-  }
-  .ask-teddy .teddy-wrap {
-    width: 72px;
   }
   .calm-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));

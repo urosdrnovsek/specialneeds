@@ -12,19 +12,19 @@ This redesign follows [docs/redesign-blueprint.md](docs/redesign-blueprint.md):
 
 - **Planned sessions.** The child chooses a treat (bubbles or the music circle). A picture schedule and token stars show how far there is to go. A few short activities follow, chosen from the child's goals (least recently practised first), then the treat and a celebration. Progression is automatic, nothing is timed, and _Break_ and _Stop_ are always there.
 - **One task engine, twenty-eight activity templates.** The templates are:
-  - Shopping (find the named thing; there is also a letter shop)
+  - Shopping (find the named thing for Teddy's basket, then take the full basket to the till; there is also a letter shop)
   - Tidy up (sort)
   - What comes next (put a real routine in order)
   - Teddy says (listen to an instruction with 1–3 steps and do it with the real things, in order; the steps are shown as pictures only as help)
   - Word builder (only taught letters)
   - Hide the toy (in / on / under / next to, with real contact and occlusion)
   - I spy (clues)
-  - Ask Teddy (an AAC-style "I want …" and "more" board)
-  - Calm (breathing flower and candle, or choosing what helps)
+  - Ask Teddy (an AAC-style "I want …" board: ask for a toy from Teddy's high shelf, then play with it: ball in the hoop, car down the ramp, kite to the clouds; the playroom fills up; once Teddy gives the wrong toy and "No, I want …" fixes it) and More, more, more! (each "more" adds a block, balloon or apple until it is full, then knock the tower down, float up or give the apples away)
+  - Calm (breathing flower and candle; or My calm choice: something hard happens to Teddy, the child chooses what would help, gives it to Teddy, and breathes slowly with Teddy until Teddy's feeling meter is calm)
   - Count for Teddy (move exactly 1–10 things onto the plate, each one counted aloud; take one back; ring the bell when ready; a wrong count is described and stays editable)
   - Memory pairs (2–6 pairs; cards that do not match stay open until the next tap, never on a timer)
   - Bead patterns (AB, AAB, ABB, ABC; every bead has its own colour _and_ shape and name)
-  - How do they feel? (a friend from the circle shows happy, sad, angry, scared or surprised in a short story; after the answer, the child hears what helps)
+  - How do they feel? (a friend from the circle shows happy, sad, angry, scared or surprised in a short story; after naming it, the child chooses what to do: a kind card makes the friend happy, an unkind one is explained)
   - Star hunt (find every yellow star among look-alikes, then say “I've looked everywhere”; finishing too soon lights the row to check: a self-checking habit)
   - Pack my bag (pack for school, swimming, a picnic… from a picture checklist that ticks as things go in; things not on the list stay out; closing too soon checks the list)
   - Number track (a straight 1–10 board game: spin 1 or 2, move the counter and say the numbers on the squares)

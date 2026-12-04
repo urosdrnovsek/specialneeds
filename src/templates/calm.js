@@ -1,21 +1,34 @@
 // Calm activities. They are never marked right or wrong.
 // Breathe: tap the flower to smell it (breathe in), then tap the candle to blow it out (breathe out).
 // Three slow breaths, at the child's own pace: nothing moves on until the child taps.
-// Choose: choose what helps when feelings are big, and give that card to Teddy (a real request).
+// Choose: something hard happens and Teddy's feelings get big. The child chooses what would help (any
+// choice is fine: it is personal), gives it to Teddy, and Teddy uses it (headphones on, wrapped in the
+// blanket, a hug from the teddy). Then they take slow breaths together and Teddy's feeling meter goes
+// down, step by step, until Teddy is calm. At the end, the child's choice is shown as a card to tell
+// the grown-up: "The headphones help me."
 import { html, raw } from '../core/html.js';
 import { picture, label } from '../data/vocab.js';
 import { ICONS, teddy } from '../art/scenes.js';
 
-const CALM_THINGS = [
-  'blanket',
-  'headphones',
-  'teddy-bear',
-  'water-bottle',
-  'book',
-  'swing',
-  'pillow',
-  'tent'
+// Where Teddy uses each calm thing: on the head, wrapped around the body, or held in the arms.
+export const CALM_THINGS = {
+  headphones: { at: 'head', use: 'Teddy puts on the headphones. The noise is quieter now.' },
+  blanket: { at: 'wrap', use: 'Teddy wraps up in the blanket. Cosy and warm.' },
+  'teddy-bear': { at: 'arms', use: 'Teddy hugs the teddy bear tight.' },
+  'water-bottle': { at: 'paw', use: 'Teddy has a slow drink of water.' },
+  book: { at: 'arms', use: 'Teddy looks at a favourite book.' },
+  pillow: { at: 'arms', use: 'Teddy squeezes the soft pillow.' }
+};
+const WORRIES = [
+  ['drum', 'It is very noisy in the classroom.'],
+  ['ball', 'Teddy lost the game.'],
+  ['clock', 'Teddy has to wait a long, long time.'],
+  ['puzzle', 'The puzzle is too hard.']
 ];
+const MOOD = ['happy', 'ok', 'upset', 'upset'];
+// The blanket is drawn into Teddy's picture: over both shoulders and arms, down to the knees.
+const BLANKET =
+  '<path d="M30 104Q70 84 110 104L116 170Q70 180 24 170Z" fill="#e2675b" stroke="#2e3a3f" stroke-width="2.5"/><path d="M40 112L36 166M56 104L54 174M84 104L86 174M100 112L104 166" stroke="#f6c1b9" stroke-width="3"/><path d="M58 96Q70 104 82 96" fill="none" stroke="#2e3a3f" stroke-width="2"/>';
 const BREATHS = 3;
 
 const flower = open =>
@@ -33,62 +46,54 @@ const candle = lit =>
 export default {
   id: 'calm',
   icon: ICONS.calm,
-  make({ goal }) {
-    if (goal.variant === 'choose')
-      return { choose: true, target: 'choose', picked: null, given: false, things: CALM_THINGS };
+  make({ goal, round, seed }) {
+    if (goal.variant === 'choose') {
+      const [pic, worry] = WORRIES[(seed + round) % WORRIES.length];
+      return {
+        choose: true,
+        target: 'choose',
+        picked: null,
+        held: false,
+        given: false,
+        level: 3,
+        pic,
+        worry
+      };
+    }
     return { choose: false, target: 'flower', breath: 0, phase: 'in' };
   },
   say: t =>
     t.choose
-      ? t.picked
-        ? `Give the ${label(t.picked)} card to Teddy.`
-        : 'When feelings are big, what helps you?'
+      ? t.given
+        ? 'Breathe slowly with Teddy: tap the breath bubble.'
+        : t.picked
+          ? `Give the ${label(t.picked)} to Teddy.`
+          : `${t.worry} Teddy’s feelings are big. What would help Teddy?`
       : t.phase === 'in'
         ? 'Tap the flower and smell it. Breathe in slowly.'
         : 'Now tap the candle and blow it out. Breathe out slowly.',
   model: t =>
     t.choose
-      ? t.picked
-        ? 'Give the card to Teddy.'
-        : 'Choose one.'
+      ? t.given
+        ? 'In … and out. Tap the bubble for each slow breath.'
+        : t.picked
+          ? `Move the ${label(t.picked)} to Teddy.`
+          : 'Choose any one. What helps you?'
       : t.phase === 'in'
         ? 'Smell the flower.'
         : 'Blow out the candle.',
   cue: t =>
     t.choose
-      ? t.picked
-        ? '[data-act="give"]'
-        : '[data-act="calm"]'
+      ? t.given
+        ? '[data-act="breath"]'
+        : t.picked
+          ? '[data-act="give"]'
+          : '[data-act="calm"]'
       : t.phase === 'in'
         ? '[data-act="smell"]'
         : '[data-act="blow"]',
   view(t, st) {
-    if (t.choose)
-      return html`<div class="calm-choose">
-        ${t.picked
-          ? html`<div class="give-row">
-                <button
-                  class="calm-card chosen"
-                  data-act="give"
-                  data-drag="card"
-                  aria-label="Give the ${label(t.picked)} card to Teddy"
-                >
-                  ${picture(t.picked)}<b>${label(t.picked)} helps me</b>
-                </button>
-                <div class="teddy-hands" role="img" data-drop="teddy" aria-label="Teddy">
-                  ${raw(`<div class="teddy-wrap ${t.given ? 'giving' : ''}">${teddy()}</div>`)}
-                </div>
-              </div>
-              <button class="soft-btn" data-act="unpick">Choose a different one</button>`
-          : html`<div class="calm-grid">
-              ${t.things.map(
-                id =>
-                  html`<button class="calm-card" data-act="calm" data-arg="${id}">
-                    ${picture(id)}<b>${label(id)}</b>
-                  </button>`
-              )}
-            </div>`}
-      </div>`;
+    if (t.choose) return chooseView(t, st);
     const open = t.phase === 'out';
     return html`<div class="breathe">
       <div class="breath-dots" role="img" aria-label="${t.breath} of ${BREATHS} breaths">
@@ -130,27 +135,89 @@ export default {
       return t.breath >= BREATHS ? 'right' : 'step';
     },
     calm(t, st, id) {
+      if (!t.choose || t.given || !CALM_THINGS[id]) return;
       t.picked = id;
+      t.held = true;
+      st.sayNow = `The ${label(id)}. Now give it to Teddy.`;
       return 'step';
     },
-    unpick(t) {
-      t.picked = null;
-      return 'step';
-    },
-    give(t) {
-      if (!t.picked) return;
+    give(t, st) {
+      if (!t.picked || t.given) return;
       t.given = true;
       t.target = t.picked;
-      return 'right';
+      st.sayNow = `${CALM_THINGS[t.picked].use} Now breathe slowly together.`;
+      return 'step';
+    },
+    breath(t, st) {
+      if (!t.given || t.level <= 0) return;
+      t.level--;
+      if (!t.level) return 'right';
+      st.sayNow = t.level === 2 ? 'In … and out. A bit calmer.' : 'In … and out. Nearly calm.';
+      return 'step';
     }
   },
   drop(t, st, drag, drop) {
-    return drop === 'teddy' ? this.act.give(t) : undefined;
+    if (!t.choose || drop !== 'teddy') return;
+    if (CALM_THINGS[drag] && !t.given) {
+      t.picked = drag;
+      return this.act.give(t, st);
+    }
   },
   stepSay: t =>
     t.choose ? null : t.phase === 'out' ? 'Breathe in… smell the flower.' : 'Breathe out… whoosh.',
   praise: t =>
     t.choose
-      ? `The ${label(t.picked)} helps you feel calm. Teddy will tell your grown-up.`
+      ? `Teddy is calm again. The ${label(t.picked)} and slow breaths helped. Show your grown-up what helps you.`
       : 'Three slow breaths. Well done.'
 };
+
+function chooseView(t, st) {
+  const use = t.given ? CALM_THINGS[t.picked] : null;
+  const meter = html`<div class="calm-meter" role="img" aria-label="Teddy’s feelings: ${t.level} of 3">
+    ${[3, 2, 1].map(n => html`<span class="${n <= t.level ? `on l${n}` : ''}"></span>`)}
+    <b>${t.level >= 3 ? 'Big' : t.level === 2 ? 'Smaller' : t.level === 1 ? 'Small' : 'Calm'}</b>
+  </div>`;
+  const bear = html`<span class="calm-teddy ${use ? `uses at-${use.at}` : ''}">
+    ${raw(teddy({ mood: MOOD[t.level], holding: use?.at === 'wrap' ? BLANKET : '' }))}
+    ${use && use.at !== 'wrap' ? html`<span class="calm-used">${picture(t.picked)}</span>` : ''}
+  </span>`;
+  return html`<div class="calm-choose">
+    <div class="calm-room">
+      <p class="calm-worry"><span class="calm-worry-pic">${picture(t.pic)}</span>${t.worry}</p>
+      <div class="calm-stage">
+        ${t.given
+          ? bear
+          : html`<button
+              class="calm-target ${t.picked ? 'ready' : ''}"
+              data-act="give"
+              data-drop="teddy"
+              aria-label="Teddy"
+              ${t.picked ? '' : 'disabled'}
+            >
+              ${bear}
+            </button>`}
+        ${meter}
+      </div>
+    </div>
+    ${t.given
+      ? html`<div class="calm-breaths">
+          <button class="breath-bubble ${t.level < 3 ? `b${t.level % 2}` : ''}" data-act="breath">
+            <span aria-hidden="true">🫧</span><b>Slow breath</b>
+          </button>
+          <p>${use.use}</p>
+        </div>`
+      : html`<div class="calm-grid">
+          ${Object.keys(CALM_THINGS).map(
+            id =>
+              html`<button
+                class="calm-card ${t.picked === id ? 'chosen' : ''}"
+                data-act="calm"
+                data-arg="${id}"
+                data-drag="${id}"
+              >
+                ${picture(id)}<b>${label(id)}</b>
+              </button>`
+          )}
+        </div>`}
+  </div>`;
+}

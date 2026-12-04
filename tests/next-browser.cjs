@@ -493,15 +493,86 @@ function state(child = {}, goals = null) {
     await context.close();
   }
   {
-    // Feelings: the friend's face shows the feeling; the answer is followed by what helps.
-    const { context, page } = await open('#/try/feelings', { seed: state() });
+    // Feelings: the friend's face shows the feeling. After naming it, the child chooses what to do:
+    // an unkind card is explained and changes nothing; a kind card makes the friend happy.
+    const { context, page, errors } = await open('#/try/feelings', { seed: state() });
     await page.waitForSelector('.feel');
     assert(await page.locator('.feel-kid .kid-art').count());
     await page.click('[data-act="help"]');
     const right = await page.locator('.stage .help-glow').getAttribute('data-arg');
     assert.match(await page.locator('.feel-kid .kid-art').getAttribute('class'), new RegExp('mood-' + right));
     await page.click(`[data-act="feeling"][data-arg="${right}"]`);
-    assert.match(await page.locator('.feel-help').innerText(), /\w/);
+    assert.equal(await page.locator('.feel-kind').count(), 2);
+    assert.equal(await page.locator('.feel-help').count(), 0, 'no ending yet: the child still has to act');
+    await page.click('[data-act="kind"][data-arg="bad"]');
+    assert.match(await page.locator('.say-caption').innerText(), /What would be kind\?/);
+    assert.match(await page.locator('.feel-kid .kid-art').getAttribute('class'), new RegExp('mood-' + right));
+    await page.click('[data-act="kind"][data-arg="good"]');
+    await page.waitForSelector('.feel-help');
+    assert.match(await page.locator('.feel-kid .kid-art').getAttribute('class'), /mood-happy/);
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  {
+    // Ask Teddy: the asked-for toy is the one the child plays with; it goes to its place in the
+    // playroom (drag), and stays there. In the second round Teddy mishears and "No" fixes it.
+    const { context, page, errors } = await open('#/try/ask-want', { seed: state() });
+    await page.waitForSelector('.ask.want');
+    const toy = await page.locator('[data-act="thing"]').first().getAttribute('data-arg');
+    await dragTo(page, '[data-act="core"]', '.strip');
+    await page.click(`[data-act="thing"][data-arg="${toy}"]`);
+    await page.click('[data-act="speak"]');
+    await page.waitForSelector('.ask-hand');
+    if (await page.locator('[data-act="beat"]').count()) {
+      for (let i = 0; i < 3; i++) await page.click('[data-act="beat"]');
+    } else {
+      const spot = await page.locator('[data-act="playAt"]').getAttribute('data-arg');
+      await dragTo(page, '.hand-toy', `[data-act="playAt"][data-arg="${spot}"]`);
+    }
+    await page.waitForSelector('.stage.cheer');
+    await page.waitForSelector('.stage:not(.cheer) [data-act="core"]', { timeout: 8000 });
+    // The first toy is in the playroom now, not on the shelf.
+    assert(await page.locator('.room-toy, .spot-drum').count());
+    assert.equal(await page.locator(`[data-act="thing"][data-arg="${toy}"]`).count(), 0);
+    const want = await page.locator('[data-act="thing"]').first().getAttribute('data-arg');
+    await page.click('[data-act="core"]');
+    await page.click(`[data-act="thing"][data-arg="${want}"]`);
+    await page.click('[data-act="speak"]');
+    await page.waitForSelector('[data-act="no"]');
+    assert.match(await page.locator('.ask-given').innerText(), /You asked for the/);
+    await page.click('[data-act="no"]');
+    await page.waitForSelector('.ask-hand');
+    assert.match(await page.locator('.hand-label').innerText(), new RegExp(want.replace(/-/g, ' '), 'i'));
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  {
+    // More: each "more" adds one; at the top the tower can be knocked down (it does not end itself).
+    const { context, page, errors } = await open('#/try/ask-more', { seed: state() });
+    await page.waitForSelector('.ask.more');
+    for (let i = 0; i < 5; i++) await page.click('[data-act="core"]');
+    assert.equal(await page.locator('.stage.cheer').count(), 0);
+    assert.match(await page.locator('.more-goal').innerText(), /5\s*of 5/);
+    await page.click('[data-act="finish"]');
+    await page.waitForSelector('.ask.more.gone');
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  {
+    // My calm choice: the chosen thing is given to Teddy (drag), Teddy uses it, and slow breaths bring
+    // Teddy's feeling meter down to calm.
+    const { context, page, errors } = await open('#/try/calm-choose', { seed: state() });
+    await page.waitForSelector('.calm-choose');
+    await dragTo(page, '[data-act="calm"][data-arg="headphones"]', '.calm-target');
+    await page.waitForSelector('.calm-teddy.uses.at-head');
+    assert.equal(await page.locator('.calm-meter span.on').count(), 3);
+    await page.click('[data-act="breath"]');
+    assert.equal(await page.locator('.calm-meter span.on').count(), 2);
+    await page.click('[data-act="breath"]');
+    await page.click('[data-act="breath"]');
+    await page.waitForSelector('.stage.cheer');
+    assert.match(await page.locator('.say-caption').innerText(), /headphones/);
+    assert.deepEqual(errors, []);
     await context.close();
   }
   {
@@ -718,7 +789,9 @@ function state(child = {}, goals = null) {
     await page.click('[data-act="help"]');
     const right = await page.locator('.feel-choice.help-glow').getAttribute('data-arg');
     await dragTo(page, `.feel-choice[data-arg="${right}"]`, '.feel-kid');
-    await page.waitForSelector('.feel-choice.chosen');
+    await page.waitForSelector('.feel-kind');
+    await dragTo(page, '[data-act="kind"][data-arg="good"]', '.feel-kid');
+    await page.waitForSelector('.feel-kind.chosen');
     assert.deepEqual(errors, []);
     await context.close();
   }

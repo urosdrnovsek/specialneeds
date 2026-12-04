@@ -1,5 +1,7 @@
 // How do they feel? A friend from the circle shows a feeling on their face in a little story. The child
-// names the feeling, then hears what can help. Every feeling is fine to have.
+// names the feeling, then chooses how to be a good friend: give the friend a kind action card (drag or
+// tap). A kind action changes the friend's face; an unkind one is explained, and the child tries again.
+// Every feeling is fine to have.
 import { html, raw } from '../core/html.js';
 import { picture } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
@@ -31,13 +33,30 @@ const STORIES = {
     ['party-hat', 'Everyone jumped out and shouted “Hello, {n}!”']
   ]
 };
-const HELPS = {
-  happy: 'Happy feels good. Let’s smile together!',
-  sad: 'When we are sad, a hug and a kind word help.',
-  angry: 'When we are angry, slow breaths help. Smell the flower, blow the candle.',
-  scared: 'When we are scared, holding a grown-up’s hand helps.',
-  surprised: 'Wow! A surprise can make us jump.'
+// For each feeling: a kind thing to do, and an unkind one with what it would cause. {n} is the friend.
+export const HELPS = {
+  happy: {
+    good: ['🙌', 'Join in and play together', '{n} smiles even more. Fun is better together!'],
+    bad: ['🙅', 'Say “Go away!”', 'That would make {n} sad. Happy times are better shared.']
+  },
+  sad: {
+    good: ['🤗', 'Give a hug and say “Are you okay?”', '{n} feels a bit better. A kind friend helps.'],
+    bad: ['😂', 'Laugh at {n}', 'Laughing makes a sad friend feel worse.']
+  },
+  angry: {
+    good: ['🌬️', 'Say “Let’s breathe slowly”', '{n} breathes slowly and feels calmer.'],
+    bad: ['👊', 'Push and shout', 'Pushing hurts, and then two people are angry.']
+  },
+  scared: {
+    good: ['🤝', 'Hold hands and find a grown-up', '{n} feels safe again.'],
+    bad: ['👻', 'Shout “BOO!”', 'Shouting “boo” makes a scared friend more scared.']
+  },
+  surprised: {
+    good: ['❓', 'Ask “What happened?”', '{n} tells you all about it.'],
+    bad: ['🙈', 'Look away and say nothing', 'Then {n} has nobody to share the surprise with.']
+  }
 };
+const fill = (words, t) => words.replaceAll('{n}', t.friend.name);
 
 /** A simple round face for each feeling, for the answer cards. */
 function feelFace(mood) {
@@ -75,35 +94,63 @@ export default {
     const all = targetsFor(goal, entry, state.child).filter(f => FEELINGS.includes(f));
     const pool = (all.length >= 3 ? all : FEELINGS).filter(f => f !== target);
     const choices = r.shuffle([target, ...r.shuffle(pool).slice(0, state.child.calm ? 1 : 2)]);
-    return { target, friend, prop, story: story.replace('{n}', friend.name), choices, answered: false };
+    const kind = r.shuffle(['good', 'bad']);
+    return { target, friend, prop, story: story.replace('{n}', friend.name), choices, kind, answered: false };
   },
-  say: t => `${t.story} How does ${t.friend.name} feel?`,
-  model: t => `${t.friend.name} feels ${t.target}. Look at the face.`,
-  cue: t => `[data-act="feeling"][data-arg="${t.target}"]`,
+  say: t =>
+    t.answered
+      ? `${t.friend.name} feels ${t.target}. What could you do? Give ${t.friend.name} a kind card.`
+      : `${t.story} How does ${t.friend.name} feel?`,
+  model: t =>
+    t.answered
+      ? `Kind: ${fill(HELPS[t.target].good[1], t).toLowerCase()}.`
+      : `${t.friend.name} feels ${t.target}. Look at the face.`,
+  cue: t =>
+    t.answered ? '[data-act="kind"][data-arg="good"]' : `[data-act="feeling"][data-arg="${t.target}"]`,
   view(t, st) {
     return html`<div class="feel">
       <div class="feel-scene">
-        <span class="feel-kid" data-drop="kid">${raw(kidSvg(t.friend, t.target))}</span>
+        <span class="feel-kid ${t.helped ? 'helped' : ''}" data-drop="kid"
+          >${raw(kidSvg(t.friend, t.helped ? 'happy' : t.target))}</span
+        >
         <span class="feel-prop">${picture(t.prop)}</span>
         <p class="feel-story">${t.story}</p>
       </div>
-      <p class="feel-question">How does <b>${t.friend.name}</b> feel?</p>
-      <div class="feel-choices">
-        ${t.choices.map(
-          f =>
-            html`<button
-              class="feel-choice ${st.wrongId === f ? 'nope' : ''} ${t.answered && f === t.target
-                ? 'chosen'
-                : ''}"
-              data-act="feeling"
-              data-arg="${f}"
-              data-drag="${f}"
-            >
-              ${raw(feelFace(f))}<b>${f}</b>
-            </button>`
-        )}
-      </div>
-      ${t.answered ? html`<p class="feel-help" role="status">${HELPS[t.target]}</p>` : ''}
+      ${t.answered
+        ? html`<p class="feel-question">
+              <span class="feel-named">${raw(feelFace(t.target))}</span> ${t.friend.name} feels
+              <b>${t.target}</b>. What could you do?
+            </p>
+            <div class="feel-kinds" role="group" aria-label="What could you do?">
+              ${t.kind.map(k => {
+                const [sign, words] = HELPS[t.target][k];
+                return html`<button
+                  class="feel-kind ${st.wrongId === k ? 'nope' : ''} ${t.helped && k === 'good'
+                    ? 'chosen'
+                    : ''}"
+                  data-act="kind"
+                  data-arg="${k}"
+                  data-drag="${k}"
+                >
+                  <span aria-hidden="true">${sign}</span><b>${fill(words, t)}</b>
+                </button>`;
+              })}
+            </div>`
+        : html`<p class="feel-question">How does <b>${t.friend.name}</b> feel?</p>
+            <div class="feel-choices">
+              ${t.choices.map(
+                f =>
+                  html`<button
+                    class="feel-choice ${st.wrongId === f ? 'nope' : ''}"
+                    data-act="feeling"
+                    data-arg="${f}"
+                    data-drag="${f}"
+                  >
+                    ${raw(feelFace(f))}<b>${f}</b>
+                  </button>`
+              )}
+            </div>`}
+      ${t.helped ? html`<p class="feel-help" role="status">${fill(HELPS[t.target].good[2], t)}</p>` : ''}
     </div>`;
   },
   act: {
@@ -115,11 +162,24 @@ export default {
         return 'wrong';
       }
       t.answered = true;
+      st.wrongId = null;
+      st.sayNow = `Yes, ${t.friend.name} feels ${t.target}.`;
+      return 'step';
+    },
+    kind(t, st, k) {
+      if (!t.answered || t.helped || !HELPS[t.target][k]) return;
+      if (k === 'bad') {
+        st.wrongId = k;
+        st.wrongSay = `${fill(HELPS[t.target].bad[2], t)} What would be kind?`;
+        return 'wrong';
+      }
+      t.helped = true;
       return 'right';
     }
   },
   drop(t, st, drag, drop) {
-    return drop === 'kid' ? this.act.feeling(t, st, drag) : undefined;
+    if (drop !== 'kid') return;
+    return t.answered ? this.act.kind(t, st, drag) : this.act.feeling(t, st, drag);
   },
-  praise: t => `Yes. ${t.friend.name} feels ${t.target}. ${HELPS[t.target]}`
+  praise: t => `${fill(HELPS[t.target].good[2], t)} You were a good friend.`
 };

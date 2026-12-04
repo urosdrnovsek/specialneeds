@@ -126,8 +126,8 @@ export const GOALS = [
     template: 'ask',
     title: 'Asks for things: “I want …”',
     activity: 'Ask Teddy',
-    why: 'Builds a two-symbol request, like on an AAC device: “I want” + a thing.',
-    how: 'Model it first: tap “I want” and a toy while you say it. Any toy the child asks for is right.',
+    why: 'Builds a two-symbol request, like on an AAC device: “I want” + a thing. The toy the child asks for is the toy they get to play with, so asking has a real result. Once, Teddy gives the wrong toy, and the child practises saying “No, I want …”.',
+    how: 'Model it first: tap “I want” and a toy while you say it. Any toy the child asks for is right. If Teddy gives the wrong toy, either answer is fine: “No” fixes it, “Yes” keeps it.',
     away: 'Keep favourite things in sight but out of reach, and wait for a request (spoken, signed or pointed).',
     evidence:
       'Grown-ups modelling on the child’s own picture board or device while they talk (aided language modelling) helps children use and understand symbols (Biggs et al., 2018; Sennott et al., 2016). Use the child’s real AAC system for real requests.',
@@ -140,13 +140,13 @@ export const GOALS = [
     template: 'ask',
     variant: 'more',
     title: 'Asks for “more”',
-    activity: 'More blocks',
-    why: 'Uses “more” to keep a game going, one of the most useful early words.',
-    how: 'Pause the game and wait. Model “more” on the board while you say it.',
+    activity: 'More, more, more!',
+    why: 'Uses “more” to keep a game going, one of the most useful early words. Each “more” adds a block, a balloon or an apple until it is full, then the child knocks the tower down, lets Teddy float up or gives the apples away.',
+    how: 'Pause the game and wait. Model “more” on the board while you say it. Wait a few seconds before helping.',
     away: 'At snack time, give a little and wait for “more”.',
     evidence:
       'Aided language modelling (pointing to symbols while you talk) helps children learn to use them (Sennott et al., 2016). Use the child’s real AAC system in real play.',
-    targets: ['building-block', 'ball', 'apple', 'balloon'],
+    targets: ['building-block', 'balloon', 'apple'],
     choices: 3
   }),
   g({
@@ -240,13 +240,13 @@ export const GOALS = [
     variant: 'choose',
     title: 'Chooses what helps me feel calm',
     activity: 'My calm choice',
-    why: 'Tells a grown-up what helps when feelings are big.',
-    how: 'Offer the chosen thing for real when you can.',
+    why: 'Tells a grown-up what helps when feelings are big. Something hard happens to Teddy; the child chooses what would help, gives it to Teddy, and breathes slowly with Teddy until Teddy’s feeling meter is back to calm.',
+    how: 'Any choice is fine: talk about what helps the child. Breathe along slowly. Offer the chosen thing for real when you can.',
     away: 'Keep a small calm-choice card on the fridge.',
     evidence:
       'Visual supports help children communicate and cope (NCAEP, 2020). A chosen calm item only helps if it is really available when feelings are big.',
     targets: ['choose'],
-    trials: 1
+    trials: 2
   })
 ];
 

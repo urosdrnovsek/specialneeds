@@ -2,10 +2,17 @@
 const OUT = '#2e3a3f';
 
 /** Teddy the shop bear, standing on the ground line (y 196) of a 140 × 200 box. */
-export function teddy({ holding = '' } = {}) {
+// mood: 'happy' (default smile), 'ok' (a straight mouth) or 'upset' (a frown with worried brows).
+export function teddy({ holding = '', mood = 'happy' } = {}) {
   const fur = '#c98f5e',
     light = '#efd2b0';
-  return `<svg viewBox="0 0 140 200" class="teddy" aria-hidden="true"><ellipse cx="70" cy="196" rx="44" ry="5" fill="${OUT}" opacity=".12"/><circle cx="40" cy="30" r="15" fill="${fur}" stroke="${OUT}" stroke-width="2.5"/><circle cx="100" cy="30" r="15" fill="${fur}" stroke="${OUT}" stroke-width="2.5"/><circle cx="40" cy="30" r="7" fill="${light}"/><circle cx="100" cy="30" r="7" fill="${light}"/><rect x="48" y="150" width="18" height="40" rx="8" fill="${fur}" stroke="${OUT}" stroke-width="2.5"/><rect x="74" y="150" width="18" height="40" rx="8" fill="${fur}" stroke="${OUT}" stroke-width="2.5"/><path d="M40 98Q70 84 100 98L104 156H36Z" fill="#5fa8d3" stroke="${OUT}" stroke-width="2.5"/><path d="M54 104H86V130H54Z" fill="#fff4d8" stroke="${OUT}" stroke-width="2"/><circle cx="70" cy="58" r="34" fill="${fur}" stroke="${OUT}" stroke-width="2.5"/><ellipse cx="70" cy="70" rx="17" ry="13" fill="${light}"/><circle cx="58" cy="54" r="4" fill="${OUT}"/><circle cx="82" cy="54" r="4" fill="${OUT}"/><path d="M64 64Q70 60 76 64L70 70Z" fill="${OUT}"/><path d="M62 74Q70 80 78 74" fill="none" stroke="${OUT}" stroke-width="2.5" stroke-linecap="round"/><path d="M40 104Q24 122 34 138M100 104Q116 122 106 138" fill="none" stroke="${fur}" stroke-width="13" stroke-linecap="round"/>${holding}</svg>`;
+  return `<svg viewBox="0 0 140 200" class="teddy" aria-hidden="true"><ellipse cx="70" cy="196" rx="44" ry="5" fill="${OUT}" opacity=".12"/><circle cx="40" cy="30" r="15" fill="${fur}" stroke="${OUT}" stroke-width="2.5"/><circle cx="100" cy="30" r="15" fill="${fur}" stroke="${OUT}" stroke-width="2.5"/><circle cx="40" cy="30" r="7" fill="${light}"/><circle cx="100" cy="30" r="7" fill="${light}"/><rect x="48" y="150" width="18" height="40" rx="8" fill="${fur}" stroke="${OUT}" stroke-width="2.5"/><rect x="74" y="150" width="18" height="40" rx="8" fill="${fur}" stroke="${OUT}" stroke-width="2.5"/><path d="M40 98Q70 84 100 98L104 156H36Z" fill="#5fa8d3" stroke="${OUT}" stroke-width="2.5"/><path d="M54 104H86V130H54Z" fill="#fff4d8" stroke="${OUT}" stroke-width="2"/><circle cx="70" cy="58" r="34" fill="${fur}" stroke="${OUT}" stroke-width="2.5"/><ellipse cx="70" cy="70" rx="17" ry="13" fill="${light}"/><circle cx="58" cy="54" r="4" fill="${OUT}"/><circle cx="82" cy="54" r="4" fill="${OUT}"/><path d="M64 64Q70 60 76 64L70 70Z" fill="${OUT}"/>${
+    mood === 'upset'
+      ? `<path d="M62 78Q70 72 78 78" fill="none" stroke="${OUT}" stroke-width="2.5" stroke-linecap="round"/><path d="M50 47L61 43M90 47L79 43" stroke="${OUT}" stroke-width="2.5" stroke-linecap="round"/>`
+      : mood === 'ok'
+        ? `<path d="M63 76H77" stroke="${OUT}" stroke-width="2.5" stroke-linecap="round"/>`
+        : `<path d="M62 74Q70 80 78 74" fill="none" stroke="${OUT}" stroke-width="2.5" stroke-linecap="round"/>`
+  }<path d="M40 104Q24 122 34 138M100 104Q116 122 106 138" fill="none" stroke="${fur}" stroke-width="13" stroke-linecap="round"/>${holding}</svg>`;
 }
 
 /** A woven basket; items collected appear above its rim. */

@@ -17,7 +17,7 @@ occupational therapist or psychologist which goals are right for them.
 | ------ | ----------------------------------------------------------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
 | Lily   | "I keep looking around. I can't keep my mind on the work the teacher gives me."     | Star hunt, Teddy says, Memory pairs              | Careful looking and checking your own work; keeping spoken instructions in mind                                |
 | Sam    | "When the classroom gets loud, my body feels too much and I can't calm down."       | Feelings thermometer, Breathe, How do they feel? | How big a feeling is and what helps; a slow breath to follow; naming feelings                                  |
-| Mia    | "My friends don't always understand what I want to say."                            | Ask Teddy, I need help, More blocks              | Building requests on a picture board (like an AAC device); asking for help instead of getting upset            |
+| Mia    | "My friends don't always understand what I want to say."                            | Ask Teddy, I need help, More, more, more!        | Building requests on a picture board (like an AAC device); asking for help instead of getting upset            |
 | Leo    | "I don't know how to join in at playtime, so I often play on my own."               | What could I say?, My turn, your turn, Catch!    | Words for joining in, waiting, saying sorry; taking turns with a grown-up and looking at the same thing        |
 | Ava    | "Numbers get muddled in my head when we do maths."                                  | Ten-frame, Number track, Count for Teddy         | Seeing amounts on a ten-frame and making 10; counting on along a number track; counting objects                |
 | Noah   | "The teacher says lots of words I don't know, and then I don't know what to do."    | Story time, Tell the story, Hide the toy         | Talking about a shared picture book; retelling a story with who/where/problem/ending cards; position words     |
@@ -85,7 +85,9 @@ the evidence does not support them ([Griffiths et al., 2016](https://pubmed.ncbi
   moment, but studies show short-term effects and mixed results in children
   ([review](https://pubmed.ncbi.nlm.nih.gov/35704507/)). Watching is always fine.
 - **How do they feel?** Emotion recognition training improves recognising emotions in pictures, with
-  limited carry-over to everyday life ([review](https://pubmed.ncbi.nlm.nih.gov/34974069)).
+  limited carry-over to everyday life ([review](https://pubmed.ncbi.nlm.nih.gov/34974069)). After naming
+  the feeling, the child chooses a kind or an unkind thing to do and sees the friend's face change; this
+  is practice in talking about kind choices, not a measure of empathy.
 - **Feelings thermometer** asks how big a feeling would be when something hard happens to a friend
   (a loud alarm, a lost teddy, a friend saying no), then the child chooses something that helps and
   the thermometer goes down; unhelpful choices (hitting, running away) are explained. Every rating is
@@ -109,10 +111,12 @@ the evidence does not support them ([Griffiths et al., 2016](https://pubmed.ncbi
 
 ## Asking and talking (Mia)
 
-- **Ask Teddy** and **More blocks** build requests on a picture board. Aided language modelling —
+- **Ask Teddy** and **More, more, more!** build requests on a picture board. Aided language modelling —
   the grown-up points to symbols while talking — helps children understand and use symbols
   ([Biggs, Carter & Gilson, 2018](https://pubs.asha.org/doi/10.1044/2018_JSLHR-L-17-0132)). Use the
-  child's own AAC system for real requests; this game does not replace it.
+  child's own AAC system for real requests; this game does not replace it. The toy the child asks for
+  is the toy they then play with, so the request has a real result, and once Teddy hands over the wrong
+  toy so the child can practise fixing a misunderstanding ("No, I want …").
 - **I need help**: something the child wants is stuck (a jar lid, a high shelf, a stuck zip). The child
   tries, sees it is stuck, and gives Teddy the "Help please" card; Teddy helps straight away. Other
   board words get a natural answer, not a "wrong". Teaching a quick, easy way to ask for help or a

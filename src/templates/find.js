@@ -1,5 +1,7 @@
 // Shopping: Teddy asks for one thing; the child finds it on the shelf and it goes into the basket.
 // Letter variant: the same shop sells letters ("Find the letter s, s like sun").
+// After the last thing, the child takes the full basket to the till (drag it, or tap the till) and
+// Teddy pays, so the shopping trip has an end.
 import { html, raw } from '../core/html.js';
 import { picture, label } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
@@ -23,15 +25,24 @@ export default {
       target,
       items: r.shuffle([target, ...others]),
       letter: goal.variant === 'letter',
-      photoTurn: round % 2 === 1
+      photoTurn: round % 2 === 1,
+      last: round >= (activity.trials || 3) - 1,
+      phase: 'find'
     };
   },
   say: t =>
-    t.letter
-      ? `Find the letter ${t.target}. ${t.target}, like ${LETTER_WORD[t.target]}.`
-      : `Can you find the ${label(t.target)}?`,
-  model: t => (t.letter ? `Here is the letter ${t.target}.` : `Here is the ${label(t.target)}.`),
-  cue: t => `[data-act="pick"][data-arg="${t.target}"]`,
+    t.phase === 'pay'
+      ? 'Everything is in the basket. Take the basket to the till to pay.'
+      : t.letter
+        ? `Find the letter ${t.target}. ${t.target}, like ${LETTER_WORD[t.target]}.`
+        : `Can you find the ${label(t.target)}?`,
+  model: t =>
+    t.phase === 'pay'
+      ? 'Move the basket to the till.'
+      : t.letter
+        ? `Here is the letter ${t.target}.`
+        : `Here is the ${label(t.target)}.`,
+  cue: t => (t.phase === 'pay' ? '[data-act="pay"]' : `[data-act="pick"][data-arg="${t.target}"]`),
   view(t, st, activity) {
     const thing = id =>
       t.letter ? html`<span class="letter-card">${id}</span>` : picture(id, { photo: t.photoTurn });
@@ -49,7 +60,9 @@ export default {
               ${row.map(
                 id =>
                   html`<button
-                    class="thing ${st.wrongId === id ? 'nope' : ''}"
+                    class="thing ${st.wrongId === id ? 'nope' : ''} ${t.phase === 'pay' && id === t.target
+                      ? 'bought'
+                      : ''}"
                     data-act="pick"
                     data-arg="${id}"
                     data-drag="${id}"
@@ -63,10 +76,23 @@ export default {
       </div>
       <div class="shop-counter">
         <div class="speech">
-          ${t.letter ? 'Letter' : html`<span class="speech-word">${label(t.target)}</span>`} ${want}
+          ${t.phase === 'pay'
+            ? html`<span class="speech-word">Time to pay!</span>`
+            : html`${t.letter ? 'Letter' : html`<span class="speech-word">${label(t.target)}</span>`} ${want}`}
         </div>
         <div class="teddy-wrap">${raw(teddy())}</div>
-        <div class="basket" role="img" data-drop="basket" aria-label="Teddy's basket">
+        ${t.phase === 'pay'
+          ? html`<button class="till" data-act="pay" data-drop="till" aria-label="The till: pay here">
+              ${picture('cash-register')}<b>Till</b>
+            </button>`
+          : ''}
+        <div
+          class="basket ${t.phase === 'pay' ? 'to-pay' : ''}"
+          role="img"
+          data-drop="basket"
+          ${t.phase === 'pay' ? raw('data-drag="basket"') : ''}
+          aria-label="Teddy's basket: ${activity.bag.length} things"
+        >
           ${raw(basketArt)}
           <div class="basket-items">
             ${activity.bag.map(
@@ -82,6 +108,7 @@ export default {
   },
   act: {
     pick(t, st, id, activity) {
+      if (t.phase !== 'find') return;
       if (id !== t.target) {
         st.wrongId = id;
         st.wrongSay = t.letter
@@ -90,11 +117,30 @@ export default {
         return 'wrong';
       }
       activity.bag.push(id);
+      if (t.last) {
+        t.phase = 'pay';
+        st.sayNow = t.letter
+          ? `Yes! The letter ${t.target}. That is everything!`
+          : `Yes! The ${label(t.target)} goes in the basket. That is everything!`;
+        return 'step';
+      }
+      return 'right';
+    },
+    pay(t, st, arg, activity) {
+      if (t.phase !== 'pay') return;
+      t.phase = 'paid';
+      st.sayNow = `Beep! Teddy pays for ${activity.bag.length} things.`;
       return 'right';
     }
   },
   drop(t, st, drag, drop, activity) {
+    if (drag === 'basket') return drop === 'till' ? this.act.pay(t, st, null, activity) : undefined;
     return drop === 'basket' ? this.act.pick(t, st, drag, activity) : undefined;
   },
-  praise: t => (t.letter ? `Yes! The letter ${t.target}.` : `Yes! The ${label(t.target)} goes in the basket.`)
+  praise: t =>
+    t.phase === 'paid'
+      ? 'Shopping done! Teddy says thank you for helping.'
+      : t.letter
+        ? `Yes! The letter ${t.target}.`
+        : `Yes! The ${label(t.target)} goes in the basket.`
 };
