@@ -989,7 +989,25 @@ button.more-play {
     font-size: 0.95rem;
   }
   .more-scene {
-    min-height: 230px;
+    min-height: 200px;
+  }
+  .more-play .teddy-wrap,
+  .more-teddy,
+  .more-teddy .teddy-wrap {
+    width: 96px;
+  }
+  /* Five blocks of 26px reach Teddy's height (137px when Teddy is 96px wide). */
+  .more-tower {
+    height: calc(var(--need) * 26px);
+  }
+  .blk {
+    height: 26px;
+    width: 54px;
+  }
+  /* Teddy's paw is at (73, 94) when Teddy is 96px wide. */
+  .more-bunch {
+    left: 33px;
+    top: -106px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1247,7 +1265,36 @@ button.more-play {
     grid-template-columns: 1fr;
   }
   .calm-teddy {
-    width: 110px;
+    width: 86px;
+  }
+  .calm-room {
+    padding: 8px;
+    gap: 4px;
+  }
+  .calm-worry {
+    font-size: 0.95rem;
+  }
+  .calm-worry-pic {
+    width: 36px;
+  }
+  .calm-meter span {
+    width: 24px;
+    height: 24px;
+  }
+  .calm-choose {
+    gap: 8px;
+  }
+  .calm-choose .calm-grid {
+    gap: 6px;
+  }
+  .calm-choose .calm-card {
+    padding: 4px;
+    font-size: 0.8rem;
+  }
+  .calm-choose .calm-card .pic,
+  .calm-choose .calm-card img {
+    width: 56px;
+    height: 56px;
   }
   .breath-bubble {
     width: 130px;
