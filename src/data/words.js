@@ -62,17 +62,17 @@ export const LETTER_WORD = {
 // Sound match: words that start with the plain sound of their letter (no “sh”, “ch” or silent letters).
 // The first word of each list is the picture word shown with the letter.
 export const FIRST_SOUNDS = {
-  s: ['sun', 'sock', 'soap', 'sink', 'sofa'],
-  a: ['apple', 'anchor'],
+  s: ['sun', 'sock', 'soap', 'sink', 'sofa', 'sandal'],
+  a: ['apple', 'anchor', 'abacus', 'atlas'],
   t: ['tap', 'tent', 'tub', 'tie', 'table', 'toast'],
   p: ['pen', 'pan', 'pot', 'pear', 'pillow', 'pencil', 'puppy'],
-  n: ['net', 'nail', 'napkin', 'necklace'],
+  n: ['net', 'nail', 'napkin', 'necklace', 'notebook', 'newspaper'],
   m: ['mug', 'mop', 'map', 'moon', 'milk', 'monkey', 'mitten'],
   d: ['duck', 'drum', 'door', 'doll', 'dice', 'desk'],
-  g: ['gate', 'goggles', 'guitar'],
+  g: ['gate', 'goggles', 'guitar', 'grape', 'garlic', 'goal'],
   c: ['cup', 'cap', 'can', 'cake', 'carrot', 'coat', 'comb'],
-  k: ['kite', 'key', 'kettle', 'kitten'],
-  e: ['egg', 'elephant', 'envelope'],
+  k: ['kite', 'key', 'kettle', 'kitten', 'kiwi', 'kayak'],
+  e: ['egg', 'elephant', 'envelope', 'engine'],
   r: ['rug', 'ring', 'rope', 'rocket', 'rake', 'rose'],
   h: ['hat', 'hammer', 'hook', 'horn', 'helmet', 'hose'],
   b: ['bag', 'bed', 'box', 'book', 'bus', 'banana', 'bell', 'bucket'],
