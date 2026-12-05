@@ -9,6 +9,7 @@ import { targetsFor } from '../data/goals.js';
 import { LETTER_WORD } from '../data/words.js';
 import { rng } from '../core/util.js';
 import { teddy, basketArt, shopScene, ICONS } from '../art/scenes.js';
+import { bandStep } from '../core/age.js';
 
 export default {
   id: 'find',
@@ -18,7 +19,10 @@ export default {
     const r = rng(seed + round * 13);
     const n = Math.max(
       2,
-      (state.child.calm ? goal.choices - 1 : goal.choices) + (round > 1 && !state.child.calm ? 1 : 0)
+      (state.child.calm ? goal.choices - 1 : goal.choices) +
+        (round > 1 && !state.child.calm ? 1 : 0) +
+        // Older children choose among more pictures.
+        bandStep(state.child)
     );
     const others = r.shuffle(targetsFor(goal, entry, state.child).filter(t => t !== target)).slice(0, n - 1);
     return {

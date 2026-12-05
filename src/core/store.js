@@ -10,6 +10,7 @@ export function defaultChild() {
   return {
     name: '',
     age: '',
+    band: '', // '3-5' | '5-8' | '8-12'; '' = from the age (see core/age.js)
     access: 'touch', // touch | switch | dwell | adult
     voice: true, // speak instructions and words
     talk: 'short', // short: the voice says only the instructions (and short words); all: everything

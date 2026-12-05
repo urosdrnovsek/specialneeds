@@ -8,6 +8,7 @@ import { picture, label } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
 import { rng } from '../core/util.js';
 import { teddy, basketArt, boxArt, ICONS } from '../art/scenes.js';
+import { bandStep } from '../core/age.js';
 
 const THINGS = ['ball', 'cup', 'book', 'apple', 'sock', 'banana', 'hat', 'spoon', 'toy-car', 'duck'];
 const PLACES = {
@@ -26,7 +27,8 @@ export default {
   make({ goal, state, entry, round, seed }) {
     const target = pickTarget(state, entry, goal, round, seed);
     const r = rng(seed + round * 47);
-    const n = Math.max(1, Math.min(3, Number(target) || 2));
+    // Older children remember one or two more steps.
+    const n = Math.max(1, Math.min(3, Number(target) || 2)) + bandStep(state.child);
     const things = r.shuffle(THINGS).slice(0, n + (state.child.calm ? 1 : 2));
     const steps = things.slice(0, n).map(thing => ({ thing, place: r.pick(Object.keys(PLACES)) }));
     // Two steps in a row never go to the same place, so each step is its own thing to remember.

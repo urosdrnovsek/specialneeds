@@ -1724,7 +1724,7 @@ button.more-play {
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   gap: 12px;
-  width: min(100%, calc(var(--cols) * 150px), calc((100dvh - 230px) * var(--cols) / 3));
+  width: min(100%, calc(var(--cols) * 150px), calc((100dvh - 230px) * var(--cols) / var(--rows, 3)));
 }
 .pair-card {
   position: relative;
@@ -5729,5 +5729,270 @@ button.more-play {
   .use-made {
     animation-duration: 0.01s !important;
     animation-delay: 0s !important;
+  }
+}
+
+/* What could I say?: a little comic of each choice, under its words. */
+.social-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.social-choice .choice-pic {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  background: #f3f9ff;
+}
+@media (max-width: 640px) {
+  .social-choice {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+  .social-choice .choice-pic {
+    flex: none;
+    width: 96px;
+  }
+}
+/* While choosing, the story friends shrink a little so the three pictured choices fit the screen. */
+.social:not(.doing) .social-kid {
+  max-width: min(150px, 15vh);
+  padding-top: 52px;
+}
+.social:not(.doing) .social-prop {
+  max-width: min(70px, 8vh);
+}
+.social-choice .choice-pic {
+  max-width: min(220px, 21vh);
+}
+.social-choice {
+  padding: 8px 10px;
+}
+@media (max-width: 640px) {
+  .social:not(.doing) .social-kid {
+    max-width: min(110px, 13vh);
+    padding-top: 0;
+  }
+  .social-choice .choice-pic {
+    width: 84px;
+  }
+  .social-choice {
+    min-height: 0;
+    padding: 4px 8px;
+  }
+}
+@media (max-width: 640px) {
+  /* The instruction bar above already tells the story. */
+  .social:not(.doing) .social-story {
+    display: none;
+  }
+}
+@media (max-height: 720px) {
+  .social.doing .social-kid {
+    max-width: min(170px, 19vh);
+  }
+}
+
+/* Feelings thermometer: each idea is a picture card (the friend doing it), the words underneath. */
+.thermo-card {
+  flex: 1 1 0;
+  max-width: 230px;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 2px;
+  padding: 6px;
+  line-height: 1.15;
+}
+.thermo-card .cope-pic {
+  display: block;
+  width: 100%;
+  max-width: min(220px, 24vh);
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  background: #f3f9ff;
+}
+.thermo-card b {
+  padding: 0 4px 2px;
+}
+@media (max-width: 640px) {
+  .thermo-card {
+    flex: 1 1 calc(50% - 6px);
+    max-width: none;
+    padding: 4px;
+  }
+  .thermo-card .cope-pic {
+    max-width: min(170px, 17vh);
+  }
+}
+/* Once the feeling is rated the meter only shows it, so it gets shorter and the cards get the room. */
+.thermo.rated .thermo-step {
+  min-height: 32px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.thermo.rated .thermo-step b {
+  width: 24px;
+  height: 24px;
+}
+@media (max-width: 640px) {
+  .thermo.rated .thermo-step {
+    min-height: 26px;
+  }
+  .thermo.rated .thermo-step b {
+    width: 20px;
+    height: 20px;
+  }
+  .thermo.rated .thermo-kid {
+    width: 64px;
+  }
+}
+.thermo.rated .thermo-kid {
+  width: min(150px, 14vh);
+}
+@media (max-width: 640px) {
+  .thermo.rated .thermo-kid {
+    width: 64px;
+  }
+  .thermo.rated .th-show {
+    min-height: 90px;
+  }
+}
+@media (max-width: 640px) {
+  .th-paper {
+    width: 88px;
+  }
+}
+
+/* Count on: what Teddy already has is one bag with its number, not a pile to count again. */
+.count-bag {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 64px;
+  padding: 6px 6px 2px;
+  border: 3px solid #a87a4f;
+  border-radius: 14px 14px 22px 22px;
+  background: #e9cfa7;
+}
+.count-bag .pic {
+  width: 38px;
+  height: 38px;
+}
+.count-bag b {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  min-width: 30px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #3a7cc2;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 900;
+  text-align: center;
+}
+.count-sum {
+  font-size: clamp(1.4rem, 5vw, 2.4rem);
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .count-bag {
+    width: 56px;
+    height: 50px;
+  }
+  .count-bag .pic {
+    width: 30px;
+    height: 30px;
+  }
+}
+@media (max-width: 640px) {
+  .count .pile {
+    grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  }
+  .count .on-plate {
+    width: 44px;
+  }
+  .count .speech-thing {
+    max-width: 44px;
+  }
+}
+/* Older age groups have more things on screen: on phones they sit closer together. */
+@media (max-width: 640px) {
+  .feel-choice {
+    width: calc((100% - 16px) / 3);
+    max-width: 104px;
+  }
+  .follow-thing {
+    width: 58px;
+  }
+  .follow-mat {
+    gap: 6px;
+    min-height: 0;
+  }
+  .pack-shelf {
+    gap: 5px;
+  }
+  .pack-shelf .pack-thing {
+    width: 54px;
+  }
+}
+@media (max-width: 640px) {
+  .follow-cont {
+    width: min(100%, 76px);
+  }
+  .follow-teddy {
+    width: min(100%, 56px);
+  }
+  .follow-steps {
+    gap: 2px 10px;
+  }
+  .follow-steps li {
+    font-size: 0.88rem;
+  }
+  .follow-steps li .pic {
+    width: 26px;
+  }
+}
+@media (max-width: 640px) {
+  /* On phones the ring needs the room; what the friend's aid does is said in the praise at the end. */
+  .catch .feel-help {
+    display: none;
+  }
+  .catch-ask {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 640px) {
+  .count.served .teddy-wrap {
+    width: 92px;
+  }
+  .count.served .use-thing {
+    width: 40px;
+  }
+}
+@media (max-width: 640px) {
+  .count-speech {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .count-sum {
+    font-size: 1.3rem;
+  }
+}
+@media (max-width: 640px) {
+  /* Many things on the plate overlap a little, like a real stack, so the plate stays one row. */
+  .count .plate {
+    gap: 6px 0;
+  }
+  .count .on-plate + .on-plate {
+    margin-left: -18px;
+  }
+  .count .count-bag {
+    margin-right: 8px;
   }
 }

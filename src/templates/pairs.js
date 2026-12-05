@@ -31,7 +31,10 @@ export default {
   },
   view(t) {
     const cols = t.cards.length <= 4 ? 2 : t.cards.length <= 6 ? 3 : 4;
-    return html`<div class="pairs" style="--cols:${cols}">
+    return html`<div
+      class="pairs"
+      style="--cols:${cols};--rows:${Math.max(3, Math.ceil(t.cards.length / cols))}"
+    >
       ${t.cards.map((id, i) => {
         const up = t.open.includes(i) || t.matched.includes(i);
         return html`<button

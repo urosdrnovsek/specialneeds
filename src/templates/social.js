@@ -11,6 +11,7 @@ import { pickTarget } from '../engine/session.js';
 import { rng } from '../core/util.js';
 import { KIDS, kidSvg, kidOnSwing } from '../art/children.js';
 import { ICONS } from '../art/scenes.js';
+import { choicePic } from '../art/choices.js';
 
 // Each scene: the story, a picture, and three choices [words, the friend's feeling, what happens].
 // The first choice is the helpful one.
@@ -64,6 +65,47 @@ export const SCENES = {
       ['“It wasn’t me!”', 'angry', '“Yes it was! I saw you!”'],
       ['Run away', 'angry', '{b} is cross and wet.']
     ]
+  },
+  // Stories for older children (5–8 and 8–12).
+  lose: {
+    name: 'Losing a game',
+    story: '{a} loses a board game against {b}.',
+    prop: 'game-board',
+    choices: [
+      ['“Good game! Again?”', 'happy', '“Yes! You can start this time.”'],
+      ['Throw the game on the floor', 'angry', '“Hey! The pieces are everywhere!”'],
+      ['“You cheated!”', 'angry', '“I did not! That’s not fair.”']
+    ]
+  },
+  rules: {
+    name: 'Choosing what to play',
+    story: '{a} wants to play tag. {b} wants to play football.',
+    prop: 'ball',
+    choices: [
+      ['“Let’s play yours first, then mine.”', 'happy', '“Deal! Football, then tag.”'],
+      ['“We play MY game or I’m going!”', 'angry', '“That’s bossy!”'],
+      ['Walk off and sulk', 'sad', '{b} plays alone, and {a} is alone too.']
+    ]
+  },
+  newkid: {
+    name: 'Including someone new',
+    story: '{b} is new at school and sits alone at lunch.',
+    prop: 'lunchbox',
+    choices: [
+      ['“Do you want to sit with us?”', 'happy', '“Yes, please! Thank you.”'],
+      ['Whisper about {b} with friends', 'sad', '{b} sees the whispering and feels left out.'],
+      ['Walk past', 'sad', '{b} eats lunch alone again.']
+    ]
+  },
+  group: {
+    name: 'Working in a team',
+    story: 'In a class project, {b} has a different idea from {a}.',
+    prop: 'notebook',
+    choices: [
+      ['“Let’s try both ideas and choose.”', 'happy', '“Good plan! Let’s test them.”'],
+      ['“Your idea is stupid.”', 'sad', '{b} goes quiet and stops helping.'],
+      ['Do the whole project alone', 'angry', '{b} is cross: “It’s my project too!”']
+    ]
   }
 };
 // What the child then does in the story: the tool to give (or none: tap the swing), how many times.
@@ -97,6 +139,30 @@ export const DO = {
     say: 'Wipe up the juice. Rub three times.',
     need: 3,
     done: 'All clean! {b} smiles.'
+  },
+  lose: {
+    tool: 'dice',
+    say: 'Roll the dice to start a new game. Roll three times.',
+    need: 3,
+    done: 'A new game! {a} and {b} are laughing.'
+  },
+  rules: {
+    tool: 'timer',
+    say: 'Set the timer, so you both get a turn to choose.',
+    need: 1,
+    done: 'Ten minutes each. Fair for both!'
+  },
+  newkid: {
+    tool: 'chair',
+    say: 'Bring a chair to the table for {b}.',
+    need: 1,
+    done: 'Now {b} sits with friends.'
+  },
+  group: {
+    tool: 'pencil',
+    say: 'Write both ideas on the list. Two ideas, two goes.',
+    need: 2,
+    done: 'Both ideas are on the list. Now choose together!'
   }
 };
 const fill = (s, t) => s.replace(/\{a\}/g, t.a.name).replace(/\{b\}/g, t.b.name);
@@ -161,7 +227,8 @@ export default {
               data-arg="${c.i}"
               data-drag="${c.i}"
             >
-              ${fill(c.words, t)}
+              <span class="social-words">${fill(c.words, t)}</span>
+              ${raw(choicePic(t.target, c.i, t.a, t.b))}
             </button>`
         )}
       </div>
@@ -268,6 +335,25 @@ function doView(t) {
         />
         ${left ? '' : '<path d="M44 26l4-8 4 8-8-4 8 0z M70 22l3-6 3 6-6-3 6 0z" fill="#f2c53d"/>'}
       </svg>
+    </div>`;
+  } else if (!middle) {
+    // The older stories: give the thing to the prop (roll the dice on the board, set the timer, bring
+    // the chair, write on the list); every go shows on it.
+    const marks = { lose: ['⚀', '⚃', '⚅'], group: ['Idea 1', 'Idea 2'] }[k] || [];
+    middle = html`<div
+      class="social-generic ${over ? 'done' : ''}"
+      data-drop="do"
+      data-act="doit"
+      role="button"
+      tabindex="0"
+      aria-label="${fill(t.task.say, t)}"
+    >
+      ${picture(t.scene.prop)}${over && !marks.length
+        ? html`<span class="social-placed">${picture(tool)}</span>`
+        : ''}
+      ${marks.length
+        ? html`<span class="social-marks">${marks.slice(0, did).map(m => html`<b>${m}</b>`)}</span>`
+        : ''}
     </div>`;
   }
   const said = t.choices.find(c => c.i === 0);

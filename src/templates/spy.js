@@ -5,6 +5,7 @@ import { pickTarget } from '../engine/session.js';
 import { targetsFor } from '../data/goals.js';
 import { rng } from '../core/util.js';
 import { roomScene, ROOM_SPOTS, ICONS } from '../art/scenes.js';
+import { bandStep } from '../core/age.js';
 
 export default {
   id: 'spy',
@@ -13,7 +14,7 @@ export default {
     const target = pickTarget(state, entry, goal, round, seed, activity.bag);
     activity.bag.push(target);
     const r = rng(seed + round * 37),
-      n = state.child.calm ? 3 : 5;
+      n = state.child.calm ? 3 : Math.min(ROOM_SPOTS.length, 5 + bandStep(state.child));
     const things = r.shuffle([
       target,
       ...r

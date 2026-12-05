@@ -7,6 +7,7 @@ import { picture, label } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
 import { rng } from '../core/util.js';
 import { ICONS } from '../art/scenes.js';
+import { bandStep } from '../core/age.js';
 
 export const TRIPS = {
   school: { name: 'School day', for: 'school', need: ['lunchbox', 'water-bottle', 'book', 'pencil'] },
@@ -36,7 +37,7 @@ export default {
         .flatMap(x => x.need)
         .filter(id => !trip.need.includes(id))
     ].filter((id, i, all) => all.indexOf(id) === i);
-    const extras = r.shuffle(pool).slice(0, state.child.calm ? 1 : 3);
+    const extras = r.shuffle(pool).slice(0, state.child.calm ? 1 : 3 + bandStep(state.child));
     return {
       target,
       name: trip.name,

@@ -6,6 +6,7 @@ import { html, raw } from '../core/html.js';
 import { pickTarget } from '../engine/session.js';
 import { rng } from '../core/util.js';
 import { ICONS, star } from '../art/scenes.js';
+import { bandStep } from '../core/age.js';
 
 export default {
   id: 'grid',
@@ -14,7 +15,8 @@ export default {
     pickTarget(state, entry, goal, round, seed);
     const r = rng(seed + round * 53);
     // Each round has one more star: 3, then 4 (still a 3 × 3 grid), then 5 on a 4 × 4 grid.
-    const n = state.child.calm ? 3 : 3 + Math.min(round, 2);
+    // Older children remember more stars.
+    const n = state.child.calm ? 3 : 3 + Math.min(round, 2) + bandStep(state.child);
     const size = n <= 4 ? 3 : 4;
     const cells = r
       .shuffle(Array.from({ length: size * size }, (_, i) => i))

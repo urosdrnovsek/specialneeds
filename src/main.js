@@ -1,6 +1,6 @@
 // Spot & Match: the entrance. A small hash router:
 //   #/            the welcome circle
-//   #/play        today's session        #/with/<kid>   a friend's favourite activity
+//   #/play        today's session        #/with/<kid>   a friend's course (#/with/<kid>/<goal>: one of its games)
 //   #/try/<goal>  one activity, tried by a grown-up
 //   #/games       all games, for the child   #/game/<goal>  play one game (saved as practice)
 //   #/grown/<tab> the grown-ups area     #/setup        first-time setup
@@ -33,7 +33,7 @@ function legacyRedirect() {
 let unlocked = false; // the grown-ups lock is asked once per visit
 function route() {
   if (legacyRedirect()) return;
-  const [, place = '', arg = ''] = (location.hash || '#/').split('/');
+  const [, place = '', arg = '', extra = ''] = (location.hash || '#/').split('/');
   const child = getState().child;
   const grownArea = place === 'grown' || place === 'setup' || place === 'try';
   if (grownArea && child.lock && !unlocked) {
@@ -51,7 +51,9 @@ function route() {
     return;
   }
   if (place === 'play') return mount(playView());
-  if (place === 'with' && KIDS.some(k => k.id === arg)) return mount(playView({ kid: arg }));
+  // #/with/<kid>/<goal>: one game from a friend's list, played with that friend.
+  if (place === 'with' && KIDS.some(k => k.id === arg))
+    return mount(playView({ kid: arg, game: goalById(extra) ? extra : null }));
   if (place === 'try' && goalById(arg)) return mount(playView({ tryGoal: arg }));
   if (place === 'games') return mount(gamesView());
   if (place === 'game' && goalById(arg)) return mount(playView({ game: arg }));

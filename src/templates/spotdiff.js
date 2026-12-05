@@ -7,6 +7,7 @@ import { picture, label } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
 import { rng } from '../core/util.js';
 import { ICONS } from '../art/scenes.js';
+import { bandStep } from '../core/age.js';
 
 const OUT = '#2e3a3f';
 // Two shelves (400 × 250). Things stand on the shelf tops at y 112 and y 232.
@@ -57,7 +58,8 @@ export default {
     pickTarget(state, entry, goal, round, seed);
     const r = rng(seed + round * 97);
     // Each round has one more difference to find: 2, then 3, then 4 (always 2 in calm mode).
-    const n = state.child.calm ? 2 : 2 + Math.min(round, 2);
+    // Older children start with more differences (at most four).
+    const n = state.child.calm ? 2 : Math.min(4, 2 + Math.min(round, 2) + bandStep(state.child));
     const pool = r.shuffle(THINGS);
     const left = pool.slice(0, SPOTS.length);
     const spare = pool.slice(SPOTS.length);

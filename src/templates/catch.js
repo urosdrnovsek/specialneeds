@@ -7,6 +7,7 @@ import { pickTarget } from '../engine/session.js';
 import { rng } from '../core/util.js';
 import { KIDS, kidSvg } from '../art/children.js';
 import { ICONS } from '../art/scenes.js';
+import { bandStep } from '../core/age.js';
 
 export const CLUES = {
   leo: 'who uses a wheelchair',
@@ -43,7 +44,7 @@ export default {
       : KIDS.map(k => k.id);
     const clue = goal.variant === 'clue';
     // The chain: the named friend first, then friends to pass on to (never straight back).
-    const len = clue || state.child.calm ? 2 : 3;
+    const len = (clue || state.child.calm ? 2 : 3) + (state.child.calm ? 0 : bandStep(state.child));
     const chain = [target];
     while (chain.length < len) {
       const next = r.pick(friends.filter(id => id !== chain.at(-1) && !chain.includes(id)));

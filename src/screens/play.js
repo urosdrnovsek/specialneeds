@@ -34,7 +34,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
   const session = tryGoal
     ? trySession(tryGoal)
     : friend
-      ? courseSession(state, friend.course.goals)
+      ? courseSession(state, game ? [game] : friend.course.goals)
       : game
         ? courseSession(state, [game])
         : buildSession(state);
@@ -404,6 +404,18 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
             ? html`<span aria-hidden="true">🔊</span> Say again`
             : html`<span aria-hidden="true">💬</span> Show again`}
         </button>
+        <button
+          class="tool voice-switch ${voiceOn() ? '' : 'off'}"
+          data-act="voiceSwitch"
+          aria-pressed="${voiceOn() ? 'true' : 'false'}"
+          aria-label="${voiceOn()
+            ? 'Voice on. Turn it off so a grown-up can read aloud'
+            : 'Voice off: a grown-up reads. Turn the voice on'}"
+        >
+          ${voiceOn()
+            ? html`<span aria-hidden="true">🔊</span> Voice on`
+            : html`<span aria-hidden="true">🔇</span> Voice off`}
+        </button>
         <button class="tool" data-act="pause"><span aria-hidden="true">☁️</span> Break</button>
         <button class="tool why-btn" data-act="why" aria-label="Why this game? Notes for grown-ups">
           <span aria-hidden="true">📖</span> Why?
@@ -545,6 +557,15 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
         again() {
           if (!voiceOn() && task) caption(tpl().say(task, st), true);
           instruct();
+        },
+        // A grown-up can switch the voice off and read the words aloud instead (all text stays).
+        voiceSwitch() {
+          const on = !voiceOn();
+          update(s => (s.child.voice = on));
+          stopVoice();
+          render();
+          if (on) instruct();
+          else if (task) caption('Voice off. A grown-up can read the words aloud.', true);
         },
         pause() {
           paused = true;

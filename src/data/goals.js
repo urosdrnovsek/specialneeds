@@ -1,6 +1,7 @@
 // The goal library. A goal is what a grown-up wants to practise; it names an activity template, the
 // default targets (words, letters, routines…) and plain-language guidance. Professionals can change the
 // targets for each child.
+import { bandOf } from '../core/age.js';
 import { FIRST_SOUNDS, DECODABLE, LETTERS, ROUTINES, GROUPS, CLUES, PLACES, SOUND_WORDS } from './words.js';
 
 export const AREAS = [
@@ -265,6 +266,7 @@ GOALS.push(
     evidence:
       'Counting games that practise one number for each thing and “the last number says how many” are part of early maths programmes such as Building Blocks, which improved maths in trials (Clements & Sarama, 2008).',
     targets: ['1', '2', '3', '4', '5'],
+    bands: { '5-8': ['3+2', '4+3', '5+2', '2+4', '6+3'], '8-12': ['8+5', '9+4', '7+6', '6+7', '11+5'] },
     things: [
       'apple',
       'strawberry',
@@ -290,6 +292,7 @@ GOALS.push(
     evidence:
       'Counting practice is part of early maths programmes such as Building Blocks, which improved maths in trials (Clements & Sarama, 2008).',
     targets: ['6', '7', '8', '9', '10'],
+    bands: { '5-8': ['5+4', '6+4', '7+3', '4+5', '8+4'], '8-12': ['12+5', '9+8', '14+4', '11+7', '10+9'] },
     things: [
       'apple',
       'strawberry',
@@ -314,7 +317,8 @@ GOALS.push(
     away: 'Make bead strings, or patterns with spoons and forks on the table.',
     evidence:
       'Pattern activities are part of early maths programmes such as Building Blocks (Clements & Sarama, 2008); there is no study of this game itself.',
-    targets: ['AB', 'AAB', 'ABB', 'ABC']
+    targets: ['AB', 'AAB', 'ABB', 'ABC'],
+    bands: { '5-8': ['ABB', 'ABC', 'AABB', 'ABBC'], '8-12': ['ABCD', 'AABBC', 'ABCB', 'AABC'] }
   }),
   g({
     id: 'pairs',
@@ -328,6 +332,7 @@ GOALS.push(
     evidence:
       'Memory games make children better at memory games; studies of memory and attention training show little improvement in schoolwork or attention in class (Cortese et al., 2015). Play it for fun and turn-taking.',
     targets: ['2', '3', '4', '6'],
+    bands: { '5-8': ['4', '5', '6'], '8-12': ['6', '7', '8'] },
     pool: [
       'apple',
       'ball',
@@ -481,7 +486,11 @@ GOALS.push(
     away: 'Before playtime, choose one sentence to try (“Can I play too?”), then talk about how it went.',
     evidence:
       'Social narratives and social skills training are established evidence-based practices for autistic children (NCAEP, 2020). Skills learned on a screen do not carry over to the playground by themselves, so practise them in real play with a grown-up nearby.',
-    targets: ['join', 'turn', 'fall', 'drawing', 'bump']
+    targets: ['join', 'turn', 'fall', 'drawing', 'bump'],
+    bands: {
+      '5-8': ['join', 'fall', 'bump', 'lose', 'rules', 'drawing'],
+      '8-12': ['lose', 'rules', 'newkid', 'group', 'fall', 'bump']
+    }
   }),
   g({
     id: 'move-plan',
@@ -590,6 +599,10 @@ GOALS.push(
     evidence:
       'Recognising how strong a feeling is and planning what to do are parts of CBT programmes for anxiety, which help autistic children in trials (Sukhodolsky et al., 2013; later reviews found smaller effects). Feelings scales on their own are widely used but have little direct research.',
     targets: ['alarm', 'lost', 'no', 'spill', 'new', 'wait'],
+    bands: {
+      '5-8': ['alarm', 'lose', 'left', 'test', 'spill', 'new'],
+      '8-12': ['lose', 'left', 'test', 'chat', 'mistake', 'alarm']
+    },
     trials: 2
   }),
   g({
@@ -614,6 +627,8 @@ export const STARTER_GOALS = ['know-things', 'sort-groups', 'ask-want', 'routine
 /** The targets for a child's goal: their own list, or the defaults (letters and words follow what is taught). */
 export function targetsFor(goal, entry, child) {
   if (entry?.targets?.length) return entry.targets;
+  // Older children get their own stories and numbers where a goal has them.
+  if (goal.bands?.[bandOf(child)]) return goal.bands[bandOf(child)];
   if (goal.id === 'letters') return goal.letters.filter(l => child.taught.includes(l));
   if (goal.id === 'first-sounds') return Object.keys(FIRST_SOUNDS).filter(l => child.taught.includes(l));
   if (goal.id === 'sound-boxes')

@@ -6,6 +6,7 @@ import { html, raw } from '../core/html.js';
 import { pickTarget } from '../engine/session.js';
 import { rng } from '../core/util.js';
 import { ICONS } from '../art/scenes.js';
+import { bandStep } from '../core/age.js';
 
 const COLOURS = {
   yellow: ['#f2c53d', '#b98d12'],
@@ -41,7 +42,9 @@ export default {
     const r = rng(seed + round * 43);
     let size = Number(target) || 12;
     if (state.child.calm) size = Math.min(size, 9);
-    const cols = size <= 9 ? 3 : 4;
+    // Older children search a bigger board.
+    else size = Math.min(20, size + 4 * bandStep(state.child));
+    const cols = size <= 9 ? 3 : size <= 16 ? 4 : 5;
     const want = Math.max(2, Math.round(size / 3));
     activity.look ||= r.shuffle(LOOK_FOR);
     const [colour, shape] = activity.look[round % activity.look.length];

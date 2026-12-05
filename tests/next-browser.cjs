@@ -211,8 +211,8 @@ function state(child = {}, goals = null) {
     await page.click('[data-act="kid"][data-arg="leo"]');
     const offer = page.locator('[data-act="withKid"]');
     assert.equal(await offer.getAttribute('data-arg'), 'leo');
-    assert.match(await offer.innerText(), /Play with Leo/);
-    assert.deepEqual(await page.locator('.offer-steps li').allInnerTexts(), [
+    assert.match(await offer.innerText(), /Play all with Leo/);
+    assert.deepEqual(await page.locator('.offer-game > span:not([aria-hidden])').allInnerTexts(), [
       'What could I say?',
       'My turn, your turn',
       'Catch!',
@@ -237,6 +237,162 @@ function state(child = {}, goals = null) {
     assert.equal(s.sessions[0].k, 'leo');
     assert.deepEqual(errors, []);
     await context.close();
+  }
+
+  // 1e. Round 11: the friend's card starts any one game straight away; hovering a friend says what their
+  // games practise; the voice can be switched off for a grown-up who reads aloud; age groups.
+  {
+    const { context, page, errors } = await open('#/', { seed: state({ voice: true }) });
+    // Every friend carries a short line about what their games practise (in the bubble and the label).
+    const gains = await page.locator('.ring-kid .kid-gain').allInnerTexts();
+    assert.equal(gains.length, 8);
+    assert(
+      gains.every(g => /Practise/.test(g)),
+      'every friend says what the games practise'
+    );
+    assert.match(await page.locator('.ring-kid[data-arg="sam"]').getAttribute('aria-label'), /calming down/);
+    await page.hover('.ring-kid[data-arg="sam"]');
+    await page.waitForTimeout(400);
+    assert.equal(
+      await page.locator('.ring-kid[data-arg="sam"] .kid-gain').evaluate(e => getComputedStyle(e).opacity),
+      '1',
+      'the bubble shows on hover'
+    );
+    // Voice switch on the circle: off, and the setting is saved.
+    await page.click('.entrance-top [data-act="voiceSwitch"]');
+    assert.equal((await saved(page)).child.voice, false);
+    assert.equal(
+      await page.locator('.entrance-top [data-act="voiceSwitch"]').getAttribute('aria-pressed'),
+      'false'
+    );
+    // Age groups: the choice is saved and the friend's card stays open.
+    await page.click('[data-act="kid"][data-arg="lily"]');
+    await page.click('.age-btn[data-arg="8-12"]');
+    assert.equal((await saved(page)).child.band, '8-12');
+    assert.equal(await page.locator('.offer-card').count(), 1);
+    // A friend's single game: one tap starts just that game.
+    await page.click('.offer-game[data-arg="lily/star-grid"]');
+    await page.waitForSelector('.play.task[data-template="grid"]');
+    assert.match(page.url(), /#\/with\/lily\/star-grid$/);
+    assert.equal(
+      await page.locator('.schedule .sched:not(.reward-step)').count(),
+      1,
+      'only the chosen game is planned'
+    );
+    // Voice switch in the game: on again, then off with a note for the grown-up.
+    await page.click('.play [data-act="voiceSwitch"]');
+    assert.equal((await saved(page)).child.voice, true);
+    await page.click('.play [data-act="voiceSwitch"]');
+    assert.equal((await saved(page)).child.voice, false);
+    assert.match(await page.locator('.say-caption').innerText(), /A grown-up can read the words aloud/);
+    await playThrough(page);
+    const s = await saved(page);
+    assert.deepEqual([...new Set(s.trials.map(t => t.g))], ['star-grid']);
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  // 1f. Pictures for every choice: a comic under each thing to say, big picture cards on the thermometer.
+  {
+    const { context, page, errors } = await open('#/try/social-words', { seed: state() });
+    await page.waitForSelector('.social-choice');
+    assert.equal(await page.locator('.social-choice svg.choice-pic').count(), 3);
+    await page.goto('https://spot-match.test/#/try/feelings-scale');
+    await page.waitForSelector('[data-act="rate"]');
+    await page.click('[data-act="rate"][data-arg="4"]');
+    await page.waitForSelector('.thermo-card');
+    assert.equal(await page.locator('.thermo-card svg.cope-pic').count(), 4);
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  // 1g. Older age groups: their own stories and harder versions, and every game can still be finished.
+  {
+    const older = [
+      'social-words',
+      'feelings-scale',
+      'count-5',
+      'count-10',
+      'patterns',
+      'pairs',
+      'catch-names'
+    ];
+    for (const band of ['5-8', '8-12']) {
+      const { context, page, errors } = await open('#/', {
+        seed: state({ activities: older.length, band }, older)
+      });
+      await page.click('[data-act="play"]');
+      await page.waitForSelector('.play.task');
+      const seen = new Set();
+      for (let step = 0; step < 900 && !(await page.locator('.end').count()); step++) {
+        const tpl = await page
+          .locator('.play.task')
+          .getAttribute('data-template')
+          .catch(() => null);
+        if (tpl === 'count' && (await page.locator('.count-bag').count())) seen.add('count-on');
+        if (tpl === 'count' && (await page.locator('.count-sum').count())) seen.add('sum');
+        if (tpl === 'social') {
+          const story = await page
+            .locator('.social-story')
+            .first()
+            .textContent()
+            .catch(() => '');
+          if (/board game|tag|new at school|class project/.test(story)) seen.add('older-story');
+        }
+        if (tpl === 'thermo') {
+          const text = await page
+            .locator('.thermo-text')
+            .textContent()
+            .catch(() => '');
+          if (/whole class|not picked|spelling test|group chat|homework/.test(text)) seen.add('older-worry');
+        }
+        if (await page.locator('[data-act="startNext"]').count())
+          await tap(page.locator('[data-act="startNext"]'));
+        else if (await page.locator('.choose-reward').count())
+          await tap(page.locator('[data-act="reward"]').first());
+        else if (await page.locator('.reward-screen').count())
+          await tap(page.locator('[data-act="allDone"]'));
+        else if (await page.locator('.stage .help-glow').count()) {
+          await tap(page.locator('.stage .help-glow').first(), { force: true });
+          await page.waitForTimeout(80);
+        } else if (await page.locator('[data-act="help"]:not([disabled])').count())
+          await tap(page.locator('[data-act="help"]:not([disabled])').first());
+        else await page.waitForTimeout(250);
+      }
+      assert(await page.locator('.end').count(), band + ': the session finished');
+      const s = await saved(page);
+      assert.deepEqual([...new Set(s.trials.map(t => t.g))].sort(), [...older].sort());
+      assert(s.trials.every(t => t.ok));
+      // Older children see counting on (5–8) or a missing number (8–12), and their own stories.
+      assert(seen.has(band === '8-12' ? 'sum' : 'count-on'), band + ': counting on or adding');
+      // Stories and worries come from the age group's own lists.
+      const OLDER = {
+        '5-8': {
+          social: ['join', 'fall', 'bump', 'lose', 'rules', 'drawing'],
+          worry: ['alarm', 'lose', 'left', 'test', 'spill', 'new']
+        },
+        '8-12': {
+          social: ['lose', 'rules', 'newkid', 'group', 'fall', 'bump'],
+          worry: ['lose', 'left', 'test', 'chat', 'mistake', 'alarm']
+        }
+      }[band];
+      const xs = g => s.trials.filter(t => t.g === g).map(t => t.x);
+      assert(
+        xs('social-words').every(x => OLDER.social.includes(x)),
+        band + ': social stories for the age'
+      );
+      assert(
+        xs('feelings-scale').every(x => OLDER.worry.includes(x)),
+        band + ': worries for the age'
+      );
+      if (band === '8-12')
+        assert(seen.has('older-story') && seen.has('older-worry'), 'older stories were shown');
+      const trialTargets = s.trials.filter(t => t.g === 'count-5').map(t => t.x);
+      assert(
+        trialTargets.every(x => x.includes('+')),
+        band + ': count targets are counting-on sums'
+      );
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
   }
 
   // 1d. All games: the child opens the games page from the circle and plays any game straight away.

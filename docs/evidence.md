@@ -204,6 +204,14 @@ the evidence does not support them ([Griffiths et al., 2016](https://pubmed.ncbi
 - **Letter shop** and **Word builder** practise letter sounds and building short words, part of
   systematic phonics (National Reading Panel). Only letters the grown-up marks as taught are used.
 
+## Age groups
+
+The same games get harder for 5–8 and 8–12. This is a difficulty and content choice, not a research finding.
+
+- Counting on, and missing-number addition, follow the usual order of early number teaching after one-to-one counting.
+- The older social stories and worries use the same social-narrative and CBT-style approach described above, set in situations older children meet at school.
+- The app still cannot tell whether a child has learned a skill. The age group only changes what is shown.
+
 ## How the games are built
 
 - **Why?** Under every game, next to Help, Say again and Break, a "Why?" button opens a panel for

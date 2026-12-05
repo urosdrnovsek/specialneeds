@@ -1,11 +1,14 @@
 // Count for Teddy: Teddy asks for an exact number of things. The child moves them onto the plate one by
 // one (each is counted out loud), can take one back, and rings the bell when the plate is ready.
+// Older children (targets like '6+7'): Teddy already has a bag of 6 and wants 13, so the child counts
+// on from 6 (5–8), or works out the missing number in 6 + ? = 13 (8–12).
 import { html, raw } from '../core/html.js';
 import { picture, label } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
 import { rng } from '../core/util.js';
 import { teddy, ICONS } from '../art/scenes.js';
 import { arm, stage } from '../art/actor.js';
+import { bandOf } from '../core/age.js';
 
 // What Teddy does with the things: [kind, what the child hears].
 const USE = {
@@ -26,25 +29,36 @@ export default {
   make({ goal, state, entry, round, seed, activity }) {
     const target = pickTarget(state, entry, goal, round, seed, activity.bag);
     activity.bag.push(target);
-    const r = rng(seed + round * 43),
-      n = Math.max(1, Math.min(10, Number(target) || 3));
+    const r = rng(seed + round * 43);
+    const [a, b] = String(target).split('+').map(Number);
+    // have: what Teddy already has (counting on); add: how many the child puts on the plate.
+    const have = b ? a : 0,
+      add = Math.max(1, Math.min(10, b || a || 3)),
+      n = have + add;
     return {
       target,
       n,
+      have,
+      add,
+      sum: have > 0 && bandOf(state.child) === '8-12',
       thing: r.pick(goal.things),
-      pile: Math.min(12, Math.max(3, n + 2 + r.int(2))),
+      pile: Math.min(12, Math.max(3, add + 2 + r.int(2))),
       moved: []
     };
   },
   say: t =>
-    `Teddy wants ${plural(t.n, t.thing)}. ${t.n === 1 ? 'Put it' : 'Put them'} on the plate, then ring the bell.`,
+    t.sum
+      ? `Teddy has ${t.have} and wants ${t.n}. How many more? Put them on, then ring.`
+      : t.have
+        ? `Teddy has ${t.have} and wants ${t.n}. Count on from ${t.have}, then ring the bell.`
+        : `Teddy wants ${plural(t.n, t.thing)}. ${t.n === 1 ? 'Put it' : 'Put them'} on the plate, then ring the bell.`,
   model: t =>
-    t.moved.length < t.n
-      ? `One more. Count with me: ${t.moved.length + 1}.`
+    t.moved.length < t.add
+      ? `One more. Count with me: ${t.have + t.moved.length + 1}.`
       : `That is ${t.n}. Ring the bell.`,
   cue(t) {
-    if (t.moved.length > t.n) return `[data-act="back"][data-arg="${t.moved[t.moved.length - 1]}"]`;
-    if (t.moved.length === t.n) return '[data-act="done"]';
+    if (t.moved.length > t.add) return `[data-act="back"][data-arg="${t.moved[t.moved.length - 1]}"]`;
+    if (t.moved.length === t.add) return '[data-act="done"]';
     const next = Array.from({ length: t.pile }, (_, i) => i).find(i => !t.moved.includes(i));
     return `[data-act="give"][data-arg="${next}"]`;
   },
@@ -54,8 +68,10 @@ export default {
       <div class="count-ask">
         <div class="teddy-wrap">${raw(teddy())}</div>
         <div class="speech count-speech">
-          <b class="count-num">${t.n}</b> ${picture(t.thing, { cls: 'speech-thing' })}
-          ${st.level >= 3 ? dots(t.n) : ''}
+          ${t.sum
+            ? html`<b class="count-num count-sum">${t.have} + ? = ${t.n}</b>`
+            : html`<b class="count-num">${t.n}</b>`}
+          ${picture(t.thing, { cls: 'speech-thing' })} ${st.level >= 3 ? dots(t.n) : ''}
         </div>
       </div>
       <div class="count-table">
@@ -79,8 +95,13 @@ export default {
             class="plate ${st.wrongId ? 'nope' : ''}"
             data-drop="plate"
             role="group"
-            aria-label="Teddy’s plate: ${t.moved.length}"
+            aria-label="Teddy’s plate: ${t.have + t.moved.length}"
           >
+            ${t.have
+              ? html`<span class="count-bag" role="img" aria-label="A bag of ${t.have} ${label(t.thing)}"
+                  >${picture(t.thing)}<b>${t.have}</b></span
+                >`
+              : ''}
             ${t.moved.map(
               (i, k) =>
                 html`<button
@@ -89,11 +110,11 @@ export default {
                   data-arg="${i}"
                   aria-label="${label(t.thing)} ${k + 1}: take it back"
                 >
-                  ${picture(t.thing)}<span class="count-tag">${k + 1}</span>
+                  ${picture(t.thing)}<span class="count-tag">${t.have + k + 1}</span>
                 </button>`
             )}
           </div>
-          <p class="plate-count" aria-live="polite">${t.moved.length}</p>
+          <p class="plate-count" aria-live="polite">${t.have + t.moved.length}</p>
           <button class="bell-btn" data-act="done" aria-label="Ring the bell: the plate is ready">
             🔔 Ready
           </button>
@@ -106,21 +127,21 @@ export default {
       const i = Number(arg);
       if (t.moved.includes(i) || i >= t.pile) return;
       t.moved.push(i);
-      st.sayNow = String(t.moved.length);
+      st.sayNow = String(t.have + t.moved.length);
       return 'step';
     },
     back(t, st, arg) {
       t.moved = t.moved.filter(i => i !== Number(arg));
-      st.sayNow = String(t.moved.length);
+      st.sayNow = String(t.have + t.moved.length);
       return 'step';
     },
     done(t, st) {
-      if (t.moved.length === t.n) {
+      if (t.moved.length === t.add) {
         t.served = true;
         return 'right';
       }
       st.wrongId = 'plate';
-      st.wrongSay = `That is ${t.moved.length}. Teddy wants ${t.n}.`;
+      st.wrongSay = `That is ${t.have + t.moved.length}. Teddy wants ${t.n}.`;
       return 'wrong';
     }
   },
@@ -128,9 +149,13 @@ export default {
     return drop === 'plate' ? this.act.give(t, st, drag) : undefined;
   },
   // Time for Teddy to use every thing before the next round starts.
-  linger: t => 300 * t.n,
+  linger: t => Math.min(3600, 300 * t.n),
   praise: t =>
-    `${Array.from({ length: t.n }, (_, i) => i + 1).join(', ')}. Yes! ${plural(t.n, t.thing)}. ${useOf(t.thing)[1]}`
+    `${
+      t.sum
+        ? `${t.have} plus ${t.add} makes ${t.n}`
+        : Array.from({ length: t.add }, (_, i) => t.have + i + 1).join(', ')
+    }. Yes! ${plural(t.n, t.thing)}. ${useOf(t.thing)[1]}`
 };
 
 // Teddy using what the child counted out. Every thing gets its own turn (--k staggers them).

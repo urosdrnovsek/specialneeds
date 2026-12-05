@@ -1,5 +1,6 @@
 // The grown-ups area: Today · Child · Goals · Progress · Library · Help, and the first-time setup.
 // Plain words, big targets, everything saved on this device only.
+import { BANDS, bandOf } from '../core/age.js';
 import { html, raw } from '../core/html.js';
 import {
   getState,
@@ -211,6 +212,12 @@ export function grownView(tab = 'today') {
         const key = el.dataset.key;
         update(s => {
           s.child[key] = el.type === 'range' || key === 'activities' ? Number(value) : value;
+        });
+        render();
+      },
+      band(id) {
+        update(s => {
+          s.child.band = id || '';
         });
         render();
       },
@@ -523,6 +530,30 @@ const PAGES = {
               inputmode="numeric"
               autocomplete="off"
           /></label>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Games for ages</h2>
+        <p class="hint">
+          Older children get harder versions of the same games (more to find and remember, counting on and
+          adding) and their own stories (losing a game, a new pupil at lunch, a test tomorrow). The child can
+          also choose on the welcome screen.
+        </p>
+        <div class="options">
+          ${[
+            ['', 'Follow the age', c.age ? `Now: ${bandOf(c).replace('-', '–')}` : 'Without an age: 3–5'],
+            ...BANDS.map(b => [b.id, b.name, b.about])
+          ].map(
+            ([id, name, about]) =>
+              html`<button
+                class="option ${(c.band || '') === id ? 'on' : ''}"
+                data-act="band"
+                data-arg="${id}"
+                aria-pressed="${String((c.band || '') === id)}"
+              >
+                <b>${name}</b><small>${about}</small>
+              </button>`
+          )}
         </div>
       </div>
       <div class="card">

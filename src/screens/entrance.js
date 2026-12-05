@@ -5,13 +5,14 @@
 // and offer their own short course. When every friend has been greeted the whole circle dances and the
 // ball goes all the way round. The page is about difference: we are all different, and we all play.
 import { html, raw } from '../core/html.js';
-import { getState } from '../core/store.js';
-import { say } from '../core/voice.js';
+import { getState, update } from '../core/store.js';
+import { say, stop as stopVoice } from '../core/voice.js';
 import { sound } from '../core/sound.js';
 import { reducedMotion } from '../core/util.js';
 import { KIDS, kidSvg } from '../art/children.js';
 import { goalById } from '../data/goals.js';
 import { TEMPLATES } from '../templates/index.js';
+import { BANDS, bandOf } from '../core/age.js';
 
 const SKY = `<svg class="sky-art" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <defs><radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6c9"/><stop offset="1" stop-color="#ffd76a"/></radialGradient></defs>
@@ -31,18 +32,30 @@ function offerCard(k) {
     <div class="offer-text">
       <p class="offer-hello">${k.hello}</p>
       <p class="offer-problem"><span class="offer-at">At school:</span> “${k.problem}”</p>
-      <p><b>${k.name}’s games:</b> ${k.course.title}</p>
-      <ul class="offer-steps" aria-label="In ${k.name}’s course">
+      <p>
+        <b>${k.name}’s games:</b> ${k.course.title}
+        <small class="offer-tip">Tap a game to play just that one.</small>
+      </p>
+      <ul class="offer-steps" aria-label="${k.name}’s games: tap one to play it now">
         ${goals.map(
           g =>
             html`<li>
-              <span class="offer-icon" aria-hidden="true">${raw(TEMPLATES[g.template].icon)}</span
-              >${g.activity}
+              <button
+                class="offer-game"
+                data-act="kidGame"
+                data-arg="${k.id}/${g.id}"
+                aria-label="Play ${g.activity} with ${k.name}"
+              >
+                <span class="offer-icon" aria-hidden="true">${raw(TEMPLATES[g.template].icon)}</span
+                ><span>${g.activity}</span><span class="offer-play" aria-hidden="true">▶</span>
+              </button>
             </li>`
         )}
       </ul>
     </div>
-    <button class="big-btn go offer-go" data-act="withKid" data-arg="${k.id}">▶ Play with ${k.name}</button>
+    <button class="big-btn go offer-go" data-act="withKid" data-arg="${k.id}">
+      ▶ Play all with ${k.name}
+    </button>
   </div>`;
 }
 
@@ -137,6 +150,17 @@ export function entranceView() {
         <header class="entrance-top">
           <p class="brand"><span class="brand-dot" aria-hidden="true"></span>Spot &amp; Match</p>
           <button class="games-btn" data-act="games"><span aria-hidden="true">🎲</span> All games</button>
+          <button
+            class="games-btn voice-switch ${child.voice ? '' : 'off'}"
+            data-act="voiceSwitch"
+            aria-pressed="${child.voice ? 'true' : 'false'}"
+            aria-label="${child.voice
+              ? 'Voice on. Turn it off so a grown-up can read aloud'
+              : 'Voice off: a grown-up reads. Turn the voice on'}"
+          >
+            <span aria-hidden="true">${child.voice ? '🔊' : '🔇'}</span
+            ><span class="wide-only"> ${child.voice ? 'Voice on' : 'Voice off'}</span>
+          </button>
           <button class="grown-btn ${child.setUp ? '' : 'first'}" data-act="grown" aria-label="Grown-ups">
             <span aria-hidden="true">🔑</span> Grown-ups${child.setUp
               ? ''
@@ -146,6 +170,21 @@ export function entranceView() {
         <div class="circle-wrap scan-zone">
           <h1 class="hello" tabindex="-1">${hi}</h1>
           <p class="motto">We are all different — and we all play together.</p>
+          <div class="age-pick" role="group" aria-label="Games for ages">
+            <span class="age-pick-label">Games for ages</span>
+            ${BANDS.map(
+              b =>
+                html`<button
+                  class="age-btn"
+                  data-act="ageBand"
+                  data-arg="${b.id}"
+                  aria-pressed="${bandOf(child) === b.id ? 'true' : 'false'}"
+                  title="${b.about}"
+                >
+                  ${b.name}
+                </button>`
+            )}
+          </div>
           <div class="ring" role="group" aria-label="Friends in the circle">
             <svg class="ring-path" viewBox="0 0 100 100" aria-hidden="true">
               <circle
@@ -166,9 +205,10 @@ export function entranceView() {
                   style="--i:${i}"
                   data-act="kid"
                   data-arg="${k.id}"
-                  aria-label="Say hello to ${k.name}"
+                  aria-label="Say hello to ${k.name}. ${k.gain}."
                 >
                   ${raw(kidSvg(k))}<span class="kid-name">${k.name}</span>
+                  <span class="kid-gain" aria-hidden="true"><b>With ${k.name}:</b> ${k.gain}</span>
                 </button>`
             )}
             <button class="play-btn" data-act="play" aria-label="Play">
@@ -237,6 +277,32 @@ export function entranceView() {
         sound.right();
         location.hash = '#/play';
       },
+      voiceSwitch(arg, el) {
+        const on = !getState().child.voice;
+        stopVoice();
+        update(s => (s.child.voice = on));
+        // Only this button changes (a re-render would close a friend's open card).
+        el.classList.toggle('off', !on);
+        el.setAttribute('aria-pressed', String(on));
+        el.setAttribute(
+          'aria-label',
+          on
+            ? 'Voice on. Turn it off so a grown-up can read aloud'
+            : 'Voice off: a grown-up reads. Turn the voice on'
+        );
+        el.innerHTML = `<span aria-hidden="true">${on ? '🔊' : '🔇'}</span><span class="wide-only"> ${on ? 'Voice on' : 'Voice off'}</span>`;
+        if (on) say('Voice on.');
+      },
+      ageBand(id, el) {
+        update(s => (s.child.band = id));
+        sound.right();
+        // Only the chooser changes, so an open friend's card stays open.
+        el.parentElement
+          .querySelectorAll('.age-btn')
+          .forEach(b => b.setAttribute('aria-pressed', String(b.dataset.arg === id)));
+        const band = BANDS.find(b => b.id === id);
+        say(`Games for ages ${band.name.replace('–', ' to ')}.`);
+      },
       games() {
         sound.right();
         location.hash = '#/games';
@@ -244,6 +310,10 @@ export function entranceView() {
       withKid(id) {
         sound.right();
         location.hash = '#/with/' + id;
+      },
+      kidGame(arg) {
+        sound.right();
+        location.hash = '#/with/' + arg;
       },
       grown() {
         // The router asks the grown-up question when the lock is on.

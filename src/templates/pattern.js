@@ -33,7 +33,8 @@ export default {
     const colours = r.shuffle(Object.keys(BEADS));
     const kinds = [...new Set(target)];
     const unit = [...target].map(ch => colours[kinds.indexOf(ch)]);
-    const length = unit.length === 2 ? 8 : 9;
+    // At least two whole repeats show before the gap (longer units for older children).
+    const length = unit.length === 2 ? 8 : Math.max(9, unit.length * 2 + 2);
     const beads = Array.from({ length }, (_, i) => unit[i % unit.length]);
     const used = [...new Set(unit)];
     const options = r.shuffle(state.child.calm ? used : [...used, colours.find(c => !used.includes(c))]);

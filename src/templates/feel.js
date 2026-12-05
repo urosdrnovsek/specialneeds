@@ -9,6 +9,7 @@ import { targetsFor } from '../data/goals.js';
 import { rng } from '../core/util.js';
 import { KIDS, kidSvg, FEELINGS } from '../art/children.js';
 import { ICONS } from '../art/scenes.js';
+import { bandStep } from '../core/age.js';
 
 const STORIES = {
   happy: [
@@ -93,7 +94,10 @@ export default {
     const [prop, story] = r.pick(STORIES[target] || STORIES.happy);
     const all = targetsFor(goal, entry, state.child).filter(f => FEELINGS.includes(f));
     const pool = (all.length >= 3 ? all : FEELINGS).filter(f => f !== target);
-    const choices = r.shuffle([target, ...r.shuffle(pool).slice(0, state.child.calm ? 1 : 2)]);
+    const choices = r.shuffle([
+      target,
+      ...r.shuffle(pool).slice(0, state.child.calm ? 1 : 2 + bandStep(state.child))
+    ]);
     const kind = r.shuffle(['good', 'bad']);
     return { target, friend, prop, story: story.replace('{n}', friend.name), choices, kind, answered: false };
   },

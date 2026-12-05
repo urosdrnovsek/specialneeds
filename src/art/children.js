@@ -16,6 +16,7 @@ export const KIDS = [
     pants: '#3f6fb5',
     extra: 'wheelchair',
     hello: 'Hi! I’m Leo. Zoom, zoom!',
+    gain: 'Practise joining in and taking turns',
     problem: 'I don’t know how to join in at playtime, so I often play on my own.',
     course: {
       title: 'Joining in',
@@ -33,6 +34,7 @@ export const KIDS = [
     pants: '#5b4b8a',
     extra: 'aac',
     hello: 'Hello! I talk with my tablet.',
+    gain: 'Practise asking for what you want and for help',
     problem: 'My friends don’t always understand what I want to say.',
     course: {
       title: 'Asking with my tablet',
@@ -50,6 +52,7 @@ export const KIDS = [
     pants: '#2f4858',
     extra: 'ear',
     hello: 'Hi! My ear defenders keep it quiet.',
+    gain: 'Practise noticing big feelings and calming down',
     problem: 'When the classroom gets loud, my body feels too much and I can’t calm down.',
     course: { title: 'Calm body', goals: ['feelings-scale', 'calm-breathe', 'feelings', 'calm-choose'] },
     offer: 'These games help me notice how big my feelings are, calm my body and say how I feel.'
@@ -64,6 +67,7 @@ export const KIDS = [
     pants: '#f0a34a',
     extra: 'glasses',
     hello: 'Hello! I can see you!',
+    gain: 'Practise seeing numbers and counting on',
     problem: 'Numbers get muddled in my head when we do maths.',
     course: {
       title: 'Number games',
@@ -81,6 +85,7 @@ export const KIDS = [
     pants: '#5f7d3a',
     extra: 'hearing',
     hello: 'Hi! I hear you with my hearing aids.',
+    gain: 'Practise new words, stories and directions',
     problem: 'The teacher says lots of words I don’t know, and then I don’t know what to do.',
     course: {
       title: 'Words and stories',
@@ -98,6 +103,7 @@ export const KIDS = [
     pants: '#365f8f',
     extra: 'walker',
     hello: 'Hello! Step, step, step!',
+    gain: 'Practise hearing sounds and matching letters',
     problem: 'Letters and sounds are tricky for me when we learn to read.',
     course: { title: 'Sounds and letters', goals: ['first-sounds', 'sound-boxes', 'letters', 'build-words'] },
     offer: 'These games help me hear each sound in a word and match it to letters.'
@@ -112,6 +118,7 @@ export const KIDS = [
     pants: '#36454f',
     extra: 'cane',
     hello: 'Hi! Tap, tap goes my cane.',
+    gain: 'Practise planning moves, step by step',
     problem: 'My body doesn’t do what I plan. Catching, balancing and zipping my coat are hard.',
     course: { title: 'Plan and move', goals: ['move-plan', 'watch-do', 'pack-bag', 'routines'] },
     offer: 'These games help me plan a move, do everyday jobs step by step and check them.'
@@ -126,6 +133,7 @@ export const KIDS = [
     pants: '#8a5bb8',
     extra: 'spinner',
     hello: 'Hello! Watch my spinner spin!',
+    gain: 'Practise focus: look, listen and check',
     problem: 'In class I keep looking around. I can’t keep my mind on the work the teacher gives me.',
     course: {
       title: 'Focus games',

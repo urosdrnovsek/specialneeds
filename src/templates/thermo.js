@@ -11,6 +11,7 @@ import { pickTarget } from '../engine/session.js';
 import { rng } from '../core/util.js';
 import { KIDS, kidSvg } from '../art/children.js';
 import { ICONS } from '../art/scenes.js';
+import { copePic } from '../art/choices.js';
 
 export const LEVELS = [
   [1, 'Calm', '#7cc4a4'],
@@ -76,6 +77,42 @@ export const WORRIES = {
     pic: 'slide',
     text: 'Ava has to wait a long time for a turn on the slide.',
     own: ['🔢', 'Count while I wait']
+  },
+  // For older children (5–8 and 8–12).
+  lose: {
+    kid: 'leo',
+    mood: 'angry',
+    pic: 'game-board',
+    text: 'Leo loses a game in front of the whole class.',
+    own: ['🤝', 'Say “good game” and play again']
+  },
+  left: {
+    kid: 'zara',
+    mood: 'sad',
+    pic: 'ball',
+    text: 'At break the others pick teams, and Zara is not picked.',
+    own: ['🙋', 'Ask to join the next game']
+  },
+  test: {
+    kid: 'noah',
+    mood: 'scared',
+    pic: 'notebook',
+    text: 'There is a spelling test tomorrow, and Noah’s tummy feels tight.',
+    own: ['📝', 'Practise a little, then rest']
+  },
+  chat: {
+    kid: 'mia',
+    mood: 'sad',
+    pic: 'tablet',
+    text: 'Someone writes something unkind about Mia in the class group chat.',
+    own: ['🧑‍🏫', 'Show a trusted grown-up']
+  },
+  mistake: {
+    kid: 'ben',
+    mood: 'angry',
+    pic: 'pencil',
+    text: 'Ben finds a big mistake in homework that took ages.',
+    own: ['✏️', 'Fix one part at a time']
   }
 };
 
@@ -92,7 +129,12 @@ const DOIT = {
   no: ['pick', 2, 'Choose a toy'],
   spill: ['draw', 3, 'Draw'],
   new: ['plan', 3, 'Next picture'],
-  wait: ['count', 3, 'Count']
+  wait: ['count', 3, 'Count'],
+  lose: ['shake', 1, 'Shake hands'],
+  left: ['walk', 3, 'Take a step', '⚽'],
+  test: ['draw', 3, 'Practise'],
+  chat: ['walk', 3, 'Take a step', '🧑‍🏫'],
+  mistake: ['draw', 3, 'Fix a part']
 };
 const doOf = t => DOIT[t.chosen === 'own' ? t.target : t.chosen] || DOIT.breathe;
 const COUNTS = ['1 2 3', '4 5 6', '7 8 9 10'];
@@ -136,7 +178,7 @@ export default {
         : '[data-act="rate"]',
   view(t, st) {
     const shown = t.calmed || t.cur || t.level;
-    return html`<div class="thermo">
+    return html`<div class="thermo ${t.level ? 'rated' : ''}">
       <div class="thermo-scene" data-drop="kid">
         <span class="thermo-kid">${raw(kidSvg(t.kid, t.calmed ? 'happy' : t.w.mood))}</span>
         <span class="thermo-pic">${picture(t.w.pic)}</span>
@@ -174,7 +216,9 @@ export default {
                 data-arg="${c}"
                 data-drag="${c}"
               >
-                <span aria-hidden="true">${sign}</span><b>${words}</b>
+                ${raw(
+                  copePic(c === 'own' ? t.target : c, t.kid) || `<span aria-hidden="true">${sign}</span>`
+                )}<b>${words}</b>
               </button>`;
             })}
           </div>`
@@ -242,7 +286,10 @@ export default {
   },
   praise(t) {
     const [, words] = t.chosen === 'own' ? t.w.own : HELPS[t.chosen];
+    const own =
+      t.chosen === 'own' ? { test: 'Practised! ', mistake: 'All fixed! ', lose: 'Good game! ' } : {};
     const found =
+      own[t.target] ||
       { search: 'Found it! ', draw: 'A new picture! ', plan: 'Now I know what comes next. ' }[doOf(t)[0]] ||
       '';
     return `${found}${words}. That helps! ${t.kid.name} feels calm again.`;
@@ -252,6 +299,8 @@ export default {
 // Acting out the helping idea: one button to press (or the kid to drag along), and what it shows.
 function doView(t) {
   const [kind, need, words, dest] = doOf(t);
+  // Practising for a test or fixing homework: words and ticks appear on the paper, not a painting.
+  const writing = t.chosen === 'own' && (t.target === 'test' || t.target === 'mistake');
   const did = t.did,
     over = did >= need;
   const dots = html`<span class="th-dots" aria-label="${did} of ${need}"
@@ -302,13 +351,22 @@ function doView(t) {
           ><span class="th-toy">${picture(t.toy)}</span></span
         >`;
   else if (kind === 'draw')
-    show = html`<span class="th-paper" role="img" aria-label="New paper, ${did} lines drawn"
+    show = html`<span
+      class="th-paper"
+      role="img"
+      aria-label="${writing ? `${did} lines written` : `New paper, ${did} lines drawn`}"
       >${picture('paper')}${raw(
-        `<svg viewBox="0 0 100 100" aria-hidden="true">${[
-          '<path d="M24 66Q38 34 52 60T80 50" fill="none" stroke="#e2675b" stroke-width="7" stroke-linecap="round"/>',
-          '<circle cx="34" cy="36" r="10" fill="#f2c53d"/>',
-          '<path d="M24 78H78" stroke="#5fb0e8" stroke-width="6" stroke-linecap="round"/>'
-        ]
+        `<svg viewBox="0 0 100 100" aria-hidden="true">${(writing
+          ? [0, 1, 2].map(
+              i =>
+                `<path d="M22 ${34 + i * 20}q4 -8 8 0t8 0t8 0t8 0" fill="none" stroke="#3a5a8c" stroke-width="4" stroke-linecap="round"/><path d="M66 ${30 + i * 20}l5 6 9 -12" fill="none" stroke="#2f8a57" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`
+            )
+          : [
+              '<path d="M24 66Q38 34 52 60T80 50" fill="none" stroke="#e2675b" stroke-width="7" stroke-linecap="round"/>',
+              '<circle cx="34" cy="36" r="10" fill="#f2c53d"/>',
+              '<path d="M24 78H78" stroke="#5fb0e8" stroke-width="6" stroke-linecap="round"/>'
+            ]
+        )
           .slice(0, did)
           .join('')}</svg>`
       )}</span
@@ -323,9 +381,9 @@ function doView(t) {
       )}</span
     >`;
   else show = html`<span class="th-once ${over ? 'did' : ''}" aria-hidden="true">${t.w.own[0]}</span>`;
-  const [sign, label] = t.chosen === 'own' ? t.w.own : HELPS[t.chosen];
+  const [sign, title] = t.chosen === 'own' ? t.w.own : HELPS[t.chosen];
   return html`<div class="th-do th-k-${kind}">
-    <p class="th-do-title"><span aria-hidden="true">${sign}</span> ${label}</p>
+    <p class="th-do-title"><span aria-hidden="true">${sign}</span> ${title}</p>
     <div class="th-show">${show}</div>
     ${over || kind === 'search' || (kind === 'pick' && !did)
       ? ''
