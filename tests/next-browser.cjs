@@ -1153,8 +1153,16 @@ function state(child = {}, goals = null) {
     const bad = cards.findIndex(c => /Hit|Shout|Run away|Throw/.test(c));
     await page.locator('.thermo-card').nth(bad).click();
     assert.match(await caption(page), /What else could help\?/);
-    const good = page.locator('.thermo-card').nth(bad === 0 ? 1 : 0);
-    await dragTo(page, `.thermo-card[data-arg="${await good.getAttribute('data-arg')}"]`, '.thermo-scene');
+    const good = await page
+      .locator('.thermo-card')
+      .nth(bad === 0 ? 1 : 0)
+      .getAttribute('data-arg');
+    // Let the "not that one" shake finish before dragging (a drag started mid-shake can miss).
+    await page.waitForTimeout(700);
+    for (let i = 0; i < 3 && !(await page.locator('.th-do').count()); i++) {
+      await dragTo(page, `.thermo-card[data-arg="${good}"]`, '.thermo-scene');
+      await page.waitForTimeout(400);
+    }
     // The helpful idea is then acted out, and every go brings the feeling down a step, to calm.
     await page.waitForSelector('.th-do');
     assert.equal(await page.locator('.stage.cheer').count(), 0);
