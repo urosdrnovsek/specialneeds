@@ -210,6 +210,8 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
         await sleep(reducedMotion() ? 600 : 1400);
       }
       await sleep(reducedMotion() ? 300 : 700);
+      // Some games finish with something to watch (Teddy eating what was counted): let it finish.
+      if (!reducedMotion() && t.linger) await sleep(t.linger(task));
       if (!alive) return;
       next();
     }

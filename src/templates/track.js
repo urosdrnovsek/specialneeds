@@ -2,12 +2,20 @@
 // (1 or 2), then move the counter that many squares forward, saying the numbers on the squares as it
 // goes ("6, 7"). Playing linear number board games like this helped young children's number sense in
 // several studies. Move by tapping the square to land on (or each square in turn), or drag the counter.
+// Teddy plays too: after each of the child's moves, Teddy spins and hops along the same track.
 import { html, raw } from '../core/html.js';
 import { pickTarget } from '../engine/session.js';
 import { rng } from '../core/util.js';
 import { ICONS } from '../art/scenes.js';
 
 const counter = `<svg viewBox="0 0 60 70" aria-hidden="true" class="track-counter"><ellipse cx="30" cy="64" rx="20" ry="5" fill="#2e3a3f" opacity=".15"/><path d="M14 62Q14 44 30 40Q46 44 46 62Z" fill="#e2675b" stroke="#2e3a3f" stroke-width="3"/><circle cx="30" cy="26" r="15" fill="#e2675b" stroke="#2e3a3f" stroke-width="3"/><circle cx="25" cy="23" r="2.5" fill="#2e3a3f"/><circle cx="35" cy="23" r="2.5" fill="#2e3a3f"/><path d="M24 30Q30 35 36 30" fill="none" stroke="#2e3a3f" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+const tedCounter = counter
+  .replace(/#e2675b/g, '#c58b5a')
+  .replace('class="track-counter"', 'class="track-counter ted"')
+  .replace(
+    '<circle cx="30" cy="26" r="15"',
+    '<circle cx="18" cy="13" r="6" fill="#c58b5a" stroke="#2e3a3f" stroke-width="3"/><circle cx="42" cy="13" r="6" fill="#c58b5a" stroke="#2e3a3f" stroke-width="3"/><circle cx="30" cy="26" r="15"'
+  );
 const dots = n =>
   `<svg viewBox="0 0 60 60" aria-hidden="true" class="spin-dots">${(n === 1
     ? [[30, 30]]
@@ -28,23 +36,35 @@ export default {
     const end = Number(target) || 10;
     // The spins are fixed in advance (1s and 2s), so every game reaches the end.
     const spins = Array.from({ length: end }, () => (r.next() < 0.5 ? 1 : 2));
-    return { target: String(end), end, pos: 0, spins, turn: 0, roll: 0, spinning: false };
+    const tedSpins = Array.from({ length: end }, () => (r.next() < 0.5 ? 1 : 2));
+    return {
+      target: String(end),
+      end,
+      pos: 0,
+      spins,
+      tedSpins,
+      turn: 0,
+      roll: 0,
+      left: 0,
+      ted: 0,
+      tedRoll: 0
+    };
   },
   say: t =>
     t.roll
       ? `You spun ${t.roll}. Move ${t.roll} ${t.roll === 1 ? 'square' : 'squares'}. Count the numbers as you go.`
       : t.pos
-        ? `You are on ${t.pos}. Spin again!`
+        ? `${t.tedRoll ? `Teddy spun ${t.tedRoll}, to ${t.ted}. ` : ''}Your turn: spin!`
         : `Get your counter to ${t.end}! Spin the spinner.`,
   model: t => {
-    const to = Math.min(t.end, t.pos + t.roll);
+    const to = Math.min(t.end, t.pos + t.left);
     if (!t.roll) return 'Tap the spinner.';
     const nums = [];
     for (let n = t.pos + 1; n <= to; n++) nums.push(n);
     return `${nums.join(', ')}. Put the counter on ${to}.`;
   },
   cue: t =>
-    t.roll ? `[data-act="square"][data-arg="${Math.min(t.end, t.pos + t.roll)}"]` : '[data-act="spin"]',
+    t.roll ? `[data-act="square"][data-arg="${Math.min(t.end, t.pos + t.left)}"]` : '[data-act="spin"]',
   view(t, st) {
     const squares = Array.from({ length: t.end }, (_, i) => i + 1);
     return html`<div class="track">
@@ -58,7 +78,13 @@ export default {
           <span class="spin-face">${t.roll ? raw(dots(t.roll)) : html`<b>?</b>`}</span>
           <b>${t.roll ? t.roll : 'Spin'}</b>
         </button>
-        <p class="track-goal">Get to <b>${t.end}</b>! <span aria-hidden="true">🏁</span></p>
+        <p class="track-goal">
+          Get to <b>${t.end}</b>! <span aria-hidden="true">🏁</span>
+          <span class="track-ted-note"
+            ><span class="track-key" aria-hidden="true">${raw(tedCounter)}</span>Teddy:
+            ${t.ted || 'Start'}</span
+          >
+        </p>
       </div>
       <ol class="track-board" style="--n:${t.end}" aria-label="Number track">
         <li class="track-start ${t.pos === 0 ? 'here' : ''}" ${t.pos === 0 ? '' : 'aria-hidden="true"'}>
@@ -67,6 +93,7 @@ export default {
                 >${raw(counter)}</span
               >`
             : ''}
+          ${t.ted === 0 ? html`<span class="track-ted" aria-hidden="true">${raw(tedCounter)}</span>` : ''}
           <b>Start</b>
         </li>
         ${squares.map(
@@ -86,6 +113,11 @@ export default {
                 ${n === t.pos
                   ? html`<span class="track-me" data-drag="me" aria-hidden="true">${raw(counter)}</span>`
                   : ''}
+                ${n === t.ted
+                  ? html`<span class="track-ted ${t.tedRoll ? 'hopped' : ''}" aria-hidden="true"
+                      >${raw(tedCounter)}</span
+                    >`
+                  : ''}
               </button>
             </li>`
         )}
@@ -96,6 +128,8 @@ export default {
     spin(t) {
       if (t.roll) return;
       t.roll = t.spins[t.turn++ % t.spins.length];
+      t.left = t.roll;
+      t.tedRoll = 0;
       return 'say';
     },
     square(t, st, arg) {
@@ -104,12 +138,12 @@ export default {
         st.sayNow = 'Spin the spinner first.';
         return 'step';
       }
-      const to = Math.min(t.end, t.pos + t.roll);
+      const to = Math.min(t.end, t.pos + t.left);
       if (n === t.pos) return;
       // One square at a time is fine too: it is counting on.
       if (n === t.pos + 1 && n < to) {
         t.pos = n;
-        t.roll--;
+        t.left--;
         st.sayNow = String(n);
         return 'step';
       }
@@ -124,12 +158,25 @@ export default {
       for (let k = t.pos + 1; k <= to; k++) nums.push(k);
       t.pos = to;
       t.roll = 0;
-      st.sayNow = nums.join(', ') + (t.pos >= t.end ? '!' : '. Spin again!');
-      return t.pos >= t.end ? 'right' : 'step';
+      t.left = 0;
+      if (t.pos >= t.end) {
+        st.sayNow = nums.join(', ') + '!';
+        return 'right';
+      }
+      // Teddy's turn: spin and hop along. Teddy may get home first; you finish your own way.
+      if (t.ted < t.end) {
+        t.tedRoll = t.tedSpins[(t.turn - 1) % t.tedSpins.length];
+        t.ted = Math.min(t.end, t.ted + t.tedRoll);
+        st.sayNow = `${nums.join(', ')}. ${t.ted >= t.end ? 'Teddy got to the end! Now you finish too.' : `Teddy spins ${t.tedRoll}, to ${t.ted}. Your turn!`}`;
+      } else {
+        t.tedRoll = 0;
+        st.sayNow = `${nums.join(', ')}. Spin again!`;
+      }
+      return 'step';
     }
   },
   drop(t, st, drag, drop) {
     return drag === 'me' ? this.act.square(t, st, drop) : undefined;
   },
-  praise: t => `You got to ${t.end}! Well played.`
+  praise: t => `You got to ${t.end}! Well played. Teddy says “Good game!”`
 };

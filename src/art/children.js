@@ -236,12 +236,34 @@ function extra(k) {
 }
 
 /** One child as an SVG string, with a feeling on their face (happy by default). */
-export function kidSvg(k, mood = 'happy') {
+export function kidSvg(k, mood = 'happy', pose = '') {
   let body;
-  if (k.extra === 'wheelchair') {
+  if (pose === 'hold' && k.extra !== 'wheelchair' && k.extra !== 'aac') {
+    // Both hands are busy holding: a cane or spinner would float, so only the glasses stay.
+    const own =
+      k.extra === 'spinner'
+        ? ''
+        : k.extra === 'cane'
+          ? extra(k).slice(extra(k).indexOf('<g fill'))
+          : extra(k);
+    body = `${standing(k, 'hold', '', mood)}${own}`;
+  } else if (k.extra === 'wheelchair') {
     // Seated figure in the chair: thighs forward along the seat, shins down to the footrest.
-    body = `${extra(k)}<path d="M56 140H100V176" fill="none" stroke="${k.pants}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="104" cy="178" rx="10" ry="4.5" fill="${OUT}"/>${torso(k).replace('V146', '')}<rect x="62" y="84" width="16" height="12" fill="${k.skin}"/>${face(k, mood)}${arms(k)}`;
+    body = `${extra(k)}<path d="M56 140H100V176" fill="none" stroke="${k.pants}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="104" cy="178" rx="10" ry="4.5" fill="${OUT}"/>${torso(k).replace('V146', '')}<rect x="62" y="84" width="16" height="12" fill="${k.skin}"/>${face(k, mood)}${arms(k, pose === 'hold' ? 'hold' : 'wave')}`;
   } else if (k.extra === 'aac') body = standing(k, 'hold', extra(k), mood);
   else body = `${standing(k, 'wave', '', mood)}${extra(k)}`;
   return `<svg viewBox="0 0 140 200" aria-hidden="true" class="kid-art kid-${k.extra} mood-${mood}"><ellipse cx="70" cy="194" rx="46" ry="5" fill="#2e3a3f" opacity=".12"/>${body}</svg>`;
+}
+
+/**
+ * A child sitting on a swing, front view: hips on the seat, legs hanging in front of it, both hands
+ * holding the ropes. The frame stands still; the seat, ropes and child swing together (.kid-swing).
+ */
+export function kidOnSwing(k, mood = 'happy') {
+  const ropes = `<path d="M26 -2V150M114 -2V150" stroke="#8a6a4a" stroke-width="3"/>`;
+  const seat = `<rect x="20" y="146" width="100" height="9" rx="3" fill="#b8865a" stroke="${OUT}" stroke-width="2"/>`;
+  const shins = `<rect x="50" y="150" width="16" height="34" rx="6" fill="${k.pants}" stroke="${OUT}" stroke-width="2.5"/><rect x="74" y="150" width="16" height="34" rx="6" fill="${k.pants}" stroke="${OUT}" stroke-width="2.5"/><ellipse cx="57" cy="188" rx="11" ry="5" fill="${OUT}"/><ellipse cx="83" cy="188" rx="11" ry="5" fill="${OUT}"/>`;
+  const hands = `<path d="M46 102Q34 108 28 116M94 102Q106 108 112 116" fill="none" stroke="${k.skin}" stroke-width="10" stroke-linecap="round"/>`;
+  const frame = `<path d="M-6 204L10 -8H130L146 204" fill="none" stroke="#6f7f86" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`;
+  return `<svg viewBox="-12 -14 164 222" aria-hidden="true" class="kid-art kid-on-swing mood-${mood}">${frame}<g class="kid-swing">${ropes}${torso(k)}${seat}${shins}<rect x="62" y="84" width="16" height="12" fill="${k.skin}"/>${face(k, mood)}${hands}</g></svg>`;
 }

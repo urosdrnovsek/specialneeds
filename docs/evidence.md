@@ -101,8 +101,10 @@ the evidence does not support them ([Griffiths et al., 2016](https://pubmed.ncbi
   is practice in talking about kind choices, not a measure of empathy.
 - **Feelings thermometer** asks how big a feeling would be when something hard happens to a friend
   (a loud alarm, a lost teddy, a friend saying no), then the child chooses something that helps and
-  the thermometer goes down; unhelpful choices (hitting, running away) are explained. Every rating is
-  accepted. Recognising how strong a feeling is and planning coping steps are parts of CBT programmes
+  acts it out (breathing with a balloon, squeezing hands, counting, walking to the calm corner or to a
+  grown-up, searching for the lost teddy, drawing on a new sheet); every go brings the thermometer down
+  a step until the friend is calm. Unhelpful choices (hitting, running away) are explained. Every rating
+  is accepted, and the game does not measure the child's own feelings. Recognising how strong a feeling is and planning coping steps are parts of CBT programmes
   for anxiety, which have good support for autistic children
   ([Sukhodolsky et al., 2013](https://pubmed.ncbi.nlm.nih.gov/24167175/); later reviews found smaller
   effects, especially in children's own ratings: [a later review](https://pmc.ncbi.nlm.nih.gov/articles/PMC8487131)). **Limits:** feelings scales
@@ -116,7 +118,9 @@ the evidence does not support them ([Griffiths et al., 2016](https://pubmed.ncbi
   [NCAEP review, Hume et al., 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8510990/)). **Limits:** the help comes from the grown-up
   playing along; the app only gives the structure, and it does not measure joint attention.
 - **What could I say?** Short picture stories about joining in, waiting for a turn, helping and saying
-  sorry, with the friend's face showing what happens. Social narratives and social skills training are
+  sorry, with the friend's face showing what happens. After the kind words the child acts the story
+  out: builds the tower together, pushes the friend on the swing five times and then has a turn, brings
+  the first aid box, hangs up the drawing, wipes up the spilled juice. Social narratives and social skills training are
   evidence-based practices for autistic children (NCAEP, 2020); practising the same words in real play
   is what matters.
 
@@ -129,8 +133,10 @@ the evidence does not support them ([Griffiths et al., 2016](https://pubmed.ncbi
   is the toy they then play with, so the request has a real result, and once Teddy hands over the wrong
   toy so the child can practise fixing a misunderstanding ("No, I want …").
 - **I need help**: something the child wants is stuck (a jar lid, a high shelf, a stuck zip). The child
-  tries, sees it is stuck, and gives Teddy the "Help please" card; Teddy helps straight away. Other
-  board words get a natural answer, not a "wrong". Teaching a quick, easy way to ask for help or a
+  tries, sees it is stuck, and gives Teddy the "Help please" card; Teddy helps straight away (twists the
+  lid with both paws, reaches up to the shelf). Then the child uses what they wanted: the cookie goes on
+  the plate, the juice is poured, the ball is thrown to Teddy, the painting appears. Other board words
+  get a natural answer, not a "wrong". Teaching a quick, easy way to ask for help or a
   break instead of getting upset (functional communication training) is one of the best-supported
   practices ([NCAEP, 2020](https://ncaep.fpg.unc.edu/wp-content/uploads/EBP-Report-2020.pdf);
   [Tiger, Hanley & Bruzek, 2008](https://pmc.ncbi.nlm.nih.gov/articles/PMC2846575/)). **Limits:** it
@@ -139,19 +145,23 @@ the evidence does not support them ([Griffiths et al., 2016](https://pubmed.ncbi
 ## Numbers (Ava)
 
 - **Number track** is a linear board game: spin 1 or 2 and move along squares numbered 1–10, saying
-  the numbers on the squares. A few short sessions of this game improved preschoolers' number line
+  the numbers on the squares. Teddy plays too, taking a turn after each move, as the studied game was
+  played by two players taking turns; Teddy may get home first. A few short sessions of this game improved preschoolers' number line
   estimates, counting on and number comparison
   ([Ramani & Siegler, 2008](https://pubmed.ncbi.nlm.nih.gov/18801120/);
   [WWC review of a follow-up study](https://ies.ed.gov/ncee/WWC/Study/73725)). Effects were measured
   shortly after playing.
-- **Ten-frame**: put a number of red counters in the frame, check, fill the rest with blue and find
-  how many more make 10 ("7 and 3 make 10"). Seeing amounts in a structured five-and-ten pattern and
+- **Ten-frame**: put a number of eggs, cakes or counters in the ten-box (an egg box, a cake tray or a
+  frame, changing each round), check, fill the rest with the other colour and find how many more make
+  10 ("7 and 3 make 10"). The number changes each round. Seeing amounts in a structured five-and-ten pattern and
   part–whole relations are central to early maths programmes with good trial evidence
   (Building Blocks, [WWC](https://ies.ed.gov/ncee/WWC/Study/63798); a number sense intervention for
   kindergartners at risk, [Jordan et al., 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC4389641)).
   Effects were measured soon after teaching. The game itself has not been
   studied.
-- **Count for Teddy** and **Bead patterns** are the kind of activity found in early maths programmes
+- **Count for Teddy** (after the bell, Teddy really uses what was counted, one thing at a time: eats
+  the food, builds a tower with the blocks, bounces the balls, cracks the eggs for pancakes) and
+  **Bead patterns** are the kind of activity found in early maths programmes
   such as Building Blocks, which improved maths in trials
   ([WWC](https://ies.ed.gov/ncee/WWC/Study/63798)). The games themselves have not been studied.
 

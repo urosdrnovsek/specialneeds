@@ -600,6 +600,9 @@ function state(child = {}, goals = null) {
     await page.locator('.count-thing').first().click();
     await page.click('[data-act="done"]');
     await page.waitForSelector('.stage.cheer');
+    // Teddy then really uses what was counted: one thing for each number (eaten, stacked, bounced…).
+    await page.waitForSelector('.count.served');
+    assert.equal(await page.locator('.count-use .use-thing').count(), n);
     await context.close();
   }
   {
@@ -776,7 +779,15 @@ function state(child = {}, goals = null) {
     await page.mouse.down();
     await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 8 });
     await page.mouse.up();
-    // The friend catches it and the child hears how their aid helps (shown until the next round).
+    // The friend catches it in both hands; then the ball is passed on to the next friend in the chain.
+    await page.waitForSelector(`.ring-kid.caught[data-arg="${right}"]`);
+    assert.equal(await page.locator('.catch-ball.flown.held').count(), 1, 'the friend holds the ball');
+    assert.match(await page.locator('.catch-ask').innerText(), /has it\. Throw to the friend who/);
+    await page.click('[data-act="help"]');
+    const next = await page.locator('.stage .help-glow').getAttribute('data-arg');
+    assert.notEqual(next, right, 'the ball goes on to someone else');
+    await dragTo(page, '.catch-ball.held', `[data-drop="${next}"]`);
+    // The child hears how each friend's aid helps (shown until the next round).
     await page.waitForSelector('.token.got');
     assert.match((await page.evaluate(() => window.__seen)).join(' '), /help|takes|speaks|make/);
     assert.deepEqual(errors, []);
@@ -874,6 +885,9 @@ function state(child = {}, goals = null) {
     assert.match(await caption(page), /Count on from the start/);
     await dragTo(page, '.track-me', `[data-act="square"][data-arg="${roll}"]`);
     assert.equal(await page.locator(`[data-act="square"][data-arg="${roll}"] .track-me`).count(), 1);
+    // Then Teddy takes a turn on the same track.
+    assert.equal(await page.locator('.track-sq .track-ted').count(), 1, 'Teddy has moved');
+    assert.match(await caption(page), /Teddy spins [12]/);
     assert.deepEqual(errors, []);
     await context.close();
   }
@@ -925,8 +939,17 @@ function state(child = {}, goals = null) {
     await page.waitForSelector('.social-then:not(.good)');
     assert.match(await caption(page), /try something else/);
     await dragTo(page, '[data-act="choose"][data-arg="0"]', '.social-kid.me');
-    await page.waitForSelector('.social-then.good');
+    // Then the kind words are acted out (build the tower, push the swing, wipe the spill…).
+    await page.waitForSelector('.social.doing');
+    assert.match(await page.locator('.social.doing .social-result').innerText(), /→/);
+    for (let i = 0; i < 6 && !(await page.locator('.stage.cheer').count()); i++) {
+      if (await page.locator('.social-tool').count())
+        await dragTo(page, '.social-tool', '.social [data-drop="do"]');
+      else await page.click('[data-act="doit"]');
+      await page.waitForTimeout(150);
+    }
     await page.waitForSelector('.stage.cheer');
+    assert.equal((await page.locator('.social-result.good').count()) >= 1, true);
     assert.deepEqual(errors, []);
     await context.close();
   }
@@ -1010,8 +1033,13 @@ function state(child = {}, goals = null) {
     await page.click('[data-act="again"]');
     assert.match(await caption(page), /What can you say to Teddy\?/);
     await dragTo(page, '.help-word[data-arg="help"]', '.help-teddy');
-    await page.waitForSelector('.help-prize');
+    // Teddy really helps (twists the lid or reaches up), then the child uses what they wanted.
+    await page.waitForSelector('.help-prize-btn');
+    assert.equal(await page.locator('.help-teddy .actor').count(), 1, 'Teddy is acting it out');
+    assert.equal(await page.locator('.stage.cheer').count(), 0, 'not finished until the thing is used');
+    await dragTo(page, '.help-prize-btn', '[data-drop="use"]');
     await page.waitForSelector('.stage.cheer');
+    assert.equal(await page.locator('.help-prize-btn').count(), 0);
     assert.deepEqual(errors, []);
     await context.close();
   }
@@ -1061,7 +1089,7 @@ function state(child = {}, goals = null) {
     await page.click('[data-act="check"]');
     while (await page.locator('[data-act="addBlue"]').count()) await page.click('[data-act="addBlue"]');
     await page.click(`[data-act="many"][data-arg="${10 - n === 1 ? 2 : 1}"]`);
-    assert.match(await caption(page), /Count the blue/);
+    assert.match(await caption(page), /Count the (blue counters|white eggs|yellow cakes)/);
     await page.click(`[data-act="many"][data-arg="${10 - n}"]`);
     assert.match(
       await page.locator('.tf-sum').innerText(),
@@ -1127,8 +1155,17 @@ function state(child = {}, goals = null) {
     assert.match(await caption(page), /What else could help\?/);
     const good = page.locator('.thermo-card').nth(bad === 0 ? 1 : 0);
     await dragTo(page, `.thermo-card[data-arg="${await good.getAttribute('data-arg')}"]`, '.thermo-scene');
+    // The helpful idea is then acted out, and every go brings the feeling down a step, to calm.
+    await page.waitForSelector('.th-do');
+    assert.equal(await page.locator('.stage.cheer').count(), 0);
+    const levels = [];
+    for (let i = 0; i < 4 && !(await page.locator('.stage.cheer').count()); i++) {
+      await page.locator('.th-do [data-act="calm"]').first().click();
+      levels.push(Number(await page.locator('.thermo-step.here').getAttribute('data-arg')));
+    }
     await page.waitForSelector('.stage.cheer');
-    assert.equal(await page.locator('.thermo-step.here').getAttribute('data-arg'), '2');
+    assert.equal(levels.at(-1), 1, 'calm at the end');
+    assert(levels.every((l, i) => i === 0 || l <= levels[i - 1]) && levels[0] < 4, levels.join());
     assert.deepEqual(errors, []);
     await context.close();
   }

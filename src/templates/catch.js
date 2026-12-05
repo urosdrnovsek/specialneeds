@@ -1,6 +1,7 @@
 // Catch! The friends from the circle stand in a ring; the child holds the ball in the middle and throws
 // it to the friend Teddy names, or to the friend a clue describes ("the friend who uses a walker").
-// The friend catches it, and the child hears how their wheelchair, cane or tablet helps them.
+// The friend catches it in both hands, and the child hears how their wheelchair, cane or tablet helps
+// them. Each round is a passing chain: from that friend, pass the ball on to the next one, and the next.
 import { html, raw } from '../core/html.js';
 import { pickTarget } from '../engine/session.js';
 import { rng } from '../core/util.js';
@@ -40,21 +41,39 @@ export default {
     const friends = state.child.calm
       ? r.shuffle([target, ...r.shuffle(KIDS.map(k => k.id).filter(id => id !== target)).slice(0, 3)])
       : KIDS.map(k => k.id);
-    return { target, clue: goal.variant === 'clue', friends, caught: null };
+    const clue = goal.variant === 'clue';
+    // The chain: the named friend first, then friends to pass on to (never straight back).
+    const len = clue || state.child.calm ? 2 : 3;
+    const chain = [target];
+    while (chain.length < len) {
+      const next = r.pick(friends.filter(id => id !== chain.at(-1) && !chain.includes(id)));
+      chain.push(next);
+    }
+    return { target, clue, friends, chain, k: 0, caught: null, from: null };
   },
-  say: t =>
-    t.clue ? `Throw the ball to the friend ${CLUES[t.target]}.` : `Throw the ball to ${name(t.target)}.`,
-  model: t =>
-    `Here is ${name(t.target)}. ${t.clue ? name(t.target) + ' ' + CLUES[t.target].replace('who ', '') + '.' : ''}`,
-  cue: t => `[data-act="throw"][data-arg="${t.target}"]`,
+  say: t => (t.k >= t.chain.length ? `${name(t.caught)} has the ball!` : ask(t, t.chain[t.k])),
+  model: t => {
+    const id = t.chain[t.k];
+    return `Here is ${name(id)}. ${t.clue ? name(id) + ' ' + CLUES[id].replace('who ', '') + '.' : ''}`;
+  },
+  cue: t => `[data-act="throw"][data-arg="${t.chain[t.k]}"]`,
   view(t, st) {
     const step = 360 / t.friends.length;
     const at = t.friends.indexOf(t.caught);
+    const from = t.friends.indexOf(t.from);
+    const want = t.chain[t.k];
+    const done = t.k >= t.chain.length;
     return html`<div class="catch ${t.clue && !t.caught ? 'no-names' : ''}">
       <p class="catch-ask">
-        ${t.clue
-          ? html`Throw the ball to the friend <b>${CLUES[t.target]}</b>.`
-          : html`Throw the ball to <b>${name(t.target)}</b>.`}
+        ${done
+          ? html`<b>${name(t.caught)}</b> has the ball!`
+          : t.clue
+            ? html`${t.caught ? html`<b>${name(t.caught)}</b> has it. ` : ''}Throw to the friend
+                <b>${CLUES[want]}</b>.`
+            : html`${t.caught ? html`<b>${name(t.caught)}</b> has it. ` : ''}Throw to <b>${name(want)}</b>.`}
+        <span class="catch-dots" aria-label="${Math.min(t.k, t.chain.length)} of ${t.chain.length} catches"
+          >${t.chain.map((_, i) => html`<i class="${i < t.k ? 'on' : ''}"></i>`)}</span
+        >
       </p>
       <div class="ring catch-ring" style="--step:${step}deg">
         ${t.friends.map((id, i) => {
@@ -67,11 +86,18 @@ export default {
             data-drop="${id}"
             aria-label="${k.name}"
           >
-            ${raw(kidSvg(k))}<span class="kid-name">${k.name}</span>
+            ${raw(kidSvg(k, 'happy', t.caught === id ? 'hold' : ''))}<span class="kid-name">${k.name}</span>
           </button>`;
         })}
         ${t.caught
-          ? html`<span class="catch-ball flown" style="--i:${at}" aria-hidden="true">${raw(BALL)}</span>`
+          ? html`<button
+              class="catch-ball flown ${from >= 0 ? 'pass' : ''} ${done ? '' : 'held'}"
+              style="--i:${at};--f:${from}"
+              ${done ? 'disabled' : html`data-drag="ball" data-act="hear"`}
+              aria-label="${name(t.caught)} has the ball"
+            >
+              ${raw(BALL)}
+            </button>`
           : html`<button
               class="catch-ball"
               data-drag="ball"
@@ -86,15 +112,26 @@ export default {
   },
   act: {
     throw(t, st, id) {
-      if (t.caught) return;
-      if (id !== t.target) {
+      const want = t.chain[t.k];
+      if (!want || !id || id === 'ball') return;
+      if (id === t.caught) {
+        st.sayNow = `${name(id)} has the ball now. ${ask(t, want)}`;
+        return 'say';
+      }
+      if (id !== want) {
         st.wrongId = id;
         st.wrongSay = t.clue
-          ? `That is ${name(id)}. Find the friend ${CLUES[t.target]}.`
-          : `That is ${name(id)}. Where is ${name(t.target)}?`;
+          ? `That is ${name(id)}. Find the friend ${CLUES[want]}.`
+          : `That is ${name(id)}. Where is ${name(want)}?`;
         return 'wrong';
       }
+      t.from = t.caught;
       t.caught = id;
+      t.k++;
+      if (t.k < t.chain.length) {
+        st.sayNow = `${name(id)} caught it! ${ask(t, t.chain[t.k])}`;
+        return 'step';
+      }
       return 'right';
     },
     hear: () => 'say'
@@ -102,5 +139,9 @@ export default {
   drop(t, st, drag, drop) {
     return this.act.throw(t, st, drop);
   },
-  praise: t => `${name(t.target)} caught it! ${ABOUT[t.target]}`
+  praise: t => `${name(t.caught)} caught it! ${ABOUT[t.caught]}`
 };
+
+function ask(t, id) {
+  return t.clue ? `Throw the ball to the friend ${CLUES[id]}.` : `Throw the ball to ${name(id)}.`;
+}

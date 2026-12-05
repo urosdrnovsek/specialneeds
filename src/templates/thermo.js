@@ -1,11 +1,12 @@
 // Feelings thermometer: something hard happens to a friend (a loud fire alarm, a lost teddy, a friend
 // says no). How big would the feeling be? Put the marker on the thermometer (1 = calm, 5 = very big).
 // Any answer is fine: feelings are not right or wrong. Then choose something that helps; a helpful
-// choice brings the thermometer down, an unhelpful one is explained. Talking about how big a feeling
+// choice is then acted out (breathe with the balloon, squeeze hands, count, walk to the calm corner,
+// search for the lost teddy) and every go brings the thermometer down; an unhelpful one is explained. Talking about how big a feeling
 // is and planning what to do is part of CBT programmes for anxiety, which have good support for
 // autistic children; feelings scales on their own have little direct evidence.
 import { html, raw } from '../core/html.js';
-import { picture } from '../data/vocab.js';
+import { picture, label } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
 import { rng } from '../core/util.js';
 import { KIDS, kidSvg } from '../art/children.js';
@@ -39,7 +40,7 @@ export const WORRIES = {
     mood: 'scared',
     pic: 'bell',
     text: 'The fire alarm rings. It is very, very loud.',
-    own: ['🙉', 'Cover my ears']
+    own: ['🙉', 'Cover my ears and walk out']
   },
   lost: {
     kid: 'mia',
@@ -78,6 +79,31 @@ export const WORRIES = {
   }
 };
 
+// How each helping idea is acted out: [kind, how many goes, the button's words].
+const DOIT = {
+  breathe: ['breathe', 3, 'Breathe in… and out'],
+  squeeze: ['squeeze', 3, 'Squeeze… and let go'],
+  count: ['count', 3, 'Count'],
+  corner: ['walk', 3, 'Take a step', '🛋️'],
+  ask: ['walk', 3, 'Take a step', '🧑‍🏫'],
+  tell: ['walk', 3, 'Take a step', '🧑‍🏫'],
+  alarm: ['walk', 3, 'Take a step', '🚪'],
+  lost: ['search', 3, 'Look here'],
+  no: ['pick', 2, 'Choose a toy'],
+  spill: ['draw', 3, 'Draw'],
+  new: ['plan', 3, 'Next picture'],
+  wait: ['count', 3, 'Count']
+};
+const doOf = t => DOIT[t.chosen === 'own' ? t.target : t.chosen] || DOIT.breathe;
+const COUNTS = ['1 2 3', '4 5 6', '7 8 9 10'];
+const SPOTS = ['bed', 'box', 'basket'];
+const TOYS = ['kite', 'puzzle', 'toy-car'];
+const PLAN = [
+  ['book', 'First: story'],
+  ['paint', 'Then: painting'],
+  ['sandwich', 'Last: lunch']
+];
+
 const name = l => LEVELS[l - 1][1].toLowerCase();
 
 export default {
@@ -94,6 +120,7 @@ export default {
     return { target, w, kid: KIDS.find(k => k.id === w.kid) || KIDS[0], level: 0, calmed: 0, cards };
   },
   say(t) {
+    if (t.doing) return `${doOf(t)[2]}.`;
     if (!t.level) return `${t.w.text} How big would the feeling be? Put the marker on the thermometer.`;
     return `${t.level === 1 ? 'Calm, even so' : `${LEVELS[t.level - 1][1]}`}. What could ${t.kid.name} do that helps?`;
   },
@@ -101,9 +128,14 @@ export default {
     t.level
       ? `Something that helps: ${t.w.own[1].toLowerCase()}.`
       : 'Any number is fine. Choose how big it would feel for you.',
-  cue: t => (t.level ? '[data-act="cope"][data-arg="own"]' : '[data-act="rate"]'),
+  cue: t =>
+    t.doing
+      ? '.th-do [data-act="calm"]'
+      : t.level
+        ? '[data-act="cope"][data-arg="own"]'
+        : '[data-act="rate"]',
   view(t, st) {
-    const shown = t.calmed || t.level;
+    const shown = t.calmed || t.cur || t.level;
     return html`<div class="thermo">
       <div class="thermo-scene" data-drop="kid">
         <span class="thermo-kid">${raw(kidSvg(t.kid, t.calmed ? 'happy' : t.w.mood))}</span>
@@ -129,7 +161,8 @@ export default {
           )}
         ${t.level ? '' : html`<span class="thermo-marker" data-drag="marker" aria-hidden="true">👉</span>`}
       </div>
-      ${t.level
+      ${t.doing ? doView(t) : ''}
+      ${t.level && !t.doing
         ? html`<div class="thermo-cards" role="group" aria-label="What could help?">
             ${t.cards.map(c => {
               const [sign, words] = c === 'own' ? t.w.own : HELPS[c] || HURTS[c];
@@ -170,16 +203,140 @@ export default {
       }
       if (c !== 'own' && !HELPS[c]) return;
       t.chosen = c;
-      t.calmed = Math.max(1, t.level - 2);
+      t.doing = true;
+      t.did = 0;
+      t.cur = t.level;
+      st.sayNow = `${doOf(t)[2]}.`;
+      return 'step';
+    },
+    calm(t, st, arg) {
+      if (!t.doing || t.calmed) return;
+      const [kind, need] = doOf(t);
+      if (kind === 'pick' && t.did === 0) t.toy = TOYS[Number(arg)] || TOYS[0];
+      t.did++;
+      // Every go brings the feeling down a step, ending at calm.
+      t.cur = Math.max(1, t.level - Math.ceil(((t.level - 1) * t.did) / need));
+      if (t.did < need) {
+        st.sayNow =
+          kind === 'pick'
+            ? `The ${label(t.toy)}! Play with it.`
+            : kind === 'plan'
+              ? PLAN[t.did - 1][1] + '.'
+              : kind === 'count'
+                ? COUNTS[t.did - 1]
+                : kind === 'search'
+                  ? 'Not here.'
+                  : kind === 'breathe'
+                    ? 'In… and out.'
+                    : '';
+        return 'step';
+      }
+      t.calmed = 1;
       return 'right';
     }
   },
   drop(t, st, drag, drop) {
+    if (t.doing) return drop === 'calm' ? this.act.calm(t, st, '0') : undefined;
     if (drag === 'marker' && drop.startsWith('level-')) return this.act.rate(t, st, drop.slice(6));
     return this.act.cope(t, st, drag);
   },
   praise(t) {
     const [, words] = t.chosen === 'own' ? t.w.own : HELPS[t.chosen];
-    return `${words}. That helps! ${t.kid.name} feels ${t.calmed === 1 ? 'calm again' : `calmer now: down to ${t.calmed}, ${name(t.calmed)}`}.`;
+    const found =
+      { search: 'Found it! ', draw: 'A new picture! ', plan: 'Now I know what comes next. ' }[doOf(t)[0]] ||
+      '';
+    return `${found}${words}. That helps! ${t.kid.name} feels calm again.`;
   }
 };
+
+// Acting out the helping idea: one button to press (or the kid to drag along), and what it shows.
+function doView(t) {
+  const [kind, need, words, dest] = doOf(t);
+  const did = t.did,
+    over = did >= need;
+  const dots = html`<span class="th-dots" aria-label="${did} of ${need}"
+    >${Array.from({ length: need }, (_, i) => html`<i class="${i < did ? 'on' : ''}"></i>`)}</span
+  >`;
+  let show = '';
+  if (kind === 'breathe')
+    show = html`<span class="th-balloon ${did ? 'b' + (did % 2) : ''}" aria-hidden="true"></span>`;
+  else if (kind === 'squeeze')
+    show = html`<span class="th-hands ${did ? 's' + (did % 2) : ''}" aria-hidden="true">🤲</span>`;
+  else if (kind === 'count')
+    show = html`<span class="th-count">${COUNTS.slice(0, did).join(' ') || '…'}</span>`;
+  else if (kind === 'walk')
+    show = html`<span class="th-walk" aria-hidden="true"
+      ><span class="th-walker" style="left:${(did / need) * 70}%"
+        >${raw(kidSvg(t.kid, over ? 'happy' : t.w.mood))}</span
+      ><span class="th-dest">${dest}</span></span
+    >`;
+  else if (kind === 'search')
+    show = html`<span class="th-search"
+      >${SPOTS.map(
+        (p, i) =>
+          html`<button
+            class="th-spot ${i < did ? 'looked' : ''}"
+            ${i < did ? 'disabled' : html`data-act="calm" data-drop="calm"`}
+            aria-label="Look by the ${p}"
+          >
+            ${picture(p)}${i < did
+              ? i === need - 1
+                ? html`<span class="th-found">${picture(t.w.pic)}</span>`
+                : html`<b>✗</b>`
+              : ''}
+          </button>`
+      )}</span
+    >`;
+  else if (kind === 'pick')
+    show = !did
+      ? html`<span class="th-search"
+          >${TOYS.map(
+            (p, i) =>
+              html`<button class="th-spot" data-act="calm" data-arg="${i}" aria-label="${label(p)}">
+                ${picture(p)}
+              </button>`
+          )}</span
+        >`
+      : html`<span class="th-play ${over ? 'did' : ''}"
+          ><span class="th-walker-still">${raw(kidSvg(t.kid, over ? 'happy' : 'sad'))}</span
+          ><span class="th-toy">${picture(t.toy)}</span></span
+        >`;
+  else if (kind === 'draw')
+    show = html`<span class="th-paper" role="img" aria-label="New paper, ${did} lines drawn"
+      >${picture('paper')}${raw(
+        `<svg viewBox="0 0 100 100" aria-hidden="true">${[
+          '<path d="M24 66Q38 34 52 60T80 50" fill="none" stroke="#e2675b" stroke-width="7" stroke-linecap="round"/>',
+          '<circle cx="34" cy="36" r="10" fill="#f2c53d"/>',
+          '<path d="M24 78H78" stroke="#5fb0e8" stroke-width="6" stroke-linecap="round"/>'
+        ]
+          .slice(0, did)
+          .join('')}</svg>`
+      )}</span
+    >`;
+  else if (kind === 'plan')
+    show = html`<span class="th-plan"
+      >${PLAN.map(
+        ([p, words], i) =>
+          html`<span class="th-step ${i < did ? 'seen' : ''} ${i === did - 1 ? 'now' : ''}"
+            >${i < did ? picture(p) : html`<b>?</b>`}<small>${i < did ? words : ''}</small></span
+          >`
+      )}</span
+    >`;
+  else show = html`<span class="th-once ${over ? 'did' : ''}" aria-hidden="true">${t.w.own[0]}</span>`;
+  const [sign, label] = t.chosen === 'own' ? t.w.own : HELPS[t.chosen];
+  return html`<div class="th-do th-k-${kind}">
+    <p class="th-do-title"><span aria-hidden="true">${sign}</span> ${label}</p>
+    <div class="th-show">${show}</div>
+    ${over || kind === 'search' || (kind === 'pick' && !did)
+      ? ''
+      : html`<button
+          class="th-go"
+          data-act="calm"
+          data-drop="calm"
+          aria-label="${kind === 'pick' ? 'Play' : words}"
+        >
+          ${kind === 'pick' ? 'Play' : words}
+        </button>`}
+    ${need > 1 ? dots : ''}
+  </div>`;
+}

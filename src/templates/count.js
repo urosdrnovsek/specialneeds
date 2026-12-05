@@ -5,6 +5,16 @@ import { picture, label } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
 import { rng } from '../core/util.js';
 import { teddy, ICONS } from '../art/scenes.js';
+import { arm, stage } from '../art/actor.js';
+
+// What Teddy does with the things: [kind, what the child hears].
+const USE = {
+  'building-block': ['stack', 'Teddy builds a tower!'],
+  ball: ['bounce', 'Teddy bounces the balls!'],
+  duck: ['swim', 'The ducks swim away. Quack!'],
+  egg: ['bowl', 'Crack, crack! Teddy makes pancakes.']
+};
+const useOf = id => USE[id] || ['eat', 'Munch, munch! Teddy eats them one by one.'];
 
 const plural = (n, id) => `${n} ${label(id)}${n === 1 ? '' : label(id).endsWith('s') ? '' : 's'}`;
 const dots = n =>
@@ -39,6 +49,7 @@ export default {
     return `[data-act="give"][data-arg="${next}"]`;
   },
   view(t, st) {
+    if (t.served) return servedView(t);
     return html`<div class="count">
       <div class="count-ask">
         <div class="teddy-wrap">${raw(teddy())}</div>
@@ -104,7 +115,10 @@ export default {
       return 'step';
     },
     done(t, st) {
-      if (t.moved.length === t.n) return 'right';
+      if (t.moved.length === t.n) {
+        t.served = true;
+        return 'right';
+      }
       st.wrongId = 'plate';
       st.wrongSay = `That is ${t.moved.length}. Teddy wants ${t.n}.`;
       return 'wrong';
@@ -113,6 +127,33 @@ export default {
   drop(t, st, drag, drop) {
     return drop === 'plate' ? this.act.give(t, st, drag) : undefined;
   },
+  // Time for Teddy to use every thing before the next round starts.
+  linger: t => 300 * t.n,
   praise: t =>
-    `${Array.from({ length: t.n }, (_, i) => i + 1).join(', ')}. Yes! ${plural(t.n, t.thing)} for Teddy. Thank you!`
+    `${Array.from({ length: t.n }, (_, i) => i + 1).join(', ')}. Yes! ${plural(t.n, t.thing)}. ${useOf(t.thing)[1]}`
 };
+
+// Teddy using what the child counted out. Every thing gets its own turn (--k staggers them).
+function servedView(t) {
+  const [kind] = useOf(t.thing);
+  const things = Array.from({ length: t.n }, (_, k) => k);
+  // Eating: a paw goes to the mouth again and again. Otherwise both paws reach out to the things.
+  const bear = raw(
+    stage({
+      arms:
+        kind === 'eat'
+          ? arm('l') + arm('r', 152, { hold: t.thing, motion: 'rub', size: 30 })
+          : arm('l', -36) + arm('r', -36),
+      box: '-10 -14 160 214'
+    })
+  );
+  return html`<div class="count served">
+    <div class="count-ask"><div class="teddy-wrap actor-wrap">${bear}</div></div>
+    <div class="count-use use-${kind}" style="--n:${t.n}" role="img" aria-label="${useOf(t.thing)[1]}">
+      ${kind === 'bowl' ? html`<span class="use-bowl">${picture('bowl')}</span>` : ''}
+      ${things.map(k => html`<span class="use-thing" style="--k:${k}">${picture(t.thing)}</span>`)}
+      ${kind === 'bowl' ? html`<span class="use-made">${picture('pancake')}</span>` : ''}
+    </div>
+    <p class="plate-count">${t.n}</p>
+  </div>`;
+}
