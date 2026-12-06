@@ -275,8 +275,28 @@ function extra(k) {
   }
 }
 
-/** One child as an SVG string, with a feeling on their face (happy by default). */
-export function kidSvg(k, mood = 'happy', pose = '') {
+/**
+ * How a friend looks in each age group. 3–5: smaller, with a big round head. 8–12: taller, with longer
+ * legs and body and a smaller head. `lift` lengthens the legs (the upper body moves up), `head` scales
+ * the head about the neck, and `size` scales the whole friend about their feet.
+ */
+export const AGE_LOOK = {
+  '3-5': { lift: 0, head: 1, size: 0.8 },
+  '5-8': { lift: 12, head: 0.91, size: 0.9 },
+  '8-12': { lift: 26, head: 0.82, size: 1 }
+};
+const headGroup = (inner, h) =>
+  h === 1
+    ? inner
+    : `<g class="kid-head" transform="translate(70 90) scale(${h}) translate(-70 -90)">${inner}</g>`;
+
+/**
+ * One child as an SVG string, with a feeling on their face (happy by default). With an age group
+ * ('3-5', '5-8' or '8-12') the friend is drawn younger or older; without one, the usual drawing.
+ */
+export function kidSvg(k, mood = 'happy', pose = '', age = '') {
+  const look = AGE_LOOK[age];
+  if (look) return agedKid(k, mood, pose, look, age);
   let body;
   if (pose === 'hold' && k.extra !== 'wheelchair' && k.extra !== 'aac') {
     // Both hands are busy holding: a cane or spinner would float, so only the glasses stay.
@@ -293,6 +313,45 @@ export function kidSvg(k, mood = 'happy', pose = '') {
   } else if (k.extra === 'aac') body = standing(k, 'hold', extra(k), mood);
   else body = `${standing(k, 'wave', '', mood)}${extra(k)}`;
   return `<svg viewBox="0 0 140 200" aria-hidden="true" class="kid-art kid-${k.extra} mood-${mood}"><ellipse cx="70" cy="194" rx="46" ry="5" fill="#2e3a3f" opacity=".12"/>${body}</svg>`;
+}
+
+/**
+ * The same friend at an age: legs lengthen by `lift` (feet stay on the ground, everything above the
+ * hips moves up), the head scales about the neck, and the whole friend scales about their feet.
+ * Things that touch the ground and a hand (walker, cane) stretch so they still meet both.
+ */
+function agedKid(k, mood, pose, { lift: d, head: h, size }, age) {
+  const hold = pose === 'hold' && k.extra !== 'wheelchair';
+  const head = extras => headGroup(face(k, mood) + extras, h);
+  const neck = `<rect x="62" y="84" width="16" height="12" fill="${k.skin}"/>`;
+  let body;
+  if (k.extra === 'wheelchair') {
+    // Seated: the chair and legs stay; an older friend sits taller (a longer back) with a smaller head.
+    const up = Math.round(d * 0.5);
+    body = `${extra(k)}<path d="M56 140H100V176" fill="none" stroke="${k.pants}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="104" cy="178" rx="10" ry="4.5" fill="${OUT}"/><path d="M46 ${96 - up}Q70 ${86 - up} 94 ${96 - up}L98 140H42Z" fill="${k.shirt}" stroke="${OUT}" stroke-width="2.5" stroke-linejoin="round"/><g transform="translate(0 ${-up})">${neck}${head('')}${arms(k, pose === 'hold' ? 'hold' : 'wave')}</g>`;
+  } else {
+    const legsLong = `<rect x="50" y="${144 - d}" width="16" height="${40 + d}" rx="6" fill="${k.pants}" stroke="${OUT}" stroke-width="2.5"/><rect x="74" y="${144 - d}" width="16" height="${40 + d}" rx="6" fill="${k.pants}" stroke="${OUT}" stroke-width="2.5"/><ellipse cx="57" cy="188" rx="12" ry="5" fill="${OUT}"/><ellipse cx="83" cy="188" rx="12" ry="5" fill="${OUT}"/>`;
+    // What sits on the head moves with the head; what is held moves with the upper body.
+    const onHead = ['ear', 'glasses', 'hearing'].includes(k.extra)
+      ? extra(k)
+      : k.extra === 'cane'
+        ? extra(k).slice(extra(k).indexOf('<g fill'))
+        : '';
+    const held = !hold && k.extra === 'spinner' ? extra(k) : '';
+    const front = k.extra === 'aac' ? extra(k) : '';
+    const armPose = hold || k.extra === 'aac' ? 'hold' : 'wave';
+    let ground = '';
+    if (!hold && k.extra === 'walker')
+      // Top bar at the hands (y 124 before the lift), legs and wheels on the ground.
+      ground = `<path d="M18 ${124 - d}V184M122 ${124 - d}V184M18 ${124 - d}H122M18 ${150 - d / 2}H32M108 ${150 - d / 2}H122" fill="none" stroke="#7a8a8f" stroke-width="5" stroke-linecap="round"/><circle cx="18" cy="187" r="5" fill="${OUT}"/><circle cx="122" cy="187" r="5" fill="${OUT}"/>`;
+    if (!hold && k.extra === 'cane')
+      // From the hand (y 128 before the lift) to the ground; the red tip stays at the bottom.
+      ground = `<path class="kid-cane" d="M124 ${128 - d}L134 190" stroke="#f4f4f4" stroke-width="5" stroke-linecap="round"/><path d="M131 172L134 190" stroke="#d64545" stroke-width="5" stroke-linecap="round"/><path d="M124 ${128 - d}L134 190" fill="none" stroke="${OUT}" stroke-width="1" opacity=".35"/>`;
+    body = `${legsLong}<g class="kid-upper" transform="translate(0 ${-d})">${torso(k)}${neck}${head(onHead)}${arms(k, armPose)}${front}${held}</g>${ground}`;
+  }
+  const scale =
+    size === 1 ? body : `<g transform="translate(70 190) scale(${size}) translate(-70 -190)">${body}</g>`;
+  return `<svg viewBox="0 0 140 200" aria-hidden="true" class="kid-art kid-${k.extra} mood-${mood} kid-age-${age}"><ellipse cx="70" cy="194" rx="${Math.round(46 * size)}" ry="5" fill="#2e3a3f" opacity=".12"/>${scale}</svg>`;
 }
 
 /**

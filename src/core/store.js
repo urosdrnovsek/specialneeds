@@ -12,10 +12,11 @@ export function defaultChild() {
     age: '',
     band: '', // '3-5' | '5-8' | '8-12'; '' = from the age (see core/age.js)
     access: 'touch', // touch | switch | dwell | adult
-    voice: true, // speak instructions and words
+    voice: false, // speak instructions and words (off until a grown-up or the child turns it on)
+    voiceChosen: false, // true once someone has switched the voice on or off themselves
+    rate: 0.95,
     talk: 'short', // short: the voice says only the instructions (and short words); all: everything
     sounds: true,
-    rate: 0.85,
     voiceName: '', // '' = the calmest natural woman's voice on this device
     calm: false, // fewer items, plainer screens
     help: 'least', // least: help after a try | errorless: show first, then fade
@@ -65,7 +66,10 @@ function hydrate(saved) {
     child: {
       ...base.child,
       ...saved.child,
-      ...(saved.child?.rate === 0.9 ? { rate: 0.85 } : {}),
+      // The slow 0.85 / 0.9 speeds sounded strange on many voices; 0.95 is closer to natural.
+      ...([0.85, 0.9].includes(saved.child?.rate) ? { rate: 0.95 } : {}),
+      // The voice is now off by default: saves where nobody chose it themselves start with it off.
+      ...(saved.child?.voiceChosen ? {} : { voice: false }),
       // The garden treat was added later: saves that still have the old default treats get it too.
       ...(String(saved.child?.rewards) === 'bubbles,music' ? { rewards: base.child.rewards } : {})
     },

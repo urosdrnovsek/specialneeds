@@ -15,6 +15,7 @@ import { startingLevel, showHelp, HELP_STEPS } from '../engine/help.js';
 import { TEMPLATES } from '../templates/index.js';
 import { REWARDS } from '../rewards/index.js';
 import { KIDS, kidSvg, courseFor } from '../art/children.js';
+import { bandOf } from '../core/age.js';
 import { star, ICONS } from '../art/scenes.js';
 import { render, mount } from '../core/app.js';
 
@@ -382,7 +383,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       <header class="play-top">
         ${friend
           ? html`<span class="buddy ${st.done ? 'cheer' : ''}" aria-label="Playing with ${friend.name}"
-              >${raw(kidSvg(friend))}<b>${friend.name}</b></span
+              >${raw(kidSvg(friend, 'happy', '', bandOf(getState().child)))}<b>${friend.name}</b></span
             >`
           : ''}
         ${tryGoal
@@ -564,7 +565,10 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
         // A grown-up can switch the voice off and read the words aloud instead (all text stays).
         voiceSwitch() {
           const on = !voiceOn();
-          update(s => (s.child.voice = on));
+          update(s => {
+            s.child.voice = on;
+            s.child.voiceChosen = true;
+          });
           stopVoice();
           render();
           if (on) instruct();

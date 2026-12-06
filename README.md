@@ -6,6 +6,14 @@ Opening the app now shows **the welcome circle**, a page about difference: _“W
 
 The friends throw a beach ball to each other. Tap a friend and the ball flies to them in an arc; they catch it, wave, say hello, tell **a problem they have at school** in their own words, and offer **four or five games that help with it** (then a treat). For example Lily: _“In class I keep looking around. I can't keep my mind on the work the teacher gives me”_ → Star hunt, Spot the difference, Teddy says, Remember the pattern, Memory pairs. Leo finds joining in at playtime hard, Sam can't calm down when the class is loud, Mia's friends don't always understand what Mia says, Ava's numbers get muddled, Noah doesn't know the teacher's words, Zara finds letters and sounds tricky, and Ben's body doesn't do what Ben plans (catching, balancing, zipping a coat). The games were chosen from what research supports for each need, with honest limits: see [docs/evidence.md](docs/evidence.md). The aids are part of who the friends are and are not linked to their problems. The friend comes along in the session. When everyone has been greeted, the circle dances and the ball goes all the way round. Or the child just presses **Play** for the planned session, or opens **All games** (top of the circle) to pick any game directly; a game played from there is saved as normal practice and ends with the child's treat. Every game works **without the voice**: the current instruction is always written in a bar above the game for a grown-up to read aloud, and what the app says after a try also appears as a caption (with the voice off it stays long enough to read, and “Say again” becomes “Show again”).
 
+**Round 13 (Dec 2026).**
+
+- **Voice off by default.** The app starts silent, and a grown-up reads the written instruction. Older saves where nobody chose the voice themselves also start with it off. The voice switch on the circle, in every game and in Grown-ups still turns it on.
+- **A better voice when it is on.** Browsers load their list of voices late. Before, the first words could come out in the device's default voice, which is often a man's. Now speech waits briefly for the list and then picks a natural woman's voice. It speaks at the voice's own pitch, only a little slower than normal (it used to be lower and slower, which sounded strange).
+- **Choose the age in every friend's card.** Tapping a friend opens their card with an _Ages 3–5 · 5–8 · 8–12_ row at the top. Changing it updates their games straight away. The age row on the circle stays, and the two always agree.
+- **Friends grow up with the age group.** For 3–5 the friends are smaller, with big round heads. For 5–8 they are a bit taller. For 8–12 they have longer legs and smaller heads. Walkers, canes, tablets and spinners still meet their hands, and feet stay on the ground.
+- **No more cut-off text.** On laptop screens (for example 1366×768 and 1280×720), a friend's card could wrap into a second column that ran off the right edge. The card now wraps only downwards and fits beside the circle. Hover bubbles for friends at the sides of the circle now open inwards. A browser test now checks every friend, in every age group, at six screen sizes from phone to large desktop. It fails if any text runs past the screen edge or out of its box, or if any button in the card can't be reached.
+
 **Round 12 (Dec 2026): separate games for 5–8 and 8–12.**
 
 Each older age group now has eight games of its own, with its own look. The 3–5 games stay as they were.
@@ -44,7 +52,7 @@ Each older age group now has eight games of its own, with its own look. The 3–
   - They also have their own worries: losing in front of the class, not being picked for a team, a spelling test, an unkind group-chat message, and a homework mistake. Each comes with its own helping action and picture.
   - Round 12 adds separate games with their own look for 5–8 and 8–12 (below).
 
-**Voice.** The app picks the calmest natural woman's voice the device offers, and speaks a little slower and lower than the default. Grown-ups can choose another voice in Child settings, or record their own.
+**Voice.** The voice is off until someone turns it on. When it is on, the app waits for the device's voice list, picks the calmest natural woman's voice it offers, and speaks a little slower than normal at the voice's own pitch. Grown-ups can choose another voice in Child settings, or record their own.
 
 This redesign follows [docs/redesign-blueprint.md](docs/redesign-blueprint.md):
 

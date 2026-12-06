@@ -3,6 +3,7 @@
 import { getMedia, getState } from './store.js';
 
 let current = null;
+let ticket = 0; // a newer say() or stop() cancels speech that is still waiting for the voice list
 const key = text =>
   'voice:' +
   String(text)
@@ -12,6 +13,7 @@ const key = text =>
 export const voiceKey = key;
 
 export function stop() {
+  ticket++;
   try {
     current?.pause();
   } catch {}
@@ -37,22 +39,45 @@ export function say(text, { force = false } = {}) {
   }
   const synth = globalThis.speechSynthesis;
   if (!synth || typeof SpeechSynthesisUtterance !== 'function') return Promise.resolve();
+  // Browsers load their voice list late. Speaking before it arrives uses the device default, which is
+  // often a man's voice, so wait for the list (briefly) and then choose.
+  const mine = ticket;
+  return voicesReady().then(
+    () =>
+      new Promise(resolve => {
+        if (mine !== ticket) return resolve();
+        const u = new SpeechSynthesisUtterance(String(text));
+        const voice = chooseVoice();
+        if (voice) u.voice = voice;
+        u.lang = voice?.lang || 'en-GB';
+        // A little slower than the browser default, at the voice's own pitch (a lowered pitch sounds odd).
+        u.rate = child.rate || 0.95;
+        u.pitch = 1;
+        u.volume = 0.9;
+        u.onend = u.onerror = () => resolve();
+        try {
+          synth.speak(u);
+        } catch {
+          resolve();
+        }
+        setTimeout(resolve, 9000); // never wait forever on a missing voice
+      })
+  );
+}
+
+/** Resolves when the browser's voice list is there, or after 1.5 s if it never comes. */
+function voicesReady() {
+  if (englishVoices().length) return Promise.resolve();
   return new Promise(resolve => {
-    const u = new SpeechSynthesisUtterance(String(text));
-    const voice = chooseVoice();
-    if (voice) u.voice = voice;
-    u.lang = voice?.lang || 'en-GB';
-    // Slow, low and soft: calmer than the browser default.
-    u.rate = child.rate || 0.85;
-    u.pitch = 0.95;
-    u.volume = 0.9;
-    u.onend = u.onerror = () => resolve();
-    try {
-      synth.speak(u);
-    } catch {
+    const done = () => {
+      clearTimeout(timer);
+      globalThis.speechSynthesis?.removeEventListener?.('voiceschanged', done);
       resolve();
-    }
-    setTimeout(resolve, 9000); // never wait forever on a missing voice
+    };
+    const timer = setTimeout(done, 1500);
+    try {
+      globalThis.speechSynthesis?.addEventListener?.('voiceschanged', done);
+    } catch {}
   });
 }
 
@@ -81,7 +106,7 @@ export function englishVoices() {
 function score(v) {
   let n = 0;
   if (WOMEN.test(v.name)) n += 40;
-  if (MEN.test(v.name)) n -= 60;
+  if (MEN.test(v.name)) n -= 100;
   if (NATURAL.test(v.name)) n += 30;
   if (/^en[-_]gb/i.test(v.lang)) n += 8;
   else if (/^en[-_](us|au|ie|ca|nz)/i.test(v.lang)) n += 4;

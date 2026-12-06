@@ -242,7 +242,7 @@ function state(child = {}, goals = null) {
   // 1e. Round 11: the friend's card starts any one game straight away; hovering a friend says what their
   // games practise; the voice can be switched off for a grown-up who reads aloud; age groups.
   {
-    const { context, page, errors } = await open('#/', { seed: state({ voice: true }) });
+    const { context, page, errors } = await open('#/', { seed: state({ voice: true, voiceChosen: true }) });
     // Every friend carries a short line about what their games practise (in the bubble and the label).
     const gains = await page.locator('.ring-kid .kid-gain').allInnerTexts();
     assert.equal(gains.length, 8);
@@ -630,6 +630,170 @@ function state(child = {}, goals = null) {
     }
   }
 
+  // 1i. Round 13: the voice is off unless someone turns it on; the age can be chosen in every friend's
+  // card; the friends grow up or get younger with the age group; and no text in a friend's card or bubble
+  // is ever cut off at the edge, for any friend, age group or common screen size.
+  {
+    // A first visit: voice off. An older save with the voice on that nobody chose: off too.
+    // A voice someone switched on themselves stays on.
+    for (const [seed, want] of [
+      [null, false],
+      [state({ voice: true }), false],
+      [state({ voice: true, voiceChosen: true }), true]
+    ]) {
+      const { context, page, errors } = await open('#/', { seed });
+      const sw = page.locator('.entrance-top [data-act="voiceSwitch"]');
+      assert.equal(await sw.getAttribute('aria-pressed'), String(want), `voice ${want}`);
+      if (!want) {
+        await sw.click();
+        const c = (await saved(page)).child;
+        assert.equal(c.voice, true);
+        assert.equal(c.voiceChosen, true);
+      }
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+
+    const { context, page, errors } = await open('#/', { seed: state({ band: '3-5' }) });
+    const height = sel =>
+      page.locator(sel).evaluate(svg => {
+        const b = svg.getBBox();
+        return b.height;
+      });
+    const small = await height('.ring-kid[data-arg="lily"] .kid-art');
+    await page.click('.ring-kid[data-arg="lily"]');
+    await page.waitForSelector('.offer-card .offer-age');
+    // The age row is in the friend's card, every time a friend is tapped.
+    assert.equal(await page.locator('.offer-age .age-btn').count(), 3);
+    assert.equal(await page.locator('.offer-age .age-btn[aria-pressed="true"]').innerText(), '3–5');
+    await page.click('.offer-age .age-btn[data-arg="8-12"]');
+    assert.equal((await saved(page)).child.band, '8-12');
+    // The card stays open, shows Lily's own 8–12 games, and both age rows agree.
+    assert.equal(await page.locator('.offer-card[data-kid="lily"]').count(), 1);
+    assert.equal(await page.locator('.offer-game[data-arg="lily/signal-scan"]').count(), 1);
+    assert.equal(await page.locator('.age-pick .age-btn[aria-pressed="true"]').innerText(), '8–12');
+    // Every friend in the circle and in the card is drawn older.
+    assert.equal(await page.locator('.ring-kid .kid-art.kid-age-8-12').count(), 8);
+    assert.equal(await page.locator('.offer-kid .kid-art.kid-age-8-12').count(), 1);
+    const tall = await height('.ring-kid[data-arg="lily"] .kid-art');
+    assert(tall > small * 1.2, `older friends are taller (${small} → ${tall})`);
+    // Younger again from the circle: the open card follows.
+    await page.click('.age-pick .age-btn[data-arg="5-8"]');
+    assert.equal(
+      await page.locator('.offer-card .offer-age .age-btn[aria-pressed="true"]').innerText(),
+      '5–8'
+    );
+    assert.equal(await page.locator('.ring-kid .kid-art.kid-age-5-8').count(), 8);
+    const mid = await height('.ring-kid[data-arg="lily"] .kid-art');
+    assert(small < mid && mid < tall, 'each age group a little taller');
+    // Hands still meet the walker and the cane, and feet stay on the ground, at every age.
+    for (const band of ['3-5', '5-8', '8-12']) {
+      await page.click(`.age-pick .age-btn[data-arg="${band}"]`);
+      const art = await page.evaluate(() => {
+        const at = (el, len) => {
+          const p = el.getPointAtLength(len).matrixTransform(el.getScreenCTM());
+          return { x: p.x, y: p.y };
+        };
+        const hand = id => {
+          const arm = document.querySelector(`.ring-kid[data-arg="${id}"] .kid-arm-r`);
+          return at(arm, arm.getTotalLength());
+        };
+        const zara = document.querySelector('.ring-kid[data-arg="zara"] .kid-art');
+        const bar = [...zara.querySelectorAll('path')].find(p => p.getAttribute('stroke') === '#7a8a8f');
+        const barTop = bar.getBoundingClientRect().top;
+        const cane = document.querySelector('.ring-kid[data-arg="ben"] path.kid-cane');
+        const scale = zara.getBoundingClientRect().width / 140;
+        const feet = id => {
+          const svg = document.querySelector(`.ring-kid[data-arg="${id}"] .kid-art`);
+          const r = svg.getBoundingClientRect();
+          // Feet for the standing friends; for Leo, the wheels of his chair.
+          const parts =
+            id === 'leo' ? svg.querySelectorAll('circle') : [...svg.querySelectorAll('ellipse')].slice(1);
+          const ys = [...parts].map(e => e.getBoundingClientRect().bottom);
+          return (Math.max(...ys) - r.top) / scale;
+        };
+        return {
+          walker: Math.abs(hand('zara').y - barTop) / scale,
+          cane: Math.hypot(hand('ben').x - at(cane, 0).x, hand('ben').y - at(cane, 0).y) / scale,
+          feet: ['leo', 'mia', 'sam', 'ava', 'noah', 'zara', 'ben', 'lily'].map(feet)
+        };
+      });
+      assert(art.walker < 8, `${band}: Zara's hands are on the walker (${art.walker})`);
+      assert(art.cane < 8, `${band}: Ben's hand holds the cane (${art.cane})`);
+      for (const f of art.feet) assert(f > 186 && f < 196, `${band}: feet on the ground (${f})`);
+    }
+    assert.deepEqual(errors, []);
+    await context.close();
+
+    // Text in the card and the hover bubbles: never past the edge of the screen or clipped by its box,
+    // and every button in the card can be reached.
+    const clipped = () => {
+      const W = document.documentElement.clientWidth,
+        out = [];
+      if (document.documentElement.scrollWidth > W + 1) out.push('the page scrolls sideways');
+      for (const el of document.querySelectorAll('.entrance *')) {
+        if (el.closest('[hidden]') || el.closest('svg')) continue;
+        let shown = true;
+        for (let a = el; a; a = a.parentElement) {
+          const c = getComputedStyle(a);
+          if (c.display === 'none' || c.visibility === 'hidden' || +c.opacity < 0.05) shown = false;
+        }
+        if (!shown || ![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
+        const r = el.getBoundingClientRect();
+        if (!r.width) continue;
+        const text = el.textContent.trim().slice(0, 30);
+        if (r.right > W + 1 || r.left < -1) out.push(`off screen: ${text}`);
+        for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+          if (!/hidden|clip|auto|scroll/.test(getComputedStyle(a).overflowX)) continue;
+          const ar = a.getBoundingClientRect();
+          if (r.right > ar.right + 1 || r.left < ar.left - 1) out.push(`clipped: ${text}`);
+          break;
+        }
+      }
+      for (const btn of document.querySelectorAll('.offer-card button')) {
+        btn.scrollIntoView({ block: 'nearest' });
+        const r = btn.getBoundingClientRect();
+        const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+        if (!top || !btn.contains(top)) out.push(`cannot reach: ${btn.textContent.trim()}`);
+      }
+      return out;
+    };
+    for (const viewport of [
+      { width: 1366, height: 768 },
+      { width: 1280, height: 720 },
+      { width: 1280, height: 800 },
+      { width: 1920, height: 1080 },
+      { width: 820, height: 1180 },
+      { width: 375, height: 667 }
+    ]) {
+      const { context, page, errors } = await open('#/', { seed: state(), viewport });
+      for (const band of ['3-5', '5-8', '8-12']) {
+        await page.click(`.age-pick .age-btn[data-arg="${band}"]`);
+        for (const k of ['leo', 'mia', 'sam', 'ava', 'noah', 'zara', 'ben', 'lily']) {
+          await page.hover(`.ring-kid[data-arg="${k}"]`);
+          await page.waitForTimeout(250);
+          const bubble = await page.evaluate(clipped);
+          await page.click(`.ring-kid[data-arg="${k}"]`);
+          await page.waitForSelector(`.offer-card[data-kid="${k}"]`);
+          const card = await page.evaluate(clipped);
+          assert.deepEqual([...bubble, ...card], [], `${viewport.width}×${viewport.height} ${band} ${k}`);
+        }
+      }
+      // On laptop screens and up, the whole card fits beside the circle without scrolling.
+      if (viewport.width >= 1240 && viewport.height >= 720) {
+        await page.mouse.move(2, 2);
+        await page.waitForTimeout(100);
+        const extra = await page
+          .locator('.entrance-offer')
+          .evaluate(o => (getComputedStyle(o).overflowY === 'auto' ? o.scrollHeight - o.clientHeight : 0));
+        assert(extra <= 1, `${viewport.width}×${viewport.height}: the card fits (${extra}px over)`);
+      }
+      await axeCheck(page, `entrance ${viewport.width}`);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+  }
+
   // 1d. All games: the child opens the games page from the circle and plays any game straight away.
   {
     const { context, page, errors } = await open('#/', { seed: state({ rewards: ['bubbles', 'music'] }) });
@@ -667,9 +831,10 @@ function state(child = {}, goals = null) {
   }
 
   // 1c. The voice: a calm, natural woman's voice is chosen over robotic or male voices, unless the
-  // grown-up picks another one.
+  // grown-up picks another one. The browser's voice list arrives late (as in Chrome): speech waits for
+  // it instead of starting in the device's default (often a man's) voice. Natural pitch.
   {
-    const { context, page, errors } = await open('#/', { seed: state({ voice: true }) });
+    const { context, page, errors } = await open('#/', { seed: state({ voice: true, voiceChosen: true }) });
     await context.close();
     const ctx = await browser.newContext();
     const p2 = await ctx.newPage();
@@ -685,21 +850,30 @@ function state(child = {}, goals = null) {
         const voices = [
           { name: 'eSpeak English', lang: 'en' },
           { name: 'Daniel', lang: 'en-GB' },
+          { name: 'Microsoft David - English (United States)', lang: 'en-US' },
           { name: 'Microsoft Sonia Online (Natural) - English (United Kingdom)', lang: 'en-GB' },
           { name: 'Google UK English Female', lang: 'en-GB' },
           { name: 'Zarvox', lang: 'en-US' },
           { name: 'Thomas', lang: 'fr-FR' }
         ];
         window.spoken = [];
+        let loaded = false;
+        const heard = [];
+        // No voices at first; the list arrives a moment later with a voiceschanged event.
+        setTimeout(() => {
+          loaded = true;
+          heard.forEach(fn => fn());
+        }, 400);
         Object.defineProperty(window, 'speechSynthesis', {
           value: {
-            getVoices: () => voices,
+            getVoices: () => (loaded ? voices : []),
             speak: u => {
-              window.spoken.push({ text: u.text, voice: u.voice?.name, rate: u.rate });
+              window.spoken.push({ text: u.text, voice: u.voice?.name, rate: u.rate, pitch: u.pitch });
               setTimeout(() => u.onend?.(), 10);
             },
             cancel() {},
-            addEventListener() {}
+            addEventListener: (type, fn) => type === 'voiceschanged' && heard.push(fn),
+            removeEventListener() {}
           }
         });
         window.SpeechSynthesisUtterance = function (text) {
@@ -710,14 +884,17 @@ function state(child = {}, goals = null) {
           localStorage.setItem(key, JSON.stringify(value));
         }
       },
-      [KEY, state({ voice: true })]
+      [KEY, state({ voice: true, voiceChosen: true })]
     );
     await p2.goto('https://spot-match.test/#/');
     await p2.click('[data-act="kid"][data-arg="mia"]');
+    await p2.waitForFunction(() => window.spoken.length > 0);
     let spoken = await p2.evaluate(() => window.spoken);
+    assert.equal(spoken.length, 1, 'one hello, spoken once the voices are there');
     assert.equal(spoken.at(-1).voice, 'Microsoft Sonia Online (Natural) - English (United Kingdom)');
     assert.match(spoken.at(-1).text, /Hello! I talk with my tablet\. My friends don’t always understand/);
-    assert(spoken.at(-1).rate <= 0.85);
+    assert(spoken.at(-1).rate >= 0.9 && spoken.at(-1).rate <= 1, 'a little slower than usual, not odd');
+    assert.equal(spoken.at(-1).pitch, 1, 'the voice keeps its own pitch');
     await p2.goto('https://spot-match.test/#/grown/child');
     await p2.waitForSelector('#f-voice-name');
     await p2.selectOption('#f-voice-name', 'Google UK English Female');

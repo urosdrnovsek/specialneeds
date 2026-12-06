@@ -24,13 +24,31 @@ const SKY = `<svg class="sky-art" viewBox="0 0 1200 800" preserveAspectRatio="xM
   ${[90, 260, 980, 1120, 420, 760].map((x, i) => `<g class="flowerlet" transform="translate(${x} ${700 + (i % 3) * 26})"><path d="M0 0V-26" stroke="#5f9e5f" stroke-width="4"/><circle cy="-30" r="9" fill="${['#ef8fb0', '#ffd76a', '#b98ad9'][i % 3]}"/><circle cy="-30" r="3.5" fill="#fff6c9"/></g>`).join('')}
 </svg>`;
 
+/** The age buttons, on the circle and in every friend's card (they always agree). */
+const ageButtons = band =>
+  BANDS.map(
+    b =>
+      html`<button
+        class="age-btn"
+        data-act="ageBand"
+        data-arg="${b.id}"
+        aria-pressed="${band === b.id ? 'true' : 'false'}"
+        title="${b.about}"
+      >
+        ${b.name}
+      </button>`
+  );
+
 /** The card a friend shows after hello: what is hard for them at school, and the games that help. */
 function offerCard(k) {
   const band = bandOf(getState().child);
   const course = courseFor(k, getState().child);
   const goals = course.goals.map(goalById);
   return html`<div class="offer-card ${band !== '3-5' ? 'band-' + band : ''}" data-kid="${k.id}">
-    <span class="offer-kid" aria-hidden="true">${raw(kidSvg(k))}</span>
+    <div class="offer-age" role="group" aria-label="How old is the player? ${k.name}’s games change">
+      <span class="offer-age-label">Ages</span>${ageButtons(band)}
+    </div>
+    <span class="offer-kid" aria-hidden="true">${raw(kidSvg(k, 'happy', '', band))}</span>
     <div class="offer-text">
       <p class="offer-hello">${k.hello}</p>
       <p class="offer-problem"><span class="offer-at">At school:</span> “${k.problem}”</p>
@@ -64,6 +82,13 @@ function offerCard(k) {
       ▶ Play all with ${k.name}
     </button>
   </div>`;
+}
+
+/** An SVG string as a node, to swap one picture without re-rendering the page. */
+function svgNode(svg) {
+  const t = document.createElement('template');
+  t.innerHTML = svg;
+  return t.content.firstElementChild;
 }
 
 // A beach ball the friends throw to each other.
@@ -179,18 +204,7 @@ export function entranceView() {
           <p class="motto">We are all different — and we all play together.</p>
           <div class="age-pick" role="group" aria-label="Games for ages">
             <span class="age-pick-label">Games for ages</span>
-            ${BANDS.map(
-              b =>
-                html`<button
-                  class="age-btn"
-                  data-act="ageBand"
-                  data-arg="${b.id}"
-                  aria-pressed="${bandOf(child) === b.id ? 'true' : 'false'}"
-                  title="${b.about}"
-                >
-                  ${b.name}
-                </button>`
-            )}
+            ${ageButtons(bandOf(child))}
           </div>
           <div class="ring" role="group" aria-label="Friends in the circle">
             <svg class="ring-path" viewBox="0 0 100 100" aria-hidden="true">
@@ -208,13 +222,13 @@ export function entranceView() {
             ${KIDS.map(
               (k, i) =>
                 html`<button
-                  class="ring-kid"
+                  class="ring-kid ${i >= 1 && i <= 3 ? 'side-r' : i >= 5 ? 'side-l' : ''}"
                   style="--i:${i}"
                   data-act="kid"
                   data-arg="${k.id}"
                   aria-label="Say hello to ${k.name}. ${k.gain}."
                 >
-                  ${raw(kidSvg(k))}<span class="kid-name">${k.name}</span>
+                  ${raw(kidSvg(k, 'happy', '', bandOf(child)))}<span class="kid-name">${k.name}</span>
                   <span class="kid-gain" aria-hidden="true"><b>With ${k.name}:</b> ${k.gain}</span>
                 </button>`
             )}
@@ -287,7 +301,10 @@ export function entranceView() {
       voiceSwitch(arg, el) {
         const on = !getState().child.voice;
         stopVoice();
-        update(s => (s.child.voice = on));
+        update(s => {
+          s.child.voice = on;
+          s.child.voiceChosen = true;
+        });
         // Only this button changes (a re-render would close a friend's open card).
         el.classList.toggle('off', !on);
         el.setAttribute('aria-pressed', String(on));
@@ -303,15 +320,26 @@ export function entranceView() {
       ageBand(id, el) {
         update(s => (s.child.band = id));
         sound.right();
-        // Only the chooser changes, so an open friend's card stays open.
-        el.parentElement
-          .querySelectorAll('.age-btn')
+        // Only the age buttons, the friends' pictures and an open card change (no full re-render), so
+        // an open friend's card stays open.
+        const wrap = el.closest('.circle-wrap');
+        // The friends grow up or get younger with the age group.
+        wrap?.querySelectorAll('.ring-kid').forEach(b => {
+          const k = KIDS.find(x => x.id === b.dataset.arg);
+          b.querySelector('.kid-art')?.replaceWith(svgNode(kidSvg(k, 'happy', '', id)));
+        });
+        // An open friend's card now shows that friend's games for the new age group.
+        const card = wrap?.querySelector('.offer-card');
+        const k = card && KIDS.find(x => x.id === card.dataset.kid);
+        if (k) {
+          const focusInCard = card.contains(document.activeElement);
+          card.outerHTML = String(offerCard(k));
+          if (focusInCard) wrap.querySelector(`.offer-age .age-btn[data-arg="${id}"]`)?.focus();
+        }
+        wrap
+          ?.querySelectorAll('.age-btn')
           .forEach(b => b.setAttribute('aria-pressed', String(b.dataset.arg === id)));
         const band = BANDS.find(b => b.id === id);
-        // An open friend's card now shows that friend's games for the new age group.
-        const card = el.closest('.circle-wrap')?.querySelector('.offer-card');
-        const k = card && KIDS.find(x => x.id === card.dataset.kid);
-        if (k) card.outerHTML = String(offerCard(k));
         say(`Games for ages ${band.name.replace('–', ' to ')}.`);
       },
       games() {

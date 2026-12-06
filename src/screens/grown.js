@@ -224,6 +224,7 @@ export function grownView(tab = 'today') {
       check(value, el) {
         update(s => {
           s.child[el.dataset.key] = !!value;
+          if (el.dataset.key === 'voice') s.child.voiceChosen = true;
         });
         render();
       },
