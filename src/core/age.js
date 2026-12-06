@@ -1,10 +1,15 @@
-// Age groups. The games stay the same games, but older children get harder versions (more things to
-// find, longer chains, counting on and adding) and their own stories (losing a game, a new pupil at
+// Age groups. Older children get their own games with their own look (Explorer for 5–8, Mission lab
+// for 8–12, see data/bandgoals.js); the shared games also get harder (more things to find,
+// longer chains, counting on and adding) and their own stories (losing a game, a new pupil at
 // lunch, a test tomorrow). A grown-up chooses the group; without a choice it follows the child's age.
 export const BANDS = [
   { id: '3-5', name: '3–5', about: 'Short, simple games with lots of pictures' },
-  { id: '5-8', name: '5–8', about: 'More to find and remember, counting on, school stories' },
-  { id: '8-12', name: '8–12', about: 'Harder puzzles, adding, and real-life moments for older children' }
+  { id: '5-8', name: '5–8', about: 'Explorer games with their own look, plus harder versions of the others' },
+  {
+    id: '8-12',
+    name: '8–12',
+    about: 'Mission lab games with their own look, plus harder versions of the others'
+  }
 ];
 export function bandOf(child = {}) {
   if (BANDS.some(b => b.id === child.band)) return child.band;

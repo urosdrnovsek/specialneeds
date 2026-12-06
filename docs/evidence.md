@@ -212,6 +212,31 @@ The same games get harder for 5–8 and 8–12. This is a difficulty and content
 - The older social stories and worries use the same social-narrative and CBT-style approach described above, set in situations older children meet at school.
 - The app still cannot tell whether a child has learned a skill. The age group only changes what is shown.
 
+### Separate games for 5–8 and 8–12
+
+Each older group also has eight games of its own. The evidence notes below are also shown in each game's _Why?_ panel. Several of these games have little direct research; where that is so, the note says it.
+
+| Age  | Game                | What it practises                           | What the research says                                                                                                                                                                          |
+| ---- | ------------------- | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 5–8  | Explorer's backpack | Careful visual search and matching          | Screen attention training on its own transfers little to everyday attention (Melby-Lervåg & Hulme, 2013; Cortese et al., 2015). Practise looking with real things too.                          |
+| 5–8  | Build it            | Following a picture plan in order           | Visual supports and task analysis are evidence-based practices (NCAEP review, Hume et al., 2021). The benefit comes from using plans in real tasks.                                             |
+| 5–8  | Worry jars          | Acting on a worry or letting it go          | Problem solving and letting go are parts of CBT for anxiety, which helped autistic children in trials (Sukhodolsky et al., 2013; later reviews found smaller effects). Practice, not treatment. |
+| 5–8  | Comic chat          | Staying on topic in a conversation          | Comic strip conversations have little controlled research. Direct social skills teaching with practice has evidence (Hume et al., 2021).                                                        |
+| 5–8  | Market stall        | Requests with number, size and colour words | Requests taught in play with natural results are part of naturalistic interventions (Hume et al., 2021). Describing-word games have little direct research.                                     |
+| 5–8  | Coin shop           | Exact amounts up to 20                      | Number skills grow with concrete materials and clear teaching (Building Blocks, What Works Clearinghouse). Practise with real coins too.                                                        |
+| 5–8  | Treasure map        | Left, right, above, below, between          | Position words are taught directly in early language programmes. Little research on games like this.                                                                                            |
+| 5–8  | Sound bridge        | Spelling with sh, ch, ck, ng and blends     | Systematic phonics helps reading and spelling (National Reading Panel). The app saves taps, not reading.                                                                                        |
+| 8–12 | Signal scan         | Scanning by a rule and checking own work    | Self-monitoring is an evidence-based practice (Hume et al., 2021). Screen attention training transfers little (Melby-Lervåg & Hulme, 2013).                                                     |
+| 8–12 | Day planner         | Planning around fixed events                | Visual schedules and self-management are evidence-based practices (Hume et al., 2021). Use real schedules too.                                                                                  |
+| 8–12 | Thought detective   | Checking the evidence for a worried thought | Part of CBT adapted for autistic children (Sukhodolsky et al., 2013; later reviews found smaller effects). Practice, not treatment.                                                             |
+| 8–12 | Group chat          | Kind, on-topic replies; including others    | Direct conversation skills teaching has evidence for autistic teenagers (for example PEERS; Hume et al., 2021). Little research on online chat practice.                                        |
+| 8–12 | Lost property desk  | Describing precisely for a listener         | Barrier-style describing games are used in speech and language therapy with little direct research.                                                                                             |
+| 8–12 | Party budget        | Running totals within a budget              | Clear teaching and practice (Building Blocks, What Works Clearinghouse). Practise in real shops too.                                                                                            |
+| 8–12 | Word files          | Working out word meanings from context      | Direct vocabulary teaching helps (Marulis & Neuman, 2010). Context clues are a common part of reading teaching.                                                                                 |
+| 8–12 | Word lab            | Prefixes, roots and suffixes                | Morphology teaching helps reading and spelling, especially for children who find reading hard (National Reading Panel; later reviews). The app saves taps, not reading.                         |
+
+The two looks (Explorer for 5–8, Mission lab for 8–12) are a design choice so the games feel right for older children. They are not a research finding.
+
 ## How the games are built
 
 - **Why?** Under every game, next to Help, Say again and Break, a "Why?" button opens a panel for

@@ -29,6 +29,24 @@ import turns from './turns.js';
 import spot from './spotdiff.js';
 import grid from './memgrid.js';
 
+// Games with their own look for older children: Explorer (5–8) and Mission lab (8–12).
+import scout from './explorer/scout.js';
+import raft from './explorer/raft.js';
+import worries from './explorer/worries.js';
+import comic from './explorer/comic.js';
+import stall from './explorer/stall.js';
+import coins from './explorer/coins.js';
+import map from './explorer/map.js';
+import bridge from './explorer/bridge.js';
+import scanner from './lab/scanner.js';
+import planner from './lab/planner.js';
+import detective from './lab/detective.js';
+import chat from './lab/chat.js';
+import lostdesk from './lab/lostdesk.js';
+import budget from './lab/budget.js';
+import wordcase from './lab/wordcase.js';
+import wordlab from './lab/wordlab.js';
+
 export const TEMPLATES = {
   find,
   sort,
@@ -59,5 +77,21 @@ export const TEMPLATES = {
   retell,
   soundbox,
   thermo,
-  turns
+  turns,
+  scout,
+  raft,
+  worries,
+  comic,
+  stall,
+  coins,
+  map,
+  bridge,
+  scanner,
+  planner,
+  detective,
+  chat,
+  lostdesk,
+  budget,
+  wordcase,
+  wordlab
 };

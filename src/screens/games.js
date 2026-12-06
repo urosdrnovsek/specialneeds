@@ -1,4 +1,4 @@
-// All games: every game as a big picture card, grouped by kind, one tap to play. A game played from
+// All games: every game as a big picture card, grouped by age group and kind, one tap to play. A game played from
 // here is real practice (it is saved like any other turn) and ends with the child's treat.
 import { html, raw } from '../core/html.js';
 import { getState } from '../core/store.js';
@@ -6,6 +6,7 @@ import { sound } from '../core/sound.js';
 import { say } from '../core/voice.js';
 import { AREAS, GOALS, targetsFor } from '../data/goals.js';
 import { TEMPLATES } from '../templates/index.js';
+import { bandOf } from '../core/age.js';
 
 /** A few games share a name; a short extra word tells them apart. */
 const EXTRA = {
@@ -34,29 +35,39 @@ export function gamesView() {
     title: 'All games',
     render() {
       const games = playableGames();
+      const band = bandOf(getState().child);
+      const card = g =>
+        html`<button
+          class="game-card ${g.band ? 'band-' + g.band : ''}"
+          style="--area:${AREAS.find(a => a.id === g.area).colour}"
+          data-act="game"
+          data-arg="${g.id}"
+        >
+          <span class="game-icon" aria-hidden="true">${raw(TEMPLATES[g.template].icon)}</span>
+          <b>${g.activity}</b>${EXTRA[g.id] ? html`<small>${EXTRA[g.id]}</small>` : ''}
+        </button>`;
+      // Each age group's own games are together, with their own look; the child's group comes first.
+      const groups = [
+        { id: '5-8', title: 'Explorer games · ages 5–8', list: games.filter(g => g.band === '5-8') },
+        { id: '8-12', title: 'Mission lab · ages 8–12', list: games.filter(g => g.band === '8-12') },
+        {
+          id: '3-5',
+          title: band === '3-5' ? 'Games' : 'Games for everyone',
+          list: AREAS.flatMap(area => games.filter(g => !g.band && g.area === area.id))
+        }
+      ].sort((a, b) => (b.id === band) - (a.id === band));
       return html`<section class="games scan-zone">
         <header class="games-top">
           <button class="soft-btn" data-act="home">🏠 Home</button>
           <h1 tabindex="-1">Choose a game</h1>
         </header>
-        <div class="games-grid">
-          ${AREAS.flatMap(area =>
-            games
-              .filter(g => g.area === area.id)
-              .map(
-                g =>
-                  html`<button
-                    class="game-card"
-                    style="--area:${area.colour}"
-                    data-act="game"
-                    data-arg="${g.id}"
-                  >
-                    <span class="game-icon" aria-hidden="true">${raw(TEMPLATES[g.template].icon)}</span>
-                    <b>${g.activity}</b>${EXTRA[g.id] ? html`<small>${EXTRA[g.id]}</small>` : ''}
-                  </button>`
-              )
-          )}
-        </div>
+        ${groups.map(
+          grp =>
+            html`<section class="games-group group-${grp.id}" aria-labelledby="games-${grp.id}">
+              <h2 id="games-${grp.id}">${grp.title}</h2>
+              <div class="games-grid">${grp.list.map(card)}</div>
+            </section>`
+        )}
       </section>`;
     },
     on: {

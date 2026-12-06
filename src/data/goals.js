@@ -2,6 +2,7 @@
 // default targets (words, letters, routines…) and plain-language guidance. Professionals can change the
 // targets for each child.
 import { bandOf } from '../core/age.js';
+import { BAND_GOALS } from './bandgoals.js';
 import { FIRST_SOUNDS, DECODABLE, LETTERS, ROUTINES, GROUPS, CLUES, PLACES, SOUND_WORDS } from './words.js';
 
 export const AREAS = [
@@ -620,6 +621,9 @@ GOALS.push(
     trials: 1
   })
 );
+
+// The Explorer games (5–8) and Mission lab games (8–12), each with its own look.
+GOALS.push(...BAND_GOALS);
 
 export const goalById = id => GOALS.find(goal => goal.id === id);
 export const STARTER_GOALS = ['know-things', 'sort-groups', 'ask-want', 'routines'];

@@ -75,5 +75,26 @@ export const SOURCES = {
     ['Sukhodolsky et al., 2013', 'https://pubmed.ncbi.nlm.nih.gov/24167175/'],
     ['A later review', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8487131']
   ],
-  'take-turns': [HUME]
+  'take-turns': [HUME],
+  'backpack-hunt': [['Melby-Lervåg & Hulme, 2013', 'https://doi.org/10.1037/a0028228'], CORTESE],
+  'build-plan': [NCAEP, HUME],
+  'worry-jars': [['Sukhodolsky et al., 2013', 'https://pubmed.ncbi.nlm.nih.gov/24167175/']],
+  'comic-chat': [HUME],
+  'market-stall': [HUME],
+  'coin-shop': [MATHS],
+  'treasure-map': [
+    ['Overview of teaching position words', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6198921']
+  ],
+  'sound-bridge': [NRP],
+  'signal-scan': [HUME, ['Melby-Lervåg & Hulme, 2013', 'https://doi.org/10.1037/a0028228']],
+  'day-planner': [NCAEP, HUME],
+  'thought-detective': [
+    ['Sukhodolsky et al., 2013', 'https://pubmed.ncbi.nlm.nih.gov/24167175/'],
+    ['A later review', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8487131']
+  ],
+  'group-chat': [HUME],
+  'lost-desk': [HUME],
+  'party-budget': [MATHS],
+  'word-files': [WORDS],
+  'word-lab': [NRP]
 };

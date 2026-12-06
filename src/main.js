@@ -9,6 +9,7 @@ import './styles/base.css';
 import './styles/entrance.css';
 import './styles/play.css';
 import './styles/activities.css';
+import './styles/looks.css';
 import './styles/grown.css';
 import { start, mount } from './core/app.js';
 import { getState } from './core/store.js';

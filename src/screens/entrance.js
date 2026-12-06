@@ -9,7 +9,7 @@ import { getState, update } from '../core/store.js';
 import { say, stop as stopVoice } from '../core/voice.js';
 import { sound } from '../core/sound.js';
 import { reducedMotion } from '../core/util.js';
-import { KIDS, kidSvg } from '../art/children.js';
+import { KIDS, kidSvg, courseFor } from '../art/children.js';
 import { goalById } from '../data/goals.js';
 import { TEMPLATES } from '../templates/index.js';
 import { BANDS, bandOf } from '../core/age.js';
@@ -26,14 +26,21 @@ const SKY = `<svg class="sky-art" viewBox="0 0 1200 800" preserveAspectRatio="xM
 
 /** The card a friend shows after hello: what is hard for them at school, and the games that help. */
 function offerCard(k) {
-  const goals = k.course.goals.map(goalById);
-  return html`<div class="offer-card">
+  const band = bandOf(getState().child);
+  const course = courseFor(k, getState().child);
+  const goals = course.goals.map(goalById);
+  return html`<div class="offer-card ${band !== '3-5' ? 'band-' + band : ''}" data-kid="${k.id}">
     <span class="offer-kid" aria-hidden="true">${raw(kidSvg(k))}</span>
     <div class="offer-text">
       <p class="offer-hello">${k.hello}</p>
       <p class="offer-problem"><span class="offer-at">At school:</span> “${k.problem}”</p>
       <p>
-        <b>${k.name}’s games:</b> ${k.course.title}
+        <b>${k.name}’s games:</b> ${course.title}${band !== '3-5'
+          ? html` <span class="offer-band"
+              >${band === '5-8' ? 'Explorer games' : 'Mission lab'} · ages
+              ${BANDS.find(b => b.id === band).name}</span
+            >`
+          : ''}
         <small class="offer-tip">Tap a game to play just that one.</small>
       </p>
       <ul class="offer-steps" aria-label="${k.name}’s games: tap one to play it now">
@@ -301,6 +308,10 @@ export function entranceView() {
           .querySelectorAll('.age-btn')
           .forEach(b => b.setAttribute('aria-pressed', String(b.dataset.arg === id)));
         const band = BANDS.find(b => b.id === id);
+        // An open friend's card now shows that friend's games for the new age group.
+        const card = el.closest('.circle-wrap')?.querySelector('.offer-card');
+        const k = card && KIDS.find(x => x.id === card.dataset.kid);
+        if (k) card.outerHTML = String(offerCard(k));
         say(`Games for ages ${band.name.replace('–', ' to ')}.`);
       },
       games() {

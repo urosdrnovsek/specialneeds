@@ -6,6 +6,31 @@ Opening the app now shows **the welcome circle**, a page about difference: _“W
 
 The friends throw a beach ball to each other. Tap a friend and the ball flies to them in an arc; they catch it, wave, say hello, tell **a problem they have at school** in their own words, and offer **four or five games that help with it** (then a treat). For example Lily: _“In class I keep looking around. I can't keep my mind on the work the teacher gives me”_ → Star hunt, Spot the difference, Teddy says, Remember the pattern, Memory pairs. Leo finds joining in at playtime hard, Sam can't calm down when the class is loud, Mia's friends don't always understand what Mia says, Ava's numbers get muddled, Noah doesn't know the teacher's words, Zara finds letters and sounds tricky, and Ben's body doesn't do what Ben plans (catching, balancing, zipping a coat). The games were chosen from what research supports for each need, with honest limits: see [docs/evidence.md](docs/evidence.md). The aids are part of who the friends are and are not linked to their problems. The friend comes along in the session. When everyone has been greeted, the circle dances and the ball goes all the way round. Or the child just presses **Play** for the planned session, or opens **All games** (top of the circle) to pick any game directly; a game played from there is saved as normal practice and ends with the child's treat. Every game works **without the voice**: the current instruction is always written in a bar above the game for a grown-up to read aloud, and what the app says after a try also appears as a caption (with the voice off it stays long enough to read, and “Say again” becomes “Show again”).
 
+**Round 12 (Dec 2026): separate games for 5–8 and 8–12.**
+
+Each older age group now has eight games of its own, with its own look. The 3–5 games stay as they were.
+
+- **5–8: Explorer.** Comic-book look with thick outlines, a sandy map colour and a red accent.
+  - _Explorer's backpack_: find three things shown only as shapes in a jungle, beach, camp or attic scene. Some are half hidden under a leaf, a rock or a cloth.
+  - _Build it_: build a raft, a tree house or a go-kart from a numbered picture plan. A part added too early does not fit, and the game says why.
+  - _Worry jars_: put each worry in the “I can do something” jar or the “Let it float” jar. Then make a plan, or blow the worry away in a balloon.
+  - _Comic chat_: fill Leo's speech bubbles. On-topic answers keep the chat going; off-topic or unkind ones show how the friend feels.
+  - _Market stall_: build a request from number, size and colour words. The stall keeper gives exactly what the words say.
+  - _Coin shop_: make an exact price up to 20 with 1, 2, 5 and 10 coins, then pay.
+  - _Treasure map_: follow a clue (left of, right of, above, below, between) and dig. Wrong squares show sand.
+  - _Sound bridge_: hear a word and fill the bridge with its sounds in order, including sh, ch, ck, ng and blends.
+- **8–12: Mission lab.** Dark panel look with a teal and amber accent, closer to apps older children use.
+  - _Signal scan_: tag every signal that fits a two- or three-part rule among near misses, then run a check and fix mistakes.
+  - _Day planner_: fit tasks with lengths and rules around fixed events. A poor early choice can leave no room, so the child moves things.
+  - _Thought detective_: sort clues for and against a worried thought, then choose a balanced thought that fits every clue.
+  - _Group chat_: pick replies in a class chat. Kind, on-topic replies are sent; others are held back by a “think first” check. The second turn asks the child to include someone.
+  - _Lost property desk_: fill in a report so it fits only your own thing. A vague report brings back the wrong one.
+  - _Party budget_: pick one thing of each kind and pay only when the total fits the budget.
+  - _Word files_: work out a new word from clues in a sentence, then pick the sentence that uses it correctly.
+  - _Word lab_: build a word from a prefix, root and suffix to fit a meaning. The machine shows what the built word really means.
+- **Where they appear.** Each friend's card offers three games for the chosen age group, their own game first. _Play_ plans the child's age-group games. _All games_ shows the child's age group first, then the other group, then the games for everyone.
+- Every new game works by tap or by drag, with the keyboard, with the voice off, and with no time limit. Each has Help, a demonstration and a _Why?_ panel for grown-ups. They are practice, not treatment; see [docs/evidence.md](docs/evidence.md#age-groups).
+
 **Round 11 (Dec 2026).**
 
 - **Pictures for every choice.** In _What could I say?_, every choice has a small funny comic of the two story friends doing it: a crash, a halo, a dust cloud. In the _Feelings thermometer_, every idea is a big picture card that shows the friend doing it: a balloon for breathing, squish for squeezing, POW for hitting.
@@ -17,7 +42,7 @@ The friends throw a beach ball to each other. Tap a friend and the ball flies to
   - _Count for Teddy_ for 5–8 is about counting on: Teddy already has a bag of 6 and wants 9. For 8–12 it is a missing-number sum (6 + ? = 13).
   - Older children have their own social stories: losing a board game, choosing what to play, a new pupil alone at lunch, and a team project.
   - They also have their own worries: losing in front of the class, not being picked for a team, a spelling test, an unkind group-chat message, and a homework mistake. Each comes with its own helping action and picture.
-  - This is a first step. The look is still the same picture world. Fully separate games and art for 8–12 are not built yet.
+  - Round 12 adds separate games with their own look for 5–8 and 8–12 (below).
 
 **Voice.** The app picks the calmest natural woman's voice the device offers, and speaks a little slower and lower than the default. Grown-ups can choose another voice in Child settings, or record their own.
 

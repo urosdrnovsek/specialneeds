@@ -5,6 +5,8 @@
 // course of games that help with it. Every figure stands (or sits) on the ground line y = 192 in a
 // 140 × 200 box.
 
+import { bandOf } from '../core/age.js';
+
 export const KIDS = [
   {
     id: 'leo',
@@ -191,6 +193,36 @@ const MOODS = {
   },
   surprised: { mouth: '', brows: 'M51 45Q57 40 63 44M77 44Q83 40 89 45', eyes: 4.4, open: true }
 };
+// Older children get their own games with their own look: each friend offers three, starting with
+// their own (Explorer games for 5–8, Mission lab games for 8–12).
+export const BAND_COURSES = {
+  '5-8': {
+    leo: ['comic-chat', 'market-stall', 'worry-jars'],
+    mia: ['market-stall', 'comic-chat', 'coin-shop'],
+    sam: ['worry-jars', 'comic-chat', 'build-plan'],
+    ava: ['coin-shop', 'treasure-map', 'build-plan'],
+    noah: ['treasure-map', 'sound-bridge', 'backpack-hunt'],
+    zara: ['sound-bridge', 'treasure-map', 'market-stall'],
+    ben: ['build-plan', 'backpack-hunt', 'coin-shop'],
+    lily: ['backpack-hunt', 'build-plan', 'treasure-map']
+  },
+  '8-12': {
+    leo: ['group-chat', 'lost-desk', 'thought-detective'],
+    mia: ['lost-desk', 'group-chat', 'party-budget'],
+    sam: ['thought-detective', 'group-chat', 'day-planner'],
+    ava: ['party-budget', 'day-planner', 'signal-scan'],
+    noah: ['word-files', 'word-lab', 'lost-desk'],
+    zara: ['word-lab', 'word-files', 'signal-scan'],
+    ben: ['day-planner', 'signal-scan', 'party-budget'],
+    lily: ['signal-scan', 'day-planner', 'word-lab']
+  }
+};
+/** A friend's course for this child's age group: their own games for older children. */
+export function courseFor(k, child) {
+  const list = BAND_COURSES[bandOf(child)]?.[k.id];
+  return list ? { title: k.course.title, goals: list } : k.course;
+}
+
 export const FEELINGS = Object.keys(MOODS);
 
 function face(k, mood = 'happy') {

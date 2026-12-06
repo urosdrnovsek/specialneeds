@@ -1,13 +1,26 @@
 // Builds today's session from the child's goals and chooses each trial's target.
 import { GOALS, goalById, targetsFor, STARTER_GOALS } from '../data/goals.js';
 import { rng } from '../core/util.js';
+import { bandOf } from '../core/age.js';
+import { BAND_GAMES } from '../data/bandgoals.js';
 
 const lastPractised = (state, goalId) =>
   state.trials.reduce((t, x) => (x.g === goalId && x.t > t ? x.t : t), 0);
 
 /** The goals for today: the active goals practised least recently first (a fair rotation). */
 export function planGoals(state) {
+  const band = bandOf(state.child);
   let active = state.goals.filter(e => e.on && goalById(e.id));
+  if (band !== '3-5') {
+    // Older children play the goals a grown-up chose (beyond the first starter goals, which are made
+    // for little ones) and their own age group's games (unless a grown-up switched one off).
+    const off = new Set(state.goals.filter(e => !e.on).map(e => e.id));
+    const own = BAND_GAMES[band]
+      .filter(id => !off.has(id))
+      .map(id => state.goals.find(e => e.id === id) || { id, on: true, targets: null, learned: [] });
+    const chosen = active.filter(e => !STARTER_GOALS.includes(e.id) && !own.some(o => o.id === e.id));
+    active = [...chosen, ...own];
+  }
   if (!active.length) active = STARTER_GOALS.map(id => ({ id, on: true, targets: null, learned: [] }));
   // Skip reading goals that have nothing to practise yet (no taught letters).
   active = active.filter(e => targetsFor(goalById(e.id), e, state.child).length > 0);

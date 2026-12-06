@@ -14,7 +14,7 @@ import { buildSession, trySession, courseSession } from '../engine/session.js';
 import { startingLevel, showHelp, HELP_STEPS } from '../engine/help.js';
 import { TEMPLATES } from '../templates/index.js';
 import { REWARDS } from '../rewards/index.js';
-import { KIDS, kidSvg } from '../art/children.js';
+import { KIDS, kidSvg, courseFor } from '../art/children.js';
 import { star, ICONS } from '../art/scenes.js';
 import { render, mount } from '../core/app.js';
 
@@ -27,6 +27,9 @@ function speak(text, word) {
   return say(text);
 }
 
+/** Games for older children bring their own look: Explorer (5–8) or Mission lab (8–12). */
+const lookOf = g => (g?.band ? ` look look-${g.band === '5-8' ? 'explorer' : 'lab'}` : '');
+
 export function playView({ tryGoal = null, kid = null, game = null } = {}) {
   const state = getState();
   // A friend from the circle brings their own activity; it counts as real practice.
@@ -34,7 +37,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
   const session = tryGoal
     ? trySession(tryGoal)
     : friend
-      ? courseSession(state, game ? [game] : friend.course.goals)
+      ? courseSession(state, game ? [game] : courseFor(friend, state.child).goals)
       : game
         ? courseSession(state, [game])
         : buildSession(state);
@@ -361,7 +364,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
 
   function betweenScreen() {
     const g = goal();
-    return html`<section class="play between scan-zone">
+    return html`<section class="play between scan-zone${lookOf(g)}">
       ${schedule()}
       <div class="between-card">
         <p>Next</p>
@@ -375,7 +378,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
   function taskScreen() {
     const g = goal(),
       t = tpl();
-    return html`<section class="play task scan-zone" data-template="${t.id}">
+    return html`<section class="play task scan-zone${lookOf(g)}" data-template="${t.id}">
       <header class="play-top">
         ${friend
           ? html`<span class="buddy ${st.done ? 'cheer' : ''}" aria-label="Playing with ${friend.name}"

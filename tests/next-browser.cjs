@@ -270,10 +270,10 @@ function state(child = {}, goals = null) {
     await page.click('.age-btn[data-arg="8-12"]');
     assert.equal((await saved(page)).child.band, '8-12');
     assert.equal(await page.locator('.offer-card').count(), 1);
-    // A friend's single game: one tap starts just that game.
-    await page.click('.offer-game[data-arg="lily/star-grid"]');
-    await page.waitForSelector('.play.task[data-template="grid"]');
-    assert.match(page.url(), /#\/with\/lily\/star-grid$/);
+    // A friend's single game (her own 8–12 game now): one tap starts just that game.
+    await page.click('.offer-game[data-arg="lily/signal-scan"]');
+    await page.waitForSelector('.play.task[data-template="scanner"]');
+    assert.match(page.url(), /#\/with\/lily\/signal-scan$/);
     assert.equal(
       await page.locator('.schedule .sched:not(.reward-step)').count(),
       1,
@@ -287,7 +287,7 @@ function state(child = {}, goals = null) {
     assert.match(await page.locator('.say-caption').innerText(), /A grown-up can read the words aloud/);
     await playThrough(page);
     const s = await saved(page);
-    assert.deepEqual([...new Set(s.trials.map(t => t.g))], ['star-grid']);
+    assert.deepEqual([...new Set(s.trials.map(t => t.g))], ['signal-scan']);
     assert.deepEqual(errors, []);
     await context.close();
   }
@@ -395,12 +395,251 @@ function state(child = {}, goals = null) {
     }
   }
 
+  async function dragTo(page, from, to) {
+    const a = await page.locator(from).first().boundingBox(),
+      b = await page.locator(to).first().boundingBox();
+    await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(a.x + a.width / 2 + 20, a.y + a.height / 2 + 20, { steps: 4 });
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 8 });
+    await page.mouse.up();
+  }
+  const caption = page => page.locator('.say-caption').innerText();
+
+  // 1h. Round 12: separate games with their own look for 5–8 (Explorer) and 8–12 (Mission lab). Play
+  // brings the age group's own games, each friend offers their own, and every one can be finished.
+  {
+    const OWN = {
+      '5-8': [
+        'backpack-hunt',
+        'build-plan',
+        'worry-jars',
+        'comic-chat',
+        'market-stall',
+        'coin-shop',
+        'treasure-map',
+        'sound-bridge'
+      ],
+      '8-12': [
+        'signal-scan',
+        'day-planner',
+        'thought-detective',
+        'group-chat',
+        'lost-desk',
+        'party-budget',
+        'word-files',
+        'word-lab'
+      ]
+    };
+    for (const band of ['5-8', '8-12']) {
+      const look = band === '5-8' ? 'look-explorer' : 'look-lab';
+      const { context, page, errors } = await open('#/', { seed: state({ activities: 8, band }) });
+      await page.click('[data-act="play"]');
+      await page.waitForSelector('.play');
+      // The planned games are the age group's own (the starter goals are for little ones).
+      const planned = await page.locator('.choose-games li, .sched').count();
+      assert(planned >= 8, band + ': eight games planned');
+      if (await page.locator('.choose-reward').count())
+        await tap(page.locator('[data-act="reward"]').first());
+      await page.waitForSelector('.play.task');
+      assert(await page.locator(`.play.task.look.${look}`).count(), band + ': the game has its own look');
+      await playThrough(page);
+      const s = await saved(page);
+      assert.deepEqual(
+        [...new Set(s.trials.map(t => t.g))].sort(),
+        [...OWN[band]].sort(),
+        band + ': own games'
+      );
+      assert(s.trials.every(t => t.ok));
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    // A friend offers their own games for the age group; changing the age updates an open card.
+    {
+      const { context, page, errors } = await open('#/', { seed: state({ band: '8-12' }) });
+      await page.click('.ring-kid[data-arg="leo"]');
+      await page.waitForSelector('.offer-card');
+      const names = async () =>
+        (await page.locator('.offer-game > span:not([aria-hidden])').allInnerTexts()).map(x => x.trim());
+      assert.deepEqual(await names(), ['Group chat', 'Lost property desk', 'Thought detective']);
+      assert.match(await page.locator('.offer-band').innerText(), /Mission lab/);
+      await page.click('.age-btn[data-arg="5-8"]');
+      assert.deepEqual(await names(), ['Comic chat', 'Market stall', 'Worry jars']);
+      await page.click('.age-btn[data-arg="3-5"]');
+      assert.equal(await page.locator('.offer-band').count(), 0);
+      assert((await names()).includes('What could I say?'));
+      await page.click('.age-btn[data-arg="8-12"]');
+      await page.click('[data-act="withKid"]');
+      await page.waitForSelector('.play.task.look-lab[data-template="chat"]');
+      // All games: the child's age group comes first, with its own look.
+      await page.goto('https://spot-match.test/#/games');
+      await page.waitForSelector('.games-group');
+      assert.equal(
+        await page.locator('.games-group').first().getAttribute('class'),
+        'games-group group-8-12'
+      );
+      assert.equal(await page.locator('.group-8-12 .game-card').count(), 8);
+      assert.equal(await page.locator('.group-5-8 .game-card').count(), 8);
+      await axeCheck(page, 'all games with age groups');
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    // Each game: a wrong try has a visible consequence, and drag works as well as tap.
+    const game = async (id, band) => {
+      const r = await open('#/try/' + id, { seed: state({ band }) });
+      await r.page.waitForSelector('.play.task .stage');
+      return r;
+    };
+    {
+      // Market stall: asking with gaps empty makes Teddy ask back; a dragged tile fills its gap.
+      const { context, page, errors } = await game('market-stall', '5-8');
+      await page.click('[data-act="ask"]');
+      assert.match(await caption(page), /Teddy asks/);
+      const tile = (await page.locator('.stall-tile').first().getAttribute('data-arg')).split(':')[0];
+      await dragTo(page, '.stall-tile', `[data-drop="slot-${tile}"]`);
+      assert.equal(await page.locator('.stall-slot.full').count(), 1);
+      await axeCheck(page, 'market stall');
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      // Coin shop: paying too little is refused; coins go in by drag and back out with a tap.
+      const { context, page, errors } = await game('coin-shop', '5-8');
+      await page.click('[data-act="pay"]');
+      assert.match(await caption(page), /not enough/);
+      await dragTo(page, '[data-act="coin"][data-arg="10"]', '.coins-tray');
+      assert.equal(await page.locator('.coins-in .coin-btn').count(), 1);
+      await page.click('.coins-in .coin-btn');
+      assert.equal(await page.locator('.coins-in .coin-btn').count(), 0);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      // Build it: a part too early does not fit and says why; the right part dragged onto the build.
+      const { context, page, errors } = await game('build-plan', '5-8');
+      const first = await page.locator('.raft-plan li').first().locator('img').getAttribute('alt');
+      const wrong = page.locator(`.raft-part:not([aria-label="${first}"])`).first();
+      await wrong.click();
+      assert.equal(await page.locator('.raft-plan li.done').count(), 0, 'nothing was added');
+      await dragTo(page, `.raft-part[aria-label="${first}"]`, '.raft-build');
+      assert.equal(await page.locator('.raft-plan li.done').count(), 1);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      // Treasure map: the explorer is dragged to a square and digs; a wrong square leaves a hole.
+      const { context, page, errors } = await game('treasure-map', '5-8');
+      const target = await page.evaluate(() => {
+        document.querySelector('[data-act="help"]').click();
+        return document.querySelector('.stage .help-glow')?.dataset.arg;
+      });
+      await page.waitForTimeout(100);
+      const other = await page
+        .locator(`.map-cell[data-act="dig"]:not([data-arg="${target}"]):not(:has(.map-me))`)
+        .first()
+        .getAttribute('data-arg');
+      await dragTo(page, '.map-me', `[data-drop="${other}"]`);
+      assert.equal(await page.locator('.map-cell.dug').count(), 1);
+      assert.match(await caption(page), /Just sand/);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      // Afternoon planner: pick a card then a time (or drag); a clash says what it bumps into.
+      const { context, page, errors } = await game('day-planner', '8-12');
+      await page.locator('.plan-card').first().click();
+      assert.equal(await page.locator('.plan-card.sel').count(), 1);
+      // Every free time that does not fit gives a reason; one that fits places the card.
+      let placed = false;
+      for (const slot of await page.locator('.plan-slot').all()) {
+        await slot.click();
+        if (await page.locator('.plan-block.mine').count()) {
+          placed = true;
+          break;
+        }
+        assert.match(await caption(page), /has to be|bump into|past 7:00/);
+        (await page.locator('.plan-card.sel').count()) || (await page.locator('.plan-card').first().click());
+      }
+      assert(placed, 'a card was planned');
+      await page.click('.plan-block.mine');
+      assert.equal(await page.locator('.plan-block.mine').count(), 0, 'a planned card goes back with a tap');
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      // Group chat: a mean reply is held back with a "think first" check; a kind one is sent.
+      const { context, page, errors } = await game('group-chat', '8-12');
+      for (const reply of await page.locator('.chat-reply').all()) {
+        await reply.click();
+        await page.click('[data-act="send"]');
+        if (await page.locator('.msg.me').count()) break;
+        assert.equal(await page.locator('.msg-check').count(), 1);
+      }
+      assert.equal(await page.locator('.msg.me').count(), 1, 'one kind message was sent');
+      await axeCheck(page, 'group chat');
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      // Lost property: a report with one detail fits several things, so the wrong one comes back.
+      const { context, page, errors } = await game('lost-desk', '8-12');
+      await page.click('.lost-chip.k-type');
+      await page.click('[data-act="ring"]');
+      assert.match(await page.locator('.lost-note').innerText(), /desk/);
+      assert.equal((await page.locator('.lost-item.out').count()) <= 1, true);
+      await dragTo(page, '.lost-chip.k-colour', '[data-drop="gap-colour"]');
+      assert.equal(await page.locator('.form-gap.full').count(), 2);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      // Thought detective: the clue is dragged into a column; a wrong column explains.
+      const { context, page, errors } = await game('thought-detective', '8-12');
+      await page.click('[data-act="help"]');
+      const right = await page.locator('.stage .help-glow').getAttribute('data-arg');
+      const wrongSide = right === 'yes' ? 'no' : 'yes';
+      await page.click(`[data-act="side"][data-arg="${wrongSide}"]`);
+      assert.match(await caption(page), /Look again/);
+      await dragTo(page, '.case-clue.now', `.case-col.${right}`);
+      assert.equal(await page.locator('.case-clue.placed').count(), 1);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      // Word lab: the machine shows what a built word really means.
+      const { context, page, errors } = await game('word-lab', '8-12');
+      await page.locator('.lab-tile.k-r').first().click();
+      await page.click('[data-act="run"]');
+      assert.equal(await page.locator('.lab-out b').count(), 1, 'the machine shows the built word');
+      await axeCheck(page, 'word lab');
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      // Backpack and sound bridge: a thing not on the list stays; a wrong stone splashes back.
+      const { context, page, errors } = await game('sound-bridge', '5-8');
+      await page.click('[data-act="help"]');
+      const good = await page.locator('.stage .help-glow').getAttribute('data-arg');
+      await page.locator(`.bridge-stone:not([data-arg="${good}"])`).first().click();
+      assert.equal(await page.locator('.bridge-plank.full').count(), 0);
+      await dragTo(page, `.bridge-stone[data-arg="${good}"]`, '[data-drop="gap-0"]');
+      assert.equal(await page.locator('.bridge-plank.full').count(), 1);
+      await axeCheck(page, 'sound bridge');
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+  }
+
   // 1d. All games: the child opens the games page from the circle and plays any game straight away.
   {
     const { context, page, errors } = await open('#/', { seed: state({ rewards: ['bubbles', 'music'] }) });
     await page.click('[data-act="games"]');
     await page.waitForSelector('.games');
-    assert.equal(await page.locator('.game-card').count(), 37);
+    assert.equal(
+      await page.locator('.game-card').count(),
+      53,
+      '37 shared games and 8 for each older age group'
+    );
     await axeCheck(page, 'games');
     const body = await page.locator('body').innerText();
     for (const name of RETIRED) assert(!body.includes(name), name);
@@ -972,16 +1211,6 @@ function state(child = {}, goals = null) {
   }
 
   // 3e. Each of those games: real consequences, and drag as well as tap.
-  async function dragTo(page, from, to) {
-    const a = await page.locator(from).first().boundingBox(),
-      b = await page.locator(to).first().boundingBox();
-    await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(a.x + a.width / 2 + 20, a.y + a.height / 2 + 20, { steps: 4 });
-    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 8 });
-    await page.mouse.up();
-  }
-  const caption = page => page.locator('.say-caption').innerText();
   {
     // Star hunt: finishing too soon lights the row to check; a look-alike is named; drag into the jar.
     const { context, page, errors } = await open('#/try/star-hunt', { seed: state() });
