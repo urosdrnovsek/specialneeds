@@ -117,7 +117,7 @@ export default {
                 aria-label="The birds have ${t.birds}. Tap to give them one left over."
                 ${t.eaten ? 'disabled' : ''}
               >
-                <span aria-hidden="true">🐦🐦</span><b>Birds: ${t.birds}</b>
+                ${raw(tile('🐦', 'sm'))}<b>Birds: ${t.birds}</b>
               </button>
               <span class="share-row">
                 ${Array.from(

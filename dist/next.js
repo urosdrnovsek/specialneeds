@@ -1844,7 +1844,7 @@
                 aria-label="The birds have ${e.birds}. Tap to give them one left over."
                 ${e.eaten?"disabled":""}
               >
-                <span aria-hidden="true">🐦🐦</span><b>Birds: ${e.birds}</b>
+                ${u(C("🐦","sm"))}<b>Birds: ${e.birds}</b>
               </button>
               <span class="share-row">
                 ${Array.from({length:e.birds},()=>n`<button class="share-on" data-act="unbird" aria-label="Take one back from the birds">
