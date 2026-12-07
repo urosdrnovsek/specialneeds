@@ -1435,7 +1435,11 @@ function state(child = {}, goals = null) {
     await page.click('[data-act="withKid"]');
     await page.waitForSelector('.play.task[data-template="sounds"]');
     assert.equal(await page.locator('.choose-reward').count(), 0);
-    assert.equal(await page.locator('.schedule .sched').count(), 5, 'four games, then the treat');
+    assert.equal(
+      await page.locator('.schedule .sched').count(),
+      7,
+      'six games (four of hers and two new ones), then the treat'
+    );
     assert.deepEqual(errors, []);
     await context.close();
   }
