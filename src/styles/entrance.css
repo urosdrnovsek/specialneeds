@@ -698,19 +698,7 @@
   width: 100%;
 }
 
-/* Who the games are for: 3–5, 5–8 or 8–12. Older groups get harder versions and their own stories. */
-.age-pick {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 6px;
-  padding: 4px 6px 4px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
-  font-weight: 800;
-  font-size: 0.9rem;
-  color: #3f4b52;
-}
+/* Who the games are for: 3–5, 5–8 or 8–12 (in each friend's card). Older groups get their own games. */
 .age-btn {
   min-width: 52px;
   min-height: 36px;
@@ -733,9 +721,6 @@
   outline-offset: 2px;
 }
 @media (max-width: 520px) {
-  .age-pick-label {
-    font-size: 0.8rem;
-  }
   .age-btn {
     min-width: 44px;
     min-height: 32px;

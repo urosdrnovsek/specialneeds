@@ -8,9 +8,11 @@ The friends throw a beach ball to each other. Tap a friend and the ball flies to
 
 **Round 13 (Dec 2026).**
 
+- **Circle of friends.** The page title is now _Circle of friends_ instead of a hello.
+
 - **Voice off by default.** The app starts silent, and a grown-up reads the written instruction. Older saves where nobody chose the voice themselves also start with it off. The voice switch on the circle, in every game and in Grown-ups still turns it on.
 - **A better voice when it is on.** Browsers load their list of voices late. Before, the first words could come out in the device's default voice, which is often a man's. Now speech waits briefly for the list and then picks a natural woman's voice. It speaks at the voice's own pitch, only a little slower than normal (it used to be lower and slower, which sounded strange).
-- **Choose the age in every friend's card.** Tapping a friend opens their card with an _Ages 3–5 · 5–8 · 8–12_ row at the top. Changing it updates their games straight away. The age row on the circle stays, and the two always agree.
+- **Choose the age in every friend's card.** Tapping a friend opens their card with an _Ages 3–5 · 5–8 · 8–12_ row at the top. Changing it updates their games straight away. The age is chosen only there (the row above the circle was removed), or in Grown-ups → Child.
 - **Friends grow up with the age group.** For 3–5 the friends are smaller, with big round heads. For 5–8 they are a bit taller. For 8–12 they have longer legs and smaller heads. Walkers, canes, tablets and spinners still meet their hands, and feet stay on the ground.
 - **No more cut-off text.** On laptop screens (for example 1366×768 and 1280×720), a friend's card could wrap into a second column that ran off the right edge. The card now wraps only downwards and fits beside the circle. Hover bubbles for friends at the sides of the circle now open inwards. A browser test now checks every friend, in every age group, at six screen sizes from phone to large desktop. It fails if any text runs past the screen edge or out of its box, or if any button in the card can't be reached.
 
@@ -45,7 +47,7 @@ Each older age group now has eight games of its own, with its own look. The 3–
 - **Voice on/off.** A switch on the circle and in every game turns the voice off, so a teacher or parent can read the written instruction to the child. It turns back on the same way.
 - **Pick one game.** In a friend's card, each game is a button that starts just that game. _Play all_ still plays the whole course.
 - **What we practise.** When you hover over a friend or move focus to them, they jump and wave, and a bubble says what their games practise (for example _“Practise noticing big feelings and calming down”_). Touch screens show the friend's card on tap instead.
-- **Age groups 3–5, 5–8 and 8–12.** Choose on the circle (_Games for ages_) or in Grown-ups → Child. Without a choice, the group follows the child's age.
+- **Age groups 3–5, 5–8 and 8–12.** Choose in a friend's card (_Ages_) or in Grown-ups → Child. Without a choice, the group follows the child's age.
   - Older children get harder versions of the same games: more pictures to choose from, a bigger star-hunt board, more steps in _Teddy says_, more stars and differences, longer catch chains, longer bead patterns, more pairs, and more things to pack.
   - _Count for Teddy_ for 5–8 is about counting on: Teddy already has a bag of 6 and wants 9. For 8–12 it is a missing-number sum (6 + ? = 13).
   - Older children have their own social stories: losing a board game, choosing what to play, a new pupil alone at lunch, and a team project.

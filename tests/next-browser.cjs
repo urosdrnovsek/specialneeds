@@ -153,7 +153,7 @@ function state(child = {}, goals = null) {
   {
     const { context, page, errors } = await open('#/', { seed: state() });
     assert.equal(await page.locator('.ring-kid').count(), 8);
-    assert.match(await page.locator('h1').innerText(), /Hi, Maja!/);
+    assert.equal(await page.locator('h1').innerText(), 'Circle of friends');
     const kids = page.locator('.ring-kid');
     for (let i = 0; i < 8; i++) await kids.nth(i).click();
     assert.match(await page.locator('.kid-bubble').innerText(), /Everyone is here/);
@@ -671,14 +671,16 @@ function state(child = {}, goals = null) {
     // The card stays open, shows Lily's own 8–12 games, and both age rows agree.
     assert.equal(await page.locator('.offer-card[data-kid="lily"]').count(), 1);
     assert.equal(await page.locator('.offer-game[data-arg="lily/signal-scan"]').count(), 1);
-    assert.equal(await page.locator('.age-pick .age-btn[aria-pressed="true"]').innerText(), '8–12');
+    // The ages are chosen only in a friend's card: there is no age row above the circle.
+    assert.equal(await page.locator('.age-pick').count(), 0);
+    assert.equal(await page.locator('.age-btn').count(), 3);
     // Every friend in the circle and in the card is drawn older.
     assert.equal(await page.locator('.ring-kid .kid-art.kid-age-8-12').count(), 8);
     assert.equal(await page.locator('.offer-kid .kid-art.kid-age-8-12').count(), 1);
     const tall = await height('.ring-kid[data-arg="lily"] .kid-art');
     assert(tall > small * 1.2, `older friends are taller (${small} → ${tall})`);
-    // Younger again from the circle: the open card follows.
-    await page.click('.age-pick .age-btn[data-arg="5-8"]');
+    // Younger again: the card and the circle follow.
+    await page.click('.offer-age .age-btn[data-arg="5-8"]');
     assert.equal(
       await page.locator('.offer-card .offer-age .age-btn[aria-pressed="true"]').innerText(),
       '5–8'
@@ -688,7 +690,7 @@ function state(child = {}, goals = null) {
     assert(small < mid && mid < tall, 'each age group a little taller');
     // Hands still meet the walker and the cane, and feet stay on the ground, at every age.
     for (const band of ['3-5', '5-8', '8-12']) {
-      await page.click(`.age-pick .age-btn[data-arg="${band}"]`);
+      await page.click(`.offer-age .age-btn[data-arg="${band}"]`);
       const art = await page.evaluate(() => {
         const at = (el, len) => {
           const p = el.getPointAtLength(len).matrixTransform(el.getScreenCTM());
@@ -768,7 +770,9 @@ function state(child = {}, goals = null) {
     ]) {
       const { context, page, errors } = await open('#/', { seed: state(), viewport });
       for (const band of ['3-5', '5-8', '8-12']) {
-        await page.click(`.age-pick .age-btn[data-arg="${band}"]`);
+        // Open a friend's card to choose the age there.
+        await page.click('.ring-kid[data-arg="noah"]');
+        await page.click(`.offer-age .age-btn[data-arg="${band}"]`);
         for (const k of ['leo', 'mia', 'sam', 'ava', 'noah', 'zara', 'ben', 'lily']) {
           await page.hover(`.ring-kid[data-arg="${k}"]`);
           await page.waitForTimeout(250);

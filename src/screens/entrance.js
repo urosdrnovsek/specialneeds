@@ -24,7 +24,7 @@ const SKY = `<svg class="sky-art" viewBox="0 0 1200 800" preserveAspectRatio="xM
   ${[90, 260, 980, 1120, 420, 760].map((x, i) => `<g class="flowerlet" transform="translate(${x} ${700 + (i % 3) * 26})"><path d="M0 0V-26" stroke="#5f9e5f" stroke-width="4"/><circle cy="-30" r="9" fill="${['#ef8fb0', '#ffd76a', '#b98ad9'][i % 3]}"/><circle cy="-30" r="3.5" fill="#fff6c9"/></g>`).join('')}
 </svg>`;
 
-/** The age buttons, on the circle and in every friend's card (they always agree). */
+/** The age buttons at the top of every friend's card. */
 const ageButtons = band =>
   BANDS.map(
     b =>
@@ -176,7 +176,6 @@ export function entranceView() {
     title: 'Welcome',
     render() {
       const { child } = getState();
-      const hi = child.name ? `Hi, ${child.name}!` : 'Hello, friend!';
       return html`<section class="entrance">
         ${raw(SKY)}
         <header class="entrance-top">
@@ -200,12 +199,8 @@ export function entranceView() {
           </button>
         </header>
         <div class="circle-wrap scan-zone">
-          <h1 class="hello" tabindex="-1">${hi}</h1>
+          <h1 class="hello" tabindex="-1">Circle of friends</h1>
           <p class="motto">We are all different — and we all play together.</p>
-          <div class="age-pick" role="group" aria-label="Games for ages">
-            <span class="age-pick-label">Games for ages</span>
-            ${ageButtons(bandOf(child))}
-          </div>
           <div class="ring" role="group" aria-label="Friends in the circle">
             <svg class="ring-path" viewBox="0 0 100 100" aria-hidden="true">
               <circle
@@ -320,8 +315,7 @@ export function entranceView() {
       ageBand(id, el) {
         update(s => (s.child.band = id));
         sound.right();
-        // Only the age buttons, the friends' pictures and an open card change (no full re-render), so
-        // an open friend's card stays open.
+        // Only the friends' pictures and the open card change (no full re-render), so the card stays open.
         const wrap = el.closest('.circle-wrap');
         // The friends grow up or get younger with the age group.
         wrap?.querySelectorAll('.ring-kid').forEach(b => {
