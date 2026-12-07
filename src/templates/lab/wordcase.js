@@ -3,7 +3,8 @@
 // out the meaning from the clues and files it (tap a meaning card, or drag it into the file). Step 2:
 // they choose the new sentence that uses the word correctly. Working out word meanings from context
 // and using new words: vocabulary and reading comprehension.
-import { html } from '../../core/html.js';
+import { html, raw } from '../../core/html.js';
+import { tile } from '../../art/tokens.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
 
@@ -16,7 +17,10 @@ export const FILES = {
       'The narrow gap was only just big enough for the cat.',
       'The narrow elephant ate a whole field of grass.',
       'We narrow our breakfast every morning.'
-    ]
+    ],
+    scene: ['bridge', '🚶', '🚶'],
+    meanPic: ['🤏', '📏', '🪵'],
+    usePic: ['🐱', 'elephant', 'cereal']
   },
   exhausted: {
     text: 'After the long hike up the mountain, Sam was exhausted and fell asleep in the car.',
@@ -26,7 +30,10 @@ export const FILES = {
       'I was exhausted after running the race.',
       'The exhausted window was made of glass.',
       'She exhausted a sandwich for lunch.'
-    ]
+    ],
+    scene: ['⛰️', '🥾', '🚗'],
+    meanPic: ['😴', '😋', '🤩'],
+    usePic: ['🏃', 'window', 'sandwich']
   },
   fragile: {
     text: 'Carry the box carefully: the glasses inside are fragile.',
@@ -36,7 +43,10 @@ export const FILES = {
       'Eggs are fragile, so don’t drop them.',
       'My fragile dog barked at the postman.',
       'He fragiled the ball over the fence.'
-    ]
+    ],
+    scene: ['box', 'drinking-glass'],
+    meanPic: ['💥', '🏋️', '✨'],
+    usePic: ['egg', '🐕', '⚽']
   },
   ancient: {
     text: 'The museum showed ancient coins that were over two thousand years old.',
@@ -46,7 +56,10 @@ export const FILES = {
       'We visited an ancient castle built long ago.',
       'I ate an ancient banana I bought today.',
       'Please ancient the door.'
-    ]
+    ],
+    scene: ['🏛️', 'coin'],
+    meanPic: ['🏺', '✨', '🐜'],
+    usePic: ['castle', 'banana', 'door']
   },
   reluctant: {
     text: 'Mia was reluctant to jump into the cold pool, so she stood on the edge for ages.',
@@ -56,7 +69,10 @@ export const FILES = {
       'He was reluctant to leave the party because he was having fun.',
       'The reluctant sun was yellow.',
       'She reluctant her homework quickly.'
-    ]
+    ],
+    scene: ['🏊', '🥶'],
+    meanPic: ['🙅', '🏆', '🏃'],
+    usePic: ['🎉', '☀️', 'book']
   },
   soggy: {
     text: 'My sandwich fell in a puddle and turned soggy.',
@@ -66,7 +82,10 @@ export const FILES = {
       'The cereal went soggy in the milk.',
       'The soggy desert had no water at all.',
       'We soggy the car on Saturdays.'
-    ]
+    ],
+    scene: ['sandwich', '💧'],
+    meanPic: ['🧽', '🥨', '🌶️'],
+    usePic: ['cereal', '🏜️', '🚗']
   },
   furious: {
     text: 'When his brother broke his model, Ben was furious and stamped his feet.',
@@ -76,13 +95,19 @@ export const FILES = {
       'The coach was furious when the team cheated.',
       'The furious kitten slept quietly all day.',
       'I furious my bike to school.'
-    ]
+    ],
+    scene: ['🛩️', '👣'],
+    meanPic: ['😠', '😌', '😴'],
+    usePic: ['⚽', '🐱', '🚲']
   },
   vanish: {
     text: 'The magician waved his cloak and made the rabbit vanish. Nobody could see it any more.',
     clue: 'nobody could see it any more',
     mean: ['disappear', 'jump high', 'grow bigger'],
-    use: ['The sun vanished behind the clouds.', 'I vanish my teeth every night.', 'The vanish was blue.']
+    use: ['The sun vanished behind the clouds.', 'I vanish my teeth every night.', 'The vanish was blue.'],
+    scene: ['🎩', '🐇', '✨'],
+    meanPic: ['💨', '🦘', '🎈'],
+    usePic: ['cloud', '🪥', '🔵']
   }
 };
 
@@ -99,10 +124,11 @@ export default {
     return {
       target,
       ...f,
-      mean: r.shuffle(f.mean.map((text, i) => ({ text, ok: i === 0, i }))),
-      use: r.shuffle(f.use.map((text, i) => ({ text, ok: i === 0, i }))),
+      mean: r.shuffle(f.mean.map((text, i) => ({ text, ok: i === 0, i, pic: f.meanPic[i] }))),
+      use: r.shuffle(f.use.map((text, i) => ({ text, ok: i === 0, i, pic: f.usePic[i] }))),
       step: 0,
-      filed: null
+      filed: null,
+      filedPic: null
     };
   },
   say: t =>
@@ -123,9 +149,11 @@ export default {
     return html`<div class="wordcase step-${t.step}">
       <div class="file-card">
         <span class="lab-chip">File: ${t.target}</span>
+        <div class="file-scene" aria-hidden="true">${raw(t.scene.map(p => tile(p, 'lg')).join(''))}</div>
         <p class="file-text">${sentence}</p>
         <div class="file-slot ${t.filed ? 'full' : ''}" data-drop="meaning">
-          <b>Meaning:</b> ${t.filed || html`<i>drop the meaning here</i>`}
+          <b>Meaning:</b> ${t.filed ? raw(tile(t.filedPic, 'sm')) : ''}${t.filed ||
+          html`<i>drop the meaning here</i>`}
         </div>
         ${t.step >= 1 && t.filed ? html`<p class="file-clue">Clue: “${t.clue}”</p>` : ''}
       </div>
@@ -139,7 +167,7 @@ export default {
                   data-arg="${x.i}"
                   data-drag="m${x.i}"
                 >
-                  ${x.text}
+                  ${raw(tile(x.pic))}<span>${x.text}</span>
                 </button>`
             )}
           </div>`
@@ -155,7 +183,7 @@ export default {
                   data-arg="${x.i}"
                   ${st.done ? 'disabled' : ''}
                 >
-                  ${x.text}
+                  ${raw(tile(x.pic))}<span>${x.text}</span>
                 </button>`
             )}
           </div>`}
@@ -172,6 +200,7 @@ export default {
         return 'wrong';
       }
       t.filed = x.text;
+      t.filedPic = x.pic;
       t.step = 1;
       st.sayNow = `Filed: ${t.target} means ${x.text}.`;
       return 'step';

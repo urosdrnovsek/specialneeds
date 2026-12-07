@@ -4,7 +4,8 @@
 // or drag the card there). A card that does not fit says why, and a placed card goes back with a tap,
 // because a poor early choice can leave no room for a later task. When every task fits, the afternoon
 // plays through. Planning time, estimating length and checking rules: executive function.
-import { html } from '../../core/html.js';
+import { tile, picOf } from '../../art/tokens.js';
+import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
 
@@ -149,7 +150,7 @@ export default {
             class="plan-block fixed"
             style="grid-row:${i + 1} / span ${fixed.len}"
             aria-label="${label(t, fixed)}"
-            >${fixed.name}</span
+            >${raw(tile(picOf(fixed.name), 'sm'))}${fixed.name}</span
           >`
         );
       else if (placed)
@@ -162,7 +163,7 @@ export default {
             ${st.done ? 'disabled' : ''}
             aria-label="${label(t, placed)}: tap to move it"
           >
-            ${placed.name}
+            ${raw(tile(picOf(placed.name), 'sm'))}${placed.name}
           </button>`
         );
       else if (!covered)
@@ -195,7 +196,7 @@ export default {
                 data-drag="${x.id}"
                 aria-pressed="${t.sel === x.id ? 'true' : 'false'}"
               >
-                <b>${x.name}</b><span>${x.len * 30} min · ${x.rule}</span>
+                ${raw(tile(picOf(x.name)))}<b>${x.name}</b><span>${x.len * 30} min · ${x.rule}</span>
               </button>`
           )}
         ${st.done ? html`<p class="plan-done">✔ Every task fits.</p>` : ''}

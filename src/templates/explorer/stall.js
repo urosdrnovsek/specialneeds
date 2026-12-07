@@ -6,6 +6,7 @@ import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
 import { teddy } from '../../art/scenes.js';
+import { countTile, sizeTile, colourTile } from '../../art/tokens.js';
 
 const O = '#2b2118';
 export const GOODS = {
@@ -23,6 +24,9 @@ const PAINT = {
 };
 const NUM = ['', 'one', 'two', 'three'];
 const KINDS = ['n', 'size', 'colour'];
+/** The picture that goes with a word tile: dots for a number, a big or small ball, a colour blob. */
+const wordPic = (k, v, cls = '') =>
+  k === 'n' ? countTile(+v, cls) : k === 'size' ? sizeTile(v, cls) : colourTile(PAINT[v], cls);
 
 export const icon = `<svg viewBox="0 0 64 64" aria-hidden="true" class="act-icon"><path d="M4 18L12 6H52L60 18Z" fill="#e2675b" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><path d="M4 18Q12 26 20 18Q28 26 36 18Q44 26 52 18Q56 24 60 18" fill="#fff" stroke="${O}" stroke-width="2.5"/><rect x="8" y="40" width="48" height="18" fill="#c8935a" stroke="${O}" stroke-width="3"/><circle cx="22" cy="33" r="7" fill="#e0483b" stroke="${O}" stroke-width="2.5"/><circle cx="40" cy="35" r="5" fill="#79b84a" stroke="${O}" stroke-width="2.5"/></svg>`;
 
@@ -117,7 +121,7 @@ export default {
             data-drop="slot-${k}"
             aria-label="${k === 'n' ? NUM[t.put[k]] : t.put[k]}: tap to take it out"
           >
-            ${k === 'n' ? NUM[t.put[k]] : t.put[k]}
+            ${raw(wordPic(k, t.put[k], 'sm'))}${k === 'n' ? NUM[t.put[k]] : t.put[k]}
           </button>`
         : html`<span class="stall-slot" data-drop="slot-${k}" aria-label="An empty gap">?</span>`;
     return html`<div class="stall">
@@ -146,7 +150,7 @@ export default {
                 data-arg="${x.kind}:${x.v}"
                 data-drag="${x.kind}:${x.v}"
               >
-                ${x.w}
+                ${raw(wordPic(x.kind, x.v))}<span>${x.w}</span>
               </button>`
           )}
       </div>

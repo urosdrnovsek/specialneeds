@@ -12,6 +12,7 @@ import { rng } from '../core/util.js';
 import { KIDS, kidSvg } from '../art/children.js';
 import { ICONS } from '../art/scenes.js';
 import { copePic } from '../art/choices.js';
+import { tile } from '../art/tokens.js';
 
 export const LEVELS = [
   [1, 'Calm', '#7cc4a4'],
@@ -147,6 +148,8 @@ const PLAN = [
 ];
 
 const name = l => LEVELS[l - 1][1].toLowerCase();
+/** A face for each level, from calm to too big to think. */
+const FACES = { 1: '😌', 2: '😕', 3: '😟', 4: '😣', 5: '😫' };
 
 export default {
   id: 'thermo',
@@ -198,7 +201,7 @@ export default {
                 aria-pressed="${shown === n ? 'true' : 'false'}"
                 ${t.level ? 'disabled' : ''}
               >
-                <b>${n}</b><span>${words}</span>
+                <b>${n}</b>${raw(tile(FACES[n], 'sm'))}<span>${words}</span>
               </button>`
           )}
         ${t.level ? '' : html`<span class="thermo-marker" data-drag="marker" aria-hidden="true">👉</span>`}
@@ -393,7 +396,7 @@ function doView(t) {
           data-drop="calm"
           aria-label="${kind === 'pick' ? 'Play' : words}"
         >
-          ${kind === 'pick' ? 'Play' : words}
+          ${raw(tile(sign, 'sm'))}${kind === 'pick' ? 'Play' : words}
         </button>`}
     ${need > 1 ? dots : ''}
   </div>`;

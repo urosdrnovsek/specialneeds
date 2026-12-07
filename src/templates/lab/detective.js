@@ -3,7 +3,8 @@
 // tap a column for the clue on the desk, or drag the clue there.) Then they choose a balanced thought that fits all the clues. The meter
 // shows how strong the hot thought feels, and it drops as the evidence comes in. Checking the evidence
 // for a thought is a core skill in CBT for children's anxiety, adapted for autistic children.
-import { html } from '../../core/html.js';
+import { html, raw } from '../../core/html.js';
+import { tile, picOf } from '../../art/tokens.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
 
@@ -115,16 +116,18 @@ export default {
     const col = side =>
       html`<div class="case-col ${side} ${st.wrongId === side ? 'nope' : ''}" data-drop="${side}">
         <button class="case-col-btn" data-act="side" data-arg="${side}" ${allSorted ? 'disabled' : ''}>
-          ${side === 'yes' ? 'Supports the thought' : 'Doesn’t support it'}
+          ${raw(tile(side === 'yes' ? '👍' : '👎'))}${side === 'yes'
+            ? 'Supports the thought'
+            : 'Doesn’t support it'}
         </button>
         ${t.clues
           .filter(x => t.sorted[x.i] === side)
-          .map(x => html`<span class="case-clue placed">${x.text}</span>`)}
+          .map(x => html`<span class="case-clue placed">${raw(tile(picOf(x.text), 'sm'))}${x.text}</span>`)}
       </div>`;
     return html`<div class="detective ${allSorted ? 'sorted' : ''}">
       <div class="case-file">
-        <p class="case-what"><span class="lab-chip">Case</span> ${t.what}</p>
-        <p class="case-hot">Hot thought: <b>“${t.hot}”</b></p>
+        <p class="case-what"><span class="lab-chip">Case</span> ${raw(tile(picOf(t.what)))}${t.what}</p>
+        <p class="case-hot">${raw(tile(picOf(t.hot)))}Hot thought: <b>“${t.hot}”</b></p>
         <div class="case-meter" role="img" aria-label="How strong the hot thought feels: ${strength} percent">
           <span style="width:${strength}%"></span><i>${strength}%</i>
         </div>
@@ -142,7 +145,7 @@ export default {
                   data-arg="${x.i}"
                   ${st.done ? 'disabled' : ''}
                 >
-                  ${x.text}
+                  ${raw(tile(picOf(x.text)))}${x.text}
                 </button>`
             )}
           </div>`
@@ -157,7 +160,12 @@ export default {
             ${t.clues
               .filter(x => !t.sorted[x.i])
               .slice(0, 1)
-              .map(x => html`<span class="case-clue now" data-drag="c${x.i}">${x.text}</span>`)}
+              .map(
+                x =>
+                  html`<span class="case-clue now" data-drag="c${x.i}"
+                    >${raw(tile(picOf(x.text), 'lg'))}${x.text}</span
+                  >`
+              )}
           </div>`}
       <div class="case-cols">${col('yes')}${col('no')}</div>
     </div>`;

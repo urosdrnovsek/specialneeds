@@ -6,6 +6,17 @@ Opening the app now shows **the welcome circle**, a page about difference: _“W
 
 The friends throw a beach ball to each other. Tap a friend and the ball flies to them in an arc; they catch it, wave, say hello, tell **a problem they have at school** in their own words, and offer **four or five games that help with it** (then a treat). For example Lily: _“In class I keep looking around. I can't keep my mind on the work the teacher gives me”_ → Star hunt, Spot the difference, Teddy says, Remember the pattern, Memory pairs. Leo finds joining in at playtime hard, Sam can't calm down when the class is loud, Mia's friends don't always understand what Mia says, Ava's numbers get muddled, Noah doesn't know the teacher's words, Zara finds letters and sounds tricky, and Ben's body doesn't do what Ben plans (catching, balancing, zipping a coat). The games were chosen from what research supports for each need, with honest limits: see [docs/evidence.md](docs/evidence.md). The aids are part of who the friends are and are not linked to their problems. The friend comes along in the session. When everyone has been greeted, the circle dances and the ball goes all the way round. Or the child just presses **Play** for the planned session, or opens **All games** (top of the circle) to pick any game directly; a game played from there is saved as normal practice and ends with the child's treat. Every game works **without the voice**: the current instruction is always written in a bar above the game for a grown-up to read aloud, and what the app says after a try also appears as a caption (with the voice off it stays long enough to read, and “Say again” becomes “Show again”).
 
+**Round 14 (Dec 2026): pictures with words.**
+
+- Every option, clue and sentence a child chooses from now has a picture beside the words. Most pictures come from the picture library; where it has none (feelings, animals, actions), an emoji in the same round tile is used. A grown-up reading aloud can point at the picture, and a child who does not read well yet still has something to go on.
+- _Word files_: a picture strip of the scene above each sentence ("The bridge was so narrow…"), a picture for every meaning (very angry 😠, very sleepy 😴) and for every example sentence (the coach ⚽, the kitten 🐱, the bike 🚲). The chosen meaning keeps its picture in the file.
+- _Thought detective_: pictures for the case, the hot thought, each clue (a phone battery, swimming, a pile of books), the thumbs-up and thumbs-down columns and the three thoughts.
+- _Group chat_ and _Comic chat_: each reply and speech bubble has a picture of what it is about, and in Group chat each friend's message shows their face.
+- _Market stall_ and _Lost property desk_: the describing words are drawn exactly (dots for how many, a big or small ball, a colour blob, the stripes, dots or stars, the shape of a bottle, backpack or cap).
+- _Afternoon planner_, _Word lab_ and the _Feelings thermometer_: pictures for every task, word part (🚫 un-, 🔁 re-, 🌈 hope) and level (a face from calm 😌 to too big to think 😫).
+- The pictures show what each sentence is about, never which answer is right.
+- A browser test plays each of these games to the end. It fails if any option with words has no picture. Plain action buttons (Check, Run, Pay, Ring, the planner's time slots) are left as words.
+
 **Round 13 (Dec 2026).**
 
 - **Circle of friends.** The page title is now _Circle of friends_ instead of a hello.

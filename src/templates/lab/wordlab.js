@@ -3,7 +3,8 @@
 // then runs the machine. The machine shows the word they built and what it means, so “hopeful” comes
 // out as “full of hope”, not the order. Prefixes and suffixes change meaning in regular ways:
 // morphology, which helps older children read and spell longer words.
-import { html } from '../../core/html.js';
+import { html, raw } from '../../core/html.js';
+import { tile } from '../../art/tokens.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
 
@@ -73,6 +74,26 @@ export const REAL = new Set([
   'replayer'
 ]);
 
+/** A picture for each word part: what the root names, and what the prefix or suffix adds. */
+export const PART_PIC = {
+  p: { un: '🚫', re: '🔁', pre: '⏪', mis: '❌', dis: '⛔' },
+  s: { ful: '🍯', less: '🫙', ness: '🧍', er: '🧑' },
+  r: {
+    happy: '😊',
+    kind: '💝',
+    hope: '🌈',
+    care: '🤲',
+    help: '🛟',
+    fill: '🫗',
+    heat: '🔥',
+    spell: '🔤',
+    agree: '👍',
+    play: '🎲',
+    read: 'book',
+    fear: '😨'
+  }
+};
+
 const join = (p, r, s) => {
   let root = r;
   if (s && r === 'happy') root = 'happi';
@@ -131,13 +152,19 @@ export default {
             data-drop="slot-${k}"
             aria-label="${title}: ${t.slot[k]}, tap to take it out"
           >
-            ${k === 'p' ? t.slot[k] + '-' : k === 's' ? '-' + t.slot[k] : t.slot[k]}
+            ${raw(tile(PART_PIC[k][t.slot[k]], 'sm'))}${k === 'p'
+              ? t.slot[k] + '-'
+              : k === 's'
+                ? '-' + t.slot[k]
+                : t.slot[k]}
           </button>`
         : html`<span class="lab-slot k-${k}" data-drop="slot-${k}" aria-label="Empty ${title} slot"
             >${title}</span
           >`;
     return html`<div class="wordlab">
-      <div class="lab-brief"><span class="lab-chip">Order</span> A word meaning <b>“${t.ask}”</b></div>
+      <div class="lab-brief">
+        <span class="lab-chip">Order</span>${raw(tile(PART_PIC.r[t.want.r]))} A word meaning <b>“${t.ask}”</b>
+      </div>
       <div class="lab-machine">
         <div class="lab-slots">
           ${box('p', 'prefix')}<span class="plus">+</span>${box('r', 'root')}<span class="plus">+</span>${box(
@@ -170,7 +197,9 @@ export default {
                 data-drag="${x.k}:${x.v}"
                 aria-label="${x.k === 'p' ? 'prefix' : x.k === 's' ? 'suffix' : 'root word'} ${x.v}"
               >
-                ${x.k === 'p' ? x.v + '-' : x.k === 's' ? '-' + x.v : x.v}
+                ${raw(tile(PART_PIC[x.k][x.v], 'sm'))}<span
+                  >${x.k === 'p' ? x.v + '-' : x.k === 's' ? '-' + x.v : x.v}</span
+                >
               </button>`
           )}
       </div>

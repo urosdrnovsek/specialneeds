@@ -7,6 +7,7 @@ import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
 import { KIDS, kidSvg } from '../../art/children.js';
+import { tile, picOf } from '../../art/tokens.js';
 
 const OFF = 'off',
   MEAN = 'mean',
@@ -136,7 +137,7 @@ export default {
                   data-arg="${o.i}"
                   data-drag="o${o.i}"
                 >
-                  ${o.text}
+                  ${raw(tile(picOf(o.text)))}<span>${o.text}</span>
                 </button>`
             )}
       </div>

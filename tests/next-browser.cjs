@@ -798,6 +798,105 @@ function state(child = {}, goals = null) {
     }
   }
 
+  // 1j. Round 14: pictures with words. Every option, clue and sentence a child chooses from has a
+  // picture (a library picture, an emoji tile or a drawn tile), so a child who does not read well yet
+  // has something to look at. Only plain actions (Check, Run, Pay, Ring, the planner's time slots)
+  // are words alone. Each game is played to the end, checking every screen.
+  {
+    const { pathToFileURL } = require('url');
+    const src = f => pathToFileURL(path.join(root, 'src', f)).href;
+    const { picOf } = await import(src('art/tokens.js'));
+    const { CASES } = await import(src('templates/lab/detective.js'));
+    const { THREADS } = await import(src('templates/lab/chat.js'));
+    const { CHATS } = await import(src('templates/explorer/comic.js'));
+    const { DAYS } = await import(src('templates/lab/planner.js'));
+    const { FILES } = await import(src('templates/lab/wordcase.js'));
+    const { PART_PIC, ROOTS, PREFIX, SUFFIX } = await import(src('templates/lab/wordlab.js'));
+    const texts = [];
+    for (const c of Object.values(CASES)) texts.push(c.what, c.hot, ...c.yes, ...c.no, c.calm, ...c.hotter);
+    for (const t of Object.values(THREADS))
+      texts.push(...t.replies1.map(r => r[0]), ...t.replies2.map(r => r[0]));
+    for (const c of Object.values(CHATS)) texts.push(...c.one.map(r => r[0]), ...c.two.map(r => r[0]));
+    for (const d of Object.values(DAYS)) texts.push(...d.fixed.map(x => x.name), ...d.tasks.map(x => x.name));
+    assert.deepEqual(
+      texts.filter(x => !picOf(x)),
+      [],
+      'every clue, thought, reply, bubble and task has a picture'
+    );
+    for (const [k, f] of Object.entries(FILES)) {
+      assert(f.scene.length >= 2, `${k}: a picture of the scene`);
+      assert.equal(f.meanPic.length, f.mean.length, `${k}: a picture for every meaning`);
+      assert.equal(f.usePic.length, f.use.length, `${k}: a picture for every sentence`);
+    }
+    for (const r of ROOTS) assert(PART_PIC.r[r], r);
+    for (const p of Object.keys(PREFIX)) assert(PART_PIC.p[p], p);
+    for (const x of Object.keys(SUFFIX)) assert(PART_PIC.s[x], x);
+
+    const words = page =>
+      page.evaluate(() => {
+        const plain = ['check', 'run', 'pay', 'ring', 'help'];
+        const out = [];
+        for (const el of document.querySelectorAll('.stage button, .stage [data-drag]')) {
+          const text = el.innerText.trim();
+          // Words need a picture; an emoji or a number alone already is one (or is the content).
+          if (!/[a-z]{2}/i.test(text) || el.querySelector('svg, img, .tok')) continue;
+          if (plain.includes(el.dataset.act)) continue;
+          if (el.dataset.act === 'slot' && el.closest('.planner')) continue;
+          out.push(`${el.dataset.act || 'drag'}: ${text}`);
+        }
+        return out;
+      });
+    for (const [id, band] of [
+      ['word-files', '8-12'],
+      ['thought-detective', '8-12'],
+      ['group-chat', '8-12'],
+      ['lost-desk', '8-12'],
+      ['day-planner', '8-12'],
+      ['word-lab', '8-12'],
+      ['comic-chat', '5-8'],
+      ['market-stall', '5-8'],
+      ['feelings-scale', '3-5']
+    ]) {
+      const { context, page, errors } = await open('#/try/' + id, { seed: state({ band }) });
+      await page.waitForSelector('.play.task .stage');
+      const seen = new Set();
+      for (let step = 0; step < 300 && !(await page.locator('.end').count()); step++) {
+        if (await page.locator('.stage').count()) (await words(page)).forEach(w => seen.add(w));
+        if (await page.locator('[data-act="startNext"]').count()) {
+          await page.click('[data-act="startNext"]');
+          continue;
+        }
+        const glow = page.locator('.stage .help-glow');
+        const help = page.locator('[data-act="help"]:not([disabled])');
+        if (await glow.count()) await glow.first().click({ force: true });
+        else if (await help.count()) await help.first().click();
+        else await page.waitForTimeout(250);
+        await page.waitForTimeout(80);
+      }
+      assert(await page.locator('.end').count(), `${id} finishes`);
+      assert.deepEqual([...seen], [], `${id}: every option has a picture`);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    // The word detective file: a picture strip of the scene, and a picture in every meaning and sentence.
+    const { context, page, errors } = await open('#/try/word-files', { seed: state({ band: '8-12' }) });
+    await page.waitForSelector('.file-scene .tok');
+    assert((await page.locator('.file-scene .tok').count()) >= 2);
+    assert.equal(await page.locator('.file-opt .tok').count(), 3);
+    await page.click('[data-act="help"]');
+    await page.locator('.stage .help-glow').click();
+    await page.waitForSelector('[data-act="use"]');
+    assert.equal(await page.locator('[data-act="use"] .tok').count(), 3);
+    assert.equal(
+      await page.locator('.file-slot.full .tok').count(),
+      1,
+      'the filed meaning keeps its picture'
+    );
+    await axeCheck(page, 'word files with pictures');
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
   // 1d. All games: the child opens the games page from the circle and plays any game straight away.
   {
     const { context, page, errors } = await open('#/', { seed: state({ rewards: ['bubbles', 'music'] }) });

@@ -6,6 +6,7 @@
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
+import { svgTile, colourTile, markTile } from '../../art/tokens.js';
 
 export const TYPES = ['bottle', 'backpack', 'cap'];
 export const PAINTS = { blue: '#3f86d6', red: '#e0483b', green: '#4fae63' };
@@ -16,7 +17,7 @@ export const icon = `<svg viewBox="0 0 64 64" aria-hidden="true" class="act-icon
 
 /** One lost thing, 60 × 60. */
 export function lostSvg({ type, colour, mark }) {
-  const c = PAINTS[colour],
+  const c = PAINTS[colour] || '#b9c4cf',
     O = '#0b1626';
   let body, area;
   if (type === 'bottle') {
@@ -45,6 +46,17 @@ export function lostSvg({ type, colour, mark }) {
       m += `<path d="M${sx} ${sy - 5}L${sx + 1.6} ${sy - 1.5}L${sx + 5} ${sy - 1.2}L${sx + 2.4} ${sy + 1.2}L${sx + 3.2} ${sy + 5}L${sx} ${sy + 3}L${sx - 3.2} ${sy + 5}L${sx - 2.4} ${sy + 1.2}L${sx - 5} ${sy - 1.2}L${sx - 1.6} ${sy - 1.5}Z" fill="#ffe27a"/>`;
   return `<svg viewBox="0 0 60 60" aria-hidden="true">${body}${m}</svg>`;
 }
+/** The picture for a report word: the thing (in grey), the colour, or the pattern. */
+const wordPic = (k, v, cls = '') =>
+  k === 'type'
+    ? svgTile(
+        lostSvg({ type: v, colour: '', mark: '' }).replace(/^<svg[^>]*>|<\/svg>$/g, ''),
+        cls,
+        '0 0 60 60'
+      )
+    : k === 'colour'
+      ? colourTile(PAINTS[v], cls)
+      : markTile(v, cls);
 const name = x => `${x.colour} ${x.type} with ${x.mark}`;
 const same = (a, b) => KINDS.every(k => a[k] === b[k]);
 
@@ -94,7 +106,7 @@ export default {
             data-drop="gap-${k}"
             aria-label="${t.form[k]}: tap to take it out"
           >
-            ${t.form[k]}
+            ${raw(wordPic(k, t.form[k], 'sm'))}${t.form[k]}
           </button>`
         : html`<span class="form-gap" data-drop="gap-${k}" aria-label="Empty gap for the ${k}">${k}</span>`;
     return html`<div class="lostdesk">
@@ -139,7 +151,7 @@ export default {
                 data-arg="${c.k}:${c.v}"
                 data-drag="${c.k}:${c.v}"
               >
-                ${c.v}
+                ${raw(wordPic(c.k, c.v))}<span>${c.v}</span>
               </button>`
           )}
       </div>

@@ -2204,3 +2204,122 @@
     font-size: 1rem;
   }
 }
+
+/* ---------- Pictures with words (round 14): every option, clue and sentence has a picture ---------- */
+.tok {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.4em;
+  height: 2.4em;
+  margin-right: 0.45em;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.08);
+  vertical-align: middle;
+  overflow: hidden;
+  line-height: 1;
+}
+.tok img,
+.tok svg {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.tok-emoji {
+  font-size: 1.45em;
+  line-height: 1;
+}
+.tok.sm {
+  width: 1.7em;
+  height: 1.7em;
+  margin-right: 0.35em;
+}
+.tok.sm .tok-emoji {
+  font-size: 1.05em;
+}
+.tok.lg {
+  width: 3.4em;
+  height: 3.4em;
+}
+.tok.lg .tok-emoji {
+  font-size: 2.1em;
+}
+.look-lab .tok {
+  background: #eef4fa;
+}
+/* Buttons and cards with a picture: the picture sits at the start, the words beside it. */
+.file-opt,
+.case-thought,
+.case-clue,
+.chat-reply,
+.comic-option,
+.lost-chip,
+.stall-tile,
+.lab-tile,
+.stall-slot.full,
+.form-gap.full,
+.lab-slot.full,
+.case-col-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15em;
+  text-align: left;
+}
+.file-opt > span:last-child,
+.case-thought,
+.chat-reply > span:last-child,
+.comic-option > span:last-child {
+  min-width: 0;
+}
+.case-col-btn {
+  justify-content: center;
+}
+.plan-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.5em;
+  text-align: left;
+}
+.plan-card > .tok {
+  grid-row: span 2;
+}
+.file-scene {
+  display: flex;
+  justify-content: center;
+  gap: 0.6em;
+  margin: 0.4em 0;
+}
+.lab-brief,
+.case-what,
+.case-hot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.2em 0.35em;
+}
+.msg-face {
+  display: inline-block;
+  width: 1.8em;
+  height: 1.8em;
+  margin-right: 0.3em;
+  border-radius: 50%;
+  background: #eef4fa;
+  overflow: hidden;
+  vertical-align: middle;
+}
+.msg-face svg {
+  width: 100%;
+  height: 100%;
+}
+.thermo-step .tok {
+  margin: 0 0.3em;
+}
+.plan-block {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+}

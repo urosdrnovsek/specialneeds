@@ -3,7 +3,9 @@
 // is sent and friends react. A mean or off-topic reply is held back by a “think first” check that
 // shows how the friend might feel, and the child picks again. The second turn always asks the child to
 // include or help someone. Kind, on-topic replies and including others online: social communication.
-import { html } from '../../core/html.js';
+import { html, raw } from '../../core/html.js';
+import { tile, picOf } from '../../art/tokens.js';
+import { KIDS, kidSvg } from '../../art/children.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
 
@@ -68,6 +70,11 @@ export const THREADS = {
     ],
     end: { from: 'sam', text: 'That’s so kind, thank you!' }
   }
+};
+/** A friend's face for the chat (their drawing, cropped to the head). */
+const face = id => {
+  const k = KIDS.find(x => x.id === id);
+  return k ? kidSvg(k).replace('viewBox="0 0 140 200"', 'viewBox="32 18 76 76"') : '';
 };
 const NAMES = {
   ava: 'Ava',
@@ -149,13 +156,16 @@ export default {
             m.from === 'me'
               ? html`<p class="msg me"><span>${m.text}</span></p>`
               : html`<p class="msg">
+                  <span class="msg-face" aria-hidden="true">${raw(face(m.from))}</span>
                   <b style="color:${COLOURS[m.from]}">${NAMES[m.from]}</b><span>${m.text}</span>
                 </p>`
           )}
           ${t.held ? html`<p class="msg-check" role="status">${t.held}</p>` : ''}
         </div>
         <div class="phone-compose" data-drop="compose">
-          <span class="phone-draft ${draft ? '' : 'empty'}">${draft ? draft.text : 'Message…'}</span>
+          <span class="phone-draft ${draft ? '' : 'empty'}"
+            >${draft ? raw(tile(picOf(draft.text), 'sm')) : ''}${draft ? draft.text : 'Message…'}</span
+          >
           <button
             class="phone-send ${st.wrongId === 'send' ? 'nope' : ''}"
             data-act="send"
@@ -178,7 +188,7 @@ export default {
                   data-drag="r${x.i}"
                   aria-pressed="${t.draft === x.i ? 'true' : 'false'}"
                 >
-                  ${x.text}
+                  ${raw(tile(picOf(x.text)))}<span>${x.text}</span>
                 </button>`
             )}
       </div>
