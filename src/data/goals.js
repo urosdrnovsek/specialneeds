@@ -622,6 +622,132 @@ GOALS.push(
   })
 );
 
+// Round 15: one more game for every area. Each one grows with the child's age group (more friends to
+// help, longer plans, bigger windows) instead of having a separate version.
+GOALS.push(
+  g({
+    id: 'kind-cafe',
+    area: 'feel',
+    template: 'kindcafe',
+    title: 'Notices what a friend needs and helps',
+    activity: 'The Kindness Café',
+    why: 'Friends come into the café and say what happened (cold, hungry, a birthday, a scary storm). The child works out what each one needs and gives it; a friend’s face changes only when the help fits. Little children see a clear picture with each sentence; older ones read hints instead of plain statements.',
+    how: 'Read what each friend says together and ask: “How does Mia feel? What would help?” Praise the noticing, not only the right answer.',
+    away: 'When someone in a story, on TV or at home looks upset, stop and wonder together what they need.',
+    evidence:
+      'Teaching social skills directly, with practice and real situations, is an evidence-based practice for autistic children (NCAEP review, Hume et al., 2021). This game practises noticing needs; it cannot tell how a child responds to real people.',
+    targets: [
+      'cold',
+      'icecream',
+      'thirsty',
+      'hurt',
+      'crying',
+      'rain',
+      'hungry',
+      'lonely',
+      'birthday',
+      'thunder'
+    ]
+  }),
+  g({
+    id: 'robo-chef',
+    area: 'talk',
+    template: 'robochef',
+    title: 'Builds a clear request from word cards',
+    activity: 'Robo-Chef’s kitchen',
+    why: 'The child tells Robo-Chef what a friend ordered by building a message from word cards (“I want 2 apples”). Robo-Chef cooks exactly what the message says, so a missing or wrong word shows up on the plate. Ages 3–5 use “I want” and a food, 5–8 add how many, 8–12 order two things with “and”.',
+    how: 'Point to each card as the message is read out. If the plate is wrong, ask: “What did the message say?” Then use the same words at snack time.',
+    away: 'At snack time, wait for a full request (with a talker, signs, cards or words) and give exactly what was asked, in a playful way.',
+    evidence:
+      'Aided language (AAC) interventions, where a partner models core words and the child builds requests, have good support (Biggs, Carter & Gilson, 2018). Real requests to real people matter most; the app only practises building the message.',
+    targets: ['apple', 'banana', 'pizza', 'cookie', 'egg', 'toast', 'carrot', 'juice', 'strawberry', 'cheese']
+  }),
+  g({
+    id: 'body-clues',
+    area: 'calm',
+    template: 'bodyclues',
+    title: 'Notices body clues of a big feeling',
+    activity: 'Body clues',
+    why: 'Something happens to Sam (losing a race, a loud fire alarm). The child puts each body clue where Sam feels it (a hot face, tight fists, a fast heartbeat), then helps each clue cool down: slow breaths for the heart, stretching the fingers for tight fists. Sam’s body turns from red to cool blue.',
+    how: 'Ask: “Where do you feel it when you are cross?” Try each calming idea together for real, slowly. The pairs in the game are examples; let the child find what helps them.',
+    away: 'Make a body outline on paper and mark where the child feels big feelings. Practise one calming idea when the child is already calm.',
+    evidence:
+      'Learning to notice body signs of anger or worry is part of CBT programmes with good support for older children (Sukhodolsky et al., 2013). Body-awareness teaching for young children has little controlled research. The game is pretend and never measures how calm a child is.',
+    targets: ['race', 'alarm', 'test', 'line', 'party']
+  }),
+  g({
+    id: 'fair-share',
+    area: 'numbers',
+    template: 'fairshare',
+    title: 'Shares things out fairly',
+    activity: 'Fair share picnic',
+    why: 'Treats in a basket are dealt onto friends’ plates until everyone has the same, then the bell rings to eat. A friend with fewer says so. Ages 3–5 share between two, 5–8 between up to three, and 8–12 also meet leftovers, which go to the birds.',
+    how: 'Deal out loud: “One for you, one for you…” Count each plate together before ringing the bell.',
+    away: 'Share real snacks, toys or cards fairly between family members and count them.',
+    evidence:
+      'Number skills grow with clear teaching and lots of practice with real things (Building Blocks, What Works Clearinghouse). Sharing out by dealing is an early way into division.',
+    targets: ['2', '4', '6'],
+    bands: { '5-8': ['6', '8', '9', '10', '12'], '8-12': ['7', '9', '10', '11', '13', '14'] }
+  }),
+  g({
+    id: 'monster-maker',
+    area: 'words',
+    template: 'monster',
+    title: 'Follows describing words',
+    activity: 'Monster workshop',
+    why: 'An order card describes a monster (“a green monster with three eyes and no horns”). The child builds it from parts and wakes it up; the monster checks itself and says which part does not match the order. Ages 3–5 follow one describing word, 5–8 two, 8–12 three, including “no”.',
+    how: 'Read the order together and point to each word as the part goes on. Let the child make up an order for you, too.',
+    away: 'Play “draw what I say” with paper and pens, or build a toy from a spoken description.',
+    evidence:
+      'Teaching word meanings directly and using them in play helps vocabulary (Marulis & Neuman, 2010). Following describing words is part of everyday language understanding.',
+    targets: ['colour', 'eyes', 'legs', 'horns', 'mouth', 'hat']
+  }),
+  g({
+    id: 'rhyme-pond',
+    area: 'read',
+    template: 'frogs',
+    title: 'Hears and finds rhyming words',
+    activity: 'Rhyme pond',
+    why: 'Frogs whose words rhyme with the big lily pad’s word hop on; a frog that does not rhyme stays on the bank, and the game says why. Ages 3–5 hear and see pictures, 5–8 see a word family in print (cat, hat, mat), and 8–12 meet rhymes spelled differently (bear, chair, hair) and look-alikes that do not rhyme (bear, ear).',
+    how: 'Say the words aloud slowly and stretch the ends: “c-at, h-at”. With voice off, read each frog’s word aloud.',
+    away: 'Play rhyming games in the car or at bedtime: “I spy something that rhymes with hat.”',
+    evidence:
+      'Phonological awareness, including rhyme, supports early reading when it is taught clearly and linked to letters (National Reading Panel). The app records taps, not reading skill.',
+    targets: ['cat', 'star', 'cake', 'goat', 'frog', 'bee'],
+    bands: {
+      '5-8': ['hat', 'sun', 'sock', 'ring', 'moon', 'bed'],
+      '8-12': ['bear', 'kite', 'shoe', 'toast', 'house', 'tree']
+    }
+  }),
+  g({
+    id: 'garden-robot',
+    area: 'think',
+    template: 'robot',
+    title: 'Plans a sequence of steps',
+    activity: 'Garden robot',
+    why: 'The child plans the robot’s way to a thirsty plant with arrow cards, then presses Go. The robot follows the plan exactly and leaves a trail, so a wrong arrow shows where the plan went wrong. Ages 3–5 plan a straight line, 5–8 turn a corner, 8–12 go round rocks.',
+    how: 'Before pressing Go, trace the plan together with a finger: “Up, up, right…” After a bump, ask which arrow went wrong.',
+    away: 'Play “robot” at home: the child gives step-by-step directions to a grown-up who follows them exactly.',
+    evidence:
+      'Planning step by step and checking a plan are parts of executive function. Programming toys are popular in classrooms, but there is little controlled research on them for children with additional needs, so use this as a fun way to talk about plans.',
+    targets: ['a', 'b', 'c', 'd'],
+    bands: { '5-8': ['e', 'f', 'g', 'h'], '8-12': ['i', 'j', 'k', 'l'] }
+  }),
+  g({
+    id: 'window-mosaic',
+    area: 'focus',
+    template: 'mosaic',
+    title: 'Copies a pattern carefully',
+    activity: 'Window mosaic',
+    why: 'The child copies a small coloured card into a big window, square by square, then lets the sun in: squares that do not match are marked. Every colour also has its own shape. Ages 3–5 copy 2 × 2 squares, 5–8 3 × 3, and 8–12 4 × 4.',
+    how: 'Encourage checking row by row: “Look at the card, then the window.” Praise careful checking more than speed; there is no timer.',
+    away: 'Copy simple bead, block or sticker patterns from a picture.',
+    evidence:
+      'Copying and checking a pattern practises careful looking. Computer attention and memory training on its own transfers little to everyday attention (Melby-Lervåg & Hulme, 2013; Cortese et al., 2015).',
+    targets: ['stripes', 'checks', 'diagonal', 'frame', 'cross']
+  })
+);
+
 // The Explorer games (5–8) and Mission lab games (8–12), each with its own look.
 GOALS.push(...BAND_GOALS);
 

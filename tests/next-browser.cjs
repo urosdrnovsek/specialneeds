@@ -214,10 +214,12 @@ function state(child = {}, goals = null) {
     assert.match(await offer.innerText(), /Play all with Leo/);
     assert.deepEqual(await page.locator('.offer-game > span:not([aria-hidden])').allInnerTexts(), [
       'What could I say?',
+      'The Kindness Café',
       'My turn, your turn',
       'Catch!',
       'How do they feel?',
-      'Catch the clue'
+      'Catch the clue',
+      'Body clues'
     ]);
     // The ball flies to the friend who was tapped and stays in their hands.
     await page.waitForTimeout(100);
@@ -232,7 +234,7 @@ function state(child = {}, goals = null) {
     const s = await saved(page);
     assert.deepEqual(
       [...new Set(s.trials.map(t => t.g))],
-      ['social-words', 'take-turns', 'catch-names', 'feelings', 'catch-clues']
+      ['social-words', 'kind-cafe', 'take-turns', 'catch-names', 'feelings', 'catch-clues', 'body-clues']
     );
     assert.equal(s.sessions[0].k, 'leo');
     assert.deepEqual(errors, []);
@@ -461,10 +463,22 @@ function state(child = {}, goals = null) {
       await page.waitForSelector('.offer-card');
       const names = async () =>
         (await page.locator('.offer-game > span:not([aria-hidden])').allInnerTexts()).map(x => x.trim());
-      assert.deepEqual(await names(), ['Group chat', 'Lost property desk', 'Thought detective']);
+      assert.deepEqual(await names(), [
+        'Group chat',
+        'The Kindness Café',
+        'Lost property desk',
+        'Thought detective',
+        'Body clues'
+      ]);
       assert.match(await page.locator('.offer-band').innerText(), /Mission lab/);
       await page.click('.age-btn[data-arg="5-8"]');
-      assert.deepEqual(await names(), ['Comic chat', 'Market stall', 'Worry jars']);
+      assert.deepEqual(await names(), [
+        'Comic chat',
+        'The Kindness Café',
+        'Market stall',
+        'Worry jars',
+        'Body clues'
+      ]);
       await page.click('.age-btn[data-arg="3-5"]');
       assert.equal(await page.locator('.offer-band').count(), 0);
       assert((await names()).includes('What could I say?'));
@@ -897,6 +911,343 @@ function state(child = {}, goals = null) {
     await context.close();
   }
 
+  // 1k. Round 15: one more game for every area, in every friend's course, for every age group. Each
+  // game is played to the end in each age group; every option has a picture; wrong moves have a visible
+  // consequence; dragging works as well as tapping; the game grows with the age group.
+  {
+    const { pathToFileURL } = require('url');
+    const src = f => pathToFileURL(path.join(root, 'src', f)).href;
+    const { exists } = await import(src('data/vocab.js')).catch(() => ({ exists: null }));
+    const { NEEDS } = await import(src('templates/fun/kindcafe.js'));
+    const { FOODS, hear } = await import(src('templates/fun/robochef.js'));
+    const { CLUES, EVENTS } = await import(src('templates/fun/bodyclues.js'));
+    const { plan } = await import(src('templates/fun/fairshare.js'));
+    const { PARTS, orderText, monsterSvg } = await import(src('templates/fun/monster.js'));
+    const { PICS, PONDS } = await import(src('templates/fun/frogs.js'));
+    const { GARDENS, route } = await import(src('templates/fun/robot.js'));
+    const { pattern } = await import(src('templates/fun/mosaic.js'));
+    const { GOALS } = await import(src('data/goals.js'));
+    const { KIDS, courseFor } = await import(src('art/children.js'));
+    const { rng } = await import(src('core/util.js'));
+    void exists;
+    const NEW = {
+      'kind-cafe': 'leo',
+      'robo-chef': 'mia',
+      'body-clues': 'sam',
+      'fair-share': 'ava',
+      'monster-maker': 'noah',
+      'rhyme-pond': 'zara',
+      'garden-robot': 'ben',
+      'window-mosaic': 'lily'
+    };
+    // A game's actions never take the name of a player action (Help, Stop, the garden treat's pots…):
+    // the player would run its own action instead and the game would not react.
+    const { TEMPLATES } = await import(src('templates/index.js'));
+    const PLAYER = [
+      'again',
+      'allDone',
+      'gardenTool',
+      'help',
+      'home',
+      'library',
+      'musicMode',
+      'note',
+      'pause',
+      'pop',
+      'pot',
+      'resume',
+      'reward',
+      'showHelp',
+      'songAgain',
+      'startNext',
+      'stop',
+      'voiceSwitch',
+      'why'
+    ];
+    for (const t of Object.values(TEMPLATES))
+      for (const name of Object.keys(t.act || {}))
+        assert(!PLAYER.includes(name), `${t.id}: action “${name}” is taken`);
+    // One new game in every area, and each friend offers two of them in every age group.
+    const areas = Object.keys(NEW).map(id => GOALS.find(g => g.id === id).area);
+    assert.deepEqual(new Set(areas).size, 8, 'one new game per area');
+    for (const band of ['3-5', '5-8', '8-12'])
+      for (const k of KIDS) {
+        const list = courseFor(k, { band }).goals;
+        assert.equal(list.filter(id => NEW[id]).length, 2, `${k.id} ${band}: two new games`);
+        assert(
+          list.includes(Object.keys(NEW).find(id => NEW[id] === k.id)),
+          `${k.id} ${band}: their own new game`
+        );
+      }
+    // Content: three ways of saying each need; a fitting thing for each; pictures for every word.
+    for (const [k, n] of Object.entries(NEEDS)) assert.equal(n.says.length, 3, k);
+    assert.deepEqual(hear(['want', '2', 'apple', 'and', 'juice']), [
+      { food: 'apple', n: 2 },
+      { food: 'juice', n: 1 }
+    ]);
+    assert.equal(hear(['apple']), null, 'without “I want” Robo-Chef waits');
+    for (const f of Object.values(FOODS)) assert(f.pic, f.one);
+    for (const [k, e] of Object.entries(EVENTS)) {
+      assert.equal(e.tell.length, 3, k);
+      assert.equal(
+        new Set(e.clues.map(c => CLUES[c].place)).size,
+        e.clues.length,
+        `${k}: one clue per place`
+      );
+    }
+    for (const [k, p] of Object.entries(PONDS))
+      for (const w of [k, ...p.rhyme, ...p.other]) assert(PICS[w], `${k}: a picture for ${w}`);
+    for (const [k, g] of Object.entries(GARDENS)) {
+      const way = route(g, g.start);
+      assert(way && way.length <= 10, `${k}: the plant can be reached`);
+    }
+    for (const t of ['2', '4', '6', '6', '8', '9', '10', '12'])
+      for (const step of [0, 1]) {
+        const p = plan(+t, step, false, rng(3));
+        assert.equal(p.left, 0, `${t}: shares out evenly for younger children`);
+      }
+    for (const t of ['7', '9', '10', '11', '13', '14']) assert(plan(+t, 2, false, rng(5)).left > 0, t);
+    for (const name of ['stripes', 'checks', 'diagonal', 'frame', 'cross'])
+      for (const n of [2, 3, 4])
+        assert(new Set(pattern(name, n, ['red', 'blue', 'yellow', 'green'].slice(0, n))).size > 1, name + n);
+    assert.equal(
+      orderText({ colour: 'green', eyes: '3', horns: 'none' }),
+      'Make a green monster with three eyes and no horns.'
+    );
+    // The monster's feet stand on the ground line with short and long legs.
+    for (const legs of PARTS.legs.values)
+      assert.match(monsterSvg({ legs, eyes: '2' }), /cy="186" rx="15" ry="6"/);
+
+    const words = page =>
+      page.evaluate(() => {
+        const out = [];
+        for (const el of document.querySelectorAll('.stage button, .stage [data-drag]')) {
+          const text = el.innerText.trim();
+          if (!/[a-z]{2}/i.test(text) || el.querySelector('svg, img, .tok')) continue;
+          // Plain checks, and body-part labels that sit on the drawn body itself (the body is their picture).
+          if (['help', 'go', 'wake', 'sun', 'bell', 'talk', 'place'].includes(el.dataset.act)) continue;
+          out.push(`${el.dataset.act || 'drag'}: ${text}`);
+        }
+        return out;
+      });
+    const fits = page =>
+      page.evaluate(() => {
+        const out = [];
+        if (document.documentElement.scrollWidth > innerWidth + 1) out.push('the page scrolls sideways');
+        const stage = document.querySelector('.stage')?.getBoundingClientRect();
+        for (const el of document.querySelectorAll('.stage button, .stage p')) {
+          const r = el.getBoundingClientRect();
+          if (stage && r.width && (r.right > stage.right + 2 || r.left < stage.left - 2))
+            out.push('outside the game: ' + el.textContent.trim().slice(0, 30));
+        }
+        return out;
+      });
+    // How each game grows with the age group (what the first screen shows).
+    const GROWS = {
+      'kind-cafe': ['.cafe-guest', [2, 2, 3]],
+      'body-clues': ['.bc-chip', [2, 3, 4]],
+      'window-mosaic': ['.mos-pane', [4, 9, 16]],
+      'robo-chef': ['.chef-cards [data-arg="2"]', [0, 1, 1]],
+      'fair-share': ['.share-birds', [0, 0, 1]]
+    };
+    for (const id of Object.keys(NEW))
+      for (const [b, band] of ['3-5', '5-8', '8-12'].entries())
+        for (const viewport of [
+          { width: 1280, height: 800 },
+          { width: 375, height: 740 }
+        ]) {
+          if (viewport.width < 400 && band !== '5-8') continue;
+          const { context, page, errors } = await open('#/try/' + id, { seed: state({ band }), viewport });
+          await page.waitForSelector('.play.task .stage');
+          if (GROWS[id])
+            assert.equal(await page.locator(GROWS[id][0]).count(), GROWS[id][1][b], `${id} ${band}: grows`);
+          if (viewport.width > 400 && band === '5-8') await axeCheck(page, id);
+          const seen = new Set(),
+            bad = new Set();
+          for (let step = 0; step < 400 && !(await page.locator('.end').count()); step++) {
+            if (await page.locator('.stage').count()) {
+              (await words(page)).forEach(w => seen.add(w));
+              if (step % 3 === 0) (await fits(page)).forEach(w => bad.add(w));
+            }
+            if (await page.locator('[data-act="startNext"]').count()) {
+              await page.click('[data-act="startNext"]');
+              continue;
+            }
+            const glow = page.locator('.stage .help-glow');
+            const help = page.locator('[data-act="help"]:not([disabled])');
+            if (await glow.count()) await glow.first().click({ force: true });
+            else if (await help.count()) await help.first().click();
+            else await page.waitForTimeout(200);
+            await page.waitForTimeout(60);
+          }
+          const tag = `${id} ${band} ${viewport.width}`;
+          assert(await page.locator('.end').count(), `${tag} finishes`);
+          assert.deepEqual([...seen], [], `${tag}: every option has a picture`);
+          assert.deepEqual([...bad], [], `${tag}: nothing is cut off`);
+          assert.deepEqual(errors, []);
+          await context.close();
+        }
+
+    // Wrong moves have a visible consequence, and dragging works as well as tapping.
+    {
+      const { context, page, errors } = await open('#/try/kind-cafe', { seed: state({ band: '3-5' }) });
+      await page.waitForSelector('.cafe-guest');
+      const need = await page.locator('.cafe-guest').first().getAttribute('aria-label');
+      const right = Object.values(NEEDS).find(n => need.includes(n.says[0])).help;
+      const wrong = await page
+        .locator(`.cafe-item:not([data-arg="${right}"])`)
+        .first()
+        .getAttribute('data-arg');
+      await page.click(`.cafe-item[data-arg="${wrong}"]`);
+      assert.equal(await page.locator('.cafe-item.held').count(), 1, 'the picked thing is held');
+      await page.click('.cafe-guest >> nth=0');
+      assert.match(await caption(page), /does not help/);
+      assert.equal(await page.locator('.cafe-guest.helped').count(), 0, 'the friend is not helped');
+      await dragTo(page, `.cafe-item[data-arg="${right}"]`, '.cafe-guest >> nth=0');
+      await page.waitForSelector('.cafe-guest.helped .cafe-table .tok');
+      assert.match(await page.locator('.cafe-guest.helped .cafe-bubble').innerText(), /thank/i);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      const { context, page, errors } = await open('#/try/robo-chef', { seed: state({ band: '3-5' }) });
+      await page.waitForSelector('.chef');
+      await page.click('[data-act="talk"]');
+      assert.match(await caption(page), /empty|I want/);
+      const order = await page.locator('.chef-guest').getAttribute('aria-label');
+      const food = Object.keys(FOODS).find(f => order.includes(FOODS[f].one));
+      const other = await page
+        .locator(`.chef-cards [data-act="card"]:not([data-arg="want"]):not([data-arg="${food}"])`)
+        .first()
+        .getAttribute('data-arg');
+      await dragTo(page, '.chef-cards [data-arg="want"]', '.chef-msg');
+      await page.click(`.chef-cards [data-arg="${other}"]`);
+      await page.click('[data-act="talk"]');
+      assert.equal(
+        await page.locator('.chef-plate .tok').count(),
+        1,
+        'Robo-Chef cooks what the message said'
+      );
+      assert.match(await caption(page), /I wanted/);
+      await page.click('.chef-msg [data-act="unsay"][data-arg="1"]');
+      await page.click(`.chef-cards [data-arg="${food}"]`);
+      await page.click('[data-act="talk"]');
+      await page.waitForSelector('.chef-plate.served');
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      const { context, page, errors } = await open('#/try/fair-share', { seed: state({ band: '3-5' }) });
+      await page.waitForSelector('.share');
+      await dragTo(page, '.share-treat', '.share-plate >> nth=0');
+      assert.equal(
+        await page.locator('.share-seat >> nth=0').locator('.share-on').count(),
+        1,
+        'a treat dragged to a plate'
+      );
+      await page.click('[data-act="bell"]');
+      assert.match(await caption(page), /not fair/);
+      assert.equal(await page.locator('.share-plate.eaten').count(), 0, 'nobody eats yet');
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      const { context, page, errors } = await open('#/try/garden-robot', { seed: state({ band: '8-12' }) });
+      await page.waitForSelector('.bot-game');
+      // A plan that walks off the garden: the robot stops with a bump and the arrow is marked.
+      for (let i = 0; i < 6; i++) await page.click('.bot-cards [data-arg="L"]');
+      await page.click('[data-act="go"]');
+      assert.match(await caption(page), /Bump/);
+      assert.equal(await page.locator('.bot-card.bumped').count(), 1);
+      while (await page.locator('.bot-plan [data-act="unplan"]').count())
+        await page.click('.bot-plan [data-act="unplan"] >> nth=0');
+      await dragTo(page, '.bot-cards [data-arg="U"]', '.bot-plan');
+      assert.equal(
+        await page.locator('.bot-plan [data-act="unplan"]').count(),
+        1,
+        'an arrow dragged into the plan'
+      );
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      const { context, page, errors } = await open('#/try/window-mosaic', { seed: state({ band: '3-5' }) });
+      await page.waitForSelector('.mos');
+      const pot = await page.locator('.mos-pot').first().getAttribute('data-arg');
+      for (let i = 0; i < 4; i++)
+        await dragTo(page, `.mos-pot[data-arg="${pot}"]`, `.mos-pane[data-arg="${i}"]`);
+      await page.click('[data-act="sun"]');
+      assert.match(await caption(page), /not like the card/);
+      assert(await page.locator('.mos-pane.nope').count(), 'squares that do not match are marked');
+      assert.equal(await page.locator('.mos.lit').count(), 0);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      const { context, page, errors } = await open('#/try/monster-maker', { seed: state({ band: '8-12' }) });
+      await page.waitForSelector('.mon');
+      assert.match(
+        await page.locator('.mon-order').innerText(),
+        /\bno (horns|hat)\b/,
+        'older children meet “no”'
+      );
+      await page.click('[data-act="wake"]');
+      assert.match(await page.locator('.mon-says').innerText(), /The order says/);
+      const part = await page.locator('.mon-part:not(.on)').first().getAttribute('data-arg');
+      await dragTo(page, `.mon-part[data-arg="${part}"]`, '.mon-stage');
+      assert.equal(
+        await page.locator(`.mon-part[data-arg="${part}"].on`).count(),
+        1,
+        'a part dragged onto the monster'
+      );
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      const { context, page, errors } = await open('#/try/rhyme-pond', { seed: state({ band: '8-12' }) });
+      await page.waitForSelector('.pond');
+      const pad = (await page.locator('.pond-word b').innerText()).trim();
+      const p = PONDS[pad];
+      const no = p.other[0];
+      await page.click(`.pond-frog[data-arg="${no}"]`);
+      assert.match(await caption(page), /do not|look alike/);
+      assert.equal(
+        await page.locator('.pond-sitter').count(),
+        0,
+        'a frog that does not rhyme stays on the bank'
+      );
+      await dragTo(page, `.pond-frog[data-arg="${p.rhyme[0]}"]`, '.pond-pad');
+      assert.equal(await page.locator('.pond-sitter').count(), 1, 'a rhyming frog dragged onto the pad');
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      const { context, page, errors } = await open('#/try/body-clues', { seed: state({ band: '5-8' }) });
+      await page.waitForSelector('.bc');
+      const c = await page.locator('.bc-chip').first().getAttribute('data-arg');
+      const wrongPlace = Object.keys({ face: 1, chest: 1, tummy: 1, hands: 1, legs: 1 }).find(
+        x => x !== CLUES[c].place
+      );
+      await page.click(`.bc-chip[data-arg="${c}"]`);
+      await page.click(`.bc-place[data-arg="${wrongPlace}"]`);
+      assert.match(await caption(page), /is not on the/);
+      await dragTo(page, `.bc-chip[data-arg="${c}"]`, `.bc-place[data-arg="${CLUES[c].place}"]`);
+      assert.equal(await page.locator('.bc-place.has').count(), 1, 'a clue dragged onto the body');
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    // Each friend's card shows their new game in every age group.
+    for (const band of ['3-5', '8-12']) {
+      const { context, page, errors } = await open('#/', { seed: state({ band }) });
+      await page.click('.ring-kid[data-arg="lily"]');
+      await page.waitForSelector('.offer-card');
+      assert.match(await page.locator('.offer-steps').innerText(), /Window mosaic/);
+      assert.match(await page.locator('.offer-steps').innerText(), /Rhyme pond/);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+  }
+
   // 1d. All games: the child opens the games page from the circle and plays any game straight away.
   {
     const { context, page, errors } = await open('#/', { seed: state({ rewards: ['bubbles', 'music'] }) });
@@ -904,8 +1255,8 @@ function state(child = {}, goals = null) {
     await page.waitForSelector('.games');
     assert.equal(
       await page.locator('.game-card').count(),
-      53,
-      '37 shared games and 8 for each older age group'
+      61,
+      '45 shared games and 8 for each older age group'
     );
     await axeCheck(page, 'games');
     const body = await page.locator('body').innerText();

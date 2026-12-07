@@ -22,7 +22,15 @@ export const KIDS = [
     problem: 'I don’t know how to join in at playtime, so I often play on my own.',
     course: {
       title: 'Joining in',
-      goals: ['social-words', 'take-turns', 'catch-names', 'feelings', 'catch-clues']
+      goals: [
+        'social-words',
+        'kind-cafe',
+        'take-turns',
+        'catch-names',
+        'feelings',
+        'catch-clues',
+        'body-clues'
+      ]
     },
     offer: 'These games help me practise what to say to friends and how to take turns.'
   },
@@ -40,7 +48,7 @@ export const KIDS = [
     problem: 'My friends don’t always understand what I want to say.',
     course: {
       title: 'Asking with my tablet',
-      goals: ['ask-want', 'ask-help', 'ask-more', 'know-food', 'know-things']
+      goals: ['ask-want', 'robo-chef', 'ask-help', 'ask-more', 'know-food', 'know-things', 'kind-cafe']
     },
     offer: 'These games help me ask for what I want, and ask for help when I’m stuck.'
   },
@@ -56,7 +64,10 @@ export const KIDS = [
     hello: 'Hi! My ear defenders keep it quiet.',
     gain: 'Practise noticing big feelings and calming down',
     problem: 'When the classroom gets loud, my body feels too much and I can’t calm down.',
-    course: { title: 'Calm body', goals: ['feelings-scale', 'calm-breathe', 'feelings', 'calm-choose'] },
+    course: {
+      title: 'Calm body',
+      goals: ['feelings-scale', 'body-clues', 'calm-breathe', 'feelings', 'calm-choose', 'window-mosaic']
+    },
     offer: 'These games help me notice how big my feelings are, calm my body and say how I feel.'
   },
   {
@@ -73,7 +84,7 @@ export const KIDS = [
     problem: 'Numbers get muddled in my head when we do maths.',
     course: {
       title: 'Number games',
-      goals: ['ten-frame', 'number-track', 'count-5', 'patterns', 'count-10']
+      goals: ['ten-frame', 'fair-share', 'number-track', 'count-5', 'patterns', 'count-10', 'garden-robot']
     },
     offer: 'These games help me see numbers, make 10 and count on.'
   },
@@ -91,7 +102,15 @@ export const KIDS = [
     problem: 'The teacher says lots of words I don’t know, and then I don’t know what to do.',
     course: {
       title: 'Words and stories',
-      goals: ['story-time', 'story-retell', 'in-on-under', 'spy-clues', 'know-animals']
+      goals: [
+        'story-time',
+        'monster-maker',
+        'story-retell',
+        'in-on-under',
+        'spy-clues',
+        'know-animals',
+        'robo-chef'
+      ]
     },
     offer: 'These games help me learn words, enjoy stories, tell them back and follow directions.'
   },
@@ -107,7 +126,10 @@ export const KIDS = [
     hello: 'Hello! Step, step, step!',
     gain: 'Practise hearing sounds and matching letters',
     problem: 'Letters and sounds are tricky for me when we learn to read.',
-    course: { title: 'Sounds and letters', goals: ['first-sounds', 'sound-boxes', 'letters', 'build-words'] },
+    course: {
+      title: 'Sounds and letters',
+      goals: ['first-sounds', 'rhyme-pond', 'sound-boxes', 'letters', 'build-words', 'monster-maker']
+    },
     offer: 'These games help me hear each sound in a word and match it to letters.'
   },
   {
@@ -122,7 +144,10 @@ export const KIDS = [
     hello: 'Hi! Tap, tap goes my cane.',
     gain: 'Practise planning moves, step by step',
     problem: 'My body doesn’t do what I plan. Catching, balancing and zipping my coat are hard.',
-    course: { title: 'Plan and move', goals: ['move-plan', 'watch-do', 'pack-bag', 'routines'] },
+    course: {
+      title: 'Plan and move',
+      goals: ['move-plan', 'garden-robot', 'watch-do', 'pack-bag', 'routines', 'fair-share']
+    },
     offer: 'These games help me plan a move, do everyday jobs step by step and check them.'
   },
   {
@@ -139,7 +164,7 @@ export const KIDS = [
     problem: 'In class I keep looking around. I can’t keep my mind on the work the teacher gives me.',
     course: {
       title: 'Focus games',
-      goals: ['star-hunt', 'spot-diff', 'remember-plan', 'star-grid', 'pairs']
+      goals: ['star-hunt', 'window-mosaic', 'spot-diff', 'remember-plan', 'star-grid', 'pairs', 'rhyme-pond']
     },
     offer: 'These games help me look carefully, listen and check my work.'
   }
@@ -193,28 +218,29 @@ const MOODS = {
   },
   surprised: { mouth: '', brows: 'M51 45Q57 40 63 44M77 44Q83 40 89 45', eyes: 4.4, open: true }
 };
-// Older children get their own games with their own look: each friend offers three, starting with
-// their own (Explorer games for 5–8, Mission lab games for 8–12).
+// Older children get their own games with their own look: each friend offers three of them, starting
+// with their own (Explorer games for 5–8, Mission lab games for 8–12), plus two games for every age
+// group that grow with the child (round 15): the friend's own new game second and a shared one last.
 export const BAND_COURSES = {
   '5-8': {
-    leo: ['comic-chat', 'market-stall', 'worry-jars'],
-    mia: ['market-stall', 'comic-chat', 'coin-shop'],
-    sam: ['worry-jars', 'comic-chat', 'build-plan'],
-    ava: ['coin-shop', 'treasure-map', 'build-plan'],
-    noah: ['treasure-map', 'sound-bridge', 'backpack-hunt'],
-    zara: ['sound-bridge', 'treasure-map', 'market-stall'],
-    ben: ['build-plan', 'backpack-hunt', 'coin-shop'],
-    lily: ['backpack-hunt', 'build-plan', 'treasure-map']
+    leo: ['comic-chat', 'kind-cafe', 'market-stall', 'worry-jars', 'body-clues'],
+    mia: ['market-stall', 'robo-chef', 'comic-chat', 'coin-shop', 'kind-cafe'],
+    sam: ['worry-jars', 'body-clues', 'comic-chat', 'build-plan', 'window-mosaic'],
+    ava: ['coin-shop', 'fair-share', 'treasure-map', 'build-plan', 'garden-robot'],
+    noah: ['treasure-map', 'monster-maker', 'sound-bridge', 'backpack-hunt', 'robo-chef'],
+    zara: ['sound-bridge', 'rhyme-pond', 'treasure-map', 'market-stall', 'monster-maker'],
+    ben: ['build-plan', 'garden-robot', 'backpack-hunt', 'coin-shop', 'fair-share'],
+    lily: ['backpack-hunt', 'window-mosaic', 'build-plan', 'treasure-map', 'rhyme-pond']
   },
   '8-12': {
-    leo: ['group-chat', 'lost-desk', 'thought-detective'],
-    mia: ['lost-desk', 'group-chat', 'party-budget'],
-    sam: ['thought-detective', 'group-chat', 'day-planner'],
-    ava: ['party-budget', 'day-planner', 'signal-scan'],
-    noah: ['word-files', 'word-lab', 'lost-desk'],
-    zara: ['word-lab', 'word-files', 'signal-scan'],
-    ben: ['day-planner', 'signal-scan', 'party-budget'],
-    lily: ['signal-scan', 'day-planner', 'word-lab']
+    leo: ['group-chat', 'kind-cafe', 'lost-desk', 'thought-detective', 'body-clues'],
+    mia: ['lost-desk', 'robo-chef', 'group-chat', 'party-budget', 'kind-cafe'],
+    sam: ['thought-detective', 'body-clues', 'group-chat', 'day-planner', 'window-mosaic'],
+    ava: ['party-budget', 'fair-share', 'day-planner', 'signal-scan', 'garden-robot'],
+    noah: ['word-files', 'monster-maker', 'word-lab', 'lost-desk', 'robo-chef'],
+    zara: ['word-lab', 'rhyme-pond', 'word-files', 'signal-scan', 'monster-maker'],
+    ben: ['day-planner', 'garden-robot', 'signal-scan', 'party-budget', 'fair-share'],
+    lily: ['signal-scan', 'window-mosaic', 'day-planner', 'word-lab', 'rhyme-pond']
   }
 };
 /** A friend's course for this child's age group: their own games for older children. */

@@ -47,6 +47,16 @@ import budget from './lab/budget.js';
 import wordcase from './lab/wordcase.js';
 import wordlab from './lab/wordlab.js';
 
+// Round 15: one more game for every area, for every age group.
+import kindcafe from './fun/kindcafe.js';
+import robochef from './fun/robochef.js';
+import bodyclues from './fun/bodyclues.js';
+import fairshare from './fun/fairshare.js';
+import monster from './fun/monster.js';
+import frogs from './fun/frogs.js';
+import robot from './fun/robot.js';
+import mosaic from './fun/mosaic.js';
+
 export const TEMPLATES = {
   find,
   sort,
@@ -93,5 +103,13 @@ export const TEMPLATES = {
   lostdesk,
   budget,
   wordcase,
-  wordlab
+  wordlab,
+  kindcafe,
+  robochef,
+  bodyclues,
+  fairshare,
+  monster,
+  frogs,
+  robot,
+  mosaic
 };

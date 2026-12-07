@@ -237,6 +237,21 @@ Each older group also has eight games of its own. The evidence notes below are a
 
 The two looks (Explorer for 5–8, Mission lab for 8–12) are a design choice so the games feel right for older children. They are not a research finding.
 
+## Games for every age group (round 15)
+
+These eight games work for all three age groups and get harder with age. Each friend offers two of them.
+
+| Area     | Game                | What it practises                                   | What the research says                                                                                                                                                        |
+| -------- | ------------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Feelings | The Kindness Café   | Noticing what someone needs and helping             | Direct social skills teaching with practice is an evidence-based practice (Hume et al., 2021). The game cannot show how a child responds to real people.                      |
+| Talking  | Robo-Chef’s kitchen | Building a full request from word cards             | Aided language (AAC) interventions with partner modelling have good support (Biggs, Carter & Gilson, 2018). Real requests to real people matter most.                         |
+| Calm     | Body clues          | Noticing body signs of a big feeling                | Noticing body signs is part of CBT for anger and anxiety (Sukhodolsky et al., 2013). Body-awareness teaching for young children has little controlled research. Pretend only. |
+| Numbers  | Fair share picnic   | Sharing out equally; leftovers                      | Number skills grow with clear teaching and practice with real things (Building Blocks, What Works Clearinghouse). Sharing by dealing is an early way into division.           |
+| Words    | Monster workshop    | Following describing words, numbers and “no”        | Direct vocabulary teaching used in play helps (Marulis & Neuman, 2010).                                                                                                       |
+| Reading  | Rhyme pond          | Hearing rhymes; rhymes that are spelled differently | Phonological awareness supports early reading when taught clearly and linked to letters (National Reading Panel). The app saves taps, not reading.                            |
+| Thinking | Garden robot        | Planning a sequence of steps and checking it        | Little controlled research on programming toys for children with additional needs. A fun way to talk about plans, not a treatment.                                            |
+| Focus    | Window mosaic       | Copying a pattern carefully and checking it         | Screen attention training on its own transfers little to everyday attention (Melby-Lervåg & Hulme, 2013; Cortese et al., 2015).                                               |
+
 ## How the games are built
 
 - **Why?** Under every game, next to Help, Say again and Break, a "Why?" button opens a panel for
