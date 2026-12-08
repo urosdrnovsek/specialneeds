@@ -1,0 +1,1639 @@
+/* Round 16 games: eight more games, each built on a well-studied way of teaching. */
+
+/* Shared: cards that are picked up and placed. */
+.chain-tile,
+.pup-card,
+.brave-card,
+.web-card,
+.lt-toy,
+.nl-btn,
+.lt-still {
+  border: 3px solid transparent;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 0 #e3d6bf;
+  font-weight: 800;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.chain-tile.held,
+.pup-card.held,
+.brave-card.held,
+.web-card.held,
+.lt-toy.held,
+.post-parcel.held {
+  border-color: var(--go);
+  box-shadow: 0 0 0 4px rgba(35, 119, 74, 0.25);
+  transform: translateY(-4px);
+}
+:is(.chain-slot, .pup-slot, .brave-rung, .web-thread, .lt-spot, .tl-spot, .post-bag).ready {
+  outline: 3px dashed rgba(35, 119, 74, 0.6);
+  outline-offset: 2px;
+}
+
+/* ---------- Snail race ---------- */
+.snail {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.snail-svg {
+  width: 100%;
+  height: auto;
+}
+.snail-track {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: min(100%, 760px);
+}
+.snail-start {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: #eef6e8;
+  font-weight: 800;
+}
+.snail-start .snail-me {
+  width: 52px;
+}
+.snail-row {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+}
+.snail-sq {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  aspect-ratio: 1;
+  min-height: 46px;
+  padding: 2px;
+  border: 3px solid #c9b48d;
+  border-radius: 12px;
+  background: #fffdf6;
+  font-weight: 900;
+  font-size: 1.05rem;
+}
+.snail-sq b {
+  position: absolute;
+  top: 3px;
+  left: 6px;
+}
+.snail-sq:disabled {
+  opacity: 1;
+}
+.snail-sq.been {
+  background: #e7f4dd;
+  border-color: #8cc276;
+}
+.snail-sq.lettuce {
+  background: #d9f0c8;
+}
+.snail-food {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.snail-me {
+  display: block;
+  width: 86%;
+  margin-top: auto;
+  animation: drop-in 0.35s;
+  cursor: grab;
+}
+.snail-spinner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 6px 18px 6px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--go);
+  color: #fff;
+  font-weight: 900;
+  font-size: 1.15rem;
+  box-shadow: 0 5px 0 var(--go-dark);
+}
+.snail-spinner.used {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 5px 0 #e3d6bf;
+  opacity: 1;
+}
+.spin-face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #fff8d6;
+  border: 3px solid #2e3a3f;
+  color: var(--ink);
+}
+.snail-spinner.used .spin-face {
+  animation: spin 0.6s ease-out;
+}
+.spin-dots {
+  width: 40px;
+  height: 40px;
+}
+.spin-face b {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #2e3a3f;
+  color: #fff;
+  font-size: 0.85rem;
+}
+/* The empty number line (8–12). */
+.snail.line {
+  gap: 10px;
+}
+.snail-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 16px;
+  background: #fff8d6;
+  border: 3px solid #e0c56a;
+  font-size: 1.1rem;
+}
+.snail-card b {
+  font-size: 1.8rem;
+}
+.snail-card small {
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+.nl {
+  position: relative;
+  width: calc(100% - 40px);
+  max-width: 860px;
+  height: 120px;
+  margin: 0 20px;
+}
+.nl-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 78px;
+  height: 6px;
+  border-radius: 3px;
+  background: #2e3a3f;
+}
+.nl-tick {
+  position: absolute;
+  top: 70px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+.nl-tick i {
+  width: 3px;
+  height: 22px;
+  background: #2e3a3f;
+}
+.nl-from {
+  position: absolute;
+  top: 72px;
+  width: 12px;
+  height: 18px;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  background: #f4a259;
+}
+.nl-jump {
+  position: absolute;
+  top: 46px;
+  height: 30px;
+  border: 3px solid #5b8fd9;
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+}
+.nl-jump.one {
+  top: 62px;
+  height: 14px;
+  border-color: #9b6bd1;
+}
+.nl-snail {
+  position: absolute;
+  top: 0;
+  width: 54px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: left 0.3s;
+}
+.nl-snail b {
+  margin-top: -4px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: #fff;
+  border: 2px solid #2e3a3f;
+  font-size: 0.85rem;
+}
+.nl-food {
+  position: absolute;
+  right: -18px;
+  top: 30px;
+  font-size: 1.7rem;
+}
+.nl-sum {
+  margin: 0;
+  font-weight: 800;
+}
+.nl-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.nl-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 4px 14px 4px 6px;
+  font-size: 1rem;
+}
+.nl-btn.back {
+  color: var(--ink-soft);
+}
+
+/* ---------- Wizard word chain ---------- */
+.chain {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.chain-stage {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 18px;
+}
+.chain-now {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 10px 30px 10px 10px;
+  border-radius: 24px;
+  background: radial-gradient(circle, #f4ecff, #e2d5f7);
+}
+.tok.chain-big {
+  width: 120px;
+  height: 120px;
+  margin: 0;
+}
+.tok.chain-big .tok-emoji {
+  font-size: 4.4rem;
+}
+.chain-pic.poof .tok {
+  animation: pop-in 0.5s;
+}
+.chain-wizard {
+  position: absolute;
+  right: -10px;
+  bottom: -4px;
+  font-size: 2.6rem;
+}
+.chain-next {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 16px;
+  background: #fff8d6;
+  border: 3px dashed #e0c56a;
+  font-weight: 800;
+}
+.chain-next .tok {
+  margin: 0;
+}
+.chain-word {
+  display: flex;
+  gap: 8px;
+}
+.chain-slot {
+  display: grid;
+  place-items: center;
+  min-width: 70px;
+  height: 80px;
+  padding: 0 8px;
+  border: 3px solid #7c5cbf;
+  border-radius: 14px;
+  background: #fff;
+  font-size: 2.6rem;
+  font-weight: 900;
+  font-family: 'Andika', var(--font);
+  color: var(--ink);
+}
+.chain-slot.empty {
+  border-style: dashed;
+  color: #b6a6d6;
+  font-size: 1.8rem;
+}
+.chain-trail {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 10px;
+  color: var(--ink-soft);
+  font-weight: 800;
+}
+.chain-trail span {
+  display: inline-flex;
+  align-items: center;
+}
+.chain-trail span + span::before {
+  content: '→';
+  margin-right: 8px;
+}
+.chain-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.chain-tile {
+  min-width: 64px;
+  min-height: 64px;
+  padding: 0 10px;
+  font-size: 2rem;
+  font-family: 'Andika', var(--font);
+}
+.chain-tile.rub {
+  font-size: 1.7rem;
+}
+
+/* ---------- Puppet show ---------- */
+.pup {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.pup-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+.pup-picture {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 16px;
+  background: #fff8d6;
+  border: 3px solid #e0c56a;
+  font-weight: 800;
+}
+.pup-scene {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 2.6rem;
+}
+.pup-scene b {
+  font-size: 1.6rem;
+  align-self: flex-start;
+}
+.pup-arrow {
+  font-size: 1.6rem;
+  font-weight: 900;
+}
+.pup-theatre {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: min(100%, 360px);
+  min-height: 150px;
+  padding: 34px 12px 8px;
+  border-radius: 18px;
+  background: linear-gradient(#5b2a86, #3d1d5c);
+  border: 4px solid #8a5d3b;
+  color: #fff;
+  overflow: hidden;
+}
+.pup-curtain {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 26px;
+  background: repeating-linear-gradient(90deg, #c0392b 0 20px, #a93226 20px 40px);
+  border-bottom: 3px solid #f1c40f;
+}
+.pup-floor {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 40px;
+  width: 100%;
+  min-height: 70px;
+  padding-bottom: 6px;
+  border-bottom: 8px solid #8a5d3b;
+}
+.pup-floor em {
+  color: #e8dcf5;
+  font-size: 0.95rem;
+}
+.puppet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 3rem;
+  line-height: 1;
+}
+.puppet b {
+  position: absolute;
+  top: -22px;
+  font-size: 1.4rem;
+}
+.pup-says {
+  margin-top: 6px;
+  font-weight: 800;
+  text-align: center;
+}
+.pup-theatre.bravo {
+  box-shadow: 0 0 0 4px #f1c40f;
+}
+/* The puppets act out the sentence that was built. */
+.puppet.doer.act-chases {
+  animation: pup-chase 1.2s ease-in-out 2;
+}
+.puppet.getter.act-chases {
+  animation: pup-flee 1.2s ease-in-out 2;
+}
+.puppet.doer:is(.act-pushes, .act-hugs, .act-tickles, .act-splashes, .act-washes) {
+  animation: pup-lean 0.8s ease-in-out 3;
+}
+.puppet.getter.act-pushes {
+  animation: pup-tip 0.8s ease-in-out 3;
+}
+.puppet.getter:is(.act-tickles, .act-splashes, .act-washes) {
+  animation: wobble 0.5s ease-in-out 4;
+}
+.puppet.getter.act-hugs {
+  animation: pup-lean-back 0.8s ease-in-out 3;
+}
+.puppet.doer:is(.act-jumps, .act-dances) {
+  animation: hop 0.5s ease-in-out 4;
+}
+.puppet.doer.act-sleeps {
+  animation: breathe-slow 2s ease-in-out 2;
+}
+.puppet.doer.act-sings {
+  animation: wobble 0.7s ease-in-out 3;
+}
+@keyframes pup-chase {
+  50% {
+    transform: translateX(22px);
+  }
+}
+@keyframes pup-flee {
+  50% {
+    transform: translateX(26px);
+  }
+}
+@keyframes pup-lean {
+  50% {
+    transform: translateX(14px) rotate(8deg);
+  }
+}
+@keyframes pup-lean-back {
+  50% {
+    transform: translateX(-10px);
+  }
+}
+@keyframes pup-tip {
+  50% {
+    transform: translateX(10px) rotate(14deg);
+  }
+}
+.pup-sentence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 16px;
+  background: #f4f6f7;
+}
+.pup-fixed {
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+.pup-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 110px;
+  min-height: 58px;
+  padding: 4px 12px 4px 6px;
+  border: 3px dashed;
+  background: #fff;
+  font-weight: 800;
+}
+.pup-slot small {
+  color: var(--ink-soft);
+}
+/* Who does it: an orange oval; who it happens to: a blue oval; the doing word: a green hexagon. */
+.pup-slot.doer {
+  border-color: #e67e22;
+  border-radius: 999px;
+  background: #fff4e8;
+}
+.pup-slot.getter {
+  border-color: #3f7fd1;
+  border-radius: 999px;
+  background: #eaf2fc;
+}
+.pup-slot.verb {
+  border-color: #2fa84f;
+  background: #eaf7ee;
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%);
+  border-radius: 0;
+  padding: 4px 18px 4px 14px;
+}
+.pup-slot.has {
+  border-style: solid;
+}
+.pup-cards {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.pup-card {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 4px 12px 4px 4px;
+}
+.pup-card.animal {
+  border-radius: 999px;
+}
+.pup-card.verb {
+  border-radius: 8px;
+}
+.pup-show {
+  min-height: 56px;
+  padding: 8px 22px;
+}
+
+/* ---------- Where will Teddy look? ---------- */
+.tl {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.tl-room {
+  position: relative;
+  width: min(100%, 620px);
+  padding: 0 10px 10px;
+  border-radius: 20px;
+  /* The back wall, then the floor: Teddy and the boxes stand on the floor. */
+  --wall: 110px;
+  background: linear-gradient(#fdf1dc 0 var(--wall), #e9cfa6 var(--wall));
+  border: 3px solid #d9c3a0;
+}
+.tl-wall {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: var(--wall);
+  padding: 10px 6px 0;
+}
+.tl-window {
+  display: grid;
+  place-items: end center;
+  width: 110px;
+  height: 80px;
+  border: 6px solid #8a5d3b;
+  border-radius: 8px;
+  background: linear-gradient(#bfe6fb, #e8f6fd);
+  overflow: hidden;
+}
+.tl-window.watching {
+  box-shadow: 0 0 0 4px #f1c40f;
+}
+.tok.tl-peek {
+  width: 64px;
+  height: 64px;
+  margin: 0 0 -14px;
+  background: none;
+  box-shadow: none;
+}
+.tl-door {
+  width: 64px;
+  height: 100px;
+  border: 5px solid #6b4a35;
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  background: #b98a52;
+  transform-origin: left;
+  transform: perspective(200px) rotateY(-50deg);
+}
+.tl-door.shut {
+  transform: none;
+}
+.tl-floor {
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  justify-items: center;
+  align-items: end;
+  gap: 8px;
+  padding-top: 70px;
+}
+.tl-spot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 120px;
+  padding: 2px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  font-weight: 800;
+}
+.tl-box-svg {
+  width: 100%;
+  height: auto;
+}
+.tl-teddy {
+  position: absolute;
+  top: 120px;
+  left: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 84px;
+  transition:
+    left 0.6s,
+    top 0.6s,
+    opacity 0.4s;
+  pointer-events: none;
+}
+.tok.tl-bear {
+  width: 76px;
+  height: 76px;
+  margin: 0;
+  background: none;
+  box-shadow: none;
+}
+.tl-teddy.out,
+.tl-teddy.window {
+  opacity: 0;
+}
+.tl-teddy.room {
+  left: 8px;
+}
+/* Teddy stands beside the place he looks in (places are spread evenly along the floor). */
+.tl-teddy.at-red {
+  left: calc(100% / var(--n) * 0.5 - 20px);
+  top: 100px;
+}
+.tl-teddy.at-blue {
+  left: calc(100% / var(--n) * 1.5 - 20px);
+  top: 100px;
+}
+.tl-teddy.at-basket {
+  left: calc(100% / var(--n) * 2.5 - 20px);
+  top: 100px;
+}
+.tl-bubble {
+  position: absolute;
+  bottom: 86%;
+  left: 60%;
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 56px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #2e3a3f;
+}
+.tl-bubble svg {
+  width: 40px;
+}
+.tl-bubble i {
+  position: absolute;
+  left: -6px;
+  bottom: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #2e3a3f;
+}
+.tl-teddy.at-basket .tl-bubble {
+  left: auto;
+  right: 60%;
+}
+.tl-teddy.at-basket .tl-bubble i {
+  left: auto;
+  right: -6px;
+}
+.tl-bubble.his {
+  border-color: #8e5bd1;
+}
+.tl-yay {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  font-size: 1.6rem;
+}
+/* Teddy's toy sits in the box it is in: tap the box (or drag it) to pick the toy up; it lifts out. */
+.tl-in {
+  transition: transform 0.25s;
+}
+.tl-spot.lifted .tl-in {
+  transform: translateY(-22px);
+}
+.tl-spot.lifted {
+  box-shadow: 0 0 0 4px rgba(35, 119, 74, 0.3);
+}
+.tl-spot[data-drag='toy'] {
+  cursor: grab;
+}
+
+/* ---------- Brave steps ---------- */
+.brave {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(150px, 220px) minmax(220px, 340px);
+  grid-template-areas: 'left ladder' 'cards cards';
+  justify-content: center;
+  align-items: start;
+  gap: 12px 18px;
+}
+.brave-left {
+  grid-area: left;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.brave-goal {
+  display: flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 14px;
+  background: #fff8d6;
+  border: 2px solid #e0c56a;
+  font-weight: 800;
+}
+.brave-meter {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 34px;
+  border-radius: 999px;
+  background: #eef1f2;
+  border: 3px solid #2e3a3f;
+  overflow: hidden;
+}
+.brave-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--lv) * 20%);
+  background: linear-gradient(90deg, #6cbf6a, #f4c430, #e2675b);
+  background-size: 500% 100%;
+  transition: width 1.2s ease-out;
+}
+.brave-meter b {
+  position: relative;
+  margin-left: 10px;
+}
+.brave-breathe {
+  min-height: 56px;
+  padding: 8px 16px;
+}
+.brave-ladder {
+  grid-area: ladder;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 12px;
+  border-left: 8px solid #8a5d3b;
+  border-right: 8px solid #8a5d3b;
+  border-radius: 6px;
+}
+.brave-rungrow {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.brave-rung {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 2px 8px 2px 4px;
+  border: 3px dashed #c9a46a;
+  border-radius: 10px;
+  background: #fffaf0;
+  font-weight: 800;
+  font-size: 0.92rem;
+  text-align: left;
+  line-height: 1.15;
+}
+.brave-rung:disabled {
+  opacity: 1;
+}
+.brave-rung.has {
+  border-style: solid;
+  border-color: #c98d4a;
+  border-bottom-width: 7px;
+}
+.brave-rung.done {
+  background: #e7f4dd;
+}
+.brave-rung.here {
+  background: #fff1cc;
+}
+.brave-kid {
+  position: absolute;
+  right: -46px;
+  top: 50%;
+  width: 54px;
+  height: 54px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fde9c9;
+  border: 3px solid #2e3a3f;
+  animation: drop-in 0.4s;
+}
+.brave-kid svg {
+  width: 100%;
+  height: 100%;
+}
+.brave-kid.calm {
+  box-shadow: 0 0 0 4px #6cbf6a;
+}
+.brave-ground {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  border-top: 6px solid #7aa35d;
+}
+.brave-ground .brave-kid {
+  position: static;
+  transform: none;
+  margin-right: 8px;
+}
+.brave-climb {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 4px 12px 4px 4px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--go);
+  color: #fff;
+  font-weight: 900;
+  box-shadow: 0 4px 0 var(--go-dark);
+}
+.brave-climb:disabled {
+  opacity: 0.45;
+}
+.brave-cards {
+  grid-area: cards;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.brave-card {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  max-width: 230px;
+  padding: 4px 10px 4px 4px;
+  text-align: left;
+  line-height: 1.15;
+}
+
+/* ---------- Post office switch ---------- */
+.post {
+  width: 100%;
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.post-sign {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 16px;
+  padding: 8px 18px;
+  border-radius: 14px;
+  background: #fff8d6;
+  border: 4px solid #2e3a3f;
+  font-weight: 900;
+}
+.post-sign.flash {
+  animation: pop-in 0.5s;
+  box-shadow: 0 0 0 6px #f1c40f;
+}
+.post-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.post-rule.big {
+  font-size: 1.4rem;
+}
+.gold-chip,
+.plain-chip {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: #f3e1c2;
+  border: 2px solid #2e3a3f;
+}
+.gold-chip {
+  border: 5px solid #d4a017;
+}
+.post-belt {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: repeating-linear-gradient(90deg, #6c7a80 0 12px, #5a676c 12px 24px);
+}
+.post-parcel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+.post-parcel.first {
+  padding: 2px 4px;
+  cursor: grab;
+}
+.post-parcel.wait {
+  opacity: 0.85;
+}
+.post-left {
+  align-self: center;
+  margin-left: 6px;
+  color: #fff;
+  font-weight: 800;
+}
+.post-bags {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+.post-bag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 150px;
+  padding: 6px;
+  border: 0;
+  border-radius: 16px;
+  background: #f4f6f7;
+  font-weight: 800;
+}
+.post-bag-svg {
+  width: 100px;
+  height: auto;
+}
+.post-in {
+  display: flex;
+  gap: 2px;
+  min-height: 24px;
+}
+.post-van {
+  font-size: 3rem;
+  animation: drive-off 1.4s ease-in forwards;
+}
+@keyframes drive-off {
+  to {
+    transform: translateX(160px);
+    opacity: 0;
+  }
+}
+
+/* ---------- Spider's word web ---------- */
+.web {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 20px;
+}
+.web-area {
+  position: relative;
+  width: min(100%, 440px);
+  aspect-ratio: 1;
+}
+.web-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.web-word {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 18px;
+  background: #fff;
+  border: 3px solid #2e3a3f;
+  font-size: 1.15rem;
+}
+.web-word .tok {
+  margin: 0;
+}
+.web-thread {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 130px;
+  min-height: 56px;
+  padding: 4px 8px;
+  border: 3px dashed #9aa9b0;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  font-weight: 800;
+  font-size: 0.9rem;
+  line-height: 1.1;
+}
+.web-thread small {
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+}
+.web-thread.has {
+  border-style: solid;
+  border-color: #2e3a3f;
+}
+.web-thread .tok {
+  margin: 2px 0 0;
+}
+.web-thread.has {
+  flex-direction: column;
+}
+.web-spider {
+  position: absolute;
+  right: 4%;
+  top: 2%;
+  font-size: 2rem;
+  transition:
+    right 0.8s,
+    top 0.8s;
+}
+.web.done .web-spider {
+  right: 44%;
+  top: 30%;
+}
+.web.done .web-svg {
+  filter: drop-shadow(0 0 6px #fff6c2);
+}
+.web-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 360px;
+}
+.web-card {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 4px 12px 4px 4px;
+}
+
+/* ---------- Traffic light toys ---------- */
+.lt {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 14px;
+}
+.lt-ask {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: min(100%, 300px);
+}
+.lt-light {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #3d4a50;
+  border: 3px solid #2e3a3f;
+}
+.lt-light i {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  opacity: 0.2;
+}
+.lt-light i.red {
+  background: #d94b4b;
+}
+.lt-light i.green {
+  background: #2fa84f;
+}
+.lt-light i.purple {
+  background: #8e5bd1;
+}
+.lt-light i.on {
+  opacity: 1;
+  box-shadow: 0 0 14px 4px rgba(255, 255, 255, 0.55);
+}
+.lt-says {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 14px;
+  background: #fff;
+  border: 2px solid var(--line);
+  font-weight: 800;
+}
+.lt-says b {
+  font-size: 1.05rem;
+}
+.lt-still {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 4px 16px 4px 6px;
+  font-size: 1.05rem;
+}
+.lt-room {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(100%, 440px);
+}
+.lt-shelves {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 10px 0;
+  border: 6px solid #8a5d3b;
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  background: #f6e7cf;
+}
+.lt-spot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 92px;
+  padding: 4px 8px;
+}
+.lt-target {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+}
+.lt-spot small {
+  position: absolute;
+  right: 8px;
+  top: 4px;
+  color: var(--ink-soft);
+  font-weight: 800;
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+.lt-toys {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  min-height: 70px;
+}
+/* Shelves: the toys stand on the plank. */
+.lt-top,
+.lt-bottom {
+  border-bottom: 10px solid #8a5d3b;
+}
+.lt-floor {
+  display: flex;
+  gap: 10px;
+}
+.lt-floor .lt-spot {
+  flex: 1;
+}
+/* The mat lies on the floor; toys stand on it. */
+.lt-mat {
+  background: linear-gradient(transparent 70%, #7fb3d5 70%);
+  border-radius: 10px;
+}
+/* The toy box: toys inside it are partly hidden by its front. */
+.lt-box {
+  background: #c98d4a;
+  border: 4px solid #6b4a35;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.lt-box small {
+  z-index: 2;
+  color: #fff;
+  background: rgba(46, 58, 63, 0.75);
+  border-radius: 6px;
+  padding: 0 4px;
+}
+.lt-box .lt-toys {
+  transform: translateY(12px);
+}
+.lt-box-front {
+  position: absolute;
+  inset: auto 0 0;
+  height: 30px;
+  background: #b5773a;
+  border-top: 4px solid #6b4a35;
+  pointer-events: none;
+}
+.lt-toy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2px 4px;
+  font-size: 0.8rem;
+}
+.tok.lt-pic {
+  width: 46px;
+  height: 46px;
+  margin: 0;
+}
+.lt-count {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  color: var(--ink-soft);
+  font-weight: 800;
+}
+
+/* Phones: each game and its Help button fit on one screen. */
+/* Short screens (a landscape tablet): a tighter ladder so Help stays on screen. */
+@media (min-width: 561px) and (max-height: 820px) {
+  .brave-ladder {
+    gap: 3px;
+    padding: 4px 10px;
+  }
+  .brave-rung,
+  .brave-card {
+    min-height: 42px;
+  }
+  .brave-cards {
+    gap: 6px;
+  }
+}
+@media (max-width: 560px) {
+  .snail {
+    gap: 8px;
+  }
+  .snail-row {
+    gap: 3px;
+  }
+  .snail-sq {
+    min-height: 0;
+    border-width: 2px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+  }
+  .snail-sq b {
+    top: 1px;
+    left: 3px;
+  }
+  .snail-food {
+    font-size: 1.1rem;
+  }
+  .snail-spinner {
+    min-height: 54px;
+    font-size: 1rem;
+  }
+  .spin-face {
+    width: 44px;
+    height: 44px;
+  }
+  .spin-dots {
+    width: 32px;
+    height: 32px;
+  }
+  .nl {
+    width: calc(100% - 28px);
+    margin: 0 14px;
+    height: 110px;
+  }
+  .nl-tick {
+    font-size: 0.7rem;
+  }
+  .nl-tick:nth-child(odd of .nl-tick) b {
+    visibility: hidden;
+  }
+  .nl-snail {
+    width: 42px;
+  }
+  .nl-btn {
+    min-height: 48px;
+    padding: 2px 10px 2px 4px;
+    font-size: 0.9rem;
+  }
+
+  .chain {
+    gap: 8px;
+  }
+  .tok.chain-big {
+    width: 84px;
+    height: 84px;
+  }
+  .tok.chain-big .tok-emoji {
+    font-size: 3rem;
+  }
+  .chain-wizard {
+    font-size: 2rem;
+  }
+  .chain-slot {
+    min-width: 56px;
+    height: 64px;
+    font-size: 2.1rem;
+  }
+  .chain-tile {
+    min-width: 56px;
+    min-height: 56px;
+    font-size: 1.7rem;
+  }
+
+  .pup {
+    gap: 8px;
+  }
+  .pup-top {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .pup-picture {
+    padding: 4px 6px;
+    font-size: 0.8rem;
+  }
+  .pup-scene {
+    font-size: 1.8rem;
+  }
+  .pup-scene b,
+  .pup-arrow {
+    font-size: 1.1rem;
+  }
+  .pup-theatre {
+    flex: 1;
+    min-width: 0;
+    min-height: 120px;
+    padding: 28px 6px 6px;
+  }
+  .pup-floor {
+    gap: 20px;
+    min-height: 56px;
+  }
+  .puppet {
+    font-size: 2.3rem;
+  }
+  .pup-says {
+    font-size: 0.85rem;
+  }
+  .pup-sentence {
+    gap: 4px;
+    padding: 6px 4px;
+  }
+  .pup-slot {
+    min-width: 84px;
+    min-height: 50px;
+    font-size: 0.85rem;
+  }
+  .pup-card {
+    min-height: 46px;
+    font-size: 0.9rem;
+  }
+
+  .tl-room {
+    --wall: 84px;
+  }
+  .tl-wall {
+    height: 84px;
+  }
+  .tl-window {
+    width: 84px;
+    height: 64px;
+  }
+  .tl-door {
+    width: 48px;
+    height: 76px;
+  }
+  .tl-floor {
+    padding-top: 64px;
+  }
+  .tl-spot {
+    width: 90px;
+    font-size: 0.8rem;
+  }
+  .tl-teddy {
+    top: 92px;
+    width: 64px;
+  }
+  .tok.tl-bear {
+    width: 58px;
+    height: 58px;
+  }
+  .tl-teddy:is(.at-red, .at-blue, .at-basket) {
+    top: 80px;
+  }
+
+  .brave {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'left' 'ladder' 'cards';
+    gap: 8px;
+  }
+  .brave-left {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+  .brave-goal {
+    flex: 1 1 100%;
+    font-size: 0.85rem;
+  }
+  .brave-meter {
+    flex: 1;
+    height: 30px;
+  }
+  .brave-breathe {
+    min-height: 46px;
+    padding: 4px 12px;
+    font-size: 0.95rem;
+  }
+  .brave-ladder {
+    margin-right: 46px;
+    padding: 4px 8px;
+    gap: 3px;
+  }
+  .brave-rung {
+    min-height: 34px;
+    font-size: 0.8rem;
+  }
+  .brave-kid {
+    width: 42px;
+    height: 42px;
+    right: -50px;
+  }
+  .brave-ground {
+    min-height: 48px;
+  }
+  .brave-climb {
+    min-height: 44px;
+    font-size: 0.85rem;
+  }
+  .brave-card {
+    min-height: 44px;
+    max-width: 48%;
+    font-size: 0.8rem;
+  }
+
+  .post {
+    gap: 8px;
+  }
+  .post-rule.big {
+    font-size: 1.1rem;
+  }
+  .post-sign {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+  .post-bags {
+    gap: 12px;
+  }
+  .post-bag {
+    width: 130px;
+  }
+  .post-bag-svg {
+    width: 76px;
+  }
+
+  .web {
+    gap: 8px;
+  }
+  .web-area {
+    width: min(100%, 280px);
+  }
+  .web-thread {
+    max-width: 104px;
+    min-height: 48px;
+    padding: 2px 6px;
+    font-size: 0.78rem;
+  }
+  .web-thread small {
+    font-size: 0.68rem;
+  }
+  .web-word {
+    font-size: 0.95rem;
+    padding: 4px 6px;
+  }
+  .web-word .tok.lg {
+    width: 2.6em;
+    height: 2.6em;
+  }
+  .web-card {
+    min-height: 40px;
+    font-size: 0.85rem;
+  }
+
+  .lt {
+    gap: 8px;
+  }
+  .lt-ask {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    gap: 6px;
+  }
+  .lt-light {
+    padding: 4px 8px;
+  }
+  .lt-light i {
+    width: 26px;
+    height: 26px;
+  }
+  .lt-says {
+    font-size: 0.82rem;
+  }
+  .lt-still {
+    min-height: 46px;
+    font-size: 0.9rem;
+  }
+  .lt-spot {
+    min-height: 72px;
+  }
+  .lt-toys {
+    min-height: 58px;
+  }
+  .tok.lt-pic {
+    width: 36px;
+    height: 36px;
+  }
+  .lt-toy {
+    font-size: 0.7rem;
+  }
+}

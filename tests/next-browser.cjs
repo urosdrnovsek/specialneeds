@@ -215,6 +215,7 @@ function state(child = {}, goals = null) {
     assert.deepEqual(await page.locator('.offer-game > span:not([aria-hidden])').allInnerTexts(), [
       'What could I say?',
       'The Kindness Café',
+      'Where will Teddy look?',
       'My turn, your turn',
       'Catch!',
       'How do they feel?',
@@ -234,7 +235,16 @@ function state(child = {}, goals = null) {
     const s = await saved(page);
     assert.deepEqual(
       [...new Set(s.trials.map(t => t.g))],
-      ['social-words', 'kind-cafe', 'take-turns', 'catch-names', 'feelings', 'catch-clues', 'body-clues']
+      [
+        'social-words',
+        'kind-cafe',
+        'teddy-look',
+        'take-turns',
+        'catch-names',
+        'feelings',
+        'catch-clues',
+        'body-clues'
+      ]
     );
     assert.equal(s.sessions[0].k, 'leo');
     assert.deepEqual(errors, []);
@@ -466,6 +476,7 @@ function state(child = {}, goals = null) {
       assert.deepEqual(await names(), [
         'Group chat',
         'The Kindness Café',
+        'Where will Teddy look?',
         'Lost property desk',
         'Thought detective',
         'Body clues'
@@ -475,6 +486,7 @@ function state(child = {}, goals = null) {
       assert.deepEqual(await names(), [
         'Comic chat',
         'The Kindness Café',
+        'Where will Teddy look?',
         'Market stall',
         'Worry jars',
         'Body clues'
@@ -1248,6 +1260,367 @@ function state(child = {}, goals = null) {
     }
   }
 
+  // 1l. Round 16: eight more games, each built on a well-studied way of teaching (number-line board
+  // games, word chains, colourful sentence building, thought bubbles, a brave ladder, card sorting with
+  // a switch, word webs and a stop-and-go game). Each friend has their own one, third in the course.
+  {
+    const { pathToFileURL } = require('url');
+    const src = f => pathToFileURL(path.join(root, 'src', f)).href;
+    const { cards } = await import(src('templates/more/snail.js'));
+    const { CHAINS, PICS, parse, change } = await import(src('templates/more/wordchain.js'));
+    const { frame, sentence, meaning } = await import(src('templates/more/puppets.js'));
+    const { belief } = await import(src('templates/more/teddylook.js'));
+    const { FEARS, stepsFor } = await import(src('templates/more/brave.js'));
+    const { bagFor, rules } = await import(src('templates/more/sorter.js'));
+    const { WORDS, CARDS, spokesFor, describe } = await import(src('templates/more/wordweb.js'));
+    const { plan, goalSpot } = await import(src('templates/more/lights.js'));
+    const { GOALS } = await import(src('data/goals.js'));
+    const { KIDS, courseFor } = await import(src('art/children.js'));
+    const { rng } = await import(src('core/util.js'));
+    const NEW = {
+      'teddy-look': 'leo',
+      'puppet-show': 'mia',
+      'brave-steps': 'sam',
+      'snail-race': 'ava',
+      'word-web': 'noah',
+      'word-chain': 'zara',
+      'switch-sort': 'ben',
+      'light-toys': 'lily'
+    };
+    assert.equal(new Set(Object.keys(NEW).map(id => GOALS.find(g => g.id === id).area)).size, 8);
+    for (const band of ['3-5', '5-8', '8-12'])
+      for (const k of KIDS) {
+        const list = courseFor(k, { band }).goals;
+        const own = Object.keys(NEW).find(id => NEW[id] === k.id);
+        assert.equal(list[2], own, `${k.id} ${band}: their own new game comes third`);
+      }
+    // Every goal explains itself to the grown-up and names its evidence honestly.
+    for (const id of Object.keys(NEW)) {
+      const g = GOALS.find(x => x.id === id);
+      for (const f of ['why', 'how', 'away', 'evidence']) assert(g[f], `${id}: ${f}`);
+    }
+    // Snail race: the two cards always land the snail exactly on 100.
+    for (let s = 0; s < 50; s++) {
+      const c = cards(rng(s));
+      assert.equal(c.start + c.cards[0] + c.cards[1], 100);
+      assert(
+        c.cards.every(n => n > 10),
+        'each card needs jumps of ten'
+      );
+    }
+    // Word chain: every step changes exactly one sound, and every word has a picture.
+    for (const [k, chain] of Object.entries(CHAINS))
+      for (const [i, w] of chain.entries()) {
+        const word = parse(w).join('');
+        assert(PICS[word], `${k}: a picture for ${word}`);
+        if (i) assert(change(parse(chain[i - 1]), parse(w)) >= 0, `${k}: ${chain[i - 1]} → ${w}`);
+      }
+    // Puppet show: what the cards say is what the puppets do; the wrong kind of card is caught.
+    const passive = frame(false, true);
+    assert.deepEqual(meaning(['cat', 'is', 'chases', 'by', 'dog'], passive), {
+      getter: 'cat',
+      verb: 'chases',
+      doer: 'dog'
+    });
+    assert.equal(
+      sentence({ doer: 'dog', verb: 'chases', getter: 'cat' }, true),
+      'The cat is chased by the dog.'
+    );
+    assert.deepEqual(meaning(['chases', 'dog', 'cat'], frame(false, false)), { bad: 0 });
+    // Where will Teddy look: where he last saw it.
+    assert.equal(belief([{ from: 'red', to: 'blue', seen: false }]), 'red');
+    assert.equal(belief([{ from: 'red', to: 'blue', seen: true }]), 'blue');
+    assert.equal(
+      belief([
+        { from: 'red', to: 'blue', seen: true },
+        { from: 'blue', to: 'basket', seen: false }
+      ]),
+      'blue'
+    );
+    // Brave steps: small to big, always ending with the goal itself.
+    for (const [k, f] of Object.entries(FEARS)) {
+      assert.equal(f.steps.length, 5, k);
+      for (const n of [3, 4, 5]) {
+        const s = stepsFor(k, n);
+        assert.equal(s.length, n);
+        assert.equal(s[s.length - 1], 4, `${k}: the last rung is the goal`);
+      }
+    }
+    // Post office: the two rules give different bags for a mixed parcel; the sign changes.
+    const redMoon = { colour: 'red', shape: 'moon' };
+    assert.notEqual(bagFor(redMoon, 'colour'), bagFor(redMoon, 'shape'));
+    assert.equal(bagFor({ ...redMoon, gold: true }, 'border'), bagFor(redMoon, 'shape'));
+    assert.equal(new Set(rules(0, 'colour', 6)).size, 2, 'the sign changes for little ones too');
+    assert.deepEqual(rules(1, 'shape', 9).join(), 'shape,shape,shape,colour,colour,colour,shape,shape,shape');
+    // Word web: every word's right cards exist, and the sentences are good English.
+    for (const [k, w] of Object.entries(WORDS)) {
+      for (const s of ['group', 'where', 'does', 'has']) if (w[s]) assert(CARDS[w[s]], `${k}: ${s}`);
+      for (const step of [0, 1, 2]) assert.equal(spokesFor(k, step).length, [2, 3, 4][step], k);
+    }
+    assert.match(
+      describe({ id: 'apple', spokes: ['group', 'does'] }),
+      /^An apple is a fruit\. You can eat it\.$/
+    );
+    const pics = Object.values(CARDS).map(c => c[0]);
+    assert.equal(new Set(pics).size, pics.length, 'every word-web card has its own picture');
+    // Traffic light toys: every go move really moves a toy; red never comes first.
+    for (let s = 0; s < 40; s++)
+      for (const step of [0, 1, 2]) {
+        const p = plan(step, rng(s), false);
+        assert.notEqual(p.asks[0].light, 'red');
+        const at = { ...p.at };
+        for (const a of p.asks) {
+          const to = goalSpot(a, a.light);
+          if (to) {
+            assert.notEqual(at[a.toy], to, 'the toy goes somewhere new');
+            at[a.toy] = to;
+          }
+          if (step < 2) assert.notEqual(a.light, 'purple', 'purple is only for 8–12');
+        }
+      }
+
+    const words = page =>
+      page.evaluate(() => {
+        const out = [];
+        for (const el of document.querySelectorAll('.stage button, .stage [data-drag]')) {
+          const text = el.innerText.trim();
+          if (!/[a-z]{2}/i.test(text) || el.querySelector('svg, img, .tok')) continue;
+          // Plain places to put a card (they show what kind of card goes there), the Show button, and
+          // letter tiles such as “sh” in the word chain (the letters themselves are what is practised).
+          if (['place', 'rung', 'show', 'climb', 'letter', 'slot'].includes(el.dataset.act)) continue;
+          out.push(`${el.dataset.act || 'drag'}: ${text}`);
+        }
+        return out;
+      });
+    const fits = page =>
+      page.evaluate(() => {
+        const out = [];
+        if (document.documentElement.scrollWidth > innerWidth + 1) out.push('the page scrolls sideways');
+        const help = document.querySelector('[data-act="help"]');
+        if (help && help.getBoundingClientRect().bottom > innerHeight + 1)
+          out.push('Help is below the screen');
+        const stage = document.querySelector('.stage')?.getBoundingClientRect();
+        for (const el of document.querySelectorAll('.stage button, .stage p')) {
+          const r = el.getBoundingClientRect();
+          if (stage && r.width && (r.right > stage.right + 2 || r.left < stage.left - 2))
+            out.push('outside the game: ' + el.textContent.trim().slice(0, 30));
+        }
+        return out;
+      });
+    // How each game grows with the age group (what the first screen shows).
+    const GROWS = {
+      'teddy-look': ['.tl-spot', [2, 3, 3]],
+      'brave-steps': ['.brave-rung', [3, 4, 5]],
+      'snail-race': ['.snail-sq', [10, 20, 0]],
+      'light-toys': ['.lt-light i', [2, 2, 3]],
+      'word-web': ['.web-thread', [2, 3, 4]]
+    };
+    for (const id of Object.keys(NEW))
+      for (const [b, band] of ['3-5', '5-8', '8-12'].entries())
+        for (const viewport of [
+          { width: 1280, height: 800 },
+          { width: 375, height: 740 }
+        ]) {
+          if (viewport.width < 400 && band !== '5-8') continue;
+          const { context, page, errors } = await open('#/try/' + id, { seed: state({ band }), viewport });
+          await page.waitForSelector('.play.task .stage');
+          if (GROWS[id])
+            assert.equal(await page.locator(GROWS[id][0]).count(), GROWS[id][1][b], `${id} ${band}: grows`);
+          if (viewport.width > 400 && band === '5-8') await axeCheck(page, id);
+          const seen = new Set(),
+            bad = new Set();
+          for (let step = 0; step < 400 && !(await page.locator('.end').count()); step++) {
+            if (await page.locator('.stage').count()) {
+              (await words(page)).forEach(w => seen.add(w));
+              if (step % 3 === 0) (await fits(page)).forEach(w => bad.add(w));
+            }
+            if (await page.locator('[data-act="startNext"]').count()) {
+              await page.click('[data-act="startNext"]');
+              continue;
+            }
+            const glow = page.locator('.stage .help-glow');
+            const help = page.locator('[data-act="help"]:not([disabled])');
+            if (await glow.count()) await glow.first().click({ force: true });
+            else if (await help.count()) await help.first().click();
+            else await page.waitForTimeout(200);
+            await page.waitForTimeout(60);
+          }
+          const tag = `${id} ${band} ${viewport.width}`;
+          assert(await page.locator('.end').count(), `${tag} finishes`);
+          assert.deepEqual([...seen], [], `${tag}: every option has a picture`);
+          assert.deepEqual([...bad], [], `${tag}: nothing is cut off`);
+          assert.deepEqual(errors, []);
+          await context.close();
+        }
+
+    // Wrong moves have a visible consequence, and dragging works as well as tapping.
+    const game = async (id, band) => {
+      const r = await open('#/try/' + id, { seed: state({ band }) });
+      await r.page.waitForSelector('.play.task .stage');
+      return r;
+    };
+    {
+      // Teddy: the toy is dragged out of its box into another; then Teddy looks where HE thinks it is.
+      const { context, page, errors } = await game('teddy-look', '3-5');
+      const watching = await page.locator('.tl-window.watching').count();
+      const from = await page.locator('.tl-spot[data-drag="toy"]').getAttribute('data-arg');
+      const to = await page.locator(`.tl-spot:not([data-arg="${from}"])`).first().getAttribute('data-arg');
+      await dragTo(page, '.tl-spot[data-drag="toy"]', `.tl-spot[data-arg="${to}"]`);
+      await page.waitForSelector('.tl-teddy.room');
+      if (watching) {
+        // Teddy saw the move: guessing the old place is explained (seeing means knowing).
+        await page.click(`.tl-spot[data-arg="${from}"]`);
+        assert.match(await caption(page), /Seeing means knowing/);
+      } else {
+        // Pointing at where the toy really is: Teddy did not see it move, so he looks in the old place.
+        await page.click(`.tl-spot[data-arg="${to}"]`);
+        assert.match(await caption(page), /where he last saw it/);
+        assert.equal(await page.locator('.tl-teddy.at-' + from).count(), 1, 'Teddy goes to the old place');
+        await page.click(`.tl-spot[data-arg="${to}"]`);
+        await page.waitForSelector('.tl-yay');
+      }
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      // Puppets: a sentence that does not match the picture is still acted out, then explained.
+      const { context, page, errors } = await game('puppet-show', '3-5');
+      const want = (await page.locator('.pup-picture').getAttribute('aria-label')).match(/The (\w+) (\w+)\./);
+      const other = await page
+        .locator(`.pup-card.animal:not([data-arg="${want[1]}"])`)
+        .first()
+        .getAttribute('data-arg');
+      await page.click('[data-act="show"]');
+      assert.match(await caption(page), /Fill every place/);
+      await dragTo(page, `.pup-card[data-arg="${want[2]}"]`, '.pup-slot.doer');
+      await page.click('[data-act="show"]');
+      assert.match(await caption(page), /doing word/);
+      await page.click('.pup-slot.doer');
+      await page.click(`.pup-card[data-arg="${other}"]`);
+      await page.click('.pup-slot.doer');
+      await dragTo(page, `.pup-card[data-arg="${want[2]}"]`, '.pup-slot.verb');
+      await page.click('[data-act="show"]');
+      assert.match(await caption(page), /The puppets did it/);
+      assert.match(await page.locator('.pup-says').innerText(), new RegExp(`The ${other} ${want[2]}`));
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      // Brave steps: a big step cannot go on the bottom rung; a dragged small step can.
+      const { context, page, errors } = await game('brave-steps', '5-8');
+      const args = await page.locator('.brave-card').evaluateAll(els => els.map(e => +e.dataset.arg));
+      assert.equal(args.length, 4);
+      await page.click(`.brave-card[data-arg="${Math.max(...args)}"]`);
+      await page.click('.brave-rung[data-arg="0"]');
+      assert.match(await caption(page), /bigger step/);
+      assert.equal(await page.locator('.brave-rung.has').count(), 0);
+      await dragTo(page, `.brave-card[data-arg="${Math.min(...args)}"]`, '.brave-rung[data-arg="0"]');
+      assert.equal(await page.locator('.brave-rung.has').count(), 1, 'a step dragged onto the ladder');
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      // Post office: the wrong bag is explained; a dragged parcel goes in.
+      const { context, page, errors } = await game('switch-sort', '5-8');
+      const label = await page.locator('.post-parcel.first').getAttribute('aria-label');
+      const p = { colour: /red/.test(label) ? 'red' : 'blue', shape: /star/.test(label) ? 'star' : 'moon' };
+      const rule = /COLOUR/.test(await page.locator('.post-sign').innerText()) ? 'colour' : 'shape';
+      const right = bagFor(p, rule);
+      await page.click('.post-parcel.first');
+      await page.click(`.post-bag[data-arg="${1 - right}"]`);
+      assert.match(await caption(page), /The sign says/);
+      assert.equal(await page.locator('.post-in svg').count(), 0, 'the parcel is not posted');
+      await dragTo(page, '.post-parcel.first', `.post-bag[data-arg="${right}"]`);
+      assert.equal(await page.locator(`.post-bag[data-arg="${right}"] .post-in svg`).count(), 1);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      // Traffic lights: “Stay still” on green is explained; on green the toy is dragged to its place.
+      const { context, page, errors } = await game('light-toys', '3-5');
+      await page.click('[data-act="still"]');
+      assert.match(await caption(page), /green means go/);
+      const ask = await page.locator('.lt-says').innerText();
+      const toy = ['ball', 'car', 'teddy', 'duck'].find(k => ask.includes('the ' + k + ' '));
+      const spot = ask.includes('top shelf')
+        ? 'top'
+        : ask.includes('bottom shelf')
+          ? 'bottom'
+          : ask.includes('toy box')
+            ? 'box'
+            : 'mat';
+      await dragTo(page, `.lt-toy[data-arg="${toy}"]`, `.lt-${spot} .lt-target`);
+      assert.equal(await page.locator(`.lt-${spot} .lt-toy[data-arg="${toy}"]`).count(), 1, 'the toy moved');
+      assert.match(await page.locator('.lt-count').innerText(), /^1 of/);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      // Word web: a card that does not fit is explained; the right one is dragged onto its thread.
+      const { context, page, errors } = await game('word-web', '5-8');
+      const word = (await page.locator('.web-word b').innerText()).trim();
+      const w = WORDS[word];
+      const offered = await page.locator('.web-card').evaluateAll(els => els.map(e => e.dataset.arg));
+      const wrong = offered.find(
+        c =>
+          ['fruit', 'animal', 'toy', 'tool', 'vehicle', 'clothes', 'furniture'].includes(c) && c !== w.group
+      );
+      if (wrong) {
+        await page.click(`.web-card[data-arg="${wrong}"]`);
+        await page.click('.web-thread[data-arg="0"]');
+        assert.match(await caption(page), / is not /);
+      }
+      await dragTo(page, `.web-card[data-arg="${w.group}"]`, '.web-thread[data-arg="0"]');
+      assert.equal(await page.locator('.web-thread.has').count(), 1, 'a card dragged onto its thread');
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      // Word chain: a letter in the wrong place says what word it made; the right one is dragged in.
+      const { context, page, errors } = await game('word-chain', '3-5');
+      const a = await page.locator('.chain-slot').count();
+      const tiles = await page.locator('.chain-tile').evaluateAll(els => els.map(e => e.dataset.arg));
+      // The first sound changes in every 3–5 chain, so a tile in the last place is always wrong.
+      await page.click(`.chain-tile[data-arg="${tiles[0]}"]`);
+      await page.click(`.chain-slot[data-arg="${a - 1}"]`);
+      assert.match(await caption(page), /That makes|same word/);
+      let made = false;
+      for (const t of tiles) {
+        await dragTo(page, `.chain-tile[data-arg="${t}"]`, '.chain-slot[data-arg="0"]');
+        if (/Poof/.test(await caption(page))) {
+          made = true;
+          break;
+        }
+      }
+      assert(made, 'a dragged letter makes the new word');
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      // Snail race 8–12: stopping short is explained. 3–5: the snail is dragged to where it lands.
+      const r = await game('snail-race', '8-12');
+      await r.page.click('[data-act="land"]');
+      assert.match(await caption(r.page), /keep going/);
+      assert.deepEqual(r.errors, []);
+      await r.context.close();
+      const { context, page, errors } = await game('snail-race', '3-5');
+      await page.click('[data-act="spin"]');
+      await page.waitForTimeout(400);
+      await page.click('[data-act="help"]');
+      // The help line appears above the game and moves the board down: let it settle before dragging.
+      await page.waitForTimeout(500);
+      const n = await page.locator('.snail-sq.help-glow').getAttribute('data-arg');
+      await dragTo(page, '.snail-me', `[data-drop="s${n}"]`);
+      assert.equal(
+        await page.locator(`.snail-sq[data-arg="${n}"] .snail-me`).count(),
+        1,
+        'the snail was dragged on'
+      );
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+  }
+
   // 1d. All games: the child opens the games page from the circle and plays any game straight away.
   {
     const { context, page, errors } = await open('#/', { seed: state({ rewards: ['bubbles', 'music'] }) });
@@ -1255,8 +1628,8 @@ function state(child = {}, goals = null) {
     await page.waitForSelector('.games');
     assert.equal(
       await page.locator('.game-card').count(),
-      61,
-      '45 shared games and 8 for each older age group'
+      69,
+      '53 shared games and 8 for each older age group'
     );
     await axeCheck(page, 'games');
     const body = await page.locator('body').innerText();
@@ -1437,8 +1810,8 @@ function state(child = {}, goals = null) {
     assert.equal(await page.locator('.choose-reward').count(), 0);
     assert.equal(
       await page.locator('.schedule .sched').count(),
-      7,
-      'six games (four of hers and two new ones), then the treat'
+      8,
+      'seven games (four of hers and three newer ones), then the treat'
     );
     assert.deepEqual(errors, []);
     await context.close();

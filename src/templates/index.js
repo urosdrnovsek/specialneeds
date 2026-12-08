@@ -57,6 +57,16 @@ import frogs from './fun/frogs.js';
 import robot from './fun/robot.js';
 import mosaic from './fun/mosaic.js';
 
+// Round 16: eight more games, each built on a well-studied teaching method.
+import snail from './more/snail.js';
+import wordchain from './more/wordchain.js';
+import puppets from './more/puppets.js';
+import teddylook from './more/teddylook.js';
+import brave from './more/brave.js';
+import sorter from './more/sorter.js';
+import wordweb from './more/wordweb.js';
+import lights from './more/lights.js';
+
 export const TEMPLATES = {
   find,
   sort,
@@ -111,5 +121,13 @@ export const TEMPLATES = {
   monster,
   frogs,
   robot,
-  mosaic
+  mosaic,
+  snail,
+  wordchain,
+  puppets,
+  teddylook,
+  brave,
+  sorter,
+  wordweb,
+  lights
 };

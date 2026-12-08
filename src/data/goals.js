@@ -748,6 +748,129 @@ GOALS.push(
   })
 );
 
+// Round 16: eight more games, each built on a well-studied way of teaching (see docs/evidence.md).
+GOALS.push(
+  g({
+    id: 'snail-race',
+    area: 'numbers',
+    template: 'snail',
+    title: 'Counts on along a number line',
+    activity: 'Snail race',
+    trials: 2,
+    why: 'A snail races along a straight, numbered track to the lettuce. The child spins, then moves the snail square by square while counting on (or taps where it lands). Ages 3–5 race to 10, 5–8 to 20. Ages 8–12 race along an empty number line to 100: a card says how far (+34), and the child makes jumps of ten and steps of one, then stops where the snail lands.',
+    how: 'Count out loud together as the snail moves: “4… 5, 6!” For older children ask: “How many tens in 34? And ones?”',
+    away: 'Play a simple board game with numbered squares in a line, and say the numbers as the counter moves.',
+    evidence:
+      'Playing a straight, numbered board game improved young children’s number sense, counting and number reading in randomised trials (Siegler & Ramani, 2009; rated by the What Works Clearinghouse), though not every outcome improved in every study. The empty number line is a well-tested model for adding and subtracting to 100 (Klein, Beishuizen & Treffers, 1998).',
+    targets: ['a', 'b', 'c']
+  }),
+  g({
+    id: 'word-chain',
+    area: 'read',
+    template: 'wordchain',
+    title: 'Changes one sound to make a new word',
+    activity: 'Wizard word chain',
+    why: 'The wizard turns one thing into another by changing one sound: cat → hat → mat. The child sees the next picture, finds which sound changes and puts the new letter in its place; only then does the picture change. Ages 3–5 change the first sound; 5–8 any sound, with sh and ch; 8–12 add or take away a magic e and change vowel spellings (ai, oa).',
+    how: 'Say both words slowly together: “c-a-t… h-a-t. Which sound changed?” Point to each letter as you say it.',
+    away: 'Make word chains with magnetic letters on the fridge: change one letter and read the new word.',
+    evidence:
+      'Changing one letter at a time and reading the new word is the heart of Word Building, which improved decoding for children with poor reading skills in a randomised trial (McCandliss et al., 2003). Systematic phonics teaching is well supported (National Reading Panel). A game is practice; it does not replace teaching.',
+    targets: ['cat', 'pan', 'hen', 'pin'],
+    bands: { '5-8': ['bus', 'pen', 'ship', 'log', 'net'], '8-12': ['tap', 'cub', 'not', 'pail', 'coat'] }
+  }),
+  g({
+    id: 'puppet-show',
+    area: 'talk',
+    template: 'puppets',
+    title: 'Builds sentences that say who did what',
+    activity: 'Puppet show',
+    why: 'A picture shows what happened (the dog chases the cat). The child builds the sentence from cards in coloured places: orange for who does it, green for the doing word, blue for who it happens to. Then the puppets act out exactly that sentence, so swapping the animals makes the cat chase the dog. Ages 3–5 build “who + doing”, 5–8 “who + doing + who”, and 8–12 also passives (“The cat is chased by the dog”).',
+    how: 'Point to each colour as you read the sentence. If the puppets do the wrong thing, ask: “Who is chasing in the picture? Which place is for the one who does it?”',
+    away: 'Act out sentences with toys: “The bear tickles the duck.” Then swap: “The duck tickles the bear!”',
+    evidence:
+      'Colour-and-shape coding of sentence parts has helped children with developmental language disorder understand and use sentences, including passives, in small trials, mostly by the approach’s developers (reviewed by Balthazar, Ebbels & Zwitserlood, 2020). This game borrows the visual idea; it is not that therapy.',
+    targets: ['sleeps', 'jumps', 'dances', 'sings'],
+    bands: {
+      '5-8': ['chases', 'pushes', 'tickles', 'hugs', 'splashes', 'washes'],
+      '8-12': ['chases', 'pushes', 'tickles', 'hugs', 'splashes', 'washes']
+    }
+  }),
+  g({
+    id: 'teddy-look',
+    area: 'feel',
+    template: 'teddylook',
+    title: 'Works out what someone else knows and thinks',
+    activity: 'Where will Teddy look?',
+    why: 'Teddy put his toy in a box and went out. The child moves the toy, then puts Teddy’s thought bubble where Teddy will look first. Teddy looks where HE thinks it is: if he did not see the move, he looks in the old place, and the child shows him where it is now. Sometimes Teddy watches through the window, and then he knows. At 8–12 the toy moves twice and Teddy sees only the first move.',
+    how: 'Ask: “Did Teddy see? What does Teddy think?” Point to the thought bubble: “This is what is in Teddy’s head.”',
+    away: 'Play hide-and-seek with a toy: “Daddy was not here when we moved it. Where will he look?”',
+    evidence:
+      'Drawing thoughts as thought bubbles helped autistic children pass false-belief tasks in small studies (Wellman et al., 2002). A Cochrane review found that theory-of-mind skills can be taught, but there is little evidence that they carry over to everyday life, so use the same words in real situations.',
+    targets: ['away', 'peek'],
+    bands: { '5-8': ['away', 'peek'], '8-12': ['twice', 'away', 'peek'] }
+  }),
+  g({
+    id: 'brave-steps',
+    area: 'calm',
+    template: 'brave',
+    title: 'Plans small brave steps to face a fear',
+    activity: 'Brave steps',
+    why: 'A friend is scared of something (dogs, the dark, the loud hand dryer…). The child builds a brave ladder from the smallest step at the bottom to the biggest at the top. Then the friend climbs: on each rung the child helps them stay and breathe until the worry meter goes down, then moves them up. Ages 3–5 build three rungs, 5–8 four, 8–12 five.',
+    how: 'Talk about how the worry gets smaller when we stay a little while. Ask: “What would a small first step be for you?” Never push a child up their own ladder: they choose the pace.',
+    away: 'If a child has a fear, make a ladder together on paper, with the child choosing the steps. For strong fears, ask a professional for help.',
+    evidence:
+      'Facing a fear in small planned steps (graded exposure) is the active part of CBT for anxiety; in programmes adapted for autistic children, such as Facing Your Fears, more exposure work went with bigger reductions in anxiety. This game only models the idea with a story; it is not treatment.',
+    targets: ['dog', 'dark', 'water', 'food'],
+    bands: {
+      '5-8': ['dog', 'dark', 'dryer', 'water', 'food'],
+      '8-12': ['dryer', 'class', 'dog', 'dark', 'food']
+    }
+  }),
+  g({
+    id: 'switch-sort',
+    area: 'think',
+    template: 'sorter',
+    title: 'Switches rules when the sign changes',
+    activity: 'Post office switch',
+    why: 'Parcels have a colour and a shape. The sign says how to sort them into the mail bags: by colour or by shape. When the bell rings the sign changes, and the child has to switch rules (a red moon goes to the red bag by colour, but to the moon bag by shape). Ages 3–5 switch once, 5–8 twice; 8–12 follow two rules at once: gold-bordered parcels by shape, the others by colour.',
+    how: 'When the sign changes, pause and say the new rule out loud together before posting.',
+    away: 'Sort socks or toys one way, then say “Now let’s sort them a different way!”',
+    evidence:
+      'This is the Dimensional Change Card Sort, a classic task for flexible thinking (Zelazo, 2006). Reviews found that practising thinking skills with steadily growing challenge helps, but gains in one game may not carry over to other tasks (Diamond & Lee, 2011).',
+    targets: ['colour', 'shape']
+  }),
+  g({
+    id: 'word-web',
+    area: 'words',
+    template: 'wordweb',
+    title: 'Knows what words mean: group, place, use, parts',
+    activity: 'Spider’s word web',
+    why: 'A word sits in the middle of a spider’s web. On each thread the child puts what we know about it: its group, what you do with it, where you find it, what it has. A card that does not fit is explained (“Can you ride in a banana? Not really!”). When the web is done, the spider says everything the child found. Ages 3–5 fill two threads, 5–8 three, 8–12 four, including the first sound.',
+    how: 'When the web is done, say the whole description together. Then try it with a real object in the room.',
+    away: 'Play “What do we know about…?” with things at home: group, where it lives, what we do with it, what it has.',
+    evidence:
+      'Building webs of meaning around words (semantic features and categories) helped children and young people with word-finding difficulties in a randomised trial (Ebbels et al., 2012) and a group study (Best et al., 2021); gains were on the practised words and did not always spread to everyday talk.',
+    targets: ['apple', 'car', 'duck', 'ball', 'bed'],
+    bands: {
+      '5-8': ['banana', 'coat', 'chair', 'bus', 'spoon'],
+      '8-12': ['shoe', 'spoon', 'duck', 'chair', 'car']
+    }
+  }),
+  g({
+    id: 'light-toys',
+    area: 'focus',
+    template: 'lights',
+    title: 'Stops and checks before acting',
+    activity: 'Traffic light toys',
+    why: 'Teddy asks for a toy to be tidied away (“Put the car on the top shelf”). A traffic light says what to do: green means do it, red means stop and keep still, and for 8–12 purple means do the opposite (top ↔ bottom, box ↔ mat). There is no clock: the skill is stopping to check the light before moving.',
+    how: 'Before each move, ask: “What colour is the light?” Praise stopping on red as much as moving on green.',
+    away: 'Play Red light, green light (and purple light: do the opposite!) when walking or tidying up.',
+    evidence:
+      'Red Light, Purple Light circle-time games, with rules that change and get harder, improved preschool children’s self-regulation in a randomised trial (Tominey & McClelland, 2011); a later trial found gains in the same direction that were not statistically significant (McClelland et al., 2019). Results in a game may not show in class.',
+    targets: ['a', 'b', 'c']
+  })
+);
+
 // The Explorer games (5–8) and Mission lab games (8–12), each with its own look.
 GOALS.push(...BAND_GOALS);
 
