@@ -927,7 +927,7 @@ body.ds-playing #app .reading-illustration {
   margin-bottom: 8px;
 }
 body.ds-playing #app .reading-illustration svg {
-  max-height: clamp(100px, calc(100dvh - 600px), 260px);
+  max-height: clamp(56px, calc(100dvh - 600px), 260px);
 }
 body.ds-playing #app .reading-stage {
   padding-top: 12px;
@@ -1242,4 +1242,37 @@ body.ds-playing #app .pp-game > :is(svg, .pp-board) {
 }
 .studio-resume > div:not(.sv-actions) {
   flex: 1 1 260px;
+}
+
+/* The game's own name under the activity title is for the adult; in play it opens with the grown-up notes. */
+body.ds-playing:not(.ds-adult-open) #app .ds-game-name {
+  display: none;
+}
+/* Phones: a compact "grown-up says" strip (picture beside the words) and a shorter scene, so the
+   child's tiles fit on screen at full touch size. */
+@media (max-width: 600px) {
+  body.ds-playing #app .reading-say {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    gap: 2px 12px;
+    margin: 4px auto 8px;
+    padding: 8px 12px;
+    font-size: 15px;
+    text-align: left;
+  }
+  body.ds-playing #app .reading-say > :first-child {
+    grid-row: span 3;
+    align-self: center;
+  }
+  body.ds-playing #app .reading-say .reading-say-pic,
+  body.ds-playing #app .reading-say .reading-say-pic > *,
+  body.ds-playing #app .reading-say .reading-say-pic svg {
+    width: 56px !important;
+    height: 56px !important;
+  }
+  body.ds-playing #app .reading-illustration,
+  body.ds-playing #app .reading-illustration svg {
+    max-height: clamp(56px, calc(100dvh - 600px), 120px);
+  }
 }
