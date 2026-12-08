@@ -29,6 +29,7 @@
         (!('activities' in n) ||
           (object(n.activities) && Object.values(n.activities).every(x => typeof x === 'boolean'))) &&
         (!('readingPractice' in n) || map(n.readingPractice)) &&
+        (!('missionPractice' in n) || map(n.missionPractice)) &&
         (!('activityVersions' in n) || integers(n.activityVersions))
     );
   const definitions = {

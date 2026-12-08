@@ -1046,9 +1046,9 @@
   height: 54px;
 }
 .wq-patch-empty {
-  color: #c4ad8c;
+  color: #7a6440;
   font-size: 24px;
-  background: repeating-linear-gradient(45deg, #fbf1e1 0 8px, #f6e8d2 8px 16px);
+  background: repeating-linear-gradient(45deg, #fbf1e1 0 8px, #f6e8d2 8px 16px) #f6e8d2;
 }
 .wq-patch-0 {
   background: #f6d7c3;

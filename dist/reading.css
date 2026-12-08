@@ -159,7 +159,7 @@
 }
 .reading-slot > span {
   font-size: 17px;
-  color: #b4baa6;
+  color: var(--ds-ink-faint);
 }
 .reading-slot.filled {
   border-style: solid;

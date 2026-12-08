@@ -12,6 +12,9 @@ const AppRouter = (() => {
   let resolver = null;
   let last = null;
   let started = false;
+  let settled = null; // the page (path + hash) that focus, title and announcement were last set for
+  let pending = false;
+  const baseTitle = document.title;
   const current = () => location.pathname + location.search + location.hash;
   // Legacy scripts render (and sometimes rewrite the URL) while loading. Remember the URL the
   // visitor actually opened, and restore it before the first dispatch.
@@ -21,6 +24,7 @@ const AppRouter = (() => {
     history[method] = (...args) => {
       original(...args);
       last = current();
+      if (started && method === 'pushState') queueSettle();
     };
   }
   function dispatch(force) {
@@ -29,6 +33,50 @@ const AppRouter = (() => {
     if (!force && url === last) return;
     last = url;
     resolver();
+    queueSettle();
+  }
+  // After every in-app page change: name the page in the document title, move keyboard focus to its
+  // main heading (unless the new screen already put focus inside the page, for example on a game
+  // object), and announce the page in a polite live region. Focus is not moved on the first load.
+  function queueSettle() {
+    if (pending) return;
+    pending = true;
+    setTimeout(settle, 0);
+  }
+  function visible(el) {
+    return !!el && el.getClientRects().length > 0 && !el.closest('[hidden],[aria-hidden="true"]');
+  }
+  function settle() {
+    pending = false;
+    const app = document.getElementById('app');
+    if (!app) return;
+    const page = location.pathname + location.search + location.hash;
+    const first = settled === null;
+    if (page === settled) return;
+    settled = page;
+    const heading = [...app.querySelectorAll('h1, h2')].find(visible);
+    const name = heading ? heading.innerText.replace(/\s+/g, ' ').trim() : '';
+    document.title = name && location.hash ? name + ' · Spot & Match' : baseTitle;
+    if (first) return;
+    const active = document.activeElement;
+    const placed = active && active !== document.body && active !== app && app.contains(active);
+    if (!placed) {
+      const target = heading || app;
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    }
+    let live = document.getElementById('routeAnnouncer');
+    if (!live) {
+      live = document.createElement('p');
+      live.id = 'routeAnnouncer';
+      live.className = 'ds-sr';
+      live.setAttribute('role', 'status');
+      live.setAttribute('aria-live', 'polite');
+      live.setAttribute('aria-atomic', 'true');
+      document.body.append(live);
+    }
+    live.textContent = '';
+    setTimeout(() => (live.textContent = name || baseTitle), 60);
   }
   addEventListener('popstate', () => dispatch(false));
   addEventListener('hashchange', () => dispatch(false));

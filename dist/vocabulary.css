@@ -400,7 +400,7 @@
 .vocabulary-collection-board > div > span {
   font-family: Georgia, serif;
   font-size: 30px;
-  color: #a7b79b;
+  color: var(--ds-ink-faint);
 }
 .vocabulary-collection-board img {
   width: 110px;

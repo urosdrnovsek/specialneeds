@@ -174,7 +174,14 @@ function state() {
     "skillNotes={};skillSave();StudioReview.save(StudioReview.records()[0],'changes','Keep my expert notes');AppStorage.setItem('spotmatch-vocabulary-saved-v1',JSON.stringify(['cup']));AppStorage.setItem('spotmatch-comfort','false');AppStorage.setItem('spotmatch-course-flow','auto');AppStorage.setItem('spotmatch-word-play-v1',JSON.stringify({ink:'plain',choices:2}));StudioDevice.apply(true)"
   );
   const course = 'short-words-v2';
+  // A finished mission game records what happened, keyed by the activity id (as studio-missions.js does).
+  const missionId = run("skillCourseGet('everyday-words-v2').course.activities[2].id");
+  run(
+    `skillNotes['everyday-words-v2']={activities:{2:true},activityVersions:{${JSON.stringify(missionId)}:1},missionPractice:{${JSON.stringify(missionId)}:{explored:true,responses:[{round:1,onScreenModelShown:true,response:'supported-screen-task'}]}}};skillSave()`
+  );
   const backup = run('StudioDeviceCore.pack(AppStorage.snapshot(),Studio.registry(),StudioCore)');
+  assert(backup.observations['everyday-words-v2']?.missions, 'mission observations are in the backup');
+  run("delete skillNotes['everyday-words-v2'];skillSave()");
   const actualId = run("StudioCore.activityId(skillCourseGet('short-words-v2').course.activities[0],0)");
   backup.practice.courses[course] = {
     version: 3,
@@ -203,6 +210,15 @@ function state() {
   click('#deviceRestore');
   assert(run("skillNotes['short-words-v2'].activities[0]"));
   assert.equal(run("skillNotes['short-words-v2'].readingPractice[0].responses[0].response"), 'meaning');
+  assert.deepEqual(
+    JSON.parse(
+      run(
+        `JSON.stringify(skillNotes['everyday-words-v2'].missionPractice[${JSON.stringify(missionId)}].responses[0])`
+      )
+    ),
+    { round: 1, onScreenModelShown: true, response: 'supported-screen-task' },
+    'mission observations come back after a restore'
+  );
   assert(run('vocabularySaved.includes("hat")&&vocabularySaved.includes("cup")'));
   assert(run('largerPictures'));
   assert.equal(run('wordPlayDisplay.ink'), 'letters');

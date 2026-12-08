@@ -347,7 +347,7 @@
   padding: 17px 20px;
   font-size: 13px;
   line-height: 1.85;
-  color: #647b58;
+  color: var(--ds-ink-faint);
 }
 .skill-session-context summary {
   cursor: pointer;

@@ -73,7 +73,15 @@ const cs = [{ id: 'c', version: 2, activities: [{ id: 'a' }, { id: 'm', version:
       c: {
         activities: { 0: true, 1: true },
         activityVersions: { m: 1 },
-        readingPractice: { 0: { explored: true, responses: [{ response: 'meaning', adultCueOrHint: true }] } }
+        readingPractice: {
+          0: { explored: true, responses: [{ response: 'meaning', adultCueOrHint: true }] }
+        },
+        missionPractice: {
+          m: {
+            explored: true,
+            responses: [{ round: 1, onScreenModelShown: true, response: 'supported-screen-task' }]
+          }
+        }
       }
     }),
     'spotmatch-v1': JSON.stringify({
@@ -105,6 +113,13 @@ const p = Device.plan(
 const restored = JSON.parse(p.entries['spotmatch-course-notes-v1']);
 assert(restored.c.activities[1]);
 assert.equal(restored.c.readingPractice[1].responses[0].response, 'meaning');
+// Mission observations survive the round trip, by activity id even when the activities move.
+assert.deepEqual(restored.c.missionPractice.m.responses[0], {
+  round: 1,
+  onScreenModelShown: true,
+  response: 'supported-screen-task'
+});
+assert(Storage.valid('spotmatch-course-notes-v1', p.entries['spotmatch-course-notes-v1']));
 assert.deepEqual(restored.c.supports, [2]);
 assert.deepEqual(JSON.parse(p.entries['spotmatch-vocabulary-saved-v1']), ['hat', 'cup']);
 assert(!p.entries['spotmatch-comfort']);
@@ -116,6 +131,7 @@ assert.equal(
 const mismatch = Device.plan(file, cur, [{ ...cs[0], version: 3 }], Core, Storage, refs);
 assert.equal(mismatch.skippedVersions, 1);
 assert(!JSON.parse(mismatch.entries['spotmatch-course-notes-v1']).c.readingPractice);
+assert(!JSON.parse(mismatch.entries['spotmatch-course-notes-v1']).c.missionPractice);
 const bad = structuredClone(file);
 bad.data['spotmatch-editor-review-v1'] = '{"overwrite":{}}';
 bad.data['spotmatch-v1'] = '{"99":{"complete":true},"0":{"complete":"yes"}}';

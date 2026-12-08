@@ -42,7 +42,11 @@
         /^[a-z-]{1,40}$/.test(x)
       )
         out[k] = x;
-      else if (['adultCueOrHint', 'colourCues', 'helpUsed'].includes(k) && typeof x === 'boolean') out[k] = x;
+      else if (
+        ['adultCueOrHint', 'colourCues', 'helpUsed', 'onScreenModelShown'].includes(k) &&
+        typeof x === 'boolean'
+      )
+        out[k] = x;
       else if (
         ['round', 'retries', 'pictureChoiceSetting'].includes(k) &&
         Number.isSafeInteger(x) &&
@@ -70,14 +74,25 @@
     const notes = decode(snapshot, 'spotmatch-course-notes-v1', {}),
       observations = {};
     for (const c of courses) {
-      if (!notes[c.id]?.readingPractice) continue;
-      const activities = {};
+      const n = notes[c.id];
+      if (!n?.readingPractice && !n?.missionPractice) continue;
+      // Reading observations are stored by position, mission observations by activity id; both are
+      // exported by stable activity id and only for the authored version that recorded them.
+      const activities = {},
+        missions = {};
       c.activities.forEach((a, i) => {
-        const v = notes[c.id].readingPractice[i];
-        if (v && (!a.version || notes[c.id]?.activityVersions?.[a.id] === a.version))
-          activities[core.activityId(a, i)] = cleanHistory(v);
+        if (a.version && n.activityVersions?.[a.id] !== a.version) return;
+        const v = n.readingPractice?.[i],
+          m = n.missionPractice?.[a.id];
+        if (v) activities[core.activityId(a, i)] = cleanHistory(v);
+        if (m) missions[core.activityId(a, i)] = cleanHistory(m);
       });
-      if (Object.keys(activities).length) observations[c.id] = { version: c.version || 1, activities };
+      if (Object.keys(activities).length || Object.keys(missions).length)
+        observations[c.id] = {
+          version: c.version || 1,
+          activities,
+          ...(Object.keys(missions).length ? { missions } : {})
+        };
     }
     return {
       app: 'spot-and-match',
@@ -141,11 +156,18 @@
       const imported = file.observations?.[c.id];
       if (!imported || imported.version !== (c.version || 1)) continue;
       const record = (result.notes[c.id] ??= {});
-      record.readingPractice ??= {};
       for (const [i, a] of c.activities.entries()) {
         if (a.version && record.activityVersions?.[a.id] !== a.version) continue;
-        const v = imported.activities?.[core.activityId(a, i)];
-        if (object(v)) record.readingPractice[i] = mergeValues(record.readingPractice[i], cleanHistory(v));
+        const v = imported.activities?.[core.activityId(a, i)],
+          m = imported.missions?.[core.activityId(a, i)];
+        if (object(v)) {
+          record.readingPractice ??= {};
+          record.readingPractice[i] = mergeValues(record.readingPractice[i], cleanHistory(v));
+        }
+        if (object(m)) {
+          record.missionPractice ??= {};
+          record.missionPractice[a.id] = mergeValues(record.missionPractice[a.id], cleanHistory(m));
+        }
       }
     }
     entries['spotmatch-course-notes-v1'] = JSON.stringify(result.notes);
