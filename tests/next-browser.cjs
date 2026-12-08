@@ -807,16 +807,21 @@ function state(child = {}, goals = null) {
           await page.waitForSelector(`.offer-card[data-kid="${k}"]`);
           const card = await page.evaluate(clipped);
           assert.deepEqual([...bubble, ...card], [], `${viewport.width}×${viewport.height} ${band} ${k}`);
+          // On laptop screens and up, every friend's whole card fits beside the circle without scrolling.
+          if (viewport.width >= 1240 && viewport.height >= 720) {
+            await page.mouse.move(2, 2);
+            await page.waitForTimeout(100);
+            const extra = await page
+              .locator('.entrance-offer')
+              .evaluate(o =>
+                getComputedStyle(o).overflowY === 'auto' ? o.scrollHeight - o.clientHeight : 0
+              );
+            assert(
+              extra <= 1,
+              `${viewport.width}×${viewport.height} ${band} ${k}: the card fits (${extra}px over)`
+            );
+          }
         }
-      }
-      // On laptop screens and up, the whole card fits beside the circle without scrolling.
-      if (viewport.width >= 1240 && viewport.height >= 720) {
-        await page.mouse.move(2, 2);
-        await page.waitForTimeout(100);
-        const extra = await page
-          .locator('.entrance-offer')
-          .evaluate(o => (getComputedStyle(o).overflowY === 'auto' ? o.scrollHeight - o.clientHeight : 0));
-        assert(extra <= 1, `${viewport.width}×${viewport.height}: the card fits (${extra}px over)`);
       }
       await axeCheck(page, `entrance ${viewport.width}`);
       assert.deepEqual(errors, []);

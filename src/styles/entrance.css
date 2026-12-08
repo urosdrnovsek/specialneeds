@@ -518,6 +518,28 @@
     min-height: 50px;
     font-size: 1.05rem;
   }
+  /* A long list of games (6 or more): two columns across the whole card, so it still fits. The
+     friend is already marked in the circle, so their small picture makes room for the list. */
+  .offer-card:has(.offer-steps li:nth-child(6)) .offer-kid {
+    display: none;
+  }
+  .offer-steps:has(li:nth-child(6)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 6px;
+  }
+  .offer-steps:has(li:nth-child(6)) li {
+    min-width: 0;
+  }
+  .offer-steps:has(li:nth-child(6)) .offer-game {
+    height: 100%;
+    padding-right: 6px;
+    font-size: 0.85rem;
+    line-height: 1.15;
+  }
+  .offer-steps:has(li:nth-child(6)) .offer-play {
+    display: none;
+  }
 }
 @media (max-width: 520px) {
   .offer-kid {
