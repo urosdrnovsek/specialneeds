@@ -803,7 +803,7 @@ const PlayPlus = (() => {
   // ---------- 1. fit the game on one phone screen ----------
   // After the per-engine compact styles, some boards are still taller than the screen. On phones and
   // on short laptop screens the game area is scaled down just enough for every interactive object
-  // to be visible, never below 72% (a 113px picture stays about 81px, still a comfortable target).
+  // to be visible, never below 72%, and never so far that a tap target drops below 44px.
   const FIT_TARGETS =
     CHOICE +
     ',[data-calm-open],[data-calm-spot],.reading-tile,.reading-slot,.tp-source,[data-pp-canal],[data-pp-trip],.pp-game button,[data-world-piece],[data-world-slot],.pr-tool,[data-calm-home]';
@@ -849,7 +849,15 @@ const PlayPlus = (() => {
           : null;
       const floor = navRect && navRect.top > innerHeight / 2 ? navRect.top : innerHeight;
       const available = floor - Math.max(0, box.top) - 8;
-      const scale = needed > available ? Math.max(0.72, Math.floor((available / needed) * 100) / 100) : 1;
+      // Never shrink the smallest tap target below 44px (WCAG target size); a short scroll is better.
+      const smallest = Math.min(
+        ...targets.map(el => {
+          const r = el.getBoundingClientRect();
+          return Math.min(r.width, r.height) / prior;
+        })
+      );
+      const least = Math.max(0.72, smallest > 0 ? Math.min(1, Math.ceil((44 / smallest) * 100) / 100) : 0.72);
+      const scale = needed > available ? Math.max(least, Math.floor((available / needed) * 100) / 100) : 1;
       if (Math.abs(scale - prior) < 0.02) return;
       setScale(wrap, scale, box.height / prior);
     })();
