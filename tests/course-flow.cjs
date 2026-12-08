@@ -95,10 +95,16 @@ const root = path.resolve(__dirname, '..');
 
   await page.clock.install();
   await page.clock.pauseAt(new Date());
+  // The Up next card between automatic activities is modal; an adult starts the next one at once.
+  async function startNext() {
+    if (await page.locator('#upNextGo').count()) await page.locator('#upNextGo').tap();
+  }
   async function settle() {
     await page.clock.runFor(40);
+    await startNext();
   }
   async function right() {
+    await startNext();
     const i = await page.evaluate(() => current.choices.findIndex(c => c.match));
     await page.locator(`[data-choice="${i}"]`).tap();
   }
@@ -152,6 +158,11 @@ const root = path.resolve(__dirname, '..');
   await right();
   await page.clock.runFor(750);
   assert.equal(await page.evaluate(() => skillContext.index), 2);
+  // An automatic move shows the Up next card first: what was finished, what comes next, Start now and Wait.
+  assert.equal(await page.locator('#upNext[role=dialog]').count(), 1);
+  assert.match(await page.locator('#upNext').innerText(), /finished[\s\S]*Next: /);
+  await page.locator('#upNextGo').tap();
+  assert.equal(await page.locator('#upNext').count(), 0);
   // Pausing holds a correct answer; resuming advances exactly once.
   await page.locator('#coursePause').tap();
   await right();
@@ -167,6 +178,7 @@ const root = path.resolve(__dirname, '..');
   await settle();
   for (let step = 0; step < 6; step++) {
     assert.equal(await page.evaluate(() => skillContext.index), step);
+    await startNext();
     const g = await page.evaluate(() => game);
     if (g < 20) await right();
     else if (g === 20) {
@@ -202,6 +214,9 @@ const root = path.resolve(__dirname, '..');
   await page.locator(`[data-choice="${i}"]`).focus();
   await page.keyboard.press('Enter');
   await page.clock.runFor(750);
+  // Keyboard focus goes to the Up next card's Start button, then to the new activity's heading.
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'upNextGo');
+  await page.keyboard.press('Enter');
   assert.equal(await page.evaluate(() => document.activeElement.tagName), 'H1');
   await page.goBack();
   assert.equal(await page.locator('#skillBegin').count(), 1);
