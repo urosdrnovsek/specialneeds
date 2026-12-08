@@ -147,7 +147,7 @@ for (const id of run('learningSkills.map(s=>s.id)')) {
   );
 }
 run('skillLaunch("planning",0);skillHome()');
-assert.match(document.querySelector('#studioResume').textContent, /Continue/);
+assert.match(document.querySelector('#studioResume').textContent, /Resume|Next not yet finished/);
 document.querySelector('#studioResume').onclick({ preventDefault() {} });
 assert.equal(run('skillContext.courseId'), 'planning');
 console.log(

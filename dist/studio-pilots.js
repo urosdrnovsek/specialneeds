@@ -24,11 +24,16 @@ const studioPilots=[
         "invitation": "Real object, picture partner: place a pictured cup beside a real cup with the adult",
         "purpose": "Establish the picture\u2013referent connection; adult-entered response allowed",
         "adultModel": "Put a real cup on the table. Show its picture, name both and invite the child to place the picture beside the cup. Repeat with a spoon or bag.",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "At snack time, put a real cup, spoon and bag on the table. Name one, show its picture card and see whether the child places the picture beside the matching real object.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
           "Reduce choices or take a break."
+        ],
+        "pictures": [
+          "cup",
+          "spoon",
+          "bag"
         ]
       },
       {
@@ -38,7 +43,7 @@ const studioPilots=[
         "invitation": "Choose an adventure, then move its objects to make the story happen.",
         "purpose": "Use picture choices to direct a story, then move objects to make the chosen adventure happen.",
         "adultModel": "Name the destination and props. Model selecting an object and placing it where it can be used. The child may point, sign or use AAC while an adult moves it.",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "With a toy bus or a box and two real props (a hat, a bag), let the child choose where the bus goes and move one prop for the trip. Name the place and the prop together.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -56,7 +61,7 @@ const studioPilots=[
         "invitation": "Tool workshop: give a brush to a paint job or a spoon to a bowl",
         "purpose": "Use a familiar tool to change a visible job.",
         "adultModel": "Demonstrate mixing with a spoon, painting with a brush, opening with a key and watering with a can. Name the tool and action before inviting a response.",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "In the kitchen or classroom, set out a real spoon, brush and key. Say a job (\u201cStir the cup\u201d, \u201cBrush the paper\u201d, \u201cOpen the box\u201d) and see whether the child picks the tool and does the action, with you modelling first if needed.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -70,14 +75,19 @@ const studioPilots=[
         "id": "A04",
         "engine": "offline",
         "title": "Action theatre",
-        "invitation": "Action theatre: select a picture command to make a character sit, sleep or tap",
+        "invitation": "Action theatre: choose a picture to make a toy sit, sleep or jump",
         "purpose": "Verb meaning; no spoken response required",
-        "adultModel": "Use a toy or puppet. Model sit, sleep and tap. Invite the child to point to a picture or use AAC to direct the toy.",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "adultModel": "Use a toy or puppet. Model sit, sleep and jump. Invite the child to point to a picture or use AAC to direct the toy.",
+        "transfer": "With a teddy or puppet, hold up a picture or say \u201csit\u201d, \u201csleep\u201d or \u201cjump\u201d. See whether the child makes the toy do the action, then swap roles so the child gives you a command.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
           "Reduce choices or take a break."
+        ],
+        "pictures": [
+          "sit",
+          "sleep",
+          "jump"
         ]
       },
       {
@@ -87,7 +97,7 @@ const studioPilots=[
         "invitation": "Animal hotel / object store: sort picture cards into meaningful destinations",
         "purpose": "Categories; explain the category before asking for sorting",
         "adultModel": "Model the game\u2019s first word or concept, demonstrate one action, then invite the child to try. Categories; explain the category before asking for sorting",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "At tidy-up time, give two boxes (for example \u201canimals\u201d and \u201cthings we eat\u201d). Hand over four real toys or foods one at a time and see where the child puts each one.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -103,7 +113,7 @@ const studioPilots=[
         "invitation": "What is missing?: compare a visible picture list with a packed bag and add one item",
         "purpose": "Systematic checking; list stays visible",
         "adultModel": "Model the game\u2019s first word or concept, demonstrate one action, then invite the child to try. Systematic checking; list stays visible",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Pack a real bag with a short picture list (cup, hat, book). Leave one item out and ask the child to check the list and find what is missing.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -119,11 +129,15 @@ const studioPilots=[
         "invitation": "Match a new example: pair a photograph with a differently drawn object",
         "purpose": "Generalise vocabulary beyond one illustration",
         "adultModel": "Use a photograph of a familiar cup and a drawing of a different cup. Name both. Pair them, then try a spoon or bag in a different style.",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Find a cup in a different room, colour or size from the one in the game (or a photo in a book). Ask \u201cIs this a cup too?\u201d and see whether the child matches the name to a new example.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
           "Reduce choices or take a break."
+        ],
+        "pictures": [
+          "photograph",
+          "cup"
         ]
       },
       {
@@ -133,7 +147,7 @@ const studioPilots=[
         "invitation": "Repair the toy bus: fit both wheels and clean its windows.",
         "purpose": "Connect tools and parts with changes to a toy bus while carrying out a small repair plan.",
         "adultModel": "Show a wheel space and model attaching one wheel. Name the sponge and demonstrate cleaning. Keep the scene visible and invite one repair at a time.",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Fix or clean something small together: put a wheel back on a toy car or wipe a window with a cloth. Name the part and the tool before the child does it.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -151,7 +165,7 @@ const studioPilots=[
         "invitation": "Put it in / on: position a toy using an adult\u2019s one-step message",
         "purpose": "Connect a spoken position word with directly placing an object.",
         "adultModel": "Show in, on and beside with a real box first. Read the game message aloud. Offer the picture model without treating supported placement as independent understanding.",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "With a real box and a ball or block, give one message at a time: \u201cPut it in the box\u201d, \u201con the box\u201d, \u201cbeside the box\u201d. Show it first if needed, then let the child try.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -168,7 +182,7 @@ const studioPilots=[
         "invitation": "Two-item errand: deliver two requested objects, with an optional picture list",
         "purpose": "Two-item understanding; keep memory demand adjustable",
         "adultModel": "Model the game\u2019s first word or concept, demonstrate one action, then invite the child to try. Two-item understanding; keep memory demand adjustable",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Ask the child to bring two real things from nearby (\u201ca spoon and a cup\u201d). Offer a picture list if it helps and note whether both items arrive.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -184,11 +198,15 @@ const studioPilots=[
         "invitation": "Mystery object: use an adult\u2019s function clue to select and demonstrate an object",
         "purpose": "Vocabulary relationships; adult can simplify the clue",
         "adultModel": "Offer a spoon and hat. Say \u201cWe use this to eat soup.\u201d Demonstrate if needed, then let the child use the chosen item in pretend play.",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Hide a familiar object in a bag. Give a function clue (\u201cWe drink from it\u201d) and let the child feel, guess or point, then show the object and use it together.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
           "Reduce choices or take a break."
+        ],
+        "pictures": [
+          "bag",
+          "cup"
         ]
       },
       {
@@ -198,7 +216,7 @@ const studioPilots=[
         "invitation": "Different room, same object: find a familiar item in a new scene",
         "purpose": "Recognise a familiar object picture in different settings and retrieve it through direct object actions.",
         "adultModel": "Name the requested object aloud. Model opening a compartment and retrieving its picture to the tray. The picture model is optional; matching a visible model alone does not establish receptive word understanding. The same noun is deliberately revisited in a different setting; this is context practice, not a new vocabulary item.",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Ask the child to find a familiar object (cup, hat) in a different room or classroom from usual. Give the name once and wait; show where to look only if needed.",
         "adaptations": [
           "An adult can open one compartment first to reduce visible choices.",
           "Show the target picture model or name the object again.",
@@ -215,7 +233,7 @@ const studioPilots=[
         "invitation": "Picture recipe: arrange two food cards in an adult-modelled order",
         "purpose": "Short sequence comprehension; no real food required",
         "adultModel": "Read both recipe words for the child. Model putting the food pictures in order, then invite a picture choice and placement. This is listening and meaning practice; independent reading is not required.",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Make a simple snack with two steps (bread, then spread) using real food or play food. Show the two picture cards in order and let the child put the steps in order before you do them.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -228,14 +246,19 @@ const studioPilots=[
         "id": "A14",
         "engine": "offline",
         "title": "Child directs adult",
-        "invitation": "Child directs adult: child selects picture instructions and adult carries them out",
+        "invitation": "Child directs adult: the child chooses a picture (sit, jump or sleep) and the adult does it",
         "purpose": "Expressive communication through AAC/pointing",
         "adultModel": "Let the child choose between picture cards for give and put. Follow the child\u2019s choice with real objects; confirm their intended message.",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Give the child two or three picture cards (sit, jump, clap). Let the child choose a card and you carry out the action, so the child directs you.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
           "Reduce choices or take a break."
+        ],
+        "pictures": [
+          "sit",
+          "jump",
+          "sleep"
         ]
       },
       {
@@ -245,11 +268,15 @@ const studioPilots=[
         "invitation": "Real-world delivery: take a familiar object to a named location with adult support",
         "purpose": "Transfer beyond the screen",
         "adultModel": "Choose a familiar object and visible destination. Model carrying it there, then invite a supported delivery.",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Ask the child to take a real object to a named place (\u201cTake the cup to the sink\u201d). Go along at first, then stand back for the next delivery.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
           "Reduce choices or take a break."
+        ],
+        "pictures": [
+          "cup",
+          "sink"
         ]
       },
       {
@@ -259,11 +286,16 @@ const studioPilots=[
         "invitation": "New-day mini mission: two familiar tasks and one new picture example",
         "purpose": "Observe retained understanding and useful supports",
         "adultModel": "On another day revisit two familiar objects and introduce a new picture of one. Offer the same communication supports.",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "On another day, repeat two familiar tasks from this course and add one new real example the child has not seen in the game (a new cup, a new tool or a new room).",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
           "Reduce choices or take a break."
+        ],
+        "pictures": [
+          "cup",
+          "key",
+          "hat"
         ]
       }
     ]
@@ -478,6 +510,10 @@ const studioPilots=[
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
           "Reduce choices or take a break."
+        ],
+        "pictures": [
+          "paper",
+          "cup"
         ]
       },
       {
@@ -507,6 +543,10 @@ const studioPilots=[
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
           "Reduce choices or take a break."
+        ],
+        "pictures": [
+          "paper",
+          "door"
         ]
       },
       {
@@ -631,6 +671,10 @@ const studioPilots=[
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
           "Reduce choices or take a break."
+        ],
+        "pictures": [
+          "card",
+          "bag"
         ]
       },
       {
@@ -724,6 +768,10 @@ const studioPilots=[
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
           "Reduce choices or take a break."
+        ],
+        "pictures": [
+          "paper",
+          "pencil"
         ]
       },
       {
@@ -738,6 +786,10 @@ const studioPilots=[
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
           "Reduce choices or take a break."
+        ],
+        "pictures": [
+          "card",
+          "ball"
         ]
       },
       {
@@ -752,6 +804,10 @@ const studioPilots=[
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
           "Reduce choices or take a break."
+        ],
+        "pictures": [
+          "paper",
+          "pencil"
         ]
       },
       {
@@ -766,6 +822,10 @@ const studioPilots=[
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
           "Reduce choices or take a break."
+        ],
+        "pictures": [
+          "cup",
+          "ball"
         ]
       },
       {
@@ -780,6 +840,10 @@ const studioPilots=[
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
           "Reduce choices or take a break."
+        ],
+        "pictures": [
+          "book",
+          "teddy"
         ]
       }
     ]

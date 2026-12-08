@@ -776,3 +776,470 @@ body.studio.ds-library.ds-free-play #studioNav {
 body.studio.ds-library.ds-free-play header > nav:not(#studioNav) {
   display: none !important;
 }
+
+/* ---------- Play mode ----------
+   While a game or course activity is on screen, the child sees the task, its progress, Help, Pause
+   and Finish. Navigation, settings and teaching notes open from one "For the grown-up" control. */
+.ds-adult-toggle {
+  display: none;
+}
+body.ds-playing .ds-adult-toggle {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--ds-line-strong);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+body.ds-playing.ds-adult-open .ds-adult-toggle {
+  background: var(--ds-ink);
+  color: var(--ds-paper);
+}
+body.ds-child-mode .ds-adult-toggle {
+  display: none !important;
+}
+body.ds-playing:not(.ds-adult-open) :is(#studioNav, .ds-settings-button, footer) {
+  display: none !important;
+}
+body.ds-playing:not(.ds-adult-open)
+  #app
+  :is(
+    #coursePurpose,
+    .wq-support,
+    #studioPurpose,
+    .mission-adult,
+    .course-pace,
+    .mission-controls,
+    .skill-session-context
+  ) {
+  display: none !important;
+}
+body.ds-playing:not(.ds-adult-open) #brand small {
+  display: none;
+}
+
+/* Up next: a short card between automatically continuing activities. */
+.up-next {
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(28, 43, 36, 0.38);
+}
+.up-next-card {
+  width: min(460px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 22px 24px;
+  border-radius: 24px;
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  text-align: center;
+  box-shadow: 0 18px 50px rgba(20, 30, 25, 0.25);
+}
+.up-next-done {
+  margin: 0 0 8px;
+  font-weight: 700;
+  color: var(--ds-success, #2d6a46);
+}
+.up-next-art {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  height: 96px;
+  margin: 0 auto 8px;
+}
+.up-next-art svg,
+.up-next-art img {
+  width: auto;
+  max-width: 130px;
+  height: 100%;
+  object-fit: contain;
+}
+.up-next-card h2 {
+  margin: 4px 0 6px;
+  font-size: 24px;
+}
+.up-next-card p {
+  margin: 0 0 12px;
+}
+.up-next-timer {
+  height: 8px;
+  margin: 10px 0 14px;
+  border-radius: 999px;
+  background: var(--ds-line);
+  overflow: hidden;
+}
+.up-next-timer i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--ds-accent);
+  transform-origin: left;
+  animation: up-next-count linear forwards;
+}
+@keyframes up-next-count {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+.up-next-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.up-next-actions button {
+  min-height: 52px;
+  min-width: 140px;
+}
+.up-next-note {
+  margin: 10px 0 0 !important;
+  font-size: 14px;
+  color: var(--ds-ink-soft);
+}
+
+/* Compact play screen on laptops and tablets as well as phones: less space above the game, and
+   pictures that shrink with the screen height so the prompt, objects and feedback stay together. */
+body.ds-playing #app {
+  padding-top: 6px;
+}
+body.ds-playing.studio #courseFlowBar.course-flow-bar {
+  margin: 4px 0 6px;
+  padding: 6px 10px 6px 16px;
+}
+body.ds-playing #app .reading-play > h1 {
+  font-size: clamp(22px, 3vw, 30px);
+}
+body.ds-playing #app .reading-illustration {
+  margin-bottom: 8px;
+}
+body.ds-playing #app .reading-illustration svg {
+  max-height: clamp(100px, calc(100dvh - 600px), 260px);
+}
+body.ds-playing #app .reading-stage {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+body.ds-playing #app .ds-showme-row {
+  margin-top: 0;
+  margin-bottom: 6px;
+}
+/* Wide screens: the picture and the spoken prompt on the left, the words to build or choose and the
+   feedback on the right, so a whole round fits on a laptop screen without scrolling. */
+@media (min-width: 1000px) {
+  body.ds-playing #app .reading-play:not(.wp-game):has(> .reading-stage) {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    grid-template-areas:
+      'top top'
+      'title title'
+      'game game'
+      'say stage'
+      'pic stage'
+      'help stage'
+      '. feedback';
+    grid-template-rows: auto auto auto auto auto 1fr auto;
+    column-gap: 24px;
+    align-items: start;
+    max-width: 1180px;
+  }
+  body.ds-playing #app .reading-play:not(.wp-game):has(> .reading-stage) > * {
+    grid-column: 1 / -1;
+  }
+  body.ds-playing #app .reading-play:not(.wp-game):has(> .reading-stage) > .play-top,
+  body.ds-playing #app .reading-play:not(.wp-game):has(> .reading-stage) > .reading-adult-needed {
+    grid-area: top;
+  }
+  body.ds-playing #app .reading-play:not(.wp-game):has(> .reading-stage) > h1 {
+    grid-area: title;
+  }
+  body.ds-playing #app .reading-play:not(.wp-game):has(> .reading-stage) > .ds-game-name {
+    grid-area: game;
+  }
+  body.ds-playing #app .reading-play:not(.wp-game):has(> .reading-stage) > .reading-say {
+    grid-area: say;
+  }
+  body.ds-playing #app .reading-play:not(.wp-game):has(> .reading-stage) > .reading-illustration {
+    grid-area: pic;
+  }
+  body.ds-playing #app .reading-play:not(.wp-game):has(> .reading-stage) > .ds-showme-row {
+    grid-area: help;
+  }
+  body.ds-playing #app .reading-play:not(.wp-game):has(> .reading-stage) > .reading-stage {
+    grid-area: stage;
+    margin-top: 0;
+  }
+  body.ds-playing #app .reading-play:not(.wp-game):has(> .reading-stage) > .feedback {
+    grid-area: feedback;
+  }
+  body.ds-playing #app .reading-play:not(.wp-game):has(> .reading-stage) .reading-illustration svg {
+    max-height: clamp(140px, calc(100dvh - 420px), 300px);
+  }
+  /* Word games with a shelf of pictures: the message and slots on the left, the shelf on the right. */
+  body.ds-playing #app .reading-play.wp-game .wp-board:has(> .wp-shelf) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 24px;
+    align-items: start;
+  }
+  body.ds-playing #app .reading-play.wp-game .wp-board:has(> .wp-shelf) > * {
+    grid-column: 1;
+  }
+  body.ds-playing #app .reading-play.wp-game .wp-board:has(> .wp-shelf) > .wp-shelf {
+    grid-column: 2;
+    grid-row: 1 / span 8;
+  }
+  body.ds-playing #app .reading-play.wp-game .reading-stage {
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+/* Adventure and canal scenes shrink with the screen height so their objects stay in view. The scene
+   keeps its shape (objects are placed over it in percentages), so its width is limited instead. */
+body.ds-playing #app .pp-game > :is(svg, .pp-board) {
+  max-width: min(100%, max(320px, calc((100dvh - 440px) * 1.75)));
+  margin-left: auto;
+  margin-right: auto;
+}
+.ds-search-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 4px;
+  font-size: 14px;
+  color: var(--ds-ink-soft);
+}
+.ds-search-suggest a {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--ds-line-strong);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+.ds-search-none {
+  grid-column: 1 / -1;
+}
+#app .ds-game-name {
+  margin: -2px 0 6px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ds-ink-soft);
+}
+
+/* ---------- Visits: started vs finished, where to go next, session review, preparation card ---------- */
+.sv-status {
+  display: inline-block;
+  margin: 2px 0 2px 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  font-style: normal;
+  vertical-align: middle;
+}
+.sv-completed {
+  background: var(--ds-success-soft, #e3f1e7);
+  color: var(--ds-success, #2d6a46);
+}
+.sv-started {
+  background: var(--ds-accent-soft, #e8eef8);
+  color: var(--ds-ink);
+}
+.ds-stage-dots i.started {
+  background: linear-gradient(90deg, var(--ds-success) 50%, var(--ds-surface) 50%);
+  border-color: var(--ds-success);
+}
+.sv-where {
+  margin: 12px 0 18px;
+  padding: 16px 18px;
+  border: 1px solid var(--ds-line);
+  border-radius: 20px;
+  background: var(--ds-surface);
+}
+.sv-count {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--ds-ink-soft);
+}
+.sv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0;
+}
+.sv-actions button {
+  min-height: 48px;
+  text-align: left;
+}
+.sv-actions small {
+  font-weight: 400;
+}
+.studio-resume .sv-actions {
+  margin: 0 0 0 auto;
+}
+.sv-review {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ds-line);
+}
+.sv-review h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+.sv-help {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--ds-ink-soft);
+}
+.sv-list {
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+.sv-list li {
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--ds-line);
+}
+.sv-transfer {
+  margin: 6px 0;
+  font-size: 14px;
+}
+.sv-review fieldset {
+  margin: 8px 0;
+  padding: 0;
+  border: 0;
+}
+.sv-review legend {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.sv-chips,
+.sv-tried {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 4px 12px;
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 999px;
+  background: var(--ds-paper);
+  font-size: 14px;
+  cursor: pointer;
+}
+.sv-chip:has(input:checked) {
+  border-color: var(--ds-ink);
+  background: var(--ds-accent-soft, #e8eef8);
+}
+.sv-revisit {
+  margin-top: 6px;
+}
+.sv-saved {
+  min-height: 1.4em;
+  font-size: 14px;
+}
+.sv-prep-card {
+  width: min(560px, 100%);
+  text-align: left;
+}
+.sv-prep-eyebrow {
+  margin: 0 0 2px !important;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ds-ink-soft);
+}
+.sv-prep-card h2 {
+  margin: 0 0 2px;
+}
+.sv-prep-card dl {
+  margin: 10px 0 14px;
+}
+.sv-prep-row {
+  display: grid;
+  grid-template-columns: 9em 1fr;
+  gap: 10px;
+  padding: 6px 0;
+  border-top: 1px solid var(--ds-line);
+  font-size: 15px;
+}
+.sv-prep-row dt {
+  font-weight: 700;
+}
+.sv-prep-row dd {
+  margin: 0;
+}
+.sv-prep-row ul {
+  margin: 0;
+  padding-left: 1.1em;
+}
+.sv-prep .up-next-actions {
+  justify-content: flex-start;
+}
+@media (max-width: 520px) {
+  .sv-prep-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+.studio #app .sv-chip {
+  flex-direction: row;
+  width: auto;
+}
+.studio #app .sv-chip input {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  flex: none;
+}
+.studio-resume .sv-actions {
+  flex: 0 1 auto;
+}
+.studio-resume .sv-actions small {
+  display: inline;
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0;
+  color: inherit;
+}
+.studio-resume .sv-actions b {
+  font-size: inherit;
+}
+@media (max-width: 700px) {
+  .studio-resume .sv-actions {
+    flex: 1 1 100%;
+    margin: 0;
+  }
+  .studio-resume .sv-actions button {
+    flex: 1 1 100%;
+  }
+}
+.studio-resume:has(.sv-actions) {
+  flex-wrap: wrap;
+}
+.studio-resume > div:not(.sv-actions) {
+  flex: 1 1 260px;
+}

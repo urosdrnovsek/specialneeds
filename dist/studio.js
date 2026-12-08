@@ -167,7 +167,11 @@ const Studio = (() => {
       '</select></label><button class="primary">Find courses</button></form><p id="studioCount" role="status"></p><div class="studio-grid" id="studioResults"></div>';
     const found = registry()
       .filter(c => !c.mergedInto && (!skill || c.skillId === skill) && StudioDesign.courseMatches(c, query))
-      .sort((a, b) => Number(!!(b.pilot || b.path)) - Number(!!(a.pilot || a.path)));
+      .sort(
+        (a, b) =>
+          (query ? StudioDesign.courseScore(b, query) - StudioDesign.courseScore(a, query) : 0) ||
+          Number(!!(b.pilot || b.path)) - Number(!!(a.pilot || a.path))
+      );
     app.querySelector('#studioCount').textContent = found.length + ' courses';
     const results = app.querySelector('#studioResults');
     const chips =
@@ -196,8 +200,53 @@ const Studio = (() => {
           go(a.getAttribute('href'));
         })
     );
-    if (!found.length) results.innerHTML = '<p>No courses match. Try another word or all skills.</p>';
-    else if (!query && !skill) {
+    // Suggested searches in everyday classroom words, and close alternatives when nothing matches.
+    const suggestions = [
+      'understand instructions',
+      'read short words',
+      'communicate a choice',
+      'new words',
+      'attention',
+      'calm'
+    ];
+    app
+      .querySelector('#studioSearch')
+      .insertAdjacentHTML(
+        'afterend',
+        '<p class="ds-search-suggest"><span>Try:</span> ' +
+          suggestions
+            .map(t => '<a href="#courses?q=' + encodeURIComponent(t) + '">' + esc(t) + '</a>')
+            .join('') +
+          '</p>'
+      );
+    app.querySelectorAll('.ds-search-suggest a').forEach(
+      a =>
+        (a.onclick = e => {
+          if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          go(a.getAttribute('href'));
+        })
+    );
+    if (!found.length) {
+      const close = query
+        ? registry()
+            .filter(c => !c.mergedInto && (!skill || c.skillId === skill))
+            .map(c => [c, StudioDesign.courseScore(c, query)])
+            .filter(([, score]) => score > 0 && score < 1)
+            .sort((a, b) => b[1] - a[1] || Number(!!b[0].pilot) - Number(!!a[0].pilot))
+            .slice(0, 6)
+            .map(([c]) => c)
+        : [];
+      app.querySelector('#studioCount').textContent = close.length
+        ? 'No exact match. ' + close.length + ' related courses.'
+        : '0 courses';
+      results.innerHTML = close.length
+        ? '<p class="ds-search-none">No course matches every word of “' +
+          esc(query) +
+          '”. These courses share some of it:</p>' +
+          close.map(card).join('')
+        : '<p>No courses match. Try one of the suggestions above, or all skills.</p>';
+    } else if (!query && !skill) {
       results.classList.remove('studio-grid');
       results.innerHTML = learningSkills
         .map(s => {
@@ -360,7 +409,24 @@ const Studio = (() => {
         StudioDesign.stages(c, esc);
       section
         .querySelectorAll('button')
-        .forEach(b => (b.onclick = () => skillLaunch(id, +b.dataset.pilotActivity)));
+        .forEach(b => (b.onclick = () => StudioVisits.prep(id, +b.dataset.pilotActivity, b)));
+    }
+    // Where to go next (Resume / Next not yet finished / Repeat) and, after a session, a short review.
+    const hero = app.querySelector('.skill-course-hero') || app.querySelector('h1');
+    const p = StudioVisits.plan(id);
+    if (hero && p && (p.completed || p.started)) {
+      const where = document.createElement('section');
+      where.className = 'sv-where';
+      where.setAttribute('aria-label', 'Where to go next');
+      where.innerHTML =
+        '<p class="sv-count">' +
+        esc(StudioVisits.counts(p)) +
+        '</p>' +
+        StudioVisits.actions(id) +
+        StudioVisits.review(id);
+      hero.after(where);
+      StudioVisits.bindActions(where);
+      StudioVisits.bindReview(where, id);
     }
     StudioDesign.polishCourse(c, esc);
     if (typeof SitePlus !== 'undefined') SitePlus.decorateCourse(c);
@@ -385,11 +451,14 @@ const Studio = (() => {
       app.innerHTML =
         '<section class="studio-offline"><button id="studioBack" class="back">← Back to course</button><span>' +
         (index + 1) +
-        ' / 16 · Together away from the screen</span><h1>' +
+        ' / ' +
+        c.activities.length +
+        ' · Together away from the screen</span><h1>' +
         esc(a.title) +
         '</h1><div class="studio-offline-art">' +
-        readingPicture('bag') +
-        readingPicture('cup') +
+        (a.pictures || ['bag', 'cup'])
+          .map(id => '<figure>' + readingPicture(id) + '<figcaption>' + esc(id) + '</figcaption></figure>')
+          .join('') +
         '</div><h2>' +
         esc(a.invitation) +
         '</h2><p><b>We are practising:</b> ' +
@@ -398,7 +467,7 @@ const Studio = (() => {
         esc(a.adultModel) +
         '</p><details><summary>Adapt it for this child</summary>' +
         a.adaptations.map(x => '<p>' + esc(x) + '</p>').join('') +
-        '</details><p>' +
+        '</details><p><b>Then in everyday life:</b> ' +
         esc(a.transfer) +
         '</p><button id="studioPause" class="secondary">' +
         (paused ? 'Resume' : 'Pause') +
@@ -430,12 +499,15 @@ const Studio = (() => {
         skillNotes[id].activities ??= {};
         skillNotes[id].activities[index] = true;
         skillSave();
+        StudioVisits.completed(id, index);
         app.querySelector('#studioTried').disabled = true;
         app.querySelector('[role=status]').textContent = 'Thanks for exploring together.';
         const next = () => {
           if (instance !== token) return;
-          if (index + 1 < 16) skillLaunch(id, index + 1);
-          else skillCourse(id);
+          if (index + 1 < c.activities.length) {
+            if (CourseFlow.enabled) UpNext.finished(id, index);
+            skillLaunch(id, index + 1);
+          } else skillCourse(id);
         };
         pending = next;
         if (CourseFlow.enabled) timer = setTimeout(next, 1100);

@@ -217,7 +217,7 @@ const types = {
       false,
       'press and hold leaves child mode'
     );
-    assert.equal(await page.locator('#studioNav').isVisible(), true);
+    assert.equal(await page.locator('#dsAdultToggle').isVisible(), true, 'the grown-up control is back');
     assert.deepEqual(errors, []);
     await context.close();
   }
@@ -271,7 +271,10 @@ const types = {
     await page.evaluate(() => Studio.go('#practice'));
     assert.equal(await page.locator('.ds-practice-item').count(), 1);
     assert.equal(await page.locator('.ds-stage-dots i.done').count(), 1);
-    assert.match(await page.locator('[data-practice-next]').innerText(), /Next:/);
+    assert.match(
+      await page.locator('.ds-practice-item [data-visit-launch]').first().innerText(),
+      /Resume|Next not yet finished/
+    );
     await page.evaluate(() => Studio.go('#course/planning'));
     assert.equal(await page.locator('#dsCourseAdult').count(), 1);
     assert.equal(

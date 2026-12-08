@@ -191,6 +191,18 @@ const SitePlus = (() => {
         'After this many activities the app shows “That’s today’s visit” and lets you choose to stop or keep going.'
       ) +
       radios(
+        'upNext',
+        'Between activities',
+        [
+          ['auto', 'Short “Up next” card (4 seconds)'],
+          ['slow', 'Longer “Up next” card (10 seconds)'],
+          ['wait', 'Wait until the grown-up starts'],
+          ['off', 'Go straight on']
+        ],
+        p.upNext,
+        'When a course continues automatically, a card says what was finished and what comes next.'
+      ) +
+      radios(
         'childMode',
         'Child mode',
         [
@@ -594,16 +606,20 @@ const SitePlus = (() => {
     const plan = stagePlan(c);
     let index = 0;
     const done = c.activities.map((a, i) => skillExplored(a, c.id, i));
-    const next = done.indexOf(false);
+    const p = typeof StudioVisits !== 'undefined' ? StudioVisits.plan(c.id) : null,
+      began = p ? p.began : done.map(() => false);
+    const next = p && p.resume !== null ? p.resume : done.indexOf(false);
     const stages = plan
       .map(st => {
         const dots = Array.from({ length: st.size }, () => {
           const i = index++;
           return (
             '<i class="' +
-            (done[i] ? 'done' : i === next ? 'next' : '') +
+            (done[i] ? 'done' : began[i] ? 'started' : '') +
+            (i === next ? ' next' : '') +
             '" title="' +
             esc(skillTitle(c.activities[i])) +
+            (done[i] ? ' · finished on the device' : began[i] ? ' · started' : '') +
             '"></i>'
           );
         }).join('');
@@ -619,20 +635,25 @@ const SitePlus = (() => {
       '</span><div><h3>' +
       esc(c.title) +
       '</h3><p class="ds-practice-count">' +
-      count +
-      ' of ' +
-      c.activities.length +
-      ' activities explored</p>' +
+      (p
+        ? esc(StudioVisits.counts(p))
+        : count + ' of ' + c.activities.length + ' activities finished on the device') +
+      '</p>' +
       stages +
-      (next >= 0
-        ? '<button class="primary" data-practice-next="' +
-          c.id +
-          ':' +
-          next +
-          '">Next: ' +
-          esc(skillTitle(c.activities[next])) +
-          ' →</button>'
-        : '<button class="secondary" data-site-go="#course/' + c.id + '">Revisit any activity →</button>') +
+      (p
+        ? StudioVisits.actions(c.id)
+        : next >= 0
+          ? '<button class="primary" data-practice-next="' +
+            c.id +
+            ':' +
+            next +
+            '">Next: ' +
+            esc(skillTitle(c.activities[next])) +
+            ' →</button>'
+          : '') +
+      (next < 0
+        ? '<button class="secondary" data-site-go="#course/' + c.id + '">Revisit any activity →</button>'
+        : '') +
       '</div></article>'
     );
   }
@@ -643,7 +664,10 @@ const SitePlus = (() => {
     } catch {}
     const started = registry().filter(
       c =>
-        !c.mergedInto && (c.activities.some((a, i) => skillExplored(a, c.id, i)) || recent?.courseId === c.id)
+        !c.mergedInto &&
+        (c.activities.some((a, i) => skillExplored(a, c.id, i)) ||
+          recent?.courseId === c.id ||
+          Object.keys(skillNotes[c.id]?.visits || {}).length > 0)
     );
     const grid = app.querySelector('.studio-grid');
     if (!grid) return;
@@ -651,11 +675,12 @@ const SitePlus = (() => {
     section.className = 'ds-practice';
     section.setAttribute('aria-label', 'Practice map');
     section.innerHTML = started.length
-      ? '<h2>Where you are</h2><p class="ds-help">Filled dots are activities you have explored together. This is a map, not a score.</p>' +
+      ? '<h2>Where you are</h2><p class="ds-help">Filled dots are activities finished on the device; half-filled dots were started. This is a map of practice, not a score.</p>' +
         started.map(practiceMap).join('')
       : '<div class="ds-panel"><h2>Nothing explored yet</h2><p>Start with a course, or answer three questions for a suggestion.</p><p><a href="#setup" data-site-go="#setup">Where do I start? →</a></p></div>';
     grid.before(section);
     grid.style.display = 'none';
+    if (typeof StudioVisits !== 'undefined') StudioVisits.bindActions(section);
     section.querySelectorAll('[data-practice-next]').forEach(b => {
       b.onclick = () => {
         const [id, i] = b.dataset.practiceNext.split(':');

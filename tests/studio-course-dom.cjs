@@ -445,6 +445,12 @@ assert.equal(run('skillContext.index'), null);
 run("skillCourse('everyday-words-v2')");
 document.querySelector('#studioCourseAutomatic').onchange({ target: { checked: false } });
 click('[data-pilot-activity="0"]');
+// The stage button opens a preparation card first: goal, what to have ready, what to model.
+assert(document.querySelector('#prepCard[role=dialog]'));
+assert.match(document.querySelector('#prepCard').textContent, /Goal.*Have ready.*Model first/s);
+assert.match(document.querySelector('#prepCard').textContent, /Then in everyday life/);
+click('#prepStart');
+assert(!document.querySelector('#prepCard'));
 click('#studioTried');
 assert(document.querySelector('#studioOfflineContinue'));
 assert.equal(run('readingTimer'), null);
@@ -463,3 +469,76 @@ run('CourseFlow.refresh()');
 flush();
 assert(document.querySelector('#studioPurpose').hasAttribute('open'));
 console.log('One purpose panel; open adult notes survive refresh');
+
+// Dated visits: started and finished are kept apart, the course page offers Resume / Next / Repeat,
+// and the session review saves task supports separately from device help.
+{
+  const C = 'everyday-words-v2';
+  run(
+    `skillNotes['${C}']={activities:{0:true}};AppStorage.setItem('spotmatch-last-course-v1',JSON.stringify({courseId:'${C}',index:3}))`
+  );
+  run(`StudioVisits.completed('${C}',0);StudioVisits.started('${C}',3)`);
+  const p = JSON.parse(run(`JSON.stringify(StudioVisits.plan('${C}'))`));
+  assert.equal(p.resume, 3);
+  assert.equal(p.started, 1, 'opened but unfinished is "started"');
+  assert.equal(run(`StudioVisits.history('${C}',0)[0].status`), 'completed');
+  assert.match(run(`StudioVisits.counts(StudioVisits.plan('${C}'))`), /1 started/);
+  run(`skillCourse('${C}')`);
+  flush();
+  const where = document.querySelector('.sv-where');
+  assert(where, 'course page shows where to go next');
+  assert.match(where.querySelector('[data-visit-kind="resume"]').textContent, /Resume: .*activity 4/);
+  assert(where.querySelector('[data-visit-kind="next"]'));
+  assert(document.querySelector('[data-pilot-activity="3"][data-visit="started"]'));
+  const review = document.querySelector('#sessionReview');
+  const check = input => input.setAttribute('checked', ''); // linkedom matches :checked by attribute
+  assert(review, 'session review is surfaced on return');
+  assert.match(review.textContent, /Started/);
+  assert.match(review.textContent, /not a score/);
+  check(review.querySelector('input[name="task"][value="modelled"]'));
+  check(review.querySelector('input[name="device"][value="moved"]'));
+  check(review.querySelector('input[name="revisit"][value="3"]'));
+  const tried = review.querySelector('input[name="transfer-3"][value="yes"]');
+  if (tried) check(tried);
+  click('#sessionReviewSave');
+  const v = JSON.parse(run(`JSON.stringify(StudioVisits.history('${C}',3)[0])`));
+  assert.deepEqual(v.task, ['modelled']);
+  assert.deepEqual(v.device, ['moved'], 'device help is stored separately from task supports');
+  assert.equal(v.revisit, true);
+  assert(run(`AppStorage.valid('spotmatch-course-notes-v1',JSON.stringify(skillNotes))`));
+  assert.match(run(`StudioVisits.describe('${C}',3)`), /Showed it first/);
+  // Returning later keeps the saved choices visible.
+  run(`skillCourse('${C}')`);
+  assert(
+    document.querySelector('#sessionReview input[name="task"][value="modelled"]').hasAttribute('checked')
+  );
+  // The Resume button opens the unfinished activity.
+  click('[data-visit-kind="resume"]');
+  assert.equal(run('skillContext.index'), 3);
+}
+console.log('Dated visits, Resume/Next/Repeat, started vs finished and session review passed');
+
+// Up next: an automatic move shows what was finished and what comes next; the pace is an adult setting.
+{
+  const C = 'everyday-words-v2';
+  run(`Prefs.set('upNext','auto');UpNext.finished('${C}',3);skillLaunch('${C}',4)`);
+  flush();
+  const card = document.querySelector('#upNext[role=dialog]');
+  assert(card);
+  assert.match(card.textContent, /finished/);
+  assert.match(card.textContent, /Next: /);
+  assert(card.querySelector('.up-next-timer'));
+  click('#upNextHold');
+  assert(!document.querySelector('#upNext .up-next-timer'), 'Wait stops the countdown');
+  click('#upNextGo');
+  assert(!document.querySelector('#upNext'));
+  run(`Prefs.set('upNext','wait');UpNext.finished('${C}',4);skillLaunch('${C}',5)`);
+  assert(document.querySelector('#upNext') && !document.querySelector('#upNext .up-next-timer'));
+  run('UpNext.close()');
+  run(`Prefs.set('upNext','off');UpNext.finished('${C}',5);skillLaunch('${C}',6)`);
+  assert(!document.querySelector('#upNext'));
+  run(`UpNext.finished('${C}',0);Prefs.set('upNext','auto');skillLaunch('${C}',8)`);
+  assert(!document.querySelector('#upNext'), 'only a move to the following activity shows the card');
+  run(`Prefs.set('upNext','auto')`);
+}
+console.log('Up next card, hold, wait and off settings passed');

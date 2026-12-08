@@ -20,6 +20,32 @@
     }
     return walk(v, 0);
   };
+  // Dated visit records (see studio-visits.js): dates, versions and fixed option ids only.
+  const visitOptions = {
+    task: ['modelled', 'pointed', 'repeated', 'fewer', 'aac', 'real'],
+    device: ['steadied', 'moved', 'access']
+  };
+  const visit = x =>
+    object(x) &&
+    typeof x.date === 'string' &&
+    /^\d{4}-\d\d-\d\d$/.test(x.date) &&
+    Number.isSafeInteger(x.version) &&
+    x.version > 0 &&
+    ['started', 'completed'].includes(x.status) &&
+    Object.keys(x).every(k =>
+      ['date', 'version', 'status', 'task', 'device', 'transfer', 'revisit'].includes(k)
+    ) &&
+    ['task', 'device'].every(
+      f =>
+        !(f in x) ||
+        (Array.isArray(x[f]) && x[f].length <= 10 && x[f].every(id => visitOptions[f].includes(id)))
+    ) &&
+    (!('transfer' in x) || ['yes', 'not-yet'].includes(x.transfer)) &&
+    (!('revisit' in x) || x.revisit === true);
+  const visits = v =>
+    object(v) &&
+    Object.keys(v).every(k => k.length < 150) &&
+    Object.values(v).every(list => Array.isArray(list) && list.length <= 200 && list.every(visit));
   const notes = v =>
     map(v) &&
     Object.values(v).every(
@@ -30,6 +56,7 @@
           (object(n.activities) && Object.values(n.activities).every(x => typeof x === 'boolean'))) &&
         (!('readingPractice' in n) || map(n.readingPractice)) &&
         (!('missionPractice' in n) || map(n.missionPractice)) &&
+        (!('visits' in n) || visits(n.visits)) &&
         (!('activityVersions' in n) || integers(n.activityVersions))
     );
   const definitions = {
@@ -269,6 +296,8 @@
   api.valid = valid;
   api.definitions = definitions;
   api.safe = safe;
+  api.visits = visits;
+  api.visitOptions = visitOptions;
   root.AppStorage = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(globalThis);

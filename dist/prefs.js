@@ -17,6 +17,7 @@ const Prefs = (() => {
     childMode: false,
     language: 'en', // en | sl
     visitGoal: 0, // activities per visit; 0 = no limit (automatic progression continues)
+    upNext: 'auto', // between activities: auto (4 s card) | slow (10 s) | wait (grown-up starts) | off
     levels: {}, // courseId -> gentle | standard | stretch
     results: {} // courseId -> recent activity results [{retries}] for level suggestions
   };
@@ -27,7 +28,8 @@ const Prefs = (() => {
     motion: ['system', 'reduce'],
     access: ['touch', 'scan1', 'scan2', 'dwell'],
     language: ['en', 'sl'],
-    visitGoal: [0, 2, 3, 5]
+    visitGoal: [0, 2, 3, 5],
+    upNext: ['auto', 'slow', 'wait', 'off']
   };
   let state = { ...defaults };
   const listeners = new Set();

@@ -32,8 +32,11 @@ const DesignShell = (() => {
   function update() {
     queued = false;
     const inCourse = !!app.querySelector('#courseFlowBar');
-    const playing = inCourse || !!app.querySelector('.game-wrap,.pr-play,.reading-play,.calm-play');
+    const playing =
+      inCourse ||
+      !!app.querySelector('.game-wrap,.pr-play,.reading-play,.calm-play,.studio-mission,.studio-offline');
     document.body.classList.toggle('ds-playing', playing);
+    playMode(playing);
     document.body.classList.toggle('ds-in-course', inCourse);
     libraryMode();
     app.querySelectorAll('.ds-dup-exit').forEach(b => {
@@ -102,6 +105,38 @@ const DesignShell = (() => {
       document.querySelector('header')?.append(back);
     } else if (!on && back) back.remove();
   }
+  // Play mode: while a game or course activity is on screen, the page shows only the task, its
+  // progress, Help, Pause and Finish. The main navigation, settings and the teaching notes sit
+  // behind one clearly labelled adult control in the header, so a child sees a calm play screen.
+  let adultOpen = false;
+  function playMode(playing) {
+    document.body.classList.toggle('ds-adult-open', playing && adultOpen);
+    let button = document.getElementById('dsAdultToggle');
+    if (!playing) {
+      button?.remove();
+      adultOpen = false;
+      return;
+    }
+    if (!button) {
+      button = document.createElement('button');
+      button.type = 'button';
+      button.id = 'dsAdultToggle';
+      button.className = 'ds-adult-toggle';
+      button.onclick = () => {
+        adultOpen = !adultOpen;
+        update();
+        if (adultOpen) {
+          const notes = app.querySelector(ADULT_NOTES);
+          notes?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+      };
+      document.querySelector('header')?.append(button);
+    }
+    const label = adultOpen ? 'Hide grown-up notes' : 'For the grown-up';
+    if (button.textContent !== label) button.textContent = label;
+    button.setAttribute('aria-expanded', String(adultOpen));
+  }
+  const ADULT_NOTES = '#coursePurpose, .wq-support, #studioPurpose, .mission-adult';
   function refresh() {
     if (!queued) {
       queued = true;
@@ -112,5 +147,10 @@ const DesignShell = (() => {
   new MutationObserver(refresh).observe(app, { childList: true, subtree: true, characterData: true });
   addEventListener('hashchange', refresh);
   update();
-  return { refresh };
+  return {
+    refresh,
+    get adultOpen() {
+      return adultOpen;
+    }
+  };
 })();

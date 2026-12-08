@@ -109,8 +109,16 @@ const root = path.resolve(__dirname, '..');
   await page.locator('#skillBegin').tap();
   assert.equal(await page.evaluate(() => skillContext.courseId), 'matching');
   await settle();
+  // Play mode: teaching notes and navigation wait behind the labelled grown-up control.
+  assert.equal(await page.locator('#coursePurpose').isVisible(), false);
+  assert.equal(await page.locator('#studioNav').isVisible(), false);
+  await page.locator('#dsAdultToggle').tap();
+  await settle();
+  assert.equal(await page.locator('#dsAdultToggle').getAttribute('aria-expanded'), 'true');
   assert.equal(await page.locator('#coursePurpose').isVisible(), true);
   assert.match(await page.locator('#coursePurpose').innerText(), /Why we’re playing/);
+  await page.locator('#dsAdultToggle').tap();
+  await settle();
   // Exact reported exercise: wrong stays, correct celebrates then opens a different exercise.
   await page.evaluate(() => skillLaunch('matching', 1));
   await settle();
@@ -135,7 +143,11 @@ const root = path.resolve(__dirname, '..');
     document.querySelector('#begin').click();
   });
   await settle();
-  assert.equal(await page.locator('#coursePurpose').isVisible(), true);
+  assert.equal(
+    await page.locator('#coursePurpose').count(),
+    1,
+    'the goal is kept behind the grown-up control'
+  );
   assert.equal(await page.evaluate(() => skillContext.courseId), 'matching');
   await right();
   await page.clock.runFor(750);

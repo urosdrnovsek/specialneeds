@@ -1,10 +1,39 @@
 (function (root) {
   'use strict';
+  // name: the tool as a child would say it; thing: what the child touches; did: the finished job.
   const jobs = [
-    { tool: 'spoon', job: 'soup', prompt: 'Mix the soup. Which tool will help?' },
-    { tool: 'paintbrush', job: 'paint', prompt: 'Paint a picture. Which tool will help?' },
-    { tool: 'key', job: 'lock', prompt: 'Open the lock. Which tool will help?' },
-    { tool: 'watering-can', job: 'plant', prompt: 'Water the plant. Which tool will help?' }
+    {
+      tool: 'spoon',
+      job: 'soup',
+      prompt: 'Mix the soup. Which tool will help?',
+      name: 'spoon',
+      thing: 'bowl',
+      did: 'The spoon mixed the soup.'
+    },
+    {
+      tool: 'paintbrush',
+      job: 'paint',
+      prompt: 'Paint a picture. Which tool will help?',
+      name: 'brush',
+      thing: 'paper',
+      did: 'The brush painted a flower.'
+    },
+    {
+      tool: 'key',
+      job: 'lock',
+      prompt: 'Open the lock. Which tool will help?',
+      name: 'key',
+      thing: 'lock',
+      did: 'The key opened the lock.'
+    },
+    {
+      tool: 'watering-can',
+      job: 'plant',
+      prompt: 'Water the plant. Which tool will help?',
+      name: 'watering can',
+      thing: 'plant',
+      did: 'The watering can watered the plant.'
+    }
   ];
   const spaces = [
     { object: 'ball', place: 'in' },
@@ -57,6 +86,7 @@
       position: 0,
       help: false,
       modelVisible: false,
+      misses: 0,
       opened: [],
       returned: {},
       showNames: false
@@ -83,6 +113,18 @@
     }
     if (a.type === 'select') {
       s.selected = a.value;
+      if (s.mode === 'tools') {
+        const tool = jobs.find(j => j.tool === a.value);
+        s.message = tool ? 'Now touch the ' + task(s).thing + '.' : '';
+      }
+      return s;
+    }
+    if (a.type === 'demo') {
+      // Show me: point at the tool and the place to use it; the child still does the job.
+      s.help = true;
+      s.demo = true;
+      s.selected = null;
+      s.message = 'Watch: the ' + task(s).name + ' goes to the ' + task(s).thing + '. Now you try.';
       return s;
     }
     if (a.type === 'model') {
@@ -133,10 +175,20 @@
       }
     }
     if (s.mode === 'tools' && a.type === 'use') {
-      if (a.value !== task(s).tool)
-        return fail('That tool stays on the tray. Model what each tool does, then try another.');
+      // Short words to the child; the answer is not revealed. After two tries, Show me is offered.
+      const tool = jobs.find(j => j.tool === a.value);
+      if (a.value !== task(s).tool) {
+        s.misses++;
+        s.selected = null;
+        return fail(
+          'Not the ' +
+            (tool ? tool.name : 'tool') +
+            '. Try another one.' +
+            (s.misses >= 2 ? ' Show me can help.' : '')
+        );
+      }
       s.done = true;
-      s.message = 'That tool did the job!';
+      s.message = 'Yes! ' + task(s).did;
     }
     if (s.mode === 'space' && a.type === 'place') {
       if (a.value !== task(s).place)

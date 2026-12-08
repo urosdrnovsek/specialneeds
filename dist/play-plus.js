@@ -801,12 +801,12 @@ const PlayPlus = (() => {
   });
 
   // ---------- 1. fit the game on one phone screen ----------
-  // After the per-engine phone styles, some boards are still taller than the screen. On narrow
-  // screens the game area is scaled down just enough for every interactive object to be visible,
-  // never below 72% (a 113px picture stays about 81px, still a comfortable tap target).
+  // After the per-engine compact styles, some boards are still taller than the screen. On phones and
+  // on short laptop screens the game area is scaled down just enough for every interactive object
+  // to be visible, never below 72% (a 113px picture stays about 81px, still a comfortable target).
   const FIT_TARGETS =
     CHOICE +
-    ',[data-calm-open],[data-calm-spot],.reading-tile,.reading-slot,.tp-source,[data-pp-canal],[data-pp-trip],[data-world-piece],[data-world-slot],.pr-tool,[data-calm-home]';
+    ',[data-calm-open],[data-calm-spot],.reading-tile,.reading-slot,.tp-source,[data-pp-canal],[data-pp-trip],.pp-game button,[data-world-piece],[data-world-slot],.pr-tool,[data-calm-home]';
   let fitFrame = 0;
   // transform: scale keeps hit-testing and drag maths consistent (CSS zoom broke drops in some games).
   function setScale(el, scale, height) {
@@ -830,12 +830,7 @@ const PlayPlus = (() => {
       for (const el of qa('[data-ds-fit]')) if (el !== wrap) setScale(el, 1);
       if (!wrap) return;
       const prior = parseFloat(wrap.dataset.dsFit) || 1;
-      if (
-        !playing() ||
-        innerWidth > 700 ||
-        q('.ds-visit, .course-finished') ||
-        document.querySelector('.tp-ghost')
-      ) {
+      if (!playing() || q('.ds-visit, .course-finished') || document.querySelector('.tp-ghost')) {
         if (prior !== 1 && !document.querySelector('.tp-ghost')) setScale(wrap, 1);
         return;
       }

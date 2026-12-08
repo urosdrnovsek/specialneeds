@@ -291,13 +291,16 @@ const types = {
       ['matching', 0]
     ]) {
       await page.evaluate(([c, i]) => skillLaunch(c, i), [course, index]);
-      await page.waitForSelector('#coursePurpose.ds-adult-panel');
+      await page.waitForSelector('#coursePurpose.ds-adult-panel', { state: 'attached' });
       const outside = await page.evaluate(() => {
         const panel = document.querySelector('#coursePurpose');
         return [...document.querySelectorAll('#app details')].filter(d => !panel.contains(d)).length;
       });
       assert.equal(outside, 0, course + ': all adult notes are in the one panel');
+      // The panel waits behind the "For the grown-up" control while the child plays.
+      await page.locator('#dsAdultToggle').click();
       assert.equal(await page.locator('#coursePurpose').isVisible(), true);
+      await page.locator('#dsAdultToggle').click();
     }
     for (const [course, index] of [
       ['communicate', 1],

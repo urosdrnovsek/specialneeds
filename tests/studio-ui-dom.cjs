@@ -450,3 +450,16 @@ for (const query of ['autism', 'language difficulties', 'ADHD', 'AAC']) {
   assert(document.querySelectorAll('.studio-course-card').length > 0, query);
 }
 console.log('Support-need search terms return relevant course paths');
+
+// Classroom language: "following instructions" finds the understanding courses; unmatched words get an
+// honest message with suggestions, not an empty page.
+run(`Studio.go('#courses?q=${encodeURIComponent('following instructions')}')`);
+assert(document.querySelectorAll('.studio-course-card').length > 0, 'following instructions');
+assert(document.querySelector('.ds-search-suggest'));
+for (const query of ['understand instructions', 'read short words', 'communicate a choice']) {
+  run(`Studio.go('#courses?q=${encodeURIComponent(query)}')`);
+  assert(document.querySelectorAll('.studio-course-card').length > 0, query);
+}
+run(`Studio.go('#courses?q=${encodeURIComponent('zebra maths')}')`);
+assert.match(document.querySelector('#app').textContent, /No (exact match|courses match)/);
+console.log('Classroom-language search, suggestions and honest no-match message passed');

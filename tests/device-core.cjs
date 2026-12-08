@@ -81,6 +81,19 @@ const cs = [{ id: 'c', version: 2, activities: [{ id: 'a' }, { id: 'm', version:
             explored: true,
             responses: [{ round: 1, onScreenModelShown: true, response: 'supported-screen-task' }]
           }
+        },
+        visits: {
+          a: [
+            {
+              date: '2026-12-01',
+              version: 2,
+              status: 'completed',
+              task: ['modelled'],
+              device: ['steadied'],
+              transfer: 'yes'
+            }
+          ],
+          m: [{ date: '2026-12-02', version: 1, status: 'started', revisit: true }]
         }
       }
     }),
@@ -99,7 +112,12 @@ assert(!file.data['spotmatch-editor-review-v1']);
 const cur = {
   'spotmatch-vocabulary-saved-v1': '["hat"]',
   'spotmatch-course-notes-v1': JSON.stringify({
-    c: { activities: { 1: true }, activityVersions: { m: 1 }, supports: [2] }
+    c: {
+      activities: { 1: true },
+      activityVersions: { m: 1 },
+      supports: [2],
+      visits: { m: [{ date: '2026-12-02', version: 1, status: 'completed', task: ['aac'] }] }
+    }
   })
 };
 const p = Device.plan(
@@ -119,7 +137,38 @@ assert.deepEqual(restored.c.missionPractice.m.responses[0], {
   onScreenModelShown: true,
   response: 'supported-screen-task'
 });
+// Dated visits come back by stable activity id; the same day merges (status only moves forward,
+// supports are combined) instead of duplicating.
+assert.deepEqual(restored.c.visits.a, [
+  {
+    date: '2026-12-01',
+    version: 2,
+    status: 'completed',
+    task: ['modelled'],
+    device: ['steadied'],
+    transfer: 'yes'
+  }
+]);
+assert.equal(restored.c.visits.m.length, 1);
+assert.equal(restored.c.visits.m[0].status, 'completed');
+assert.equal(restored.c.visits.m[0].revisit, true);
+assert.deepEqual(restored.c.visits.m[0].task, ['aac']);
 assert(Storage.valid('spotmatch-course-notes-v1', p.entries['spotmatch-course-notes-v1']));
+// Visits are checked against the fixed option lists; free text or unknown fields are refused.
+const visitNote = visit => JSON.stringify({ c: { visits: { a: [visit] } } }),
+  goodVisit = { date: '2026-12-01', version: 1, status: 'started' };
+assert(Storage.valid('spotmatch-course-notes-v1', visitNote(goodVisit)));
+for (const bad of [
+  { ...goodVisit, date: '1 Dec' },
+  { ...goodVisit, status: 'mastered' },
+  { ...goodVisit, version: 0 },
+  { ...goodVisit, task: ['anything'] },
+  { ...goodVisit, device: ['modelled'] },
+  { ...goodVisit, transfer: 'maybe' },
+  { ...goodVisit, revisit: 'yes' },
+  { ...goodVisit, note: 'free text' }
+])
+  assert.equal(Storage.valid('spotmatch-course-notes-v1', visitNote(bad)), false, JSON.stringify(bad));
 assert.deepEqual(restored.c.supports, [2]);
 assert.deepEqual(JSON.parse(p.entries['spotmatch-vocabulary-saved-v1']), ['hat', 'cup']);
 assert(!p.entries['spotmatch-comfort']);
@@ -132,6 +181,10 @@ const mismatch = Device.plan(file, cur, [{ ...cs[0], version: 3 }], Core, Storag
 assert.equal(mismatch.skippedVersions, 1);
 assert(!JSON.parse(mismatch.entries['spotmatch-course-notes-v1']).c.readingPractice);
 assert(!JSON.parse(mismatch.entries['spotmatch-course-notes-v1']).c.missionPractice);
+assert(
+  !JSON.parse(mismatch.entries['spotmatch-course-notes-v1']).c.visits?.a,
+  'visits of another version stay out'
+);
 const bad = structuredClone(file);
 bad.data['spotmatch-editor-review-v1'] = '{"overwrite":{}}';
 bad.data['spotmatch-v1'] = '{"99":{"complete":true},"0":{"complete":"yes"}}';
@@ -152,7 +205,7 @@ assert.throws(() =>
 );
 assert.throws(() => Device.plan({ schemaVersion: 99 }, {}, cs, Core, Storage, refs));
 console.log(
-  'Storage: blocked reads/writes, preserved corruption, schema rejection, atomic rollback, session fallback and retry. Backup: stable IDs, observations, version isolation, preferences opt-in, collection merge and review isolation passed.'
+  'Storage: blocked reads/writes, preserved corruption, schema rejection, atomic rollback, session fallback and retry. Backup: stable IDs, observations, dated visits (merge, validation, version isolation), version isolation, preferences opt-in, collection merge and review isolation passed.'
 );
 
 const retired = structuredClone(file);

@@ -70,28 +70,59 @@
     }
     return out;
   }
+  // Dated visits: keep well-formed records of one authored version, oldest first, at most 200.
+  function cleanVisits(list, version, check = root.AppStorage?.visits) {
+    if (!Array.isArray(list)) return [];
+    return list
+      .filter(v => object(v) && v.version === version && (check ? check({ x: [v] }) : false))
+      .map(v => ({ ...v }))
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .slice(-200);
+  }
+  // Merge two visit lists: one record per date and version; statuses and supports combine.
+  function mergeVisits(current, incoming) {
+    const out = new Map();
+    for (const v of [...(current || []), ...(incoming || [])]) {
+      const k = v.date + ':' + v.version,
+        prev = out.get(k);
+      if (!prev) {
+        out.set(k, { ...v });
+        continue;
+      }
+      if (v.status === 'completed') prev.status = 'completed';
+      for (const f of ['task', 'device']) if (v[f]) prev[f] = [...new Set([...(prev[f] || []), ...v[f]])];
+      if (v.transfer === 'yes' || (v.transfer && !prev.transfer)) prev.transfer = v.transfer;
+      if (v.revisit) prev.revisit = true;
+    }
+    return [...out.values()].sort((a, b) => a.date.localeCompare(b.date)).slice(-200);
+  }
   function pack(snapshot, courses, core) {
     const notes = decode(snapshot, 'spotmatch-course-notes-v1', {}),
       observations = {};
     for (const c of courses) {
       const n = notes[c.id];
-      if (!n?.readingPractice && !n?.missionPractice) continue;
+      if (!n?.readingPractice && !n?.missionPractice && !n?.visits) continue;
       // Reading observations are stored by position, mission observations by activity id; both are
       // exported by stable activity id and only for the authored version that recorded them.
       const activities = {},
-        missions = {};
+        missions = {},
+        visits = {};
       c.activities.forEach((a, i) => {
+        // Dated visits carry their own authored version; only the current version's are exported.
+        const dated = cleanVisits(n.visits?.[core.activityId(a, i)], a.version || c.version || 1);
+        if (dated.length) visits[core.activityId(a, i)] = dated;
         if (a.version && n.activityVersions?.[a.id] !== a.version) return;
         const v = n.readingPractice?.[i],
           m = n.missionPractice?.[a.id];
         if (v) activities[core.activityId(a, i)] = cleanHistory(v);
         if (m) missions[core.activityId(a, i)] = cleanHistory(m);
       });
-      if (Object.keys(activities).length || Object.keys(missions).length)
+      if (Object.keys(activities).length || Object.keys(missions).length || Object.keys(visits).length)
         observations[c.id] = {
           version: c.version || 1,
           activities,
-          ...(Object.keys(missions).length ? { missions } : {})
+          ...(Object.keys(missions).length ? { missions } : {}),
+          ...(Object.keys(visits).length ? { visits } : {})
         };
     }
     return {
@@ -157,6 +188,12 @@
       if (!imported || imported.version !== (c.version || 1)) continue;
       const record = (result.notes[c.id] ??= {});
       for (const [i, a] of c.activities.entries()) {
+        const id = core.activityId(a, i),
+          dated = cleanVisits(imported.visits?.[id], a.version || c.version || 1, storage.visits);
+        if (dated.length) {
+          record.visits ??= {};
+          record.visits[id] = mergeVisits(record.visits[id], dated);
+        }
         if (a.version && record.activityVersions?.[a.id] !== a.version) continue;
         const v = imported.activities?.[core.activityId(a, i)],
           m = imported.missions?.[core.activityId(a, i)];

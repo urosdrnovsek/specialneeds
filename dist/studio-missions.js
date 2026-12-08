@@ -178,9 +178,12 @@ const StudioMissions = (() => {
       responses: s.observations
     };
     skillSave();
+    StudioVisits.completed(s.courseId, s.index);
     const c = skillCourseGet(s.courseId).course;
-    if (s.index + 1 < c.activities.length) skillLaunch(s.courseId, s.index + 1);
-    else skillCourse(s.courseId);
+    if (s.index + 1 < c.activities.length) {
+      UpNext.finished(s.courseId, s.index);
+      skillLaunch(s.courseId, s.index + 1);
+    } else skillCourse(s.courseId);
   }
   function routeBoard(s) {
     const t = core.task(s),
@@ -252,12 +255,12 @@ const StudioMissions = (() => {
       '</div></div><button id="missionUnload" class="secondary" aria-label="Unload selected parcel at current stop">Give selected parcel to this stop</button></div><p class="mission-how">Load at the depot. Tap a connected stop or drag the van along a road. Then drag a loaded parcel to its recipient, or select it and use Give.</p>'
     );
   }
-  function pictureButton(id, attrs, selected = false) {
+  function pictureButton(id, attrs, selected = false, name = id) {
     return (
       '<button class="mission-token" ' +
       attrs +
       ' aria-label="' +
-      esc(id) +
+      esc(name) +
       '" aria-pressed="' +
       selected +
       '">' +
@@ -280,15 +283,42 @@ const StudioMissions = (() => {
     s.revision++;
     let body = StudioExtraMissions.body(state) || '';
     if (state.mode === 'tools') {
+      // The scene and the tool tray sit side by side on wide screens, so the prompt, the job, the
+      // tools and the feedback are visible together. After a tool is picked, the job is highlighted
+      // with a short "Now touch the …" cue; Show me points at the right tool and the job.
+      const picked = core.jobs.find(j => j.tool === state.selected),
+        cue = !!picked && !state.done;
       body =
-        '<button id="missionJob" class="mission-scene" aria-label="Use selected tool for this job">' +
+        '<div class="mission-tools-row"><button id="missionJob" class="mission-scene' +
+        (cue ? ' mission-cue' : '') +
+        (state.demo && !state.done ? ' mission-demo' : '') +
+        '" aria-label="' +
+        esc(
+          picked
+            ? 'Use the ' + picked.name + ' on the ' + t.thing
+            : 'The ' + t.thing + '. Choose a tool first.'
+        ) +
+        '">' +
         toolArt(state) +
-        '</button><div class="mission-tokens">' +
+        (cue
+          ? '<span class="mission-cue-tag" aria-hidden="true">Touch the ' + esc(t.thing) + '</span>'
+          : '') +
+        '</button><div class="mission-tokens mission-tool-tray" role="group" aria-label="Tools">' +
         [t, core.jobs[(state.round + 1) % 4]]
           .sort((a, b) => (state.round % 2 ? (a === t ? 1 : -1) : a === t ? -1 : 1))
-          .map(j => pictureButton(j.tool, 'data-mission-tool="' + j.tool + '"', state.selected === j.tool))
+          .map(j =>
+            pictureButton(
+              j.tool,
+              'data-mission-tool="' +
+                j.tool +
+                '"' +
+                (state.demo && !state.done && j === t ? ' data-mission-demo' : ''),
+              state.selected === j.tool,
+              j.name
+            )
+          )
           .join('') +
-        '</div><p class="mission-how">Drag a tool to the job, or tap a tool then the scene. A grown-up can model its use.</p>';
+        '</div></div>';
     }
     if (state.mode === 'space') {
       body =
@@ -323,13 +353,23 @@ const StudioMissions = (() => {
           ? 'Put the ' + t.object + ' ' + t.place + ' the box.'
           : 'Deliver the parcels using the visible plan.');
     app.innerHTML =
-      '<section class="studio-mission"><div class="mission-top"><button id="missionBack" class="back">← Back to course</button><span>' +
-      (state.round + 1) +
-      ' / 4</span></div><h1 tabindex="-1">' +
+      '<section class="studio-mission" data-mode="' +
+      state.mode +
+      '"><div class="mission-top"><button id="missionBack" class="back">Finish for now</button><h1 tabindex="-1">' +
       esc(a.title) +
-      '</h1><p class="mission-adult">Play with a grown-up · Untimed · Tap, drag or keyboard</p><div class="mission-controls"><button id="missionPause" class="secondary">' +
+      '</h1><span class="mission-progress">' +
+      (state.round + 1) +
+      ' / 4</span>' +
+      (state.mode === 'tools'
+        ? '<button id="missionShowMe" class="ds-showme' +
+          (state.misses >= 2 && !state.demo && !state.done ? ' mission-help-ready' : '') +
+          '" ' +
+          (state.done || state.paused ? 'disabled' : '') +
+          '>Show me</button>'
+        : '') +
+      '<button id="missionPause" class="secondary">' +
       (state.paused ? 'Resume' : 'Pause') +
-      '</button><label><input id="missionAutomatic" type="checkbox" ' +
+      '</button></div><p class="mission-adult">Play with a grown-up · Untimed · Tap, drag or keyboard</p><div class="mission-controls"><label><input id="missionAutomatic" type="checkbox" ' +
       (CourseFlow.enabled ? 'checked' : '') +
       '> Continue automatically</label></div>' +
       (['claims', 'route'].includes(state.mode)
@@ -347,6 +387,9 @@ const StudioMissions = (() => {
       esc(prompt) +
       '</h2>' +
       body +
+      (state.mode === 'tools'
+        ? '<p class="mission-how">Drag a tool to the job, or tap a tool and then the job.</p>'
+        : '') +
       '</div><p class="mission-feedback" role="status">' +
       esc(state.paused ? 'Paused. Take your time.' : state.message) +
       '</p>' +
@@ -434,6 +477,9 @@ const StudioMissions = (() => {
     });
     StudioExtraMissions.bind({ state: s.state, act, clicks, drag });
     clicks('[data-mission-tool]', el => act({ type: 'select', value: el.dataset.missionTool }));
+    q('#missionShowMe')?.addEventListener('click', () => {
+      if (okay()) act({ type: 'demo' });
+    });
     clicks('#missionJob', () => {
       if (s.state.selected) act({ type: 'use', value: s.state.selected });
       else act({ type: 'hint', value: 'Choose a tool, then use it on the job.' });

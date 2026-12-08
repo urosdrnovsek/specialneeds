@@ -32,12 +32,7 @@ const StudioDesign = {
       recent = JSON.parse(AppStorage.getItem('spotmatch-last-course-v1') || 'null');
     } catch {}
     const course = recent && registry().find(c => c.id === recent.courseId),
-      next = course
-        ? Math.max(
-            0,
-            Math.min(course.activities.length - 1, Number.isInteger(recent.index) ? recent.index : 0)
-          )
-        : 0;
+      p = course && typeof StudioVisits !== 'undefined' ? StudioVisits.plan(course.id) : null;
     const labels = {
       language: ['Language & understanding', 'Build words, meanings and useful messages.'],
       dyslexia: ['Starting to read', 'Explore letters, sounds and short words.'],
@@ -53,14 +48,16 @@ const StudioDesign = {
       '<section class="studio-welcome"><div class="studio-welcome-copy"><span class="eyebrow">FOR PARENTS & TEACHERS</span><h1>Little steps.<br>Useful discoveries.</h1><p>Games and guidance for children with special educational needs. Find a starting point for the child you support.</p><form id="studioHomeSearch" role="search"><label class="studio-sr" for="studioHomeQuery">Search learning goals or courses</label><input id="studioHomeQuery" type="search" placeholder="What would you like to help with?"><button class="primary">Find a course <span aria-hidden="true">→</span></button></form><span class="studio-welcome-note">Play together. Choose the support that helps.</span></div><div class="studio-welcome-art" aria-hidden="true">' +
       designHeroArt() +
       '<span>Small steps, shared together</span></div></section>' +
-      (course
+      (course && p
         ? '<section class="studio-resume"><span class="studio-resume-symbol" aria-hidden="true">↗</span><div><small>PICK UP WHERE YOU LEFT OFF</small><b>' +
           esc(course.title) +
-          '</b></div><a href="#activity/' +
+          '</b><span class="sv-count">' +
+          esc(StudioVisits.counts(p)) +
+          '</span></div>' +
+          StudioVisits.actions(course.id) +
+          '<a href="#course/' +
           course.id +
-          '/' +
-          next +
-          '" id="studioResume">Continue <span aria-hidden="true">→</span></a></section>'
+          '" id="studioResumeCourse">Course page <span aria-hidden="true">→</span></a></section>'
         : '') +
       '<section class="studio-needs" aria-labelledby="studioNeedHeading"><div class="studio-section-heading"><div><span class="eyebrow">A USEFUL PLACE TO BEGIN</span><h2 id="studioNeedHeading">What would you like to support?</h2></div><a href="#courses" data-studio-go>Browse all courses <span aria-hidden="true">→</span></a></div><div class="studio-needs-grid">' +
       order
@@ -112,18 +109,98 @@ const StudioDesign = {
           parentSupportDetail(a.dataset.support);
         })
     );
-    if (course)
-      app.querySelector('#studioResume').onclick = e => {
+    if (course && p) {
+      const resume = app.querySelector('.studio-resume');
+      StudioVisits.bindActions(resume);
+      // The first choice (resume, else the next unfinished activity) is the main "continue" button.
+      resume.querySelector('[data-visit-launch]')?.setAttribute('id', 'studioResume');
+      const page = resume.querySelector('#studioResumeCourse');
+      page.onclick = e => {
         if (e.ctrlKey || e.metaKey) return;
         e.preventDefault();
-        skillLaunch(course.id, next);
+        skillCourse(course.id);
       };
+    }
     bind();
+  },
+  // Course search in everyday classroom language. Each query word is reduced to a stem; it matches
+  // the course's own wording (title, goal, who it may help, skill, starting point) directly or
+  // through a small list of classroom synonyms, or an activity's title or purpose directly.
+  // A course matching every word is a result; courses matching some words are offered as related.
+  searchWords(query) {
+    const stop = new Set(
+      'a an and the to of for with my our help helping child children kid kids pupil pupils student students on in at how do does can i we me want need needs who is are be some more better improve improving practise practice skills skill work working follow following use using get'.split(
+        ' '
+      )
+    );
+    return query
+      .toLowerCase()
+      .replace(/[^a-z0-9\s-]/g, ' ')
+      .split(/[\s-]+/)
+      .filter(w => w.length > 1 && !stop.has(w))
+      .map(StudioDesign.stem);
+  },
+  stem(w) {
+    return w
+      .replace(/(ings|ing|ions|ion|ers|er|ies|ied|es|s|ed|ly)$/, '')
+      .replace(/(.)\1$/, '$1')
+      .slice(0, 7);
+  },
+  synonyms: [
+    ['instruct', 'direct', 'messag', 'request', 'command'],
+    ['understand', 'mean', 'comprehe'],
+    ['read', 'decod', 'blend', 'phonic', 'spell'],
+    ['decod', 'blend', 'read', 'phonic'],
+    ['communic', 'aac', 'choice', 'choos', 'request', 'messag', 'speech'],
+    ['choice', 'choos', 'request', 'prefer'],
+    ['talk', 'speak', 'speech', 'communic'],
+    ['attent', 'focus', 'adhd', 'concentr'],
+    ['calm', 'relax', 'anxiou', 'anxiety', 'worri', 'breath', 'regulat', 'paus'],
+    ['autism', 'autist', 'asd'],
+    ['dyslex', 'read', 'phonic', 'decod'],
+    ['motor', 'physic', 'switch', 'acces'],
+    ['vocabul', 'word', 'name'],
+    ['new', 'everyday', 'familiar'],
+    ['categor', 'sort', 'group', 'belong'],
+    ['letter', 'sound', 'phonic']
+  ],
+  courseText(c) {
+    return [c.title, c.goal, c.need, c.skillTitle, c.entry]
+      .filter(x => typeof x === 'string')
+      .join(' ')
+      .toLowerCase();
+  },
+  activityText(c) {
+    return (c.activities || [])
+      .flatMap(a => [typeof skillTitle === 'function' ? skillTitle(a) : a.title, a.title, a.purpose])
+      .filter(x => typeof x === 'string')
+      .join(' ')
+      .toLowerCase();
+  },
+  // The share of query words found (1 = every word), plus a small bonus for words in the course's
+  // own title and goal, so the most direct courses are listed first.
+  courseScore(c, query) {
+    const words = StudioDesign.searchWords(query);
+    if (!words.length) return 0;
+    const own = StudioDesign.courseText(c),
+      activities = StudioDesign.activityText(c),
+      title = (c.title + ' ' + c.goal).toLowerCase(),
+      at = (text, w) => new RegExp('\\b' + w).test(text);
+    let found = 0,
+      bonus = 0;
+    for (const w of words) {
+      const options = new Set([w]);
+      for (const group of StudioDesign.synonyms) if (group.includes(w)) group.forEach(g => options.add(g));
+      if ([...options].some(o => at(own, o)) || at(activities, w)) found++;
+      if (at(title, w)) bonus += 0.01;
+    }
+    return found / words.length + (found === words.length ? bonus : 0);
   },
   courseMatches(c, query) {
     const q = query.trim().toLowerCase();
     if (!q) return true;
     if ([c.title, c.goal, c.need, c.skillTitle].join(' ').toLowerCase().includes(q)) return true;
+    if (StudioDesign.courseScore(c, q) >= 1) return true;
     const aliases = {
       language: ['language', 'vocabulary'],
       dyslexia: ['dyslexia', 'reading'],
@@ -152,10 +229,18 @@ const StudioDesign = {
   },
   card(c, { esc, art }) {
     const count = c.activities.filter((a, i) => skillExplored(a, c.id, i)).length,
-      next = Math.max(
-        0,
-        c.activities.findIndex((a, i) => !skillExplored(a, c.id, i))
-      );
+      p = typeof StudioVisits !== 'undefined' ? StudioVisits.plan(c.id) : null,
+      began = p ? p.started : 0,
+      // Resume the activity opened last if it is unfinished; otherwise the first one not finished.
+      next =
+        p && p.resume !== null
+          ? p.resume
+          : Math.max(
+              0,
+              c.activities.findIndex((a, i) => !skillExplored(a, c.id, i))
+            ),
+      resuming = !!p && p.resume !== null,
+      any = count || began;
     return (
       '<article class="studio-card studio-course-card"><div class="studio-card-art" aria-hidden="true">' +
       DesignCovers.course(c) +
@@ -172,17 +257,27 @@ const StudioDesign = {
       '</a></h2><p>' +
       esc(c.goal) +
       '</p><span class="studio-card-status">' +
-      (count
+      (any
         ? count +
-          ' explored · ' +
-          (count === c.activities.length ? 'Revisit any activity' : 'Pick up at activity ' + (next + 1))
+          ' finished' +
+          (began ? ' · ' + began + ' started' : '') +
+          ' · ' +
+          (count === c.activities.length
+            ? 'Revisit any activity'
+            : (resuming ? 'Resume activity ' : 'Next: activity ') + (next + 1))
         : 'Play with a grown-up · Start anywhere') +
       '</span><div class="studio-card-actions"><a href="' +
-      (count ? '#activity/' + c.id + '/' + next : '#course/' + c.id) +
+      (any ? '#activity/' + c.id + '/' + next : '#course/' + c.id) +
       '" ' +
-      (count ? 'data-studio-activity="' + c.id + ':' + next + '"' : 'data-studio-course="' + c.id + '"') +
+      (any ? 'data-studio-activity="' + c.id + ':' + next + '"' : 'data-studio-course="' + c.id + '"') +
       '>' +
-      (count ? (count === c.activities.length ? 'Explore again' : 'Continue activity') : 'View course') +
+      (any
+        ? count === c.activities.length
+          ? 'Explore again'
+          : resuming
+            ? 'Resume activity'
+            : 'Next activity'
+        : 'View course') +
       ' <span aria-hidden="true">→</span></a><details><summary>Who might this help?</summary><p>' +
       esc(c.need) +
       '</p></details></div></div></article>'
@@ -214,7 +309,8 @@ const StudioDesign = {
         .map(({ label }, stage) => {
           const base = starts[stage],
             items = c.activities.slice(base, base + plan[stage].size),
-            done = items.filter((a, j) => skillExplored(a, c.id, base + j)).length;
+            done = items.filter((a, j) => skillExplored(a, c.id, base + j)).length,
+            began = items.filter((a, j) => StudioDesign.began(c, base + j)).length;
           return (
             '<details class="studio-stage" ' +
             (stage === active ? 'open' : '') +
@@ -226,19 +322,30 @@ const StudioDesign = {
             done +
             ' of ' +
             items.length +
-            ' explored</small></span><span class="studio-stage-expand" aria-hidden="true">＋</span></summary><div class="studio-stage-items">' +
+            ' finished' +
+            (began ? ' · ' + began + ' started' : '') +
+            '</small></span><span class="studio-stage-expand" aria-hidden="true">＋</span></summary><div class="studio-stage-items">' +
             items
               .map((a, j) => {
                 const index = base + j,
-                  explored = skillExplored(a, c.id, index);
+                  explored = skillExplored(a, c.id, index),
+                  began = !explored && StudioDesign.began(c, index);
                 return (
                   '<button data-pilot-activity="' +
                   index +
-                  '"><span class="studio-activity-index" aria-hidden="true">' +
-                  (explored ? '✓' : String(index + 1).padStart(2, '0')) +
+                  '"' +
+                  (explored ? ' data-visit="completed"' : began ? ' data-visit="started"' : '') +
+                  '><span class="studio-activity-index" aria-hidden="true">' +
+                  (explored ? '✓' : began ? '◐' : String(index + 1).padStart(2, '0')) +
                   '</span><span><b>' +
                   esc(a.title || skillTitle(a)) +
-                  '</b><small>' +
+                  '</b>' +
+                  (explored
+                    ? '<span class="sv-status sv-completed">Finished on the device</span>'
+                    : began
+                      ? '<span class="sv-status sv-started">Started</span>'
+                      : '') +
+                  '<small>' +
                   esc(this.plainInvitation(a)) +
                   '</small><em>' +
                   (a.engine === 'offline'
@@ -257,6 +364,11 @@ const StudioDesign = {
         })
         .join('')
     );
+  },
+  // Opened on this device but not finished (from the dated visit history). Not a measure of learning.
+  began(c, index) {
+    if (typeof StudioVisits === 'undefined') return false;
+    return !skillExplored(c.activities[index], c.id, index) && StudioVisits.history(c.id, index).length > 0;
   },
   // Parents see what the child will do, in plain words; the teaching purpose stays in the notes.
   plainInvitation(a) {

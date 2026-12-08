@@ -232,8 +232,9 @@ const root = path.resolve(__dirname, '..');
   );
   await page.locator(`[data-adult-choice="${answerIndex}"]`).click();
   await page.locator('#adultNext').click();
-  // Free play uses the main header; the grown-ups' guide is reached from the Free play page.
-  assert.equal(await page.locator('#studioNav').isVisible(), true);
+  // Free play uses the main header; during a game it waits behind the grown-up control.
+  assert.equal(await page.locator('#studioNav').count(), 1);
+  assert.equal(await page.locator('#dsAdultToggle').isVisible(), true);
   await page.evaluate(() => prParents());
   assert.match(await page.locator('h1').innerText(), /parents & teachers/);
   await page.evaluate(() => {

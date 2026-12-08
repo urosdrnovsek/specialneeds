@@ -595,3 +595,25 @@ for (let round = 0; round < 4; round++) {
   }
 }
 console.log('Spatial surface contact, floor contact, native framing and in-box occlusion passed');
+
+// Tool workshop: picking a tool cues the target, Show me demonstrates without finishing the round,
+// and short child-directed feedback offers Show me after two misses.
+run("CourseFlow.setAutomatic(false);skillLaunch('everyday-words-v2',2)");
+{
+  const tool = run('StudioMissionCore.task(StudioMissions.state).tool'),
+    other = [...document.querySelectorAll('[data-mission-tool]')].find(e => e.dataset.missionTool !== tool)
+      .dataset.missionTool;
+  assert(document.querySelector('#missionShowMe'));
+  click(`[data-mission-tool="${tool}"]`);
+  assert.match(mission().message, /^Now touch the /);
+  assert(document.querySelector('#missionJob.mission-cue'));
+  click('#missionShowMe');
+  assert.match(mission().message, /^Watch: /);
+  assert(!mission().done, 'Show me demonstrates; the child still does the round');
+  assert(document.querySelector(`[data-mission-tool="${tool}"][data-mission-demo]`));
+  for (let i = 0; i < 2; i++) drop(`[data-mission-tool="${other}"]`, '#missionJob');
+  assert(!mission().done, 'a wrong tool keeps the round open');
+  assert.match(mission().message, /Show me can help/);
+  assert(mission().message.split(' ').length <= 10, 'feedback stays short');
+}
+console.log('Tool workshop target cue, Show me demonstration and short feedback passed');

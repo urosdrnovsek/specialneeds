@@ -259,6 +259,7 @@ const CourseFlow = (() => {
     queueMicrotask(() => {
       if (key() !== before) return;
       if (typeof PlayPlus !== 'undefined') PlayPlus.noteDone(c);
+      if (typeof StudioVisits !== 'undefined') StudioVisits.completed(c.courseId, c.index);
       if (c.index + 1 >= c.course.activities.length) {
         if (typeof PlayPlus !== 'undefined') {
           PlayPlus.courseEnd(c);
@@ -272,6 +273,7 @@ const CourseFlow = (() => {
       // Optional visit goal (set by an adult): show "That's today's visit" instead of continuing.
       if (typeof PlayPlus !== 'undefined' && PlayPlus.visitBreak(c)) return;
       transitioning = true;
+      if (typeof UpNext !== 'undefined') UpNext.finished(c.courseId, c.index);
       try {
         skillLaunch(c.courseId, c.index + 1);
       } finally {

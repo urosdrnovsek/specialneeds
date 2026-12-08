@@ -3,7 +3,7 @@
 Open **My practice → Device data & backup**, or:
 https://spot-and-match-visual-course.blossomingchip1.chatgpt.site/#device
 
-**Download practice backup** includes guided-course exploration, supported reading observations, previous game history, saved word pictures, rotation counters, the last course and display/pacing preferences. It uses the `spot-and-match` device-backup schema, version1. It excludes expert-review notes, unrelated site storage, recovery copies and internal undo/migration records. The existing course-only practice export/import remains available in My practice.
+**Download practice backup** includes guided-course exploration, supported reading observations, mission observations, dated course visits (date, activity version, started/finished, chosen supports, device help, everyday example tried, revisit), previous game history, saved word pictures, rotation counters, the last course and display/pacing preferences. It uses the `spot-and-match` device-backup schema, version1. It excludes expert-review notes, unrelated site storage, recovery copies and internal undo/migration records. The existing course-only practice export/import remains available in My practice.
 
 To restore, choose a file and inspect the preview. Restore merges exploration and collections, matches course versions and stable activity IDs, and retains existing supported reading observations. Unsupported groups, unknown activities/pictures and mismatched course observations are omitted. Existing resume information takes precedence. Display/pacing preferences change only if the checkbox is selected. A local copy of the affected data is taken first; **Undo the last restore** restores that copy without changing expert-review notes.
 

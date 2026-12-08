@@ -308,3 +308,12 @@ body.studio {
 .studio-reading a {
   color: var(--ds-accent);
 }
+.studio-offline-art figure {
+  margin: 0;
+  text-align: center;
+}
+.studio-offline-art figcaption {
+  margin-top: 4px;
+  font-weight: 700;
+  color: var(--ds-ink);
+}

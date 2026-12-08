@@ -19,8 +19,7 @@ function readingWord(word) {
   return readingWords[word];
 }
 function readingPicture(id) {
-  if (['sit', 'sleep'].includes(id))
-    return adultPicture({ type: 'actor', actor: 'cat', action: id === 'sleep' ? 'sleep' : 'sit' });
+  if (['sit', 'sleep', 'jump'].includes(id)) return adultPicture({ type: 'actor', actor: 'cat', action: id });
   if (id === 'creature') return readingCreatureArt();
   if (id === 'shop') return readingScene('village', { variant: 1 });
   if (id === 'pig')
