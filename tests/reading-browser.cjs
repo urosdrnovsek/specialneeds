@@ -162,7 +162,9 @@ const { chromium } = require('playwright'),
           true,
           c.id + '/' + i + ' overflow at ' + width
         );
-        assert(await p.locator('#coursePurpose').isVisible());
+        // Play mode: the adult panel exists but is behind the labelled "For the grown-up" control.
+        assert.equal(await p.locator('#coursePurpose').count(), 1);
+        assert(await p.locator('#dsAdultToggle').isVisible());
       }
   }
   assert.deepEqual(errors, []);
