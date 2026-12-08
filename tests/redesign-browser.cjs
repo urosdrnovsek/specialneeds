@@ -229,7 +229,7 @@ const types = {
       'Letters that look alike',
       'Letter details & neighbour sounds'
     ]);
-    assert.match(await page.locator('.studio-stage summary').nth(1).innerText(), /1 of 3 explored/);
+    assert.match(await page.locator('.studio-stage summary').nth(1).innerText(), /1 of 3 finished/);
     await page.goto('https://spot-match.test/#course/letter-forms');
     await page.reload();
     assert.equal(await page.locator('h1').first().innerText(), 'Getting to know letters');
