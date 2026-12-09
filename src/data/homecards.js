@@ -27,6 +27,18 @@ export const HOME_CARDS = {
     stuck:
       'Point to where the thing is, or hold it up, then let them be the one who puts it in the bag. Next time, try just one thing.'
   },
+  'barrier-build': {
+    when: 'Playing at a table',
+    aim: 'Practise telling and listening',
+    need: 'Two sets of the same few blocks (start with two each), and a book standing up between you.',
+    steps:
+      'Build something small with your blocks behind the book, where your child cannot see it. Tell them how to build the same thing, one block at a time: the colour, then “on top” or “next to”. Lift the book away and compare together. Then swap: your child builds one in secret and tells you. Build exactly what you understood.',
+    say: '“Red at the bottom. Blue on top.” Then, when comparing: “Same?” or “What is different?”',
+    answer:
+      'Pointing to a block or a picture, a sign, a word, a button on their device, or showing with their hands. Any of these is telling.',
+    stuck:
+      'Use just two blocks, or let the book be lower so they can peek at the first one. If a building does not match, that is fine: talk about what is different and change it together.'
+  },
   'take-turns': {
     when: 'Playing together',
     aim: 'Practise taking turns',

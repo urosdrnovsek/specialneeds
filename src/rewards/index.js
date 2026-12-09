@@ -7,6 +7,7 @@ import { sound, soundsOn, SCALE } from '../core/sound.js';
 import { rng, reducedMotion } from '../core/util.js';
 import { KIDS, kidSvg } from '../art/children.js';
 import { ICONS } from '../art/scenes.js';
+import { actionLabel } from '../art/actions.js';
 
 const HUES = ['#bfe6fb', '#e3d4ff', '#c8f2d8', '#ffe3b8', '#ffd0dc'];
 
@@ -94,7 +95,14 @@ export const REWARDS = {
           <div class="ring-centre music-centre" aria-live="polite">
             <span class="music-icon">${raw(ICONS.music)}</span>
             <p class="song-status"></p>
-            <button class="soft-btn song-again" data-act="songAgain" hidden>▶ Hear it again</button>
+            <button
+              class="soft-btn song-again"
+              data-act="songAgain"
+              aria-label="Again: hear the song again"
+              hidden
+            >
+              ${actionLabel('again')}
+            </button>
           </div>
         </div>
       </div>`;

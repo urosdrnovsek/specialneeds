@@ -1637,3 +1637,328 @@
     font-size: 0.7rem;
   }
 }
+
+/* ---------- Barrier Builders ---------- */
+.bb {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.bb button {
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+.bb-btn-pic {
+  width: 1.8em;
+  height: 1.8em;
+  flex: none;
+}
+.bb-ready,
+.bb-go,
+.bb-same,
+.bb-diff {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: var(--tap);
+  padding: 8px 22px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+.bb-ready,
+.bb-go {
+  background: #e7efff;
+}
+/* The handoff card: one large card that says whose turn it is and what each person does. */
+.bb-card {
+  width: min(100%, 560px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 20px 20px;
+  border: 4px solid var(--ink);
+  border-radius: 28px;
+  background: #fff7df;
+  box-shadow: 0 8px 0 rgba(35, 50, 58, 0.12);
+  text-align: center;
+}
+.bb-card-title {
+  margin: 0;
+  font-size: clamp(1.6rem, 5vw, 2.3rem);
+  font-weight: 900;
+  line-height: 1.1;
+}
+.bb-card-pic .bb-pic {
+  display: block;
+  width: min(300px, 60vw);
+  height: auto;
+  max-height: 26vh;
+}
+.bb-card-who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 16px;
+  background: #fff;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+.bb-card-who .bb-pic {
+  width: 72px;
+  height: auto;
+}
+.bb-card-note {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+.bb-model-box {
+  display: flex;
+  justify-content: center;
+}
+.bb-model {
+  display: block;
+  width: auto;
+  height: min(220px, 28vh);
+  max-width: 100%;
+}
+.bb-note {
+  margin: 0;
+  color: var(--ink-soft);
+  font-weight: 700;
+  text-align: center;
+}
+.bb-pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.bb-same {
+  background: #e3f2dc;
+}
+.bb-diff {
+  background: #fde8dc;
+}
+/* The talking board: colours and place words with pictures, in fixed places. */
+.bb-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(86px, 1fr));
+  gap: 8px;
+  width: min(100%, 720px);
+}
+.bb-word {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: var(--tap);
+  padding: 6px 4px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: #fff;
+  font-weight: 800;
+}
+.bb-word .bb-pic {
+  width: 40px;
+  height: 40px;
+}
+.bb-word:active,
+.bb-piece:active {
+  transform: translateY(2px);
+}
+.bb-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  width: min(100%, 720px);
+  min-height: 52px;
+  padding: 6px 10px;
+  border: 2px dashed var(--line);
+  border-radius: 14px;
+  background: #fffdf7;
+}
+.bb-said {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px 2px 4px;
+  border-radius: 10px;
+  background: #fff;
+  border: 2px solid var(--line);
+  font-weight: 800;
+}
+.bb-said .bb-pic {
+  width: 28px;
+  height: 28px;
+}
+.bb-strip-empty {
+  color: var(--ink-soft);
+}
+.bb-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  min-height: 44px;
+  padding: 4px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 800;
+}
+.bb-clear .bb-btn-pic {
+  width: 1.4em;
+  height: 1.4em;
+}
+/* Building: the blocks to use, three places on the table, and the grown-up's model after comparing. */
+.bb-tray {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  min-height: 76px;
+  padding: 6px 12px;
+  border-radius: 18px;
+  background: #f4efe4;
+}
+.bb-tray.drop-over {
+  outline: 4px dashed var(--accent);
+}
+.bb-tray-empty {
+  align-self: center;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+.bb-piece {
+  width: 96px;
+  height: 80px;
+  padding: 2px;
+  border: 3px solid transparent;
+  border-radius: 14px;
+  background: #fff;
+  touch-action: none;
+}
+.bb-piece .bb-pic {
+  width: 100%;
+  height: 100%;
+}
+.bb-piece.on {
+  border-color: var(--ink);
+  background: #fff3c4;
+  box-shadow: 0 0 0 3px var(--sun);
+}
+.bb-table-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 16px;
+}
+.bb-table {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 0 8px 10px;
+  border-bottom: 12px solid #c8935a;
+  border-radius: 0 0 6px 6px;
+}
+.bb-col {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 120px;
+  height: min(250px, 32vh);
+  padding: 0;
+  border: 3px dashed #c9bfae;
+  border-radius: 14px 14px 0 0;
+  border-bottom: none;
+  background: #fffdf7;
+  touch-action: none;
+}
+.bb-col svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.bb-col.drop-over,
+.bb-build:has(.bb-piece.on) .bb-col {
+  border-color: var(--accent);
+  background: #eef4ff;
+}
+.bb-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 10px;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: #fff7df;
+}
+.bb-reveal .bb-model {
+  height: min(180px, 24vh);
+}
+.bb-done-pic {
+  height: 1.8em;
+  width: auto;
+}
+@media (max-width: 560px) {
+  .bb {
+    gap: 8px;
+  }
+  .bb-card {
+    padding: 12px 12px 14px;
+  }
+  .bb-card-pic .bb-pic {
+    max-height: 22vh;
+  }
+  .bb-card-who .bb-pic {
+    width: 56px;
+  }
+  .bb-board {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .bb-word {
+    font-size: 0.8rem;
+    min-height: 56px;
+    padding: 4px 2px;
+  }
+  .bb-word .bb-pic {
+    width: 30px;
+    height: 30px;
+  }
+  .bb-model {
+    height: min(150px, 20vh);
+  }
+  .bb-ready,
+  .bb-go,
+  .bb-same,
+  .bb-diff {
+    font-size: 1rem;
+    padding: 6px 16px;
+    min-height: 54px;
+  }
+  .bb-col {
+    width: 82px;
+    height: min(170px, 22vh);
+  }
+  .bb-piece {
+    width: 64px;
+    height: 54px;
+  }
+  .bb-reveal .bb-model {
+    height: min(110px, 15vh);
+  }
+}

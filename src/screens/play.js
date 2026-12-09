@@ -17,6 +17,7 @@ import { REWARDS } from '../rewards/index.js';
 import { KIDS, kidSvg, courseFor } from '../art/children.js';
 import { bandOf } from '../core/age.js';
 import { star, ICONS } from '../art/scenes.js';
+import { actionPic, actionLabel } from '../art/actions.js';
 import { render, mount } from '../core/app.js';
 import { homeOffer, homeActions, offerFor } from './homecard.js';
 import { rehearsalOverlay, rehearsalActions, rehearsalButton, rehearsalOpen } from './rehearsal.js';
@@ -432,7 +433,11 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       <h1 class="visually-hidden" tabindex="-1">${g.activity}</h1>
       <p class="say-line" ${voiceOn() ? '' : html`aria-live="polite"`}>
         <span class="say-tag" aria-hidden="true"
-          >${st.done && st.doneSay ? raw(t.donePic?.(task, st) || ICONS.done) : '💬'}</span
+          >${st.done && st.doneSay
+            ? t.donePic
+              ? raw(t.donePic(task, st))
+              : actionPic('finished')
+            : '💬'}</span
         ><span class="say-text">${sayLine()}</span>
       </p>
       <div class="stage ${st.done ? 'cheer' : ''}" data-help="${st.level}">
@@ -440,12 +445,14 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       </div>
       <footer class="play-tools">
         <button class="tool help-btn" data-act="help" ${st.level >= 3 || st.done ? 'disabled' : ''}>
-          <span aria-hidden="true">✋</span> Help
+          ${actionLabel('help')}
         </button>
-        <button class="tool" data-act="again">
-          ${voiceOn()
-            ? html`<span aria-hidden="true">🔊</span> Say again`
-            : html`<span aria-hidden="true">💬</span> Show again`}
+        <button
+          class="tool"
+          data-act="again"
+          aria-label="${voiceOn() ? 'Again: say the instruction again' : 'Again: show the instruction again'}"
+        >
+          ${actionLabel('again')}
         </button>
         <button
           class="tool voice-switch ${voiceOn() ? '' : 'off'}"
@@ -459,7 +466,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
             ? html`<span aria-hidden="true">🔊</span> Voice on`
             : html`<span aria-hidden="true">🔇</span> Voice off`}
         </button>
-        <button class="tool" data-act="pause"><span aria-hidden="true">☁️</span> Break</button>
+        <button class="tool" data-act="pause">${actionLabel('break')}</button>
         <button class="tool why-btn" data-act="why" aria-label="Grown-up notes and controls">
           <span aria-hidden="true">📖</span> Grown-up
         </button>
@@ -561,8 +568,8 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
   function breakOverlay() {
     return html`<div class="break" role="dialog" aria-modal="true" aria-label="Break">
       <div class="break-card">
-        <div class="break-cloud" aria-hidden="true">☁️</div>
-        <h2>Break time</h2>
+        <div class="break-cloud" aria-hidden="true">${actionPic('break')}</div>
+        <h2>Break</h2>
         <p>Rest for as long as you need.</p>
         <button class="big-btn go" data-act="resume" autofocus>Back to play</button>
         <button class="soft-btn" data-act="stop">Stop for today</button>
@@ -575,7 +582,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       ${schedule()}
       <h1 tabindex="-1">${REWARDS[session.reward].intro}</h1>
       ${REWARDS[session.reward].view()}
-      <button class="big-btn go all-done" data-act="allDone">✔ All done</button>
+      <button class="big-btn go all-done" data-act="allDone">${actionLabel('finished')}</button>
     </section>`;
   }
 
@@ -586,7 +593,9 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       <div class="end-ring" aria-hidden="true">
         ${KIDS.map((k, i) => html`<span class="end-kid" style="--i:${i}">${raw(kidSvg(k))}</span>`)}
       </div>
-      <h1 tabindex="-1">${tryGoal ? 'Finished' : `You did it${name ? ', ' + name : ''}!`}</h1>
+      <h1 tabindex="-1">
+        ${actionPic('finished')} ${tryGoal ? 'Finished' : `Finished! You did it${name ? ', ' + name : ''}!`}
+      </h1>
       <p class="end-stars" role="img" aria-label="${done} stars">
         ${Array.from({ length: Math.min(done, 12) }, () => raw(star(true)))}
       </p>

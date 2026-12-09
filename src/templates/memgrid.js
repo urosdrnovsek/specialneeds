@@ -2,6 +2,7 @@
 // hides the stars when ready, then puts the stars back where they were. Placing the last star checks
 // the pattern; if some are wrong the child sees which, looks again and tries again. Later rounds have
 // more stars and a bigger grid. Nothing is timed: the child decides when to hide.
+import { actionLabel } from '../art/actions.js';
 import { html, raw } from '../core/html.js';
 import { pickTarget } from '../engine/session.js';
 import { rng } from '../core/util.js';
@@ -77,7 +78,9 @@ export default {
       ${t.phase === 'look'
         ? html`<button class="big-btn go" data-act="hide">🙈 I remember! Hide them</button>`
         : t.phase === 'check'
-          ? html`<button class="big-btn go" data-act="lookAgain">👀 Look again</button>`
+          ? html`<button class="big-btn go" data-act="lookAgain" aria-label="Again: show the stars again">
+              ${actionLabel('again')}
+            </button>`
           : html`<p class="grid-pile" aria-hidden="true">
               ${t.cells.slice(t.placed.length).map(() => raw(star(true)))}
             </p>`}

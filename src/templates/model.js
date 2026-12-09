@@ -3,6 +3,7 @@
 // puts each step card in the "Done" row after doing it, in the order Teddy showed. Video modelling is
 // an established practice for autistic children; this is a picture-by-picture model, not a video.
 // The app cannot see the child do the steps: the grown-up watches.
+import { actionLabel } from '../art/actions.js';
 import { html, raw } from '../core/html.js';
 import { picture } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
@@ -198,7 +199,9 @@ export default {
           ${steps.map((_, i) => html`<span class="${i <= t.seen ? 'on' : ''}"></span>`)}
         </div>
         <div class="model-buttons">
-          <button class="soft-btn" data-act="replay">↻ Watch again</button>
+          <button class="soft-btn" data-act="replay" aria-label="Again: watch Teddy again">
+            ${actionLabel('again')}
+          </button>
           <button class="big-btn go" data-act="next">
             ${t.seen < steps.length - 1 ? '▶ Next step' : '✔ Now my turn'}
           </button>

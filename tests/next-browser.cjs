@@ -2779,7 +2779,7 @@ function state(child = {}, goals = null) {
     const { context, page, errors } = await open('#/try/ask-help', { seed: state({ voice: false }) });
     await page.waitForSelector('.help-game');
     assert.match(await page.locator('.say-line').innerText(), /\. (Open|Reach for) the /);
-    assert.match(await page.locator('[data-act="again"]').innerText(), /Show again/);
+    assert.match(await page.locator('[data-act="again"]').innerText(), /^Again$/);
     await page.click('[data-act="tryit"]');
     assert.match(await page.locator('.say-line').innerText(), /What can you say to Teddy\?/);
     // Another word gets a natural answer, not a "wrong": the thing is still stuck.
@@ -3201,6 +3201,152 @@ function state(child = {}, goals = null) {
     }
     assert.deepEqual(errors, []);
     await context.close();
+  }
+
+  // Barrier Builders: turn cards at each handoff, a talking board that is never wrong, compare and
+  // swap, and building by tapping or dragging; a building that does not match shows the model to talk about.
+  {
+    const { pathToFileURL } = require('url');
+    const src = f => pathToFileURL(path.join(root, 'src', f)).href;
+    const { default: barrier, same, describe } = await import(src('templates/barrier.js'));
+    const { goalById } = await import(src('data/goals.js'));
+    const goal = goalById('barrier-build');
+    for (const band of ['3-5', '5-8', '8-12'])
+      for (let seed = 0; seed < 60; seed++)
+        for (const round of [0, 1]) {
+          const t = barrier.make({
+            goal,
+            state: { child: { band, calm: false, taught: [] }, trials: [] },
+            entry: null,
+            round,
+            seed,
+            activity: { bag: [] }
+          });
+          const n = t.colours.length;
+          assert.equal(n, band === '3-5' ? 2 : band === '8-12' && round ? 4 : 3, `${band}: blocks`);
+          assert(!same(t.first, t.second), `${band} ${seed}: the two models differ`);
+          assert.equal(t.first.flat().length, n);
+          assert.equal(t.second.flat().length, n);
+          assert(t.second.length <= 3 && t.second.every(c => c.length <= 4), 'fits the three places');
+        }
+    assert.equal(describe([['blue', 'red'], [], ['yellow']]), 'red on top of blue, next to yellow');
+    assert(same([[], ['red']], [['red'], []]), 'the same building anywhere on the table');
+
+    const { context, page, errors } = await open('#/try/barrier-build', {
+      seed: state({ band: '3-5' }),
+      viewport: { width: 1280, height: 800 }
+    });
+    await page.waitForSelector('.bb-card');
+    const say = () => page.locator('.say-text').innerText();
+    // 1. “Your turn to tell me”, with the child’s model beside a barrier, and the grown-up’s role.
+    assert.equal(await page.locator('.bb-card-title').innerText(), 'Your turn to tell me');
+    assert.match(await page.locator('.bb-card-who').innerText(), /My turn to build/);
+    assert.equal(await page.locator('.bb-barrier .bb-block').count(), 2, 'the model is on the card');
+    await page.click('[data-act="bbReady"]');
+    // 2. Telling: the model and a talking board. Every word is said and shown; nothing is wrong.
+    await page.waitForSelector('.bb-tell');
+    await axeCheck(page, 'barrier tell');
+    assert.equal(await page.locator('.bb-tell .bb-model .bb-block').count(), 2);
+    assert.equal(await page.locator('.bb-word').count(), 6, 'two colours and four words');
+    for (const b of await page.locator('.stage button').all())
+      assert(await b.locator('svg, img').count(), 'every button has a picture: ' + (await b.innerText()));
+    const colour = await page.locator('.bb-word.is-colour').first().getAttribute('data-arg');
+    await page.click(`.bb-word[data-arg="${colour}"]`);
+    await page.click('.bb-word[data-arg="on top"]');
+    assert.equal(await page.locator('.bb-said').count(), 2);
+    assert.match(await caption(page), /on top/);
+    await page.click('[data-act="bbClear"]');
+    assert.equal(await page.locator('.bb-said').count(), 0);
+    // 3. Compare: “Not yet” goes back to telling what to change; “Same” swaps roles.
+    await page.click('[data-act="bbReveal"]');
+    await page.waitForSelector('.bb-compare');
+    await page.click('[data-act="bbDiff"]');
+    assert.match(await say(), /What is different\? Tell me what to change/);
+    await page.click('[data-act="bbReveal"]');
+    await page.click('[data-act="bbSame"]');
+    assert.equal(await page.locator('.bb-card-title').innerText(), 'My turn to tell you');
+    assert.equal(await page.locator('.stage .bb-block').count(), 0, 'the child does not see the next model');
+    await page.click('[data-act="bbReady"]');
+    // 4. The grown-up looks, builds with real blocks and hides the picture.
+    const secret = await page.locator('.bb-look .bb-model-box').getAttribute('aria-label');
+    await page.click('[data-act="bbHide"]');
+    assert.equal(await page.locator('.bb-card-title').innerText(), 'Your turn to build');
+    assert.equal(await page.locator('.bb-barrier').count(), 0, 'the build card does not show the model');
+    await page.click('[data-act="bbReady"]');
+    // 5. Building: drag one block onto the table, then compare before it is finished.
+    await page.waitForSelector('.bb-build');
+    await axeCheck(page, 'barrier build');
+    assert.equal(await page.locator('.bb-piece').count(), 2);
+    assert.equal(await page.locator('.bb-reveal').count(), 0, 'the model stays hidden while building');
+    await dragTo(page, '.bb-piece', '.bb-col[data-arg="2"]');
+    assert.equal(await page.locator('.bb-col[data-arg="2"] .bb-block').count(), 1, 'dragged onto the table');
+    assert.equal(await page.locator('.bb-piece').count(), 1);
+    await page.click('[data-act="bbCheck"]');
+    assert.match(await say(), /Not the same yet\. Talk about what is different, then change it/);
+    assert.equal(await page.locator('.bb-reveal .bb-model-box').getAttribute('aria-label'), secret);
+    assert.equal(await page.locator('.end, .done-banner').count(), 0, 'a difference does not end the turn');
+    // Dragging the top block back to the blocks, and tapping a block then a place.
+    await dragTo(page, '.bb-col[data-arg="2"]', '.bb-tray');
+    assert.equal(await page.locator('.bb-col .bb-block').count(), 0, 'dragged back');
+    await page.click('.bb-piece >> nth=0');
+    assert.equal(await page.locator('.bb-piece[aria-pressed="true"]').count(), 1);
+    assert.match(
+      await page.locator('.bb-col[data-arg="0"]').getAttribute('aria-label'),
+      /Put the \w+ block here/
+    );
+    await page.click('.bb-col[data-arg="0"]');
+    assert.equal(await page.locator('.bb-col[data-arg="0"] .bb-block').count(), 1, 'tap, then tap a place');
+    // Tapping a place with no block chosen takes its top block off.
+    await page.click('.bb-col[data-arg="0"]');
+    assert.equal(await page.locator('.bb-col .bb-block').count(), 0, 'taken off again');
+    // Help shows the next move until the buildings are the same, and the turn ends with a match.
+    for (let i = 0; i < 20 && !(await page.locator('.say-text').innerText()).startsWith('Same!'); i++) {
+      if (await page.locator('.stage .help-glow').count())
+        await page.locator('.stage .help-glow').first().click({ force: true });
+      else await page.click('[data-act="help"]');
+      await page.waitForTimeout(60);
+    }
+    assert.match(await say(), /^Same! You told me, I built it\. I told you, you built it\./);
+    assert.deepEqual(errors, []);
+    await context.close();
+
+    // The whole game on a small phone (8–12, up to four blocks): it finishes, and Help stays on screen.
+    {
+      const viewport = { width: 375, height: 740 };
+      const { context, page, errors } = await open('#/try/barrier-build', {
+        seed: state({ band: '8-12' }),
+        viewport
+      });
+      await page.waitForSelector('.bb');
+      const phases = new Set();
+      for (let step = 0; step < 200 && !(await page.locator('.end').count()); step++) {
+        const phase = await page.evaluate(() => {
+          const el = document.querySelector('.stage .bb');
+          const help = document.querySelector('[data-act="help"]')?.getBoundingClientRect();
+          return el ? [el.className, help?.bottom, document.documentElement.scrollWidth - innerWidth] : null;
+        });
+        if (phase) {
+          phases.add(phase[0].replace(/\s*checked/, ''));
+          assert(phase[1] <= viewport.height, `${phase[0]}: Help is on screen (${phase[1]})`);
+          assert(phase[2] <= 1, `${phase[0]}: no sideways scrolling`);
+        }
+        if (await page.locator('[data-act="startNext"]').count()) await page.click('[data-act="startNext"]');
+        else if (await page.locator('.stage .help-glow').count())
+          await page.locator('.stage .help-glow').first().click({ force: true });
+        else if (await page.locator('[data-act="help"]:not([disabled])').count())
+          await page.click('[data-act="help"]');
+        else await page.waitForTimeout(200);
+        await page.waitForTimeout(40);
+      }
+      assert(await page.locator('.end').count(), 'Barrier Builders finishes');
+      for (const p of ['bb-card-wrap', 'bb-tell', 'bb-compare', 'bb-look', 'bb-build'])
+        assert(
+          [...phases].some(x => x.includes(p)),
+          'saw ' + p
+        );
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
   }
 
   await browser.close();

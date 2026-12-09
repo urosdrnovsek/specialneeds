@@ -70,21 +70,29 @@ function lineUp(thing, items, base = 58) {
   return { svg: parts.join(''), width: x };
 }
 
+/** Teddy's stall. The shelf is the one place that shows what there is: every kind, big beside small,
+ * on one baseline, drawn large. Teddy stands behind the counter (only the top half shows); what he
+ * brings is put on the counter, also drawn large. */
 function stallArt(t, given) {
   const g = GOODS[t.thing];
-  // The shelf behind Teddy shows every kind there is; Teddy stands behind the counter (only the top half shows).
-  const shelf = ['big', 'small']
-    .flatMap((s, si) => g.colours.map((c, ci) => good(t.thing, s, c, 44 + (si * 2 + ci) * 32, 58)))
+  const order = g.colours.flatMap(colour => ['big', 'small'].map(size => ({ size, colour })));
+  let x = 26;
+  const shelf = order
+    .map(({ size, colour }) => {
+      const w = (size === 'big' ? 32 : 20) * 1.7;
+      const cx = x + w / 2;
+      x += w + 16;
+      return `<g transform="translate(${cx} 118) scale(1.7) translate(${-cx} -118)">${good(t.thing, size, colour, cx, 118)}</g>`;
+    })
     .join('');
   const bear = teddy({ mood: t.puzzled ? 'ok' : 'happy' }).replace(
     '<svg viewBox="0 0 140 200"',
-    '<svg x="104" y="60" width="98" height="140" viewBox="0 0 140 200"'
+    '<svg x="286" y="40" width="108" height="154" viewBox="0 0 140 200"'
   );
-  // What Teddy brings sits on the counter, drawn larger than the shelf so its size and colour are easy to judge.
   const onCounter = given
-    ? `<g transform="translate(160 150) scale(1.7) translate(-160 -150)">${row(t.thing, given.size, given.colour, given.n, 160, 150)}</g>`
+    ? `<g transform="translate(150 182) scale(1.7) translate(-150 -182)">${row(t.thing, given.size, given.colour, given.n, 150, 182)}</g>`
     : '';
-  return `<svg viewBox="0 0 320 210" class="stall-art" aria-hidden="true"><rect x="-400" width="1120" height="210" fill="#fbecc8"/><path d="M0 22L18 0H302L320 22Z" fill="#e2675b" stroke="${O}" stroke-width="3"/><path d="M0 22Q20 34 40 22T80 22T120 22T160 22T200 22T240 22T280 22T320 22" fill="#fff" stroke="${O}" stroke-width="2.5"/><rect x="20" y="58" width="134" height="7" fill="#a86f3c" stroke="${O}" stroke-width="2"/>${shelf}${bear}<rect x="10" y="150" width="300" height="60" fill="#c8935a" stroke="${O}" stroke-width="3"/><path d="M10 162H310" stroke="#a86f3c" stroke-width="3"/>${onCounter}</svg>`;
+  return `<svg viewBox="0 0 400 236" class="stall-art" aria-hidden="true"><rect x="-400" width="1200" height="236" fill="#fbecc8"/><path d="M0 22L18 0H382L400 22Z" fill="#e2675b" stroke="${O}" stroke-width="3"/><path d="M0 22Q20 34 40 22T80 22T120 22T160 22T200 22T240 22T280 22T320 22T360 22T400 22" fill="#fff" stroke="${O}" stroke-width="2.5"/><rect x="14" y="118" width="${x - 4}" height="8" fill="#a86f3c" stroke="${O}" stroke-width="2"/>${shelf}${bear}<rect x="6" y="182" width="388" height="54" fill="#c8935a" stroke="${O}" stroke-width="3"/><path d="M6 194H394" stroke="#a86f3c" stroke-width="3"/>${onCounter}</svg>`;
 }
 
 // Small drawn icons for the action buttons (every button with words also has a picture).
@@ -116,11 +124,13 @@ export default {
       size: r.pick(['big', 'small']),
       colour: r.pick(GOODS[thing].colours)
     };
-    const tiles = r.shuffle([
+    // Word tiles in the order of the sentence, always in the same places: a chosen tile stays where it
+    // is (with a tick), so a child who looks at a word and a grown-up who asks “This one?” see it stay put.
+    const tiles = [
       ...(round ? [1, 2, 3].map(n => ({ kind: 'n', v: n, w: NUM[n] })) : []),
       ...['big', 'small'].map(v => ({ kind: 'size', v, w: v })),
       ...GOODS[thing].colours.map(v => ({ kind: 'colour', v, w: v }))
-    ]);
+    ];
     return {
       target,
       thing,
@@ -159,7 +169,7 @@ export default {
   focus(t) {
     const missing = t.kinds.find(k => t.put[k] === undefined);
     if (t.mode === 'choice' && t.given) return '[data-act="keep"]';
-    if (t.given || t.justChanged) return '.stall-tile';
+    if (t.given || t.justChanged) return '.stall-tile:not(.on)';
     if (missing) return `[data-act="tile"][data-arg^="${missing}:"]`;
     return '.stall-ask';
   },
@@ -203,21 +213,10 @@ export default {
             ${raw(wordPic(k, t.put[k], 'sm'))}${k === 'n' ? NUM[t.put[k]] : t.put[k]}
           </button>`
         : html`<span class="stall-slot" data-drop="slot-${k}" aria-label="An empty gap">?</span>`;
-    // The panel beside the stall: what is for sale (My choice), or the friend’s order (Match). Sizes sit
-    // on one baseline so “big” and “small” can be compared.
-    let panel;
-    if (t.mode === 'choice') {
-      const items = ['big', 'small'].flatMap(size => g.colours.map(colour => ({ size, colour })));
-      const { svg, width } = lineUp(t.thing, items);
-      panel = html`<div
-        class="stall-want stall-menu"
-        role="img"
-        aria-label="Teddy has big and small ${g.many}: ${g.colours.join(' and ')}"
-      >
-        <b>Teddy has…</b>
-        ${raw(`<svg viewBox="0 18 ${width} 44" aria-hidden="true">${svg}</svg>`)}
-      </div>`;
-    } else {
+    // My choice: the shelf alone shows what there is. Match the order: the friend’s bubble shows what
+    // they want (different information), with the other size faint on the same baseline to compare.
+    let panel = '';
+    if (t.mode === 'match') {
       const w = t.want,
         other = w.size === 'big' ? 'small' : 'big',
         items = [
@@ -234,6 +233,10 @@ export default {
     return html`<div class="stall stall-${t.mode}">
       ${panel}
       <div class="stall-scene ${st.wrongId === 'ask' ? 'nope' : ''}">
+        <p class="visually-hidden">
+          Teddy’s shelf has big and small ${g.many}: ${g.colours.join(' and ')}.
+          ${t.given ? `On the counter: ${said(t, t.given)}.` : ''}
+        </p>
         <div class="stall-tap" data-act="ask" aria-hidden="true">${raw(stallArt(t, t.given))}</div>
         ${ready(t) && !t.given
           ? html`<button class="stall-ask" data-act="ask">${raw(ASK_PIC)} Ask Teddy</button>`
@@ -247,19 +250,19 @@ export default {
         : ''}
       <p class="stall-sentence">Can I have ${t.kinds.map(k => slot(k))} ${n > 1 ? g.many : g.one}, please?</p>
       <div class="stall-tiles" role="group" aria-label="Word tiles">
-        ${t.tiles
-          .filter(x => t.put[x.kind] !== x.v)
-          .map(
-            x =>
-              html`<button
-                class="stall-tile k-${x.kind}"
-                data-act="tile"
-                data-arg="${x.kind}:${x.v}"
-                data-drag="${x.kind}:${x.v}"
-              >
-                ${raw(wordPic(x.kind, x.v))}<span>${x.w}</span>
-              </button>`
-          )}
+        ${t.tiles.map(x => {
+          const on = t.put[x.kind] === x.v;
+          return html`<button
+            class="stall-tile k-${x.kind} ${on ? 'on' : ''}"
+            data-act="tile"
+            data-arg="${x.kind}:${x.v}"
+            data-drag="${x.kind}:${x.v}"
+            aria-pressed="${on}"
+          >
+            ${raw(wordPic(x.kind, x.v))}<span>${x.w}</span>
+            ${on ? html`<i class="stall-tick" aria-hidden="true">✓</i>` : ''}
+          </button>`;
+        })}
       </div>
     </div>`;
   },
@@ -267,9 +270,16 @@ export default {
     tile(t, st, arg) {
       if (st.done) return;
       const [k, v] = arg.split(':');
+      const value = k === 'n' ? +v : v;
       if (t.given) t.changes++;
       t.justChanged = false;
-      t.put[k] = k === 'n' ? +v : v;
+      // Tapping the chosen tile again takes the word out (the tile stays where it is).
+      if (t.put[k] === value) {
+        delete t.put[k];
+        t.given = null;
+        return 'step';
+      }
+      t.put[k] = value;
       t.given = null;
       t.puzzled = false;
       return 'step';

@@ -322,3 +322,36 @@ h1:focus {
     background: #fff;
   }
 }
+
+/* The shared action pictures (Help, Again, Break, Finished): the same picture and word everywhere. */
+.action-pic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  vertical-align: middle;
+}
+:is(.tool, .all-done, [data-act='lookAgain'], [data-act='replay'], .song-again):has(.action-pic) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.break-cloud .action-pic {
+  width: 120px;
+  height: 120px;
+}
+.end h1 .action-pic {
+  width: 1.2em;
+  height: 1.2em;
+  margin-top: -0.15em;
+}
+@media (max-width: 560px) {
+  .tool:has(.action-pic) {
+    flex-direction: column;
+    gap: 1px;
+  }
+  .tool .action-pic {
+    width: 1.3em;
+    height: 1.3em;
+  }
+}

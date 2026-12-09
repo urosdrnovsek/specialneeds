@@ -67,6 +67,9 @@ import sorter from './more/sorter.js';
 import wordweb from './more/wordweb.js';
 import lights from './more/lights.js';
 
+// Games for two people and real things: one phone and a handful of blocks.
+import barrier from './barrier.js';
+
 export const TEMPLATES = {
   find,
   sort,
@@ -129,5 +132,6 @@ export const TEMPLATES = {
   brave,
   sorter,
   wordweb,
-  lights
+  lights,
+  barrier
 };

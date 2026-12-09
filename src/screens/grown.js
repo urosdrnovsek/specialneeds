@@ -190,12 +190,20 @@ function optionsFor(goal) {
       return Object.keys(WORRIES);
     case 'turns':
       return Object.keys(BUILDS);
+    case 'barrier':
+      return Object.keys(BARRIER_KINDS);
     case 'find':
       return goal.variant === 'letter' ? LETTERS : null;
     default:
       return null;
   }
 }
+// Barrier Builders: what kind of building the models are, so a grown-up can choose which words to practise.
+const BARRIER_KINDS = {
+  tower: 'Towers (on top)',
+  row: 'Rows (next to)',
+  mixed: 'Both (on top and next to)'
+};
 function targetName(goal, x) {
   if (goal.template === 'sort')
     return x
@@ -219,6 +227,7 @@ function targetName(goal, x) {
   if (goal.template === 'soundbox') return `${x} (${(SOUND_WORDS[x] || []).join('-')})`;
   if (goal.template === 'thermo') return WORRIES[x]?.text || x;
   if (goal.template === 'turns') return `Build ${BUILDS[x]?.name || x}`;
+  if (goal.template === 'barrier') return BARRIER_KINDS[x] || x;
   if (goal.variant === 'letter') return `${x} (${LETTER_WORD[x]})`;
   if (goal.template === 'build') return x;
   if (goal.template === 'count') return `${x} ${x === '1' ? 'thing' : 'things'}`;
