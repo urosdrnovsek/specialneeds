@@ -2240,7 +2240,7 @@ function state(child = {}, goals = null) {
     await page.click('[data-act="breath"]');
     await page.click('[data-act="breath"]');
     await page.waitForSelector('.stage.cheer');
-    assert.match(await page.locator('.say-caption').innerText(), /headphones/);
+    assert.match(await page.locator('.say-text').innerText(), /headphones/);
     assert.deepEqual(errors, []);
     await context.close();
   }
