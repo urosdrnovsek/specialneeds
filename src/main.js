@@ -68,6 +68,30 @@ function route() {
   mount(entranceView());
 }
 
+// A word picture that fails to load is tried once more, then replaced by its word, so a child never sees
+// a browser's broken-image mark (a question mark on iPad) in place of something they need to find.
+addEventListener(
+  'error',
+  e => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || !img.classList.contains('pic')) return;
+    if (!img.dataset.retried) {
+      img.dataset.retried = '1';
+      const src = img.getAttribute('src');
+      setTimeout(
+        () => img.isConnected && img.setAttribute('src', src + (src.includes('?') ? '&' : '?') + 'again=1'),
+        600
+      );
+      return;
+    }
+    const word = document.createElement('span');
+    word.className = img.className + ' missing';
+    word.textContent = img.alt;
+    img.replaceWith(word);
+  },
+  true
+);
+
 document.documentElement.dataset.access = getState().child.access;
 start(document.getElementById('root'));
 addEventListener('hashchange', route);

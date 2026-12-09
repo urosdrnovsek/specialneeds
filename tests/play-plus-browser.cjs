@@ -395,12 +395,40 @@ const types = {
     await warm.goto(origin + '/');
     // clients.claim() can land a moment after load; wait for it rather than checking once.
     await warm.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 10000 });
+    // Word pictures: a damaged saved copy is replaced by a whole one, and a whole copy is served offline.
+    const pictureCheck = await warm.evaluate(async () => {
+      const url = new URL('vocabulary/pictures/guitar.svg?v=test', location.href).href;
+      const cache = await caches.open('spotmatch-pictures-v2');
+      await cache.put(
+        url,
+        new Response('<svg xmlns="http://www.w3.org/2000/svg"><g', {
+          headers: { 'Content-Type': 'image/svg+xml' }
+        })
+      );
+      const served = (await (await fetch(url)).text()).trim();
+      await new Promise(r => setTimeout(r, 300));
+      const stored = (await (await cache.match(url)).text()).trim();
+      return {
+        served: served.endsWith('</svg>'),
+        stored: stored.endsWith('</svg>'),
+        old: (await caches.keys()).includes('spotmatch-pictures-v1')
+      };
+    });
+    assert.deepEqual(
+      pictureCheck,
+      { served: true, stored: true, old: false },
+      'a damaged saved picture is repaired'
+    );
     await context.setOffline(true);
     const fresh = await context.newPage();
     await fresh.goto(origin + '/#courses');
     assert.equal(await fresh.locator('h1').first().innerText(), 'Choose a useful learning goal');
     await fresh.evaluate(() => skillLaunch('matching', 0));
     assert.equal(await fresh.locator('h1').first().innerText(), 'Find my twin');
+    const offlinePicture = await fresh.evaluate(async () =>
+      (await (await fetch('vocabulary/pictures/guitar.svg?v=test')).text()).includes('</svg>')
+    );
+    assert.ok(offlinePicture, 'a saved picture is served offline');
     await context.close();
     server.close();
   }

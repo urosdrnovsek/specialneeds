@@ -66,7 +66,13 @@ function state(child = {}, goals = null) {
   });
   async function open(
     hash = '#/',
-    { seed = null, raw = null, blocked = false, viewport = { width: 1100, height: 820 } } = {}
+    {
+      seed = null,
+      raw = null,
+      blocked = false,
+      viewport = { width: 1100, height: 820 },
+      failPictures = {}
+    } = {}
   ) {
     const context = await browser.newContext({ viewport, reducedMotion: 'reduce' });
     const page = await context.newPage();
@@ -75,6 +81,11 @@ function state(child = {}, goals = null) {
     page.on('pageerror', e => errors.push(e.message));
     await page.route('https://spot-match.test/**', r => {
       const n = new URL(r.request().url()).pathname.slice(1) || 'index.html';
+      const word = path.basename(n, '.svg');
+      if (n.includes('vocabulary/pictures/') && failPictures[word] > 0) {
+        failPictures[word]--;
+        return r.abort('failed');
+      }
       return r.fulfill({
         contentType: types[path.extname(n)] || 'text/html',
         body: fs.readFileSync(path.join(root, 'dist', n))
@@ -2061,6 +2072,74 @@ function state(child = {}, goals = null) {
     assert.equal(await page.locator('.spot-place.circled').count(), 2, 'circled in both pictures');
     await page.click(`.spot-right .spot-place[data-arg="${diff[1]}"]`);
     await page.waitForSelector('.spot-count:has-text("0 of 3 found")', { timeout: 8000 });
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
+  // 3a4b. A picture that fails to load is tried again; if it fails again its word is shown, never a
+  // broken-image mark (a question mark on iPad).
+  {
+    const words = [
+      'cup',
+      'book',
+      'ball',
+      'apple',
+      'banana',
+      'clock',
+      'lamp',
+      'plant',
+      'shoe',
+      'hat',
+      'jar',
+      'drum',
+      'bell',
+      'key',
+      'duck',
+      'car',
+      'boat',
+      'train',
+      'teddy-bear',
+      'doll',
+      'pear',
+      'vase',
+      'candle',
+      'bucket',
+      'box',
+      'sock',
+      'cake',
+      'bird',
+      'rocket',
+      'guitar',
+      'trumpet',
+      'basket'
+    ];
+    const failPictures = {};
+    for (const [i, w] of words.entries()) failPictures[w] = i % 2 ? 1 : 2; // odd: fail once; even: fail twice
+    const { context, page, errors } = await open('#/try/spot-diff', { seed: state(), failPictures });
+    await page.waitForSelector('.spotdiff');
+    await page.waitForFunction(
+      () =>
+        [...document.querySelectorAll('.spot-place img.pic')].every(i => i.complete && i.naturalWidth > 0),
+      null,
+      { timeout: 8000 }
+    );
+    const shown = await page.locator('.spot-place').evaluateAll(b =>
+      b.map(x => {
+        const img = x.querySelector('img.pic'),
+          word = x.querySelector('.pic.missing');
+        return {
+          label: x.getAttribute('aria-label').split(': ')[1],
+          img: !!img,
+          word: word?.textContent || ''
+        };
+      })
+    );
+    for (const s of shown) {
+      if (s.label === 'nothing') continue;
+      const i = words.indexOf(s.label.replace(/ /g, '-'));
+      if (i % 2) assert.ok(s.img, `${s.label}: shown after one retry`);
+      else assert.equal(s.word, s.label, `${s.label}: its word replaces the picture`);
+    }
     assert.deepEqual(errors, []);
     await context.close();
   }
