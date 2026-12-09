@@ -1258,7 +1258,8 @@ function state(child = {}, goals = null) {
       const { context, page, errors } = await open('#/try/kind-cafe', { seed: state({ band: '3-5' }) });
       await page.waitForSelector('.cafe-guest');
       const need = await page.locator('.cafe-guest').first().getAttribute('aria-label');
-      const right = Object.values(NEEDS).find(n => need.includes(n.says[0])).help;
+      const needed = Object.values(NEEDS).find(n => need.includes(n.says[0])),
+        right = needed.help;
       const wrong = await page
         .locator(`.cafe-item:not([data-arg="${right}"])`)
         .first()
@@ -1270,7 +1271,8 @@ function state(child = {}, goals = null) {
       assert.equal(await page.locator('.cafe-guest.helped').count(), 0, 'the friend is not helped');
       await dragTo(page, `.cafe-item[data-arg="${right}"]`, '.cafe-guest >> nth=0');
       await page.waitForSelector('.cafe-guest.helped .cafe-table .tok');
-      assert.match(await page.locator('.cafe-guest.helped .cafe-bubble').innerText(), /thank/i);
+      // The friend says their own thank-you (the friend playing ball says “Let us play ball together”).
+      assert((await page.locator('.cafe-guest.helped .cafe-bubble').innerText()).includes(needed.thanks));
       assert.deepEqual(errors, []);
       await context.close();
     }
