@@ -219,8 +219,10 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       // A grown-up's own recording of "well done" follows, when there is one.
       if (getMedia()[voiceKey('well done')]) await speak('', 'well done');
       // Give a reader time to see the message before the next round.
-      if (!voiceOn()) await sleep(Math.min(4000, 800 + st.doneSay.length * 40));
-      else if (!chatty()) await sleep(reducedMotion() ? 600 : 1400);
+      // With the voice off, a grown-up reads it aloud, so longer messages stay a little longer.
+      if (reducedMotion()) await sleep(600);
+      else if (!voiceOn()) await sleep(Math.max(1400, Math.min(3000, st.doneSay.length * 35)));
+      else if (!chatty()) await sleep(1400);
       await sleep(reducedMotion() ? 300 : 700);
       // Some games finish with something to watch (Teddy eating what was counted): let it finish.
       if (!reducedMotion() && t.linger) await sleep(t.linger(task));
