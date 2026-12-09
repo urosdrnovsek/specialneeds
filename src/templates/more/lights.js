@@ -217,6 +217,8 @@ export default {
     return this.act.spot(t, st, drop.slice(2));
   },
   linger: () => 600,
+  // One short finished message (the last move's own feedback is not repeated in front of it).
+  doneSay: () => 'All tidy! You checked the light before every move.',
   praise: () => 'You checked the light every time before you moved.'
 };
 
