@@ -66,9 +66,9 @@ export const BAND_GOALS = [
     template: 'stall',
     title: 'Asks with describing words (5–8)',
     activity: 'Market stall',
-    why: 'Builds a request with number, size and colour words, and gets exactly what the words say from the stall keeper.',
-    how: 'Say the whole request together after it is built. At home, ask the child to say it without the tiles.',
-    away: 'Play shop with real things that differ in size and colour; only hand over what is asked for.',
+    why: 'Builds a request with size, colour and later number words, and gets exactly what the words say from the stall keeper. In My choice the child asks for the one they want and checks what Teddy brought; in Match the order they ask for what a friend wants.',
+    how: 'Offer two real objects. Wait for the child to point, sign, speak or use their communication device. Give them the one they chose. In the game, read the finished request aloud together; the child can answer with their usual way of communicating, and a grown-up may tap the tiles for them.',
+    away: 'Play shop with real things that differ in size and colour. Hand over exactly what is asked for, however it is asked (pointing, signing, a device or speech), and let the child change their mind.',
     evidence:
       'Teaching requests in play, with natural results, is part of naturalistic interventions with good support (NCAEP review, Hume et al., 2021). Describing-word games are common in speech and language therapy but have little direct research.',
     targets: ['apple', 'ball', 'gift']

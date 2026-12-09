@@ -1,7 +1,11 @@
-// Market stall (ages 5–8): the thought bubble shows what the child wants (two small green apples). The
-// child builds the request from word tiles (“Can I have two small green apples, please?”) by tapping a
-// tile or dragging it into its gap, then asks Teddy the stall keeper (tap Teddy). Teddy brings exactly what the words say, so a missing or wrong word brings the wrong
-// thing, or a question back. Asking with describing words: expressive language and requesting.
+// Market stall (ages 5–8): the child builds a request from word tiles (“Can I have two small green
+// apples, please?”) by tapping a tile or dragging it into its gap, then asks Teddy the stall keeper.
+// Teddy brings exactly what the words say. Two ways to play, chosen by the grown-up:
+//  - My choice (default): the child asks for whatever they want. Teddy brings it and the child says
+//    whether it is the one they wanted, or changes the words and asks again. Self-expression.
+//  - Match the order: a friend’s bubble shows what they want, and the child asks for exactly that.
+//    Accurate description.
+// A missing word brings a question back (“Big or small?”). Requesting with describing words.
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
@@ -52,6 +56,20 @@ const row = (thing, size, colour, n, cx, base) => {
   ).join('');
 };
 
+/** Things on one shared baseline, big ones next to small ones, so size can be judged by comparison.
+ * `want` items are drawn in full; `ghost` items are faint outlines for reference. */
+function lineUp(thing, items, base = 58) {
+  let x = 8;
+  const parts = items.map(({ size, colour, ghost }) => {
+    const w = size === 'big' ? 34 : 22;
+    x += w / 2;
+    const svg = good(thing, size, colour, x, base);
+    x += w / 2 + 8;
+    return ghost ? `<g class="stall-ghost" opacity="0.28">${svg}</g>` : svg;
+  });
+  return { svg: parts.join(''), width: x };
+}
+
 function stallArt(t, given) {
   const g = GOODS[t.thing];
   // The shelf behind Teddy shows every kind there is; Teddy stands behind the counter (only the top half shows).
@@ -62,18 +80,37 @@ function stallArt(t, given) {
     '<svg viewBox="0 0 140 200"',
     '<svg x="104" y="60" width="98" height="140" viewBox="0 0 140 200"'
   );
-  const onCounter = given ? row(t.thing, given.size, given.colour, given.n, 160, 150) : '';
+  // What Teddy brings sits on the counter, drawn larger than the shelf so its size and colour are easy to judge.
+  const onCounter = given
+    ? `<g transform="translate(160 150) scale(1.7) translate(-160 -150)">${row(t.thing, given.size, given.colour, given.n, 160, 150)}</g>`
+    : '';
   return `<svg viewBox="0 0 320 210" class="stall-art" aria-hidden="true"><rect x="-400" width="1120" height="210" fill="#fbecc8"/><path d="M0 22L18 0H302L320 22Z" fill="#e2675b" stroke="${O}" stroke-width="3"/><path d="M0 22Q20 34 40 22T80 22T120 22T160 22T200 22T240 22T280 22T320 22" fill="#fff" stroke="${O}" stroke-width="2.5"/><rect x="20" y="58" width="134" height="7" fill="#a86f3c" stroke="${O}" stroke-width="2"/>${shelf}${bear}<rect x="10" y="150" width="300" height="60" fill="#c8935a" stroke="${O}" stroke-width="3"/><path d="M10 162H310" stroke="#a86f3c" stroke-width="3"/>${onCounter}</svg>`;
 }
+
+// Small drawn icons for the action buttons (every button with words also has a picture).
+const ASK_PIC = `<svg viewBox="0 0 32 32" aria-hidden="true" class="stall-btn-pic"><path d="M5 6H27Q29 6 29 8V20Q29 22 27 22H14L8 28V22H5Q3 22 3 20V8Q3 6 5 6Z" fill="#fff" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="10" cy="14" r="2" fill="${O}"/><circle cx="16" cy="14" r="2" fill="${O}"/><circle cx="22" cy="14" r="2" fill="${O}"/></svg>`;
+const YES_PIC = `<svg viewBox="0 0 32 32" aria-hidden="true" class="stall-btn-pic"><circle cx="16" cy="16" r="13" fill="#4f9d4a" stroke="${O}" stroke-width="2.5"/><path d="M9 16L14 21L23 11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const CHANGE_PIC = `<svg viewBox="0 0 32 32" aria-hidden="true" class="stall-btn-pic"><path d="M6 26L8 19L22 5L27 10L13 24Z" fill="#f4c430" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 26L8 19L13 24Z" fill="#f1c6a6" stroke="${O}" stroke-width="2"/><path d="M19 8L24 13" stroke="${O}" stroke-width="2.5"/></svg>`;
+
+export const MODES = [
+  ['choice', 'My choice', 'The child asks for the one they want; Teddy brings it and they check.'],
+  ['match', 'Match the order', 'A friend’s bubble shows what they want; the child asks for exactly that.']
+];
+const said = (t, x) =>
+  `${NUM[x.n]} ${x.size} ${x.colour} ${x.n > 1 ? GOODS[t.thing].many : GOODS[t.thing].one}`;
+const ready = t => t.kinds.every(k => t.put[k] !== undefined);
+const who = t => t.friend || 'Your friend';
 
 export default {
   id: 'stall',
   icon,
-  make({ goal, state, entry, round, seed, activity }) {
+  modes: MODES,
+  make({ goal, state, entry, round, seed, activity, friend }) {
     const target = pickTarget(state, entry, goal, round, seed, activity.bag);
     activity.bag.push(target);
     const thing = GOODS[target] ? target : 'apple';
     const r = rng(seed + round * 37);
+    const mode = entry?.mode === 'match' ? 'match' : 'choice';
     const want = {
       n: round ? 1 + r.int(3) : 1,
       size: r.pick(['big', 'small']),
@@ -87,26 +124,59 @@ export default {
     return {
       target,
       thing,
-      want,
+      mode,
+      friend: friend || '',
+      want: mode === 'match' ? want : null,
       kinds: round ? KINDS : KINDS.slice(1),
       tiles,
       put: {},
       given: null,
-      puzzled: false
+      puzzled: false,
+      changes: 0
     };
   },
-  say: t =>
-    t.given
-      ? 'Is that what you wanted? Change the words and ask again.'
-      : 'Look at the bubble: what do you want? Put the words in the gaps, then ask Teddy.',
+  say(t) {
+    if (t.mode === 'choice') {
+      if (t.given) return `Teddy brought ${said(t, t.given)}. Is that the one you wanted?`;
+      if (ready(t)) return t.changes ? 'Change a word if you like, then ask Teddy.' : 'Now ask Teddy.';
+      return t.changes
+        ? 'Change the words, then ask Teddy again.'
+        : 'What would you like from Teddy’s stall? Choose the words, then ask Teddy.';
+    }
+    if (t.given) return `Is that what ${who(t)} wanted? Change a word and ask again.`;
+    return `${who(t)} wants this one. Can you ask Teddy?`;
+  },
+  doneSay: t =>
+    t.mode === 'choice'
+      ? `Teddy brought the ${said(t, t.given).replace(/^one /, '')} you asked for.`
+      : `Teddy brought ${t.friend ? t.friend + '’s' : 'your friend’s'} ${said(t, t.given).replace(/^one /, '')}.`,
+  donePic(t) {
+    const g = t.given;
+    return `<svg viewBox="0 0 ${g.n * 36 + 8} 40" aria-hidden="true">${row(t.thing, g.size, g.colour, g.n, (g.n * 36 + 8) / 2, 38)}</svg>`;
+  },
   model(t) {
+    if (t.mode === 'choice') {
+      if (t.given) return 'Is it the one you wanted? Tap “Yes, that one” or “Change my words”.';
+      const missing = t.kinds.find(k => t.put[k] === undefined);
+      if (!missing) return 'Now ask Teddy: tap “Ask Teddy”.';
+      return missing === 'n'
+        ? 'Choose how many.'
+        : missing === 'size'
+          ? 'Choose big or small.'
+          : 'Choose a colour.';
+    }
     const missing = t.kinds.find(k => t.put[k] !== t.want[k]);
-    if (!missing) return 'Now ask Teddy: tap Teddy.';
+    if (!missing) return 'Now ask Teddy: tap “Ask Teddy”.';
     return `Put “${missing === 'n' ? NUM[t.want.n] : t.want[missing]}” in the gap.`;
   },
   cue(t) {
+    if (t.mode === 'choice') {
+      if (t.given) return '[data-act="keep"]';
+      const missing = t.kinds.find(k => t.put[k] === undefined);
+      return missing ? `[data-act="tile"][data-arg^="${missing}:"]` : '[data-act="ask"].stall-ask';
+    }
     const missing = t.kinds.find(k => t.put[k] !== t.want[k]);
-    if (!missing) return '[data-act="ask"]';
+    if (!missing) return '[data-act="ask"].stall-ask';
     return `[data-act="tile"][data-arg="${missing}:${t.want[missing]}"]`;
   },
   view(t, st) {
@@ -124,20 +194,48 @@ export default {
             ${raw(wordPic(k, t.put[k], 'sm'))}${k === 'n' ? NUM[t.put[k]] : t.put[k]}
           </button>`
         : html`<span class="stall-slot" data-drop="slot-${k}" aria-label="An empty gap">?</span>`;
-    return html`<div class="stall">
-      <div
-        class="stall-want"
+    // The panel beside the stall: what is for sale (My choice), or the friend’s order (Match). Sizes sit
+    // on one baseline so “big” and “small” can be compared.
+    let panel;
+    if (t.mode === 'choice') {
+      const items = ['big', 'small'].flatMap(size => g.colours.map(colour => ({ size, colour })));
+      const { svg, width } = lineUp(t.thing, items);
+      panel = html`<div
+        class="stall-want stall-menu"
         role="img"
-        aria-label="I want ${NUM[t.want.n]} ${t.want.size} ${t.want.colour} ${t.want.n > 1 ? g.many : g.one}"
+        aria-label="Teddy has big and small ${g.many}: ${g.colours.join(' and ')}"
       >
-        <b>I want…</b>
-        ${raw(
-          `<svg viewBox="0 4 120 52" aria-hidden="true">${row(t.thing, t.want.size, t.want.colour, t.want.n, 60, 52)}</svg>`
-        )}
+        <b>Teddy has…</b>
+        ${raw(`<svg viewBox="0 18 ${width} 44" aria-hidden="true">${svg}</svg>`)}
+      </div>`;
+    } else {
+      const w = t.want,
+        other = w.size === 'big' ? 'small' : 'big',
+        items = [
+          ...Array.from({ length: w.n }, () => ({ size: w.size, colour: w.colour })),
+          { size: other, colour: w.colour, ghost: true }
+        ];
+      const { svg, width } = lineUp(t.thing, items);
+      panel = html`<div class="stall-want" role="img" aria-label="${who(t)} wants ${said(t, w)}">
+        <b>${who(t)} wants…</b>
+        ${raw(`<svg viewBox="0 18 ${width} 44" aria-hidden="true">${svg}</svg>`)}
+        <small>Faint: the other size, to compare</small>
+      </div>`;
+    }
+    return html`<div class="stall stall-${t.mode}">
+      ${panel}
+      <div class="stall-scene ${st.wrongId === 'ask' ? 'nope' : ''}">
+        <div class="stall-tap" data-act="ask" aria-hidden="true">${raw(stallArt(t, t.given))}</div>
+        ${ready(t) && !t.given
+          ? html`<button class="stall-ask" data-act="ask">${raw(ASK_PIC)} Ask Teddy</button>`
+          : ''}
       </div>
-      <button class="stall-scene ${st.wrongId === 'ask' ? 'nope' : ''}" data-act="ask" aria-label="Ask Teddy">
-        ${raw(stallArt(t, t.given))}
-      </button>
+      ${t.mode === 'choice' && t.given && !st.done
+        ? html`<div class="stall-check" role="group" aria-label="Is that the one you wanted?">
+            <button class="stall-yes" data-act="keep">${raw(YES_PIC)} Yes, that one</button>
+            <button class="stall-change" data-act="change">${raw(CHANGE_PIC)} Change my words</button>
+          </div>`
+        : ''}
       <p class="stall-sentence">Can I have ${t.kinds.map(k => slot(k))} ${n > 1 ? g.many : g.one}, please?</p>
       <div class="stall-tiles" role="group" aria-label="Word tiles">
         ${t.tiles
@@ -160,6 +258,7 @@ export default {
     tile(t, st, arg) {
       if (st.done) return;
       const [k, v] = arg.split(':');
+      if (t.given) t.changes++;
       t.put[k] = k === 'n' ? +v : v;
       t.given = null;
       t.puzzled = false;
@@ -167,37 +266,53 @@ export default {
     },
     clear(t, st, k) {
       if (st.done) return;
+      if (t.given) t.changes++;
       delete t.put[k];
       t.given = null;
       return 'step';
     },
     ask(t, st) {
-      if (st.done) return;
+      if (st.done || t.given) return;
       const missing = t.kinds.find(k => t.put[k] === undefined);
       if (missing) {
         t.puzzled = true;
-        t.given = null;
-        st.wrongId = 'ask';
-        st.wrongSay =
+        const question =
           missing === 'n'
             ? 'Teddy asks: “How many?”'
             : missing === 'size'
               ? 'Teddy asks: “Big or small?”'
               : 'Teddy asks: “Which colour?”';
+        // In My choice nothing is wrong: Teddy just needs another word.
+        if (t.mode === 'choice') {
+          st.sayNow = question;
+          return 'step';
+        }
+        st.wrongId = 'ask';
+        st.wrongSay = question;
         return 'wrong';
       }
-      const g = GOODS[t.thing];
       t.given = { n: t.put.n || 1, size: t.put.size, colour: t.put.colour };
       t.puzzled = false;
-      const ok = t.kinds.every(k => t.put[k] === t.want[k]);
-      const said = `${NUM[t.given.n]} ${t.given.size} ${t.given.colour} ${t.given.n > 1 ? g.many : g.one}`;
-      if (!ok) {
+      // My choice: whatever was asked for is brought; the child then says whether it is what they wanted.
+      if (t.mode === 'choice') return 'say';
+      if (!t.kinds.every(k => t.put[k] === t.want[k])) {
         st.wrongId = 'ask';
-        st.wrongSay = `Teddy gives you ${said}. Is that what you wanted?`;
+        st.wrongSay = `Teddy gives you ${said(t, t.given)}. Is that what ${who(t)} wanted?`;
         return 'wrong';
       }
-      st.sayNow = `Here you are: ${said}.`;
       return 'right';
+    },
+    // My choice: the child confirms that Teddy brought the one they wanted…
+    keep(t, st) {
+      if (st.done || !t.given) return;
+      return 'right';
+    },
+    // …or changes their mind: the words stay so one can be swapped, and they ask again.
+    change(t, st) {
+      if (st.done || !t.given) return;
+      t.given = null;
+      t.changes++;
+      return 'say';
     }
   },
   drop(t, st, drag, drop) {
@@ -215,5 +330,8 @@ export default {
       return this.act.tile(t, st, drag);
     }
   },
-  praise: () => 'You asked clearly, so Teddy brought just what you wanted!'
+  praise: t =>
+    t.mode === 'choice'
+      ? 'You asked for the one you wanted, and Teddy brought it.'
+      : 'You asked clearly, so Teddy brought just what your friend wanted!'
 };

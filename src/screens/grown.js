@@ -67,7 +67,65 @@ const ACCESS = [
   ['adult', 'With my help', 'The child points or looks; a grown-up taps for them.']
 ];
 const LEVEL_COLOURS = ['#2f8f5b', '#8cc56e', '#f0b54a', '#d9765b'];
-const LEVEL_NAMES = ['On their own', 'With a glow', 'With pointing', 'Shown the answer'];
+const LEVEL_NAMES = ['No in-game hint', 'Glow hint', 'Pointing hint', 'Answer shown'];
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+const HINT_USED = [
+  'no in-game hint used',
+  'glow hint used',
+  'pointing hint used',
+  'answer shown by the game'
+];
+/** One plain line per game played in a session, e.g. "Market stall · 1 turn · glow hint used ·
+ * stopped during round 2", with a button to play that game again. */
+function sessionLines(state, x) {
+  if (!Array.isArray(x.a))
+    return html`<li>
+      ${x.n} of ${x.of} ${x.of === 1 ? 'game' : 'games'} finished${x.stopped ? ' (stopped early)' : ''}
+    </li>`;
+  return x.a
+    .filter(p => goalById(p.g))
+    .map(p => {
+      const g = goalById(p.g),
+        kid = x.k && KIDS.some(k => k.id === x.k) ? x.k : null;
+      const parts = [
+        g.activity,
+        plural(p.d | 0, 'turn'),
+        HINT_USED[Math.max(0, Math.min(3, p.p | 0))],
+        p.at ? `stopped during round ${p.at}` : p.d >= p.of ? 'finished' : ''
+      ].filter(Boolean);
+      return html`<li class="session-line">
+        <span>${parts.join(' · ')}</span>
+        <a class="soft-btn small-btn" href="${kid ? `#/with/${kid}/${g.id}` : `#/game/${g.id}`}"
+          ><span aria-hidden="true">🔁</span> Repeat this activity</a
+        >
+      </li>`;
+    });
+}
+function recentSessions(state) {
+  const recent = state.sessions.slice(-5).reverse();
+  if (!recent.length) return '';
+  return html`<div class="card recent-sessions">
+    <h2>Recent sessions</h2>
+    <ul class="session-list">
+      ${recent.map(
+        x =>
+          html`<li>
+            <b
+              >${fmtDate(x.t)}${x.k && KIDS.find(k => k.id === x.k)
+                ? ` · with ${KIDS.find(k => k.id === x.k).name}`
+                : ''}</b
+            >
+            <ul>
+              ${sessionLines(state, x)}
+            </ul>
+          </li>`
+      )}
+    </ul>
+    <p class="small honest">
+      “No in-game hint used” describes the game only; a grown-up may still have tapped for the child.
+    </p>
+  </div>`;
+}
 const fmtDate = t =>
   t ? new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '—';
 const entryFor = (state, id) => state.goals.find(e => e.id === id);
@@ -765,8 +823,12 @@ const PAGES = {
   progress(state, ui) {
     const goalId = ui.progressGoal;
     const days = daily(state, 14, goalId);
-    const entries = state.goals.filter(e => goalById(e.id) && state.trials.some(t => t.g === e.id));
-    return html` <div class="card">
+    // Every game that has been played, whether or not it is in the plan (a friend's game, for example).
+    const entries = [...new Set(state.trials.map(t => t.g))]
+      .filter(id => goalById(id))
+      .map(id => entryFor(state, id) || { id, on: false, targets: null, learned: [] });
+    return html`${recentSessions(state)}
+      <div class="card">
         <h2>The last two weeks</h2>
         <label class="field inline"
           >Show
@@ -789,9 +851,11 @@ const PAGES = {
       </div>
       ${entries.length
         ? entries.map(e => progressCard(state, e))
-        : html`<div class="card">
-            <p>No practice yet. Start a session from <a href="#/grown/today">Today</a>.</p>
-          </div>`}`;
+        : state.sessions.length
+          ? ''
+          : html`<div class="card">
+              <p>No practice yet. Start a session from <a href="#/grown/today">Today</a>.</p>
+            </div>`}`;
   },
 
   library(state) {
@@ -849,7 +913,8 @@ const PAGES = {
         ${HELP_STEPS.map((s, i) => html`<b>${i}. ${s}</b>${i < 3 ? ' → ' : ''}`)}. With
         <b>Try first, then help</b>, a try that does not fit adds a step. With <b>Show first, then fade</b>,
         help starts high and fades as your child succeeds. The most help used is saved with every turn, so
-        progress shows what your child did on their own and what they did with help.
+        progress shows which turns needed an in-game hint. “No in-game hint” describes the game only: a
+        grown-up may still have tapped or pointed for the child.
       </p>
       <h2>Ways to play</h2>
       <p>
@@ -1022,7 +1087,7 @@ function targetPanel(state, ui, goal, entry, x, s) {
       <h4>${targetName(goal, x)}</h4>
       <p class="small">
         ${s?.tries
-          ? `${s.tries} turns. On their own in ${s.ownOfLastFive} of the last ${s.lastFive}. Last: ${fmtDate(s.lastTime)}.`
+          ? `${plural(s.tries, 'turn')}. No in-game hint in ${s.ownOfLastFive} of the last ${s.lastFive}. Last: ${fmtDate(s.lastTime)}.`
           : 'Not practised yet.'}
       </p>
       ${s?.status === 'ready'
@@ -1133,14 +1198,18 @@ function chart(days) {
   const total = days.reduce((n, d) => n + d.levels.reduce((a, b) => a + b, 0), 0);
   const own = days.reduce((n, d) => n + d.levels[0], 0);
   return html`<figure class="chart">
-    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${total} turns in two weeks, ${own} on their own">
+    <svg
+      viewBox="0 0 ${W} ${H}"
+      role="img"
+      aria-label="${plural(total, 'turn')} in two weeks, ${own} with no in-game hint"
+    >
       <path d="M${pad} ${H - pad}H${W - pad}" stroke="currentColor" opacity=".3" />
       <text x="${pad - 6}" y="${pad + 4}" text-anchor="end">${max}</text>
       ${raw(bars)}
     </svg>
     <figcaption>
       ${total
-        ? `${total} turns in the last two weeks; ${own} on their own.`
+        ? `${plural(total, 'turn')} in the last two weeks; ${own} with no in-game hint.`
         : 'No turns in the last two weeks yet.'}
     </figcaption>
   </figure>`;
@@ -1158,7 +1227,7 @@ function progressCard(state, entry) {
           <tr>
             <th scope="col">Target</th>
             <th scope="col">Turns</th>
-            <th scope="col">On their own (last 5)</th>
+            <th scope="col">No in-game hint (last 5)</th>
             <th scope="col">Help last time</th>
             <th scope="col">Status</th>
             <th scope="col">Seen in real life</th>
@@ -1206,7 +1275,15 @@ function progressCard(state, entry) {
 
 // ---------- first-time setup ----------
 export function setupView() {
-  let step = 0;
+  let step = 0,
+    area = '',
+    all = false;
+  // Planning starts empty: the grown-up chooses what to practise (if nothing is chosen, Finish falls
+  // back to the starter games).
+  if (!getState().child.setUp)
+    update(s => {
+      s.goals.forEach(e => (e.on = false));
+    });
   const STEPS = ['About your child', 'How they play', 'What to practise', 'The treat'];
   const view = {
     title: 'Set up',
@@ -1271,29 +1348,77 @@ export function setupView() {
               />
               Calm mode: fewer choices, plainer screen</label
             >`,
-        () =>
-          html`<p>
-              Pick two to four to start. You can change these any time in Goals, and a therapist or teacher
-              can help you choose.
-            </p>
-            ${AREAS.map(
-              area =>
-                html`<fieldset class="area-pick" style="--area:${area.colour}">
-                  <legend>${area.name}</legend>
-                  ${GOALS.filter(g => g.area === area.id).map(g => {
-                    const on = !!entryFor(state, g.id)?.on;
-                    return html`<button
-                      class="pick-goal ${on ? 'on' : ''}"
-                      data-act="goalOn"
-                      data-arg="${g.id}"
-                      aria-pressed="${String(!!on)}"
-                    >
-                      <span class="pg-icon">${raw(TEMPLATES[g.template].icon)}</span
-                      ><span><b>${g.title}</b><small>${g.activity}</small></span>
-                    </button>`;
-                  })}
+        () => {
+          const band = bandOf(c),
+            plan = GOALS.filter(g => entryFor(state, g.id)?.on),
+            fits = g => !g.band || g.band === band,
+            short = area
+              ? GOALS.filter(g => g.area === area && fits(g))
+                  .sort((a, b) => (b.band === band) - (a.band === band))
+                  .slice(0, 4)
+              : [];
+          const pick = g => {
+            const on = !!entryFor(state, g.id)?.on;
+            return html`<button
+              class="pick-goal ${on ? 'on' : ''}"
+              data-act="goalOn"
+              data-arg="${g.id}"
+              aria-pressed="${String(!!on)}"
+            >
+              <span class="pg-icon">${raw(TEMPLATES[g.template].icon)}</span
+              ><span><b>${g.activity}</b><small>${g.title}</small></span>
+            </button>`;
+          };
+          return html`<p class="setup-ask"><b>What would you like to practise today?</b></p>
+            <div class="area-choose" role="group" aria-label="What to practise">
+              ${AREAS.map(
+                a =>
+                  html`<button
+                    class="area-chip ${area === a.id ? 'on' : ''}"
+                    style="--area:${a.colour}"
+                    data-act="setupArea"
+                    data-arg="${a.id}"
+                    aria-pressed="${String(area === a.id)}"
+                  >
+                    ${a.name}
+                  </button>`
+              )}
+            </div>
+            ${area
+              ? html`<fieldset class="area-pick" style="--area:${AREAS.find(a => a.id === area).colour}">
+                  <legend>Games for ${AREAS.find(a => a.id === area).name.toLowerCase()}</legend>
+                  ${short.map(pick)}
                 </fieldset>`
-            )}`,
+              : ''}
+            <p class="small">
+              In the plan:
+              ${plan.length ? plan.map(g => g.activity).join(', ') : 'nothing yet (choose one or two games)'}.
+              You can change this any time in Goals.
+            </p>
+            <button class="soft-btn" data-act="setupAll" aria-expanded="${String(all)}">
+              ${all ? 'Hide the full library' : 'Show the full library'}
+            </button>
+            ${all
+              ? AREAS.map(
+                  area =>
+                    html`<fieldset class="area-pick" style="--area:${area.colour}">
+                      <legend>${area.name}</legend>
+                      ${GOALS.filter(g => g.area === area.id).map(g => {
+                        const on = !!entryFor(state, g.id)?.on;
+                        return html`<button
+                          class="pick-goal ${on ? 'on' : ''}"
+                          data-act="goalOn"
+                          data-arg="${g.id}"
+                          aria-pressed="${String(!!on)}"
+                        >
+                          <span class="pg-icon">${raw(TEMPLATES[g.template].icon)}</span
+                          ><span><b>${g.title}</b><small>${g.activity}</small></span>
+                        </button>`;
+                      })}
+                    </fieldset>`
+                )
+              : ''}`;
+        },
         () =>
           html`<p>At the end of each session your child chooses a treat. Pick the ones to offer.</p>
             <div class="reward-choices">
@@ -1353,6 +1478,14 @@ export function setupView() {
       next() {
         step++;
         render(true);
+      },
+      setupArea(id) {
+        area = area === id ? '' : id;
+        render();
+      },
+      setupAll() {
+        all = !all;
+        render();
       },
       back() {
         step--;

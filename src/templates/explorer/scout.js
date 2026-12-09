@@ -186,5 +186,8 @@ export default {
   drop(t, st, drag, drop) {
     return drop === 'pack' ? this.act.scout(t, st, drag) : undefined;
   },
+  doneSay: t =>
+    `All three are packed: the ${label(t.need[0])}, the ${label(t.need[1])} and the ${label(t.need[2])}.`,
+  donePic: () => icon,
   praise: t => `All three found at ${t.name}. Great looking, explorer!`
 };

@@ -567,3 +567,52 @@ tbody th::first-letter {
   flex: 1;
   min-width: 0;
 }
+
+/* Setup: start from what to practise today, then a short list for that area. */
+.setup-ask {
+  font-size: 1.15rem;
+}
+.area-choose {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.area-chip {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 2px solid var(--area);
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.area-chip.on {
+  background: var(--area);
+  color: #fff;
+}
+/* Progress: one plain line per game in each recent session. */
+.session-list,
+.session-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.session-list > li + li {
+  margin-top: 12px;
+}
+.session-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line, #e3e3e3);
+}
+.small-btn {
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 0.95rem;
+}

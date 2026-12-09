@@ -528,6 +528,91 @@ function state(child = {}, goals = null) {
       assert.deepEqual(errors, []);
       await context.close();
     }
+    const line = page => page.locator('.say-text').innerText();
+    {
+      // My choice (default): any request is honoured; the child checks what Teddy brought, can change
+      // their mind, and the finished turn has one message (with a matching picture) that asks nothing more.
+      const { context, page, errors } = await game('market-stall', '5-8');
+      assert.match(await line(page), /What would you like/);
+      assert.equal(
+        await page.locator('.stall-ask').count(),
+        0,
+        'Ask Teddy appears once the request is ready'
+      );
+      await page.click('.stall-tile[data-arg="size:big"]');
+      await page.click('.stall-tile[data-arg^="colour:"]');
+      await page.click('.stall-ask');
+      assert.match(await line(page), /Teddy brought one big .*Is that the one you wanted\?/);
+      await page.click('[data-act="change"]');
+      await page.click('.stall-tile[data-arg="size:small"]');
+      await page.click('.stall-ask');
+      assert.match(await line(page), /Teddy brought one small/);
+      await page.click('[data-act="keep"]');
+      await page.waitForSelector('.stage.cheer');
+      assert.match(await line(page), /^Teddy brought the small .* you asked for\.$/);
+      assert.equal(await page.locator('.say-tag svg').count(), 1, 'a picture of what Teddy brought');
+      assert.equal(await page.locator('[data-act="keep"]').count(), 0);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      // Match the order: the friend's bubble shows the order; a different request is checked against it.
+      const seed = state({ band: '5-8' }, ['market-stall']);
+      seed.goals[0].mode = 'match';
+      const { context, page, errors } = await open('#/with/mia/market-stall', { seed });
+      await page.waitForSelector('.stall');
+      assert.match(await line(page), /^Mia wants this one\. Can you ask Teddy\?$/);
+      const want = await page.locator('.stall-want').getAttribute('aria-label');
+      const [, size, colour] = want.match(/wants one (big|small) (\w+)/);
+      await page.click(`.stall-tile[data-arg="size:${size === 'big' ? 'small' : 'big'}"]`);
+      await page.click(`.stall-tile[data-arg="colour:${colour}"]`);
+      await page.click('.stall-ask');
+      assert.match(await line(page), /Is that what Mia wanted\?/);
+      await page.click(`.stall-tile[data-arg="size:${size}"]`);
+      await page.click('.stall-ask');
+      await page.waitForSelector('.stage.cheer');
+      assert.match(await line(page), new RegExp(`Teddy brought Mia’s ${size} ${colour}`));
+      assert.doesNotMatch(await line(page), /Change|ask again/);
+      // Grown-up controls: switch the way to play and hold the level for another turn.
+      await page.waitForSelector('.stage:not(.cheer)', { timeout: 8000 });
+      await page.click('[data-act="why"]');
+      assert.match(
+        await page.locator('.why-card').innerText(),
+        /^[\s\S]*How to help[\s\S]*Offer two real objects/
+      );
+      const before = await page.locator('.token').count();
+      await page.click('[data-act="hold"]');
+      assert.equal(await page.locator('.token').count(), before + 1, 'one more turn at this level');
+      await page.click('.why-mode input[value="choice"]');
+      assert.equal((await saved(page)).goals.find(g => g.id === 'market-stall').mode, 'choice');
+      await page.click('[data-act="resume"]');
+      assert.match(await line(page), /What would you like/);
+      // Stopping mid-turn leaves one plain record on Progress, with a way to repeat the game.
+      await page.click('[data-act="stop"]');
+      await page.goto('https://spot-match.test/#/grown/progress');
+      await page.waitForSelector('.recent-sessions');
+      const rec = await page.locator('.recent-sessions').innerText();
+      assert.match(rec, /Market stall · 1 turn · .* · stopped during round 2/);
+      assert.match(rec, /with Mia/);
+      assert.equal(await page.locator('.recent-sessions a[href="#/with/mia/market-stall"]').count(), 1);
+      assert.doesNotMatch(await page.locator('.grown').innerText(), /No practice yet/);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      // Explorer's backpack: the finished turn says what happened, not "0 more to find".
+      const { context, page, errors } = await game('backpack-hunt', '5-8');
+      for (let i = 0; i < 20 && !(await page.locator('.stage.cheer').count()); i++) {
+        if (await page.locator('.stage .help-glow').count())
+          await page.locator('.stage .help-glow').first().click({ force: true });
+        else await page.click('[data-act="help"]:not([disabled])');
+      }
+      await page.waitForSelector('.stage.cheer');
+      assert.match(await line(page), /^All three are packed: /);
+      assert.doesNotMatch(await line(page), /more to find/);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
     {
       // Coin shop: paying too little is refused; coins go in by drag and back out with a tap.
       const { context, page, errors } = await game('coin-shop', '5-8');
@@ -2692,6 +2777,13 @@ function state(child = {}, goals = null) {
     await page.click('[data-act="next"]');
     await page.click('[data-act="access"][data-arg="dwell"]');
     await page.click('[data-act="next"]');
+    // Planning starts from what to practise today: one area shows a short list; the full library is one tap away.
+    assert.match(await page.locator('.setup').innerText(), /What would you like to practise today\?/);
+    assert.match(await page.locator('.setup').innerText(), /nothing yet/);
+    await page.click('[data-act="setupArea"][data-arg="talk"]');
+    const short = await page.locator('.area-pick .pick-goal').count();
+    assert(short >= 1 && short <= 4, 'a short list for the chosen area');
+    await page.click('[data-act="setupAll"]');
     await page.click('[data-act="goalOn"][data-arg="spy-clues"]');
     await page.click('[data-act="next"]');
     await page.click('[data-act="finish"]');

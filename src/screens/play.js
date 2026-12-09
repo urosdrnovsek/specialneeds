@@ -62,23 +62,30 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
   const activity = () => session.activities[session.index];
   const goal = () => goalById(activity().goalId);
   const tpl = () => TEMPLATES[goal().template];
-  const entry = () =>
-    getState().goals.find(e => e.id === activity().goalId) || {
+  const entry = () => {
+    const e = getState().goals.find(e => e.id === activity().goalId) || {
       id: activity().goalId,
       targets: null,
       learned: []
     };
+    // A grown-up trying a game can switch its way to play without changing the child's settings.
+    return session.mode ? { ...e, mode: session.mode } : e;
+  };
 
   function newTrial() {
     const a = activity(),
       g = goal();
+    // "Practise this level again" holds the difficulty of the last turn: same structure, a new object.
+    const held = a.hold != null;
+    a.cur = held ? a.hold : a.done;
     task = tpl().make({
       goal: g,
       state: getState(),
       entry: entry(),
-      round: a.done,
-      seed: a.seed,
-      activity: a
+      round: a.cur,
+      seed: held ? a.seed + (a.done + 1) * 101 : a.seed,
+      activity: a,
+      friend: friend?.name || ''
     });
     const level = startingLevel(getState(), g.id, task.target);
     st = { level, used: level, wrong: 0, wrongId: null, wrongSay: '', done: false };
@@ -87,8 +94,12 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
 
   function instruct() {
     if (!task || paused) return;
+    if (st?.done && st.doneSay) return say(st.doneSay);
     speak(tpl().say(task, st), tpl().id === 'find' && !task.letter ? task.target : null);
   }
+  /** What is written above the game: the instruction, or once the turn is finished, one message
+   * that says what happened (the same words are spoken). */
+  const sayLine = () => (st?.done && st.doneSay ? st.doneSay : tpl().say(task, st));
 
   function startActivity() {
     phase = 'task';
@@ -98,6 +109,8 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
   }
 
   function record(ok) {
+    const a = activity();
+    a.help = Math.max(a.help || 0, st.used);
     if (tryGoal) return; // a grown-up trying an activity does not change the child's progress
     const g = goal();
     update(s => {
@@ -114,7 +127,6 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
   // sentence aloud tires children (and grown-ups) quickly.
   const chatty = () => getState().child.talk === 'all';
   const brief = words => chatty() || String(words).trim().split(/\s+/).length <= 4;
-  const CHEERS = ['Yes!', 'Well done!', 'Great!', 'You did it!'];
   function caption(text, force = false) {
     const stage = rootEl?.querySelector('.stage');
     if (!stage || !text) return;
@@ -196,23 +208,19 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       record(true);
       activity().done++;
       sound.right();
-      render();
-      rootEl?.querySelector('.stage')?.classList.add('cheer');
+      // One clear message for a finished turn: written in the bar above the game (which replaces the
+      // instruction, so it never asks for more after success) and spoken in the same words.
       const first = st.sayNow;
       st.sayNow = null;
-      caption(first ? `${first} ${t.praise(task)}` : t.praise(task));
-      if (chatty()) {
-        if (first) await say(first);
-        await speak(t.praise(task), getMedia()[voiceKey('well done')] ? 'well done' : null);
-      } else {
-        if (first && brief(first)) await say(first);
-        await speak(
-          CHEERS[activity().done % CHEERS.length],
-          getMedia()[voiceKey('well done')] ? 'well done' : null
-        );
-        // Give a reader time to see the written praise before the next round.
-        await sleep(reducedMotion() ? 600 : 1400);
-      }
+      st.doneSay = t.doneSay ? t.doneSay(task, st) : first ? `${first} ${t.praise(task)}` : t.praise(task);
+      render();
+      rootEl?.querySelector('.stage')?.classList.add('cheer');
+      await say(st.doneSay);
+      // A grown-up's own recording of "well done" follows, when there is one.
+      if (getMedia()[voiceKey('well done')]) await speak('', 'well done');
+      // Give a reader time to see the message before the next round.
+      if (!voiceOn()) await sleep(Math.min(4000, 800 + st.doneSay.length * 40));
+      else if (!chatty()) await sleep(reducedMotion() ? 600 : 1400);
       await sleep(reducedMotion() ? 300 : 700);
       // Some games finish with something to watch (Teddy eating what was counted): let it finish.
       if (!reducedMotion() && t.linger) await sleep(t.linger(task));
@@ -254,6 +262,21 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
     );
   }
 
+  /** A plain record of each game played this session: turns finished, the most in-game hint used,
+   * and (when stopped early) the round it stopped in. It says nothing about what a grown-up did. */
+  function playedRecord(stopped) {
+    return session.activities.slice(0, session.index + 1).map((a, i) => {
+      const current = stopped && i === session.index && a.done < a.trials && phase === 'task';
+      return {
+        g: a.goalId,
+        d: a.done,
+        of: a.trials,
+        p: Math.max(a.help || 0, current && st ? st.used : 0),
+        ...(current ? { at: a.done + 1 } : {})
+      };
+    });
+  }
+
   function finish() {
     phase = 'end';
     if (!tryGoal)
@@ -263,6 +286,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
           n: session.activities.filter(a => a.done >= a.trials).length,
           of: session.activities.length,
           r: session.reward,
+          a: playedRecord(false),
           ...(friend ? { k: friend.id } : {})
         });
       });
@@ -278,14 +302,17 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
 
   function stopEarly() {
     const a = session.activities.slice(0, session.index + 1);
-    if (!tryGoal && a.some(x => x.done))
+    // Saved when anything was played, even a turn that was not finished.
+    if (!tryGoal && (a.some(x => x.done) || (phase === 'task' && st)))
       update(s => {
         s.sessions.push({
           t: Date.now(),
           n: session.activities.filter(x => x.done >= x.trials).length,
           of: session.activities.length,
           r: null,
-          stopped: true
+          stopped: true,
+          a: playedRecord(true),
+          ...(friend ? { k: friend.id } : {})
         });
       });
     go(tryGoal ? '#/grown/library' : '#/');
@@ -394,7 +421,9 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       </header>
       <h1 class="visually-hidden" tabindex="-1">${g.activity}</h1>
       <p class="say-line" ${voiceOn() ? '' : html`aria-live="polite"`}>
-        <span class="say-tag" aria-hidden="true">💬</span><span class="say-text">${t.say(task, st)}</span>
+        <span class="say-tag" aria-hidden="true"
+          >${st.done && st.doneSay ? raw(t.donePic?.(task, st) || ICONS.done) : '💬'}</span
+        ><span class="say-text">${sayLine()}</span>
       </p>
       <div class="stage ${st.done ? 'cheer' : ''}" data-help="${st.level}">
         ${t.view(task, st, activity(), g)}
@@ -421,8 +450,8 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
             : html`<span aria-hidden="true">🔇</span> Voice off`}
         </button>
         <button class="tool" data-act="pause"><span aria-hidden="true">☁️</span> Break</button>
-        <button class="tool why-btn" data-act="why" aria-label="Why this game? Notes for grown-ups">
-          <span aria-hidden="true">📖</span> Why?
+        <button class="tool why-btn" data-act="why" aria-label="Grown-up notes and controls">
+          <span aria-hidden="true">📖</span> Grown-up
         </button>
         <button class="tool stop" data-act="stop"><span aria-hidden="true">🏠</span> Stop</button>
         ${st.level
@@ -443,8 +472,17 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
         <p class="why-for">For grown-ups</p>
         <h2 id="why-title">Why “${g.activity}”?</h2>
         <section>
+          <h3>How to help</h3>
+          <p>${g.how}</p>
+        </section>
+        ${controls()}
+        <section>
           <h3>What it practises</h3>
           <p>${g.why}</p>
+        </section>
+        <section>
+          <h3>Away from the screen</h3>
+          <p>${g.away}</p>
         </section>
         <section>
           <h3>What the research says</h3>
@@ -458,14 +496,6 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
               </ul>`
             : ''}
         </section>
-        <section>
-          <h3>How to help</h3>
-          <p>${g.how}</p>
-        </section>
-        <section>
-          <h3>Away from the screen</h3>
-          <p>${g.away}</p>
-        </section>
         <p class="why-limits">
           The app only sees taps and drags. It cannot tell whether a child has learned a skill or whether a
           game helps them; that is for you and the child’s teacher or therapist to judge.
@@ -473,6 +503,44 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
         <button class="big-btn go" data-act="resume" autofocus>Back to play</button>
       </div>
     </div>`;
+  }
+
+  // Grown-up controls while the game waits: how to play (for games with two ways) and holding the level.
+  function controls() {
+    const t = tpl(),
+      a = activity(),
+      mode = entry().mode || t.modes?.[0]?.[0];
+    return html`<section class="why-controls">
+      <h3>Grown-up controls</h3>
+      ${t.modes
+        ? html`<fieldset class="why-modes">
+            <legend>How to play</legend>
+            ${t.modes.map(
+              ([id, name, about]) =>
+                html`<label class="why-mode ${mode === id ? 'on' : ''}"
+                  ><input
+                    type="radio"
+                    name="play-mode"
+                    value="${id}"
+                    data-act="mode"
+                    data-arg="${id}"
+                    ${mode === id ? 'checked' : ''}
+                  /><b>${name}</b><small>${about}</small></label
+                >`
+            )}
+          </fieldset>`
+        : ''}
+      <p>
+        <button class="soft-btn" data-act="hold">
+          <span aria-hidden="true">🔁</span> Practise this level again
+        </button>
+        <small class="why-hold-note"
+          >${a.hold != null
+            ? `Holding this level: ${a.trials - a.done} more turn${a.trials - a.done === 1 ? '' : 's'}, each with a new object.`
+            : 'Adds one more turn like this one, with a new object. Later turns stay at this level.'}</small
+        >
+      </p>
+    </section>`;
   }
 
   function breakOverlay() {
@@ -559,7 +627,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
           }
         },
         again() {
-          if (!voiceOn() && task) caption(tpl().say(task, st), true);
+          if (!voiceOn() && task) caption(sayLine(), true);
           instruct();
         },
         // A grown-up can switch the voice off and read the words aloud instead (all text stays).
@@ -591,6 +659,28 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
           whyOpen = false;
           render();
           instruct();
+        },
+        // Switches between a game's two ways to play (saved for this game); the current turn restarts.
+        mode(arg) {
+          const t = tpl();
+          if (!t.modes?.some(([id]) => id === arg)) return;
+          const id = goal().id;
+          if (!tryGoal)
+            update(s => {
+              let e = s.goals.find(x => x.id === id);
+              if (!e) s.goals.push((e = { id, on: false, targets: null, learned: [] }));
+              e.mode = arg;
+            });
+          else session.mode = arg;
+          if (!st.done) newTrial();
+          render();
+        },
+        // Another turn at the level of the turn just played (or being played), with a new object.
+        hold() {
+          const a = activity();
+          a.hold = a.cur ?? a.done;
+          a.trials++;
+          render();
         },
         stop() {
           stopEarly();
