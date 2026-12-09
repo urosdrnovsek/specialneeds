@@ -637,9 +637,12 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       return (!st.done && tpl().focus?.(task, st)) || '.stage [data-act]';
     },
     // At the start of a new turn, keyboard focus moves to that turn's first useful control.
+    // A game can ask for the same after a move whose control stays on screen (a word tile chosen in
+    // place): `task.moveFocus` sends the keyboard on to the next useful control.
     focusPrefer() {
-      if (!refocus || phase !== 'task' || !task) return null;
+      if (phase !== 'task' || !task || !(refocus || task.moveFocus)) return null;
       refocus = false;
+      task.moveFocus = false;
       return tpl().focus?.(task, st) || '.stage [data-act]';
     },
     on: new Proxy(

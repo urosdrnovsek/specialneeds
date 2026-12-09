@@ -282,6 +282,8 @@ export default {
       t.put[k] = value;
       t.given = null;
       t.puzzled = false;
+      // The tile stays where it is, so keyboard focus moves on to the next word or to Ask Teddy.
+      t.moveFocus = true;
       return 'step';
     },
     clear(t, st, k) {
