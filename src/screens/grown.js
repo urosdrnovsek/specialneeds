@@ -27,7 +27,8 @@ import {
   FIRST_SOUNDS,
   SOUND_WORDS
 } from '../data/words.js';
-import { planGoals } from '../engine/session.js';
+import { planGoals, chosenGoals, todaysExtras } from '../engine/session.js';
+import { BAND_GAMES } from '../data/bandgoals.js';
 import { targetStats, daily, suggestions } from '../engine/progress.js';
 import { HELP_STEPS } from '../engine/help.js';
 import { TEMPLATES } from '../templates/index.js';
@@ -344,6 +345,18 @@ function actions(ui) {
       update(s => {
         const e = withEntry(s, id);
         e.on = !e.on;
+        // A grown-up chose it: it leads today's session (see planGoals).
+        if (e.on) e.picked = Date.now();
+      });
+      render();
+    },
+    // Adds a game to today's session only (the plan stays as it is); tap again to take it out.
+    todayAdd(id) {
+      if (!goalById(id)) return;
+      update(s => {
+        const d = new Date().toDateString(),
+          cur = s.child.todayAdd?.d === d ? s.child.todayAdd.ids || [] : [];
+        s.child.todayAdd = { d, ids: cur.includes(id) ? cur.filter(x => x !== id) : [...cur, id] };
       });
       render();
     },
@@ -495,7 +508,18 @@ function shrinkPhoto(file, size = 360) {
 // ---------- pages ----------
 const PAGES = {
   today(state) {
-    const plan = planGoals(state);
+    const plan = planGoals(state),
+      chosen = chosenGoals(state),
+      extras = todaysExtras(state),
+      band = bandOf(state.child);
+    // Games the grown-up can add for today: the same areas as the plan first, then the age group's games.
+    const areas = new Set(plan.map(e => goalById(e.id).area));
+    const offer = [
+      ...GOALS.filter(g => areas.has(g.area) && (!g.band || g.band === band)),
+      ...(BAND_GAMES[band] || []).map(goalById)
+    ]
+      .filter((g, i, all) => g && all.indexOf(g) === i && !plan.some(e => e.id === g.id))
+      .slice(0, 4);
     const last = state.sessions.slice(-1)[0];
     const tips = suggestions(state);
     const calmChoice = state.trials.filter(t => t.g === 'calm-choose').slice(-1)[0];
@@ -514,13 +538,39 @@ const PAGES = {
         </p>
         <ol class="plan-list">
           ${plan.map(e => {
-            const g = goalById(e.id);
+            const g = goalById(e.id),
+              added = extras.includes(e.id);
             return html`<li>
               <span class="plan-icon">${raw(TEMPLATES[g.template].icon)}</span
-              ><span><b>${g.activity}</b><small>${g.title}</small></span>
+              ><span><b>${g.activity}</b><small>${g.title}${added ? ' · added for today' : ''}</small></span>
+              ${added
+                ? html`<button class="soft-btn small-btn" data-act="todayAdd" data-arg="${g.id}">
+                    Take out
+                  </button>`
+                : ''}
             </li>`;
           })}
         </ol>
+        ${chosen.length
+          ? ''
+          : html`<p class="small">
+              No goals chosen yet, so these are games for your child’s age. Choose goals in
+              <a href="#/grown/goals">Goals</a> and they will lead every session.
+            </p>`}
+        ${offer.length
+          ? html`<details class="today-add">
+              <summary>Add a game for today only</summary>
+              <div class="today-add-list">
+                ${offer.map(
+                  g =>
+                    html`<button class="pick-goal" data-act="todayAdd" data-arg="${g.id}">
+                      <span class="pg-icon">${raw(TEMPLATES[g.template].icon)}</span
+                      ><span><b>+ ${g.activity}</b><small>${g.title}</small></span>
+                    </button>`
+                )}
+              </div>
+            </details>`
+          : ''}
         <a class="big-btn go" href="#/play">▶ Start the session</a>
         <p class="small">
           Sit with your child. Say each instruction once, then wait. The Help button gives more help step by

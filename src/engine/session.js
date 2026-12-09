@@ -7,28 +7,57 @@ import { BAND_GAMES } from '../data/bandgoals.js';
 const lastPractised = (state, goalId) =>
   state.trials.reduce((t, x) => (x.g === goalId && x.t > t ? x.t : t), 0);
 
-/** The goals for today: the active goals practised least recently first (a fair rotation). */
+/** Games a grown-up added for today only (from Today), when they were added today. */
+export function todaysExtras(state) {
+  const x = state.child.todayAdd;
+  return x && x.d === new Date().toDateString() && Array.isArray(x.ids)
+    ? x.ids.filter(id => goalById(id))
+    : [];
+}
+
+/** The goals a grown-up chose (switched on). For older children the starter goals, made for little
+ * ones, count only when a grown-up picked them. */
+export function chosenGoals(state) {
+  const band = bandOf(state.child);
+  return state.goals.filter(
+    e => e.on && goalById(e.id) && (band === '3-5' || !STARTER_GOALS.includes(e.id) || e.picked)
+  );
+}
+
+/**
+ * The goals for today. The goals a grown-up chose always come first (least recently practised first,
+ * a fair rotation), so a session never leaves out what the grown-up planned. Only when nothing is
+ * chosen does the app fill the session with the child's age group's games (or the starter games).
+ * Games added for today follow the plan.
+ */
 export function planGoals(state) {
   const band = bandOf(state.child);
-  let active = state.goals.filter(e => e.on && goalById(e.id));
-  if (band !== '3-5') {
-    // Older children play the goals a grown-up chose (beyond the first starter goals, which are made
-    // for little ones) and their own age group's games (unless a grown-up switched one off).
-    const off = new Set(state.goals.filter(e => !e.on).map(e => e.id));
-    const own = BAND_GAMES[band]
-      .filter(id => !off.has(id))
-      .map(id => state.goals.find(e => e.id === id) || { id, on: true, targets: null, learned: [] });
-    const chosen = active.filter(e => !STARTER_GOALS.includes(e.id) && !own.some(o => o.id === e.id));
-    active = [...chosen, ...own];
+  const max = Math.max(1, state.child.activities || 3);
+  const fits = e => targetsFor(goalById(e.id), e, state.child).length > 0;
+  const rotate = list =>
+    list
+      .map(e => ({ e, last: lastPractised(state, e.id) }))
+      .sort((a, b) => a.last - b.last)
+      .map(x => x.e);
+  let list = chosenGoals(state).filter(fits);
+  if (!list.length) {
+    let fill = [];
+    if (band !== '3-5') {
+      const off = new Set(state.goals.filter(e => !e.on).map(e => e.id));
+      fill = BAND_GAMES[band]
+        .filter(id => !off.has(id))
+        .map(id => state.goals.find(e => e.id === id) || { id, on: true, targets: null, learned: [] });
+    }
+    if (!fill.length) fill = STARTER_GOALS.map(id => ({ id, on: true, targets: null, learned: [] }));
+    list = fill.filter(fits);
   }
-  if (!active.length) active = STARTER_GOALS.map(id => ({ id, on: true, targets: null, learned: [] }));
-  // Skip reading goals that have nothing to practise yet (no taught letters).
-  active = active.filter(e => targetsFor(goalById(e.id), e, state.child).length > 0);
-  return active
-    .map(e => ({ e, last: lastPractised(state, e.id) }))
-    .sort((a, b) => a.last - b.last)
-    .slice(0, Math.max(1, state.child.activities || 3))
-    .map(x => x.e);
+  list = rotate(list).slice(0, max);
+  for (const id of todaysExtras(state))
+    if (!list.some(e => e.id === id)) {
+      const e = state.goals.find(x => x.id === id) || { id, on: false, targets: null, learned: [] };
+      if (fits(e)) list.push(e);
+    }
+  return list;
 }
 
 export function buildSession(state, seed = Date.now()) {

@@ -616,3 +616,17 @@ tbody th::first-letter {
   padding: 6px 12px;
   font-size: 0.95rem;
 }
+/* Today: games added for this session only. */
+.plan-list li .small-btn {
+  margin-left: auto;
+}
+.today-add {
+  margin: 8px 0 14px;
+}
+.today-add summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  cursor: pointer;
+}

@@ -32,13 +32,27 @@ export function render(fresh = false) {
     key = !fresh && active && root.contains(active) ? focusKey(active) : null;
   root.innerHTML = String(view.render());
   if (view.title) document.title = view.title + ' · Spot & Match';
-  if (key) root.querySelector(key)?.focus({ preventScroll: true });
-  else if (fresh) {
+  if (key) {
+    // The control that had focus may have gone (a word tile moved into its gap), or a new turn may have
+    // begun: the view names the next useful control, so the keyboard follows the game instead of
+    // falling back to the page.
+    const prefer = view.focusPrefer?.(),
+      next =
+        (prefer && focusable(root, prefer)) || focusable(root, key) || focusable(root, view.focusLost?.());
+    next?.focus({ preventScroll: true });
+  } else if (fresh) {
     window.scrollTo(0, 0);
     root.querySelector('[autofocus], h1')?.focus?.({ preventScroll: true });
   }
   view.mounted?.(root);
   startScan();
+}
+
+/** The first element matching `selector` that can take keyboard focus (not a picture that only
+ * repeats a button's action for pointer users). */
+function focusable(root, selector) {
+  if (!selector) return null;
+  return [...root.querySelectorAll(selector)].find(el => el.tabIndex >= 0 && !el.disabled) || null;
 }
 
 function focusKey(el) {

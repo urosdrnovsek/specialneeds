@@ -57,6 +57,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
     paused = false,
     whyOpen = false,
     alive = true,
+    refocus = false,
     rootEl = null;
 
   const activity = () => session.activities[session.index];
@@ -87,6 +88,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       activity: a,
       friend: friend?.name || ''
     });
+    refocus = true;
     const level = startingLevel(getState(), g.id, task.target);
     st = { level, used: level, wrong: 0, wrongId: null, wrongSay: '', done: false };
     busy = false;
@@ -532,15 +534,19 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
             )}
           </fieldset>`
         : ''}
-      <p>
-        <button class="soft-btn" data-act="hold">
-          <span aria-hidden="true">🔁</span> Practise this level again
+      <p class="why-level">
+        <button class="soft-btn" data-act="hold" aria-pressed="${String(a.hold != null)}">
+          <span aria-hidden="true">${a.hold != null ? '✓' : '⏸'}</span> Keep this difficulty
         </button>
-        <small class="why-hold-note"
-          >${a.hold != null
-            ? `Holding this level: ${a.trials - a.done} more turn${a.trials - a.done === 1 ? '' : 's'}, each with a new object.`
-            : 'Adds one more turn like this one, with a new object. Later turns stay at this level.'}</small
-        >
+        <button class="soft-btn" data-act="addTurn">
+          <span aria-hidden="true">➕</span> Add one more turn
+        </button>
+      </p>
+      <p class="why-hold-note small">
+        ${a.hold != null
+          ? 'Difficulty held: the remaining turns stay like this one, each with a new object.'
+          : 'Keep this difficulty: the remaining turns stay like this one, with new objects (the number of turns does not change).'}
+        Add one more turn: one extra turn in this game (now ${a.trials} in all).
       </p>
     </section>`;
   }
@@ -606,6 +612,18 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
     unmount() {
       alive = false;
       stopVoice();
+    },
+    // Where keyboard focus goes when the focused control disappears: the game's next useful control
+    // (never one that gives the answer away), else the first control in the game.
+    focusLost() {
+      if (phase !== 'task' || !task) return null;
+      return (!st.done && tpl().focus?.(task, st)) || '.stage [data-act]';
+    },
+    // At the start of a new turn, keyboard focus moves to that turn's first useful control.
+    focusPrefer() {
+      if (!refocus || phase !== 'task' || !task) return null;
+      refocus = false;
+      return tpl().focus?.(task, st) || '.stage [data-act]';
     },
     on: new Proxy(
       {
@@ -677,11 +695,16 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
           if (!st.done) newTrial();
           render();
         },
-        // Another turn at the level of the turn just played (or being played), with a new object.
+        // Keeps the remaining turns at the level of this turn (new objects); tap again to let it grow.
+        // It does not change how many turns there are.
         hold() {
           const a = activity();
-          a.hold = a.cur ?? a.done;
-          a.trials++;
+          a.hold = a.hold != null ? null : (a.cur ?? a.done);
+          render();
+        },
+        // One more turn in this game; the difficulty follows its usual course unless it is held.
+        addTurn() {
+          activity().trials++;
           render();
         },
         stop() {

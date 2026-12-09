@@ -580,9 +580,13 @@ function state(child = {}, goals = null) {
         await page.locator('.why-card').innerText(),
         /^[\s\S]*How to help[\s\S]*Offer two real objects/
       );
+      // Holding the difficulty and adding a turn are separate decisions.
       const before = await page.locator('.token').count();
       await page.click('[data-act="hold"]');
-      assert.equal(await page.locator('.token').count(), before + 1, 'one more turn at this level');
+      assert.equal(await page.locator('.token').count(), before, 'holding does not lengthen the game');
+      assert.equal(await page.locator('[data-act="hold"]').getAttribute('aria-pressed'), 'true');
+      await page.click('[data-act="addTurn"]');
+      assert.equal(await page.locator('.token').count(), before + 1, 'one more turn');
       await page.click('.why-mode input[value="choice"]');
       assert.equal((await saved(page)).goals.find(g => g.id === 'market-stall').mode, 'choice');
       await page.click('[data-act="resume"]');
@@ -596,6 +600,54 @@ function state(child = {}, goals = null) {
       assert.match(rec, /with Mia/);
       assert.equal(await page.locator('.recent-sessions a[href="#/with/mia/market-stall"]').count(), 1);
       assert.doesNotMatch(await page.locator('.grown').innerText(), /No practice yet/);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      // Today honours the grown-up's chosen goal: with only Market stall chosen, the session is Market
+      // stall; other games are offered as additions for today only.
+      const seed = state({ band: '5-8', rewards: ['bubbles'] }, []);
+      seed.goals = [{ id: 'market-stall', on: true, picked: 1, targets: null, learned: [] }];
+      seed.child.activities = 3;
+      const { context, page, errors } = await open('#/grown/today', { seed });
+      await page.waitForSelector('.plan-list');
+      assert.deepEqual(await page.locator('.plan-list li b').allInnerTexts(), ['Market stall']);
+      await page.click('.today-add summary');
+      const extra = await page.locator('.today-add [data-act="todayAdd"]').first().getAttribute('data-arg');
+      await page.click(`.today-add [data-act="todayAdd"][data-arg="${extra}"]`);
+      assert.equal(await page.locator('.plan-list li').count(), 2);
+      assert.equal(await page.locator('.plan-list li b').first().innerText(), 'Market stall');
+      assert.match(await page.locator('.plan-list').innerText(), /added for today/);
+      await page.click(`.plan-list [data-act="todayAdd"][data-arg="${extra}"]`);
+      assert.equal(await page.locator('.plan-list li').count(), 1, 'an added game can be taken out');
+      await page.click('a[href="#/play"]');
+      await page.waitForSelector('.stall');
+      // Keyboard only: the focus follows the game from word to word, to Ask Teddy, to the check,
+      // through a change of mind, and on to the next turn.
+      const focused = () =>
+        page.evaluate(() => {
+          const e = document.activeElement;
+          return e === document.body ? 'body' : `${e.dataset.act}:${e.dataset.arg || ''}`;
+        });
+      for (let i = 0; i < 40 && !(await focused()).startsWith('tile:colour'); i++)
+        await page.keyboard.press('Tab');
+      await page.keyboard.press('Enter');
+      assert.match(await focused(), /^tile:size:/, 'after a colour, a size word');
+      await page.keyboard.press('Enter');
+      assert.equal(await focused(), 'ask:', 'a complete request: Ask Teddy');
+      await page.keyboard.press('Enter');
+      assert.equal(await focused(), 'keep:', 'after asking: Yes, that one');
+      await page.keyboard.press('Tab');
+      assert.equal(await focused(), 'change:');
+      await page.keyboard.press('Enter');
+      assert.match(await focused(), /^tile:/, 'changing one’s mind: back to the words');
+      await page.keyboard.press('Enter');
+      assert.equal(await focused(), 'ask:');
+      await page.keyboard.press('Enter');
+      await page.keyboard.press('Enter');
+      await page.waitForSelector('.stage.cheer');
+      await page.waitForSelector('.stage:not(.cheer) .stall', { timeout: 9000 });
+      assert.match(await focused(), /^tile:/, 'the next turn starts on a word');
       assert.deepEqual(errors, []);
       await context.close();
     }

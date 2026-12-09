@@ -154,6 +154,15 @@ export default {
     const g = t.given;
     return `<svg viewBox="0 0 ${g.n * 36 + 8} 40" aria-hidden="true">${row(t.thing, g.size, g.colour, g.n, (g.n * 36 + 8) / 2, 38)}</svg>`;
   },
+  // Keyboard focus after a word moves into its gap, after asking or after changing one's mind: the next
+  // useful control. In Match the order it never points at the right word (that would give the answer).
+  focus(t) {
+    const missing = t.kinds.find(k => t.put[k] === undefined);
+    if (t.mode === 'choice' && t.given) return '[data-act="keep"]';
+    if (t.given || t.justChanged) return '.stall-tile';
+    if (missing) return `[data-act="tile"][data-arg^="${missing}:"]`;
+    return '.stall-ask';
+  },
   model(t) {
     if (t.mode === 'choice') {
       if (t.given) return 'Is it the one you wanted? Tap “Yes, that one” or “Change my words”.';
@@ -259,6 +268,7 @@ export default {
       if (st.done) return;
       const [k, v] = arg.split(':');
       if (t.given) t.changes++;
+      t.justChanged = false;
       t.put[k] = k === 'n' ? +v : v;
       t.given = null;
       t.puzzled = false;
@@ -312,6 +322,7 @@ export default {
       if (st.done || !t.given) return;
       t.given = null;
       t.changes++;
+      t.justChanged = true;
       return 'say';
     }
   },
