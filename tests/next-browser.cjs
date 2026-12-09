@@ -2076,6 +2076,96 @@ function state(child = {}, goals = null) {
     await context.close();
   }
 
+  // Plays Market stall to the end screen (any complete request, then Yes).
+  async function playStall(page) {
+    for (let i = 0; i < 80 && !(await page.locator('.end').count()); i++) {
+      if (await page.locator('[data-act="allDone"]').count()) await page.click('[data-act="allDone"]');
+      else if (await page.locator('.stage.cheer').count()) await page.waitForTimeout(250);
+      else if (await page.locator('[data-act="keep"]').count()) await page.click('[data-act="keep"]');
+      else if (await page.locator('.stall-ask').count()) await page.click('.stall-ask');
+      else {
+        const kinds = await page
+          .locator('.stall-tile')
+          .evaluateAll(t => [...new Set(t.map(x => x.dataset.arg.split(':')[0]))]);
+        for (const k of kinds) await page.locator(`.stall-tile[data-arg^="${k}:"]`).first().click();
+      }
+    }
+  }
+  // 3a4c. Try it at home: after Market stall, one optional card for a grown-up, with Save, Print and
+  // Done for today. Saved cards appear in Grown-ups → Today with the other two cards one tap away.
+  {
+    const seed = state({ band: '5-8', rewards: ['bubbles'] }, []);
+    seed.goals = [{ id: 'market-stall', on: true, picked: 1, targets: null, learned: [] }];
+    const { context, page, errors } = await open('#/game/market-stall', { seed });
+    await page.evaluate(
+      () => (window.print = () => (window.__printed = document.querySelector('.print-me')?.id))
+    );
+    await playStall(page);
+    await page.waitForSelector('.end .home-offer');
+    assert.equal(await page.locator('.home-card').count(), 0, 'the card is offered, not pushed');
+    assert.match(await page.locator('.home-offer-btn').innerText(), /Try it at home[\s\S]*At snack time/);
+    await page.click('[data-act="homeOpen"]');
+    const card = await page.locator('.home-card').innerText();
+    assert.match(card, /Practise making a choice/);
+    assert.match(
+      card,
+      /Ask once, “Which would you like\?” Give them time to respond\. They can look, point, sign, speak, or use their communication device\. Give them the one they choose\. If they change their mind, you can honour that too\./
+    );
+    for (const part of ['You need', 'Words to use', 'Their answer can be', 'If nothing happens yet'])
+      assert.ok(card.includes(part), part);
+    await axeCheck(page, 'home card');
+    await page.click('[data-act="homeSave"]');
+    assert.equal(await page.locator('[data-act="homeSave"]').getAttribute('aria-pressed'), 'true');
+    assert.match(await page.locator('.home-status').innerText(), /Grown-ups → Today/);
+    await page.click('[data-act="homePrint"]');
+    assert.equal(
+      await page.evaluate(() => window.__printed),
+      'home-card-market-stall',
+      'Print prints this card'
+    );
+    assert.equal(
+      await page.evaluate(() => document.documentElement.classList.contains('printing-card')),
+      true
+    );
+    await page.evaluate(() => dispatchEvent(new Event('afterprint')));
+    assert.equal(
+      await page.evaluate(() => document.documentElement.classList.contains('printing-card')),
+      false
+    );
+    await page.click('[data-act="homeDone"]');
+    assert.match(await page.locator('.home-status').innerText(), /done for today/);
+    const home = (await saved(page)).home;
+    assert.deepEqual(home.saved, ['market-stall']);
+    assert.equal(home.done['market-stall'], await page.evaluate(() => new Date().toDateString()));
+    await page.goto('https://spot-match.test/#/grown/today');
+    await page.waitForSelector('.home-section');
+    assert.equal(await page.locator('.home-section > .home-card').count(), 1, 'the saved card, in full');
+    await page.click('.home-more summary');
+    const more = await page.locator('.home-more').innerText();
+    assert.match(more, /Getting ready to go out[\s\S]*Practise packing two things/);
+    assert.match(more, /Playing together[\s\S]*Practise taking turns/);
+    await page.click('.home-section > .home-card [data-act="homeSave"]');
+    assert.equal(
+      await page.locator('.home-section > .home-card').count(),
+      0,
+      'a saved card can be taken off'
+    );
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  {
+    // A card already marked done today is not offered again that day.
+    const seed = state({ band: '5-8', rewards: ['bubbles'] }, []);
+    seed.goals = [{ id: 'market-stall', on: true, picked: 1, targets: null, learned: [] }];
+    seed.home = { saved: [], done: { 'market-stall': new Date().toDateString() } };
+    const { context, page, errors } = await open('#/game/market-stall', { seed });
+    await playStall(page);
+    await page.waitForSelector('.end');
+    assert.equal(await page.locator('.home-offer').count(), 0);
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
   // 3a4b. A picture that fails to load is tried again; if it fails again its word is shown, never a
   // broken-image mark (a question mark on iPad).
   {

@@ -35,7 +35,8 @@ export function defaultState() {
     goals: STARTER_GOALS.map(id => ({ id, on: true, targets: null, learned: [] })),
     trials: [], // { t, g: goal, x: target, ok, p: highest help level, w: wrong tries }
     sessions: [], // { t, n: activities finished, r: reward }
-    real: {} // "goal|target" -> time the adult saw it used in real life
+    real: {}, // "goal|target" -> time the adult saw it used in real life
+    home: { saved: [], done: {} } // Try it at home cards: saved card ids; id -> the day it was marked done
   };
 }
 
@@ -76,7 +77,11 @@ function hydrate(saved) {
     goals: Array.isArray(saved.goals) ? saved.goals.filter(g => g && typeof g.id === 'string') : base.goals,
     trials: Array.isArray(saved.trials) ? saved.trials.slice(-MAX_TRIALS) : [],
     sessions: Array.isArray(saved.sessions) ? saved.sessions.slice(-500) : [],
-    real: saved.real && typeof saved.real === 'object' ? saved.real : {}
+    real: saved.real && typeof saved.real === 'object' ? saved.real : {},
+    home: {
+      saved: Array.isArray(saved.home?.saved) ? saved.home.saved.filter(id => typeof id === 'string') : [],
+      done: saved.home?.done && typeof saved.home.done === 'object' ? saved.home.done : {}
+    }
   };
 }
 

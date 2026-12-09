@@ -18,6 +18,7 @@ import { KIDS, kidSvg, courseFor } from '../art/children.js';
 import { bandOf } from '../core/age.js';
 import { star, ICONS } from '../art/scenes.js';
 import { render, mount } from '../core/app.js';
+import { homeOffer, homeActions, offerFor } from './homecard.js';
 
 const go = hash => (location.hash = hash);
 
@@ -45,6 +46,9 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
   const rewards = (state.child.rewards || []).filter(id => REWARDS[id]);
   // A friend's course starts straight away with the first game (the treat comes at the end); the
   // planned session lets the child choose the treat first, while showing the games that come before it.
+  // Try it at home: the card offered after the game (chosen when the game ends) and whether it is open.
+  let homeId = null,
+    homeOpen = false;
   let phase = tryGoal || friend || game || rewards.length < 2 ? 'task' : 'choose';
   // Treats take turns: the one after the treat of the last session, so play does not always end the same way.
   if (!tryGoal && rewards.length && phase === 'task') {
@@ -283,6 +287,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
 
   function finish() {
     phase = 'end';
+    homeId = offerFor(session.activities.filter(a => a.done > 0).map(a => a.goalId));
     if (!tryGoal)
       update(s => {
         s.sessions.push({
@@ -589,6 +594,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
           : html`<button class="big-btn go" data-act="home">🏠 Home</button
               ><button class="soft-btn" data-act="again-session">Play again</button>`}
       </div>
+      ${homeId ? homeOffer(homeId, homeOpen) : ''}
     </section>`;
   }
 
@@ -730,6 +736,11 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
         },
         allDone() {
           finish();
+        },
+        ...homeActions,
+        homeOpen() {
+          homeOpen = !homeOpen;
+          render();
         },
         home() {
           go('#/');

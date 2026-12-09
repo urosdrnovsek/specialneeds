@@ -630,3 +630,123 @@ tbody th::first-letter {
   font-weight: 700;
   cursor: pointer;
 }
+
+/* Try it at home: a short card for a parent (after a game, and in Grown-ups → Today) */
+.home-offer {
+  width: min(640px, 100%);
+  margin: 18px auto 0;
+  text-align: left;
+}
+.home-offer-btn {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 12px 18px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.home-offer-btn > span:first-child {
+  font-size: 1.6rem;
+}
+.home-offer-btn[aria-expanded='true'] {
+  border-color: var(--accent);
+}
+.home-offer .home-card {
+  margin-top: 10px;
+}
+.home-card {
+  margin: 14px 0;
+  padding: 18px 20px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: #fffdf7;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.home-card-head {
+  margin-bottom: 6px;
+}
+.home-when {
+  margin: 0;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+.home-card h3 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+.home-steps {
+  font-size: 1.1rem;
+}
+.home-facts {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+.home-facts div {
+  display: grid;
+  grid-template-columns: 11em 1fr;
+  gap: 10px;
+}
+.home-facts dt {
+  font-weight: 800;
+}
+.home-facts dd {
+  margin: 0;
+}
+.home-game {
+  color: var(--ink-soft);
+}
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.home-actions [aria-pressed='true'] {
+  border-color: var(--go);
+  color: var(--go-dark);
+}
+.home-status:empty {
+  display: none;
+}
+.home-more summary {
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 700;
+}
+@media (max-width: 560px) {
+  .home-facts div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+/* Print: only the chosen card, in black on white, with its buttons left out. */
+@media print {
+  .printing-card body * {
+    visibility: hidden;
+  }
+  .printing-card .home-card.print-me,
+  .printing-card .home-card.print-me * {
+    visibility: visible;
+  }
+  .printing-card .home-card.print-me {
+    position: absolute;
+    inset: 0 0 auto;
+    margin: 0;
+    border: 1px solid #000;
+    background: #fff;
+    color: #000;
+    font-size: 14pt;
+  }
+  .printing-card .home-actions,
+  .printing-card .home-status {
+    display: none;
+  }
+}

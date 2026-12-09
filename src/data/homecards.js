@@ -1,0 +1,44 @@
+// Try it at home: one short card per game, for a parent to read once and then try with the child away
+// from the screen. Each card says what to have ready, the words to use, how to recognise the child's
+// answer (whatever way they communicate) and what to do if nothing happens yet. A card never claims
+// that the game or the activity improves anything.
+export const HOME_CARDS = {
+  'market-stall': {
+    when: 'At snack time',
+    aim: 'Practise making a choice',
+    need: 'Two snacks your child likes and can have now.',
+    steps:
+      'Put two available snacks where your child can see them. Ask once, “Which would you like?” Give them time to respond. They can look, point, sign, speak, or use their communication device. Give them the one they choose. If they change their mind, you can honour that too.',
+    say: '“Which would you like?” (once, then wait)',
+    answer:
+      'A long look at one snack, a reach or point, a sign, a word or sound, or a button on their device. Any of these is a choice.',
+    stuck:
+      'Hold one snack up in each hand and ask once more. If they are not interested today, that is fine: try again another time.'
+  },
+  'backpack-hunt': {
+    when: 'Getting ready to go out',
+    aim: 'Practise packing two things',
+    need: 'Their bag, and two real things they need for the trip (for example a water bottle and a hat).',
+    steps:
+      'Put the bag down where you both can reach it. Name the two things once: “We need your water bottle and your hat.” Give them time to find each one and put it in the bag. Then look in the bag together and check: “Water bottle, yes. Hat, yes. All packed.”',
+    say: '“We need your … and your …” Then, when checking: “… yes. … yes. All packed.”',
+    answer:
+      'They fetch, point to or name one of the things, or put it in the bag. One thing at a time is fine, in either order.',
+    stuck:
+      'Point to where the thing is, or hold it up, then let them be the one who puts it in the bag. Next time, try just one thing.'
+  },
+  'take-turns': {
+    when: 'Playing together',
+    aim: 'Practise taking turns',
+    need: 'About ten blocks (or cups or boxes to stack), on the floor or a table between you.',
+    steps:
+      'Sit near your child. Put one block down and say “My turn.” Slide the next block towards them and say “Your turn.” Wait. Keep going, one block each, until the tower falls or they have had enough. Knocking it down together can be the fun ending.',
+    say: '“My turn.” … “Your turn.” (then wait)',
+    answer:
+      'They add the block, push it towards the tower, hand it back for you to place, or look at where it should go. Any of these is their turn.',
+    stuck:
+      'Slide the block a little closer, point to the tower and wait again. If they take two turns or want to build alone, that is fine: join in with “My turn” next time. If they lose interest, stop and try another day.'
+  }
+};
+
+export const homeCardFor = goalId => HOME_CARDS[goalId] || null;

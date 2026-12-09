@@ -29,6 +29,8 @@ import {
 } from '../data/words.js';
 import { planGoals, chosenGoals, todaysExtras } from '../engine/session.js';
 import { BAND_GAMES } from '../data/bandgoals.js';
+import { HOME_CARDS } from '../data/homecards.js';
+import { homeCard, homeActions } from './homecard.js';
 import { targetStats, daily, suggestions } from '../engine/progress.js';
 import { HELP_STEPS } from '../engine/help.js';
 import { TEMPLATES } from '../templates/index.js';
@@ -267,6 +269,7 @@ export function grownView(tab = 'today') {
     },
     on: {
       ...actions(ui),
+      ...homeActions,
       field(value, el) {
         const key = el.dataset.key;
         update(s => {
@@ -505,6 +508,29 @@ function shrinkPhoto(file, size = 360) {
   });
 }
 
+// Try it at home: saved cards in full, the others one tap away.
+function homeSection(state) {
+  const saved = (state.home?.saved || []).filter(id => HOME_CARDS[id]);
+  const others = Object.keys(HOME_CARDS).filter(id => !saved.includes(id));
+  return html`<div class="card home-section">
+    <h2>Try it at home</h2>
+    <p class="small">
+      Short cards for trying a game’s idea away from the screen, with real things. Read one, put the device
+      down, and try it when it suits you both.
+    </p>
+    ${saved.length ? saved.map(id => homeCard(id, 'today')) : html`<p>No saved cards yet.</p>`}
+    ${others.length
+      ? html`<details
+          class="home-more"
+          ${others.some(id => state.home?.done?.[id] === new Date().toDateString()) ? 'open' : ''}
+        >
+          <summary>${saved.length ? 'More home cards' : 'See the home cards'} (${others.length})</summary>
+          ${others.map(id => homeCard(id, 'today'))}
+        </details>`
+      : ''}
+  </div>`;
+}
+
 // ---------- pages ----------
 const PAGES = {
   today(state) {
@@ -603,6 +629,7 @@ const PAGES = {
           </ul>
         </div>
       </div>
+      ${homeSection(state)}
       ${tips.length
         ? html`<div class="card">
             <h2>Worth a look</h2>
