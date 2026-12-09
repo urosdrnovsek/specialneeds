@@ -199,7 +199,7 @@ const CourseFlow = (() => {
       });
     }
     const adult = c.activity.purpose
-      ? `<details id="studioPurpose"><summary>Adult model & adaptations</summary><p>${senEscape(c.activity.adultModel || 'Model one small step, then invite a response.')}</p>${(c.activity.adaptations || []).map(x => `<p>${senEscape(x)}</p>`).join('')}<p>${senEscape(c.activity.transfer || c.course.home)}</p></details>`
+      ? `<details id="studioPurpose"><summary>Adult model & adaptations</summary><p>${senEscape(c.activity.adultModel || 'Model one small step, then invite a response.')}</p>${c.course.pilot && typeof StudioContent !== 'undefined' ? StudioContent.teachingNote(c.activity) : ''}${(c.activity.adaptations || []).map(x => `<p>${senEscape(x)}</p>`).join('')}<p><b>Then in everyday life:</b> ${senEscape(c.activity.transfer || c.course.home)}</p></details>`
       : '';
     const why = explanation(c.activity) || c.course.goal,
       contents = `<span>Why we’re playing</span><p>${senEscape(why)}</p><small>Course goal: ${senEscape(c.course.goal)}</small>${adult}`;

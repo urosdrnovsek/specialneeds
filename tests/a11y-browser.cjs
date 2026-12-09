@@ -23,6 +23,7 @@ const pages = [
   ['support area', '#support/dyslexia'],
   ['settings', '#settings'],
   ['setup', '#setup'],
+  ['spellings', '#spellings'],
   ['more', '#more'],
   ['practice', '#practice'],
   ['picture check', '#picture-check'],

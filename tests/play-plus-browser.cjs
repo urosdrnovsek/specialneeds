@@ -92,13 +92,33 @@ const types = {
     await page.locator('.ds-start-cta').waitFor();
     await page.locator('.ds-start-cta').click();
     await page.locator('input[name="age"][value="under5"]').check({ force: true });
-    await page.locator('input[name="areas"][value="language"]').check({ force: true });
-    await page.locator('input[name="areas"][value="motor"]').check({ force: true });
-    await page.locator('input[name="areas"][value="calm"]').click({ force: true });
-    assert.equal(await page.locator('input[name="areas"]:checked').count(), 2, 'at most two areas');
+    await page.locator('input[name="notice"][value="words"]').check({ force: true });
+    await page.locator('input[name="notice"][value="controls"]').check({ force: true });
+    await page.locator('input[name="notice"][value="calm"]').click({ force: true });
+    assert.equal(await page.locator('input[name="notice"]:checked').count(), 2, 'at most two observations');
+    await page.locator('#dsSetupDone').click();
+    assert.match(await page.locator('.ds-setup-error').textContent(), /questions 1 to 3/);
     await page.locator('input[name="answer"][value="switch"]').check({ force: true });
     await page.locator('#dsSetupDone').click();
-    assert.ok((await page.locator('.ds-mini-course').count()) >= 2);
+    // Specific activities, each with the observation it answers and why it matches.
+    const why = page.locator('.ds-why-card');
+    assert.equal(await why.count(), 4);
+    assert.match(await why.first().textContent(), /You said: “Still learning the names of everyday things”/);
+    assert.match(await why.first().textContent(), /Why this matches:/);
+    assert.match(
+      await page.locator('#app').textContent(),
+      /guidance from what you notice, not an assessment/
+    );
+    assert.match(await page.locator('#app').textContent(), /dragging is never required/);
+    assert.equal(
+      await page.evaluate(() => JSON.parse(AppStorage.getItem('spotmatch-profile-v1')).areas.join()),
+      'language,motor'
+    );
+    await why.first().locator('[data-start-course]').click();
+    await page.locator('#prepCard').waitFor();
+    assert.match(await page.locator('#prepTitle').textContent(), /Real object, picture partner/);
+    await page.locator('#prepBack').click();
+    assert.equal(await page.locator('#prepCard').count(), 0);
     assert.equal(await page.evaluate(() => Prefs.get('visitGoal')), 2);
     assert.equal(await page.evaluate(() => Prefs.get('access')), 'scan1');
     await page.evaluate(() => Prefs.set('access', 'touch'));

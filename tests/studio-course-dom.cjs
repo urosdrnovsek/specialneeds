@@ -542,3 +542,49 @@ console.log('Dated visits, Resume/Next/Repeat, started vs finished and session r
   run(`Prefs.set('upNext','auto')`);
 }
 console.log('Up next card, hold, wait and off settings passed');
+
+// Reading sequence: the adult ticks spellings taught at school; short-word pools then use only
+// words made from those spellings, and the adult notes name any untaught spelling.
+{
+  const C = 'short-words-v2';
+  assert.equal(run(`ReadingSequence.pools([])`), null, 'nothing ticked: authored pools are used');
+  assert.throws(() => run(`Prefs.set('taught',['s','<b>'])`), 'only short lowercase spellings are stored');
+  run(`Prefs.set('taught',['s','a','t','p','i','n'])`);
+  assert.equal(
+    run(`ReadingSequence.pool('words')`),
+    null,
+    'fewer than four ready words keeps the authored pool'
+  );
+  run(`Prefs.set('taught',['s','a','t','p','i','n','m','c','u','g'])`);
+  const ready = JSON.parse(run(`JSON.stringify(ReadingSequence.ready(Prefs.get('taught')))`));
+  assert(ready.length >= 4);
+  for (const w of ready)
+    assert.deepEqual(
+      JSON.parse(run(`JSON.stringify(ReadingSequence.missing('${w}',Prefs.get('taught')))`)),
+      []
+    );
+  launch(C, 0);
+  const items = JSON.parse(run('JSON.stringify(StudioContent.active.items)'));
+  assert(
+    items.length && items.every(w => ready.includes(w)),
+    'game words come from taught spellings: ' + items
+  );
+  assert.match(document.querySelector('#studioPurpose').textContent, /ticked as taught/);
+  assert.match(run(`ReadingSequence.summary(['bag','fan','cat'])`), /bag \(b\).*fan \(f\)/);
+  // The page: tick a whole group, see the words, clear.
+  run(`Prefs.set('taught',[]);Studio.go('#spellings')`);
+  flush();
+  assert(document.querySelector('#rsForm'));
+  assert.equal(document.querySelectorAll('.rs-steps li').length, 4, 'show, practise, new example, revisit');
+  click('[data-rs-group="0"]');
+  assert.deepEqual(JSON.parse(run(`JSON.stringify(Prefs.get('taught'))`)), ['s', 'a', 't', 'p', 'i', 'n']);
+  assert.match(
+    document.querySelector('.rs-result').textContent,
+    /Only 3 picture words .*At least 4 are needed/
+  );
+  click('[data-rs-group="1"]');
+  assert.match(document.querySelector('.rs-result').textContent, /\bmat\b/);
+  click('#rsClear');
+  assert.deepEqual(JSON.parse(run(`JSON.stringify(Prefs.get('taught'))`)), []);
+}
+console.log('Reading sequence: taught spellings filter short-word pools and notes');

@@ -65,15 +65,16 @@ const Studio = (() => {
     ]
       .map(([href, key]) => '<a href="' + href + '">' + I18n.t(key) + '</a>')
       .join('');
-    const active = /^#(research|review|device|more|settings|setup|picture-check|vocabulary|pictures)/.test(
-      location.hash
-    )
-      ? '#more'
-      : location.hash.startsWith('#practice')
-        ? '#practice'
-        : /^#(?:course|activity)/.test(location.hash)
-          ? '#courses'
-          : '#support';
+    const active =
+      /^#(research|review|device|more|settings|setup|picture-check|spellings|vocabulary|pictures)/.test(
+        location.hash
+      )
+        ? '#more'
+        : location.hash.startsWith('#practice')
+          ? '#practice'
+          : /^#(?:course|activity)/.test(location.hash)
+            ? '#courses'
+            : '#support';
     n.querySelectorAll('a').forEach(a => {
       const href = a.getAttribute('href');
       if (href === active) a.setAttribute('aria-current', 'page');
@@ -654,7 +655,7 @@ const Studio = (() => {
     else if (hash.startsWith('#research')) research();
     else if (hash.startsWith('#review')) review();
     else if (hash.startsWith('#device')) device();
-    else if (/^#(more|settings|setup|picture-check)(?:[/?]|$)/.test(hash)) {
+    else if (/^#(more|settings|setup|picture-check|spellings)(?:[/?]|$)/.test(hash)) {
       skillContext = null;
       SitePlus.page(hash.slice(1).split(/[/?]/)[0], { bind, go });
       nav();
@@ -674,7 +675,7 @@ const Studio = (() => {
   }
   skillRestoreRoute = () => {
     if (
-      /^#(courses|research|practice|review|device|more|settings|setup|picture-check)([/?]|$)/.test(
+      /^#(courses|research|practice|review|device|more|settings|setup|picture-check|spellings)([/?]|$)/.test(
         location.hash
       ) ||
       location.hash === '#support'

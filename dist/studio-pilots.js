@@ -325,7 +325,7 @@ const studioPilots=[
         "invitation": "Adult blend-and-build: model a word, then build it tile by tile and blend it so Duck can cross",
         "purpose": "Connect decoding with meaning; adult demonstrates first",
         "adultModel": "Model the game\u2019s first word or concept, demonstrate one action, then invite the child to try. Connect decoding with meaning; adult demonstrates first",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Write a new word with the same taught spellings on paper in plain print (for example, map after cap). Say the sounds together, blend, then check the meaning separately by pointing to a real map or picture.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -340,7 +340,7 @@ const studioPilots=[
         "invitation": "Picture-fish pond: read a word and catch its picture-fish",
         "purpose": "Whole-word reading; stable targets and direct tap",
         "adultModel": "Model the game\u2019s first word or concept, demonstrate one action, then invite the child to try. Whole-word reading; stable targets and direct tap",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Put two real objects on the table (a cup and a hat) and a word card for one of them. Read the card together; the child gives you the matching object.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -355,7 +355,7 @@ const studioPilots=[
         "invitation": "Word-and-picture quilt: connect face-up word/picture pairs",
         "purpose": "Print\u2013meaning links; no hidden-card memory demand",
         "adultModel": "Model the game\u2019s first word or concept, demonstrate one action, then invite the child to try. Print\u2013meaning links; no hidden-card memory demand",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Lay three word cards and three real objects face up. Read each card together and put it next to its object; swap in a new object on another day.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -370,7 +370,7 @@ const studioPilots=[
         "invitation": "Word workshop: build a modelled word, then use its label",
         "purpose": "Spellings in order; copying is recorded as supported practice",
         "adultModel": "Model the game\u2019s first word or concept, demonstrate one action, then invite the child to try. Spellings in order; copying is recorded as supported practice",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Build a short label for a real object with letter cards or magnetic letters (pan, mug). Say each sound as a letter goes down, read the label, then stick it on the object.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -385,7 +385,7 @@ const studioPilots=[
         "invitation": "Delivery trolley: read a visible list and pack two picture cards",
         "purpose": "Useful word reading with memory support",
         "adultModel": "Model the game\u2019s first word or concept, demonstrate one action, then invite the child to try. Useful word reading with memory support",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Write a two-item shopping list (cup, hat) on a sticky note. Read it together, collect the two real objects and tick each word as it goes in the bag.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -400,7 +400,7 @@ const studioPilots=[
         "invitation": "Robot\u2019s sticker album: swap misplaced word labels",
         "purpose": "Check complete spellings; editable arrangements",
         "adultModel": "Model the game\u2019s first word or concept, demonstrate one action, then invite the child to try. Check complete spellings; editable arrangements",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Mix up two word labels on real objects (the cup labelled hat). Ask the child to check each label by reading it and swap the ones that do not match.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -415,7 +415,7 @@ const studioPilots=[
         "invitation": "One-letter change lab: change cap to cat and inspect the new meaning",
         "purpose": "Attend to the changed spelling; compare adult-modelled sounds",
         "adultModel": "Model the game\u2019s first word or concept, demonstrate one action, then invite the child to try. Attend to the changed spelling; compare adult-modelled sounds",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Write cap, then change one letter to make cat. Read both together and point to a real cap and a picture or toy cat to check what changed.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -430,7 +430,7 @@ const studioPilots=[
         "invitation": "Little picture bingo: stamp the printed word for each picture",
         "purpose": "Repeated accurate reading; small board, no race",
         "adultModel": "Model the game\u2019s first word or concept, demonstrate one action, then invite the child to try. Repeated accurate reading; small board, no race",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Play a short bingo with three word cards: you hold up a real object and the child finds and covers its printed word. Keep it short and untimed.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -445,7 +445,7 @@ const studioPilots=[
         "invitation": "Domino trail: read each exposed word to connect the next picture tile",
         "purpose": "Linked reading steps; visible completed path",
         "adultModel": "Model the game\u2019s first word or concept, demonstrate one action, then invite the child to try. Linked reading steps; visible completed path",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Line up word cards in a path across the table (cat, then a card with tap, then pan). Read each card before stepping a toy along the path.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -460,7 +460,7 @@ const studioPilots=[
         "invitation": "Tiny crossword: build two intersecting taught words from picture clues",
         "purpose": "Letter order; adult helps with the puzzle structure",
         "adultModel": "Model the game\u2019s first word or concept, demonstrate one action, then invite the child to try. Letter order; adult helps with the puzzle structure",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Use letter tiles to make two short taught words that share a letter (cat and cap). Read both and point to the matching objects or pictures.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -475,7 +475,7 @@ const studioPilots=[
         "invitation": "Picture-lock safe: turn word dials to fit familiar pictures",
         "purpose": "Whole-word comparison; one lock at a time",
         "adultModel": "Model the game\u2019s first word or concept, demonstrate one action, then invite the child to try. Whole-word comparison; one lock at a time",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Hide a small treat under one of two cups, each with a word card on top. Read the card that names the hidden object together, then lift that cup.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -490,7 +490,7 @@ const studioPilots=[
         "invitation": "Same word, new print: use a plain word label with a new picture example",
         "purpose": "Reduce dependence on a single appearance; keep help available",
         "adultModel": "Model the game\u2019s first word or concept, demonstrate one action, then invite the child to try. Reduce dependence on a single appearance; keep help available",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Show a familiar word in a different print: a handwritten card, a large label or a word on packaging. Read it together and check it names the same thing.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -505,7 +505,7 @@ const studioPilots=[
         "invitation": "Useful note: read a short object word and fetch the object",
         "purpose": "Transfer to a practical action",
         "adultModel": "Write a familiar taught word such as cup on a card. Model blending if needed, then fetch the real cup together.",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Write a short word for something nearby (cup, pen) on a note. The child reads it with help and fetches the real object.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -523,7 +523,7 @@ const studioPilots=[
         "invitation": "Word-window mosaic: lift only labels containing the target word",
         "purpose": "Compare similar printed words; visual matching alone is possible",
         "adultModel": "Model the game\u2019s first word or concept, demonstrate one action, then invite the child to try. Compare similar printed words; visual matching alone is possible",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Write three similar words on cards (cat, cap, cut). Ask the child to find the one that matches a real object you name, reading each with help.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -538,7 +538,7 @@ const studioPilots=[
         "invitation": "Real labels: read two familiar words on cards away from the app",
         "purpose": "Check context transfer with adult support",
         "adultModel": "Write two taught short words on separate cards. Read them away from the screen and attach them to the corresponding objects.",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Make two word labels for real things in the room (bag, mug). Read them together and stick each label on its object.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -556,7 +556,7 @@ const studioPilots=[
         "invitation": "Return delivery: a fresh combination of taught words in a different order",
         "purpose": "Observe accuracy and support across days",
         "adultModel": "Model the game\u2019s first word or concept, demonstrate one action, then invite the child to try. Observe accuracy and support across days",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "On another day, read two taught words in a new order on a small list. Fetch the objects in that order and notice which words still need help.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -591,7 +591,7 @@ const studioPilots=[
         "invitation": "Act on one word: use sit, nap or tap to direct a character",
         "purpose": "Connect verbs with actions; adult models the meanings",
         "adultModel": "Model the game\u2019s first word or concept, demonstrate one action, then invite the child to try. Connect verbs with actions; adult models the meanings",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Write sit, tap or nap on a card. Read it together; the child makes a teddy do the action, then swaps roles to give you a card.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -606,7 +606,7 @@ const studioPilots=[
         "invitation": "Read-and-paint: read red hat and paint the named object",
         "purpose": "Attend to both words; named paint pots support colour access",
         "adultModel": "Model the game\u2019s first word or concept, demonstrate one action, then invite the child to try. Attend to both words; named paint pots support colour access",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Write a two-word card such as red hat. Read it together; the child finds or colours the matching object, with both words checked.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -621,7 +621,7 @@ const studioPilots=[
         "invitation": "Make the scene: place a cat on a mat from an adult-supported caption",
         "purpose": "Relational meaning; accurate contact and tap placement",
         "adultModel": "Model the game\u2019s first word or concept, demonstrate one action, then invite the child to try. Relational meaning; accurate contact and tap placement",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Write a short caption (cat on mat) and give the child a toy and a mat or cloth. Read it together and set up the scene; change one word next time.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -636,7 +636,7 @@ const studioPilots=[
         "invitation": "Space-snipping: restore the boundary between two squashed words",
         "purpose": "Word boundaries; optional printed model",
         "adultModel": "Model the game\u2019s first word or concept, demonstrate one action, then invite the child to try. Word boundaries; optional printed model",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Write a short message with no space (redcup) and with a space (red cup). Read both together and show where one word ends and the next begins.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -651,7 +651,7 @@ const studioPilots=[
         "invitation": "Tiny recipe kitchen: follow two visible word steps",
         "purpose": "Sequence and reading; supply untaught spellings",
         "adultModel": "Model the game\u2019s first word or concept, demonstrate one action, then invite the child to try. Sequence and reading; supply untaught spellings",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Write two picture-supported steps for a pretend snack (cup, then jam). Read each step together and do it with toy food or real objects.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -666,7 +666,7 @@ const studioPilots=[
         "invitation": "Post office desk: read an object word and its destination picture cue",
         "purpose": "Combine two pieces of information without extra memory demands",
         "adultModel": "Write two familiar object labels and use two picture destinations. Read an object word and place its card at the pictured destination.",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Write object words on two parcel cards and put two picture places on the table (a bed and a bag). Read each card and post the parcel to its place.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -684,7 +684,7 @@ const studioPilots=[
         "invitation": "Quantity maker: make a small collection from a numeral and noun",
         "purpose": "Whole instruction meaning; counting is a separate demand",
         "adultModel": "Model the game\u2019s first word or concept, demonstrate one action, then invite the child to try. Whole instruction meaning; counting is a separate demand",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Write a numeral and a word card (2 cups). Read it together and make the collection with real cups; check the number separately if counting is new.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -699,7 +699,7 @@ const studioPilots=[
         "invitation": "Lost-property detective: use a short description to select and return an item",
         "purpose": "Read a short description and use both the object word and colour word to return a picture to its labelled locker.",
         "adultModel": "Name the pictured objects and teach the colour words first. Model reading both words on a label. Use item names or adult colour descriptions for colour-vision access; these supports change the task and do not prove independent decoding.",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Put out two similar real items of different colours (a red cup and a blue cup). Read a short label such as red cup together and return the right one.",
         "adaptations": [
           "Model one locker label and return its card before introducing the second.",
           "Show item names for colour-vision or vocabulary access; this permits visual label matching.",
@@ -716,7 +716,7 @@ const studioPilots=[
         "invitation": "Comic director: choose three written action commands to make different panels",
         "purpose": "Word meaning and narrative agency; shared practice, no correctness score",
         "adultModel": "Model the game\u2019s first word or concept, demonstrate one action, then invite the child to try. Word meaning and narrative agency; shared practice, no correctness score",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Write three action cards (sit, jump, nap). Read each one together, act it with a toy, and take a photo or draw it as a small story strip.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -731,7 +731,7 @@ const studioPilots=[
         "invitation": "Scene repair: read a caption and move the one misplaced prop",
         "purpose": "Check the relationship expressed by the message",
         "adultModel": "Model the game\u2019s first word or concept, demonstrate one action, then invite the child to try. Check the relationship expressed by the message",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Set up a toy scene that does not match a caption (cat beside mat when the card says cat on mat). Read it together and fix the scene.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -746,7 +746,7 @@ const studioPilots=[
         "invitation": "Route with a visible plan: read two familiar destination labels and deliver in order",
         "purpose": "Use a visible two-line word plan while loading, navigating and delivering.",
         "adultModel": "Read both lines together and supply untaught spellings. Model loading at the depot, driving on a connected road and unloading at the recipient. An adult may navigate from the child\u2019s pointed choices.",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Write two destination labels (bed, bag) on a small list. Read the list together and deliver two toy parcels in that order around the room.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -763,7 +763,7 @@ const studioPilots=[
         "invitation": "Message builder: choose word cards to create an instruction the scene can perform",
         "purpose": "Word order and meaning; adult reads new combinations",
         "adultModel": "Offer familiar printed noun and action cards. Help the child arrange a short message, read it together, then perform that exact message with a toy.",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Lay out noun and action cards. The child chooses two to make a message (cat sit), reads it with you and makes a toy do it.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -781,7 +781,7 @@ const studioPilots=[
         "invitation": "Partner information gap: one person has a short message, the other moves objects",
         "purpose": "Communication and checking understanding; adult reads as needed",
         "adultModel": "One person holds a simple message card, such as cat on mat; the other has the toy and mat. Communicate the message using speech, pointing or AAC and compare the result.",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "One person holds a message card (cup on mat); the other has the objects. Share the message by reading, pointing or AAC, then check the result together.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -799,7 +799,7 @@ const studioPilots=[
         "invitation": "Make a classroom/home note: choose familiar words and use the note",
         "purpose": "Functional print; avoid private child details",
         "adultModel": "Write a useful note containing a familiar taught word. Let the child choose its purpose and use it to request or fetch the real object.",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Make a real note with one taught word for a request (cup). The child uses the note to ask for or fetch the object at home or in class.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -817,7 +817,7 @@ const studioPilots=[
         "invitation": "Same message, real objects: act on a familiar caption away from the screen",
         "purpose": "Transfer beyond illustrated scenes",
         "adultModel": "Use a familiar caption with real objects. Read it together and act on it; help with untaught words.",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "Use a caption the child knows from the app (cat on mat) with real objects. Read it together and act it out, helping with any untaught word.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",
@@ -835,7 +835,7 @@ const studioPilots=[
         "invitation": "New mini story: use two familiar messages in a new scene",
         "purpose": "Observe understanding across contexts and days",
         "adultModel": "Use two familiar messages with a new toy or scene. Read together and observe which words or relationships need a model.",
-        "transfer": "Try the same idea with a new real object or on another day.",
+        "transfer": "On another day, use two familiar messages with a new toy or place. Read them together and notice which words or positions still need a model.",
         "adaptations": [
           "Keep the model visible.",
           "Accept pointing, AAC or an adult-entered response.",

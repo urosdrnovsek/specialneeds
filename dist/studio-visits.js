@@ -385,6 +385,16 @@ const StudioVisits = (() => {
           ? '<ul>' + a.adaptations.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>'
           : ''
       ) +
+      row(
+        'Spellings',
+        a.engine === 'reading' && typeof ReadingSequence !== 'undefined'
+          ? esc(
+              a.practiceSet && ReadingSequence.pool(a.practiceSet.set)
+                ? 'Words are chosen from the spellings ticked as taught.'
+                : ReadingSequence.summary(a.gameItems || [])
+            ) + ' <a href="#spellings">Reading sequence →</a>'
+          : ''
+      ) +
       row('Then in everyday life', esc(a.transfer || '')) +
       row('Earlier visits', esc(seen)) +
       '</dl><div class="up-next-actions"><button type="button" class="primary" id="prepStart">Start <span aria-hidden="true">→</span></button><button type="button" class="secondary" id="prepBack">Back</button></div></div>';

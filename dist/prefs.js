@@ -18,6 +18,7 @@ const Prefs = (() => {
     language: 'en', // en | sl
     visitGoal: 0, // activities per visit; 0 = no limit (automatic progression continues)
     upNext: 'auto', // between activities: auto (4 s card) | slow (10 s) | wait (grown-up starts) | off
+    taught: [], // letters (graphemes) the child has been taught at school; [] = not chosen
     levels: {}, // courseId -> gentle | standard | stretch
     results: {} // courseId -> recent activity results [{retries}] for level suggestions
   };
@@ -31,6 +32,9 @@ const Prefs = (() => {
     visitGoal: [0, 2, 3, 5],
     upNext: ['auto', 'slow', 'wait', 'off']
   };
+  // Taught spellings: a short list of lower-case letters or letter groups (e.g. "sh").
+  const validTaught = v =>
+    Array.isArray(v) && v.length <= 60 && v.every(x => typeof x === 'string' && /^[a-z]{1,3}$/.test(x));
   let state = { ...defaults };
   const listeners = new Set();
   function load() {
@@ -42,6 +46,7 @@ const Prefs = (() => {
         if (!(k in defaults)) continue;
         if (allowed[k] && !allowed[k].includes(v)) continue;
         if (typeof v !== typeof defaults[k]) continue;
+        if (k === 'taught' && !validTaught(v)) continue;
         state[k] = v;
       }
     } catch {
@@ -83,6 +88,7 @@ const Prefs = (() => {
     set(key, value) {
       if (!(key in defaults)) throw Error('Unknown preference ' + key);
       if (allowed[key] && !allowed[key].includes(value)) throw Error('Invalid value for ' + key);
+      if (key === 'taught' && !validTaught(value)) throw Error('Invalid value for taught');
       state[key] = value;
       save();
       apply();

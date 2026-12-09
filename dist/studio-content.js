@@ -176,12 +176,15 @@ const StudioContent = (() => {
         if (raw && typeof raw === 'object' && !Array.isArray(raw)) visits = raw;
       } catch {}
       const identity = c.id + ':' + a.id + ':' + config.version,
-        count = Number.isSafeInteger(visits[identity]) && visits[identity] >= 0 ? visits[identity] : 0;
+        count = Number.isSafeInteger(visits[identity]) && visits[identity] >= 0 ? visits[identity] : 0,
+        // Words made only from the spellings an adult ticked as taught, when there are enough of them.
+        taught = typeof ReadingSequence !== 'undefined' ? ReadingSequence.pool(config.set) : null;
       active = {
         gameId: id,
         courseId: c.id,
         index: ctx.index,
-        items: select(sets[config.set].items, count, config.offset)
+        taught: !!taught,
+        items: select(taught || sets[config.set].items, count, config.offset)
       };
       visits[identity] = count + 1;
       try {
@@ -231,21 +234,46 @@ const StudioContent = (() => {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
+  // The words this visit actually uses: the current rotation for a pooled activity, else its own words.
+  function visitItems(a) {
+    const c = skillContext && skillCourseGet(skillContext.courseId)?.course;
+    if (active && c?.activities[skillContext.index] === a && active.courseId === c.id) return active.items;
+    return a.gameItems || [];
+  }
   function teachingNote(a) {
+    const items = visitItems(a),
+      spellings = active && a.practiceSet && items.length ? spelling(items) : a.teachingSpellings || [];
     return (
       '<p><b>Before this activity:</b> ' +
       senEscape(a.entryKnowledge || '') +
       '</p>' +
-      (a.teachingSpellings?.length
-        ? '<p><b>Spellings used across this activity:</b> ' +
-          senEscape(a.teachingSpellings.join(', ')) +
+      (spellings.length
+        ? '<p><b>Spellings used' +
+          (a.practiceSet && active ? ' this visit' : ' across this activity') +
+          ':</b> ' +
+          senEscape(spellings.join(', ')) +
           '. Model any that are new.</p>'
         : '') +
+      (a.engine === 'reading' && items.length && typeof ReadingSequence !== 'undefined'
+        ? '<p class="rs-taught-note">' + senEscape(ReadingSequence.summary(items)) + '</p>'
+        : '') +
       (a.practiceSet
-        ? '<p>This visit uses four items from a rotating practice pool. Revisit only after introducing the vocabulary and spellings.</p>'
+        ? '<p>This visit uses four items from a rotating practice pool' +
+          (active?.taught ? ', chosen from words that use only the spellings ticked as taught' : '') +
+          '. Revisit only after introducing the vocabulary and spellings.</p>'
         : '')
     );
   }
   enrich();
-  return { sets, select, spelling, enrich, teachingNote, plan };
+  return {
+    sets,
+    select,
+    spelling,
+    enrich,
+    teachingNote,
+    plan,
+    get active() {
+      return active;
+    }
+  };
 })();

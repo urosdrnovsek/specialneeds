@@ -1,6 +1,6 @@
 'use strict';
 // Site layer, loaded after Studio:
-//  13 "Where do I start?" setup with recommendations       (#setup, home banner)
+//  13 "Find a starting point" from what adults notice        (#setup, home banner)
 //  14 a visual "My practice" map without scores              (#practice decoration)
 //  15 calmer course pages: one "For the adult" section       (course decoration, level picker)
 //  16 settings page: text size, contrast, theme, motion       (#settings, header button)
@@ -292,7 +292,9 @@ const SitePlus = (() => {
     bindLinks();
   }
 
-  // ---------- 13. setup ----------
+  // ---------- 13. setup: find a starting point ----------
+  // Guidance from what the adult notices day to day. It is not an assessment: each choice maps to a
+  // few specific pilot activities with the reason for the match, and every course stays open.
   const AREAS = [
     ['language', 'Understanding words and messages'],
     ['dyslexia', 'Letters, sounds and starting to read'],
@@ -303,23 +305,127 @@ const SitePlus = (() => {
     ['motor', 'Using hands, touch or controls'],
     ['calm', 'Calm, breaks and movement']
   ];
+  const W = 'everyday-words-v2',
+    R = 'short-words-v2',
+    M = 'messages-actions-v2';
+  const NOTICES = [
+    {
+      id: 'print',
+      label: 'Understands spoken words, but print is hard',
+      area: 'dyslexia',
+      picks: [
+        [
+          R,
+          0,
+          'The adult says the sounds first; the child then builds a word whose meaning they already know.'
+        ],
+        [R, 1, 'One whole word at a time, matched to its picture, with targets that stay still.']
+      ]
+    },
+    {
+      id: 'message',
+      label: 'Reads some words, but a written message is hard',
+      area: 'language',
+      picks: [
+        [M, 0, 'One action word that the child then makes happen, so the meaning is visible.'],
+        [M, 2, 'A two-word message changes the scene; the result shows what was understood.']
+      ]
+    },
+    {
+      id: 'instructions',
+      label: 'Finds it hard to follow spoken instructions',
+      area: 'language',
+      picks: [
+        [W, 3, 'One action word at a time, acted out; no spoken answer is needed.'],
+        [W, 9, 'Two items to fetch, with the list kept in view so memory is not the barrier.']
+      ]
+    },
+    {
+      id: 'words',
+      label: 'Still learning the names of everyday things',
+      area: 'language',
+      picks: [
+        [W, 0, 'Starts with a real object beside its picture before anything on screen.'],
+        [W, 4, 'Sorts familiar things into groups; the adult explains the group first.']
+      ]
+    },
+    {
+      id: 'choices',
+      label: 'Finds it hard to make a choice or ask for something',
+      area: 'speech',
+      picks: [
+        [W, 13, 'The child tells the adult what to do, by pointing, AAC or speech.'],
+        [M, 11, 'Builds a short message from word cards; the adult reads each new one aloud.']
+      ]
+    },
+    {
+      id: 'controls',
+      label: 'Understands the task, but touch or the controls are hard',
+      area: 'motor',
+      picks: [
+        [W, 2, 'Large targets, a Show me button and a tap path for every move.'],
+        [W, 8, 'Placing objects by tap-then-tap instead of dragging, with no time limit.']
+      ]
+    },
+    {
+      id: 'attention',
+      label: 'Finds it hard to stay with one task',
+      area: 'attention',
+      picks: [
+        [W, 5, 'A short check where the list stays visible and the end is clear.'],
+        [M, 10, 'A visible two-line plan the child follows while loading and delivering.']
+      ]
+    },
+    {
+      id: 'calm',
+      label: 'Gets worried or upset quickly and needs breaks',
+      area: 'calm',
+      picks: []
+    }
+  ];
+  const noticeOf = id => NOTICES.find(n => n.id === id);
+  // Older saved answers stored support areas only; keep them working.
+  const areasOf = profile =>
+    profile.notice?.length
+      ? [...new Set(profile.notice.map(id => noticeOf(id)?.area).filter(Boolean))]
+      : profile.areas || [];
+  function starts(profile) {
+    const out = [];
+    for (const id of profile.notice || []) {
+      const n = noticeOf(id);
+      for (const [courseId, index, why] of n?.picks || []) {
+        const c = course(courseId),
+          a = c?.activities[index];
+        if (a && !out.some(s => s.c.id === courseId && s.index === index))
+          out.push({ c, a, index, why, said: n.label });
+      }
+    }
+    return out.slice(0, 4);
+  }
   function recommendations(profile) {
-    const ids = [];
-    for (const area of profile.areas || []) {
+    const ids = [],
+      areas = areasOf(profile);
+    // Courses that hold the suggested activities come first.
+    for (const s of starts(profile)) if (!ids.includes(s.c.id)) ids.push(s.c.id);
+    for (const area of areas) {
       const section = parentSupportSections.find(s => s.id === area);
       // A child who is starting to read begins with letters and sounds; older children with blending.
       const first =
         area === 'dyslexia' ? [profile.age === '8plus' ? 'reading-path-blend' : 'reading-path-letters'] : [];
+      let added = 0;
       for (const id of [...first, ...(section?.courses || []), ...(section?.readingCourses || [])]) {
+        if (added >= 2) break;
         const c = course(id);
-        if (c && !c.mergedInto && !ids.includes(id)) ids.push(id);
-        if (ids.length >= 2 * (profile.areas || []).length) break;
+        if (c && !c.mergedInto && !ids.includes(id)) {
+          ids.push(id);
+          added++;
+        }
       }
     }
     return ids.slice(0, 4).map(course).filter(Boolean);
   }
   function applyProfile(profile) {
-    Prefs.set('visitGoal', profile.age === 'under5' ? 2 : 3);
+    Prefs.set('visitGoal', profile.age === 'under5' || profile.notice?.includes('calm') ? 2 : 3);
     if (profile.answer === 'switch') Prefs.set('access', 'scan1');
     else if (Prefs.get('access') === 'scan1' || Prefs.get('access') === 'scan2') Prefs.set('access', 'touch');
     const levels = { ...Prefs.get('levels') };
@@ -328,12 +434,12 @@ const SitePlus = (() => {
     Prefs.set('levels', levels);
   }
   function setupPage() {
-    const p = read(PROFILE) || { age: '', areas: [], answer: '' };
+    const p = read(PROFILE) || {};
     app.innerHTML =
       hero(
-        'WHERE DO I START?',
-        'Three quick questions',
-        'We will suggest a starting point and comfortable settings. Nothing is assessed, and you can change everything later.'
+        'FIND A STARTING POINT',
+        'What do you notice?',
+        'Answer from everyday life. We suggest a few activities and say why each one matches. This is guidance, not an assessment, and every course stays open.'
       ) +
       '<form class="ds-setup" id="dsSetup">' +
       '<section class="ds-panel">' +
@@ -345,17 +451,17 @@ const SitePlus = (() => {
           ['5to7', '5 to 7'],
           ['8plus', '8 or older']
         ],
-        p.age
+        p.age || ''
       ) +
-      '</section><section class="ds-panel"><fieldset class="ds-field"><legend>2. What is hardest right now? Choose one or two.</legend><div class="ds-options">' +
-      AREAS.map(
-        ([id, label]) =>
-          '<label class="ds-option"><input type="checkbox" name="areas" value="' +
-          id +
+      '</section><section class="ds-panel"><fieldset class="ds-field"><legend>2. What do you notice most? Choose one or two.</legend><div class="ds-options">' +
+      NOTICES.map(
+        n =>
+          '<label class="ds-option"><input type="checkbox" name="notice" value="' +
+          n.id +
           '" ' +
-          ((p.areas || []).includes(id) ? 'checked' : '') +
+          ((p.notice || []).includes(n.id) ? 'checked' : '') +
           '><span>' +
-          esc(label) +
+          esc(n.label) +
           '</span></label>'
       ).join('') +
       '</div></fieldset></section><section class="ds-panel">' +
@@ -368,13 +474,25 @@ const SitePlus = (() => {
           ['aac', 'Signing or an AAC device'],
           ['switch', 'A switch or eye-gaze']
         ],
-        p.answer
+        p.answer || ''
+      ) +
+      '</section><section class="ds-panel">' +
+      radios(
+        'lang',
+        '4. Which language is the child taught to read in? (optional)',
+        [
+          ['en', 'English'],
+          ['other', 'Another language'],
+          ['none', 'Not reading yet']
+        ],
+        p.lang || '',
+        'The reading games use English words.'
       ) +
       '</section><p class="ds-setup-error" role="alert"></p><button class="primary" id="dsSetupDone">Show my starting point →</button></form>';
     const form = app.querySelector('#dsSetup');
     form.onchange = e => {
-      if (e.target.name === 'areas') {
-        const checked = [...form.querySelectorAll('[name="areas"]:checked')];
+      if (e.target.name === 'notice') {
+        const checked = [...form.querySelectorAll('[name="notice"]:checked')];
         if (checked.length > 2) e.target.checked = false;
       }
     };
@@ -383,11 +501,13 @@ const SitePlus = (() => {
       const data = new FormData(form);
       const profile = {
         age: data.get('age') || '',
-        areas: data.getAll('areas'),
-        answer: data.get('answer') || ''
+        notice: data.getAll('notice'),
+        answer: data.get('answer') || '',
+        lang: data.get('lang') || ''
       };
-      if (!profile.age || !profile.areas.length || !profile.answer) {
-        form.querySelector('.ds-setup-error').textContent = 'Please answer all three questions.';
+      profile.areas = areasOf(profile);
+      if (!profile.age || !profile.notice.length || !profile.answer) {
+        form.querySelector('.ds-setup-error').textContent = 'Please answer questions 1 to 3.';
         return;
       }
       write(PROFILE, profile);
@@ -395,8 +515,34 @@ const SitePlus = (() => {
       setupResult(profile);
     };
   }
+  function startActivity(s) {
+    return (
+      '<article class="ds-panel ds-why-card"><p class="ds-why-course">' +
+      esc(s.c.title) +
+      ' · activity ' +
+      (s.index + 1) +
+      '</p><h3>' +
+      esc(s.a.title || skillTitle(s.a)) +
+      '</h3><p class="ds-why-said">You said: “' +
+      esc(s.said) +
+      '”</p><p><b>Why this matches:</b> ' +
+      esc(s.why) +
+      '</p><p class="ds-link-row"><button type="button" class="primary" data-start-course="' +
+      s.c.id +
+      '" data-start-index="' +
+      s.index +
+      '">Prepare and start →</button><a class="ds-text-link" href="#course/' +
+      s.c.id +
+      '" data-site-go="#course/' +
+      s.c.id +
+      '">Course page →</a></p></article>'
+    );
+  }
   function setupResult(profile) {
-    const recs = recommendations(profile);
+    const picks = starts(profile),
+      recs = recommendations(profile).filter(c => !picks.some(s => s.c.id === c.id)),
+      notice = profile.notice || [],
+      taught = (Prefs.get('taught') || []).length;
     const notes = [
       'Visits: ' + Prefs.get('visitGoal') + ' activities, then a pause screen (change in Settings).',
       profile.answer === 'switch' ? 'Access: one-switch scanning is on (Space or Enter selects).' : '',
@@ -406,24 +552,68 @@ const SitePlus = (() => {
       profile.answer === 'speech'
         ? 'The app does not listen; say answers together and let the child tap or point.'
         : '',
+      notice.includes('controls')
+        ? 'Every game can be played by tapping; dragging is never required. Settings has larger text and switch or dwell access.'
+        : '',
+      notice.includes('calm')
+        ? 'Visits are short and nothing is timed. Stop whenever the child has had enough; the course remembers where you were.'
+        : '',
       profile.age === 'under5' ? 'Courses start on the Gentler level (fewer pictures to choose from).' : ''
+    ].filter(Boolean);
+    const next = [
+      notice.includes('print') || notice.includes('message')
+        ? [
+            '#spellings',
+            taught
+              ? 'Reading sequence: ' + taught + ' spellings ticked as taught. Check they match school.'
+              : 'Reading sequence: tick the letters and sounds taught at school, so the word games use only those.'
+          ]
+        : null,
+      ['#picture-check', 'Picture check: mark the pictures the child already knows by name.'],
+      profile.lang === 'other'
+        ? [
+            '',
+            'The reading games use English words. Use the picture and communication activities, and the school’s own reading materials.'
+          ]
+        : null
     ].filter(Boolean);
     app.innerHTML =
       hero(
         'YOUR STARTING POINT',
-        'Start with one of these',
-        'Pick one. Try one or two activities, then see how it went.'
+        picks.length ? 'Try one of these first' : 'Start with one of these',
+        'Pick one. Try it, note what helped, and come back to change the answers at any time.'
       ) +
-      '<section class="ds-mini-grid ds-start-grid">' +
-      recs.map(c => startCard(c)).join('') +
-      '</section><section class="ds-panel"><h2>We set up</h2><ul>' +
+      (picks.length
+        ? '<section class="ds-why-grid">' + picks.map(startActivity).join('') + '</section>'
+        : '') +
+      (recs.length
+        ? '<section class="ds-panel"><h2>' +
+          (picks.length ? 'Related courses' : 'Courses to look at') +
+          '</h2><div class="ds-mini-grid ds-start-grid">' +
+          recs.map(c => startCard(c)).join('') +
+          '</div></section>'
+        : '') +
+      '<section class="ds-panel"><h2>Before you start</h2><ul>' +
+      next
+        .map(([href, text]) =>
+          href
+            ? '<li><a href="' + href + '" data-site-go="' + href + '">' + esc(text) + '</a></li>'
+            : '<li>' + esc(text) + '</li>'
+        )
+        .join('') +
+      '</ul></section>' +
+      '<section class="ds-panel"><h2>We set up</h2><ul>' +
       notes.map(n => '<li>' + esc(n) + '</li>').join('') +
       '</ul>' +
       (Prefs.get('sound')
         ? ''
         : '<p><button type="button" class="secondary" id="dsSoundOn"><span aria-hidden="true">🔈</span> Turn on game sounds</button> <small>Short, quiet sounds for taps and wins. Off by default.</small></p>') +
-      '<p class="ds-link-row"><a class="ds-text-link" href="#settings" data-site-go="#settings">Change settings →</a><a class="ds-text-link" href="#setup" data-site-go="#setup" id="dsSetupAgain">Change answers →</a></p></section>';
+      '<p class="ds-guidance">This is guidance from what you notice, not an assessment. It does not diagnose anything or measure progress. Your own observations decide what comes next.</p>' +
+      '<p class="ds-link-row"><a class="ds-text-link" href="#courses" data-site-go="#courses">Browse all courses →</a><a class="ds-text-link" href="#settings" data-site-go="#settings">Change settings →</a><a class="ds-text-link" href="#setup" data-site-go="#setup" id="dsSetupAgain">Change answers →</a></p></section>';
     bindLinks();
+    app
+      .querySelectorAll('[data-start-course]')
+      .forEach(b => (b.onclick = () => StudioVisits.prep(b.dataset.startCourse, +b.dataset.startIndex, b)));
     const soundOn = app.querySelector('#dsSoundOn');
     if (soundOn)
       soundOn.onclick = () => {
@@ -439,11 +629,20 @@ const SitePlus = (() => {
   // ---------- 17. More ----------
   function morePage() {
     const items = [
-      ['#setup', 'Where do I start?', 'Three questions and a suggested starting point.'],
+      [
+        '#setup',
+        'Find a starting point',
+        'Say what you notice; get a few matching activities and why each fits.'
+      ],
       [
         '#settings',
         T('settings'),
         'Text size, contrast, dark theme, sound, switch access, child mode and language.'
+      ],
+      [
+        '#spellings',
+        'Reading sequence',
+        'Tick the letters and sounds taught at school; short-word games then use only those.'
       ],
       ['#research', 'Research and evidence', 'What the activities are based on, and their limits.'],
       ['#vocabulary', 'Word pictures', 'Browse 1,136 everyday pictures by category.'],
@@ -677,7 +876,7 @@ const SitePlus = (() => {
     section.innerHTML = started.length
       ? '<h2>Where you are</h2><p class="ds-help">Filled dots are activities finished on the device; half-filled dots were started. This is a map of practice, not a score.</p>' +
         started.map(practiceMap).join('')
-      : '<div class="ds-panel"><h2>Nothing explored yet</h2><p>Start with a course, or answer three questions for a suggestion.</p><p><a href="#setup" data-site-go="#setup">Where do I start? →</a></p></div>';
+      : '<div class="ds-panel"><h2>Nothing explored yet</h2><p>Start with a course, or find a starting point from what you notice.</p><p><a href="#setup" data-site-go="#setup">Find a starting point →</a></p></div>';
     grid.before(section);
     grid.style.display = 'none';
     if (typeof StudioVisits !== 'undefined') StudioVisits.bindActions(section);
@@ -758,7 +957,7 @@ const SitePlus = (() => {
         '</div>';
     } else
       box.innerHTML =
-        '<a class="ds-start-cta" href="#setup" data-site-go="#setup"><span aria-hidden="true">🧭</span><span><b>Not sure where to start?</b><small>Answer three quick questions and get a suggested starting point.</small></span><span aria-hidden="true">→</span></a>';
+        '<a class="ds-start-cta" href="#setup" data-site-go="#setup"><span aria-hidden="true">🧭</span><span><b>Find a starting point</b><small>Say what you notice day to day; get a few activities and why each one fits.</small></span><span aria-hidden="true">→</span></a>';
     welcome.after(box);
     bindLinks(box);
   }
@@ -809,6 +1008,7 @@ const SitePlus = (() => {
     if (name === 'settings') settingsPage();
     else if (name === 'setup') setupPage();
     else if (name === 'picture-check') pictureCheckPage();
+    else if (name === 'spellings') ReadingSequence.page(app, { hero, bindLinks });
     else morePage();
     window.scrollTo(0, 0);
   }
