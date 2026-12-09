@@ -6,6 +6,7 @@ import { getState, update } from '../core/store.js';
 import { render } from '../core/app.js';
 import { goalById } from '../data/goals.js';
 import { HOME_CARDS } from '../data/homecards.js';
+import { hasRehearsal } from './rehearsal.js';
 
 const today = () => new Date().toDateString();
 const home = () => getState().home || { saved: [], done: {} };
@@ -44,6 +45,11 @@ export function homeCard(id, place) {
     </dl>
     <p class="home-game small">Goes with the game ${goalById(id)?.activity || ''}.</p>
     <div class="home-actions">
+      ${hasRehearsal(id)
+        ? html`<button class="soft-btn" data-act="rehearse" data-arg="${id}">
+            <span aria-hidden="true">▶</span> Show me one turn
+          </button>`
+        : ''}
       <button class="soft-btn" data-act="homeSave" data-arg="${id}" aria-pressed="${saved}">
         <span aria-hidden="true">${saved ? '✓' : '💾'}</span> ${saved ? 'Saved' : 'Save'}
       </button>

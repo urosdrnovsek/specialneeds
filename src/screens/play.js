@@ -19,6 +19,7 @@ import { bandOf } from '../core/age.js';
 import { star, ICONS } from '../art/scenes.js';
 import { render, mount } from '../core/app.js';
 import { homeOffer, homeActions, offerFor } from './homecard.js';
+import { rehearsalOverlay, rehearsalActions, rehearsalButton, rehearsalOpen } from './rehearsal.js';
 
 const go = hash => (location.hash = hash);
 
@@ -467,7 +468,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
           ? html`<span class="help-level" aria-live="polite">Help: ${HELP_STEPS[st.level]}</span>`
           : ''}
       </footer>
-      ${paused ? (whyOpen ? whyOverlay() : breakOverlay()) : ''}
+      ${paused ? (rehearsalOpen() ? rehearsalOverlay() : whyOpen ? whyOverlay() : breakOverlay()) : ''}
     </section>`;
   }
 
@@ -483,6 +484,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
         <section>
           <h3>How to help</h3>
           <p>${g.how}</p>
+          ${rehearsalButton(g.id)}
         </section>
         ${controls()}
         <section>
@@ -594,7 +596,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
           : html`<button class="big-btn go" data-act="home">🏠 Home</button
               ><button class="soft-btn" data-act="again-session">Play again</button>`}
       </div>
-      ${homeId ? homeOffer(homeId, homeOpen) : ''}
+      ${homeId ? homeOffer(homeId, homeOpen) : ''} ${rehearsalOverlay()}
     </section>`;
   }
 
@@ -738,6 +740,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
           finish();
         },
         ...homeActions,
+        ...rehearsalActions,
         homeOpen() {
           homeOpen = !homeOpen;
           render();

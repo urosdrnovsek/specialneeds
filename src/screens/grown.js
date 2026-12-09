@@ -31,6 +31,7 @@ import { planGoals, chosenGoals, todaysExtras } from '../engine/session.js';
 import { BAND_GAMES } from '../data/bandgoals.js';
 import { HOME_CARDS } from '../data/homecards.js';
 import { homeCard, homeActions } from './homecard.js';
+import { rehearsalOverlay, rehearsalActions } from './rehearsal.js';
 import { targetStats, daily, suggestions } from '../engine/progress.js';
 import { HELP_STEPS } from '../engine/help.js';
 import { TEMPLATES } from '../templates/index.js';
@@ -262,6 +263,7 @@ export function grownView(tab = 'today') {
         </nav>
         ${savingNotice()} ${ui.message ? html`<p class="notice ok" role="status">${ui.message}</p>` : ''}
         <div class="grown-body">${PAGES[tab](state, ui)}</div>
+        ${rehearsalOverlay()}
       </section>`;
     },
     mounted() {
@@ -270,6 +272,7 @@ export function grownView(tab = 'today') {
     on: {
       ...actions(ui),
       ...homeActions,
+      ...rehearsalActions,
       field(value, el) {
         const key = el.dataset.key;
         update(s => {

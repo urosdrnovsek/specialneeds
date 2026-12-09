@@ -2166,6 +2166,60 @@ function state(child = {}, goals = null) {
     await context.close();
   }
 
+  // 3a4d. Show me one turn: a short rehearsal for the grown-up, from the Grown-up panel and from the
+  // home card. Steps move only on Next; the wait has its own clock, which stops when the child answers
+  // and can be replayed. Closing returns to where it was opened.
+  {
+    const seed = state({ band: '5-8', rewards: ['bubbles'] }, []);
+    seed.goals = [{ id: 'market-stall', on: true, picked: 1, targets: null, learned: [] }];
+    const { context, page, errors } = await open('#/game/market-stall', { seed });
+    await page.waitForSelector('.stall');
+    await page.click('[data-act="why"]');
+    await page.click('[data-act="rehearse"][data-arg="market-stall"]');
+    await page.waitForSelector('.rh[role="dialog"]');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'rh-title');
+    await axeCheck(page, 'rehearsal');
+    const caption = () => page.locator('.rh-caption').innerText();
+    assert.match(await caption(), /Put two snacks/);
+    await page.click('[data-act="rhNext"]');
+    assert.match(await page.locator('.rh-you').innerText(), /Which would you like\?/);
+    assert.match(await caption(), /Ask once/);
+    await page.click('[data-act="rhNext"]');
+    assert.match(await caption(), /Wait up to ten seconds/);
+    await page.waitForSelector('.rh-status:has-text("Mia pointed after 6 seconds")', { timeout: 9000 });
+    assert.equal(await page.locator('.rh-item.chosen').count(), 1, 'the answer is shown on the banana');
+    assert.equal(await page.locator('.rh-clock b').innerText(), '6', 'the clock stops at the answer');
+    await page.click('[data-act="rhWait"]');
+    assert.equal(await page.locator('.rh-status').innerText(), 'Start counting now.', 'the wait replays');
+    assert.equal(await page.locator('.rh-item.chosen').count(), 0);
+    await page.click('[data-act="rhNext"]');
+    assert.match(await caption(), /A point is an answer/);
+    await page.click('[data-act="rhBack"]');
+    assert.match(await caption(), /Wait up to ten seconds/, 'Back returns to the wait');
+    await page.click('[data-act="rhNext"]');
+    await page.click('[data-act="rhNext"]');
+    assert.match(await caption(), /Give them the one they chose/);
+    assert.equal(await page.locator('.rh-item-1.given').count(), 1, 'the banana goes to the child');
+    await page.click('[data-act="rhNext"]');
+    assert.match(await caption(), /Changing their mind is allowed/);
+    assert.equal(await page.locator('.rh-item-0.given').count(), 1, 'a change of mind is honoured');
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.act), 'rhClose', 'Done has focus');
+    await page.click('[data-act="rhClose"]');
+    assert.equal(await page.locator('.rh').count(), 0);
+    assert.equal(await page.locator('#why-title').count(), 1, 'back in the Grown-up panel');
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.act), 'rehearse');
+    // From the home card in Grown-ups → Today; Escape closes it.
+    await page.goto('https://spot-match.test/#/grown/today');
+    await page.click('.home-more summary');
+    await page.click('#home-card-market-stall [data-act="rehearse"]');
+    await page.waitForSelector('.rh[role="dialog"]');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('.rh').count(), 0);
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.act), 'rehearse');
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
   // 3a4b. A picture that fails to load is tried again; if it fails again its word is shown, never a
   // broken-image mark (a question mark on iPad).
   {
