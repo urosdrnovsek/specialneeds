@@ -53,6 +53,7 @@ export const KIDS = [
         'ask-want',
         'robo-chef',
         'puppet-show',
+        'barrier-build',
         'ask-help',
         'ask-more',
         'know-food',
@@ -266,11 +267,20 @@ const MOODS = {
 // Older children get their own games with their own look: each friend offers three of them, starting
 // with their own (Explorer games for 5–8, Mission lab games for 8–12), plus two games for every age
 // group that grow with the child (round 15): the friend's own new game second and a shared one last.
-// Round 16 adds each friend's own research-based game third, in every age group.
+// Round 16 adds each friend's own research-based game third, in every age group. Mia's course also has
+// Barrier Builders fourth in every age group (telling and listening with real blocks).
 export const BAND_COURSES = {
   '5-8': {
     leo: ['comic-chat', 'kind-cafe', 'teddy-look', 'market-stall', 'worry-jars', 'body-clues'],
-    mia: ['market-stall', 'robo-chef', 'puppet-show', 'comic-chat', 'coin-shop', 'kind-cafe'],
+    mia: [
+      'market-stall',
+      'robo-chef',
+      'puppet-show',
+      'barrier-build',
+      'comic-chat',
+      'coin-shop',
+      'kind-cafe'
+    ],
     sam: ['worry-jars', 'body-clues', 'brave-steps', 'comic-chat', 'build-plan', 'window-mosaic'],
     ava: ['coin-shop', 'fair-share', 'snail-race', 'treasure-map', 'build-plan', 'garden-robot'],
     noah: ['treasure-map', 'monster-maker', 'word-web', 'sound-bridge', 'backpack-hunt', 'robo-chef'],
@@ -280,7 +290,15 @@ export const BAND_COURSES = {
   },
   '8-12': {
     leo: ['group-chat', 'kind-cafe', 'teddy-look', 'lost-desk', 'thought-detective', 'body-clues'],
-    mia: ['lost-desk', 'robo-chef', 'puppet-show', 'group-chat', 'party-budget', 'kind-cafe'],
+    mia: [
+      'lost-desk',
+      'robo-chef',
+      'puppet-show',
+      'barrier-build',
+      'group-chat',
+      'party-budget',
+      'kind-cafe'
+    ],
     sam: ['thought-detective', 'body-clues', 'brave-steps', 'group-chat', 'day-planner', 'window-mosaic'],
     ava: ['party-budget', 'fair-share', 'snail-race', 'day-planner', 'signal-scan', 'garden-robot'],
     noah: ['word-files', 'monster-maker', 'word-web', 'word-lab', 'lost-desk', 'robo-chef'],
