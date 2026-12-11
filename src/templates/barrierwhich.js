@@ -14,8 +14,27 @@ import { rng } from '../core/util.js';
 import { teddy } from '../art/scenes.js';
 
 const O = '#2b2118';
-// The block colours, shared with the rest of Barrier Builders (blue has a stripe and green has dots).
+// The block colours, shared with the rest of Barrier Builders. Each colour also has its own mark, so
+// colours differ by more than hue: red a ring, blue a stripe, yellow a zigzag, green two dots.
 export const PAINT = { red: '#e0483b', blue: '#3f86d6', yellow: '#f4c430', green: '#4f9e3a' };
+/** The second feature of a block of this colour, centred on the block's face (x, w, top y, height h). */
+export const blockMark = (colour, x, w, y, h) => `<g class="bb-mark">${markBody(colour, x, w, y, h)}</g>`;
+function markBody(colour, x, w, y, h) {
+  const cx = x + w / 2,
+    cy = y + h / 2 + 1;
+  if (colour === 'blue')
+    return `<path d="M${x + 7} ${cy}H${x + w - 7}" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>`;
+  if (colour === 'green')
+    return `<circle cx="${cx - 9}" cy="${cy}" r="3.8" fill="#fff" opacity=".85"/><circle cx="${cx + 9}" cy="${cy}" r="3.8" fill="#fff" opacity=".85"/>`;
+  if (colour === 'red')
+    return `<circle cx="${cx}" cy="${cy}" r="6.5" fill="none" stroke="#fff" stroke-width="3" opacity=".85"/>`;
+  // Yellow: a zigzag in a darker yellow.
+  const z = Math.min(16, (w - 16) / 2);
+  return `<path d="M${cx - z} ${cy + 3}L${cx - z / 2} ${cy - 4}L${cx} ${cy + 3}L${cx + z / 2} ${cy - 4}L${cx + z} ${cy + 3}" fill="none" stroke="#a87a00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+/** Light along a block's top face and shade along its bottom, so two blocks that touch read as two. */
+export const blockJoin = (x, w, y, h) =>
+  `<rect x="${x + 3}" y="${y + 2.5}" width="${w - 6}" height="4" rx="2" fill="#fff" opacity=".4"/><rect x="${x + 3}" y="${y + h - 5}" width="${w - 6}" height="3" rx="1.5" fill="#000" opacity=".14"/>`;
 const COLOURS = Object.keys(PAINT);
 const BH = 30, // a block's height in the drawings
   LONG = 92,
@@ -34,13 +53,8 @@ function sblock(colour, long, cx, base) {
         `<rect x="${x + s}" y="${y - 6}" width="12" height="8" rx="2" fill="${c}" stroke="${O}" stroke-width="2"/>`
     )
     .join('');
-  const mark =
-    colour === 'blue'
-      ? `<path d="M${x + 6} ${y + BH / 2}H${x + w - 6}" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".75"/>`
-      : colour === 'green'
-        ? `<circle cx="${cx - 8}" cy="${y + BH / 2}" r="3.5" fill="#fff" opacity=".8"/><circle cx="${cx + 8}" cy="${y + BH / 2}" r="3.5" fill="#fff" opacity=".8"/>`
-        : '';
-  return `${studs}<rect x="${x}" y="${y}" width="${w}" height="${BH}" rx="4" fill="${c}" stroke="${O}" stroke-width="2.5"/>${mark}`;
+  const mark = blockMark(colour, x, w, y, BH);
+  return `${studs}<rect x="${x}" y="${y}" width="${w}" height="${BH}" rx="4" fill="${c}" stroke="${O}" stroke-width="2.5"/>${blockJoin(x, w, y, BH)}${mark}`;
 }
 const MAX = 4;
 /** A tower on a table: each block rests on the one below (bottom first), all centred. */

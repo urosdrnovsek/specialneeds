@@ -21,7 +21,7 @@ import { bandOf } from '../core/age.js';
 import { rng } from '../core/util.js';
 import { actionPic } from '../art/actions.js';
 import { targetsFor } from '../data/goals.js';
-import { PAINT, WHICH, makeWhich } from './barrierwhich.js';
+import { PAINT, WHICH, makeWhich, blockMark, blockJoin } from './barrierwhich.js';
 
 const O = '#2b2118';
 export { PAINT };
@@ -30,20 +30,19 @@ const BW = 60, // a block's width and height in the drawings
   BH = 34,
   GAP = 8, // the space between two columns that stand next to each other
   COLS = 3, // the child's building area has three places on the table
-  TALL = 4; // at most four blocks in one tower
+  TALL = 4, // at most four blocks in one tower
+  COLW = 64, // one place on the table (a block and a little room each side)
+  SIDE = 12, // room beside a model on its table
+  PLANK = 10, // the table top, the same in every picture
+  AREA_H = TALL * BH + 20, // the building area above the table
+  TABLE_W = COLS * COLW + (COLS - 1) * 4 + 16; // three places, the gaps between them, and the ends
 
-/** One block whose bottom face rests at y = base. Studs on top are covered by a block put on it.
- * Blue has a stripe and green has dots, so the colours differ by more than hue. */
+/** One block whose bottom face rests at y = base. Studs on top are covered by a block put on it. Each
+ * colour has its own mark (see blockMark), and light and shade on the faces separate touching blocks. */
 function block(colour, x, base) {
   const y = base - BH,
     c = PAINT[colour];
-  const mark =
-    colour === 'blue'
-      ? `<path d="M${x + 6} ${y + BH / 2}H${x + BW - 6}" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".75"/>`
-      : colour === 'green'
-        ? `<circle cx="${x + BW / 3}" cy="${y + BH / 2}" r="3.5" fill="#fff" opacity=".8"/><circle cx="${x + (2 * BW) / 3}" cy="${y + BH / 2}" r="3.5" fill="#fff" opacity=".8"/>`
-        : '';
-  return `<g class="bb-block"><rect x="${x + 10}" y="${y - 6}" width="12" height="8" rx="2" fill="${c}" stroke="${O}" stroke-width="2"/><rect x="${x + BW - 22}" y="${y - 6}" width="12" height="8" rx="2" fill="${c}" stroke="${O}" stroke-width="2"/><rect x="${x}" y="${y}" width="${BW}" height="${BH}" rx="4" fill="${c}" stroke="${O}" stroke-width="2.5"/>${mark}</g>`;
+  return `<g class="bb-block" data-colour="${colour}"><rect x="${x + 10}" y="${y - 6}" width="12" height="8" rx="2" fill="${c}" stroke="${O}" stroke-width="2"/><rect x="${x + BW - 22}" y="${y - 6}" width="12" height="8" rx="2" fill="${c}" stroke="${O}" stroke-width="2"/><rect x="${x}" y="${y}" width="${BW}" height="${BH}" rx="4" fill="${c}" stroke="${O}" stroke-width="2.5"/>${blockJoin(x, BW, y, BH)}${blockMark(colour, x, BW, y, BH)}</g>`;
 }
 /** A column of blocks standing on the table at y = base, bottom block first (each rests on the one below). */
 const column = (list, x, base) => list.map((c, j) => block(c, x, base - j * BH)).join('');
@@ -53,14 +52,25 @@ const column = (list, x, base) => list.map((c, j) => block(c, x, base - j * BH))
 export const shape = cols => cols.filter(c => c.length);
 export const same = (a, b) => JSON.stringify(shape(a)) === JSON.stringify(shape(b));
 
-/** A picture of a building: the columns next to each other on a table top. */
+/** The table top: the same wood, thickness and shade in the model and in the building area. */
+const plank = (x, y, w) =>
+  `<rect class="bb-plank" x="${x}" y="${y}" width="${w}" height="${PLANK}" rx="3" fill="#c8935a"/><path d="M${x + 2} ${y + PLANK - 1.5}H${x + w - 2}" stroke="#a8743f" stroke-width="3"/>`;
+/** A model's size in drawing units: width, and height from the tallest stud to the bottom of the table. */
+export const modelSize = cols => {
+  const list = shape(cols);
+  return [
+    list.length * BW + (list.length - 1) * GAP + 2 * SIDE,
+    Math.max(2, ...list.map(c => c.length)) * BH + 18 + PLANK
+  ];
+};
+/** A picture of a building: the columns next to each other on a table top, seen from the front. It is
+ * drawn at the screen's one scale (--px per unit), the same as the child's building area. */
 export function modelSvg(cols, cls = 'bb-model') {
   const list = shape(cols),
-    tall = Math.max(2, ...list.map(c => c.length)),
-    width = list.length * BW + (list.length - 1) * GAP + 40,
-    base = tall * BH + 18;
-  const blocks = list.map((c, i) => column(c, 20 + i * (BW + GAP), base)).join('');
-  return `<svg viewBox="0 0 ${width} ${base + 14}" class="${cls}" aria-hidden="true"><rect x="4" y="${base}" width="${width - 8}" height="10" rx="3" fill="#c8935a" stroke="${O}" stroke-width="2.5"/>${blocks}</svg>`;
+    [width, height] = modelSize(cols),
+    base = height - PLANK;
+  const blocks = list.map((c, i) => column(c, SIDE + i * (BW + GAP), base)).join('');
+  return `<svg viewBox="0 0 ${width} ${height}" class="${cls}" style="--w:${width};--h:${height}" aria-hidden="true">${plank(0, base, width)}${blocks}</svg>`;
 }
 
 /** Words for a building, for screen readers and the grown-up's notes: “red on blue, next to yellow”. */
@@ -104,7 +114,7 @@ const svg = (body, view = '0 0 64 64', cls = 'bb-pic') =>
 /** Two hands lowering a block onto a short tower: the hands hold the block's sides (they overlap its
  * edges), and a small gap above the tower shows it is on its way down. */
 export const HANDS = svg(
-  `<rect x="6" y="112" width="148" height="10" rx="3" fill="#c8935a" stroke="${O}" stroke-width="2.5"/>${column(['red', 'blue'], 50, 112)}<path d="M4 76Q18 44 44 26M156 76Q142 44 116 26" stroke="#5b7fbf" stroke-width="14" stroke-linecap="round" fill="none"/>${block('yellow', 50, 32)}<rect x="38" y="10" width="17" height="28" rx="7" fill="#f2c7a5" stroke="${O}" stroke-width="2.5"/><rect x="105" y="10" width="17" height="28" rx="7" fill="#f2c7a5" stroke="${O}" stroke-width="2.5"/><path d="M49 18H55M49 25H55M49 32H55M111 18H105M111 25H105M111 32H105" stroke="${O}" stroke-width="2" stroke-linecap="round"/>`,
+  `${plank(6, 112, 148)}${column(['red', 'blue'], 50, 112)}<path d="M4 76Q18 44 44 26M156 76Q142 44 116 26" stroke="#5b7fbf" stroke-width="14" stroke-linecap="round" fill="none"/>${block('yellow', 50, 32)}<rect x="38" y="10" width="17" height="28" rx="7" fill="#f2c7a5" stroke="${O}" stroke-width="2.5"/><rect x="105" y="10" width="17" height="28" rx="7" fill="#f2c7a5" stroke="${O}" stroke-width="2.5"/><path d="M49 18H55M49 25H55M49 32H55M111 18H105M111 25H105M111 32H105" stroke="${O}" stroke-width="2" stroke-linecap="round"/>`,
   '0 -12 160 136',
   'bb-pic bb-hands'
 );
@@ -114,7 +124,7 @@ const barrierPic = cols => {
     wide = list.length * BW + (list.length - 1) * GAP,
     book = 14 + wide + 22;
   return svg(
-    `<rect x="4" y="112" width="${book + 34}" height="10" rx="3" fill="#c8935a" stroke="${O}" stroke-width="2.5"/><g transform="translate(14 0)">${list
+    `${plank(4, 112, book + 34)}<g transform="translate(14 0)">${list
       .map((c, i) => column(c, i * (BW + GAP), 112))
       .join(
         ''
@@ -123,6 +133,12 @@ const barrierPic = cols => {
     'bb-pic bb-barrier'
   );
 };
+/** The grown-up's side before comparing: a book standing up as the barrier. */
+const BOOK = svg(
+  `<path d="M18 104V22L34 12V96Z" fill="#7a5fb0" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/><path d="M34 12L52 18V102L34 96Z" fill="#efe6cf" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/><path d="M38 30L48 33M38 42L48 45M38 54L48 57" stroke="#c9bd9e" stroke-width="2.5" stroke-linecap="round"/>`,
+  '0 0 70 110',
+  'bb-pic bb-book'
+);
 /** A speech bubble: someone is telling. */
 const TELLING = svg(
   `<path d="M8 12H56Q60 12 60 16V40Q60 44 56 44H26L14 56V44H8Q4 44 4 40V16Q4 12 8 12Z" fill="#fff" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><circle cx="20" cy="28" r="4" fill="${O}"/><circle cx="32" cy="28" r="4" fill="${O}"/><circle cx="44" cy="28" r="4" fill="${O}"/>`
@@ -367,9 +383,14 @@ export default {
       html`<div class="bb-model-box" role="img" aria-label="${label}: ${describe(cols)}">
         ${raw(modelSvg(cols))}
       </div>`;
+    // One scale per screen: the model on its own gets as large as the screen allows (up to 1.5px a unit).
+    const scale = cols => {
+      const [w, h] = modelSize(cols);
+      return `--uw:${w};--uh:${h}`;
+    };
     if (t.phase === 'tell') {
       const cells = [...t.colours, 'on top', 'next to', 'yes', 'change it'];
-      return html`<div class="bb bb-tell">
+      return html`<div class="bb bb-tell" style="${scale(t.first)}">
         ${model(t.first, 'Your blocks')}
         <div class="bb-board" role="group" aria-label="Talking board">
           ${cells.map(
@@ -393,7 +414,7 @@ export default {
       </div>`;
     }
     if (t.phase === 'compare')
-      return html`<div class="bb bb-compare">
+      return html`<div class="bb bb-compare" style="${scale(t.first)}">
         ${model(t.first, 'The picture')}
         <p class="bb-note">Grown-up: put your building next to the picture.</p>
         <div class="bb-pair" role="group" aria-label="Is it the same?">
@@ -402,13 +423,15 @@ export default {
         </div>
       </div>`;
     if (t.phase === 'look')
-      return html`<div class="bb bb-look">
+      return html`<div class="bb bb-look" style="${scale(t.second)}">
         ${model(t.second, 'Grown-up’s blocks')}
         <p class="bb-note">Grown-up: build this with your blocks, behind the barrier.</p>
         <button class="bb-go" data-act="bbHide">${raw(HIDE)} Hide it</button>
       </div>`;
     // Build: the blocks to use, three places on the table, and Compare.
     const left = tray(t);
+    // The grown-up's side is exactly as wide as their building, so it opens without anything moving.
+    const theirs = modelSize(t.second)[0];
     const colLabel = i => {
       const c = t.built[i],
         where = ['Left', 'Middle', 'Right'][i];
@@ -418,7 +441,10 @@ export default {
       if (t.picked) return `${has} Put the ${t.picked} block here.`;
       return c.length ? `${has} Take the ${c[c.length - 1]} block off.` : has;
     };
-    return html`<div class="bb bb-build ${t.checked ? 'checked' : ''}">
+    return html`<div
+      class="bb bb-build ${t.checked ? 'checked' : ''}"
+      style="--uw:${TABLE_W + 24 + theirs + 12};--uh:${AREA_H + PLANK + 12};--tw:${theirs}"
+    >
       <div class="bb-tray" data-drop="tray" role="group" aria-label="Your blocks">
         ${(left.length ? t.colours : []).map(
           c =>
@@ -436,30 +462,35 @@ export default {
         )}
         ${left.length ? '' : html`<span class="bb-tray-empty">All your blocks are on the table</span>`}
       </div>
+      <!-- Both buildings stand on the same table line, at the same scale, side by side. Until the
+        child compares, the grown-up's side is a closed barrier of the same size. -->
       <div class="bb-table-row">
-        <div class="bb-table" role="group" aria-label="Your building">
-          ${t.built.map(
-            (c, i) =>
-              html`<button
-                class="bb-col ${st.wrongId === 'c' + i ? 'nope' : ''}"
-                data-act="bbPut"
-                data-arg="${i}"
-                data-drop="c${i}"
-                ${c.length ? html`data-drag="t${i}"` : ''}
-                aria-label="${colLabel(i)}"
-              >
-                ${raw(
-                  `<svg viewBox="0 0 76 ${TALL * BH + 30}" aria-hidden="true">${column(c, 8, TALL * BH + 18)}</svg>`
-                )}
-              </button>`
-          )}
+        <div class="bb-side">
+          <b>Your building</b>
+          <div class="bb-table" role="group" aria-label="Your building">
+            ${t.built.map(
+              (c, i) =>
+                html`<button
+                  class="bb-col ${st.wrongId === 'c' + i ? 'nope' : ''}"
+                  data-act="bbPut"
+                  data-arg="${i}"
+                  data-drop="c${i}"
+                  ${c.length ? html`data-drag="t${i}"` : ''}
+                  aria-label="${colLabel(i)}"
+                >
+                  ${raw(
+                    `<svg viewBox="0 0 ${COLW} ${AREA_H}" aria-hidden="true">${column(c, (COLW - BW) / 2, AREA_H)}</svg>`
+                  )}
+                </button>`
+            )}
+          </div>
         </div>
-        ${t.checked
-          ? html`<div class="bb-reveal">
-              <b>Grown-up’s blocks</b>
-              ${model(t.second, 'Grown-up’s blocks')}
-            </div>`
-          : ''}
+        <div class="bb-side bb-theirs">
+          <b>Grown-up’s blocks</b>
+          ${t.checked
+            ? html`<div class="bb-reveal">${model(t.second, 'Grown-up’s blocks')}</div>`
+            : html`<div class="bb-hidden" aria-hidden="true">${raw(BOOK)}</div>`}
+        </div>
       </div>
       <button class="bb-go" data-act="bbCheck">${raw(COMPARE)} Compare</button>
     </div>`;

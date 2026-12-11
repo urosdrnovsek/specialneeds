@@ -1662,6 +1662,11 @@
   flex-direction: column;
   align-items: center;
   gap: 10px;
+  /* One drawing scale per screen (--px per drawing unit), so the model and the building area always
+     have the same block size and the same table. --uw and --uh are what the screen must hold, in
+     units; the scale is the largest that fits the width and about a third of the height, up to 1.5px. */
+  container-type: inline-size;
+  --px: min(1.5px, calc(100cqw / var(--uw, 300)), calc(var(--tall, 32vh) / var(--uh, 166)));
 }
 .bb button {
   font: inherit;
@@ -1745,9 +1750,8 @@
 }
 .bb-model {
   display: block;
-  width: auto;
-  height: min(220px, 28vh);
-  max-width: 100%;
+  width: calc(var(--w) * var(--px));
+  height: calc(var(--h) * var(--px));
 }
 .bb-note {
   margin: 0;
@@ -1848,7 +1852,7 @@
   min-height: 76px;
   padding: 6px 12px;
   border-radius: 18px;
-  background: #f4efe4;
+  background: rgba(244, 239, 228, 0.6);
 }
 .bb-tray.drop-over {
   outline: 4px dashed var(--accent);
@@ -1878,30 +1882,43 @@
 }
 .bb-table-row {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
   align-items: flex-end;
-  gap: 16px;
+  gap: calc(24 * var(--px));
 }
+.bb-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.bb-side > b {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+/* The table: a plank exactly like the one under the model (wood colour, 10 units thick). */
 .bb-table {
   display: flex;
   align-items: flex-end;
-  gap: 4px;
-  padding: 0 8px 10px;
-  border-bottom: 12px solid #c8935a;
-  border-radius: 0 0 6px 6px;
+  gap: calc(4 * var(--px));
+  padding: 0 calc(8 * var(--px));
+  border-bottom: calc(10 * var(--px)) solid #c8935a;
+  border-radius: 0 0 4px 4px;
+  box-shadow: inset 0 calc(-3 * var(--px)) 0 #a8743f;
 }
 .bb-col {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  width: 120px;
-  height: min(250px, 32vh);
+  width: calc(64 * var(--px));
+  height: calc(156 * var(--px));
+  /* content-box: the dashed edge sits outside the drawing, so blocks keep exactly the model's scale */
+  box-sizing: content-box;
   padding: 0;
-  border: 3px dashed #c9bfae;
-  border-radius: 14px 14px 0 0;
+  border: 2px dashed rgba(43, 33, 24, 0.16);
+  border-radius: 12px 12px 0 0;
   border-bottom: none;
-  background: #fffdf7;
+  background: transparent;
   touch-action: none;
 }
 .bb-col svg {
@@ -1912,19 +1929,28 @@
 .bb-col.drop-over,
 .bb-build:has(.bb-piece.on) .bb-col {
   border-color: var(--accent);
-  background: #eef4ff;
+  background: rgba(79, 127, 209, 0.08);
+}
+/* The grown-up's side keeps its room while hidden, so nothing moves or changes size on Compare. */
+.bb-theirs > div {
+  width: calc(var(--tw) * var(--px));
+  height: calc(166 * var(--px));
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.bb-hidden {
+  border-bottom: calc(10 * var(--px)) solid #c8935a;
+  border-radius: 0 0 4px 4px;
+  box-shadow: inset 0 calc(-3 * var(--px)) 0 #a8743f;
+}
+.bb-book {
+  height: 70%;
+  width: auto;
+  max-width: 100%;
 }
 .bb-reveal {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 6px 10px;
-  border: 3px solid var(--ink);
-  border-radius: 18px;
-  background: #fff7df;
-}
-.bb-reveal .bb-model {
-  height: min(180px, 24vh);
+  animation: drop-in 0.4s ease-out;
 }
 .bb-done-pic {
   height: 1.8em;
@@ -1956,9 +1982,6 @@
     width: 30px;
     height: 30px;
   }
-  .bb-model {
-    height: min(150px, 20vh);
-  }
   .bb-ready,
   .bb-go,
   .bb-same,
@@ -1967,19 +1990,15 @@
     padding: 6px 16px;
     min-height: 54px;
   }
-  .bb-col {
-    width: 82px;
-    height: min(170px, 22vh);
-  }
   .bb-piece {
     width: 64px;
     height: 54px;
   }
-  .bb-reveal .bb-model {
-    height: min(110px, 15vh);
+  /* The model shares the screen with the talking board, so it is kept a little smaller. */
+  .bb-tell {
+    --tall: 20vh;
   }
 }
-
 /* ---------- Something's Missing ---------- */
 .ms {
   width: 100%;

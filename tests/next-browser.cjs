@@ -3435,6 +3435,27 @@ function state(child = {}, goals = null) {
     await page.click('[data-act="bbCheck"]');
     assert.match(await say(), /Not the same yet\. Talk about what is different, then change it/);
     assert.equal(await page.locator('.bb-reveal .bb-model-box').getAttribute('aria-label'), secret);
+    // Side by side at one scale: a block is the same size in the child's building and the grown-up's,
+    // both stand on the same table line, and each colour carries its own mark as well as its colour.
+    await page.waitForTimeout(500);
+    const sides = await page.evaluate(() => {
+      const box = el => el.getBoundingClientRect();
+      const body = sel => box(document.querySelector(sel + ' .bb-block > rect:nth-of-type(3)'));
+      const mine = body('.bb-table'),
+        theirs = body('.bb-reveal');
+      const plank = box(document.querySelector('.bb-reveal .bb-plank'));
+      const table = box(document.querySelector('.bb-table'));
+      const marks = [...document.querySelectorAll('.bb-build .bb-block')].map(b => [
+        b.dataset.colour,
+        b.querySelectorAll('.bb-mark').length
+      ]);
+      return { mine, theirs, plank, table, marks };
+    });
+    assert(Math.abs(sides.mine.width - sides.theirs.width) < 0.5, 'one block size in both buildings');
+    assert(Math.abs(sides.mine.height - sides.theirs.height) < 0.5);
+    assert(Math.abs(sides.plank.bottom - sides.table.bottom) < 1, 'one table line for both buildings');
+    assert(Math.abs(sides.mine.bottom - sides.table.bottom + sides.plank.height) < 1.5, 'blocks rest on it');
+    for (const [c, n] of sides.marks) assert(n >= 1, 'a second feature on the ' + c + ' block');
     assert.equal(await page.locator('.end, .done-banner').count(), 0, 'a difference does not end the turn');
     // Dragging the top block back to the blocks, and tapping a block then a place.
     await dragTo(page, '.bb-col[data-arg="2"]', '.bb-tray');
