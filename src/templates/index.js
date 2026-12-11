@@ -69,6 +69,7 @@ import lights from './more/lights.js';
 
 // Games for two people and real things: one phone and a handful of blocks.
 import barrier from './barrier.js';
+import missing from './missing.js';
 
 export const TEMPLATES = {
   find,
@@ -133,5 +134,6 @@ export const TEMPLATES = {
   sorter,
   wordweb,
   lights,
-  barrier
+  barrier,
+  missing
 };

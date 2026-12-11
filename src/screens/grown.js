@@ -192,6 +192,8 @@ function optionsFor(goal) {
       return Object.keys(BUILDS);
     case 'barrier':
       return Object.keys(BARRIER_KINDS);
+    case 'missing':
+      return Object.keys(MISSING_SCENES);
     case 'find':
       return goal.variant === 'letter' ? LETTERS : null;
     default:
@@ -204,6 +206,8 @@ const BARRIER_KINDS = {
   row: 'Rows (next to)',
   mixed: 'Both (on top and next to)'
 };
+// Something's Missing: which problem the child solves.
+const MISSING_SCENES = { paint: 'Painting: the brush is missing', water: 'Watering: the can is missing' };
 function targetName(goal, x) {
   if (goal.template === 'sort')
     return x
@@ -228,6 +232,7 @@ function targetName(goal, x) {
   if (goal.template === 'thermo') return WORRIES[x]?.text || x;
   if (goal.template === 'turns') return `Build ${BUILDS[x]?.name || x}`;
   if (goal.template === 'barrier') return BARRIER_KINDS[x] || x;
+  if (goal.template === 'missing') return MISSING_SCENES[x] || x;
   if (goal.variant === 'letter') return `${x} (${LETTER_WORD[x]})`;
   if (goal.template === 'build') return x;
   if (goal.template === 'count') return `${x} ${x === '1' ? 'thing' : 'things'}`;
@@ -1336,7 +1341,11 @@ function progressCard(state, entry) {
                 </td>
                 <td>${s.lastHelp === null ? '—' : HELP_STEPS[s.lastHelp]}</td>
                 <td class="status-${s.status}">
-                  ${goal.template === 'ask' || goal.template === 'calm' ? 'Chosen' : STATUS[s.status]}
+                  ${goal.template === 'ask' || goal.template === 'calm'
+                    ? 'Chosen'
+                    : goal.template === 'missing'
+                      ? 'Solved'
+                      : STATUS[s.status]}
                 </td>
                 <td>
                   <label class="check small"
@@ -1359,7 +1368,23 @@ function progressCard(state, entry) {
           Any request is right in Ask Teddy, so this shows what your child chose to ask for.
         </p>`
       : ''}
+    ${goal.template === 'missing' ? solvedWays(state, entry.id) : ''}
   </div>`;
+}
+
+/** Something's Missing: how the child solved the problem, turn by turn (every way is a good one). */
+const WAYS = { ask: 'Asked for it', other: 'Found another way', help: 'Asked for help' };
+function solvedWays(state, id) {
+  const ways = state.trials.filter(t => t.g === id && WAYS[t.how]).map(t => t.how);
+  if (!ways.length) return '';
+  const count = k => ways.filter(w => w === k).length;
+  return html`<p class="small solved-ways">
+    How your child solved it:
+    ${Object.keys(WAYS)
+      .map(k => `${WAYS[k]}: ${count(k)}`)
+      .join(' · ')}.
+    Last time: ${WAYS[ways[ways.length - 1]].toLowerCase()}. Every way is a good one.
+  </p>`;
 }
 
 // ---------- first-time setup ----------

@@ -33,7 +33,7 @@ export function defaultState() {
     version: 1,
     child: defaultChild(),
     goals: STARTER_GOALS.map(id => ({ id, on: true, targets: null, learned: [] })),
-    trials: [], // { t, g: goal, x: target, ok, p: highest help level, w: wrong tries }
+    trials: [], // { t, g: goal, x: target, ok, p: highest help level, w: wrong tries, how?: the way a problem was solved }
     sessions: [], // { t, n: activities finished, r: reward }
     real: {}, // "goal|target" -> time the adult saw it used in real life
     home: { saved: [], done: {} } // Try it at home cards: saved card ids; id -> the day it was marked done

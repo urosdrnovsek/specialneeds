@@ -39,6 +39,18 @@ export const HOME_CARDS = {
     stuck:
       'Use just two blocks, or let the book be lower so they can peek at the first one. If a building does not match, that is fine: talk about what is different and change it together.'
   },
+  'something-missing': {
+    when: 'At snack time or craft time',
+    aim: 'Practise solving a small problem',
+    need: 'A snack or craft your child wants, with one thing left out (a yoghurt without a spoon, or paper without a pen).',
+    steps:
+      'Put everything out except the one thing. Say “Here you are” and wait, without hinting. If they ask for it, give it straight away. If they find something else that works, let them use it. If they come to you for help, look for it together. Then enjoy the snack or the craft.',
+    say: '“Here you are.” (then wait) Afterwards: “You asked for the spoon!” or “You found another way!”',
+    answer:
+      'Looking at you or at the missing thing, reaching, pointing, a sign, a word, their device, fetching something else, or pulling you along to help. Any of these solves it.',
+    stuck:
+      'Wait a little longer, then hold up the missing thing and say its name once. Keep it light: the point is a small problem with a happy ending, not a test.'
+  },
   'take-turns': {
     when: 'Playing together',
     aim: 'Practise taking turns',

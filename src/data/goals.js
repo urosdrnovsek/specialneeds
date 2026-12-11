@@ -882,6 +882,20 @@ GOALS.push(
       'Barrier games are a long-standing speech and language therapy activity for practising describing and asking for more information (referential communication). We know of no strong trial evidence for barrier games on their own, and a description that works in the game may not carry over to everyday talk. The app only sees taps: whether the child’s message was clear is for the grown-up to judge.',
     targets: ['tower', 'row', 'mixed'],
     trials: 2
+  }),
+  g({
+    id: 'something-missing',
+    area: 'talk',
+    template: 'missing',
+    title: 'Solves a problem: asks for it, finds another way or asks for help',
+    activity: 'Something’s Missing',
+    why: 'Everything is ready to paint, but the brush is missing (or the watering can, when the plants need water). The child decides what to do: ask for it (“Brush, please”), find another way (the sponge on the table, or a cup), or ask for help (Teddy comes and they look for it together). Then they paint the picture or water the plants with what they chose, and the picture shows it: a brush makes strokes and a sponge makes prints. Every answer is a good one. Ages 3–5 have two parts to paint or water, older children three.',
+    how: 'Let the child choose, and wait before helping. Asking, finding another way and asking for help all count. Afterwards, name what they did: “You asked for the brush!” or “You found another way!” You can see which way they chose in Progress.',
+    away: 'Set up a snack or a craft with one thing missing: a yoghurt without a spoon, paper without a pen. Wait. If they ask, get something else or ask for help, that is the problem solved.',
+    evidence:
+      'Setting up a small, friendly problem, such as a missing item, is a common way for speech and language therapists and AAC practitioners to give a child a reason to communicate. It is often called a communication temptation. We know of no trial of this game. The app does not judge which answer is better. It records which way the child chose, not whether they understood or would do the same in real life.',
+    targets: ['paint', 'water'],
+    trials: 2
   })
 );
 

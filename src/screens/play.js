@@ -122,7 +122,11 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
     if (tryGoal) return; // a grown-up trying an activity does not change the child's progress
     const g = goal();
     update(s => {
-      s.trials.push({ t: Date.now(), g: g.id, x: String(task.target ?? ''), ok, p: st.used, w: st.wrong });
+      const trial = { t: Date.now(), g: g.id, x: String(task.target ?? ''), ok, p: st.used, w: st.wrong };
+      // Games where every answer is good can keep which way the child chose (Something's Missing).
+      const how = tpl().how?.(task);
+      if (how) trial.how = how;
+      s.trials.push(trial);
     });
   }
 

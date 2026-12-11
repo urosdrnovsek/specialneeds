@@ -1783,8 +1783,8 @@ function state(child = {}, goals = null) {
     await page.waitForSelector('.games');
     assert.equal(
       await page.locator('.game-card').count(),
-      70,
-      '54 shared games and 8 for each older age group'
+      71,
+      '55 shared games and 8 for each older age group'
     );
     await axeCheck(page, 'games');
     const body = await page.locator('body').innerText();
@@ -3351,6 +3351,137 @@ function state(child = {}, goals = null) {
           [...phases].some(x => x.includes(p)),
           'saw ' + p
         );
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+  }
+
+  // Something's Missing: three good answers (ask for it, find another way, ask for help), each with
+  // its own consequence; the tool is used by tapping or dragging; grown-ups see how it was solved.
+  {
+    const { pathToFileURL } = require('url');
+    const src = f => pathToFileURL(path.join(root, 'src', f)).href;
+    const { default: missing, SCENES } = await import(src('templates/missing.js'));
+    const { goalById } = await import(src('data/goals.js'));
+    const goal = goalById('something-missing');
+    for (const band of ['3-5', '5-8', '8-12'])
+      for (const calm of [false, true]) {
+        const t = missing.make({
+          goal,
+          state: { child: { band, calm, taught: [] }, trials: [] },
+          entry: null,
+          round: 0,
+          seed: 7,
+          activity: { bag: [] }
+        });
+        assert(SCENES[t.scene], 'a known problem');
+        assert.equal(t.parts.length, calm || band === '3-5' ? 2 : 3, `${band} ${calm}: parts`);
+      }
+
+    const seed = state({ band: '5-8', activities: 1 }, []);
+    seed.goals = [{ id: 'something-missing', on: true, targets: ['paint'], learned: [] }];
+    const { context, page, errors } = await open('#/play', { seed, viewport: { width: 1280, height: 800 } });
+    if (await page.locator('[data-act="reward"]').count()) await page.click('[data-act="reward"] >> nth=0');
+    await page.waitForSelector('.ms-choose');
+    const say = () => page.locator('.say-text').innerText();
+    // The problem, and three answers with pictures.
+    assert.match(await say(), /the brush is missing\. What will you do\?/);
+    assert.deepEqual(await page.locator('.ms-choice span:last-child').allInnerTexts(), [
+      'Brush, please',
+      'Use the sponge',
+      'Help, please'
+    ]);
+    for (const b of await page.locator('.stage button').all()) assert(await b.locator('svg').count());
+    assert.match(await page.locator('.ms-room-box .visually-hidden').innerText(), /empty brush jar/);
+    await axeCheck(page, 'missing choose');
+    // Another way: the sponge. Tapping the picture first says to pick the sponge up.
+    await page.click('[data-act="msOther"]');
+    await page.waitForSelector('.ms-use');
+    await axeCheck(page, 'missing use');
+    await page.click('[data-act="msUse"][data-arg="sun"]');
+    assert.match(await caption(page), /Pick up the sponge first/);
+    assert.equal(await page.locator('.ms-part.done').count(), 0);
+    await page.click('[data-act="msTool"]');
+    assert.equal(await page.locator('[data-act="msTool"]').getAttribute('aria-pressed'), 'true');
+    await page.click('[data-act="msUse"][data-arg="sun"]');
+    assert.match(
+      await page.locator('[data-arg="sun"]').getAttribute('aria-label'),
+      /painted with the sponge/
+    );
+    // The sponge makes prints (small squares), not brush strokes.
+    assert((await page.locator('.ms-part.done rect').count()) >= 5, 'sponge prints');
+    await dragTo(page, '.ms-tool', '[data-act="msUse"][data-arg="house"]');
+    assert.equal(await page.locator('.ms-part.done').count(), 2, 'dragged onto the house');
+    await page.click('[data-act="msUse"][data-arg="tree"]');
+    assert.match(await say(), /You found another way\. Look at your sponge prints!/);
+    // The next turn: ask for help. Looking in the wrong place is not a mistake; they look together.
+    await page.waitForSelector('.ms-choose', { timeout: 9000 });
+    await page.click('[data-act="msHelp"]');
+    await page.waitForSelector('.ms-look');
+    assert.match(await say(), /Let’s look together/);
+    await page.click('[data-act="help"]');
+    const where = await page.locator('.stage .help-glow').getAttribute('data-arg');
+    const other = await page.locator(`[data-act="msLook"]:not([data-arg="${where}"])`).first();
+    const otherId = await other.getAttribute('data-arg');
+    await other.click();
+    assert.equal(await page.locator(`[data-act="msLook"][data-arg="${otherId}"]`).isDisabled(), true);
+    assert.match(await page.locator(`[data-act="msLook"][data-arg="${otherId}"]`).innerText(), /Not here/);
+    await page.click(`[data-act="msLook"][data-arg="${where}"]`);
+    await page.waitForSelector('.ms-use');
+    assert.match(await say(), /^Found it!/);
+    assert.match(await page.locator('.ms-note').innerText(), /together with Teddy/);
+    // The brush makes strokes (paths), and the turn ends with the help message.
+    for (const part of ['sun', 'house', 'tree']) {
+      if ((await page.locator('[data-act="msTool"]').getAttribute('aria-pressed')) !== 'true')
+        await page.click('[data-act="msTool"]');
+      await page.click(`[data-act="msUse"][data-arg="${part}"]`);
+    }
+    assert.match(await say(), /You asked for help, we found the brush together/);
+    await page.waitForSelector('.end, [data-act="startNext"], .choose-reward, .reward-screen', {
+      timeout: 9000
+    });
+    // The way each turn was solved is kept, and shown in Progress. Every way is a good one.
+    const ways = (await saved(page)).trials.filter(x => x.g === 'something-missing').map(x => x.how);
+    assert.deepEqual(ways, ['other', 'help']);
+    await page.goto('https://spot-match.test/#/grown/progress');
+    await page.waitForSelector('.solved-ways');
+    assert.match(
+      await page.locator('.solved-ways').innerText(),
+      /Asked for it: 0 · Found another way: 1 · Asked for help: 1\. Last time: asked for help\. Every way is a good one\./
+    );
+    assert.match(await page.locator('.progress-goal').filter({ hasText: 'Something' }).innerText(), /Solved/);
+    assert.deepEqual(errors, []);
+    await context.close();
+
+    // Watering, on a small phone: asking for the watering can, and the whole game finishes by Help alone.
+    {
+      const viewport = { width: 375, height: 740 };
+      const seed = state({ band: '3-5' }, []);
+      seed.goals = [{ id: 'something-missing', on: true, targets: ['water'], learned: [] }];
+      const { context, page, errors } = await open('#/try/something-missing', { seed, viewport });
+      await page.waitForSelector('.ms-choose');
+      assert.match(await page.locator('.say-text').innerText(), /watering can is missing/);
+      await page.click('[data-act="msAsk"]');
+      assert.match(await page.locator('.say-text').innerText(), /Here you are!/);
+      assert.equal(await page.locator('.ms-part').count(), 2, 'two plants for ages 3–5');
+      const row = await page
+        .locator('.ms-part')
+        .evaluateAll(es => es.map(e => Math.round(e.getBoundingClientRect().top)));
+      assert.equal(new Set(row).size, 1, 'the plants stand in one row on the shelf');
+      for (let step = 0; step < 120 && !(await page.locator('.end').count()); step++) {
+        const fit = await page.evaluate(() => [
+          document.querySelector('[data-act="help"]')?.getBoundingClientRect().bottom,
+          document.documentElement.scrollWidth - innerWidth
+        ]);
+        assert(fit[0] <= viewport.height && fit[1] <= 1, 'fits the phone: ' + fit);
+        if (await page.locator('.stage .help-glow').count())
+          await page.locator('.stage .help-glow').first().click({ force: true });
+        else if (await page.locator('[data-act="help"]:not([disabled])').count())
+          await page.click('[data-act="help"]');
+        else await page.waitForTimeout(200);
+        await page.waitForTimeout(40);
+      }
+      assert(await page.locator('.end').count(), 'Something’s Missing finishes');
       assert.deepEqual(errors, []);
       await context.close();
     }
