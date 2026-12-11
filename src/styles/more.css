@@ -1453,22 +1453,31 @@
   .pup-says {
     font-size: 0.85rem;
   }
+  /* Three filled slots stay on one line on a 375px phone, so the toolbar stays on screen, even
+     where the device's font is wider than ours (CI's fallback font wrapped them onto two rows). */
   .pup-sentence {
+    flex-wrap: nowrap;
     gap: 4px;
     padding: 6px 4px;
   }
-  /* Three filled slots stay on one line on a 375px phone, so the toolbar stays on screen. */
   .pup-slot {
-    min-width: 76px;
+    flex: 0 1 auto;
+    min-width: 0;
     min-height: 50px;
     padding: 4px 6px 4px 3px;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+  .pup-slot:not(.has) {
+    min-width: 72px;
   }
   .pup-slot.verb {
     padding: 4px 12px 4px 8px;
   }
   .pup-slot .tok {
-    margin-right: 0.25em;
+    width: 2em;
+    height: 2em;
+    margin-right: 0.2em;
   }
   .pup-card {
     min-height: 46px;
@@ -2290,8 +2299,16 @@ button.ec-seat:focus-visible {
   height: 1.4em;
 }
 @media (max-width: 560px) {
+  /* Seats share the width, so five (four people and an empty chair) still fit in a wide font. */
+  .ec-table {
+    width: 100%;
+    padding: 0;
+  }
   .ec-seat {
-    width: 22vw;
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    max-width: 22vw;
   }
   .ec-seat b {
     font-size: 0.8rem;
@@ -2494,6 +2511,24 @@ button.ec-seat:focus-visible {
   }
   .md-face svg {
     width: 48px;
+  }
+  /* The friend's question: answers as short rows (picture beside the words), so all five fit above
+     the toolbar, even in a wide font. */
+  .md-answers .md-card {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 8px;
+    min-height: 60px;
+    padding: 6px 8px;
+    text-align: left;
+  }
+  .md-answers .md-card .tok {
+    flex: none;
+    font-size: 0.7rem;
+  }
+  .md-answers .md-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-content: center;
   }
 }
 
