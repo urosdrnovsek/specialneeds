@@ -9,8 +9,10 @@
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
-import { teddy } from '../../art/scenes.js';
-import { countTile, sizeTile, colourTile } from '../../art/tokens.js';
+import { teddy, TEDDY_FUR } from '../../art/scenes.js';
+import { countTile, colourTile, svgTile } from '../../art/tokens.js';
+import { KIDS, kidSvg, AGE_LOOK } from '../../art/children.js';
+import { bandOf } from '../../core/age.js';
 
 const O = '#2b2118';
 export const GOODS = {
@@ -28,71 +30,147 @@ const PAINT = {
 };
 const NUM = ['', 'one', 'two', 'three'];
 const KINDS = ['n', 'size', 'colour'];
-/** The picture that goes with a word tile: dots for a number, a big or small ball, a colour blob. */
-const wordPic = (k, v, cls = '') =>
-  k === 'n' ? countTile(+v, cls) : k === 'size' ? sizeTile(v, cls) : colourTile(PAINT[v], cls);
+/** The picture that goes with a word tile: dots for a number, the stall's own thing (big or small, in
+ * grey, on a ground line: the same drawing as on the shelf) for a size, a colour blob for a colour. */
+const wordPic = (t, k, v, cls = '') =>
+  k === 'n'
+    ? countTile(+v, cls)
+    : k === 'size'
+      ? svgTile(
+          `<path d="M3 37.5H37" stroke="#2e3a3f" stroke-width="1.5"/>${good(t.thing, v, '#9aa6b2', 20, 37, v === 'big' ? 1 : 1.05)}`,
+          cls
+        )
+      : colourTile(PAINT[v], cls);
 
 export const icon = `<svg viewBox="0 0 64 64" aria-hidden="true" class="act-icon"><path d="M4 18L12 6H52L60 18Z" fill="#e2675b" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><path d="M4 18Q12 26 20 18Q28 26 36 18Q44 26 52 18Q56 24 60 18" fill="#fff" stroke="${O}" stroke-width="2.5"/><rect x="8" y="40" width="48" height="18" fill="#c8935a" stroke="${O}" stroke-width="3"/><circle cx="22" cy="33" r="7" fill="#e0483b" stroke="${O}" stroke-width="2.5"/><circle cx="40" cy="35" r="5" fill="#79b84a" stroke="${O}" stroke-width="2.5"/></svg>`;
 
-/** One thing resting on a surface at y = base. */
-function good(thing, size, colour, x, base) {
+/** One thing resting on a surface at y = base, drawn at scale k (1 in small pictures, K in the scene).
+ * Every place in the game uses this one drawing: the shelf, Teddy's tray, the friend's bubble, the
+ * size tiles and the end picture. Big and small keep the same proportions in all of them. */
+function good(thing, size, colour, x, base, k = 1) {
+  return `<g class="stall-thing" data-size="${size}" data-colour="${colour}">${drawGood(thing, size, colour, x, base, k)}</g>`;
+}
+function drawGood(thing, size, colour, x, base, k) {
   const big = size === 'big',
-    c = PAINT[colour];
+    c = PAINT[colour] || colour,
+    sw = k > 1.4 ? 3 : 2.5;
   if (thing === 'apple') {
-    const r = big ? 15 : 9;
-    return `<circle cx="${x}" cy="${base - r}" r="${r}" fill="${c}" stroke="${O}" stroke-width="2.5"/><path d="M${x} ${base - 2 * r}V${base - 2 * r - 6}" stroke="#6b4423" stroke-width="3"/><path d="M${x} ${base - 2 * r - 3}Q${x + 7} ${base - 2 * r - 9} ${x + 9} ${base - 2 * r - 3}Z" fill="#5a9a3a"/>`;
+    const r = (big ? 15 : 9) * k,
+      cy = base - 0.92 * r,
+      top = cy - 0.75 * r;
+    const P = (dx, dy) => `${(x + dx * r).toFixed(1)} ${(cy + dy * r).toFixed(1)}`;
+    const body = `M${P(0, -0.75)}C${P(0.5, -1.1)} ${P(1.05, -0.8)} ${P(1, -0.05)}C${P(0.95, 0.7)} ${P(0.45, 1)} ${P(0, 0.88)}C${P(-0.45, 1)} ${P(-0.95, 0.7)} ${P(-1, -0.05)}C${P(-1.05, -0.8)} ${P(-0.5, -1.1)} ${P(0, -0.75)}Z`;
+    return `<path d="M${x} ${top + 2}Q${x + 0.05 * r} ${top - 0.3 * r} ${x + 0.18 * r} ${top - 0.48 * r}" fill="none" stroke="#6b4423" stroke-width="${Math.max(2.5, 0.2 * r)}" stroke-linecap="round"/><path d="${body}" fill="${c}" stroke="${O}" stroke-width="${sw}" stroke-linejoin="round"/><path d="M${x + 0.08 * r} ${top - 0.22 * r}Q${x + 0.5 * r} ${top - 0.7 * r} ${x + 0.75 * r} ${top - 0.3 * r}Q${x + 0.4 * r} ${top - 0.05 * r} ${x + 0.08 * r} ${top - 0.22 * r}Z" fill="#5a9a3a" stroke="${O}" stroke-width="${sw * 0.6}" stroke-linejoin="round"/><ellipse cx="${x - 0.45 * r}" cy="${cy - 0.3 * r}" rx="${0.16 * r}" ry="${0.26 * r}" fill="#fff" opacity=".45"/>`;
   }
   if (thing === 'ball') {
-    const r = big ? 15 : 9;
-    return `<circle cx="${x}" cy="${base - r}" r="${r}" fill="${c}" stroke="${O}" stroke-width="2.5"/><path d="M${x - r} ${base - r}Q${x} ${base - r + r / 2} ${x + r} ${base - r}" fill="none" stroke="#fff" stroke-width="2.5"/>`;
+    const r = (big ? 15 : 9) * k,
+      cy = base - r;
+    return `<circle cx="${x}" cy="${cy}" r="${r}" fill="${c}" stroke="${O}" stroke-width="${sw}"/><path d="M${x - r} ${cy}Q${x} ${cy + r * 0.55} ${x + r} ${cy}" fill="none" stroke="#fff" stroke-width="${Math.max(2.5, 0.16 * r)}"/><path d="M${x - r * 0.25} ${cy - r * 0.97}Q${x + r * 0.2} ${cy - r * 0.3} ${x - r * 0.1} ${cy + r * 0.27}" fill="none" stroke="#fff" stroke-width="${Math.max(2, 0.12 * r)}" opacity=".8"/><ellipse cx="${x - 0.45 * r}" cy="${cy - 0.45 * r}" rx="${0.14 * r}" ry="${0.2 * r}" fill="#fff" opacity=".5"/>`;
   }
-  const w = big ? 28 : 18;
-  return `<rect x="${x - w / 2}" y="${base - w}" width="${w}" height="${w}" fill="${c}" stroke="${O}" stroke-width="2.5"/><path d="M${x} ${base - w}V${base}M${x - w / 2} ${base - w / 2}H${x + w / 2}" stroke="#fff" stroke-width="3"/>`;
+  // A present: box, lid, ribbon and a bow that sits on the lid.
+  const w = (big ? 28 : 18) * k,
+    h = w * 0.82,
+    lid = w * 0.2,
+    lt = base - h - lid;
+  return `<rect x="${x - w / 2}" y="${base - h}" width="${w}" height="${h}" fill="${c}" stroke="${O}" stroke-width="${sw}"/><rect x="${x - w * 0.56}" y="${lt}" width="${w * 1.12}" height="${lid}" fill="${c}" stroke="${O}" stroke-width="${sw}"/><path d="M${x} ${lt}V${base - sw / 2}" stroke="#fff" stroke-width="${Math.max(3, w * 0.14)}"/><path d="M${x} ${lt}C${x - w * 0.12} ${lt - w * 0.26} ${x - w * 0.42} ${lt - w * 0.2} ${x - w * 0.3} ${lt}ZM${x} ${lt}C${x + w * 0.12} ${lt - w * 0.26} ${x + w * 0.42} ${lt - w * 0.2} ${x + w * 0.3} ${lt}Z" fill="#fff" stroke="${O}" stroke-width="${sw * 0.7}" stroke-linejoin="round"/>`;
 }
-const row = (thing, size, colour, n, cx, base) => {
-  const gap = size === 'big' ? 34 : 24;
+/** How wide one thing is at scale k (for spacing things side by side). */
+const wide = (thing, size, k = 1) =>
+  (thing === 'gift' ? 1.12 * (size === 'big' ? 28 : 18) : size === 'big' ? 30 : 18) * k;
+/** n things side by side, centred on cx, resting on y = base. */
+function row(thing, size, colour, n, cx, base, k = 1, gap = 8) {
+  const w = wide(thing, size, k),
+    span = n * w + (n - 1) * gap;
   return Array.from({ length: n }, (_, i) =>
-    good(thing, size, colour, cx + (i - (n - 1) / 2) * gap, base)
+    good(thing, size, colour, cx - span / 2 + w / 2 + i * (w + gap), base, k)
   ).join('');
-};
-
-/** Things on one shared baseline, big ones next to small ones, so size can be judged by comparison.
- * `want` items are drawn in full; `ghost` items are faint outlines for reference. */
-function lineUp(thing, items, base = 58) {
-  let x = 8;
-  const parts = items.map(({ size, colour, ghost }) => {
-    const w = size === 'big' ? 34 : 22;
-    x += w / 2;
-    const svg = good(thing, size, colour, x, base);
-    x += w / 2 + 8;
-    return ghost ? `<g class="stall-ghost" opacity="0.28">${svg}</g>` : svg;
-  });
-  return { svg: parts.join(''), width: x };
 }
 
-/** Teddy's stall. The shelf is the one place that shows what there is: every kind, big beside small,
- * on one baseline, drawn large. Teddy stands behind the counter (only the top half shows); what he
- * brings is put on the counter, also drawn large. */
+// The scene is 400 wide. K is the one scale every thing is drawn at in it (shelf, tray and bubble).
+const K = 1.8,
+  W = 400,
+  H = 310,
+  SHELF = 92, // the shelf top: everything on it stands on this line
+  TOP = 258, // the counter top (level with the bottom of Teddy's shirt)
+  TRAY = 236; // the top of the tray Teddy holds out, above the counter
+const FUR = TEDDY_FUR;
+
+// Teddy stands in the middle at 1.1 times his usual size (140 × 200 → 154 × 220). His arms are drawn
+// the way teddy() draws them (a furry stroke 13 wide, scaled), so they match his other pictures.
+const TS = 1.1,
+  TX = W / 2 - 70 * TS,
+  TY = 86.5;
+const at = (x, y) => [+(TX + x * TS).toFixed(1), +(TY + y * TS).toFixed(1)];
+const ARM = 13 * TS;
+const armTo = ([sx, sy], [mx, my], [px, py]) =>
+  `<path class="stall-arm" d="M${sx} ${sy}Q${mx} ${my} ${px} ${py}" fill="none" stroke="${FUR}" stroke-width="${ARM}" stroke-linecap="round"/>`;
+
+/** Teddy's stall, 400 × 310. One shelf across the top shows everything there is: each colour as a big
+ * and a small one side by side on the same shelf line. Teddy stands in the middle behind his counter.
+ * Before anyone asks, his paws rest on the counter; when he brings something, he holds it out on a
+ * tray in both paws, above the counter, drawn at the same size as on the shelf. */
 function stallArt(t, given) {
   const g = GOODS[t.thing];
-  const order = g.colours.flatMap(colour => ['big', 'small'].map(size => ({ size, colour })));
-  let x = 26;
-  const shelf = order
-    .map(({ size, colour }) => {
-      const w = (size === 'big' ? 32 : 20) * 1.7;
-      const cx = x + w / 2;
-      x += w + 16;
-      return `<g transform="translate(${cx} 118) scale(1.7) translate(${-cx} -118)">${good(t.thing, size, colour, cx, 118)}</g>`;
-    })
-    .join('');
-  const bear = teddy({ mood: t.puzzled ? 'ok' : 'happy' }).replace(
+  // Shelf: [big, small] of the first colour, a wider gap, then [big, small] of the second.
+  const pair = 14,
+    apart = 44;
+  const ws = ['big', 'small'].map(s => wide(t.thing, s, K));
+  const span = 2 * (ws[0] + ws[1] + pair) + apart;
+  let x = W / 2 - span / 2;
+  const shelf = `<g class="stall-shelf">${g.colours
+    .map((colour, ci) =>
+      ['big', 'small']
+        .map((size, si) => {
+          const cx = x + ws[si] / 2;
+          x += ws[si] + (si === 0 ? pair : ci === 0 ? apart : 0);
+          return good(t.thing, size, colour, cx, SHELF, K);
+        })
+        .join('')
+    )
+    .join('')}</g>`;
+  // Teddy: drawn without arms or legs (the counter hides his legs; arms are drawn over the counter).
+  // Before he brings anything his arms hang at his sides as usual, paws above the counter. Holding the
+  // tray, the same arms reach forward and down: shoulder to paw stays about as long as his usual arm.
+  const bear = teddy({ mood: t.puzzled ? 'ok' : 'happy', legs: '', ...(given ? { arms: '' } : {}) }).replace(
     '<svg viewBox="0 0 140 200"',
-    '<svg x="286" y="40" width="108" height="154" viewBox="0 0 140 200"'
+    `<svg x="${TX}" y="${TY}" width="${140 * TS}" height="${200 * TS}" viewBox="0 0 140 200"`
   );
-  const onCounter = given
-    ? `<g transform="translate(150 182) scale(1.7) translate(-150 -182)">${row(t.thing, given.size, given.colour, given.n, 150, 182)}</g>`
+  let front = '';
+  if (given) {
+    const w = wide(t.thing, given.size, K),
+      tw = Math.max(112, given.n * w + (given.n - 1) * 8 + 24);
+    // The paws hold the tray from below at its front edge, inside its ends, at the same place for one,
+    // two or three things, so Teddy's arms keep the same length.
+    const paw = TRAY + 6;
+    front = `<g class="stall-held">${armTo(at(40, 104), [148, 222], [156, paw])}${armTo(at(100, 104), [252, 222], [244, paw])}<rect class="stall-tray" x="${W / 2 - tw / 2}" y="${TRAY}" width="${tw}" height="8" rx="3" fill="#b98552" stroke="${O}" stroke-width="2.5"/>${row(t.thing, given.size, given.colour, given.n, W / 2, TRAY, K)}<circle class="stall-paw" cx="156" cy="${paw}" r="${ARM / 2}" fill="${FUR}"/><circle class="stall-paw" cx="244" cy="${paw}" r="${ARM / 2}" fill="${FUR}"/></g>`;
+  }
+  const wonder = t.puzzled
+    ? `<g class="stall-wonder"><circle cx="276" cy="116" r="17" fill="#fff" stroke="${O}" stroke-width="2.5"/><circle cx="258" cy="140" r="5" fill="#fff" stroke="${O}" stroke-width="2"/><text x="276" y="125" text-anchor="middle" font-size="26" font-weight="900" fill="${O}">?</text></g>`
     : '';
-  return `<svg viewBox="0 0 400 236" class="stall-art" aria-hidden="true"><rect x="-400" width="1200" height="236" fill="#fbecc8"/><path d="M0 22L18 0H382L400 22Z" fill="#e2675b" stroke="${O}" stroke-width="3"/><path d="M0 22Q20 34 40 22T80 22T120 22T160 22T200 22T240 22T280 22T320 22T360 22T400 22" fill="#fff" stroke="${O}" stroke-width="2.5"/><rect x="14" y="118" width="${x - 4}" height="8" fill="#a86f3c" stroke="${O}" stroke-width="2"/>${shelf}${bear}<rect x="6" y="182" width="388" height="54" fill="#c8935a" stroke="${O}" stroke-width="3"/><path d="M6 194H394" stroke="#a86f3c" stroke-width="3"/>${onCounter}</svg>`;
+  // Scenery is soft: no ink outlines, fewer details. Things and Teddy keep their strong outlines.
+  const awning = Array.from({ length: 10 }, (_, i) => {
+    const fill = i % 2 ? '#fff6e8' : '#ec8f7c',
+      x0 = i * 40;
+    return `<rect x="${x0}" width="40" height="12" fill="${fill}"/><ellipse cx="${x0 + 20}" cy="12" rx="20" ry="8" fill="${fill}"/>`;
+  }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" class="stall-art" aria-hidden="true"><rect width="${W}" height="${H}" fill="#fbefd6"/>${awning}<rect class="stall-board" x="20" y="${SHELF}" width="360" height="9" rx="3" fill="#cf9f68"/><path d="M20 ${SHELF + 9}H380" stroke="#b07f4b" stroke-width="2"/><path d="M52 ${SHELF + 9}V${SHELF + 26}L72 ${SHELF + 9}ZM348 ${SHELF + 9}V${SHELF + 26}L328 ${SHELF + 9}Z" fill="#c4935c"/>${shelf}${bear}${wonder}${front}<rect class="stall-counter" x="22" y="${TOP}" width="356" height="12" rx="4" fill="#f2dbb0"/><rect x="30" y="${TOP + 12}" width="340" height="${H - TOP - 12}" fill="#a8cfae"/><path d="M30 ${TOP + 12}H370" stroke="#8dbb95" stroke-width="3"/>${[1, 2, 3, 4, 5].map(i => `<path d="M${30 + i * 56.7} ${TOP + 16}V${H}" stroke="#94c09b" stroke-width="2"/>`).join('')}</svg>`;
+}
+
+/** The friend’s speech bubble for Match the order, in the same 400-wide units and at the same scale as
+ * the stall below it, so a big apple in the bubble is exactly as big as the big apple on the shelf. */
+function wantArt(t, kid, age) {
+  const w = t.want;
+  const look = AGE_LOOK[age] || { lift: 0, size: 1 };
+  const headY = 190 - (190 - (58 - look.lift)) * look.size;
+  const face = kidSvg(kid, 'happy', '', age).replace(
+    /<svg viewBox="0 0 140 200"/,
+    `<svg x="0" y="2" width="92" height="92" viewBox="${70 - 42} ${(headY - 38).toFixed(1)} 84 84"`
+  );
+  const n = w.n,
+    span = n * wide(t.thing, w.size, K) + (n - 1) * 8;
+  const bw = Math.max(170, span + 48),
+    bx = 250 - bw / 2;
+  return `<svg viewBox="0 0 ${W} 96" class="stall-want-art" aria-hidden="true">${face}<path d="M${bx + 16} 4H${bx + bw - 16}Q${bx + bw} 4 ${bx + bw} 20V76Q${bx + bw} 92 ${bx + bw - 16} 92H${bx + 16}Q${bx} 92 ${bx} 76V60L${bx - 22} 50L${bx} 42V20Q${bx} 4 ${bx + 16} 4Z" fill="#fff" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/>${row(t.thing, w.size, w.colour, n, 250, 84, K)}</svg>`;
 }
 
 // Small drawn icons for the action buttons (every button with words also has a picture).
@@ -107,13 +185,16 @@ export const MODES = [
 const said = (t, x) =>
   `${NUM[x.n]} ${x.size} ${x.colour} ${x.n > 1 ? GOODS[t.thing].many : GOODS[t.thing].one}`;
 const ready = t => t.kinds.every(k => t.put[k] !== undefined);
-const who = t => t.friend || 'Your friend';
+/** Who wants something in Match the order: the friend the child is playing with, otherwise Mia. */
+const customer = t => KIDS.find(k => k.id === t.kid) || KIDS.find(k => k.id === 'mia');
+const who = t => t.friend || customer(t).name;
 
 export default {
   id: 'stall',
   icon,
   modes: MODES,
   make({ goal, state, entry, round, seed, activity, friend }) {
+    const kid = KIDS.find(k => k.name === friend) || KIDS.find(k => k.id === 'mia');
     const target = pickTarget(state, entry, goal, round, seed, activity.bag);
     activity.bag.push(target);
     const thing = GOODS[target] ? target : 'apple';
@@ -136,6 +217,8 @@ export default {
       thing,
       mode,
       friend: friend || '',
+      kid: kid.id,
+      age: bandOf(state?.child),
       want: mode === 'match' ? want : null,
       kinds: round ? KINDS : KINDS.slice(1),
       tiles,
@@ -160,10 +243,11 @@ export default {
   doneSay: t =>
     t.mode === 'choice'
       ? `Teddy brought the ${said(t, t.given).replace(/^one /, '')} you asked for.`
-      : `Teddy brought ${t.friend ? t.friend + '’s' : 'your friend’s'} ${said(t, t.given).replace(/^one /, '')}.`,
+      : `Teddy brought ${who(t)}’s ${said(t, t.given).replace(/^one /, '')}.`,
   donePic(t) {
-    const g = t.given;
-    return `<svg viewBox="0 0 ${g.n * 36 + 8} 40" aria-hidden="true">${row(t.thing, g.size, g.colour, g.n, (g.n * 36 + 8) / 2, 38)}</svg>`;
+    const g = t.given,
+      w = g.n * wide(t.thing, 'big') + (g.n - 1) * 8 + 8;
+    return `<svg viewBox="0 0 ${w} 40" aria-hidden="true">${row(t.thing, g.size, g.colour, g.n, w / 2, 38)}</svg>`;
   },
   // Toolbar: Change my answer takes back the last word (or, after Teddy brings it, asks again);
   // Something else (My choice) shows another kind of thing.
@@ -175,6 +259,8 @@ export default {
   other: t => (t.mode === 'choice' && !t.given ? ['stallOther'] : null),
   // Keyboard focus after a word moves into its gap, after asking or after changing one's mind: the next
   // useful control. In Match the order it never points at the right word (that would give the answer).
+  // In My choice, once Teddy has brought something the word tiles step aside: the child looks at the
+  // tray and answers Yes, that one or Change my words (which brings the tiles back, words in place).
   focus(t) {
     const missing = t.kinds.find(k => t.put[k] === undefined);
     if (t.mode === 'choice' && t.given) return '[data-act="keep"]';
@@ -219,37 +305,30 @@ export default {
             data-drop="slot-${k}"
             aria-label="${k === 'n' ? NUM[t.put[k]] : t.put[k]}: tap to take it out"
           >
-            ${raw(wordPic(k, t.put[k], 'sm'))}${k === 'n' ? NUM[t.put[k]] : t.put[k]}
+            ${raw(wordPic(t, k, t.put[k], 'sm'))}${k === 'n' ? NUM[t.put[k]] : t.put[k]}
           </button>`
         : html`<span class="stall-slot" data-drop="slot-${k}" aria-label="An empty gap">?</span>`;
-    // My choice: the shelf alone shows what there is. Match the order: the friend’s bubble shows what
-    // they want (different information), with the other size faint on the same baseline to compare.
-    let panel = '';
-    if (t.mode === 'match') {
-      const w = t.want,
-        other = w.size === 'big' ? 'small' : 'big',
-        items = [
-          ...Array.from({ length: w.n }, () => ({ size: w.size, colour: w.colour })),
-          { size: other, colour: w.colour, ghost: true }
-        ];
-      const { svg, width } = lineUp(t.thing, items);
-      panel = html`<div class="stall-want" role="img" aria-label="${who(t)} wants ${said(t, w)}">
-        <b>${who(t)} wants…</b>
-        ${raw(`<svg viewBox="0 18 ${width} 44" aria-hidden="true">${svg}</svg>`)}
-        <small>Faint: the other size, to compare</small>
-      </div>`;
-    }
-    return html`<div class="stall stall-${t.mode}">
-      ${panel}
-      <div class="stall-scene ${st.wrongId === 'ask' ? 'nope' : ''}">
-        <p class="visually-hidden">
-          Teddy’s shelf has big and small ${g.many}: ${g.colours.join(' and ')}.
-          ${t.given ? `On the counter: ${said(t, t.given)}.` : ''}
-        </p>
-        <div class="stall-tap" data-act="ask" aria-hidden="true">${raw(stallArt(t, t.given))}</div>
-        ${ready(t) && !t.given
-          ? html`<button class="stall-ask" data-act="ask">${raw(ASK_PIC)} Ask Teddy</button>`
-          : ''}
+    // Three places to look, each with one job: the shelf shows what there is; the friend's bubble (Match
+    // the order only) shows what they want; Teddy's tray shows what he brought.
+    const want =
+      t.mode === 'match'
+        ? html`<div class="stall-want" role="img" aria-label="${who(t)} wants ${said(t, t.want)}">
+            ${raw(wantArt(t, customer(t), t.age))}
+          </div>`
+        : '';
+    return html`<div class="stall stall-${t.mode} ${t.given ? 'given' : ''}">
+      <div class="stall-main">
+        ${want}
+        <div class="stall-scene ${st.wrongId === 'ask' ? 'nope' : ''}">
+          <p class="visually-hidden">
+            Teddy’s shelf has big and small ${g.many}: ${g.colours.join(' and ')}.
+            ${t.given ? `Teddy holds out ${said(t, t.given)}.` : ''}
+          </p>
+          <div class="stall-tap" data-act="ask" aria-hidden="true">${raw(stallArt(t, t.given))}</div>
+          ${ready(t) && !t.given
+            ? html`<button class="stall-ask" data-act="ask">${raw(ASK_PIC)} Ask Teddy</button>`
+            : ''}
+        </div>
       </div>
       ${t.mode === 'choice' && t.given && !st.done
         ? html`<div class="stall-check" role="group" aria-label="Is that the one you wanted?">
@@ -258,21 +337,23 @@ export default {
           </div>`
         : ''}
       <p class="stall-sentence">Can I have ${t.kinds.map(k => slot(k))} ${n > 1 ? g.many : g.one}, please?</p>
-      <div class="stall-tiles" role="group" aria-label="Word tiles">
-        ${t.tiles.map(x => {
-          const on = t.put[x.kind] === x.v;
-          return html`<button
-            class="stall-tile k-${x.kind} ${on ? 'on' : ''}"
-            data-act="tile"
-            data-arg="${x.kind}:${x.v}"
-            data-drag="${x.kind}:${x.v}"
-            aria-pressed="${on}"
-          >
-            ${raw(wordPic(x.kind, x.v))}<span>${x.w}</span>
-            ${on ? html`<i class="stall-tick" aria-hidden="true">✓</i>` : ''}
-          </button>`;
-        })}
-      </div>
+      ${t.mode === 'choice' && t.given
+        ? ''
+        : html`<div class="stall-tiles" role="group" aria-label="Word tiles">
+            ${t.tiles.map(x => {
+              const on = t.put[x.kind] === x.v;
+              return html`<button
+                class="stall-tile k-${x.kind} ${on ? 'on' : ''}"
+                data-act="tile"
+                data-arg="${x.kind}:${x.v}"
+                data-drag="${x.kind}:${x.v}"
+                aria-pressed="${on}"
+              >
+                ${raw(wordPic(t, x.kind, x.v))}<span>${x.w}</span>
+                ${on ? html`<i class="stall-tick" aria-hidden="true">✓</i>` : ''}
+              </button>`;
+            })}
+          </div>`}
     </div>`;
   },
   act: {

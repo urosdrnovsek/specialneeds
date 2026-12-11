@@ -556,6 +556,48 @@ function state(child = {}, goals = null) {
       await page.click('.stall-tile[data-arg^="colour:"]');
       await page.click('.stall-ask');
       assert.match(await line(page), /Teddy brought one big .*Is that the one you wanted\?/);
+      // The drawing: things stand on the shelf line and on Teddy's tray; his paws hold the tray at its
+      // lower front edge; what he holds is drawn exactly as big as the same thing on the shelf, and a
+      // big thing is clearly bigger than a small one (visible with the words covered).
+      const art = await page.evaluate(() => {
+        const svg = document.querySelector('.stall-art');
+        const box = el => {
+          const b = el.getBBox();
+          return { x: b.x, y: b.y, w: b.width, h: b.height, bottom: b.y + b.height };
+        };
+        const things = sel =>
+          [...svg.querySelectorAll(sel + ' .stall-thing')].map(g => ({ ...g.dataset, ...box(g) }));
+        return {
+          board: +svg.querySelector('.stall-board').getAttribute('y'),
+          counter: +svg.querySelector('.stall-counter').getAttribute('y'),
+          tray: box(svg.querySelector('.stall-tray')),
+          shelf: things('.stall-shelf'),
+          held: things('.stall-held'),
+          paws: [...svg.querySelectorAll('.stall-paw')].map(c => [
+            +c.getAttribute('cx'),
+            +c.getAttribute('cy')
+          ]),
+          tiles: document.querySelectorAll('.stall-tile').length
+        };
+      });
+      assert.equal(art.shelf.length, 4, 'one shelf: each colour, big and small');
+      for (const t of art.shelf)
+        assert(Math.abs(t.bottom - art.board) < 2.5, `on the shelf: ${JSON.stringify(t)}`);
+      assert.equal(art.held.length, 1);
+      const held = art.held[0],
+        same = art.shelf.find(t => t.size === held.size && t.colour === held.colour);
+      assert(Math.abs(held.bottom - art.tray.y) < 2.5, 'the thing rests on the tray');
+      assert(art.tray.bottom < art.counter - 6, 'the tray is held above the counter');
+      assert(Math.abs(held.w - same.w) < 0.5 && Math.abs(held.h - same.h) < 0.5, 'drawn as on the shelf');
+      for (const [x, y] of art.paws)
+        assert(
+          x > art.tray.x && x < art.tray.x + art.tray.w && Math.abs(y - art.tray.bottom) < 4,
+          'paw on tray'
+        );
+      const big = art.shelf.find(t => t.size === 'big'),
+        small = art.shelf.find(t => t.size === 'small');
+      assert(big.w / small.w > 1.5 && big.h / small.h > 1.5, 'big and small differ clearly');
+      assert.equal(art.tiles, 0, 'the word tiles step aside while the child checks what Teddy brought');
       await page.click('[data-act="change"]');
       await page.click('.stall-tile[data-arg="size:small"]');
       await page.click('.stall-ask');
@@ -577,6 +619,20 @@ function state(child = {}, goals = null) {
       assert.match(await line(page), /^Mia wants this one\. Can you ask Teddy\?$/);
       const want = await page.locator('.stall-want').getAttribute('aria-label');
       const [, size, colour] = want.match(/wants one (big|small) (\w+)/);
+      // Mia's bubble is drawn at the same scale as the shelf below it: on screen, the thing she wants is
+      // exactly as wide as the same thing on the shelf.
+      const widths = await page.evaluate(
+        ([size, colour]) =>
+          ['.stall-want-art', '.stall-shelf'].map(
+            sel =>
+              document
+                .querySelector(`${sel} .stall-thing[data-size="${size}"][data-colour="${colour}"]`)
+                .getBoundingClientRect().width
+          ),
+        [size, colour]
+      );
+      assert(Math.abs(widths[0] - widths[1]) < 0.75, `same size in the bubble and on the shelf: ${widths}`);
+      assert.equal(await page.locator('.stall-choice, .stall-match').count(), 1);
       await page.click(`.stall-tile[data-arg="size:${size === 'big' ? 'small' : 'big'}"]`);
       await page.click(`.stall-tile[data-arg="colour:${colour}"]`);
       await page.click('.stall-ask');

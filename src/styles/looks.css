@@ -59,8 +59,6 @@
     .worry-card,
     .worry-plan,
     .comic-option,
-    .stall-tile,
-    .stall-slot.full,
     .bridge-stone,
     .scout-pack,
     .raft-plan li,
@@ -682,37 +680,44 @@
   font-size: 1.05rem;
 }
 
-/* Market stall */
+/* Market stall. The picture gets the space: one shelf (what there is), Teddy at his counter in the
+   middle (what he brought, held out on a tray), and in Match the order the friend's bubble above (what
+   they want). The words and tiles below are lighter: thin outlines, no hard shadows. */
 .stall {
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(200px, 30%) minmax(0, 1fr);
-  grid-template-areas: 'want scene' 'sentence sentence' 'tiles tiles';
-  gap: 10px 14px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'main' 'sentence' 'tiles';
+  gap: 10px;
   align-items: center;
 }
-.stall-want {
-  grid-area: want;
-  padding: 12px 22px 22px;
-  border: 3px solid var(--ex-ink, #2b2118);
-  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
-  background: #fff;
-  text-align: center;
+.stall:has(.stall-check) {
+  grid-template-areas: 'main' 'check' 'sentence' 'tiles';
 }
-.stall-want svg {
-  width: 100%;
-  max-height: 130px;
+/* The bubble and the stall share one width, so a thing in the bubble is drawn exactly as big as the
+   same thing on the shelf. The width also keeps the whole picture within about 40% of the screen. */
+.stall-main {
+  grid-area: main;
+  justify-self: center;
+  width: min(100%, 760px, 60vh);
+  width: min(100%, 760px, 60dvh);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
-.stall-want small {
+.stall-match .stall-main {
+  width: min(100%, 760px, 47vh);
+  width: min(100%, 760px, 47dvh);
+}
+.stall-want svg,
+.stall-art {
   display: block;
-  font-size: 0.75rem;
-  color: #6b5a44;
+  width: 100%;
+  height: auto;
 }
 .stall-scene {
-  grid-area: scene;
   position: relative;
-  border: 2px solid rgba(43, 33, 24, 0.35);
-  border-radius: 14px;
+  border-radius: 16px;
   overflow: hidden;
 }
 .stall-tap {
@@ -721,42 +726,60 @@
 .stall-scene.nope {
   animation: nope 0.4s;
 }
-/* The visible way to ask: a speech button beside Teddy once every gap is filled. */
+/* Teddy lifts the tray up from the counter. With reduced motion it is simply there (the final picture
+   is the still version), and it stays until the child answers. */
+.stall-held {
+  animation: stall-lift 0.45s ease-out;
+}
+@keyframes stall-lift {
+  from {
+    transform: translateY(16px);
+  }
+}
+/* The visible way to ask: a speech button beside Teddy's head once every gap is filled. It keeps to
+   the right of his ears (which end at 62% of the width), so it never covers his face. */
 .stall-ask {
   position: absolute;
-  left: 64%;
-  top: 22%;
+  right: 2%;
+  top: 37%;
+  max-width: 35%;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 52px;
-  padding: 8px 16px;
-  border: 3px solid var(--ex-ink, #2b2118);
+  gap: 4px;
+  min-height: 48px;
+  padding: 6px 12px 6px 8px;
+  border: 2px solid var(--ex-ink, #2b2118);
   border-radius: 22px 22px 22px 4px;
-  background: #fff;
-  box-shadow: 3px 3px 0 var(--ex-ink, #2b2118);
+  background: var(--ex-sun, #ffd84d);
+  box-shadow: 0 3px 0 rgba(43, 33, 24, 0.35);
   font: inherit;
   font-weight: 900;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
+  line-height: 1.1;
+  text-align: left;
   color: var(--ex-ink, #2b2118);
   cursor: pointer;
+}
+.stall-ask .stall-btn-pic {
+  width: 24px;
+  height: 24px;
 }
 .stall-check {
   grid-area: check;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
 }
 .stall-check button {
-  min-height: 52px;
-  padding: 8px 18px;
-  border: 3px solid var(--ex-ink, #2b2118);
+  min-height: 50px;
+  padding: 6px 16px;
+  border: 2px solid rgba(43, 33, 24, 0.55);
   border-radius: 14px;
-  box-shadow: 3px 3px 0 var(--ex-ink, #2b2118);
+  box-shadow: 0 2px 0 rgba(43, 33, 24, 0.25);
   font: inherit;
   font-weight: 900;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: var(--ex-ink, #2b2118);
   cursor: pointer;
 }
@@ -766,14 +789,6 @@
 .stall-change {
   background: #fff;
 }
-.stall:has(.stall-check) {
-  grid-template-areas: 'want scene' 'check check' 'sentence sentence' 'tiles tiles';
-}
-.stall-art {
-  width: 100%;
-  height: 250px;
-  overflow: visible;
-}
 .stall-sentence {
   grid-area: sentence;
   margin: 0;
@@ -781,80 +796,53 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  font-size: 1.3rem;
+  gap: 6px;
+  font-size: 1.25rem;
   font-weight: 900;
 }
 .stall-slot {
-  min-width: 86px;
-  min-height: 50px;
+  min-width: 80px;
+  min-height: 46px;
   display: inline-grid;
   place-items: center;
-  padding: 4px 12px;
-  border: 3px dashed var(--ex-ink, #2b2118);
+  padding: 2px 10px;
+  border: 2px dashed rgba(43, 33, 24, 0.55);
   border-radius: 12px;
   background: #fff;
   color: #8a7a62;
   font: inherit;
 }
-.stall-slot.full {
-  border-style: solid;
+.look-explorer .stall-slot.full {
+  border: 2px solid var(--ex-ink, #2b2118);
   background: #ffe98a;
   color: var(--ex-ink, #2b2118);
+  font-size: inherit;
 }
 .stall-tiles {
   grid-area: tiles;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
 }
-.stall-tile {
-  min-width: 86px;
-  min-height: 52px;
-  padding: 6px 14px;
+.look-explorer .stall-tile {
+  min-width: 80px;
+  min-height: 50px;
+  padding: 4px 12px 4px 6px;
+  border: 2px solid rgba(43, 33, 24, 0.45);
   border-radius: 12px;
+  box-shadow: 0 2px 0 rgba(43, 33, 24, 0.2);
   background: #fff;
   font-weight: 900;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
 }
-.stall-tile.k-n {
-  background: #dbeeff;
+/* The tiles' pictures do the sorting; the tiles themselves stay white. */
+.stall-tile .tok {
+  background: #fff8e6;
 }
-.stall-tile.k-size {
-  background: #e3f6d6;
-}
-.stall-tile.k-colour {
-  background: #fde3ef;
-}
-/* My choice: the stall is the one picture (no separate panel); sentence and tiles directly below it. */
-.stall.stall-choice {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'scene' 'sentence' 'tiles';
-}
-.stall.stall-choice:has(.stall-check) {
-  grid-template-areas: 'scene' 'check' 'sentence' 'tiles';
-}
-.stall-choice .stall-scene {
-  width: min(100%, 680px);
-  justify-self: center;
-}
-.stall .stall-art {
-  display: block;
-  height: auto;
-  max-height: min(400px, 38vh);
-  max-height: min(400px, 38dvh);
-}
-.stall .stall-ask {
-  left: auto;
-  right: 29%;
-  top: 4%;
-}
-/* Match the order on a phone: the friend's bubble above the stall, so the stall keeps its width. */
 @media (max-width: 560px) {
-  .stall .stall-art {
-    max-height: 30vh;
-    max-height: 30dvh;
+  .stall {
+    gap: 8px;
   }
   .stall-check {
     flex-wrap: nowrap;
@@ -863,24 +851,32 @@
   .stall-check button {
     padding: 4px 10px;
   }
-  .stall.stall-match {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'want' 'scene' 'sentence' 'tiles';
+  .stall-match .stall-main {
+    width: min(100%, 36vh);
+    width: min(100%, 36dvh);
   }
-  .stall-match .stall-want {
-    display: flex;
-    align-items: center;
+  /* On a phone each tile is a picture above its word, so four tiles fit in one row. */
+  .look-explorer .stall-tile {
+    flex-direction: column;
     justify-content: center;
-    gap: 10px;
-    padding: 6px 16px;
-    border-radius: 24px;
+    gap: 0;
+    min-width: 66px;
+    padding: 4px 8px 2px;
+    font-size: 0.98rem;
+    line-height: 1.1;
   }
-  .stall-match .stall-want svg {
-    width: auto;
-    height: 64px;
+  .stall-tile .tok {
+    width: 30px;
+    height: 30px;
   }
-  .stall-match .stall-want small {
-    max-width: 7em;
+  .stall-ask {
+    min-height: 44px;
+    padding: 4px 8px 4px 6px;
+    font-size: 0.92rem;
+  }
+  .stall-ask .stall-btn-pic {
+    width: 20px;
+    height: 20px;
   }
 }
 /* A chosen tile stays in its place, marked with a tick; the others do not move. */
@@ -2071,37 +2067,19 @@
     padding: 6px 10px;
     font-size: 0.9rem;
   }
-  .stall {
-    grid-template-columns: 120px minmax(0, 1fr);
-    gap: 6px 8px;
-  }
-  .stall-ask {
-    left: auto;
-    right: 4px;
-    top: 4px;
-    min-height: 44px;
-    padding: 4px 10px;
-    font-size: 0.95rem;
-  }
   .stall-check button {
     min-height: 44px;
     font-size: 0.95rem;
   }
-  .stall-want b {
-    font-size: 0.8rem;
-  }
-  .stall-art {
-    height: 140px;
-  }
   .stall-sentence {
-    font-size: 1rem;
+    font-size: 1.05rem;
     gap: 4px;
   }
   .stall-slot,
-  .stall-tile {
+  .look-explorer .stall-tile {
     min-width: 64px;
-    min-height: 44px;
-    font-size: 1rem;
+    min-height: 46px;
+    font-size: 1.02rem;
   }
   .coins-shop {
     gap: 14px;
