@@ -2837,8 +2837,9 @@ function state(child = {}, goals = null) {
     assert.match(await caption(page), /Teddy did .* first/);
     await dragTo(page, '.model-card[data-arg="0"]', '.model-done');
     assert.equal(await page.locator('.model-done li.filled').count(), 1);
-    while (await page.locator('.model-card').count())
-      await page.locator('.model-card').evaluateAll(cards => {
+    // Used cards stay in place (dimmed, with a tick), so only the ones still to use count.
+    while (await page.locator('.model-card:not([data-kept])').count())
+      await page.locator('.model-card:not([data-kept])').evaluateAll(cards => {
         const i = Math.min(...cards.map(c => +c.dataset.arg));
         cards.find(c => +c.dataset.arg === i).click();
       });
@@ -3301,7 +3302,9 @@ function state(child = {}, goals = null) {
     assert.equal(await page.locator('.bb-reveal').count(), 0, 'the model stays hidden while building');
     await dragTo(page, '.bb-piece', '.bb-col[data-arg="2"]');
     assert.equal(await page.locator('.bb-col[data-arg="2"] .bb-block').count(), 1, 'dragged onto the table');
-    assert.equal(await page.locator('.bb-piece').count(), 1);
+    // The used block leaves its outline in the tray, so the other block does not move.
+    assert.equal(await page.locator('.bb-piece:not([data-kept])').count(), 1);
+    assert.equal(await page.locator('.bb-piece[data-kept="gap"]').count(), 1);
     await page.click('[data-act="bbCheck"]');
     assert.match(await say(), /Not the same yet\. Talk about what is different, then change it/);
     assert.equal(await page.locator('.bb-reveal .bb-model-box').getAttribute('aria-label'), secret);
@@ -3398,12 +3401,13 @@ function state(child = {}, goals = null) {
     if (await page.locator('[data-act="reward"]').count()) await page.click('[data-act="reward"] >> nth=0');
     await page.waitForSelector('.ms-choose');
     const say = () => page.locator('.say-text').innerText();
-    // The problem, and three answers with pictures.
+    // The problem, three answers with pictures, and saying “finished”.
     assert.match(await say(), /the brush is missing\. What will you do\?/);
     assert.deepEqual(await page.locator('.ms-choice span:last-child').allInnerTexts(), [
       'Brush, please',
       'Use the sponge',
-      'Help, please'
+      'Help, please',
+      'I’m finished'
     ]);
     for (const b of await page.locator('.stage button').all()) assert(await b.locator('svg').count());
     assert.match(await page.locator('.ms-room-box .visually-hidden').innerText(), /empty brush jar/);
