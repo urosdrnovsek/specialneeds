@@ -855,19 +855,42 @@
     width: min(100%, 36vh);
     width: min(100%, 36dvh);
   }
+  /* From the second turn the number words add a row of tiles and a longer request, so the picture
+     gives up a little height to keep Help on screen. */
+  .stall:has(.k-n) .stall-main {
+    width: min(100%, 40vh);
+    width: min(100%, 40dvh);
+  }
+  .stall-match:has(.k-n) .stall-main {
+    width: min(100%, 31vh);
+    width: min(100%, 31dvh);
+  }
+  .stall-tiles {
+    gap: 6px;
+  }
   /* On a phone each tile is a picture above its word, so four tiles fit in one row. */
   .look-explorer .stall-tile {
     flex-direction: column;
     justify-content: center;
     gap: 0;
-    min-width: 66px;
-    padding: 4px 8px 2px;
+    min-width: 60px;
+    padding: 4px 5px 2px;
     font-size: 0.98rem;
     line-height: 1.1;
   }
   .stall-tile .tok {
     width: 30px;
     height: 30px;
+  }
+  /* Filled gaps in the request stay compact so the sentence keeps to two lines. */
+  .stall-sentence .stall-slot {
+    min-width: 52px;
+    min-height: 44px;
+    padding: 2px 6px 2px 4px;
+  }
+  .stall-sentence .stall-slot .tok {
+    width: 22px;
+    height: 22px;
   }
   .stall-ask {
     min-height: 44px;

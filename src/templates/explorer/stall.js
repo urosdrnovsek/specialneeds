@@ -37,7 +37,7 @@ const wordPic = (t, k, v, cls = '') =>
     ? countTile(+v, cls)
     : k === 'size'
       ? svgTile(
-          `<path d="M3 37.5H37" stroke="#2e3a3f" stroke-width="1.5"/>${good(t.thing, v, '#9aa6b2', 20, 37, v === 'big' ? 1 : 1.05)}`,
+          `<path d="M3 37.5H37" stroke="#2e3a3f" stroke-width="1.5"/>${good(t.thing, v, '#9aa6b2', 20, 37)}`,
           cls
         )
       : colourTile(PAINT[v], cls);
