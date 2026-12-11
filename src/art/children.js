@@ -54,6 +54,7 @@ export const KIDS = [
         'robo-chef',
         'puppet-show',
         'barrier-build',
+        'something-missing',
         'ask-help',
         'ask-more',
         'know-food',
@@ -268,7 +269,7 @@ const MOODS = {
 // with their own (Explorer games for 5–8, Mission lab games for 8–12), plus two games for every age
 // group that grow with the child (round 15): the friend's own new game second and a shared one last.
 // Round 16 adds each friend's own research-based game third, in every age group. Mia's course also has
-// Barrier Builders fourth in every age group (telling and listening with real blocks).
+// Barrier Builders fourth and Something's Missing fifth in every age group.
 export const BAND_COURSES = {
   '5-8': {
     leo: ['comic-chat', 'kind-cafe', 'teddy-look', 'market-stall', 'worry-jars', 'body-clues'],
@@ -277,6 +278,7 @@ export const BAND_COURSES = {
       'robo-chef',
       'puppet-show',
       'barrier-build',
+      'something-missing',
       'comic-chat',
       'coin-shop',
       'kind-cafe'
@@ -295,6 +297,7 @@ export const BAND_COURSES = {
       'robo-chef',
       'puppet-show',
       'barrier-build',
+      'something-missing',
       'group-chat',
       'party-budget',
       'kind-cafe'

@@ -3233,11 +3233,15 @@ function state(child = {}, goals = null) {
         }
     assert.equal(describe([['blue', 'red'], [], ['yellow']]), 'red on top of blue, next to yellow');
     assert(same([[], ['red']], [['red'], []]), 'the same building anywhere on the table');
-    // Mia's course has it fourth, in every age group.
+    // Mia's course has it fourth, then Something's Missing, in every age group.
     const { KIDS, courseFor } = await import(src('art/children.js'));
     const mia = KIDS.find(k => k.id === 'mia');
     for (const band of ['3-5', '5-8', '8-12'])
-      assert.equal(courseFor(mia, { band }).goals[3], 'barrier-build', `Mia ${band}`);
+      assert.deepEqual(
+        courseFor(mia, { band }).goals.slice(3, 5),
+        ['barrier-build', 'something-missing'],
+        `Mia ${band}`
+      );
 
     const { context, page, errors } = await open('#/try/barrier-build', {
       seed: state({ band: '3-5' }),
