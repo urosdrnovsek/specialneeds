@@ -1,5 +1,5 @@
-// Explorer's backpack (ages 5–8): the backpack list shows the shapes of three things lost at the camp,
-// the beach, the jungle or the attic. The child looks through a busy scene, where leaves and rocks
+// Explorer's backpack (ages 5–8): a luggage tag tied to the backpack shows the shapes of three things
+// lost at the camp, the beach, the jungle or the attic, each turned the way it lies in the scene. The child looks through a busy scene, where leaves and rocks
 // half-hide some things, and puts each listed thing into the backpack (tap it, or drag it there).
 // Things not on the list stay where they are. Careful looking and matching shapes: visual attention.
 import { html, raw } from '../../core/html.js';
@@ -82,6 +82,9 @@ const COVER = { jungle: 'leaf', beach: 'rock', camp: 'leaf', attic: 'cloth' };
 
 export const icon = `<svg viewBox="0 0 64 64" aria-hidden="true" class="act-icon"><path d="M16 22Q16 8 32 8Q48 8 48 22" fill="none" stroke="#2b2118" stroke-width="4"/><rect x="10" y="20" width="44" height="38" rx="10" fill="#e08a3c" stroke="#2b2118" stroke-width="3.5"/><rect x="20" y="34" width="24" height="14" rx="4" fill="#f4c27a" stroke="#2b2118" stroke-width="3"/><circle cx="50" cy="16" r="9" fill="#fff" stroke="#2b2118" stroke-width="3"/><path d="M56 22L61 27" stroke="#2b2118" stroke-width="4" stroke-linecap="round"/></svg>`;
 
+/** The backpack the tag is tied to (a ring at its lower right holds the string). */
+const BAG = `<svg viewBox="0 0 120 120" aria-hidden="true" class="scout-bag-art"><path d="M42 26Q42 8 60 8Q78 8 78 26" fill="none" stroke="#2b2118" stroke-width="6" stroke-linecap="round"/><path d="M24 40Q24 24 42 22H78Q96 24 96 40V104Q96 114 86 114H34Q24 114 24 104Z" fill="#e08a3c" stroke="#2b2118" stroke-width="3.5" stroke-linejoin="round"/><path d="M24 52Q60 62 96 52" fill="none" stroke="#b86a28" stroke-width="3"/><rect x="36" y="68" width="48" height="34" rx="9" fill="#f4c27a" stroke="#2b2118" stroke-width="3"/><path d="M36 80H84" stroke="#2b2118" stroke-width="2.5"/><circle cx="60" cy="80" r="3.5" fill="#2b2118"/><circle cx="96" cy="96" r="6" fill="none" stroke="#8a6a3a" stroke-width="3"/></svg>`;
+
 const coverArt = (kind, flip) => {
   const t = flip ? ' transform="scale(-1 1) translate(-60 0)"' : '';
   if (kind === 'rock')
@@ -154,18 +157,24 @@ export default {
           .map(id => label(id) + (t.found.includes(id) ? ' found' : ''))
           .join(', ')}"
       >
-        <b>Backpack list</b>
-        <span class="scout-list">
-          ${t.need.map(
-            id =>
-              html`<span class="scout-need ${t.found.includes(id) ? 'got' : ''}"
-                >${picture(id, { cls: t.found.includes(id) ? '' : 'shape-only' })}<i aria-hidden="true"
-                  >${t.found.includes(id) ? '✔' : '?'}</i
-                ></span
-              >`
-          )}
+        <span class="scout-bag" aria-hidden="true">${raw(BAG)}</span>
+        <span class="scout-tag">
+          <span class="scout-hole" aria-hidden="true"></span>
+          <b>Backpack list</b>
+          <span class="scout-list">
+            ${t.need.map(id => {
+              // The shape is turned exactly as the thing lies in the scene. Once found, the same slot
+              // keeps that outline, and the thing in its colours fills it, with a tick.
+              const got = t.found.includes(id),
+                tilt = t.spread.find(x => x.id === id)?.tilt || 0;
+              return html`<span class="scout-need ${got ? 'got' : ''}" style="--tilt:${tilt}deg"
+                ><span class="scout-shape">${picture(id, { cls: 'shape-only' })}</span>${got
+                  ? html`<span class="scout-fill">${picture(id)}</span><i aria-hidden="true">✔</i>`
+                  : ''}</span
+              >`;
+            })}
+          </span>
         </span>
-        <span class="scout-bag" aria-hidden="true">${raw(icon)}</span>
       </div>
     </div>`;
   },

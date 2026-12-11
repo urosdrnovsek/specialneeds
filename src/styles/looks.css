@@ -55,16 +55,7 @@
 }
 /* Shared explorer pieces: chunky cards with an outline and a hard shadow. */
 .look-explorer
-  :is(
-    .worry-card,
-    .worry-plan,
-    .comic-option,
-    .bridge-stone,
-    .scout-pack,
-    .raft-plan li,
-    .coins-tray,
-    .map-clue
-  ) {
+  :is(.worry-card, .worry-plan, .comic-option, .bridge-stone, .raft-plan li, .coins-tray, .map-clue) {
   border: 3px solid var(--ex-ink);
   box-shadow: 3px 3px 0 var(--ex-ink);
 }
@@ -235,31 +226,32 @@
 
 /* ================= Explorer games ================= */
 
-/* Explorer's backpack */
+/* Explorer's backpack. The scene is soft (no frame, quiet backgrounds) so the things to find stand
+   out; the list is a luggage tag tied to the backpack, with each shape turned as it lies in the scene. */
 .scout {
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 210px;
+  grid-template-columns: minmax(0, 1fr) 200px;
   gap: 14px;
-  align-items: stretch;
+  align-items: start;
 }
 .scout-scene {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 10px 6px;
   padding: 16px 12px;
-  border: 3px solid var(--ex-ink, #2b2118);
-  border-radius: 16px;
-  background: linear-gradient(#cfeacb, #8fc77d);
+  border-radius: 18px;
+  background: linear-gradient(#e2f2dd, #b9dcaa);
 }
 .scene-beach .scout-scene {
-  background: linear-gradient(#a8dcf2 0 22%, #f1dca7 22%);
+  background: linear-gradient(#cdeaf6 0 20%, #f5e7c4 20%);
 }
 .scene-camp .scout-scene {
-  background: linear-gradient(#d6c3f0, #9fcf86 45%);
+  background: linear-gradient(#e6dcf4, #c3e0b2 45%);
 }
+/* The attic: a plain warm wall with faint boards, not a pattern that competes with the things. */
 .scene-attic .scout-scene {
-  background: repeating-linear-gradient(90deg, #d9b98d 0 46px, #cfae80 46px 50px);
+  background: repeating-linear-gradient(90deg, #ead6b6 0 78px, #e4cfac 78px 80px);
 }
 .scout-spot {
   position: relative;
@@ -275,7 +267,7 @@
 }
 .scout-thing {
   width: 100%;
-  max-width: 120px;
+  max-width: 140px;
   aspect-ratio: 1;
   border-radius: 14px;
 }
@@ -302,35 +294,95 @@
   border-radius: 50%;
   border: 3px dashed rgba(43, 33, 24, 0.25);
 }
+/* The backpack with its tag. The whole of it takes a dropped thing. */
 .scout-pack {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 18px;
-  background: #fbe6c2;
+}
+.scout-bag {
+  width: 120px;
+  margin-bottom: -6px;
+}
+.scout-bag-art {
+  display: block;
+  width: 100%;
+}
+.scout-tag {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 26px;
+  padding: 26px 14px 14px;
+  border: 2px solid rgba(43, 33, 24, 0.45);
+  border-radius: 30px 30px 12px 12px;
+  background: #fff6df;
+  box-shadow: 0 3px 8px rgba(43, 33, 24, 0.15);
+}
+/* The eyelet and the string up to the ring on the backpack. */
+.scout-hole {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border: 3px solid #c9a46b;
+  border-radius: 50%;
+  background: var(--ex-paper, #fff8e6);
+}
+.scout-tag::before {
+  content: '';
+  position: absolute;
+  left: calc(50% - 1.5px);
+  bottom: calc(100% - 15px);
+  width: 3px;
+  height: 46px;
+  border-radius: 2px;
+  background: #8a6a3a;
+}
+.scout-tag > b {
+  font-size: 0.95rem;
 }
 .scout-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 .scout-need {
   position: relative;
-  width: 76px;
-  height: 76px;
-  padding: 6px;
-  border-radius: 12px;
+  display: grid;
+  width: 84px;
+  height: 84px;
+  padding: 8px;
+  border-radius: 14px;
   background: #fff;
-  border: 3px solid var(--ex-ink, #2b2118);
+  border: 2px solid rgba(43, 33, 24, 0.2);
+}
+.scout-need > span {
+  grid-area: 1 / 1;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  transform: rotate(var(--tilt));
 }
 .scout-need .pic {
   width: 100%;
   height: 100%;
+  object-fit: contain;
+  /* One dark outline around the shape, the same before and after it is found. */
+  filter: drop-shadow(1.5px 0 0 #2b2118) drop-shadow(-1.5px 0 0 #2b2118) drop-shadow(0 1.5px 0 #2b2118)
+    drop-shadow(0 -1.5px 0 #2b2118);
 }
-.shape-only {
-  filter: brightness(0) opacity(0.72);
+/* A shape: no colour, but the picture's own lines stay faintly visible so it can be recognised. */
+.scout-need .shape-only {
+  filter: grayscale(1) brightness(0.5) contrast(1.4) drop-shadow(1.5px 0 0 #2b2118)
+    drop-shadow(-1.5px 0 0 #2b2118) drop-shadow(0 1.5px 0 #2b2118) drop-shadow(0 -1.5px 0 #2b2118);
+}
+.scout-fill {
+  animation: drop-in 0.4s;
 }
 .scout-need i {
   position: absolute;
@@ -341,20 +393,15 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--ex-sun, #ffd84d);
+  background: #4f9d4a;
   border: 2px solid var(--ex-ink, #2b2118);
+  color: #fff;
   font-style: normal;
   font-weight: 900;
 }
 .scout-need.got {
-  background: #e3f6d6;
-  animation: drop-in 0.4s;
-}
-.scout-need.got i {
-  background: #7cc46a;
-}
-.scout-bag {
-  width: 64px;
+  background: #eaf7e3;
+  border-color: #4f9d4a;
 }
 
 /* Build it, step by step */
@@ -1962,27 +2009,50 @@
 /* ================= Phones ================= */
 @media (max-width: 640px) {
   .scout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
   }
+  /* On a phone the tag lies across, tied by its left end to the backpack. */
   .scout-pack {
     order: -1;
     flex-direction: row;
-    padding: 6px 10px;
+    justify-content: center;
   }
-  .scout-pack > b {
-    font-size: 0.8rem;
-    width: 50px;
+  .scout-bag {
+    width: 52px;
+    flex: none;
+    margin: 0 -4px 0 0;
+  }
+  .scout-tag {
+    flex-direction: row;
+    margin: 0 0 0 18px;
+    padding: 6px 8px 6px 28px;
+    border-radius: 30px 12px 12px 30px;
+  }
+  .scout-hole {
+    top: 50%;
+    left: 9px;
+    margin: -7px 0 0;
+  }
+  .scout-tag::before {
+    left: auto;
+    right: calc(100% - 14px);
+    bottom: auto;
+    top: calc(50% - 1.5px);
+    width: 34px;
+    height: 3px;
+  }
+  .scout-tag > b {
+    display: none;
   }
   .scout-list {
     flex-direction: row;
+    gap: 8px;
   }
   .scout-need {
-    width: 56px;
-    height: 56px;
-  }
-  .scout-bag {
-    width: 44px;
+    width: 58px;
+    height: 58px;
+    padding: 5px;
   }
   .scout-scene {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2487,4 +2557,21 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+}
+/* Explorer's backpack on the narrowest phones: the backpack and its tag still fit across. */
+@media (max-width: 360px) {
+  .scout-bag {
+    width: 42px;
+  }
+  .scout-need {
+    width: 48px;
+    height: 48px;
+    padding: 4px;
+  }
+  .scout-list {
+    gap: 6px;
+  }
+  .scout-scene {
+    padding: 8px 4px;
+  }
 }

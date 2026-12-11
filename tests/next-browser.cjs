@@ -723,6 +723,26 @@ function state(child = {}, goals = null) {
     {
       // Explorer's backpack: the finished turn says what happened, not "0 more to find".
       const { context, page, errors } = await game('backpack-hunt', '5-8');
+      // The list is a tag tied to the backpack. Each shape is turned exactly as its thing lies in the
+      // scene; a found slot keeps the shape and adds the thing in its colours, with a tick.
+      const turns = await page.evaluate(() =>
+        [...document.querySelectorAll('.scout-need')].map(n => {
+          const name = n.querySelector('img').alt;
+          const spot = document.querySelector(`.scout-thing[aria-label="${name}"]`)?.closest('.scout-spot');
+          return [name, n.style.getPropertyValue('--tilt'), spot?.style.getPropertyValue('--tilt')];
+        })
+      );
+      assert.equal(turns.length, 3);
+      for (const [name, tag, scene] of turns) assert.equal(tag, scene, `${name}: turned as in the scene`);
+      assert.equal(await page.locator('.scout-pack .scout-tag .scout-hole').count(), 1);
+      assert.equal(await page.locator('.scout-need .shape-only').count(), 3);
+      await page.click('[data-act="help"]');
+      await page.locator('.stage .help-glow').first().click({ force: true });
+      const got = page.locator('.scout-need.got');
+      assert.equal(await got.count(), 1);
+      assert.equal(await got.locator('.scout-shape .shape-only').count(), 1, 'the shape stays in its slot');
+      assert.equal(await got.locator('.scout-fill img:not(.shape-only)').count(), 1, 'the thing in colour');
+      assert.equal(await got.locator('i').innerText(), '✔');
       for (let i = 0; i < 20 && !(await page.locator('.stage.cheer').count()); i++) {
         if (await page.locator('.stage .help-glow').count())
           await page.locator('.stage .help-glow').first().click({ force: true });
