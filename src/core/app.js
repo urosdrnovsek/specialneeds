@@ -31,6 +31,7 @@ export function render(fresh = false) {
   const active = document.activeElement,
     key = !fresh && active && root.contains(active) ? focusKey(active) : null;
   root.innerHTML = String(view.render());
+  answerWay();
   if (view.title) document.title = view.title + ' · Spot & Match';
   if (key) {
     // The control that had focus may have gone (a word tile moved into its gap), or a new turn may have
@@ -171,7 +172,7 @@ function startScan() {
     list[scanIndex].classList.add('scan-on');
   };
   step();
-  scanTimer = setInterval(step, 1800);
+  scanTimer = setInterval(step, getState().child.slow ? 3000 : 1800);
 }
 function stopScan() {
   clearInterval(scanTimer);
@@ -194,10 +195,13 @@ function onDwellOver(event) {
   if (!el || el.disabled) return;
   clearTimeout(dwellTimer);
   el.classList.add('dwell-on');
-  dwellTimer = setTimeout(() => {
-    el.classList.remove('dwell-on');
-    el.click();
-  }, 1300);
+  dwellTimer = setTimeout(
+    () => {
+      el.classList.remove('dwell-on');
+      el.click();
+    },
+    getState().child.slow ? 2200 : 1300
+  );
 }
 function onDwellOut(event) {
   const el = event.target.closest('[data-act]');
@@ -206,3 +210,13 @@ function onDwellOut(event) {
 }
 
 export const currentView = () => view;
+
+/** How the child answers, on the page root for styling: the way (touch, switch, dwell or partner) and
+ * large targets. Changing it never restarts a game. */
+function answerWay() {
+  const c = getState().child,
+    d = document.documentElement.dataset;
+  if (d.access !== c.access) d.access = c.access;
+  if (c.big) d.big = 'on';
+  else delete d.big;
+}

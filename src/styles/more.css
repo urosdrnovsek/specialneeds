@@ -1995,6 +1995,13 @@
   gap: 10px;
   width: min(100%, 620px);
 }
+.ms-choices {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 780px);
+}
+.ms-finish {
+  background: #f1f7ef;
+}
 .ms-choice,
 .ms-spot {
   display: flex;
@@ -2120,6 +2127,9 @@
 @media (max-width: 560px) {
   .ms {
     gap: 8px;
+  }
+  .ms-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .ms-room {
     max-height: 28vh;

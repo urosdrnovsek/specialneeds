@@ -7,6 +7,7 @@
 // and find words (Ebbels et al., 2012, a randomised trial; Best et al., 2021). Ages 3–5 fill two
 // threads, 5–8 three, 8–12 four, with first sound and syllables as extras.
 import { html, raw } from '../../core/html.js';
+import { kept, keptTick } from '../../engine/keep.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
 import { bandStep } from '../../core/age.js';
@@ -214,21 +215,20 @@ export default {
         <span class="web-spider ${done ? 'home' : ''}" aria-hidden="true">🕷️</span>
       </div>
       <div class="web-cards" role="group" aria-label="Cards">
-        ${t.cards
-          .filter(c => !t.web.includes(c))
-          .map(
-            c =>
-              html`<button
-                class="web-card ${t.held === c ? 'held' : ''}"
-                data-act="fact"
-                data-arg="${c}"
-                data-drag="${c}"
-                aria-pressed="${t.held === c ? 'true' : 'false'}"
-                ${done ? 'disabled' : ''}
-              >
-                ${raw(tile(cardPic(c), 'sm'))}<span>${cardText(c)}</span>
-              </button>`
-          )}
+        ${t.cards.map(
+          c =>
+            html`<button
+              ${kept(t.web.includes(c), 'card')}
+              class="web-card ${t.held === c ? 'held' : ''}"
+              data-act="fact"
+              data-arg="${c}"
+              data-drag="${c}"
+              aria-pressed="${t.held === c ? 'true' : 'false'}"
+              ${done ? 'disabled' : ''}
+            >
+              ${raw(tile(cardPic(c), 'sm'))}<span>${cardText(c)}</span> ${keptTick(t.web.includes(c))}
+            </button>`
+        )}
       </div>
     </div>`;
   },

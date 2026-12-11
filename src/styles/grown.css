@@ -750,3 +750,22 @@ tbody th::first-letter {
     display: none;
   }
 }
+
+/* Child settings in two plain groups: how the child answers, and what they practise. */
+.settings-group {
+  margin: 0 0 20px;
+  padding: 14px 14px 2px;
+  border-radius: calc(var(--radius) + 6px);
+  background: #f2f6fb;
+  border: 2px solid #d5e1ee;
+}
+.settings-group > .group-title {
+  margin: 0 0 4px;
+  font-size: 1.35rem;
+}
+.settings-group > .hint {
+  margin: 0 0 12px;
+}
+.settings-group .card h3:first-child {
+  margin-top: 0;
+}

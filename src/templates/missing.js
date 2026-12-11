@@ -3,7 +3,8 @@
 // The child decides what to do:
 //  - ask for it (“Brush, please”): Teddy brings it;
 //  - find another way: the sponge on the table (or a cup);
-//  - ask for help: Teddy comes and the two of them look for it together until they find it.
+//  - ask for help: Teddy comes and the two of them look for it together until they find it;
+//  - or say they are finished: that is respected, and Teddy puts the things away.
 // Then the child paints the picture (or waters the plants) with what they chose, by tapping the tool
 // and then a part of the picture, or by dragging the tool there. The picture shows the choice: a brush
 // makes strokes and a sponge makes prints; a watering can pours a stream and a cup a splash.
@@ -48,7 +49,8 @@ export const SCENES = {
     done: {
       ask: 'You asked for the brush. Look at your brush strokes!',
       other: 'You found another way. Look at your sponge prints!',
-      help: 'You asked for help, we found the brush together, and you painted it!'
+      help: 'You asked for help, we found the brush together, and you painted it!',
+      finish: 'You said you are finished. That is fine: Teddy puts the paints away.'
     }
   },
   water: {
@@ -69,7 +71,8 @@ export const SCENES = {
     done: {
       ask: 'You asked for the watering can. The plants have flowers!',
       other: 'You found another way: a cup works too. The plants have flowers!',
-      help: 'You asked for help, we found the watering can together, and the plants have flowers!'
+      help: 'You asked for help, we found the watering can together, and the plants have flowers!',
+      finish: 'You said you are finished. That is fine: the plants can wait for later.'
     }
   }
 };
@@ -233,13 +236,13 @@ export default {
     return `${start}${verb} with the ${toolName}: tap it, then tap a ${part}.`;
   },
   doneSay: t => SCENES[t.scene].done[t.how],
-  donePic: t => toolPic(t.tool, 'ms-done-pic'),
+  donePic: t => (t.how === 'finish' ? actionPic('finished') : toolPic(t.tool, 'ms-done-pic')),
   // Kept with the turn so a grown-up can see how the child solved the problem.
   how: t => t.how,
   model(t) {
     const s = SCENES[t.scene];
     if (t.phase === 'choose')
-      return `Any of these works: “${s.ask}”, ${s.use.toLowerCase()}, or ask for help.`;
+      return `Any of these works: “${s.ask}”, ${s.use.toLowerCase()}, ask for help, or say you are finished.`;
     if (t.phase === 'look') return `Look ${SPOTS[t.hidden].word.toLowerCase()}.`;
     if (!t.held) return `Tap the ${t.tool === 'can' ? 'watering can' : t.tool} to pick it up.`;
     const next = s.parts.find(p => t.parts.includes(p.id) && !t.done.includes(p.id));
@@ -285,6 +288,9 @@ export default {
           </button>
           <button class="ms-choice ms-help" data-act="msHelp">
             ${actionPic('help')}<span>Help, please</span>
+          </button>
+          <button class="ms-choice ms-finish" data-act="msFinish">
+            ${actionPic('finished')}<span>I’m finished</span>
           </button>
         </div>
       </div>`;
@@ -367,6 +373,14 @@ export default {
       t.how = 'help';
       t.phase = 'look';
       return 'say';
+    },
+    // Saying “finished” is a good answer too: the child is listened to, and the turn ends kindly.
+    // It ends this game (not only this turn): the next activity, or the end of the session, follows.
+    msFinish(t, st, arg, activity) {
+      if (st.done || t.phase !== 'choose') return;
+      t.how = 'finish';
+      if (activity) activity.trials = Math.min(activity.trials, activity.done + 1);
+      return 'right';
     },
     msLook(t, st, spot) {
       if (st.done || t.phase !== 'look' || !SPOTS[spot] || t.looked.includes(spot)) return;

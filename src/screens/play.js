@@ -16,6 +16,7 @@ import { TEMPLATES } from '../templates/index.js';
 import { REWARDS } from '../rewards/index.js';
 import { KIDS, kidSvg, courseFor } from '../art/children.js';
 import { bandOf } from '../core/age.js';
+import { ANSWER_WAYS } from '../data/answer.js';
 import { star, ICONS } from '../art/scenes.js';
 import { actionPic, actionLabel } from '../art/actions.js';
 import { render, mount } from '../core/app.js';
@@ -236,6 +237,8 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       else if (!voiceOn()) await sleep(Math.max(1400, Math.min(3000, st.doneSay.length * 35)));
       else if (!chatty()) await sleep(1400);
       await sleep(reducedMotion() ? 300 : 700);
+      // Extra time (how the child answers): a longer look at what happened before the next turn.
+      if (getState().child.slow) await sleep(1500);
       // Some games finish with something to watch (Teddy eating what was counted): let it finish.
       if (!reducedMotion() && t.linger) await sleep(t.linger(task));
       if (!alive) return;
@@ -259,7 +262,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       say(`Next: ${goal().activity}.`);
       setTimeout(
         () => alive && phase === 'between' && !paused && startActivity(),
-        reducedMotion() ? 1200 : 2200
+        (reducedMotion() ? 1200 : 2200) + (getState().child.slow ? 2000 : 0)
       );
       return;
     }
@@ -313,6 +316,14 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
         ? 'Finished.'
         : `You did it${name ? ', ' + name : ''}! Well done!${friend ? ` Thank you for playing with ${friend.name}.` : ''}`
     );
+  }
+
+  /** A template hook returns [action, argument] for the toolbar's Change my answer or Something else. */
+  function runHook(hook) {
+    if (phase !== 'task' || busy || paused || !task || st.done) return;
+    const [name, arg] = hook?.(task, st) || [];
+    const fn = name && tpl().act?.[name];
+    if (fn) onResult(fn.call(tpl().act, task, st, arg, activity(), goal()));
   }
 
   function stopEarly() {
@@ -432,7 +443,25 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
           ? html`<p class="trying">
               Trying: <b>${g.activity}</b><span class="wide-only"> (not saved to progress)</span>
             </p>`
-          : schedule()}${tokens()}
+          : schedule()}
+        <span class="grown-tools">
+          <button
+            class="top-tool voice-switch ${voiceOn() ? '' : 'off'}"
+            data-act="voiceSwitch"
+            aria-pressed="${voiceOn() ? 'true' : 'false'}"
+            aria-label="${voiceOn()
+              ? 'Voice on. Turn it off so a grown-up can read aloud'
+              : 'Voice off: a grown-up reads. Turn the voice on'}"
+          >
+            ${voiceOn()
+              ? html`<span aria-hidden="true">🔊</span><span class="wide-only"> Voice on</span>`
+              : html`<span aria-hidden="true">🔇</span><span class="wide-only"> Voice off</span>`}
+          </button>
+          <button class="top-tool why-btn" data-act="why" aria-label="Grown-up notes and controls">
+            <span aria-hidden="true">📖</span><span class="wide-only"> Grown-up</span>
+          </button>
+        </span>
+        ${tokens()}
       </header>
       <h1 class="visually-hidden" tabindex="-1">${g.activity}</h1>
       <p class="say-line" ${voiceOn() ? '' : html`aria-live="polite"`}>
@@ -447,7 +476,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       <div class="stage ${st.done ? 'cheer' : ''}" data-help="${st.level}">
         ${t.view(task, st, activity(), g)}
       </div>
-      <footer class="play-tools">
+      <footer class="play-tools ${t.undo || t.other ? 'has-choice' : ''}">
         <button class="tool help-btn" data-act="help" ${st.level >= 3 || st.done ? 'disabled' : ''}>
           ${actionLabel('help')}
         </button>
@@ -458,29 +487,36 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
         >
           ${actionLabel('again')}
         </button>
-        <button
-          class="tool voice-switch ${voiceOn() ? '' : 'off'}"
-          data-act="voiceSwitch"
-          aria-pressed="${voiceOn() ? 'true' : 'false'}"
-          aria-label="${voiceOn()
-            ? 'Voice on. Turn it off so a grown-up can read aloud'
-            : 'Voice off: a grown-up reads. Turn the voice on'}"
-        >
-          ${voiceOn()
-            ? html`<span aria-hidden="true">🔊</span> Voice on`
-            : html`<span aria-hidden="true">🔇</span> Voice off`}
-        </button>
         <button class="tool" data-act="pause">${actionLabel('break')}</button>
-        <button class="tool why-btn" data-act="why" aria-label="Grown-up notes and controls">
-          <span aria-hidden="true">📖</span> Grown-up
+        <button class="tool stop" data-act="stop" aria-label="Finished: stop playing for now">
+          ${actionLabel('finished')}
         </button>
-        <button class="tool stop" data-act="stop"><span aria-hidden="true">🏠</span> Stop</button>
+        ${t.undo || t.other ? choiceTools(t) : ''}
         ${st.level
           ? html`<span class="help-level" aria-live="polite">Help: ${HELP_STEPS[st.level]}</span>`
           : ''}
       </footer>
       ${paused ? (rehearsalOpen() ? rehearsalOverlay() : whyOpen ? whyOverlay() : breakOverlay()) : ''}
     </section>`;
+  }
+
+  // Change my answer (when the last choice can be taken back) and Something else (when the game asks
+  // what the child would like). Games that have them always show them, greyed when not available, so
+  // nothing moves on the screen.
+  function choiceTools(t) {
+    const can = hook => !st.done && !busy && !!hook?.(task, st);
+    return html`<span class="choice-tools">
+      ${t.undo
+        ? html`<button class="tool change-btn" data-act="changeAnswer" ${can(t.undo) ? '' : 'disabled'}>
+            ${actionLabel('change')}
+          </button>`
+        : ''}
+      ${t.other
+        ? html`<button class="tool else-btn" data-act="somethingElse" ${can(t.other) ? '' : 'disabled'}>
+            ${actionLabel('else')}
+          </button>`
+        : ''}
+    </span>`;
   }
 
   // For grown-ups: why this game, what the research says (with the studies), how to help, and what
@@ -527,6 +563,39 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
     </div>`;
   }
 
+  // How the child answers, changed while the game waits: the same turn carries on afterwards.
+  function answerControls() {
+    const c = getState().child;
+    return html`<fieldset class="why-modes why-answer">
+      <legend>How does the child answer?</legend>
+      ${ANSWER_WAYS.map(
+        ([id, name]) =>
+          html`<label class="why-mode ${c.access === id ? 'on' : ''}"
+            ><input
+              type="radio"
+              name="answer-way"
+              value="${id}"
+              data-act="answerWay"
+              data-arg="${id}"
+              ${c.access === id ? 'checked' : ''}
+            /><b>${name}</b></label
+          >`
+      )}
+      ${[
+        ['big', 'Large targets'],
+        ['slow', 'Extra time']
+      ].map(
+        ([key, name]) =>
+          html`<label class="why-mode ${c[key] ? 'on' : ''}"
+            ><input type="checkbox" data-act="answerAid" data-arg="${key}" ${c[key] ? 'checked' : ''} /><b
+              >${name}</b
+            ></label
+          >`
+      )}
+      <small>Your child keeps the same turn and the same level.</small>
+    </fieldset>`;
+  }
+
   // Grown-up controls while the game waits: how to play (for games with two ways) and holding the level.
   function controls() {
     const t = tpl(),
@@ -534,6 +603,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       mode = entry().mode || t.modes?.[0]?.[0];
     return html`<section class="why-controls">
       <h3>Grown-up controls</h3>
+      ${answerControls()}
       ${t.modes
         ? html`<fieldset class="why-modes">
             <legend>How to play</legend>
@@ -703,6 +773,28 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
           whyOpen = false;
           render();
           instruct();
+        },
+        // The toolbar's Change my answer and Something else run the game's own action for them.
+        changeAnswer() {
+          runHook(tpl().undo);
+        },
+        somethingElse() {
+          runHook(tpl().other);
+        },
+        // How the child answers: changing it keeps the current turn exactly as it is.
+        answerWay(arg) {
+          if (!ANSWER_WAYS.some(([id]) => id === arg)) return;
+          update(s => {
+            s.child.access = arg;
+          });
+          render();
+        },
+        answerAid(arg) {
+          if (arg !== 'big' && arg !== 'slow') return;
+          update(s => {
+            s.child[arg] = !s.child[arg];
+          });
+          render();
         },
         // Switches between a game's two ways to play (saved for this game); the current turn restarts.
         mode(arg) {

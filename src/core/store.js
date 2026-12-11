@@ -19,6 +19,8 @@ export function defaultChild() {
     sounds: true,
     voiceName: '', // '' = the calmest natural woman's voice on this device
     calm: false, // fewer items, plainer screens
+    big: false, // large targets (how the child answers; the game and level stay the same)
+    slow: false, // extra time: slower scanning, longer dwell, longer pauses between turns
     help: 'least', // least: help after a try | errorless: show first, then fade
     rewards: ['bubbles', 'music', 'garden'],
     activities: 3, // activities per session before the reward

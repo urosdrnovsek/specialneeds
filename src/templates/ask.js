@@ -146,6 +146,9 @@ export default {
   view(t, st) {
     return t.more ? moreView(t) : wantView(t, st);
   },
+  // Toolbar: Change my answer empties the board; Something else brings other toys to choose from.
+  undo: t => (t.phase === 'ask' && t.strip.length ? ['clear'] : null),
+  other: t => (!t.more && t.phase === 'ask' ? ['askOther'] : null),
   act: {
     core(t, st) {
       if (t.phase !== 'ask') return;
@@ -161,6 +164,17 @@ export default {
     clear(t) {
       if (t.phase !== 'ask') return;
       t.strip = [];
+      return 'step';
+    },
+    // The child wants something that is not on the board: Teddy brings other toys, in the same places.
+    askOther(t, st) {
+      if (t.more || t.phase !== 'ask') return;
+      const all = Object.keys(PLAY),
+        rest = all.filter(id => !t.things.includes(id)),
+        start = (t.others = (t.others || 0) + 1) * t.things.length;
+      t.things = t.things.map((_, i) => rest[(start + i) % rest.length]);
+      t.strip = t.strip.filter(x => x.core);
+      st.sayNow = 'Something else? Teddy brings other toys.';
       return 'step';
     },
     speak(t, st) {
@@ -210,7 +224,7 @@ export default {
       if (t.phase !== 'check') return;
       return give(t, st, t.given, `Yes, the ${label(t.given)} is fine too. Here you are!`);
     },
-    hold(t, st) {
+    pickToy(t, st) {
       if (t.phase !== 'play' || PLAY[t.target].taps) return;
       t.held = true;
       st.sayNow = `Now tap the ${SPOT_NAME[PLAY[t.target].spot]}.`;
@@ -364,7 +378,7 @@ function boardFor(t, st) {
               </span>`
           : html`<button
               class="hand-toy ${t.held ? 'held' : ''}"
-              data-act="hold"
+              data-act="pickToy"
               data-drag="${t.target}"
               aria-label="${label(t.target)}: pick it up, then tap the ${SPOT_NAME[p.spot]}"
             >

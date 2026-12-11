@@ -7,6 +7,7 @@
 // 2020). Ages 3–5 build “who + doing”; 5–8 “who + doing + who”; 8–12 also build passives (“The cat is
 // chased by the dog”), where the first word is not the one doing it.
 import { html, raw } from '../../core/html.js';
+import { kept, keptTick } from '../../engine/keep.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
 import { bandStep } from '../../core/age.js';
@@ -178,23 +179,28 @@ export default {
         )}
       </div>
       <div class="pup-cards" role="group" aria-label="Word cards">
-        ${t.cards
-          .filter(c => !t.slots.includes(c))
-          .map(
-            c =>
-              html`<button
-                class="pup-card ${ANIMALS[c] ? 'animal' : 'verb'} ${t.held === c ? 'held' : ''}"
-                data-act="card"
-                data-arg="${c}"
-                data-drag="${c}"
-                aria-pressed="${t.held === c ? 'true' : 'false'}"
-              >
-                ${cardFace(t, c)}
-              </button>`
-          )}
+        ${t.cards.map(
+          c =>
+            html`<button
+              ${kept(t.slots.includes(c), 'card')}
+              class="pup-card ${ANIMALS[c] ? 'animal' : 'verb'} ${t.held === c ? 'held' : ''}"
+              data-act="card"
+              data-arg="${c}"
+              data-drag="${c}"
+              aria-pressed="${t.held === c ? 'true' : 'false'}"
+            >
+              ${cardFace(t, c)} ${keptTick(t.slots.includes(c))}
+            </button>`
+        )}
         <button class="big-btn go pup-show" data-act="show">▶ Show</button>
       </div>
     </div>`;
+  },
+  // Toolbar: Change my answer puts a held card back, or takes the last word card off the sentence.
+  undo(t) {
+    if (t.held) return ['card', t.held];
+    const i = (t.moves || []).filter(x => t.slots[x]).at(-1);
+    return i === undefined ? null : ['place', i];
   },
   act: {
     card(t, st, c) {
@@ -212,9 +218,11 @@ export default {
           return 'step';
         }
         t.slots[i] = null;
+        t.moves = (t.moves || []).filter(x => x !== i);
         return 'step';
       }
       t.slots[i] = t.held;
+      t.moves = [...(t.moves || []).filter(x => x !== i), i];
       t.held = null;
       return 'step';
     },

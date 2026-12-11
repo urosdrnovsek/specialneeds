@@ -6,6 +6,7 @@
 // and Sam's body turns from hot red to cool blue. Older children get more clues and less plain stories.
 // It is pretend: the game never measures how calm a child is.
 import { html, raw } from '../../core/html.js';
+import { kept, keptTick } from '../../engine/keep.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
 import { bandStep } from '../../core/age.js';
@@ -187,20 +188,19 @@ export default {
         </div>
         <div class="bc-tray" role="group" aria-label="${mapping ? 'Body clues' : 'Calming ideas'}">
           ${mapping
-            ? t.tray
-                .filter(c => !t.placed.includes(c))
-                .map(
-                  c =>
-                    html`<button
-                      class="bc-chip ${t.held === c ? 'held' : ''}"
-                      data-act="clue"
-                      data-arg="${c}"
-                      data-drag="${c}"
-                      aria-pressed="${t.held === c ? 'true' : 'false'}"
-                    >
-                      ${raw(tile(CLUES[c].pic))}<span>${CLUES[c].name}</span>
-                    </button>`
-                )
+            ? t.tray.map(
+                c =>
+                  html`<button
+                    ${kept(t.placed.includes(c), 'card')}
+                    class="bc-chip ${t.held === c ? 'held' : ''}"
+                    data-act="clue"
+                    data-arg="${c}"
+                    data-drag="${c}"
+                    aria-pressed="${t.held === c ? 'true' : 'false'}"
+                  >
+                    ${raw(tile(CLUES[c].pic))}<span>${CLUES[c].name}</span> ${keptTick(t.placed.includes(c))}
+                  </button>`
+              )
             : t.tools.map(
                 k =>
                   html`<button

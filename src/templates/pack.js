@@ -3,6 +3,7 @@
 // ticks itself as things go in, so the child learns to use a checklist, a common classroom support for
 // planning and organising. Closing the bag too soon starts a check of the list, item by item.
 import { html, raw } from '../core/html.js';
+import { kept, keptTick } from '../engine/keep.js';
 import { picture, label } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
 import { rng } from '../core/util.js';
@@ -79,20 +80,19 @@ export default {
       </div>
       <div class="pack-room">
         <div class="pack-shelf" role="group" aria-label="Things to pack">
-          ${t.shelf
-            .filter(id => !t.packed.includes(id))
-            .map(
-              id =>
-                html`<button
-                  class="thing pack-thing ${st.wrongId === id ? 'nope' : ''}"
-                  data-act="pack"
-                  data-arg="${id}"
-                  data-drag="${id}"
-                  aria-label="${label(id)}"
-                >
-                  ${picture(id)}
-                </button>`
-            )}
+          ${t.shelf.map(
+            id =>
+              html`<button
+                ${kept(t.packed.includes(id), 'gap')}
+                class="thing pack-thing ${st.wrongId === id ? 'nope' : ''}"
+                data-act="pack"
+                data-arg="${id}"
+                data-drag="${id}"
+                aria-label="${label(id)}"
+              >
+                ${picture(id)} ${keptTick(t.packed.includes(id))}
+              </button>`
+          )}
         </div>
         <div
           class="pack-bag ${t.closed ? 'closed' : ''}"

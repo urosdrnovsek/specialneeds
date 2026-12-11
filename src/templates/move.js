@@ -5,6 +5,7 @@
 // it work? If it was tricky they change the plan (stand closer, hold a chair) and try again.
 // The app cannot see the movement: "I did it" is the child's own check, never a measurement.
 import { html, raw } from '../core/html.js';
+import { kept, keptTick } from '../engine/keep.js';
 import { pickTarget } from '../engine/session.js';
 import { rng } from '../core/util.js';
 import { ICONS } from '../art/scenes.js';
@@ -253,19 +254,19 @@ export default {
       </div>
       <div class="move-act">
         ${t.phase === 'plan'
-          ? t.order
-              .filter(i => !t.plan.includes(i))
-              .map(
-                i =>
-                  html`<button
-                    class="move-card ${st.wrongId === String(i) ? 'nope' : ''}"
-                    data-act="card"
-                    data-arg="${i}"
-                    data-drag="${i}"
-                  >
-                    <span class="move-icon" aria-hidden="true">${t.m.steps[i][0]}</span>${t.m.steps[i][1]}
-                  </button>`
-              )
+          ? t.order.map(
+              i =>
+                html`<button
+                  ${kept(t.plan.includes(i), 'card')}
+                  class="move-card ${st.wrongId === String(i) ? 'nope' : ''}"
+                  data-act="card"
+                  data-arg="${i}"
+                  data-drag="${i}"
+                >
+                  <span class="move-icon" aria-hidden="true">${t.m.steps[i][0]}</span>${t.m.steps[i][1]}
+                  ${keptTick(t.plan.includes(i))}
+                </button>`
+            )
           : t.phase === 'do'
             ? html`<p class="move-now">
                   Get up and do step ${t.doing + 1}:

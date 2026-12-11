@@ -4,6 +4,7 @@
 // an established practice for autistic children; this is a picture-by-picture model, not a video.
 // The app cannot see the child do the steps: the grown-up watches.
 import { actionLabel } from '../art/actions.js';
+import { kept, keptTick } from '../engine/keep.js';
 import { html, raw } from '../core/html.js';
 import { picture } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
@@ -222,19 +223,18 @@ export default {
         )}
       </ol>
       <div class="model-cards">
-        ${t.order
-          .filter(i => !t.done.includes(i))
-          .map(
-            i =>
-              html`<button
-                class="model-card ${st.wrongId === String(i) ? 'nope' : ''}"
-                data-act="did"
-                data-arg="${i}"
-                data-drag="${i}"
-              >
-                ${picture(steps[i][0])}<span>${steps[i][1]}</span>
-              </button>`
-          )}
+        ${t.order.map(
+          i =>
+            html`<button
+              ${kept(t.done.includes(i), 'card')}
+              class="model-card ${st.wrongId === String(i) ? 'nope' : ''}"
+              data-act="did"
+              data-arg="${i}"
+              data-drag="${i}"
+            >
+              ${picture(steps[i][0])}<span>${steps[i][1]}</span> ${keptTick(t.done.includes(i))}
+            </button>`
+        )}
       </div>
     </div>`;
   },

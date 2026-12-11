@@ -4,6 +4,7 @@
 // splashes into the river and comes back. With the bridge whole, the explorer walks across. Words have
 // two-letter sounds (sh, ch, ck, ng, ll) and two-consonant blends: segmenting and spelling (phonics).
 import { html, raw } from '../../core/html.js';
+import { kept, keptTick } from '../../engine/keep.js';
 import { picture } from '../../data/vocab.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
@@ -76,20 +77,19 @@ export default {
         <span class="bridge-walker" aria-hidden="true">${raw(explorer)}</span>
       </div>
       <div class="bridge-stones" role="group" aria-label="Letter stones">
-        ${t.stones
-          .filter(x => !t.put.includes(x.i))
-          .map(
-            x =>
-              html`<button
-                class="bridge-stone ${st.wrongId === 'st' + x.i ? 'nope splash' : ''}"
-                data-act="stone"
-                data-arg="${x.i}"
-                data-drag="st${x.i}"
-                aria-label="Letters ${x.s.split('').join(' ')}"
-              >
-                ${x.s}
-              </button>`
-          )}
+        ${t.stones.map(
+          x =>
+            html`<button
+              ${kept(t.put.includes(x.i), 'gap')}
+              class="bridge-stone ${st.wrongId === 'st' + x.i ? 'nope splash' : ''}"
+              data-act="stone"
+              data-arg="${x.i}"
+              data-drag="st${x.i}"
+              aria-label="Letters ${x.s.split('').join(' ')}"
+            >
+              ${x.s} ${keptTick(t.put.includes(x.i))}
+            </button>`
+        )}
       </div>
     </div>`;
   },

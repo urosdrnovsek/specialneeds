@@ -38,6 +38,10 @@
 /* Picture schedule (first – then) */
 .schedule {
   display: flex;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
   gap: 6px;
   margin: 0;
   padding: 6px;
@@ -152,9 +156,43 @@
   background: #fff6d6;
   border-color: #f2c84b;
 }
-.tool.stop {
+/* The child's four always come first, in the same order: Help, Again, Break, Finished. Then the
+   game's Change my answer / Something else, then the grown-up's Voice and notes on the far side. */
+.choice-tools {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.choice-tools {
+  padding-left: 12px;
+  border-left: 3px dotted var(--line);
+}
+/* The grown-up's own controls sit apart, at the top: voice on/off and the notes. */
+.grown-tools {
+  display: flex;
+  gap: 8px;
   margin-left: auto;
-  color: var(--ink-soft);
+}
+.top-tool {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: #fff;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+.choice-tools .tool:disabled {
+  opacity: 0.45;
+}
+.change-btn {
+  background: #fff3e8;
+  border-color: #efb98f;
+}
+.else-btn {
+  background: #f4f0ff;
+  border-color: #c9bbf0;
 }
 .help-level {
   font-size: 0.85rem;
@@ -818,5 +856,78 @@
   }
   .rh-tag {
     font-size: 0.75rem;
+  }
+}
+
+/* How the child answers, in the grown-up panel: two columns of short choices. */
+.why-answer {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.why-answer legend,
+.why-answer > small {
+  grid-column: 1 / -1;
+  color: #4d5a5e;
+}
+.why-answer legend {
+  color: inherit;
+}
+.why-answer .why-mode input {
+  grid-row: auto;
+}
+
+/* Large targets (how the child answers): every game choice at least 88px, with more room between
+ * them, and bigger toolbar buttons. The game and its level stay the same. */
+:root[data-big] .stage button:not([data-kept='gap']) {
+  min-width: 88px;
+  min-height: 88px;
+}
+:root[data-big] .stage {
+  font-size: 1.12rem;
+}
+@media (min-width: 760px) {
+  :root[data-big] .play-tools .tool {
+    min-height: 68px;
+    padding: 10px 24px;
+    font-size: 1.15rem;
+  }
+}
+
+/* Phones: the game's choice tools get their own row above the others, which stay on one row. */
+@media (max-width: 640px) {
+  .play-tools.has-choice {
+    flex-wrap: wrap;
+  }
+  .choice-tools {
+    order: -1;
+    flex: 1 0 100%;
+    gap: 6px;
+    padding-left: 0;
+    border-left: 0;
+  }
+  .choice-tools .tool {
+    flex: 1 1 0;
+  }
+  .top-tool {
+    padding: 6px 10px;
+  }
+}
+@media (max-width: 520px) {
+  .play-top {
+    gap: 6px;
+  }
+  .grown-tools {
+    gap: 4px;
+  }
+  .top-tool {
+    min-height: 40px;
+    min-width: 40px;
+    padding: 4px 8px;
+  }
+  .tokens {
+    gap: 2px;
+  }
+  .token {
+    width: 28px;
+    height: 28px;
   }
 }

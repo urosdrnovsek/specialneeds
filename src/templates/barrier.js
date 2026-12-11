@@ -15,6 +15,7 @@
 // A large turn card marks each handoff, and either person can tap Ready. Nothing is timed, and the app
 // never judges what the child said: only the grown-up knows that.
 import { html, raw } from '../core/html.js';
+import { kept } from '../engine/keep.js';
 import { pickTarget } from '../engine/session.js';
 import { bandOf } from '../core/age.js';
 import { rng } from '../core/util.js';
@@ -402,21 +403,21 @@ export default {
     };
     return html`<div class="bb bb-build ${t.checked ? 'checked' : ''}">
       <div class="bb-tray" data-drop="tray" role="group" aria-label="Your blocks">
-        ${left.length
-          ? left.map(
-              c =>
-                html`<button
-                  class="bb-piece ${t.picked === c ? 'on' : ''}"
-                  data-act="bbPick"
-                  data-arg="${c}"
-                  data-drag="b:${c}"
-                  aria-pressed="${t.picked === c}"
-                  aria-label="${c} block"
-                >
-                  ${raw(colourPic(c))}
-                </button>`
-            )
-          : html`<span class="bb-tray-empty">All your blocks are on the table</span>`}
+        ${(left.length ? t.colours : []).map(
+          c =>
+            html`<button
+              ${kept(!left.includes(c), 'gap')}
+              class="bb-piece ${t.picked === c ? 'on' : ''}"
+              data-act="bbPick"
+              data-arg="${c}"
+              data-drag="b:${c}"
+              aria-pressed="${t.picked === c}"
+              aria-label="${c} block"
+            >
+              ${raw(colourPic(c))}
+            </button>`
+        )}
+        ${left.length ? '' : html`<span class="bb-tray-empty">All your blocks are on the table</span>`}
       </div>
       <div class="bb-table-row">
         <div class="bb-table" role="group" aria-label="Your building">
@@ -445,6 +446,13 @@ export default {
       </div>
       <button class="bb-go" data-act="bbCheck">${raw(COMPARE)} Compare</button>
     </div>`;
+  },
+  // Toolbar: Change my answer puts a picked block back, or takes the last placed block off the table.
+  undo(t, st) {
+    if (st.done || t.phase !== 'build') return null;
+    if (t.picked) return ['bbPick', t.picked];
+    const c = (t.moves || []).filter(i => t.built[i]?.length).at(-1);
+    return c === undefined ? null : ['bbPut', String(c)];
   },
   act: {
     bbReady(t, st) {
@@ -503,11 +511,14 @@ export default {
           return 'step';
         }
         col.push(t.picked);
+        t.moves = [...(t.moves || []), +arg];
         t.picked = null;
         return 'step';
       }
       if (col.length) {
         col.pop();
+        const at = (t.moves || []).lastIndexOf(+arg);
+        if (at >= 0) t.moves.splice(at, 1);
         return 'step';
       }
       st.sayNow = 'Tap a block first, then tap here.';

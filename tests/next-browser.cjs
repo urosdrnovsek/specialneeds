@@ -1127,7 +1127,14 @@ function state(child = {}, goals = null) {
       'startNext',
       'stop',
       'voiceSwitch',
-      'why'
+      'why',
+      'changeAnswer',
+      'somethingElse',
+      'answerWay',
+      'answerAid',
+      'mode',
+      'hold',
+      'addTurn'
     ];
     for (const t of Object.values(TEMPLATES))
       for (const name of Object.keys(t.act || {}))
@@ -3486,6 +3493,128 @@ function state(child = {}, goals = null) {
         await page.waitForTimeout(40);
       }
       assert(await page.locator('.end').count(), 'Something’s Missing finishes');
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+  }
+
+  // Release: stable choices, how the child answers (kept apart from what they practise), the
+  // communication toolbar, and saying “finished” in Something's Missing.
+  {
+    // Stable choices: a packed thing leaves its outline, so nothing else moves.
+    {
+      const { context, page, errors } = await open('#/play', { seed: state({}, ['pack-bag']) });
+      await page.waitForSelector('.pack-thing');
+      const before = await page
+        .locator('.pack-thing')
+        .evaluateAll(es => es.map(e => [e.dataset.arg, Math.round(e.getBoundingClientRect().left)]));
+      await page.click('[data-act="help"]');
+      await page.click('[data-act="help"]');
+      await page.locator('.stage .help-glow').first().click();
+      await page.waitForSelector('.pack-thing[data-kept="gap"]');
+      const after = await page
+        .locator('.pack-thing')
+        .evaluateAll(es => es.map(e => [e.dataset.arg, Math.round(e.getBoundingClientRect().left)]));
+      assert.deepEqual(after, before, 'the other things stay where they were');
+      assert(await page.locator('.pack-thing[data-kept="gap"]').first().isDisabled());
+      assert.equal(await page.locator('.choice-tools').count(), 0, 'no choice tools where none apply');
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    // The toolbar: Help, Again, Break, Finished first, then Change my answer and Something else.
+    {
+      const { context, page, errors } = await open('#/play', { seed: state({}, ['market-stall']) });
+      await page.waitForSelector('.stall-tile');
+      assert.deepEqual(
+        await page.locator('.play-tools > .tool').evaluateAll(es => es.map(e => e.dataset.act)),
+        ['help', 'again', 'pause', 'stop']
+      );
+      assert.match(await page.locator('[data-act="stop"]').innerText(), /Finished/);
+      assert(await page.locator('[data-act="changeAnswer"]').isDisabled(), 'nothing to change yet');
+      const tiles = await page.locator('.stall-tile').count();
+      await page.locator('[data-act="tile"][data-arg^="size:"]').first().click();
+      await page.locator('[data-act="tile"][data-arg^="colour:"]').first().click();
+      assert.equal(await page.locator('.stall-tile.on').count(), 2);
+      assert.equal(await page.locator('.stall-tile').count(), tiles, 'chosen tiles stay in place');
+      await page.click('[data-act="changeAnswer"]');
+      assert.equal(await page.locator('.stall-tile.on').count(), 1, 'the last word is taken back');
+      assert.match(await page.locator('.stall-tile.on').innerText(), /big|small/, 'the first word is kept');
+      const colour = await page
+        .locator('[data-act="tile"][data-arg^="colour:"]')
+        .first()
+        .getAttribute('data-arg');
+      await page.click('[data-act="somethingElse"]');
+      assert.notEqual(
+        await page.locator('[data-act="tile"][data-arg^="colour:"]').first().getAttribute('data-arg'),
+        colour,
+        'something else: another kind of thing, with its own colours'
+      );
+      assert.equal(await page.locator('.stall-tile.on').count(), 0);
+      // How the child answers can change mid-turn; the turn stays exactly as it was.
+      await page.locator('[data-act="tile"][data-arg^="size:"]').last().click();
+      const stage = await page.locator('.stage').innerHTML();
+      await page.click('[data-act="why"]');
+      await page.click('[data-act="answerWay"][data-arg="adult"]');
+      await page.click('[data-act="answerAid"][data-arg="big"]');
+      await page.click('[data-act="resume"]');
+      assert.equal(await page.locator('.stage').innerHTML(), stage, 'the same turn carries on');
+      const child = (await saved(page)).child;
+      assert.equal(child.access, 'adult');
+      assert.equal(child.big, true);
+      assert.equal(await page.evaluate(() => document.documentElement.dataset.big), 'on');
+      const size = await page
+        .locator('[data-act="tile"]')
+        .first()
+        .evaluate(e => e.getBoundingClientRect().height);
+      assert(size >= 88, 'large targets: ' + size);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    // Puppet show: Change my answer takes the last word card off the sentence.
+    {
+      const { context, page, errors } = await open('#/play', { seed: state({}, ['puppet-show']) });
+      await page.waitForSelector('.pup-card');
+      await page.locator('.pup-card').first().click();
+      await page.locator('[data-act="place"]').first().click();
+      assert.equal(await page.locator('.pup-card[data-kept]').count(), 1);
+      await page.click('[data-act="changeAnswer"]');
+      assert.equal(await page.locator('.pup-card[data-kept]').count(), 0, 'the card is back');
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    // Child settings: two plain groups.
+    {
+      const { context, page, errors } = await open('#/grown/child', { seed: state() });
+      await page.waitForSelector('#g-answer');
+      assert.match(await page.locator('#g-answer').innerText(), /How does the child answer\?/);
+      assert.match(await page.locator('#g-practise').innerText(), /What are we practising\?/);
+      for (const id of ['#f-big', '#f-slow', '#f-calm'])
+        assert.equal(await page.locator(`.settings-group:first-of-type ${id}`).count(), 1, id);
+      assert.match(
+        await page.locator('.settings-group').nth(1).innerText(),
+        /Games for ages[\s\S]*How help is given/
+      );
+      await page.check('#f-slow');
+      assert.equal((await saved(page)).child.slow, true);
+      await axeCheck(page, 'child settings');
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    // Something's Missing: saying “finished” is respected and ends the game.
+    {
+      const { context, page, errors } = await open('#/play', { seed: state({}, ['something-missing']) });
+      await page.waitForSelector('.ms-choose');
+      assert.equal(await page.locator('.ms-choice').count(), 4);
+      await page.click('[data-act="msFinish"]');
+      assert.match(await page.locator('.say-text').innerText(), /You said you are finished\. That is fine/);
+      await page.waitForSelector('.end, .choose-reward, .reward-screen', { timeout: 9000 });
+      assert.deepEqual(
+        (await saved(page)).trials.filter(x => x.g === 'something-missing').map(x => x.how),
+        ['finish']
+      );
+      await page.goto('https://spot-match.test/#/grown/progress');
+      await page.waitForSelector('.solved-ways');
+      assert.match(await page.locator('.solved-ways').innerText(), /Said “finished”: 1/);
       assert.deepEqual(errors, []);
       await context.close();
     }

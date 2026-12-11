@@ -140,6 +140,7 @@ export default {
       kinds: round ? KINDS : KINDS.slice(1),
       tiles,
       put: {},
+      order: [], // the words in the order they were chosen, for Change my answer
       given: null,
       puzzled: false,
       changes: 0
@@ -164,6 +165,14 @@ export default {
     const g = t.given;
     return `<svg viewBox="0 0 ${g.n * 36 + 8} 40" aria-hidden="true">${row(t.thing, g.size, g.colour, g.n, (g.n * 36 + 8) / 2, 38)}</svg>`;
   },
+  // Toolbar: Change my answer takes back the last word (or, after Teddy brings it, asks again);
+  // Something else (My choice) shows another kind of thing.
+  undo(t) {
+    if (t.mode === 'choice' && t.given) return ['change'];
+    const k = (t.order || []).at(-1);
+    return k ? ['clear', k] : null;
+  },
+  other: t => (t.mode === 'choice' && !t.given ? ['stallOther'] : null),
   // Keyboard focus after a word moves into its gap, after asking or after changing one's mind: the next
   // useful control. In Match the order it never points at the right word (that would give the answer).
   focus(t) {
@@ -276,10 +285,12 @@ export default {
       // Tapping the chosen tile again takes the word out (the tile stays where it is).
       if (t.put[k] === value) {
         delete t.put[k];
+        t.order = (t.order || []).filter(x => x !== k);
         t.given = null;
         return 'step';
       }
       t.put[k] = value;
+      t.order = [...(t.order || []).filter(x => x !== k), k];
       t.given = null;
       t.puzzled = false;
       // The tile stays where it is, so keyboard focus moves on to the next word or to Ask Teddy.
@@ -290,7 +301,25 @@ export default {
       if (st.done) return;
       if (t.given) t.changes++;
       delete t.put[k];
+      t.order = (t.order || []).filter(x => x !== k);
       t.given = null;
+      return 'step';
+    },
+    // My choice: the child would like something else from the stall. Teddy shows the next kind of
+    // thing, with its own colour words in the same places.
+    stallOther(t, st) {
+      if (st.done || t.mode !== 'choice') return;
+      const kinds = Object.keys(GOODS);
+      t.thing = kinds[(kinds.indexOf(t.thing) + 1) % kinds.length];
+      t.tiles = t.tiles.map((x, i, all) => {
+        if (x.kind !== 'colour') return x;
+        const v = GOODS[t.thing].colours[all.slice(0, i).filter(y => y.kind === 'colour').length];
+        return { kind: 'colour', v, w: v };
+      });
+      t.put = {};
+      t.order = [];
+      t.given = null;
+      st.sayNow = `Something else? Teddy has ${GOODS[t.thing].many} too.`;
       return 'step';
     },
     ask(t, st) {

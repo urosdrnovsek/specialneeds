@@ -6,6 +6,7 @@
 // chair, hair) and look-alikes that do not rhyme (bear, ear). Rhyme awareness is part of phonological
 // awareness, one of the National Reading Panel's areas; it is practised here, not measured.
 import { html, raw } from '../../core/html.js';
+import { kept, keptTick } from '../../engine/keep.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
 import { bandStep } from '../../core/age.js';
@@ -160,22 +161,21 @@ export default {
         </div>
       </div>
       <div class="pond-bank" role="group" aria-label="Frogs on the bank">
-        ${t.bank
-          .filter(w => !t.on.includes(w))
-          .map(
-            w =>
-              html`<button
-                class="pond-frog ${st.wrongId === w ? 'nope' : ''}"
-                data-act="hop"
-                data-arg="${w}"
-                data-drag="${w}"
-                aria-label="Frog: ${w}"
-                ${t.sung ? 'disabled' : ''}
-              >
-                <span class="pond-bubble">${raw(tile(PICS[w], 'sm'))}<b>${w}</b></span>
-                ${raw(FROG)}
-              </button>`
-          )}
+        ${t.bank.map(
+          w =>
+            html`<button
+              ${kept(t.on.includes(w), 'gap')}
+              class="pond-frog ${st.wrongId === w ? 'nope' : ''}"
+              data-act="hop"
+              data-arg="${w}"
+              data-drag="${w}"
+              aria-label="Frog: ${w}"
+              ${t.sung ? 'disabled' : ''}
+            >
+              <span class="pond-bubble">${raw(tile(PICS[w], 'sm'))}<b>${w}</b></span>
+              ${raw(FROG)} ${keptTick(t.on.includes(w))}
+            </button>`
+        )}
       </div>
     </div>`;
   },

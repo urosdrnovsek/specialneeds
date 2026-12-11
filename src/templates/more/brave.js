@@ -8,6 +8,7 @@
 // This game only models the idea: a real ladder is made with the child, at their pace, and never forced.
 // Ages 3–5 build three rungs, 5–8 four, 8–12 five.
 import { html, raw } from '../../core/html.js';
+import { kept, keptTick } from '../../engine/keep.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
 import { bandStep } from '../../core/age.js';
@@ -236,20 +237,21 @@ export default {
       ${t.climbing
         ? ''
         : html`<div class="brave-cards" role="group" aria-label="Brave steps">
-            ${t.cards
-              .filter(c => !t.rungs.includes(c))
-              .map(
-                c =>
-                  html`<button
-                    class="brave-card ${t.held === c ? 'held' : ''}"
-                    data-act="step"
-                    data-arg="${c}"
-                    data-drag="c${c}"
-                    aria-pressed="${t.held === c ? 'true' : 'false'}"
-                  >
-                    ${raw(tile(f.steps[c][0], 'sm'))}<span>${f.steps[c][1]}</span>
-                  </button>`
-              )}
+            ${t.cards.map(
+              c =>
+                html`<button
+                  ${kept(t.rungs.includes(c), 'card')}
+                  class="brave-card ${t.held === c ? 'held' : ''}"
+                  data-act="step"
+                  data-arg="${c}"
+                  data-drag="c${c}"
+                  aria-pressed="${t.held === c ? 'true' : 'false'}"
+                >
+                  ${raw(tile(f.steps[c][0], 'sm'))}<span>${f.steps[c][1]}</span> ${keptTick(
+                    t.rungs.includes(c)
+                  )}
+                </button>`
+            )}
           </div>`}
     </div>`;
   },

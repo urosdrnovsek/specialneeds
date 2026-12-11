@@ -47,6 +47,7 @@ import { SHOWS } from '../templates/model.js';
 import { TALES } from '../templates/retell.js';
 import { WORRIES } from '../templates/thermo.js';
 import { BUILDS } from '../templates/turns.js';
+import { ACCESS, ANSWER_AIDS } from '../data/answer.js';
 
 const TABS = [
   ['today', 'Today'],
@@ -55,20 +56,6 @@ const TABS = [
   ['progress', 'Progress'],
   ['library', 'Library'],
   ['help', 'Help']
-];
-const ACCESS = [
-  ['touch', 'Touch or mouse', 'Taps and drags. Every drag also works as tap, then tap.'],
-  [
-    'switch',
-    'One switch',
-    'Choices light up one by one; press Space or Enter (or a switch set to it) to choose.'
-  ],
-  [
-    'dwell',
-    'Look or rest to choose',
-    'Resting the pointer on a choice for about a second chooses it (eye gaze and head pointers).'
-  ],
-  ['adult', 'With my help', 'The child points or looks; a grown-up taps for them.']
 ];
 const LEVEL_COLOURS = ['#2f8f5b', '#8cc56e', '#f0b54a', '#d9765b'];
 const LEVEL_NAMES = ['No in-game hint', 'Glow hint', 'Pointing hint', 'Answer shown'];
@@ -685,73 +672,108 @@ const PAGES = {
           /></label>
         </div>
       </div>
-      <div class="card">
-        <h2>Games for ages</h2>
+      <section class="settings-group" aria-labelledby="g-answer">
+        <h2 id="g-answer" class="group-title">
+          <span aria-hidden="true">✋</span> How does the child answer?
+        </h2>
         <p class="hint">
-          Older children get harder versions of the same games (more to find and remember, counting on and
-          adding) and their own stories (losing a game, a new pupil at lunch, a test tomorrow). The child can
-          also choose on the welcome screen.
+          These change the controls, not the game: your child keeps the same activity for their age and the
+          same level. Speech, signing, pointing, looking and a communication aid all count as answers.
         </p>
-        <div class="options">
-          ${[
-            ['', 'Follow the age', c.age ? `Now: ${bandOf(c).replace('-', '–')}` : 'Without an age: 3–5'],
-            ...BANDS.map(b => [b.id, b.name, b.about])
-          ].map(
-            ([id, name, about]) =>
-              html`<button
-                class="option ${(c.band || '') === id ? 'on' : ''}"
-                data-act="band"
-                data-arg="${id}"
-                aria-pressed="${String((c.band || '') === id)}"
-              >
-                <b>${name}</b><small>${about}</small>
-              </button>`
+        <div class="card">
+          <h3>Way to answer</h3>
+          <div class="options">
+            ${ACCESS.map(
+              ([id, name, about]) =>
+                html`<button
+                  class="option ${c.access === id ? 'on' : ''}"
+                  data-act="access"
+                  data-arg="${id}"
+                  aria-pressed="${String(!!(c.access === id))}"
+                >
+                  <b>${name}</b><small>${about}</small>
+                </button>`
+            )}
+          </div>
+          <h3>Make answering easier</h3>
+          ${ANSWER_AIDS.map(
+            ([key, name]) =>
+              html`<label class="check"
+                ><input
+                  type="checkbox"
+                  id="f-${key}"
+                  data-change="check"
+                  data-key="${key}"
+                  ${c[key] ? 'checked' : ''}
+                />
+                ${name}</label
+              >`
           )}
         </div>
-      </div>
-      <div class="card">
-        <h2>How your child uses the screen</h2>
-        <div class="options">
-          ${ACCESS.map(
-            ([id, name, about]) =>
-              html`<button
-                class="option ${c.access === id ? 'on' : ''}"
-                data-act="access"
-                data-arg="${id}"
-                aria-pressed="${String(!!(c.access === id))}"
+      </section>
+      <section class="settings-group" aria-labelledby="g-practise">
+        <h2 id="g-practise" class="group-title">
+          <span aria-hidden="true">🎯</span> What are we practising?
+        </h2>
+        <p class="hint">
+          These change the learning: which games, how hard they are and how help is given. Choose the skills
+          themselves in <a href="#/grown/goals">Goals</a>.
+        </p>
+        <div class="card">
+          <h3>Games for ages</h3>
+          <p class="hint">
+            Older children get harder versions of the same games (more to find and remember, counting on and
+            adding) and their own stories (losing a game, a new pupil at lunch, a test tomorrow). The child
+            can also choose on the welcome screen.
+          </p>
+          <div class="options">
+            ${[
+              ['', 'Follow the age', c.age ? `Now: ${bandOf(c).replace('-', '–')}` : 'Without an age: 3–5'],
+              ...BANDS.map(b => [b.id, b.name, b.about])
+            ].map(
+              ([id, name, about]) =>
+                html`<button
+                  class="option ${(c.band || '') === id ? 'on' : ''}"
+                  data-act="band"
+                  data-arg="${id}"
+                  aria-pressed="${String((c.band || '') === id)}"
+                >
+                  <b>${name}</b><small>${about}</small>
+                </button>`
+            )}
+          </div>
+        </div>
+        <div class="card">
+          <h3>How help is given</h3>
+          <div class="options two">
+            <button
+              class="option ${c.help === 'least' ? 'on' : ''}"
+              data-act="helpStyle"
+              data-arg="least"
+              aria-pressed="${String(!!(c.help === 'least'))}"
+            >
+              <b>Try first, then help</b
+              ><small
+                >No help at first. Each try that does not fit, or a press of Help, adds a little more.</small
               >
-                <b>${name}</b><small>${about}</small>
-              </button>`
-          )}
+            </button>
+            <button
+              class="option ${c.help === 'errorless' ? 'on' : ''}"
+              data-act="helpStyle"
+              data-arg="errorless"
+              aria-pressed="${String(!!(c.help === 'errorless'))}"
+            >
+              <b>Show first, then fade</b
+              ><small
+                >Help is shown straight away, and fades as your child succeeds. Good for new skills and for
+                children who find mistakes upsetting.</small
+              >
+            </button>
+          </div>
         </div>
-      </div>
+      </section>
       <div class="card">
-        <h2>Help and session</h2>
-        <div class="options two">
-          <button
-            class="option ${c.help === 'least' ? 'on' : ''}"
-            data-act="helpStyle"
-            data-arg="least"
-            aria-pressed="${String(!!(c.help === 'least'))}"
-          >
-            <b>Try first, then help</b
-            ><small
-              >No help at first. Each try that does not fit, or a press of Help, adds a little more.</small
-            >
-          </button>
-          <button
-            class="option ${c.help === 'errorless' ? 'on' : ''}"
-            data-act="helpStyle"
-            data-arg="errorless"
-            aria-pressed="${String(!!(c.help === 'errorless'))}"
-          >
-            <b>Show first, then fade</b
-            ><small
-              >Help is shown straight away, and fades as your child succeeds. Good for new skills and for
-              children who find mistakes upsetting.</small
-            >
-          </button>
-        </div>
+        <h2>Session and treats</h2>
         <div class="fields">
           <label class="field"
             >Activities before the treat
@@ -760,16 +782,6 @@ const PAGES = {
                 n => html`<option value="${n}" ${c.activities === n ? 'selected' : ''}>${n}</option>`
               )}
             </select></label
-          >
-          <label class="check"
-            ><input
-              type="checkbox"
-              id="f-calm"
-              data-change="check"
-              data-key="calm"
-              ${c.calm ? 'checked' : ''}
-            />
-            Calm mode: fewer choices and a plainer screen</label
           >
         </div>
         <p class="label">Treats to choose from at the end</p>
@@ -1373,7 +1385,12 @@ function progressCard(state, entry) {
 }
 
 /** Something's Missing: how the child solved the problem, turn by turn (every way is a good one). */
-const WAYS = { ask: 'Asked for it', other: 'Found another way', help: 'Asked for help' };
+const WAYS = {
+  ask: 'Asked for it',
+  other: 'Found another way',
+  help: 'Asked for help',
+  finish: 'Said “finished”'
+};
 function solvedWays(state, id) {
   const ways = state.trials.filter(t => t.g === id && WAYS[t.how]).map(t => t.how);
   if (!ways.length) return '';
@@ -1381,6 +1398,7 @@ function solvedWays(state, id) {
   return html`<p class="small solved-ways">
     How your child solved it:
     ${Object.keys(WAYS)
+      .filter(k => k !== 'finish' || count(k))
       .map(k => `${WAYS[k]}: ${count(k)}`)
       .join(' · ')}.
     Last time: ${WAYS[ways[ways.length - 1]].toLowerCase()}. Every way is a good one.
@@ -1398,7 +1416,7 @@ export function setupView() {
     update(s => {
       s.goals.forEach(e => (e.on = false));
     });
-  const STEPS = ['About your child', 'How they play', 'What to practise', 'The treat'];
+  const STEPS = ['About your child', 'How they answer', 'What to practise', 'The treat'];
   const view = {
     title: 'Set up',
     render() {
@@ -1452,16 +1470,20 @@ export function setupView() {
               />
               Speak the instructions out loud</label
             >
-            <label class="check"
-              ><input
-                type="checkbox"
-                id="s-calm"
-                data-change="check"
-                data-key="calm"
-                ${c.calm ? 'checked' : ''}
-              />
-              Calm mode: fewer choices, plainer screen</label
-            >`,
+            <p class="label">Make answering easier</p>
+            ${ANSWER_AIDS.map(
+              ([key, name]) =>
+                html`<label class="check"
+                  ><input
+                    type="checkbox"
+                    id="s-${key}"
+                    data-change="check"
+                    data-key="${key}"
+                    ${c[key] ? 'checked' : ''}
+                  />
+                  ${name}</label
+                >`
+            )}`,
         () => {
           const band = bandOf(c),
             plan = GOALS.filter(g => entryFor(state, g.id)?.on),

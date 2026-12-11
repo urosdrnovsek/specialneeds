@@ -3,6 +3,7 @@
 // here starts with the plain sound of its letter (no "sh", "ch" or silent letters), and the pictures are
 // named aloud so the child knows which word each one is. Drag the picture to the letter, or tap it.
 import { html } from '../core/html.js';
+import { kept, keptTick } from '../engine/keep.js';
 import { picture, label } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
 import { rng } from '../core/util.js';
@@ -64,20 +65,19 @@ export default {
         </span>
       </div>
       <div class="sound-choices">
-        ${t.choices
-          .filter(id => !t.found.includes(id))
-          .map(
-            id =>
-              html`<button
-                class="thing sound-choice ${st.wrongId === id ? 'nope' : ''}"
-                data-act="pick"
-                data-arg="${id}"
-                data-drag="${id}"
-                aria-label="${label(id)}"
-              >
-                ${picture(id)}<b>${label(id)}</b>
-              </button>`
-          )}
+        ${t.choices.map(
+          id =>
+            html`<button
+              ${kept(t.found.includes(id), 'card')}
+              class="thing sound-choice ${st.wrongId === id ? 'nope' : ''}"
+              data-act="pick"
+              data-arg="${id}"
+              data-drag="${id}"
+              aria-label="${label(id)}"
+            >
+              ${picture(id)}<b>${label(id)}</b> ${keptTick(t.found.includes(id))}
+            </button>`
+        )}
       </div>
     </div>`;
   },

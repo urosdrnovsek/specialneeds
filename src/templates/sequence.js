@@ -1,6 +1,7 @@
 // What comes next: put the picture cards of a real routine in order (first, next, last).
 // Drag a card to the next slot, or tap the card that comes next.
 import { html } from '../core/html.js';
+import { kept, keptTick } from '../engine/keep.js';
 import { picture } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
 import { rng } from '../core/util.js';
@@ -54,20 +55,21 @@ export default {
         })}
       </ol>
       <div class="seq-cards">
-        ${t.order
-          .filter(i => !t.placed.includes(i))
-          .map(
-            i =>
-              html`<button
-                class="seq-card ${st.wrongId === String(i) ? 'nope' : ''}"
-                data-act="card"
-                data-arg="${i}"
-                data-drag="${i}"
-                aria-label="${t.steps[i][1]}"
-              >
-                ${picture(t.steps[i][0])}<span class="card-words">${t.steps[i][1]}</span>
-              </button>`
-          )}
+        ${t.order.map(
+          i =>
+            html`<button
+              ${kept(t.placed.includes(i), 'card')}
+              class="seq-card ${st.wrongId === String(i) ? 'nope' : ''}"
+              data-act="card"
+              data-arg="${i}"
+              data-drag="${i}"
+              aria-label="${t.steps[i][1]}"
+            >
+              ${picture(t.steps[i][0])}<span class="card-words">${t.steps[i][1]}</span> ${keptTick(
+                t.placed.includes(i)
+              )}
+            </button>`
+        )}
       </div>
     </div>`;
   },
