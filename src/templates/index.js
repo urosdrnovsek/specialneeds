@@ -73,6 +73,7 @@ import missing from './missing.js';
 import enough from './fun/enough.js';
 import myday from './myday.js';
 import changeplan from './changeplan.js';
+import worddetective from './worddetective.js';
 
 export const TEMPLATES = {
   find,
@@ -141,5 +142,6 @@ export const TEMPLATES = {
   missing,
   enough,
   myday,
-  changeplan
+  changeplan,
+  worddetective
 };

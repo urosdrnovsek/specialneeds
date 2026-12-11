@@ -1792,8 +1792,8 @@ function state(child = {}, goals = null) {
     await page.waitForSelector('.games');
     assert.equal(
       await page.locator('.game-card').count(),
-      74,
-      '58 shared games and 8 for each older age group'
+      75,
+      '59 shared games and 8 for each older age group'
     );
     await axeCheck(page, 'games');
     const body = await page.locator('body').innerText();
@@ -1974,8 +1974,8 @@ function state(child = {}, goals = null) {
     assert.equal(await page.locator('.choose-reward').count(), 0);
     assert.equal(
       await page.locator('.schedule .sched').count(),
-      8,
-      'seven games (four of hers and three newer ones), then the treat'
+      9,
+      'eight games (four of hers and four newer ones), then the treat'
     );
     assert.deepEqual(errors, []);
     await context.close();
@@ -3786,6 +3786,160 @@ function state(child = {}, goals = null) {
         await page.locator('.say-text').innerText(),
         new RegExp(`You chose ${pick.toLowerCase()} instead of music`)
       );
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    // Word Detective: build the word from its sound pictures (a wrong letter says its own sound and comes
+    // back; Change my answer takes the last letter out), touch each sound in order and blend, then give
+    // Teddy the thing the word names. The next turn changes one sound. The grown-up sees built the word
+    // and chose its meaning apart.
+    {
+      const { pathToFileURL } = require('url');
+      const src = f => pathToFileURL(path.join(root, 'src', f)).href;
+      const { default: wd, ITEMS, STARTS } = await import(src('templates/worddetective.js'));
+      const { GOALS, targetsFor } = await import(src('data/goals.js'));
+      const goal = GOALS.find(g => g.id === 'word-detective');
+      assert.deepEqual([...goal.targets].sort(), [...STARTS].sort(), 'the goal lists every start word');
+      const taught = 'satpinmdgockeurhbfl'.split('');
+      for (const [b, band] of ['3-5', '5-8', '8-12'].entries()) {
+        const child = { band, taught, calm: false };
+        const starts = targetsFor(goal, null, child);
+        assert(starts.length >= 8, `${band}: enough start words`);
+        assert(
+          starts.every(w => [...w].every(l => taught.includes(l))),
+          `${band}: only taught letters`
+        );
+        assert.equal(
+          starts.some(w => w.length > 3),
+          b === 2,
+          `${band}: four-sound words only for 8–12`
+        );
+        for (const start of starts)
+          for (let seed = 1; seed < 12; seed++) {
+            const activity = { bag: [] };
+            let prev = null;
+            for (let round = 0; round < 4; round++) {
+              const t = wd.make({
+                goal,
+                state: { child, trials: [] },
+                entry: { targets: [start] },
+                round,
+                seed,
+                activity
+              });
+              const tag = `${band} ${start} ${seed} ${round}`;
+              assert(ITEMS[t.target], `${tag}: a known word`);
+              assert(
+                [...t.target].every(l => taught.includes(l)),
+                `${tag}: taught letters only`
+              );
+              assert(
+                t.tiles.every(x => taught.includes(x.l)),
+                `${tag}: taught tiles only`
+              );
+              assert(
+                t.things.includes(t.target) && new Set(t.things).size === t.things.length,
+                `${tag}: things`
+              );
+              assert.equal(t.things.length, 3, `${tag}: three things`);
+              const pics = t.things.flatMap(x => [x, ITEMS[x][0]]);
+              assert(!t.keys.some(k => pics.includes(k)), `${tag}: no sound picture gives the answer away`);
+              if (t.prev) {
+                assert.equal(t.prev, prev, `${tag}: carries on from the last word`);
+                assert.equal(
+                  [...t.target].filter((l, i) => l !== t.prev[i]).length,
+                  1,
+                  `${tag}: one sound changes`
+                );
+                const need = t.target[t.changed];
+                assert(
+                  t.tiles.some(x => x.l === need),
+                  `${tag}: the new letter is there`
+                );
+              } else
+                for (const l of t.target)
+                  assert(
+                    t.tiles.some(x => x.l === l),
+                    `${tag}: every letter is there`
+                  );
+              prev = t.target;
+            }
+          }
+      }
+
+      const seed = state({ band: '5-8' }, []);
+      seed.goals = [{ id: 'word-detective', on: true, targets: ['map'], learned: [] }];
+      const { context, page, errors } = await open('#/play', { seed });
+      await page.waitForSelector('.wd-build');
+      assert.equal(await page.locator('.wd-slot').count(), 3);
+      const tileOf = l => `[data-act="wdTile"]:text-is("${l}")`;
+      const spare = page
+        .locator('[data-act="wdTile"]')
+        .filter({ hasNotText: /^[map]$/ })
+        .first();
+      await spare.click();
+      assert.match(await caption(page), /^That is \w, like/);
+      assert.equal(await page.locator('.wd-slot.full').count(), 0, 'a wrong letter comes back');
+      await page.click(tileOf('m'));
+      assert.equal((await page.locator('.wd-slot >> nth=0').innerText()).trim(), 'm');
+      await page.click('[data-act="changeAnswer"]');
+      assert.equal(await page.locator('.wd-slot.full').count(), 0, 'Change my answer takes it out');
+      await page.click('[data-act="wdSlot"][data-arg="2"]');
+      await page.click(tileOf('p'));
+      assert.equal((await page.locator('.wd-slot >> nth=2').innerText()).trim(), 'p', 'a chosen box');
+      await page.click(tileOf('m'));
+      await dragTo(page, tileOf('a'), '[data-drop="slot:1"]');
+      await page.waitForSelector('.wd-read');
+      await page.click('[data-act="wdBlend"]');
+      assert.match(await caption(page), /First touch each letter/);
+      await page.click('[data-act="wdSound"][data-arg="2"]');
+      assert.match(await caption(page), /Start at the left/);
+      for (const i of [0, 1, 2]) await page.click(`[data-act="wdSound"][data-arg="${i}"]`);
+      await page.click('[data-act="wdBlend"]');
+      await page.waitForSelector('.wd-use');
+      assert.equal(await page.locator('.help-glow').count(), 0, 'no glow carried over to what it means');
+      assert.equal((await page.locator('.wd-note').innerText()).trim(), 'map');
+      await page.locator('[data-act="wdGive"]:not([data-arg="map"])').first().click();
+      assert.match(await caption(page), /The note says “map”/);
+      await dragTo(page, '[data-act="wdGive"][data-arg="map"]', '[data-drop="teddy"]');
+      assert.match(await page.locator('.say-text').innerText(), /Teddy reads the map and finds the way/);
+      // The next clue changes one sound: map → mat.
+      await page.waitForSelector('.wd-build', { timeout: 12000 });
+      assert.deepEqual(
+        (await page.locator('.wd-slot').allInnerTexts()).map(s => s.trim()),
+        ['m', 'a', 'p']
+      );
+      await page.click('[data-act="wdSlot"][data-arg="0"]');
+      assert.match(await caption(page), /that sound did not change/);
+      await page.click('[data-act="wdSlot"][data-arg="2"]');
+      await page.click(tileOf('t'));
+      await page.waitForSelector('.wd-read');
+      for (const i of [0, 1, 2]) await page.click(`[data-act="wdSound"][data-arg="${i}"]`);
+      await page.click('[data-act="wdBlend"]');
+      await page.click('[data-act="wdGive"][data-arg="mat"]');
+      // mat → hat, built and used without a wrong try.
+      await page.waitForSelector('.wd-build', { timeout: 12000 });
+      await page.click('[data-act="wdSlot"][data-arg="0"]');
+      await page.click(tileOf('h'));
+      for (const i of [0, 1, 2]) await page.click(`[data-act="wdSound"][data-arg="${i}"]`);
+      await page.click('[data-act="wdBlend"]');
+      await page.click('[data-act="wdGive"][data-arg="hat"]');
+      await page.waitForTimeout(300);
+      const trials = (await saved(page)).trials.filter(x => x.g === 'word-detective');
+      assert.deepEqual(
+        trials.map(x => [x.x, x.b, x.m]),
+        [
+          ['map', 0, 0],
+          ['mat', 0, 1],
+          ['hat', 1, 1]
+        ]
+      );
+      await page.goto('https://spot-match.test/#/grown/progress');
+      await page.waitForSelector('.built-meant');
+      const report = await page.locator('.built-meant').innerText();
+      assert.match(report, /Built the word with no wrong letter and no help: 1 of 3/);
+      assert.match(report, /Chose what it means first time, with no help: 2 of 3/);
+      assert.match(report, /not a reading test/);
       assert.deepEqual(errors, []);
       await context.close();
     }

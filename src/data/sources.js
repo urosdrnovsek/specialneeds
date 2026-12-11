@@ -7,6 +7,10 @@ const NRP = ['National Reading Panel', 'https://www.nichd.nih.gov/publications/p
 const WORDS = ['Marulis & Neuman, 2010', 'https://journals.sagepub.com/doi/10.3102/0034654310377087'];
 const MATHS = ['Building Blocks (What Works Clearinghouse)', 'https://ies.ed.gov/ncee/WWC/Study/63798'];
 const AAC = ['Biggs, Carter & Gilson, 2018', 'https://pubs.asha.org/doi/10.1044/2018_JSLHR-L-17-0132'];
+const WWC_READ = [
+  'Foorman et al., 2016 (What Works Clearinghouse foundational reading guide)',
+  'https://ies.ed.gov/ncee/wwc/PracticeGuide/21'
+];
 const CORTESE = ['Cortese et al., 2015', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4382075'];
 
 export const SOURCES = {
@@ -22,6 +26,7 @@ export const SOURCES = {
   routines: [NCAEP],
   letters: [NRP],
   'build-words': [NRP],
+  'word-detective': [WWC_READ, NRP],
   'first-sounds': [NRP],
   'sound-boxes': [NRP],
   'remember-plan': [

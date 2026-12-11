@@ -12,7 +12,10 @@ export function targetStats(state, entry) {
   const targets =
     goal.template === 'ask' || goal.template === 'calm'
       ? [...new Set(trials.map(t => t.x))]
-      : targetsFor(goal, entry, state.child);
+      : goal.template === 'worddetective'
+        ? // the start words, and the words a case changed them into (map → mat → hat)
+          [...new Set([...targetsFor(goal, entry, state.child), ...trials.map(t => t.x)])]
+        : targetsFor(goal, entry, state.child);
   return targets.map(x => {
     const mine = trials.filter(t => t.x === x),
       last = mine.slice(-5),

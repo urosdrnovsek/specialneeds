@@ -2848,3 +2848,273 @@ button.ec-seat:focus-visible {
     font-size: 0.8rem;
   }
 }
+
+/* Word Detective: build it, read it, use it */
+.wd {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+.wd-code {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 14px;
+  list-style: none;
+  border: 3px dashed #c9b8ea;
+  border-radius: 18px;
+  background: #faf7ff;
+}
+.wd-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.wd-key .tok {
+  width: 64px;
+  height: 64px;
+  margin: 0;
+  font-size: 1.05rem;
+}
+.wd-key .tok-emoji {
+  font-size: 2.2rem;
+}
+.wd-key.wd-new .tok {
+  box-shadow: 0 0 0 4px #f2b33d;
+  animation: wd-pulse 1.4s ease-in-out 2;
+}
+@keyframes wd-pulse {
+  50% {
+    transform: scale(1.08);
+  }
+}
+.wd-slot,
+.wd-letter {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 76px;
+  height: 76px;
+  border: 4px solid #2e3a3f;
+  border-radius: 14px;
+  background: #fff;
+  font-size: 2.6rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #23323a;
+}
+.wd-slot {
+  border-style: dashed;
+  border-color: #8a7bb0;
+}
+.wd-slot.full {
+  border-style: solid;
+  border-color: #2e3a3f;
+}
+.wd-slot.sel {
+  outline: 4px solid #4a8fd0;
+  outline-offset: 3px;
+  background: #eef5fd;
+}
+.wd-letter.said {
+  background: #e6f5ea;
+  border-color: #3d8a5a;
+}
+.wd-dot {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: #8c6bc4;
+}
+.wd-letter.said .wd-dot {
+  background: #3d8a5a;
+}
+span.wd-letter .wd-dot {
+  display: none;
+}
+.wd-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.wd-tile {
+  min-width: 72px;
+  height: 72px;
+  padding: 0 10px;
+  border: 3px solid #2e3a3f;
+  border-radius: 14px;
+  background: #ffe08a;
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #23323a;
+  box-shadow: 0 4px 0 rgba(35, 50, 58, 0.15);
+  touch-action: none;
+}
+.wd-blend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 360px);
+  min-height: 60px;
+  border: 3px solid #2e3a3f;
+  border-radius: 30px;
+  background: #ffe08a;
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  color: #23323a;
+}
+.wd-blend.wait {
+  opacity: 0.5;
+}
+.wd-case {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: min(100%, 640px);
+}
+.wd-teddy {
+  position: relative;
+  flex: none;
+  width: 130px;
+  margin-right: 48px; /* room for what he is given, on the ground beside him */
+  border-radius: 18px;
+}
+.wd-teddy .teddy {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* What Teddy was given: something big stands on the ground beside him, clear of his hand; something
+   small is in his hand (centred on the paw at 106,138 of his 140×200 picture). */
+.wd-given {
+  position: absolute;
+}
+.wd-given.ground {
+  right: -50px;
+  bottom: 0;
+}
+.wd-given.held {
+  left: 75.7%;
+  top: 69%;
+  transform: translate(-50%, -50%);
+}
+.wd-given.held .tok {
+  font-size: 0.8rem;
+}
+.wd-given .tok {
+  margin: 0;
+}
+.wd-talk {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.wd-need {
+  margin: 0;
+  padding: 8px 12px;
+  border: 2px solid #b9c7cf;
+  border-radius: 14px;
+  background: #fff;
+  font-weight: 800;
+}
+.wd-note {
+  align-self: flex-start;
+  margin: 0;
+  padding: 6px 22px;
+  border: 2px solid #e0b25a;
+  border-radius: 6px;
+  background: repeating-linear-gradient(#fffbe9 0 22px, #f0e2b6 22px 24px);
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #23323a;
+  transform: rotate(-2deg);
+}
+.wd-things {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.wd-thing {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 110px;
+  height: 110px;
+  border: 3px solid #2e3a3f;
+  border-radius: 18px;
+  background: #fff;
+  touch-action: none;
+}
+.wd-thing .tok {
+  margin: 0;
+  font-size: 1.2rem;
+}
+@media (max-width: 560px) {
+  .wd {
+    gap: 10px;
+  }
+  .wd-code {
+    gap: 6px;
+    padding: 8px;
+  }
+  .wd-key .tok {
+    width: 50px;
+    height: 50px;
+    font-size: 0.85rem;
+  }
+  .wd-slot,
+  .wd-letter {
+    width: 60px;
+    height: 60px;
+    font-size: 2rem;
+  }
+  .wd-tile {
+    min-width: 58px;
+    height: 58px;
+    font-size: 1.8rem;
+  }
+  .wd-case {
+    gap: 8px;
+  }
+  .wd-teddy {
+    width: 86px;
+    margin-right: 40px;
+  }
+  .wd-key .tok-emoji {
+    font-size: 1.7rem;
+  }
+  .wd-given.ground {
+    right: -42px;
+  }
+  .wd-given .tok {
+    font-size: 0.8rem;
+  }
+  .wd-given.held .tok {
+    font-size: 0.6rem;
+  }
+  .wd-need {
+    padding: 6px 10px;
+    font-size: 0.9rem;
+  }
+  .wd-note {
+    font-size: 1.7rem;
+  }
+  .wd-thing {
+    width: 88px;
+    height: 88px;
+  }
+}

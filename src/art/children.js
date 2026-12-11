@@ -169,10 +169,11 @@ export const KIDS = [
         'sound-boxes',
         'letters',
         'build-words',
+        'word-detective',
         'monster-maker'
       ]
     },
-    offer: 'These games help me hear each sound in a word and match it to letters.'
+    offer: 'These games help me hear each sound in a word, match it to letters, and read and use the word.'
   },
   {
     id: 'ben',
@@ -283,7 +284,8 @@ const MOODS = {
 // group that grow with the child (round 15): the friend's own new game second and a shared one last.
 // Round 16 adds each friend's own research-based game third, in every age group. Mia's course also has
 // Barrier Builders fourth and Something's Missing fifth in every age group. Sam's course has Change of
-// Plan fourth in every age group.
+// Plan fourth in every age group. Zara's has Word Detective after the word chain (after Word builder for the
+// youngest).
 export const BAND_COURSES = {
   '5-8': {
     leo: ['comic-chat', 'kind-cafe', 'teddy-look', 'market-stall', 'worry-jars', 'body-clues'],
@@ -324,7 +326,15 @@ export const BAND_COURSES = {
       'backpack-hunt',
       'robo-chef'
     ],
-    zara: ['sound-bridge', 'rhyme-pond', 'word-chain', 'treasure-map', 'market-stall', 'monster-maker'],
+    zara: [
+      'sound-bridge',
+      'rhyme-pond',
+      'word-chain',
+      'word-detective',
+      'treasure-map',
+      'market-stall',
+      'monster-maker'
+    ],
     ben: [
       'build-plan',
       'garden-robot',
@@ -359,7 +369,15 @@ export const BAND_COURSES = {
     ],
     ava: ['party-budget', 'fair-share', 'snail-race', 'day-planner', 'signal-scan', 'garden-robot'],
     noah: ['word-files', 'monster-maker', 'word-web', 'word-lab', 'tell-my-day', 'lost-desk', 'robo-chef'],
-    zara: ['word-lab', 'rhyme-pond', 'word-chain', 'word-files', 'signal-scan', 'monster-maker'],
+    zara: [
+      'word-lab',
+      'rhyme-pond',
+      'word-chain',
+      'word-detective',
+      'word-files',
+      'signal-scan',
+      'monster-maker'
+    ],
     ben: ['day-planner', 'garden-robot', 'switch-sort', 'signal-scan', 'party-budget', 'fair-share'],
     lily: ['signal-scan', 'window-mosaic', 'light-toys', 'day-planner', 'word-lab', 'rhyme-pond']
   }

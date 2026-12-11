@@ -97,7 +97,8 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
     });
     refocus = true;
     const level = startingLevel(getState(), g.id, task.target);
-    st = { level, used: level, wrong: 0, wrongId: null, wrongSay: '', done: false };
+    // start: the help a turn begins with (errorless help starts higher); a game with parts restarts each part there.
+    st = { level, start: level, used: level, wrong: 0, wrongId: null, wrongSay: '', done: false };
     busy = false;
   }
 
@@ -127,6 +128,9 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       // Games where every answer is good can keep which way the child chose (Something's Missing).
       const how = tpl().how?.(task);
       if (how) trial.how = how;
+      // Games that score two achievements apart (Word Detective: built it, knew what it means).
+      const marks = tpl().marks?.(task);
+      if (marks) Object.assign(trial, marks);
       s.trials.push(trial);
     });
   }

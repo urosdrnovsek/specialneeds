@@ -39,6 +39,18 @@ export const HOME_CARDS = {
     stuck:
       'Use just two blocks, or let the book be lower so they can peek at the first one. If a building does not match, that is fine: talk about what is different and change it together.'
   },
+  'word-detective': {
+    when: 'At the table, or with things around the house',
+    aim: 'Practise building, reading and using a short word',
+    need: 'Letter tiles or magnetic letters (only the ones your child has been taught), and two or three real things: a map, a hat, a cup.',
+    steps:
+      'Say a word slowly, one sound at a time. Your child finds a letter for each sound. Touch each letter together and say its sound, then slide your finger along and say the word. Then use it: “Give me the map.” Next, change one letter: “Now make it mat.”',
+    say: '“m … a … p. map!” … “Which letter do we change to make mat?”',
+    answer:
+      'Putting the letters in, pointing to each letter while you say the sound, saying or signing the word, or handing over the real thing. Building the word and knowing what it means are two different things: notice each.',
+    stuck:
+      'Show two letters to choose from, not all of them. Say the first sound again and stretch it. If the meaning is the hard part, put the real thing next to its word.'
+  },
   'change-of-plan': {
     when: 'Before a change, such as a closed room, a visitor or a cancelled outing',
     aim: 'Practise understanding a change of plan',

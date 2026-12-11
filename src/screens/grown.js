@@ -189,6 +189,8 @@ function optionsFor(goal) {
       return Object.keys(MYDAY);
     case 'changeplan':
       return Object.keys(CHANGES);
+    case 'worddetective':
+      return goal.targets;
     case 'find':
       return goal.variant === 'letter' ? LETTERS : null;
     default:
@@ -233,6 +235,7 @@ function targetName(goal, x) {
   if (goal.template === 'enough') return ENOUGH_THINGS[x] || x;
   if (goal.template === 'myday') return MYDAY[x]?.name || x;
   if (goal.template === 'changeplan') return CHANGES[x]?.name || x;
+  if (goal.template === 'worddetective') return x;
   if (goal.variant === 'letter') return `${x} (${LETTER_WORD[x]})`;
   if (goal.template === 'build') return x;
   if (goal.template === 'count') return `${x} ${x === '1' ? 'thing' : 'things'}`;
@@ -1394,6 +1397,7 @@ function progressCard(state, entry) {
         </p>`
       : ''}
     ${goal.template === 'missing' ? solvedWays(state, entry.id) : ''}
+    ${goal.template === 'worddetective' ? builtAndMeant(state, entry.id) : ''}
   </div>`;
 }
 
@@ -1416,6 +1420,25 @@ function solvedWays(state, id) {
       .join(' · ')}.
     Last time: ${WAYS[ways[ways.length - 1]].toLowerCase()}. Every way is a good one.
   </p>`;
+}
+
+/** Word Detective: building the word and knowing what it means are different achievements, kept apart. */
+function builtAndMeant(state, id) {
+  const done = state.trials.filter(t => t.g === id && t.ok && (t.b === 0 || t.b === 1));
+  if (!done.length) return '';
+  const words = [...new Set(done.map(t => t.x))].slice(-8).join(', ');
+  const n = k => done.filter(t => t[k] === 1).length;
+  return html`<div class="small built-meant">
+    <p>On the screen, over ${done.length} ${done.length === 1 ? 'word' : 'words'} (${words}):</p>
+    <ul>
+      <li>Built the word with no wrong letter and no help: ${n('b')} of ${done.length}</li>
+      <li>Chose what it means first time, with no help: ${n('m')} of ${done.length}</li>
+    </ul>
+    <p>
+      This is what happened on the screen, not a reading test. Listen to your child read the words to judge
+      their reading.
+    </p>
+  </div>`;
 }
 
 // ---------- first-time setup ----------

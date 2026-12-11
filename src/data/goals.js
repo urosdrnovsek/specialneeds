@@ -225,6 +225,42 @@ export const GOALS = [
     words: DECODABLE
   }),
   g({
+    id: 'word-detective',
+    area: 'read',
+    template: 'worddetective',
+    trials: 3,
+    title: 'Builds a word from its sounds, reads it, and shows what it means',
+    activity: 'Word Detective',
+    why: 'For an early reader who needs clear practice linking sounds to letters and blending them. Teddy’s clue is in code: a picture for each sound (🍎 for “a”). The child builds the word with letter tiles, touches each letter to say its sound and slides along the arrow to blend it, then uses the word: Teddy is stuck, and the child gives him the thing the word names (a map, to find the way), from things whose words differ by one sound. On the next turn one sound changes (map → mat → hat), so the child changes just that letter.',
+    how: 'In Settings, tick only the letters your child has already been taught: only those are used, in the words and the spare tiles. Say each sound as a letter goes in, and blend with them as they slide. The grown-up page shows two things apart: built the word without a wrong letter, and chose what it means first time. They are different achievements.',
+    away: 'Make the same words with magnetic letters, then change one letter: “map … now make it mat.” Read the word, then use the real thing: find the map, put on the hat.',
+    evidence:
+      'Teaching children to link sounds with letters, to blend them, and to read words in use is recommended with strong evidence in the What Works Clearinghouse foundational reading guide (Foorman et al., 2016). Building words that change one sound at a time is a common way to practise this. We know of no trial of this game, and taps on a screen are not a reading test: the app keeps what happened, and the grown-up judges the reading.',
+    targets: [
+      'map',
+      'net',
+      'cap',
+      'pen',
+      'fan',
+      'log',
+      'rug',
+      'box',
+      'pot',
+      'bed',
+      'jam',
+      'tub',
+      'lid',
+      'bus',
+      'nest',
+      'lamp',
+      'tent',
+      'drum',
+      'flag',
+      'frog',
+      'crab'
+    ]
+  }),
+  g({
     id: 'remember-plan',
     area: 'focus',
     template: 'follow',
@@ -962,5 +998,10 @@ export function targetsFor(goal, entry, child) {
         .every(l => child.taught.includes(l))
     );
   if (goal.id === 'build-words') return goal.words.filter(w => [...w].every(l => child.taught.includes(l)));
+  // Word Detective: start words made only of taught letters; four-sound words from age 8.
+  if (goal.id === 'word-detective')
+    return goal.targets.filter(
+      w => [...w].every(l => child.taught.includes(l)) && (w.length === 3 || bandOf(child) === '8-12')
+    );
   return goal.targets;
 }
