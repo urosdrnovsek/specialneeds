@@ -430,8 +430,9 @@ export default {
       </div>`;
     // Build: the blocks to use, three places on the table, and Compare.
     const left = tray(t);
-    // The grown-up's side is exactly as wide as their building, so it opens without anything moving.
-    const theirs = modelSize(t.second)[0];
+    // The grown-up's side is as wide as their building (and wide enough for its label), so it opens
+    // without anything moving.
+    const theirs = Math.max(130, modelSize(t.second)[0]);
     const colLabel = i => {
       const c = t.built[i],
         where = ['Left', 'Middle', 'Right'][i];

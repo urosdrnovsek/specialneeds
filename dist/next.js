@@ -2488,7 +2488,7 @@
         ${r(e.second,"Grown-up’s blocks")}
         <p class="bb-note">Grown-up: build this with your blocks, behind the barrier.</p>
         <button class="bb-go" data-act="bbHide">${u(bm)} Hide it</button>
-      </div>`;let s=fn(e),l=mn(e.second)[0],d=p=>{let h=e.built[p],c=["Left","Middle","Right"][p],f=h.length?`${c} place: ${[...h].reverse().join(" on top of ")}.`:`${c} place: empty.`;return e.picked?`${f} Put the ${e.picked} block here.`:h.length?`${f} Take the ${h[h.length-1]} block off.`:f};return n`<div
+      </div>`;let s=fn(e),l=Math.max(130,mn(e.second)[0]),d=p=>{let h=e.built[p],c=["Left","Middle","Right"][p],f=h.length?`${c} place: ${[...h].reverse().join(" on top of ")}.`:`${c} place: empty.`;return e.picked?`${f} Put the ${e.picked} block here.`:h.length?`${f} Take the ${h[h.length-1]} block off.`:f};return n`<div
       class="bb bb-build ${e.checked?"checked":""}"
       style="--uw:${dm+24+l+12};--uh:${cn+br+12};--tw:${l}"
     >
