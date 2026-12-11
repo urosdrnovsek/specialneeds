@@ -80,12 +80,14 @@ function state(child = {}, goals = null) {
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.route('https://spot-match.test/**', r => {
-      const n = new URL(r.request().url()).pathname.slice(1) || 'index.html';
+      const url = new URL(r.request().url()),
+        n = url.pathname.slice(1) || 'index.html';
       const word = path.basename(n, '.svg');
-      if (n.includes('vocabulary/pictures/') && failPictures[word] > 0) {
-        failPictures[word]--;
-        return r.abort('failed');
-      }
+      // A picture set to fail 'once' fails its first load and loads on the app's retry (?again=1);
+      // 'always' fails every time. Decided per request, not by a shared count, so it does not depend on
+      // how many images show the same picture or whether the browser merges identical requests.
+      const fail = n.includes('vocabulary/pictures/') && failPictures[word];
+      if (fail === 'always' || (fail === 'once' && !url.searchParams.has('again'))) return r.abort('failed');
       return r.fulfill({
         contentType: types[path.extname(n)] || 'text/html',
         body: fs.readFileSync(path.join(root, 'dist', n))
@@ -2267,7 +2269,8 @@ function state(child = {}, goals = null) {
       'basket'
     ];
     const failPictures = {};
-    for (const [i, w] of words.entries()) failPictures[w] = i % 2 ? 1 : 2; // odd: fail once; even: fail twice
+    // Odd: the first load fails and the retry works. Even: every load fails, so the word is shown.
+    for (const [i, w] of words.entries()) failPictures[w] = i % 2 ? 'once' : 'always';
     const { context, page, errors } = await open('#/try/spot-diff', { seed: state(), failPictures });
     await page.waitForSelector('.spotdiff');
     await page.waitForFunction(
