@@ -1457,10 +1457,18 @@
     gap: 4px;
     padding: 6px 4px;
   }
+  /* Three filled slots stay on one line on a 375px phone, so the toolbar stays on screen. */
   .pup-slot {
-    min-width: 84px;
+    min-width: 76px;
     min-height: 50px;
+    padding: 4px 6px 4px 3px;
     font-size: 0.85rem;
+  }
+  .pup-slot.verb {
+    padding: 4px 12px 4px 8px;
+  }
+  .pup-slot .tok {
+    margin-right: 0.25em;
   }
   .pup-card {
     min-height: 46px;
