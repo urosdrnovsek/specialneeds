@@ -32,8 +32,8 @@ export const HOME_CARDS = {
     aim: 'Practise telling and listening',
     need: 'Two sets of the same few blocks (start with two each), and a book standing up between you.',
     steps:
-      'Build something small with your blocks behind the book, where your child cannot see it. Tell them how to build the same thing, one block at a time: the colour, then “on top” or “next to”. Lift the book away and compare together. Then swap: your child builds one in secret and tells you. Build exactly what you understood.',
-    say: '“Red at the bottom. Blue on top.” Then, when comparing: “Same?” or “What is different?”',
+      'Build something small with your blocks behind the book, where your child cannot see it. Tell them how to build the same thing, one block at a time: the colour, then “on top” or “next to”. Lift the book away and compare together. Then swap: your child builds one in secret and tells you. Build exactly what you understood. Once a game, put in two blocks of the same colour, a long one and a short one. When your child says just “red”, ask “The long one or the short one?” and wait for the detail.',
+    say: '“Red at the bottom. Blue on top.” … “The long one or the short one?” Then, when comparing: “Same?” or “What is different?”',
     answer:
       'Pointing to a block or a picture, a sign, a word, a button on their device, or showing with their hands. Any of these is telling.',
     stuck:

@@ -11,6 +11,10 @@ const WWC_READ = [
   'Foorman et al., 2016 (What Works Clearinghouse foundational reading guide)',
   'https://ies.ed.gov/ncee/wwc/PracticeGuide/21'
 ];
+const SCIP = [
+  'Adams et al., 2012 (Social Communication Intervention Project)',
+  'https://doi.org/10.1111/j.1460-6984.2011.00146.x'
+];
 const CORTESE = ['Cortese et al., 2015', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4382075'];
 
 export const SOURCES = {
@@ -77,6 +81,7 @@ export const SOURCES = {
   'ten-frame': [MATHS, ['Jordan et al., 2012', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4389641']],
   'story-retell': [],
   'change-of-plan': [HUME, NCAEP],
+  'barrier-build': [SCIP],
   'tell-my-day': [
     [
       'Favot, Carter & Stephenson, 2021 (oral narrative intervention review; search)',

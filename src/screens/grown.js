@@ -201,7 +201,8 @@ function optionsFor(goal) {
 const BARRIER_KINDS = {
   tower: 'Towers (on top)',
   row: 'Rows (next to)',
-  mixed: 'Both (on top and next to)'
+  mixed: 'Both (on top and next to)',
+  which: 'Which one did you mean? (long or short)'
 };
 // Something's Missing: which problem the child solves.
 const MISSING_SCENES = { paint: 'Painting: the brush is missing', water: 'Watering: the can is missing' };
@@ -1398,6 +1399,7 @@ function progressCard(state, entry) {
       : ''}
     ${goal.template === 'missing' ? solvedWays(state, entry.id) : ''}
     ${goal.template === 'worddetective' ? builtAndMeant(state, entry.id) : ''}
+    ${goal.template === 'barrier' ? whichOne(state, entry.id) : ''}
   </div>`;
 }
 
@@ -1419,6 +1421,19 @@ function solvedWays(state, id) {
       .map(k => `${WAYS[k]}: ${count(k)}`)
       .join(' · ')}.
     Last time: ${WAYS[ways[ways.length - 1]].toLowerCase()}. Every way is a good one.
+  </p>`;
+}
+
+/** Barrier Builders, “Which one did you mean?”: whether the child said which one before Teddy asked. */
+function whichOne(state, id) {
+  const turns = state.trials.filter(t => t.g === id && t.x === 'which' && t.ok && t.how);
+  if (!turns.length) return '';
+  const n = k => turns.filter(t => t.how === k).length;
+  return html`<p class="small which-one">
+    “Which one did you mean?” turns finished: ${turns.length}. Said which one before Teddy asked:
+    ${n('ahead')} · added it when Teddy asked: ${n('asked')}. Both are good: the second is the repair this
+    turn practises. This is what happened on the screen; whether your child does it in real talk is for you to
+    notice.
   </p>`;
 }
 

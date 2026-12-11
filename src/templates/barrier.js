@@ -20,9 +20,11 @@ import { pickTarget } from '../engine/session.js';
 import { bandOf } from '../core/age.js';
 import { rng } from '../core/util.js';
 import { actionPic } from '../art/actions.js';
+import { targetsFor } from '../data/goals.js';
+import { PAINT, WHICH, makeWhich } from './barrierwhich.js';
 
 const O = '#2b2118';
-export const PAINT = { red: '#e0483b', blue: '#3f86d6', yellow: '#f4c430', green: '#4f9e3a' };
+export { PAINT };
 const COLOURS = Object.keys(PAINT);
 const BW = 60, // a block's width and height in the drawings
   BH = 34,
@@ -206,7 +208,14 @@ export default {
   id: 'barrier',
   icon: `<svg viewBox="0 0 64 64" aria-hidden="true" class="act-icon"><rect x="2" y="54" width="60" height="6" rx="2" fill="#c8935a" stroke="${O}" stroke-width="2.5"/><rect x="6" y="38" width="18" height="16" rx="2" fill="${PAINT.red}" stroke="${O}" stroke-width="2.5"/><rect x="6" y="22" width="18" height="16" rx="2" fill="${PAINT.blue}" stroke="${O}" stroke-width="2.5"/><path d="M30 54V14L36 10V50Z" fill="#7a5fb0" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/><rect x="40" y="38" width="18" height="16" rx="2" fill="${PAINT.red}" stroke="${O}" stroke-width="2.5"/><rect x="40" y="22" width="18" height="16" rx="2" fill="${PAINT.blue}" stroke="${O}" stroke-width="2.5"/></svg>`,
   make({ goal, state, entry, round, seed, activity }) {
-    const kind = pickTarget(state, entry, goal, round, seed, activity.bag);
+    // “Which one did you mean?” is the second turn (or every turn, if it is the only one chosen).
+    const list = targetsFor(goal, entry, state.child);
+    if (list.includes('which') && (round === 1 || list.every(k => k === 'which'))) {
+      activity.bag.push('which');
+      return makeWhich({ state, round, seed });
+    }
+    let kind = pickTarget(state, entry, goal, round, seed, [...activity.bag, 'which']);
+    if (!kind || kind === 'which') kind = list.find(k => k !== 'which') || 'tower';
     activity.bag.push(kind);
     const r = rng(seed + round * 37),
       band = bandOf(state.child);
@@ -222,6 +231,7 @@ export default {
       second = makeModel(kind === 'tower' ? 'row' : 'tower', [...colours].reverse(), r);
     // The second model stands in the first places on the table (the help glow builds it there).
     return {
+      target: kind, // saved with the turn, so the grown-up sees each kind of building apart
       kind,
       colours,
       first,
@@ -234,7 +244,8 @@ export default {
       checked: false
     };
   },
-  say(t) {
+  say(t, st) {
+    if (t.which) return WHICH.say(t, st);
     switch (t.phase) {
       case 'card1':
         return 'Your turn to tell me! You will see some blocks. Tell your grown-up how to build them.';
@@ -256,9 +267,12 @@ export default {
           : 'Listen and build. Tap a block, then tap where it goes. Then compare.';
     }
   },
-  doneSay: () => 'Same! You told me, I built it. I told you, you built it.',
-  donePic: t => modelSvg(t.second, 'bb-done-pic'),
+  doneSay: t => (t.which ? WHICH.doneSay(t) : 'Same! You told me, I built it. I told you, you built it.'),
+  donePic: t => (t.which ? WHICH.donePic(t) : modelSvg(t.second, 'bb-done-pic')),
+  // The which-one turn keeps whether the child said which one before Teddy asked, or when he asked.
+  how: t => (t.which ? WHICH.how(t) : null),
   model(t) {
+    if (t.which) return WHICH.model(t);
     switch (t.phase) {
       case 'card1':
       case 'card2':
@@ -282,6 +296,7 @@ export default {
     }
   },
   cue(t) {
+    if (t.which) return WHICH.cue(t);
     switch (t.phase) {
       case 'card1':
       case 'card2':
@@ -303,6 +318,7 @@ export default {
   },
   // Keyboard focus after a move: the next useful control, never the answer.
   focus(t) {
+    if (t.which) return WHICH.focus(t);
     if (/^card/.test(t.phase)) return '[data-act="bbReady"]';
     if (t.phase === 'tell') return '[data-act="bbSay"]';
     if (t.phase === 'compare') return '[data-act="bbSame"]';
@@ -311,6 +327,7 @@ export default {
     return tray(t).length ? '[data-act="bbPick"]' : '[data-act="bbCheck"]';
   },
   view(t, st) {
+    if (t.which) return WHICH.view(t, st);
     const ready = html`<button class="bb-ready" data-act="bbReady">${raw(READY)} Ready</button>`;
     // A large card at each handoff: who does what now. Either person taps Ready.
     const card = (title, pic, who, whoPic, note) =>
@@ -449,12 +466,14 @@ export default {
   },
   // Toolbar: Change my answer puts a picked block back, or takes the last placed block off the table.
   undo(t, st) {
+    if (t.which) return WHICH.undo(t, st);
     if (st.done || t.phase !== 'build') return null;
     if (t.picked) return ['bbPick', t.picked];
     const c = (t.moves || []).filter(i => t.built[i]?.length).at(-1);
     return c === undefined ? null : ['bbPut', String(c)];
   },
   act: {
+    ...WHICH.act,
     bbReady(t, st) {
       if (st.done || !/^card/.test(t.phase)) return;
       t.phase = phases[phases.indexOf(t.phase) + 1];
@@ -533,6 +552,7 @@ export default {
   },
   // Dragging works too: a block onto a place, a top block to another place, or back to the blocks.
   drop(t, st, drag, drop) {
+    if (t.which) return st.done ? undefined : WHICH.drop(t, st, drag, drop);
     if (st.done || t.phase !== 'build') return;
     if (drag.startsWith('b:') && /^c\d$/.test(drop)) {
       t.picked = drag.slice(2);

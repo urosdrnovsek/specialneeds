@@ -3226,7 +3226,7 @@ function state(child = {}, goals = null) {
     const goal = goalById('barrier-build');
     for (const band of ['3-5', '5-8', '8-12'])
       for (let seed = 0; seed < 60; seed++)
-        for (const round of [0, 1]) {
+        for (const round of [0, 2]) {
           const t = barrier.make({
             goal,
             state: { child: { band, calm: false, taught: [] }, trials: [] },
@@ -3242,6 +3242,57 @@ function state(child = {}, goals = null) {
           assert.equal(t.second.flat().length, n);
           assert(t.second.length <= 3 && t.second.every(c => c.length <= 4), 'fits the three places');
         }
+    // The second turn is “Which one did you mean?”: Teddy has both sizes of each colour that needs a
+    // detail, and everything else the child has; the child's tower uses one of each pair.
+    for (const band of ['3-5', '5-8', '8-12'])
+      for (const calm of [false, true])
+        for (let seed = 0; seed < 40; seed++) {
+          const t = barrier.make({
+            goal,
+            state: { child: { band, calm, taught: [] }, trials: [] },
+            entry: null,
+            round: 1,
+            seed,
+            activity: { bag: [] }
+          });
+          const tag = `which ${band} ${calm} ${seed}`;
+          assert(t.which, `${tag}: the second turn`);
+          assert.equal(
+            t.model.length,
+            calm || band === '3-5' ? 2 : band === '8-12' ? 4 : 3,
+            `${tag}: blocks`
+          );
+          assert.deepEqual(
+            t.unclear,
+            band === '8-12' && !calm ? ['red', 'blue'] : ['red'],
+            `${tag}: unclear`
+          );
+          for (const b of t.model) {
+            assert(
+              t.have.some(h => h.c === b.c && h.long === b.long),
+              `${tag}: Teddy has the child's block`
+            );
+            assert.equal(
+              t.have.filter(h => h.c === b.c).length,
+              t.unclear.includes(b.c) ? 2 : 1,
+              `${tag}: ${b.c}`
+            );
+            assert(t.words.includes(b.c), `${tag}: the board has ${b.c}`);
+          }
+          assert(t.words.includes('long') && t.words.includes('short'), `${tag}: the detail words`);
+        }
+    assert.equal(
+      barrier.make({
+        goal,
+        state: { child: { band: '5-8' }, trials: [] },
+        entry: { targets: ['tower'] },
+        round: 1,
+        seed: 3,
+        activity: { bag: [] }
+      }).which,
+      undefined,
+      'no which-one turn when the grown-up chose only towers'
+    );
     assert.equal(describe([['blue', 'red'], [], ['yellow']]), 'red on top of blue, next to yellow');
     assert(same([[], ['red']], [['red'], []]), 'the same building anywhere on the table');
     // Mia's course has it fourth, then Something's Missing, in every age group.
@@ -3343,7 +3394,7 @@ function state(child = {}, goals = null) {
       });
       await page.waitForSelector('.bb');
       const phases = new Set();
-      for (let step = 0; step < 200 && !(await page.locator('.end').count()); step++) {
+      for (let step = 0; step < 320 && !(await page.locator('.end').count()); step++) {
         const phase = await page.evaluate(() => {
           const el = document.querySelector('.stage .bb');
           const help = document.querySelector('[data-act="help"]')?.getBoundingClientRect();
@@ -3363,7 +3414,7 @@ function state(child = {}, goals = null) {
         await page.waitForTimeout(40);
       }
       assert(await page.locator('.end').count(), 'Barrier Builders finishes');
-      for (const p of ['bb-card-wrap', 'bb-tell', 'bb-compare', 'bb-look', 'bb-build'])
+      for (const p of ['bb-card-wrap', 'bb-tell', 'bb-compare', 'bb-look', 'bb-build', 'bw'])
         assert(
           [...phases].some(x => x.includes(p)),
           'saw ' + p
@@ -3944,6 +3995,85 @@ function state(child = {}, goals = null) {
       assert.match(report, /Built the word with no wrong letter and no help: 1 of 3/);
       assert.match(report, /Chose what it means first time, with no help: 2 of 3/);
       assert.match(report, /not a reading test/);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    // “Which one did you mean?”: Teddy asks which red block; the child answers on the board, by pointing
+    // or by dragging; saying it before he asks works too; a mix-up is changed with “change it”.
+    {
+      const seed = state({ band: '5-8' }, []);
+      seed.goals = [{ id: 'barrier-build', on: true, targets: ['which'], learned: [] }];
+      const { context, page, errors } = await open('#/play', {
+        seed,
+        viewport: { width: 1280, height: 800 }
+      });
+      await page.waitForSelector('.bw');
+      const say = () => page.locator('.say-text').innerText();
+      const model = async () =>
+        (await page.locator('.bw-mine').getAttribute('aria-label'))
+          .replace('Your blocks: ', '')
+          .split(' on top of ')
+          .reverse()
+          .map(x => x.split(' '));
+      const his = () => page.locator('.bw-tower').getAttribute('aria-label');
+      const word = w => page.click(`[data-act="bwSay"][data-arg="${w}"]`);
+      assert.match(await say(), /Teddy can’t see your blocks/);
+      assert.equal(await page.locator('.bw-listen').count(), 1, 'Teddy is listening');
+      // A colour Teddy does not have.
+      const spare = await page.locator('[data-act="bwSay"].is-colour').evaluateAll(
+        (b, m) => b.map(x => x.dataset.arg).find(c => !m.includes(c)),
+        (await model()).map(x => x[1])
+      );
+      await word(spare);
+      assert.match(await caption(page), new RegExp(`I don’t have a ${spare} block`));
+      // Turn 1: Teddy asks; the child answers three ways (board, then a wrong size fixed, by dragging).
+      let first = true;
+      for (const [size, colour] of await model()) {
+        await word(colour);
+        if (colour !== 'red') continue;
+        assert.match(await caption(page), /The long one or the short one\?/);
+        assert.equal(await page.locator('.bw-opt').count(), 2, 'Teddy holds up both red blocks');
+        if (first) {
+          // Saying the other size first: Teddy builds what he was told.
+          await word(size === 'long' ? 'short' : 'long');
+          assert.match(await his(), new RegExp(`${size === 'long' ? 'short' : 'long'} red`));
+          await word('change it');
+          assert.match(await caption(page), /Teddy takes the \w+ red block off/);
+          await word('red');
+          await dragTo(page, `.bw-opt[data-arg="red-${size}"]`, '[data-drop="wtower"]');
+          first = false;
+        }
+      }
+      assert.match(await page.locator('.say-text').innerText(), /Same! Teddy understood which one you meant/);
+      // Turn 2: the detail first, so Teddy does not need to ask; Change my answer takes a block off.
+      await page.waitForSelector('.bw-listen', { timeout: 12000 });
+      await page.waitForFunction(() => !document.querySelector('.stage.cheer'));
+      const two = await model();
+      await word(two[0][1] === 'red' ? two[0][0] : two[0][1]);
+      if (two[0][1] === 'red') await word('red');
+      assert.equal(await page.locator('.bw-tower .bw-block').count(), 1);
+      await page.click('[data-act="changeAnswer"]');
+      assert.equal(await page.locator('.bw-tower .bw-block').count(), 0, 'Change my answer takes it off');
+      for (const [size, colour] of two) {
+        if (colour === 'red') await word(size);
+        await word(colour);
+      }
+      assert.equal(await page.locator('.bw-opt').count(), 0, 'no question needed');
+      await page.waitForTimeout(300);
+      const turns = (await saved(page)).trials.filter(x => x.g === 'barrier-build');
+      assert.deepEqual(
+        turns.map(x => [x.x, x.how]),
+        [
+          ['which', 'asked'],
+          ['which', 'ahead']
+        ]
+      );
+      await page.goto('https://spot-match.test/#/grown/progress');
+      await page.waitForSelector('.which-one');
+      assert.match(
+        await page.locator('.which-one').innerText(),
+        /before Teddy asked: 1 · added it when Teddy asked: 1/
+      );
       assert.deepEqual(errors, []);
       await context.close();
     }

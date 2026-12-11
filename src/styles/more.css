@@ -3118,3 +3118,183 @@ span.wd-letter .wd-dot {
     height: 88px;
   }
 }
+
+/* Barrier Builders, “Which one did you mean?”: the child's tower, the barrier, Teddy and his tower. */
+.bw-sides {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  width: min(100%, 720px);
+}
+.bw-mine,
+.bw-tower {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+}
+.bw-mine figcaption,
+.bw-cap {
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.bw-tower-pic {
+  display: block;
+  width: auto;
+  height: min(190px, 25vh);
+}
+.bw-tower {
+  border-radius: 14px;
+}
+.bw-wall {
+  align-self: stretch;
+  width: 16px;
+  margin: 10px 4px 22px;
+  border: 2.5px solid var(--ink);
+  border-radius: 3px 8px 3px 3px;
+  background: #7a5fb0;
+}
+.bw-his {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+.bw-teddy {
+  width: 84px;
+  margin-bottom: 22px;
+}
+.bw-teddy .teddy {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Teddy's question: always the same height, so the board below never moves. */
+.bw-ask {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  width: min(100%, 720px);
+  min-height: 74px;
+  padding: 6px 12px;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: #fff7df;
+}
+.bw-ask p {
+  margin: 0;
+  font-weight: 900;
+  font-size: 1.1rem;
+}
+.bw-listen {
+  border-style: dashed;
+  border-color: var(--line);
+  background: #fffdf7;
+}
+.bw-listen p {
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+.bw-opts {
+  display: flex;
+  gap: 10px;
+}
+.bw .bw-opt {
+  display: grid;
+  place-items: center;
+  min-width: 110px;
+  min-height: 58px;
+  padding: 4px 8px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  touch-action: none;
+}
+.bw-block-pic {
+  display: block;
+  width: 96px;
+  height: auto;
+}
+.bw .bw-change {
+  background: #fde8dc;
+}
+@media (max-width: 560px) {
+  .bw-sides {
+    gap: 6px;
+  }
+  .bw-tower-pic {
+    height: min(124px, 17vh);
+  }
+  /* A short board: the picture beside the word, so two rows fit. */
+  .bw-board .bb-word {
+    flex-direction: row;
+    justify-content: center;
+    gap: 4px;
+    min-height: 46px;
+    padding: 2px 4px;
+    white-space: nowrap;
+    font-size: 0.78rem;
+  }
+  .bw-board .bb-word .bb-pic {
+    width: 24px;
+    height: 24px;
+    flex: none;
+  }
+  .bw .bb-strip {
+    min-height: 44px;
+    padding: 4px 8px;
+  }
+  .bw .bb-said {
+    font-size: 0.85rem;
+  }
+  .bw-teddy {
+    width: 56px;
+  }
+  .bw-wall {
+    width: 12px;
+    margin: 8px 2px 20px;
+  }
+  .bw-ask {
+    min-height: 62px;
+    padding: 4px 8px;
+  }
+  .bw-ask p {
+    font-size: 0.95rem;
+  }
+  .bw .bw-opt {
+    min-width: 92px;
+    min-height: 50px;
+  }
+  .bw-block-pic {
+    width: 80px;
+  }
+}
+@media (max-width: 360px) {
+  .bw-tower-pic {
+    height: min(104px, 16vh);
+  }
+  .bw-teddy {
+    width: 44px;
+  }
+  .bw-board {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .bw-board .bb-word {
+    min-width: 0;
+    gap: 2px;
+    font-size: 0.7rem;
+  }
+  .bw-board .bb-word .bb-pic {
+    width: 18px;
+    height: 18px;
+  }
+  .bw .bw-opt {
+    min-width: 80px;
+  }
+  .bw-block-pic {
+    width: 68px;
+  }
+}
