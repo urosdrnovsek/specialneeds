@@ -441,7 +441,8 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
           : ''}
         ${tryGoal
           ? html`<p class="trying">
-              Trying: <b>${g.activity}</b><span class="wide-only"> (not saved to progress)</span>
+              <span class="wide-only">Trying: </span><b>${g.activity}</b
+              ><span class="wide-only"> (not saved to progress)</span>
             </p>`
           : schedule()}
         <span class="grown-tools">

@@ -3036,7 +3036,8 @@
               >${u(B(r,"happy","",de(V().child)))}<b>${r.name}</b></span
             >`:""}
         ${e?n`<p class="trying">
-              Trying: <b>${w.activity}</b><span class="wide-only"> (not saved to progress)</span>
+              <span class="wide-only">Trying: </span><b>${w.activity}</b
+              ><span class="wide-only"> (not saved to progress)</span>
             </p>`:Mi()}
         <span class="grown-tools">
           <button

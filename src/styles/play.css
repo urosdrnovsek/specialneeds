@@ -928,8 +928,20 @@
   }
 }
 @media (max-width: 520px) {
+  /* Trying one game on a phone: the game's name gives way (it shrinks), so the stars stay beside the
+     grown-up tools on one row and the game keeps its height. A course keeps its whole schedule. */
   .play-top {
     gap: 6px;
+  }
+  .play-top > .trying {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .trying {
+    padding: 6px 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .grown-tools {
     gap: 4px;
