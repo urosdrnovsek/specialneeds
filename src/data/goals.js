@@ -562,6 +562,20 @@ GOALS.push(
     targets: ['3', '4', '5', '6', '7', '8', '9']
   }),
   g({
+    id: 'tell-my-day',
+    area: 'talk',
+    template: 'myday',
+    title: 'Tells someone about something that really happened',
+    activity: 'Tell Me About My Day',
+    why: 'A personal story. The child chooses something that really happened today (the playground, lunch, a bus ride…) and builds the story with picture cards in a story strip: who was there, what happened and, from age 5, how it ended. Then they tell the whole story, pointing to each picture in turn. A friend who was not there asks one follow-up question, and the child answers with a card or in their own way: speech, signing, pointing or their communication aid. Every story is the child’s own, so no answer is wrong.',
+    how: 'Tell a short story of your own first with the same three cards (“I was at the shop with Grandma. I dropped the eggs. In the end, we laughed.”). Choose an event your child really did today; you can add a photo of the real place to each event in Goals. While they tell, wait and point to the next picture rather than telling it for them. The listener should be someone who missed it.',
+    away: 'At home time or tea time, ask someone who was not there to listen. Let your child show two or three photos or drawings from the day and tell who was there, what happened and how it ended. The listener asks one question.',
+    evidence:
+      'For school-age pupils who can name things but find it hard to tell a connected account, narrative intervention with adult modelling, a visual story structure and chances to tell whole stories has the best support (reviews of school-age narrative intervention, e.g. Favot, Carter & Stephenson, 2021). Personal stories are a common target in these programmes. We know of no trial of this game. The app cannot hear the story; it keeps which event was told, not how well.',
+    targets: ['slide', 'sandwich', 'bus', 'cake', 'paint', 'book', 'bicycle', 'bucket'],
+    trials: 2
+  }),
+  g({
     id: 'story-retell',
     area: 'talk',
     template: 'retell',
@@ -896,6 +910,20 @@ GOALS.push(
       'Setting up a small, friendly problem, such as a missing item, is a common way for speech and language therapists and AAC practitioners to give a child a reason to communicate. It is often called a communication temptation. We know of no trial of this game. The app does not judge which answer is better. It records which way the child chose, not whether they understood or would do the same in real life.',
     targets: ['paint', 'water'],
     trials: 2
+  }),
+  g({
+    id: 'enough-for-everyone',
+    area: 'numbers',
+    template: 'enough',
+    title: 'Gives one to each person (one-to-one)',
+    activity: 'Make Enough for Everyone',
+    why: 'Snack time. Teddy shows first: one cup for each person at his table. Then the child sets the next table, one cup for each person sitting there (an empty chair gets none), and checks: “Does everyone have one?” Anyone still without one says so. Only then does another person sit down, and they need one too. Each turn uses a new thing: cups, then plates, then spoons. Ages 3–5 start with two people, 5–8 with three, 8–12 with four; ages 8–12 count first and take that many from the cupboard. This is an early, simpler step before Fair share picnic.',
+    how: 'Show it first with real cups: “One for you, one for you.” Point to each person as the cup goes down. Then let the child do the next table, and ask: “Does everyone have one?” Repeat with real cups at lunch.',
+    away: 'At lunch or snack, let the child give out the cups (or plates, or spoons): one for each person at the table. When someone new sits down, ask: “Does everyone have one?”',
+    evidence:
+      'One-to-one correspondence (matching one thing to each person) is an early number skill. For pupils who find maths hard, reviews support explicit teaching: the adult models first, then small steps with real objects, then a new example after practice (What Works Clearinghouse practice guide on assisting students struggling with mathematics). We know of no trial of this game. The app records taps and checks; it cannot tell whether the child can do this at a real table.',
+    targets: ['cup', 'plate', 'spoon'],
+    trials: 3
   })
 );
 

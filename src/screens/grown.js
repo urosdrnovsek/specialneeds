@@ -47,6 +47,7 @@ import { SHOWS } from '../templates/model.js';
 import { TALES } from '../templates/retell.js';
 import { WORRIES } from '../templates/thermo.js';
 import { BUILDS } from '../templates/turns.js';
+import { EVENTS as MYDAY } from '../templates/myday.js';
 import { ACCESS, ANSWER_AIDS } from '../data/answer.js';
 
 const TABS = [
@@ -181,6 +182,10 @@ function optionsFor(goal) {
       return Object.keys(BARRIER_KINDS);
     case 'missing':
       return Object.keys(MISSING_SCENES);
+    case 'enough':
+      return Object.keys(ENOUGH_THINGS);
+    case 'myday':
+      return Object.keys(MYDAY);
     case 'find':
       return goal.variant === 'letter' ? LETTERS : null;
     default:
@@ -195,6 +200,8 @@ const BARRIER_KINDS = {
 };
 // Something's Missing: which problem the child solves.
 const MISSING_SCENES = { paint: 'Painting: the brush is missing', water: 'Watering: the can is missing' };
+// Make Enough for Everyone: what goes on the table.
+const ENOUGH_THINGS = { cup: 'Cups', plate: 'Plates', spoon: 'Spoons' };
 function targetName(goal, x) {
   if (goal.template === 'sort')
     return x
@@ -220,6 +227,8 @@ function targetName(goal, x) {
   if (goal.template === 'turns') return `Build ${BUILDS[x]?.name || x}`;
   if (goal.template === 'barrier') return BARRIER_KINDS[x] || x;
   if (goal.template === 'missing') return MISSING_SCENES[x] || x;
+  if (goal.template === 'enough') return ENOUGH_THINGS[x] || x;
+  if (goal.template === 'myday') return MYDAY[x]?.name || x;
   if (goal.variant === 'letter') return `${x} (${LETTER_WORD[x]})`;
   if (goal.template === 'build') return x;
   if (goal.template === 'count') return `${x} ${x === '1' ? 'thing' : 'things'}`;
@@ -233,7 +242,7 @@ function targetName(goal, x) {
   return label(x);
 }
 const hasPicture = goal =>
-  ['find', 'spy', 'ask', 'build'].includes(goal.template) && goal.variant !== 'letter';
+  ['find', 'spy', 'ask', 'build', 'myday'].includes(goal.template) && goal.variant !== 'letter';
 
 // ---------- the area shell ----------
 export function grownView(tab = 'today') {

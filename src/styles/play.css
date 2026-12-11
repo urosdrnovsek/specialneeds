@@ -180,6 +180,7 @@
   border-radius: 999px;
   border: 2px solid var(--line);
   background: #fff;
+  color: var(--ink);
   font-weight: 800;
   font-size: 0.95rem;
 }

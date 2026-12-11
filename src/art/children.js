@@ -106,8 +106,9 @@ export const KIDS = [
       title: 'Number games',
       goals: [
         'ten-frame',
-        'fair-share',
+        'enough-for-everyone',
         'snail-race',
+        'fair-share',
         'number-track',
         'count-5',
         'patterns',
@@ -136,6 +137,7 @@ export const KIDS = [
         'monster-maker',
         'word-web',
         'story-retell',
+        'tell-my-day',
         'in-on-under',
         'spy-clues',
         'know-animals',
@@ -184,7 +186,16 @@ export const KIDS = [
     problem: 'My body doesn’t do what I plan. Catching, balancing and zipping my coat are hard.',
     course: {
       title: 'Plan and move',
-      goals: ['move-plan', 'garden-robot', 'switch-sort', 'watch-do', 'pack-bag', 'routines', 'fair-share']
+      goals: [
+        'move-plan',
+        'garden-robot',
+        'switch-sort',
+        'watch-do',
+        'pack-bag',
+        'routines',
+        'enough-for-everyone',
+        'fair-share'
+      ]
     },
     offer: 'These games help me plan a move, do everyday jobs step by step and check them.'
   },
@@ -284,10 +295,34 @@ export const BAND_COURSES = {
       'kind-cafe'
     ],
     sam: ['worry-jars', 'body-clues', 'brave-steps', 'comic-chat', 'build-plan', 'window-mosaic'],
-    ava: ['coin-shop', 'fair-share', 'snail-race', 'treasure-map', 'build-plan', 'garden-robot'],
-    noah: ['treasure-map', 'monster-maker', 'word-web', 'sound-bridge', 'backpack-hunt', 'robo-chef'],
+    ava: [
+      'coin-shop',
+      'enough-for-everyone',
+      'snail-race',
+      'fair-share',
+      'treasure-map',
+      'build-plan',
+      'garden-robot'
+    ],
+    noah: [
+      'treasure-map',
+      'monster-maker',
+      'word-web',
+      'sound-bridge',
+      'tell-my-day',
+      'backpack-hunt',
+      'robo-chef'
+    ],
     zara: ['sound-bridge', 'rhyme-pond', 'word-chain', 'treasure-map', 'market-stall', 'monster-maker'],
-    ben: ['build-plan', 'garden-robot', 'switch-sort', 'backpack-hunt', 'coin-shop', 'fair-share'],
+    ben: [
+      'build-plan',
+      'garden-robot',
+      'switch-sort',
+      'backpack-hunt',
+      'coin-shop',
+      'enough-for-everyone',
+      'fair-share'
+    ],
     lily: ['backpack-hunt', 'window-mosaic', 'light-toys', 'build-plan', 'treasure-map', 'rhyme-pond']
   },
   '8-12': {
@@ -304,7 +339,7 @@ export const BAND_COURSES = {
     ],
     sam: ['thought-detective', 'body-clues', 'brave-steps', 'group-chat', 'day-planner', 'window-mosaic'],
     ava: ['party-budget', 'fair-share', 'snail-race', 'day-planner', 'signal-scan', 'garden-robot'],
-    noah: ['word-files', 'monster-maker', 'word-web', 'word-lab', 'lost-desk', 'robo-chef'],
+    noah: ['word-files', 'monster-maker', 'word-web', 'word-lab', 'tell-my-day', 'lost-desk', 'robo-chef'],
     zara: ['word-lab', 'rhyme-pond', 'word-chain', 'word-files', 'signal-scan', 'monster-maker'],
     ben: ['day-planner', 'garden-robot', 'switch-sort', 'signal-scan', 'party-budget', 'fair-share'],
     lily: ['signal-scan', 'window-mosaic', 'light-toys', 'day-planner', 'word-lab', 'rhyme-pond']

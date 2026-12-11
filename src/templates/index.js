@@ -70,6 +70,8 @@ import lights from './more/lights.js';
 // Games for two people and real things: one phone and a handful of blocks.
 import barrier from './barrier.js';
 import missing from './missing.js';
+import enough from './fun/enough.js';
+import myday from './myday.js';
 
 export const TEMPLATES = {
   find,
@@ -135,5 +137,7 @@ export const TEMPLATES = {
   wordweb,
   lights,
   barrier,
-  missing
+  missing,
+  enough,
+  myday
 };

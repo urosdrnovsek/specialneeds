@@ -39,6 +39,30 @@ export const HOME_CARDS = {
     stuck:
       'Use just two blocks, or let the book be lower so they can peek at the first one. If a building does not match, that is fine: talk about what is different and change it together.'
   },
+  'tell-my-day': {
+    when: 'At home time or tea time',
+    aim: 'Practise telling someone about the day',
+    need: 'Two or three photos from today (or quick drawings), and a listener who was not there.',
+    steps:
+      'Lay the pictures out in order: who was there, what happened, how it ended. Tell one of your own first. Then let your child tell theirs, pointing to each picture. The listener asks one question, such as “What was the best bit?”, and waits for the answer.',
+    say: '“Tell Dad about the playground.” … (point to the next picture and wait) … “What was the best bit?”',
+    answer:
+      'Words, signs, pointing to each picture, or their communication aid. A whole story in any of these counts.',
+    stuck:
+      'Point to the next picture and wait. If needed, start the sentence (“I went down…”) and let them finish it in their own way.'
+  },
+  'enough-for-everyone': {
+    when: 'At lunch or snack time',
+    aim: 'Practise giving one to each person',
+    need: 'Real cups (or plates, or spoons), a few more than there are people.',
+    steps:
+      'Set the first places yourself, saying “One for you, one for you.” Then let your child give out the rest: one for each person sitting down. Ask “Does everyone have one?” and let them check by looking or pointing at each person. When someone new sits down, ask again.',
+    say: '“One for you.” … “Does everyone have one?” … “Who still needs one?”',
+    answer:
+      'Putting a cup in front of each person, pointing at each person in turn, saying or signing “one”, or showing on their device who still needs one. Any of these counts.',
+    stuck:
+      'Point to the next person without a cup and wait. If two cups land at one place, ask that person “How many do you have?” and let your child take one back.'
+  },
   'something-missing': {
     when: 'At craft time (or snack time)',
     aim: 'Practise solving a small problem',

@@ -27,7 +27,8 @@
   box-shadow: none;
   font-weight: 900;
 }
-.look-explorer .tool {
+.look-explorer .tool,
+.look-explorer .top-tool {
   border: 2px solid rgba(43, 33, 24, 0.5);
   box-shadow: 0 2px 0 rgba(43, 33, 24, 0.25);
   color: var(--ex-ink);
@@ -107,7 +108,8 @@
   border-radius: 8px;
   color: var(--lab-text);
 }
-.look-lab .tool {
+.look-lab .tool,
+.look-lab .top-tool {
   background: var(--lab-panel2);
   border: 1px solid var(--lab-line);
   border-radius: 10px;

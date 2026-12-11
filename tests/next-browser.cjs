@@ -1790,8 +1790,8 @@ function state(child = {}, goals = null) {
     await page.waitForSelector('.games');
     assert.equal(
       await page.locator('.game-card').count(),
-      71,
-      '55 shared games and 8 for each older age group'
+      73,
+      '57 shared games and 8 for each older age group'
     );
     await axeCheck(page, 'games');
     const body = await page.locator('body').innerText();
@@ -3597,6 +3597,96 @@ function state(child = {}, goals = null) {
       await page.check('#f-slow');
       assert.equal((await saved(page)).child.slow, true);
       await axeCheck(page, 'child settings');
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    // Make Enough for Everyone: Teddy shows first; one for each person, none for the empty chair;
+    // the check names who still needs one; then another person sits down and needs one too.
+    {
+      const { pathToFileURL } = require('url');
+      const src = f => pathToFileURL(path.join(root, 'src', f)).href;
+      const { default: enough } = await import(src('templates/fun/enough.js'));
+      const people = band =>
+        enough
+          .make({
+            goal: { targets: ['cup'] },
+            state: { child: { band, calm: false }, trials: [] },
+            entry: { targets: ['cup'] },
+            round: 0,
+            seed: 7,
+            activity: { bag: [] }
+          })
+          .seats.filter(Boolean).length;
+      assert.deepEqual(['3-5', '5-8', '8-12'].map(people), [2, 3, 4]);
+
+      const seed = state({ band: '5-8' }, []);
+      seed.goals = [{ id: 'enough-for-everyone', on: true, targets: ['cup'], learned: [] }];
+      const { context, page, errors } = await open('#/play', { seed });
+      await page.waitForSelector('.ec-watch');
+      await page.click('[data-act="ecWatch"]');
+      await page.click('[data-act="ecWatch"]');
+      assert.equal(await page.locator('.ec-demo .ec-seat[aria-label*="has a cup"]').count(), 2);
+      await page.click('[data-act="ecNext"]');
+      await page.waitForSelector('.ec-set');
+      const seats = page.locator('[data-act="ecGive"]');
+      assert.equal(await seats.count(), 4, 'three people and an empty chair');
+      await seats.nth(3).click();
+      assert.match(await caption(page), /Nobody is sitting there yet/);
+      assert.match(await page.locator('.ec-stack').innerText(), /6 cups/, 'nothing was given to the chair');
+      await seats.nth(0).click();
+      await page.click('[data-act="changeAnswer"]');
+      assert.equal(await page.locator('.ec-seat.has').count(), 0, 'Change my answer takes it back');
+      await seats.nth(0).click();
+      await seats.nth(0).click();
+      assert.match(await caption(page), /already has a cup/);
+      await dragTo(page, '.ec-stack', '[data-drop="seat:1"]');
+      assert.equal(await page.locator('.ec-seat.has').count(), 2, 'dragging gives one too');
+      await page.click('[data-act="ecCheck"]');
+      assert.match(await caption(page), /I still need a cup/);
+      await seats.nth(2).click();
+      await page.click('[data-act="ecCheck"]');
+      assert.match(await caption(page), /is coming to sit down/);
+      assert.equal(await page.locator('.ec-seat.empty').count(), 0, 'the new person sits in the empty chair');
+      await seats.nth(3).click();
+      await page.click('[data-act="ecCheck"]');
+      assert.match(await page.locator('.say-text').innerText(), /Everyone has one cup: 4 people, 4 cups\./);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    // Tell Me About My Day: a real event, a story strip (who, what happened, how it ended), telling
+    // it in order, and one question from a friend who was not there, answered in any way.
+    {
+      const seed = state({ band: '5-8' }, []);
+      seed.goals = [{ id: 'tell-my-day', on: true, targets: ['slide', 'bus'], learned: [] }];
+      const { context, page, errors } = await open('#/play', { seed });
+      await page.waitForSelector('.md-event');
+      assert.equal(await page.locator('[data-act="mdEvent"]').count(), 2, 'the grown-up’s own events');
+      await page.click('[data-act="mdEvent"][data-arg="slide"]');
+      await page.click('[data-act="mdPick"] >> nth=0');
+      await page.click('[data-act="mdPick"][data-arg="went down the slide"]');
+      assert.match(await caption(page), /I went down the slide\./);
+      const ends = page.locator('[data-act="mdPick"]');
+      const endCount = await ends.count();
+      await ends.first().click();
+      assert.equal(await page.locator('.md-slot.full').count(), 3);
+      await page.click('[data-act="changeAnswer"]');
+      assert.equal(
+        await page.locator('.md-slot.full').count(),
+        2,
+        'Change my answer takes the last card out'
+      );
+      assert.equal(await page.locator('[data-act="mdPick"]').count(), endCount, 'the same choices, in place');
+      await page.locator('[data-act="mdPick"]').last().click();
+      await page.click('[data-act="mdTell"][data-arg="2"]');
+      assert.match(await caption(page), /Start with picture 1/);
+      for (const i of [0, 1, 2]) await page.click(`[data-act="mdTell"][data-arg="${i}"]`);
+      await page.waitForSelector('.md-question');
+      assert.match(await page.locator('.md-bubble').innerText(), /wasn’t there\. “What was the best bit\?”/);
+      await page.click('[data-act="mdAnswer"][data-arg="own"]');
+      assert.match(await page.locator('.say-text').innerText(), /Thank you for telling me about your day/);
+      await page.waitForTimeout(300);
+      const trial = (await saved(page)).trials.find(x => x.g === 'tell-my-day');
+      assert.equal(trial.x, 'slide', 'the event told is kept');
       assert.deepEqual(errors, []);
       await context.close();
     }

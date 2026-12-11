@@ -71,6 +71,12 @@ export const SOURCES = {
   'watch-do': [NCAEP, HUME],
   'ten-frame': [MATHS, ['Jordan et al., 2012', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4389641']],
   'story-retell': [],
+  'tell-my-day': [
+    [
+      'Favot, Carter & Stephenson, 2021 (oral narrative intervention review; search)',
+      'https://scholar.google.com/scholar?q=Favot+Carter+Stephenson+2021+oral+narrative+intervention'
+    ]
+  ],
   'feelings-scale': [
     ['Sukhodolsky et al., 2013', 'https://pubmed.ncbi.nlm.nih.gov/24167175/'],
     ['A later review', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8487131']
@@ -91,6 +97,13 @@ export const SOURCES = {
   'robo-chef': [AAC],
   'body-clues': [['Sukhodolsky et al., 2013', 'https://pubmed.ncbi.nlm.nih.gov/24167175/']],
   'fair-share': [MATHS],
+  'enough-for-everyone': [
+    [
+      'Assisting Students Struggling with Mathematics (What Works Clearinghouse practice guide, 2021)',
+      'https://ies.ed.gov/ncee/wwc/PracticeGuide/26'
+    ],
+    MATHS
+  ],
   'monster-maker': [WORDS],
   'rhyme-pond': [NRP],
   'garden-robot': [],
