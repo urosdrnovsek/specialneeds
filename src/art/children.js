@@ -82,13 +82,15 @@ export const KIDS = [
         'feelings-scale',
         'body-clues',
         'brave-steps',
+        'change-of-plan',
         'calm-breathe',
         'feelings',
         'calm-choose',
         'window-mosaic'
       ]
     },
-    offer: 'These games help me notice how big my feelings are, calm my body and say how I feel.'
+    offer:
+      'These games help me notice how big my feelings are, calm my body, get ready when a plan changes and say how I feel.'
   },
   {
     id: 'ava',
@@ -280,7 +282,8 @@ const MOODS = {
 // with their own (Explorer games for 5–8, Mission lab games for 8–12), plus two games for every age
 // group that grow with the child (round 15): the friend's own new game second and a shared one last.
 // Round 16 adds each friend's own research-based game third, in every age group. Mia's course also has
-// Barrier Builders fourth and Something's Missing fifth in every age group.
+// Barrier Builders fourth and Something's Missing fifth in every age group. Sam's course has Change of
+// Plan fourth in every age group.
 export const BAND_COURSES = {
   '5-8': {
     leo: ['comic-chat', 'kind-cafe', 'teddy-look', 'market-stall', 'worry-jars', 'body-clues'],
@@ -294,7 +297,15 @@ export const BAND_COURSES = {
       'coin-shop',
       'kind-cafe'
     ],
-    sam: ['worry-jars', 'body-clues', 'brave-steps', 'comic-chat', 'build-plan', 'window-mosaic'],
+    sam: [
+      'worry-jars',
+      'body-clues',
+      'brave-steps',
+      'change-of-plan',
+      'comic-chat',
+      'build-plan',
+      'window-mosaic'
+    ],
     ava: [
       'coin-shop',
       'enough-for-everyone',
@@ -337,7 +348,15 @@ export const BAND_COURSES = {
       'party-budget',
       'kind-cafe'
     ],
-    sam: ['thought-detective', 'body-clues', 'brave-steps', 'group-chat', 'day-planner', 'window-mosaic'],
+    sam: [
+      'thought-detective',
+      'body-clues',
+      'brave-steps',
+      'change-of-plan',
+      'group-chat',
+      'day-planner',
+      'window-mosaic'
+    ],
     ava: ['party-budget', 'fair-share', 'snail-race', 'day-planner', 'signal-scan', 'garden-robot'],
     noah: ['word-files', 'monster-maker', 'word-web', 'word-lab', 'tell-my-day', 'lost-desk', 'robo-chef'],
     zara: ['word-lab', 'rhyme-pond', 'word-chain', 'word-files', 'signal-scan', 'monster-maker'],

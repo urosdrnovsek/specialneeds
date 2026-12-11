@@ -2496,3 +2496,355 @@ button.ec-seat:focus-visible {
     width: 48px;
   }
 }
+
+/* Change of Plan: my plan beside the teacher's board, row by row; then the places a card can go. */
+.cp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+.cp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: min(100%, 900px);
+}
+.cp-news {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 360px;
+}
+.cp-news p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 4px 12px 4px 6px;
+  border: 2px solid #e0b25a;
+  border-radius: 14px;
+  background: #fff6df;
+  font-weight: 800;
+}
+.cp-news .tok {
+  margin: 0;
+}
+.cp-short {
+  display: none;
+}
+.cp-boards {
+  width: min(100%, 760px);
+}
+.cp-heads,
+.cp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 6px;
+}
+.cp-heads {
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+  text-align: center;
+}
+.cp-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cp-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 54px;
+  padding: 4px 8px;
+  border: 3px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+}
+.cp-row > .cp-card:last-child {
+  background: #f1f5fc;
+}
+.cp-card .tok {
+  margin: 0;
+}
+.cp-words {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
+}
+.cp-words small {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #4d5a5e;
+  font-weight: 700;
+}
+.cp-words small .tok {
+  width: 1.5em;
+  height: 1.5em;
+}
+.cp-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: #6b7478;
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+.cp-mark i {
+  font-style: normal;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.cp-same {
+  background: #e3ece6;
+  color: #2f5d43;
+}
+.cp-changed {
+  background: #ffe2c2;
+  color: #8a4210;
+}
+.cp-done {
+  background: #d6f0de;
+  color: #1f6a3b;
+}
+.cp-row > .cp-found:last-child {
+  border-color: #e08a2e;
+  background: #fff4e6;
+}
+.cp-todo {
+  border-color: #e08a2e;
+  border-style: dashed;
+}
+.cp-ok {
+  border-color: #3d7a5a;
+  background: #eef8f1;
+}
+.cp-off s {
+  text-decoration-thickness: 3px;
+  text-decoration-color: #c0392b;
+}
+.cp-off {
+  background: #fbefee;
+}
+.cp-card.held {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px #bcd3ff;
+  transform: translateY(-2px);
+}
+.cp-gap {
+  border: 3px dashed #b9ab94;
+  background: #fffaf0;
+}
+.cp-chosen {
+  border-color: #3d7a5a;
+  background: #eef8f1;
+}
+.cp-places,
+.cp-instead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: min(100%, 760px);
+}
+.cp-talk {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cp-room,
+.cp-opt,
+.cp-say {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 104px;
+  min-height: 68px;
+  padding: 4px 10px;
+  border: 3px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  font: inherit;
+  font-weight: 800;
+  color: var(--ink);
+}
+.cp-room .tok,
+.cp-opt .tok,
+.cp-say .tok {
+  margin: 0;
+}
+.cp-room.closed {
+  background: repeating-linear-gradient(135deg, #fff 0 12px, #fdeceb 12px 24px);
+  border-color: #d98b84;
+}
+.cp-closed,
+.cp-gone {
+  font-size: 0.75rem;
+  font-style: normal;
+  color: #9b2c22;
+}
+.cp-gone {
+  color: #4d5a5e;
+  text-decoration: line-through;
+}
+.cp-not {
+  border-style: dashed;
+  background: #f7f7f7;
+}
+.cp-room.cp-hint {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px #bcd3ff;
+}
+.cp-instead {
+  padding: 8px;
+  border-radius: 16px;
+  background: #fff6df;
+}
+.cp-opt {
+  border-color: #e0b25a;
+}
+.cp-say {
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 8px;
+  min-height: 48px;
+  background: #f4f0ff;
+  border-color: #c9bbf0;
+}
+.cp-say .action-pic {
+  width: 1.9em;
+  height: 1.9em;
+}
+@media (max-width: 560px) {
+  .cp {
+    gap: 6px;
+  }
+  .cp-news p {
+    padding: 4px 8px 4px 4px;
+    font-size: 0.82rem;
+  }
+  .cp-news .tok {
+    font-size: 0.8rem;
+  }
+  /* While changing the plan on a phone, each notice shrinks to its name (the board shows the rest). */
+  .cp-fix.cp {
+    gap: 4px;
+  }
+  .cp-fix .cp-head {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+  .cp-fix .cp-news {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .cp-fix .cp-talk {
+    flex: 0 0 46%;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .cp-fix .cp-say {
+    flex: none;
+    min-height: 40px;
+    font-size: 0.72rem;
+  }
+  .cp-fix .cp-long {
+    display: none;
+  }
+  .cp-fix .cp-short {
+    display: inline;
+  }
+  .cp-heads,
+  .cp-row {
+    grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
+    gap: 4px;
+  }
+  .cp-heads {
+    font-size: 0.72rem;
+  }
+  .cp-rows {
+    gap: 4px;
+  }
+  .cp-card {
+    gap: 4px;
+    min-height: 48px;
+    padding: 3px 4px;
+    border-width: 2px;
+    font-size: 0.72rem;
+  }
+  .cp-card {
+    min-height: 44px;
+  }
+  .cp-card > .tok {
+    font-size: 0.78rem;
+  }
+  .cp-mark {
+    font-size: 0.56rem;
+  }
+  .cp-mark i {
+    font-size: 1.1rem;
+  }
+  /* Places in one row, picture above the name; choices in rows of two or three. */
+  .cp-places {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+  .cp-room {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 52px;
+    padding: 3px 1px;
+    border-width: 2px;
+    font-size: 0.58rem;
+    line-height: 1.1;
+  }
+  .cp-opt {
+    min-width: 0;
+    flex: 1 1 30%;
+    flex-direction: row;
+    gap: 4px;
+    min-height: 48px;
+    padding: 3px 4px;
+    border-width: 2px;
+    font-size: 0.75rem;
+  }
+  .cp-room .tok,
+  .cp-opt .tok {
+    font-size: 0.72rem;
+  }
+  .cp-closed,
+  .cp-gone {
+    font-size: 0.56rem;
+  }
+  .cp-talk {
+    flex: 1 1 100%;
+    flex-direction: row;
+  }
+  .cp-say {
+    flex: 1 1 40%;
+    justify-content: center;
+    min-height: 44px;
+    padding: 4px 6px;
+    font-size: 0.8rem;
+  }
+}

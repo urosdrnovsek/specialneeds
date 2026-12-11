@@ -915,6 +915,8 @@
     gap: 6px;
     min-height: 44px;
     padding: 4px 8px;
+    font-size: 0.8rem;
+    white-space: nowrap;
   }
   .choice-tools .tool > svg {
     width: 22px;

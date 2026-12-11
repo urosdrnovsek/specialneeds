@@ -48,6 +48,7 @@ import { TALES } from '../templates/retell.js';
 import { WORRIES } from '../templates/thermo.js';
 import { BUILDS } from '../templates/turns.js';
 import { EVENTS as MYDAY } from '../templates/myday.js';
+import { CHANGES } from '../templates/changeplan.js';
 import { ACCESS, ANSWER_AIDS } from '../data/answer.js';
 
 const TABS = [
@@ -186,6 +187,8 @@ function optionsFor(goal) {
       return Object.keys(ENOUGH_THINGS);
     case 'myday':
       return Object.keys(MYDAY);
+    case 'changeplan':
+      return Object.keys(CHANGES);
     case 'find':
       return goal.variant === 'letter' ? LETTERS : null;
     default:
@@ -229,6 +232,7 @@ function targetName(goal, x) {
   if (goal.template === 'missing') return MISSING_SCENES[x] || x;
   if (goal.template === 'enough') return ENOUGH_THINGS[x] || x;
   if (goal.template === 'myday') return MYDAY[x]?.name || x;
+  if (goal.template === 'changeplan') return CHANGES[x]?.name || x;
   if (goal.variant === 'letter') return `${x} (${LETTER_WORD[x]})`;
   if (goal.template === 'build') return x;
   if (goal.template === 'count') return `${x} ${x === '1' ? 'thing' : 'things'}`;

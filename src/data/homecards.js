@@ -39,6 +39,18 @@ export const HOME_CARDS = {
     stuck:
       'Use just two blocks, or let the book be lower so they can peek at the first one. If a building does not match, that is fine: talk about what is different and change it together.'
   },
+  'change-of-plan': {
+    when: 'Before a change, such as a closed room, a visitor or a cancelled outing',
+    aim: 'Practise understanding a change of plan',
+    need: 'Your child’s picture schedule (or quick drawings of today’s activities), and a card or sticky note that says “Not today”.',
+    steps:
+      'Before the change, sit with the schedule. Show what is different: move the card, or put it on “Not today”. Point to the rest and say “Same.” If something is cancelled, offer two choices for instead. Then go through the day with the new plan.',
+    say: '“Different: we choose a book in the classroom today.” … “Same: snack, then play.” … “No music today. Painting or building?”',
+    answer:
+      'Pointing to the card that changed, moving it themselves, signing or saying “different” or “same”, or choosing on their device. Asking “Where do I go?” or “I need a minute” is a good answer too.',
+    stuck:
+      'Show just two cards: the one that changed and one that stays the same. Answer every “Where?” and let them take a minute before the change.'
+  },
   'tell-my-day': {
     when: 'At home time or tea time',
     aim: 'Practise telling someone about the day',

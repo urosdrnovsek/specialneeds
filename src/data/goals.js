@@ -167,6 +167,20 @@ export const GOALS = [
     routines: ROUTINES
   }),
   g({
+    id: 'change-of-plan',
+    area: 'think',
+    template: 'changeplan',
+    title: 'Understands a change of plan: what changed, what stays the same, what to choose',
+    activity: 'Change of Plan',
+    why: 'For a child who uses a picture schedule. The usual plan sits beside the teacher’s board for today. The child finds what changed (the library is closed, it is raining, music is cancelled…), sees that everything else stays the same, and changes their own plan to match: an activity that moved goes to its new room (it is kept, not lost), one that swapped places swaps, and one that is cancelled goes into “Not today” while the child chooses what to do instead. At any time the child can ask “Where do I go?” or say “I need a minute”.',
+    how: 'In Goals, choose the change that is really happening today (for example Library closed), and play it with the child shortly before the change, then use their real schedule. Point to the two rows that differ and say “Different.” Point to the others and say “Same.” Answer “Where do I go?” every time it is asked, and honour “I need a minute”.',
+    away: 'When something changes at home or school, show it on the real picture schedule: cross out or move the card, keep what stays the same, and offer a choice where there is one. Do it before the change, not during it.',
+    evidence:
+      'Visual supports, including picture schedules, are an established evidence-based practice for autistic children and young people (Hume et al., 2021, the NCAEP review). Preparing for a change with the schedule is a common use of them. We know of no trial of this game, and the app cannot tell how a child copes with a real change: it keeps which change was practised.',
+    targets: ['library', 'rain', 'show', 'picnic', 'swap', 'music'],
+    trials: 2
+  }),
+  g({
     id: 'spy-clues',
     area: 'think',
     template: 'spy',

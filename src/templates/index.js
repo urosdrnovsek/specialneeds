@@ -72,6 +72,7 @@ import barrier from './barrier.js';
 import missing from './missing.js';
 import enough from './fun/enough.js';
 import myday from './myday.js';
+import changeplan from './changeplan.js';
 
 export const TEMPLATES = {
   find,
@@ -139,5 +140,6 @@ export const TEMPLATES = {
   barrier,
   missing,
   enough,
-  myday
+  myday,
+  changeplan
 };

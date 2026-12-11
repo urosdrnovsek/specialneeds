@@ -1792,8 +1792,8 @@ function state(child = {}, goals = null) {
     await page.waitForSelector('.games');
     assert.equal(
       await page.locator('.game-card').count(),
-      73,
-      '57 shared games and 8 for each older age group'
+      74,
+      '58 shared games and 8 for each older age group'
     );
     await axeCheck(page, 'games');
     const body = await page.locator('body').innerText();
@@ -3690,6 +3690,102 @@ function state(child = {}, goals = null) {
       await page.waitForTimeout(300);
       const trial = (await saved(page)).trials.find(x => x.g === 'tell-my-day');
       assert.equal(trial.x, 'slide', 'the event told is kept');
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    // Change of Plan: the usual plan beside today's board; find what changed (a wrong guess shows what
+    // stays the same); keep the activity and move it to its new room (a closed room says so); ask
+    // “Where do I go?”; take a minute; a cancelled activity goes into Not today and the child chooses.
+    {
+      const { pathToFileURL } = require('url');
+      const src = f => pathToFileURL(path.join(root, 'src', f)).href;
+      const { default: plan, CHANGES } = await import(src('templates/changeplan.js'));
+      const made = (band, target, seed, calm = false) =>
+        plan.make({
+          goal: { targets: [target] },
+          state: { child: { band, calm }, trials: [] },
+          entry: { targets: [target] },
+          round: 0,
+          seed,
+          activity: { bag: [] }
+        });
+      for (const target of Object.keys(CHANGES))
+        for (const [b, band] of ['3-5', '5-8', '8-12'].entries())
+          for (let seed = 1; seed < 30; seed++) {
+            const t = made(band, target, seed),
+              tag = `${target} ${band} ${seed}`;
+            assert.equal(t.ids[0], target, `${tag}: the grown-up's change`);
+            assert.equal(t.ids.length, b === 2 ? 2 : 1, `${tag}: two changes only for 8–12`);
+            assert(t.usual.length >= [3, 4, 5][b], `${tag}: plan length`);
+            const shut = t.ids.map(id => CHANGES[id].closed?.[0]).filter(Boolean);
+            t.today.forEach((c, i) => {
+              if (!t.changed.includes(i))
+                assert(!shut.includes(c.place), `${tag}: nothing stays in a closed room`);
+            });
+            const expect = t.ids.reduce((n, id) => n + (CHANGES[id].type === 'order' ? 2 : 1), 0);
+            assert.equal(t.changed.length, expect, `${tag}: each change shows on the board`);
+          }
+      assert.equal(made('8-12', 'library', 3, true).ids.length, 1, 'a calm plan has one change');
+
+      const seed = state({ band: '5-8' }, []);
+      seed.goals = [{ id: 'change-of-plan', on: true, targets: ['library'], learned: [] }];
+      const { context, page, errors } = await open('#/play', { seed });
+      await page.waitForSelector('.cp-spot');
+      assert.equal(await page.locator('.cp-row').count(), 4, 'four cards for 5–8');
+      await page.locator('[data-act="cpSpot"]:not(:has-text("Choose a book"))').first().click();
+      assert.match(await caption(page), /is the same as usual/);
+      assert.equal(await page.locator('.cp-mark.cp-same').count(), 1, 'a wrong guess is marked Same');
+      await page.click('[data-act="cpSpot"]:has-text("Choose a book")');
+      await page.waitForSelector('.cp-fix');
+      assert.match(await caption(page), /Choose a book is in the classroom today, not the library/);
+      assert.equal(await page.locator('.cp-mark.cp-same').count(), 3, 'everything else is the same');
+      const book = '[data-act="cpCard"]:has-text("Choose a book")';
+      await page.click(book);
+      await page.click('[data-act="cpRoom"][data-arg="library"]');
+      assert.match(await caption(page), /Library: closed today/);
+      await page.click('[data-act="cpOff"]');
+      assert.match(await caption(page), /We still have time to choose a book today\. It is in the classroom/);
+      await page.click('[data-act="cpAsk"]');
+      assert.match(await caption(page), /Choose a book is in the classroom today/);
+      assert.equal(await page.locator('.cp-room.cp-hint[data-arg="classroom"]').count(), 1, 'the room glows');
+      await page.click('.stage [data-act="pause"]');
+      await page.waitForSelector('.break-cloud');
+      await page.click('[data-act="resume"]');
+      await page.waitForSelector('.cp-fix');
+      await dragTo(page, book, '[data-drop="room:classroom"]');
+      assert.match(
+        await page.locator('.say-text').innerText(),
+        /Your plan matches today\. Choose a book is in the classroom\. Everything else is the same\./
+      );
+      await page.waitForTimeout(300);
+      assert.equal((await saved(page)).trials.find(x => x.g === 'change-of-plan').x, 'library');
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      const seed = state({ band: '3-5' }, []);
+      seed.goals = [{ id: 'change-of-plan', on: true, targets: ['music'], learned: [] }];
+      const { context, page, errors } = await open('#/play', { seed });
+      await page.waitForSelector('.cp-spot');
+      await page.click('[data-act="cpSpot"]:has-text("Music")');
+      await page.waitForSelector('.cp-fix');
+      await dragTo(page, '[data-act="cpCard"]:has-text("Music")', '[data-drop="off"]');
+      await page.waitForSelector('.cp-instead');
+      const choices = () => page.locator('[data-act="cpOpt"]').allInnerTexts();
+      const first = await choices();
+      assert.equal(first.length, 2);
+      await page.click('[data-act="somethingElse"]');
+      assert.notDeepEqual(await choices(), first, 'Something else offers other choices');
+      await page.click('[data-act="changeAnswer"]');
+      assert.equal(await page.locator('.cp-instead').count(), 0, 'Change my answer puts Music back');
+      await page.click('[data-act="cpCard"]:has-text("Music")');
+      await page.click('[data-act="cpOff"]');
+      const pick = (await page.locator('[data-act="cpOpt"] > span:not(.tok)').first().innerText()).trim();
+      await dragTo(page, '[data-act="cpOpt"] >> nth=0', '.cp-gap');
+      assert.match(
+        await page.locator('.say-text').innerText(),
+        new RegExp(`You chose ${pick.toLowerCase()} instead of music`)
+      );
       assert.deepEqual(errors, []);
       await context.close();
     }

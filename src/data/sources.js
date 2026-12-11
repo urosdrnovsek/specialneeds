@@ -71,6 +71,7 @@ export const SOURCES = {
   'watch-do': [NCAEP, HUME],
   'ten-frame': [MATHS, ['Jordan et al., 2012', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4389641']],
   'story-retell': [],
+  'change-of-plan': [HUME, NCAEP],
   'tell-my-day': [
     [
       'Favot, Carter & Stephenson, 2021 (oral narrative intervention review; search)',
