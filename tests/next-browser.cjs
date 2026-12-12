@@ -1491,8 +1491,9 @@ function state(child = {}, goals = null) {
       }
       {
         const { context, page, errors } = await finish('word-detective', '5-8');
-        // The picture shows Teddy with the thing, so the words say what he can do now.
-        assert.match(await page.locator('.say-text').innerText(), /^Now Teddy can /);
+        // The picture shows Teddy using the thing, so the words say what he does with it.
+        assert.match(await page.locator('.say-text').innerText(), /^Teddy \w+/);
+        await page.waitForSelector('.wd-done .wd-scene');
         assert.deepEqual(errors, []);
         await context.close();
       }
@@ -4668,6 +4669,9 @@ function state(child = {}, goals = null) {
       const { pathToFileURL } = require('url');
       const src = f => pathToFileURL(path.join(root, 'src', f)).href;
       const { default: wd, ITEMS, STARTS } = await import(src('templates/worddetective.js'));
+      const { SCENE_WORDS } = await import(src('art/wduse.js'));
+      // Every word has its own finished scene of Teddy using the thing, and no scene is left over.
+      assert.deepEqual([...SCENE_WORDS].sort(), Object.keys(ITEMS).sort(), 'a scene for every word');
       const { GOALS, targetsFor } = await import(src('data/goals.js'));
       const goal = GOALS.find(g => g.id === 'word-detective');
       assert.deepEqual([...goal.targets].sort(), [...STARTS].sort(), 'the goal lists every start word');
@@ -4773,10 +4777,76 @@ function state(child = {}, goals = null) {
       await page.locator('[data-act="wdGive"]:not([data-arg="map"])').first().click();
       assert.match(await caption(page), /The note says “map”/);
       await dragTo(page, '[data-act="wdGive"][data-arg="map"]', '[data-drop="teddy"]');
-      assert.match(
-        await page.locator('.say-text').innerText(),
-        /Now Teddy can read the map and find the way!/
+      assert.match(await page.locator('.say-text').innerText(), /Teddy reads the map and finds the way!/);
+      // The finished picture is Teddy using the map, its pictures all drawn, inside the case.
+      assert.equal(
+        await page.locator('.wd-done .wd-scene').getAttribute('aria-label'),
+        'Teddy reads the map and finds the way'
       );
+      assert.equal(
+        await page.locator('.wd-done [data-drop="teddy"], .wd-done[data-drop="teddy"]').count(),
+        1
+      );
+      {
+        // Every scene, drawn in the app with the real picture library: each picture is found, Teddy and
+        // the emoji things stay inside the frame, and each scene names what Teddy does.
+        const fs = require('fs');
+        const { context: sceneContext, page: scenes } = await open('#/', {
+          viewport: { width: 400, height: 300 }
+        });
+        await scenes.route('**/src/**', r => {
+          const file = path.join(root, new URL(r.request().url()).pathname);
+          r.fulfill({ body: fs.readFileSync(file), contentType: 'text/javascript' });
+        });
+        const report = await scenes.evaluate(async words => {
+          const { useScene } = await import('/src/art/wduse.js');
+          const out = [];
+          for (const w of words) {
+            document.body.innerHTML = `<div id="s" style="width:300px">${useScene(w, w)}</div>`;
+            const svg = document.querySelector('#s svg');
+            const frame = svg.getBoundingClientRect();
+            const hrefs = [...svg.querySelectorAll('image')].map(i => i.getAttribute('href'));
+            const ok = await Promise.all(
+              hrefs.map(
+                h =>
+                  h &&
+                  fetch(h).then(
+                    r => r.ok,
+                    () => false
+                  )
+              )
+            );
+            const inside = [...svg.querySelectorAll('svg.teddy, text')].every(e => {
+              const r = e.getBoundingClientRect();
+              return r.left >= frame.left - 12 && r.right <= frame.right + 12 && r.top >= frame.top - 2;
+            });
+            const texts = [...svg.querySelectorAll('text')].map(t => t.textContent);
+            out.push({
+              w,
+              label: svg.getAttribute('aria-label'),
+              hrefs,
+              texts,
+              ok: ok.every(Boolean),
+              inside
+            });
+          }
+          return out;
+        }, Object.keys(ITEMS));
+        for (const r of report) {
+          assert.equal(r.label, r.w, `${r.w}: scene label`);
+          assert(r.ok, `${r.w}: every picture in the scene is found`);
+          assert(r.inside, `${r.w}: Teddy and the things inside the frame`);
+        }
+        for (const r of report) {
+          // The thing in the scene is the same drawing as on its card.
+          const card = ITEMS[r.w][0];
+          assert(
+            /^[a-z-]+$/.test(card) ? r.hrefs.some(h => h.includes(`/${card}.svg`)) : r.texts.includes(card),
+            `${r.w}: the card's own picture (${card}) is in the scene`
+          );
+        }
+        await sceneContext.close();
+      }
       // The next clue changes one sound: map → mat.
       await page.waitForSelector('.wd-build', { timeout: 12000 });
       assert.deepEqual(

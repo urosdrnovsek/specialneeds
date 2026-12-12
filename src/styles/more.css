@@ -3127,25 +3127,27 @@ span.wd-letter .wd-dot {
   width: 100%;
   height: auto;
 }
-/* What Teddy was given: something big stands on the ground beside him, clear of his hand; something
-   small is in his hand (centred on the paw at 106,138 of his 140×200 picture). */
-.wd-given {
-  position: absolute;
+/* Finished: the scene of Teddy using the thing (300 × 220) takes his place, the same height. */
+.wd-teddy.wd-done {
+  width: 254px;
+  margin-right: 0;
+  overflow: hidden;
 }
-.wd-given.ground {
-  right: -50px;
-  bottom: 0;
+.wd-scene {
+  display: block;
+  width: 100%;
+  height: auto;
 }
-.wd-given.held {
-  left: 75.7%;
-  top: 69%;
-  transform: translate(-50%, -50%);
+@media (prefers-reduced-motion: no-preference) {
+  .wd-scene {
+    animation: wd-scene-in 0.45s ease-out;
+  }
 }
-.wd-given.held .tok {
-  font-size: 0.8rem;
-}
-.wd-given .tok {
-  margin: 0;
+@keyframes wd-scene-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
 }
 .wd-talk {
   display: flex;
@@ -3229,14 +3231,8 @@ span.wd-letter .wd-dot {
   .wd-key .tok-emoji {
     font-size: 1.7rem;
   }
-  .wd-given.ground {
-    right: -42px;
-  }
-  .wd-given .tok {
-    font-size: 0.8rem;
-  }
-  .wd-given.held .tok {
-    font-size: 0.6rem;
+  .wd-teddy.wd-done {
+    width: 168px;
   }
   .wd-need {
     padding: 6px 10px;

@@ -20,6 +20,7 @@ import { rng } from '../core/util.js';
 import { bandStep } from '../core/age.js';
 import { tile } from '../art/tokens.js';
 import { teddy } from '../art/scenes.js';
+import { useScene } from '../art/wduse.js';
 import { kept, keptTick } from '../engine/keep.js';
 
 // ---------- a picture for each sound (its first sound), with spares when one is the clue word ----------
@@ -95,7 +96,7 @@ export const ITEMS = {
   ],
   cap: ['cap', 'The sun is in my eyes. I can’t read the sign!', 'puts on the cap and reads the sign'],
   cup: ['cup', 'I’m so thirsty!', 'drinks some water from the cup'],
-  pup: ['🐕', 'We lost the trail. Who can sniff it out?', 'follows the pup, who sniffs out the trail'],
+  pup: ['puppy', 'We lost the trail. Who can sniff it out?', 'follows the pup, who sniffs out the trail'],
   pen: ['pen', 'Quick, a clue! I must write it down.', 'writes the clue down with the pen'],
   pin: ['pin', 'The clue keeps falling off the board.', 'pins the clue to the board'],
   bin: ['bin', 'There is rubbish all over the path.', 'puts the rubbish in the bin'],
@@ -104,7 +105,7 @@ export const ITEMS = {
   pan: ['pan', 'I need to cook these eggs.', 'cooks the eggs in the pan'],
   van: ['🚐', 'The next clue is far away.', 'drives the van to the next clue'],
   log: ['log', 'A stream is in the way!', 'walks across the stream on the log'],
-  dog: ['🐶', 'Which way did the thief go?', 'follows the dog, who sniffs out the way'],
+  dog: ['🐕', 'Which way did the thief go?', 'follows the dog, who sniffs out the way'],
   rug: ['rug', 'My feet are so cold on the floor.', 'sits on the warm rug'],
   mug: ['mug', 'Brr! A hot drink would help.', 'drinks hot cocoa from the mug'],
   box: ['box', 'Where can I keep the clues safe?', 'locks the clues in the box'],
@@ -123,32 +124,6 @@ export const ITEMS = {
   frog: ['🐸', 'The pond is too wide to jump.', 'follows the frog across the stepping stones'],
   crab: ['🦀', 'The rope is tied in a tight knot.', 'asks the crab to snip the rope with its claw']
 };
-/** "goes to sleep in the bed" → "go to sleep in the bed". The finished picture shows Teddy with the
- * thing (beside him or in his paw), not yet using it, so the words say what he can do now. */
-const canDo = s =>
-  s
-    .replace(/^(\w+)/, w =>
-      w === 'goes' ? 'go' : /(ch|sh)es$/.test(w) ? w.slice(0, -2) : w.replace(/s$/, '')
-    )
-    .replace(/ and (finds|keeps|reads) /, (m, v) => ` and ${v.slice(0, -1)} `);
-// Things too big to hold, or that walk: they stand on the ground beside Teddy. The rest are in his hand.
-const GROUND = [
-  'mat',
-  'hut',
-  'pup',
-  'bin',
-  'van',
-  'log',
-  'dog',
-  'rug',
-  'fox',
-  'bed',
-  'bus',
-  'tub',
-  'tent',
-  'frog',
-  'crab'
-];
 // A case: one word, then words made by changing one sound at a time.
 const CHAINS = [
   ['map', 'mat', 'hat', 'hut'],
@@ -257,7 +232,8 @@ export default {
         : 'Now slide along the arrow and say the word.';
     return `Teddy says: “${ITEMS[t.target][1]}” The note says what will help. Give it to Teddy.`;
   },
-  doneSay: t => `Now Teddy can ${canDo(ITEMS[t.target][2])}!`,
+  // The finished picture shows Teddy using the thing, so the words say what he does with it.
+  doneSay: t => `Teddy ${ITEMS[t.target][2]}!`,
   donePic: t => tile(ITEMS[t.target][0], 'lg'),
   // What the grown-up sees: built (no wrong letter) and meaning (first choice), kept apart.
   // Each counts only with no wrong try and no help in that part.
@@ -355,14 +331,11 @@ export default {
     const given = st.done ? t.target : null;
     return html`<div class="wd wd-use">
       <div class="wd-case">
-        <div class="wd-teddy ${given ? 'happy' : ''}" data-drop="teddy">
-          ${raw(teddy({ mood: given ? 'happy' : 'ok' }))}
-          ${given
-            ? html`<span class="wd-given ${GROUND.includes(given) ? 'ground' : 'held'}"
-                >${raw(tile(ITEMS[given][0], 'lg'))}</span
-              >`
-            : ''}
-        </div>
+        ${given
+          ? html`<div class="wd-teddy wd-done" data-drop="teddy">
+              ${raw(useScene(given, `Teddy ${ITEMS[given][2]}`))}
+            </div>`
+          : html`<div class="wd-teddy" data-drop="teddy">${raw(teddy({ mood: 'ok' }))}</div>`}
         <div class="wd-talk">
           <p class="wd-need">“${ITEMS[t.target][1]}”</p>
           <p class="wd-note" aria-label="The note says ${t.target}">${t.target}</p>
