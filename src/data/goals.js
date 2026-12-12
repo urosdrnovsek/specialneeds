@@ -802,7 +802,8 @@ GOALS.push(
     template: 'frogs',
     title: 'Hears and finds rhyming words',
     activity: 'Rhyme pond',
-    why: 'Frogs whose words rhyme with the big lily pad’s word hop on; a frog that does not rhyme stays on the bank, and the game says why. Ages 3–5 hear and see pictures, 5–8 see a word family in print (cat, hat, mat), and 8–12 meet rhymes spelled differently (bear, chair, hair) and look-alikes that do not rhyme (bear, ear).',
+    older: 'Rhyme lyrics',
+    why: 'Frogs whose words rhyme with the big lily pad’s word hop on; a frog that does not rhyme stays on the bank, and the game says why. Ages 3–5 hear and see pictures, 5–8 see a word family in print (cat, hat, mat), and 8–12 meet rhymes spelled differently (bear, chair, hair) and look-alikes that do not rhyme (bear, ear). At 8–12 the game is a friend’s song (Rhyme lyrics): rhyming word cards become the next lines, and the friend sings the finished verse.',
     how: 'Say the words aloud slowly and stretch the ends: “c-at, h-at”. With voice off, read each frog’s word aloud.',
     away: 'Play rhyming games in the car or at bedtime: “I spy something that rhymes with hat.”',
     evidence:

@@ -1631,7 +1631,7 @@ function state(child = {}, goals = null) {
       await context.close();
     }
     {
-      const { context, page, errors } = await open('#/try/rhyme-pond', { seed: state({ band: '8-12' }) });
+      const { context, page, errors } = await open('#/try/rhyme-pond', { seed: state({ band: '5-8' }) });
       await page.waitForSelector('.pond');
       const pad = (await page.locator('.pond-word b').innerText()).trim();
       const p = PONDS[pad];
@@ -1647,6 +1647,68 @@ function state(child = {}, goals = null) {
       assert.equal(await page.locator('.pond-sitter').count(), 1, 'a rhyming frog dragged onto the pad');
       assert.deepEqual(errors, []);
       await context.close();
+    }
+    // Ages 8–12: Rhyme pond is Rhyme lyrics, a friend's song. Word cards that rhyme become the next
+    // lines (tap or drag); a look-alike stays out and the game says why; the friend sings the verse.
+    {
+      const { pathToFileURL } = require('url');
+      const { PONDS, LINES } = await import(
+        pathToFileURL(path.join(root, 'src/templates/fun/frogs.js')).href
+      );
+      const { goalById } = await import(pathToFileURL(path.join(root, 'src/data/goals.js')).href);
+      for (const pad of goalById('rhyme-pond').bands['8-12'])
+        for (const w of [pad, ...PONDS[pad].rhyme]) {
+          assert(LINES[w], `a song line for ${w}`);
+          assert(LINES[w].endsWith(' ' + w), `${w}: the line ends with the word`);
+        }
+      for (const vp of [
+        { width: 1280, height: 800 },
+        { width: 360, height: 640 }
+      ]) {
+        const { context, page, errors } = await open('#/try/rhyme-pond', {
+          seed: state({ band: '8-12' }),
+          viewport: vp
+        });
+        await page.waitForSelector('.lyr');
+        assert.equal(await page.locator('.pond, .frog-svg').count(), 0, 'no frogs at 8–12');
+        assert.match(await page.locator('h1').first().innerText(), /Rhyme lyrics/);
+        const pad = (await page.locator('.lyr-line b').first().innerText()).trim();
+        const p = PONDS[pad];
+        await page.click(`.lyr-card[data-arg="${p.other[0]}"]`);
+        assert.match(await caption(page), /do not|look alike/);
+        assert.equal(
+          await page.locator('.lyr-line:not(.lyr-gap)').count(),
+          1,
+          'a word that does not rhyme stays out'
+        );
+        await dragTo(page, `.lyr-card[data-arg="${p.rhyme[0]}"]`, '.lyr-sheet');
+        assert.equal(
+          await page.locator('.lyr-line:not(.lyr-gap)').count(),
+          2,
+          'the dragged card is the next line'
+        );
+        assert.equal(
+          (await page.locator('.lyr-line').nth(1).textContent()).replace(/[\s♪]+/g, ' ').trim(),
+          LINES[p.rhyme[0]],
+          'the word ends its line in the song'
+        );
+        await page.evaluate(() => (window.__pace = 1));
+        for (const w of p.rhyme.slice(1)) await page.click(`.lyr-card[data-arg="${w}"]`);
+        await page.waitForSelector('.lyr.sung');
+        assert.match(await page.locator('.say-text').innerText(), /^Zara sings: “.+\.” .+they all rhyme\.$/);
+        // The verse stays on screen, every line sung (lit, with its note).
+        assert.equal(await page.locator('.lyr.sung .lyr-sing').count(), p.rhyme.length + 1);
+        const fit = await page.evaluate(() => {
+          const s = document.querySelector('.stage');
+          const lines = [...document.querySelectorAll('.lyr-line')].some(
+            l => l.scrollWidth > l.clientWidth + 1
+          );
+          return [s.scrollHeight - s.clientHeight, document.documentElement.scrollWidth - innerWidth, lines];
+        });
+        assert.deepEqual(fit, [0, 0, false], `${vp.width}: the sheet and cards fit, every line whole`);
+        assert.deepEqual(errors, []);
+        await context.close();
+      }
     }
     {
       const { context, page, errors } = await open('#/try/body-clues', { seed: state({ band: '5-8' }) });
@@ -1669,7 +1731,10 @@ function state(child = {}, goals = null) {
       await page.click('.ring-kid[data-arg="lily"]');
       await page.waitForSelector('.offer-card');
       assert.match(await page.locator('.offer-steps').innerText(), /Window mosaic/);
-      assert.match(await page.locator('.offer-steps').innerText(), /Rhyme pond/);
+      assert.match(
+        await page.locator('.offer-steps').innerText(),
+        band === '8-12' ? /Rhyme lyrics/ : /Rhyme pond/
+      );
       assert.deepEqual(errors, []);
       await context.close();
     }
@@ -2025,6 +2090,10 @@ function state(child = {}, goals = null) {
         assert.equal(await page.locator('.ms-room .kid-art').count(), 1, 'a friend helps in the art club');
         await page.click('[data-act="msAsk"]');
         assert.match(await page.locator('.say-text').innerText(), /^\w+: “Here you are!”/);
+      });
+      await older('rhyme-pond', async page => {
+        assert.equal(await page.locator('.lyr-sheet .lyr-face').count(), 1, 'a friend’s song, not frogs');
+        assert.equal(await page.locator('.pond, .frog-svg').count(), 0);
       });
     }
     {

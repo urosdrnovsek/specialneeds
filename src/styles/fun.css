@@ -6,6 +6,7 @@
 .bc-chip,
 .mon-part,
 .pond-frog,
+.lyr-card,
 .bot-card,
 .mos-pot,
 .share-on {
@@ -741,6 +742,112 @@
   height: auto;
 }
 
+/* Rhyme lyrics (Rhyme pond at ages 8–12): a friend's song sheet on a soft desk. */
+.lyr {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.lyr-sheet {
+  width: min(100%, 640px);
+  padding: 10px 18px 14px 46px;
+  border-radius: 10px;
+  /* Lined paper with a red margin. */
+  background: linear-gradient(90deg, transparent 34px, #eba3a3 34px 36px, transparent 36px), #fffdf6;
+  box-shadow: 0 3px 10px rgb(46 58 63 / 0.18);
+  border: 3px solid #2e3a3f;
+}
+.lyr-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  margin-left: -28px;
+  font-size: 1.1rem;
+}
+.lyr-face {
+  width: 40px;
+  height: 40px;
+}
+.lyr-note {
+  font-size: 1.4rem;
+  color: #9b6bd1;
+}
+.lyr-lines {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lyr-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3em;
+  height: 44px;
+  line-height: 44px;
+  border-bottom: 1px solid #c9dbe8;
+  font-size: 1.45rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lyr-line b {
+  padding: 0 4px;
+  border-radius: 6px;
+  background: #fff1b8;
+}
+.lyr-line.new {
+  animation: drop-in 0.4s;
+}
+.lyr-gap {
+  color: #8a8f93;
+  font-style: italic;
+  font-size: 1.05rem;
+}
+.lyr-sing {
+  color: #9b6bd1;
+}
+/* The friend sings the verse: each line lights up in turn and stays lit. */
+.lyr.sung .lyr-line {
+  background: #f3ecff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lyr.sung .lyr-line {
+    animation: lyr-sing 0.5s ease-out calc(var(--i) * 0.45s) both;
+  }
+  .lyr.sung .lyr-note {
+    display: inline-block;
+    animation: hop 0.5s ease-in-out 3;
+  }
+}
+@keyframes lyr-sing {
+  from {
+    background: transparent;
+    transform: none;
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+.lyr-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.lyr-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 60px;
+  padding: 4px 16px 4px 6px;
+  border-color: #e9dca8;
+  background: #fff8d6;
+  font-size: 1.35rem;
+}
+
 /* ---------- Garden robot ---------- */
 .bot-game {
   width: 100%;
@@ -1180,6 +1287,29 @@
     min-height: 40px;
     padding: 1px 6px 1px 2px;
     font-size: 0.8rem;
+  }
+
+  /* Rhyme lyrics. */
+  .lyr {
+    gap: 10px;
+  }
+  .lyr-sheet {
+    padding: 6px 10px 10px 30px;
+    background: linear-gradient(90deg, transparent 22px, #eba3a3 22px 24px, transparent 24px), #fffdf6;
+  }
+  .lyr-head {
+    height: 34px;
+    margin-left: -20px;
+  }
+  .lyr-line {
+    height: 38px;
+    line-height: 38px;
+    font-size: 1rem;
+  }
+  .lyr-card {
+    min-height: 48px;
+    padding: 2px 10px 2px 4px;
+    font-size: 1.05rem;
   }
 
   /* Rhyme pond. */
