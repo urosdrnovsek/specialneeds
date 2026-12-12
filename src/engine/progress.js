@@ -3,7 +3,52 @@
 import { goalById, targetsFor } from '../data/goals.js';
 import { today } from '../core/util.js';
 
-export const independent = t => t.ok && t.p === 0 && t.w === 0;
+// A turn a grown-up marked as done together never counts as done on the child's own.
+export const independent = t => t.ok && t.p === 0 && t.w === 0 && !t.pa;
+
+/** How a finished turn went, from what happened on the screen and what the grown-up marked. These
+ * are kinds of success, not a score: each one is a real way of getting there. */
+export function kindOf(t) {
+  if (t.pa) return 'together';
+  if ((t.p | 0) >= 3) return 'shown';
+  if ((t.p | 0) >= 1) return 'hint';
+  if (t.w) return 'retry';
+  return 'own';
+}
+export const KINDS = [
+  ['own', 'On their own'],
+  ['retry', 'On their own after another try'],
+  ['hint', 'After an in-game hint'],
+  ['shown', 'After the game showed the answer'],
+  ['together', 'Together with a grown-up']
+];
+/** Counts of each kind for a list of turns, e.g. { own: 3, hint: 1 } (kinds with none are left out). */
+export function kindCounts(trials) {
+  const out = {};
+  for (const t of trials) if (t.ok) out[kindOf(t)] = (out[kindOf(t)] || 0) + 1;
+  return out;
+}
+/** "3 on their own, 1 after an in-game hint": the kinds in a fixed order, in plain words. */
+export function kindWords(counts) {
+  return KINDS.filter(([k]) => counts?.[k])
+    .map(([k, name]) => `${counts[k]} ${name.charAt(0).toLowerCase() + name.slice(1)}`)
+    .join(', ');
+}
+/** Breaks asked for and games stopped before the end, for one game over the last `days` days, from
+ * the session records. A break or a stop is the child communicating, not a failure. */
+export function communication(state, goalId, days = 14) {
+  const since = Date.now() - days * 86400000;
+  let breaks = 0,
+    stopped = 0;
+  for (const x of state.sessions)
+    if (x.t >= since && Array.isArray(x.a))
+      for (const p of x.a)
+        if (p.g === goalId) {
+          breaks += p.b | 0;
+          if (p.at) stopped++;
+        }
+  return { breaks, stopped };
+}
 
 /** Per-target numbers for one goal. */
 export function targetStats(state, entry) {

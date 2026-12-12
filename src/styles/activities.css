@@ -6031,3 +6031,220 @@ button.more-play {
     width: auto;
   }
 }
+
+/* I need a break: what Teddy was doing on one side, the quiet corner on the other, the talking board
+   (or what helps him rest, or the finishing action) underneath. */
+.brk {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.brk-places {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.brk-place {
+  position: relative;
+  min-height: clamp(190px, 34vh, 290px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 34px 8px 10px;
+  border-radius: 22px;
+}
+.brk-task {
+  background: #fdf1e2;
+}
+.brk-corner {
+  background: #e6f2ee;
+}
+.brk-corner[data-drop],
+.brk-task[data-drop='task'] {
+  outline: 3px dashed #6fae8f;
+  outline-offset: -6px;
+  cursor: pointer;
+}
+.brk-place.drop-over {
+  outline-style: solid;
+}
+.brk-name {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  font-size: 0.95rem;
+}
+/* The rug the quiet corner's visitor stands on. */
+.brk-rug {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 10px;
+  height: 22px;
+  border-radius: 50%;
+  background: #a9c4a3;
+}
+.brk-teddy {
+  position: relative;
+  z-index: 1;
+  width: clamp(96px, 18vw, 150px);
+}
+.brk-teddy .actor {
+  display: block;
+  width: 100%;
+}
+.brk-teddy[data-drag] {
+  cursor: grab;
+}
+.brk-teddy[data-act='breathe'] {
+  cursor: pointer;
+  border-radius: 24px;
+}
+.brk-teddy.breathing .actor-bear {
+  transform-origin: 70px 190px;
+  animation: brk-breathe 3s ease-in-out infinite;
+}
+@keyframes brk-breathe {
+  50% {
+    transform: scale(1.04);
+  }
+}
+.brk-task-art {
+  position: absolute;
+  top: 34px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+}
+.brk-thing {
+  position: relative;
+  display: block;
+  width: clamp(64px, 12vw, 104px);
+}
+.brk-thing .pic {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.brk-piece-gap {
+  position: absolute;
+  right: 18%;
+  bottom: 18%;
+  width: 26%;
+  aspect-ratio: 1;
+  border: 3px dashed #c98d4a;
+  border-radius: 8px;
+}
+.brk-in {
+  position: absolute;
+  right: 12%;
+  bottom: 14%;
+  width: 34%;
+}
+.brk-in.in-cart {
+  right: 30%;
+  bottom: 42%;
+  width: 40%;
+}
+.brk-written {
+  position: absolute;
+  left: 12%;
+  bottom: 18%;
+  width: 76%;
+}
+.brk-boom {
+  position: absolute;
+  top: -14px;
+  right: -8px;
+  color: #e2675b;
+  font-weight: 900;
+}
+.brk-thing.bitten .pic {
+  -webkit-mask: radial-gradient(circle at 86% 14%, transparent 24%, #000 25%);
+  mask: radial-gradient(circle at 86% 14%, transparent 24%, #000 25%);
+}
+.brk-breaths {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  display: flex;
+  gap: 6px;
+  margin: 0;
+}
+.brk-breaths i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #4d8f73;
+}
+.brk-breaths i.on {
+  background: #4d8f73;
+}
+.brk-board,
+.brk-rests {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.brk-word {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 104px;
+}
+.brk-rest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 112px;
+  max-width: 170px;
+  padding: 6px 10px;
+  border: 3px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  font: inherit;
+  font-weight: 800;
+  color: var(--ink);
+}
+.brk-rest .pic {
+  width: 56px;
+  height: 56px;
+}
+.brk-go {
+  border-color: var(--go);
+}
+@media (max-width: 420px) {
+  .brk-place {
+    min-height: 168px;
+    padding-top: 30px;
+  }
+  .brk-name {
+    font-size: 0.8rem;
+  }
+  /* Under the place's name, not on top of it. */
+  .brk-breaths {
+    top: 28px;
+    left: 12px;
+    right: auto;
+  }
+  .brk-breaths i {
+    width: 11px;
+    height: 11px;
+  }
+  .brk-rest {
+    min-width: 92px;
+    font-size: 0.85rem;
+  }
+  .brk-rest .pic {
+    width: 44px;
+    height: 44px;
+  }
+}

@@ -32,7 +32,7 @@ import { BAND_GAMES } from '../data/bandgoals.js';
 import { HOME_CARDS } from '../data/homecards.js';
 import { homeCard, homeActions } from './homecard.js';
 import { rehearsalOverlay, rehearsalActions } from './rehearsal.js';
-import { targetStats, daily, suggestions } from '../engine/progress.js';
+import { targetStats, daily, suggestions, kindCounts, kindWords, communication } from '../engine/progress.js';
 import { HELP_STEPS } from '../engine/help.js';
 import { TEMPLATES } from '../templates/index.js';
 import { REWARDS } from '../rewards/index.js';
@@ -80,10 +80,14 @@ function sessionLines(state, x) {
     .map(p => {
       const g = goalById(p.g),
         kid = x.k && KIDS.some(k => k.id === x.k) ? x.k : null;
+      // Newer records say how each turn went (on their own, after a hint, together…); older ones only
+      // kept the most in-game help used.
+      const how = p.k ? kindWords(p.k) : '';
       const parts = [
         g.activity,
-        plural(p.d | 0, 'turn'),
-        HINT_USED[Math.max(0, Math.min(3, p.p | 0))],
+        plural(p.d | 0, 'turn') + (how ? `: ${how}` : ''),
+        how ? '' : HINT_USED[Math.max(0, Math.min(3, p.p | 0))],
+        p.b ? `asked for ${plural(p.b, 'break')}` : '',
         p.at ? `stopped during round ${p.at}` : p.d >= p.of ? 'finished' : ''
       ].filter(Boolean);
       return html`<li class="session-line">
@@ -115,7 +119,9 @@ function recentSessions(state) {
       )}
     </ul>
     <p class="small honest">
-      “No in-game hint used” describes the game only; a grown-up may still have tapped for the child.
+      “On their own” and the hints describe the game only; a grown-up may still have helped. “Together with a
+      grown-up” is what you marked in Grown-up controls. Breaks and stopping early are your child telling you
+      something, not failures.
     </p>
   </div>`;
 }
@@ -1387,6 +1393,32 @@ function chart(days) {
   </figure>`;
 }
 
+/** How this game's last turns went, by kind of success, and the breaks and early stops: the
+ * difference between "did it" and "did it on their own" stays visible. */
+function howItWent(state, id) {
+  const last = state.trials.filter(t => t.g === id && t.ok).slice(-10);
+  const { breaks, stopped } = communication(state, id);
+  if (!last.length && !breaks && !stopped) return '';
+  const counts = kindCounts(last);
+  return html`<p class="how-went small">
+    ${last.length
+      ? html`<b>${last.length === 1 ? 'The last turn' : `The last ${last.length} turns`}:</b> ${kindWords(
+            counts
+          )}.`
+      : ''}
+    ${breaks || stopped
+      ? html`<span
+          >In the last two weeks:
+          ${[
+            breaks ? `asked for ${plural(breaks, 'break')}` : '',
+            stopped ? `stopped ${stopped === 1 ? 'once' : `${stopped} times`} before the end` : ''
+          ]
+            .filter(Boolean)
+            .join(', ')}.</span
+        >`
+      : ''}
+  </p>`;
+}
 function progressCard(state, entry) {
   const goal = goalById(entry.id);
   const rows = targetStats(state, entry).filter(s => s.tries);
@@ -1399,7 +1431,7 @@ function progressCard(state, entry) {
           <tr>
             <th scope="col">Target</th>
             <th scope="col">Turns</th>
-            <th scope="col">No in-game hint (last 5)</th>
+            <th scope="col">On their own (last 5)</th>
             <th scope="col">Help last time</th>
             <th scope="col">Status</th>
             <th scope="col">Seen in real life</th>
@@ -1441,6 +1473,7 @@ function progressCard(state, entry) {
         </tbody>
       </table>
     </div>
+    ${howItWent(state, entry.id)}
     ${goal.template === 'ask'
       ? html`<p class="small">
           Any request is right in Ask Teddy, so this shows what your child chose to ask for.

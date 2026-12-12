@@ -48,9 +48,10 @@ export function stage({
   back = '',
   front = '',
   cls = '',
+  mood,
   box = '-10 -14 250 214'
 }) {
-  const bear = teddy({ arms, legs: legSvg, wear, behind, holding }).replace(
+  const bear = teddy({ arms, legs: legSvg, wear, behind, holding, ...(mood ? { mood } : {}) }).replace(
     '<svg viewBox="0 0 140 200" class="teddy"',
     '<svg x="0" y="0" width="140" height="200" overflow="visible" viewBox="0 0 140 200" class="teddy"'
   );

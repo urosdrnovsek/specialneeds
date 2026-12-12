@@ -668,7 +668,7 @@ function state(child = {}, goals = null) {
       await page.goto('https://spot-match.test/#/grown/progress');
       await page.waitForSelector('.recent-sessions');
       const rec = await page.locator('.recent-sessions').innerText();
-      assert.match(rec, /Market stall · 1 turn · .* · stopped during round 2/);
+      assert.match(rec, /Market stall · 1 turn: 1 [a-z -]+ · stopped during round 2/);
       assert.match(rec, /with Mia/);
       assert.equal(await page.locator('.recent-sessions a[href="#/with/mia/market-stall"]').count(), 1);
       assert.doesNotMatch(await page.locator('.grown').innerText(), /No practice yet/);
@@ -2019,8 +2019,8 @@ function state(child = {}, goals = null) {
     await page.waitForSelector('.games');
     assert.equal(
       await page.locator('.game-card').count(),
-      75,
-      '59 shared games and 8 for each older age group'
+      76,
+      '60 shared games and 8 for each older age group'
     );
     await axeCheck(page, 'games');
     const body = await page.locator('body').innerText();
@@ -3374,6 +3374,196 @@ function state(child = {}, goals = null) {
     assert.deepEqual(res.cut, [], `${tag}: no button's words are cut off`);
     assert.deepEqual(errors, []);
     await context.close();
+  }
+
+  // Kinds of success: each turn is saved as on their own, after another try, after a hint, after the
+  // answer was shown, or together with a grown-up (marked in Grown-up controls). Breaks and stopping
+  // early are kept per game. Turns done together never count as done on the child's own.
+  {
+    const { pathToFileURL } = require('node:url');
+    const src = f => pathToFileURL(path.join(root, 'src', f)).href;
+    const P = await import(src('engine/progress.js'));
+    assert.equal(P.kindOf({ ok: true, p: 0, w: 0 }), 'own');
+    assert.equal(P.kindOf({ ok: true, p: 0, w: 2 }), 'retry');
+    assert.equal(P.kindOf({ ok: true, p: 2, w: 1 }), 'hint');
+    assert.equal(P.kindOf({ ok: true, p: 3, w: 0 }), 'shown');
+    assert.equal(P.kindOf({ ok: true, p: 0, w: 0, pa: 1 }), 'together');
+    assert.equal(P.independent({ ok: true, p: 0, w: 0, pa: 1 }), false, 'together is not on their own');
+    assert.equal(
+      P.kindWords({ hint: 1, own: 3, together: 2 }),
+      '3 on their own, 1 after an in-game hint, 2 together with a grown-up'
+    );
+    // Three turns in a row done together do not make a target "check in real life".
+    const st3 = state({ band: '5-8' }, []);
+    st3.goals = [{ id: 'know-food', on: true, targets: ['apple'], learned: [] }];
+    st3.trials = [1, 2, 3].map(t => ({ t, g: 'know-food', x: 'apple', ok: true, p: 0, w: 0, pa: 1 }));
+    st3.sessions = [];
+    assert.equal(P.targetStats(st3, st3.goals[0])[0].status, 'learning');
+
+    const seed = state({ band: '5-8', help: 'errorless' }, []);
+    seed.goals = [{ id: 'market-stall', on: true, targets: null, learned: [] }];
+    const { context, page, errors } = await open('#/game/market-stall', { seed });
+    await page.waitForSelector('.stage');
+    await page.click('[data-act="why"]');
+    await page.click('[data-act="together"]');
+    assert.equal(await page.getAttribute('[data-act="together"]', 'aria-pressed'), 'true');
+    assert.match(await page.locator('.why-controls').innerText(), /saved as “together with a grown-up”/);
+    await page.click('.why [data-act="resume"]');
+    for (let i = 0; i < 10 && !(await saved(page)).trials.length; i++) {
+      const glow = page.locator('.stage .help-glow');
+      if (await glow.count()) await glow.first().click({ force: true });
+      await page.waitForTimeout(300);
+    }
+    const trial = (await saved(page)).trials[0];
+    assert.equal(trial.pa, 1, 'the turn is saved as done together');
+    await page.waitForSelector('.play-tools [data-act="pause"]');
+    await page.click('.play-tools [data-act="pause"]');
+    await page.click('.break [data-act="resume"]');
+    await page.click('.play-tools [data-act="stop"]');
+    await page.waitForFunction(k => JSON.parse(AppStorage.getItem(k)).sessions.length === 1, KEY);
+    const rec = (await saved(page)).sessions[0].a[0];
+    assert.equal(rec.g, 'market-stall');
+    assert.equal(rec.k.together, 1, 'the session record says how the turn went');
+    assert.equal(rec.b, 1, 'the break is counted');
+    assert.ok(rec.at, 'stopped during a round');
+    await page.goto('https://spot-match.test/#/grown/progress');
+    await page.waitForSelector('.recent-sessions');
+    const line = await page.locator('.session-line').first().innerText();
+    assert.match(line, /1 turn: 1 together with a grown-up/);
+    assert.match(line, /asked for 1 break/);
+    assert.match(line, /stopped during round 2/);
+    const went = await page.locator('.progress-goal .how-went').first().innerText();
+    assert.match(went, /The last turn: 1 together with a grown-up\./);
+    assert.match(went, /asked for 1 break, stopped once before the end/);
+    await axeCheck(page, 'progress with kinds of success');
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
+  // I need a break: Teddy is busy and it gets too much. The child gives him the “Break please” card
+  // (other words get a natural answer), takes him to the quiet corner, gives him what helps him rest,
+  // breathes with him, brings him back and finishes what he was doing. Every step is a tap on the
+  // thing itself or a drag (Teddy, the card, the rest item, the last piece), and Teddy can be breathed
+  // with from the keyboard. It fits a small phone and a short laptop with Large targets.
+  {
+    const { pathToFileURL } = require('url');
+    const src = f => pathToFileURL(path.join(root, 'src', f)).href;
+    const { default: brk } = await import(src('templates/breakcard.js'));
+    const { goalById } = await import(src('data/goals.js'));
+    const { KIDS, courseFor } = await import(src('art/children.js'));
+    const goal = goalById('ask-break');
+    assert.equal(goal.template, 'breakcard');
+    for (const calm of [false, true]) {
+      const t = brk.make({
+        goal,
+        state: { child: { band: '5-8', calm, taught: [] }, trials: [] },
+        entry: null,
+        round: 0,
+        seed: 3,
+        activity: { bag: [] }
+      });
+      assert(t.words.includes('break'), 'the board always has “Break please”');
+      assert.equal(t.words.length, calm ? 2 : 3);
+      assert.equal(t.rests.length, calm ? 2 : 3);
+    }
+    const sam = KIDS.find(k => k.id === 'sam');
+    for (const band of ['3-5', '5-8'])
+      assert(courseFor(sam, { band }).goals.includes('ask-break'), `in Sam’s ${band} calm-body course`);
+
+    const say = page => page.locator('.say-text').innerText();
+    const phase = page => page.locator('.brk').getAttribute('class');
+    const fits = page =>
+      page.evaluate(() => {
+        const s = document.querySelector('.stage');
+        const bar = document.querySelector('[data-act="pause"], [data-act="help"]')?.getBoundingClientRect();
+        return [s.scrollHeight - s.clientHeight, bar ? bar.bottom <= innerHeight + 1 : true];
+      });
+    // Dragging, and a word that is not “break”, in a planned session (so the turn is saved).
+    {
+      const seed = state({ band: '5-8', activities: 1 }, []);
+      seed.goals = [{ id: 'ask-break', on: true, targets: ['shop'], learned: [] }];
+      const { context, page, errors } = await open('#/play', {
+        seed,
+        viewport: { width: 1280, height: 800 }
+      });
+      if (await page.locator('[data-act="reward"]').count()) await page.click('[data-act="reward"] >> nth=0');
+      await page.waitForSelector('.brk.is-busy');
+      assert.match(await page.locator('.brk-task .brk-name').innerText(), /shop/i);
+      assert.match(await say(page), /too much for Teddy\. What can Teddy say\?/);
+      await axeCheck(page, 'break busy');
+      const other = await page.locator('.brk-word:not([data-arg="break"])').first().getAttribute('data-arg');
+      await page.click(`.brk-word[data-arg="${other}"]`);
+      assert.match(await caption(page), /^(More\?|All done\?|Help\?)/);
+      assert.match(await phase(page), /is-busy/, 'another word does not start the break');
+      await dragTo(page, '.brk-word[data-arg="break"]', '.brk-teddy');
+      await page.waitForSelector('.brk.is-choose');
+      assert.match(await caption(page), /Break please!/);
+      await dragTo(page, '.brk-teddy', '.brk-corner');
+      await page.waitForSelector('.brk-corner .brk-teddy');
+      await axeCheck(page, 'break corner');
+      const rest = await page.locator('.brk-rest').first().getAttribute('data-arg');
+      await dragTo(page, `.brk-rest[data-arg="${rest}"]`, '.brk-teddy');
+      await page.waitForSelector('.brk.is-rest');
+      // Teddy holds what he chose, and the “too much” lines get fewer with each breath.
+      assert.equal(await page.locator('.brk-lines path').count(), 3);
+      const teddy = page.locator('.brk-teddy[data-act="breathe"]');
+      assert.match(await teddy.getAttribute('aria-label'), /0 of\s+3/);
+      await teddy.focus();
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(() => document.querySelectorAll('.brk-breaths i.on').length === 1);
+      assert.equal(await page.locator('.brk-lines path').count(), 2);
+      await page.keyboard.press('Space');
+      await page.waitForFunction(() => document.querySelectorAll('.brk-breaths i.on').length === 2);
+      await page.click('.brk-teddy[data-act="breathe"]');
+      await page.waitForSelector('.brk.is-back');
+      assert.equal(await page.locator('.brk-lines path').count(), 0, 'calm');
+      await axeCheck(page, 'break back');
+      await dragTo(page, '.brk-teddy', '.brk-task');
+      await page.waitForSelector('.brk-task.ready');
+      // The apple is carried into the trolley.
+      await dragTo(page, '[data-act="finish"][data-drag="piece"]', '.brk-task');
+      // What Teddy was doing is finished (read at once: the next turn follows soon after).
+      await page.waitForSelector('.brk.is-done .brk-thing.done');
+      assert.match(await say(page), /A break, then back to it!/);
+      const s = await saved(page);
+      const tr = s.trials.filter(x => x.g === 'ask-break');
+      assert.equal(tr.length, 1);
+      assert(tr[0].ok, 'saved as done');
+      assert.equal(tr[0].x, 'shop');
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    // Tapping only, on a small phone and with Large targets on a short laptop: no scrolling inside the game.
+    for (const [viewport, flags] of [
+      [{ width: 360, height: 640 }, {}],
+      [{ width: 1280, height: 720 }, { big: true }]
+    ]) {
+      const { context, page, errors } = await open('#/try/ask-break', {
+        seed: state({ band: '5-8', ...flags }),
+        viewport
+      });
+      await page.waitForSelector('.brk.is-busy');
+      const steps = [
+        '.brk-word[data-arg="break"]',
+        '[data-act="corner"]',
+        '[data-act="rest"]',
+        '[data-act="breathe"]',
+        '[data-act="breathe"]',
+        '[data-act="breathe"]',
+        '[data-act="back"]',
+        '[data-act="finish"]'
+      ];
+      for (const [i, sel] of steps.entries()) {
+        const [over, bar] = await fits(page);
+        assert(over <= 2, `${viewport.width}: step ${i} fits its frame (scrolls ${over}px)`);
+        assert(bar, `${viewport.width}: step ${i} toolbar on screen`);
+        await page.locator(sel).first().click();
+        await page.waitForTimeout(150);
+      }
+      await page.waitForSelector('.brk.is-done');
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
   }
 
   // Taught letters bind a grown-up's own reading words too, and a planned game that cannot be played

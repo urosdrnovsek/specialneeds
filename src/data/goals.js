@@ -571,6 +571,20 @@ GOALS.push(
     targets: ['jar', 'shelf', 'zip', 'bottle', 'paint']
   }),
   g({
+    id: 'ask-break',
+    area: 'talk',
+    template: 'breakcard',
+    title: 'Asks for a break instead of getting upset, then comes back',
+    activity: 'I need a break',
+    why: 'Something gets too much for Teddy (loud music, a long puzzle, a noisy lunch hall). The child gives Teddy the “Break please” card, takes him to the quiet corner, chooses what helps him rest and breathes with him until he is calm. Then the break is over: the child brings Teddy back and they finish what he was doing.',
+    how: 'Have a real “break” card or sign ready too, and a quiet place the child knows. Agree what a break looks like (where, what helps, how they know it is over) and practise it when the child is calm, not only when things are already too much.',
+    away: 'When you see signs that something is getting too much, show the break card and wait a moment for the child to use it. Honour every request: give the break straight away, keep it short and calm, then come back together to a small, easy part of the task.',
+    evidence:
+      'Teaching a quick, easy way to ask for a break instead of becoming upset, and honouring it every time, is functional communication training, one of the best-supported practices for autistic children and children with behaviour that challenges (NCAEP review, Hume et al., 2021; Tiger, Hanley & Bruzek, 2008). Coming back to the task after the break matters as much as the asking.',
+    targets: ['music', 'puzzle', 'lunch', 'writing', 'shop'],
+    trials: 2
+  }),
+  g({
     id: 'story-time',
     area: 'words',
     template: 'story',

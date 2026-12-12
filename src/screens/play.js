@@ -19,6 +19,7 @@ import {
   insteadOf
 } from '../engine/session.js';
 import { startingLevel, showHelp, HELP_STEPS } from '../engine/help.js';
+import { kindOf } from '../engine/progress.js';
 import { TEMPLATES } from '../templates/index.js';
 import { REWARDS } from '../rewards/index.js';
 import { KIDS, kidSvg, courseFor } from '../art/children.js';
@@ -131,10 +132,16 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
   function record(ok) {
     const a = activity();
     a.help = Math.max(a.help || 0, st.used);
+    // How each turn went (on their own, after a hint, together…), for the plain session record.
+    const kind = kindOf({ ok, p: st.used, w: st.wrong, pa: session.together ? 1 : 0 });
+    a.kinds = { ...a.kinds, [kind]: (a.kinds?.[kind] || 0) + 1 };
     if (tryGoal) return; // a grown-up trying an activity does not change the child's progress
     const g = goal();
     update(s => {
       const trial = { t: Date.now(), g: g.id, x: String(task.target ?? ''), ok, p: st.used, w: st.wrong };
+      // A grown-up marked that they are doing the turns together with the child (hand over hand,
+      // pointing together, shared play): kept apart from what the child did on their own.
+      if (session.together) trial.pa = 1;
       // Games where every answer is good can keep which way the child chose (Something's Missing).
       const how = tpl().how?.(task);
       if (how) trial.how = how;
@@ -303,6 +310,8 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
         d: a.done,
         of: a.trials,
         p: Math.max(a.help || 0, current && st ? st.used : 0),
+        ...(a.kinds ? { k: a.kinds } : {}),
+        ...(a.breaks ? { b: a.breaks } : {}),
         ...(current ? { at: a.done + 1 } : {})
       };
     });
@@ -684,6 +693,16 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
           <span aria-hidden="true">➕</span> Add one more turn
         </button>
       </p>
+      <p class="why-level">
+        <button class="soft-btn" data-act="together" aria-pressed="${String(!!session.together)}">
+          <span aria-hidden="true">${session.together ? '✓' : '🤝'}</span> We are doing this together
+        </button>
+      </p>
+      <p class="why-hold-note small">
+        ${session.together
+          ? 'On: the turns from now on are saved as “together with a grown-up”, not as done on their own.'
+          : 'Switch this on when you guide the turns yourself (hand over hand, pointing together). It stays on for this session.'}
+      </p>
       <p class="why-hold-note small">
         ${a.hold != null
           ? 'Difficulty held: the remaining turns stay like this one, each with a new object.'
@@ -812,6 +831,8 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
           else if (task) caption('Voice off. A grown-up can read the words aloud.', true);
         },
         pause() {
+          // Asking for a break during a game is counted for the grown-up (it is communication).
+          if (phase === 'task' && activity()) activity().breaks = (activity().breaks || 0) + 1;
           paused = true;
           whyOpen = false;
           stopVoice();
@@ -871,6 +892,12 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
         hold() {
           const a = activity();
           a.hold = a.hold != null ? null : (a.cur ?? a.done);
+          render();
+        },
+        // The grown-up is doing the turns together with the child: until switched off, turns are saved
+        // as "together with a grown-up" and never count as done on the child's own.
+        together() {
+          session.together = !session.together;
           render();
         },
         // One more turn in this game; the difficulty follows its usual course unless it is held.

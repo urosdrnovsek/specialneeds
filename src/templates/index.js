@@ -74,6 +74,7 @@ import enough from './fun/enough.js';
 import myday from './myday.js';
 import changeplan from './changeplan.js';
 import worddetective from './worddetective.js';
+import breakcard from './breakcard.js';
 
 export const TEMPLATES = {
   find,
@@ -143,5 +144,6 @@ export const TEMPLATES = {
   enough,
   myday,
   changeplan,
-  worddetective
+  worddetective,
+  breakcard
 };

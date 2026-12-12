@@ -228,7 +228,16 @@ function stopScan() {
   scanTimer = null;
 }
 function onKey(event) {
-  if (!scanTimer || ![' ', 'Enter'].includes(event.key)) return;
+  if (![' ', 'Enter'].includes(event.key)) return;
+  // A drawn object that works like a button (Teddy to breathe with, a place to go to) answers Enter and
+  // Space the way a real button does.
+  const own = event.target.closest?.('[role="button"][data-act]:not(button)');
+  if (!scanTimer && own && !event.repeat && !event.target.matches('input, textarea, select')) {
+    event.preventDefault();
+    own.click();
+    return;
+  }
+  if (!scanTimer) return;
   const on = root.querySelector('.scan-on');
   if (!on) return;
   event.preventDefault();
