@@ -2886,11 +2886,11 @@ button.ec-seat:focus-visible {
     flex-wrap: nowrap;
     gap: 4px;
   }
-  .cp-fix .cp-news {
+  .cp .cp-news {
     flex: 1 1 0;
     min-width: 0;
   }
-  .cp-fix .cp-talk {
+  .cp .cp-talk {
     flex: 0 0 46%;
     flex-direction: column;
     gap: 4px;
@@ -3445,5 +3445,69 @@ span.wd-letter .wd-dot {
 @media (prefers-reduced-motion: reduce) {
   .stage button[aria-pressed='true']:not(.soft-btn) {
     translate: none;
+  }
+}
+
+/* Wide screens: the news, the "say" buttons and the places (or the choices instead) stand in a
+   column beside the boards rather than above and under them, so the game fits above the
+   toolbar, also with Large targets. */
+@media (min-width: 1000px) {
+  .cp {
+    display: grid;
+    grid-template-columns: minmax(0, 720px) minmax(0, 380px);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: 'boards news' 'boards talk' 'boards side';
+    justify-content: center;
+    align-items: start;
+    gap: 10px 16px;
+  }
+  .cp > .cp-head {
+    display: contents;
+  }
+  .cp .cp-news {
+    grid-area: news;
+  }
+  .cp .cp-talk {
+    grid-area: talk;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cp > .cp-boards {
+    grid-area: boards;
+  }
+  .cp-fix > .cp-places,
+  .cp-fix > .cp-instead {
+    grid-area: side;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  }
+}
+
+/* Wide screens: the step cards stand beside the ladder (not under it), so the ladder, the cards and
+   the climb button are all in view together, also with Large targets. */
+@media (min-width: 1000px) {
+  .brave {
+    grid-template-columns: minmax(150px, 220px) minmax(220px, 340px) minmax(0, 476px);
+    grid-template-areas: 'left ladder cards';
+    column-gap: 18px;
+  }
+  .brave-cards {
+    align-content: start;
+    justify-content: flex-start;
+    margin-left: 40px;
+  }
+}
+
+/* Narrow phones: the talking board's words are a little smaller and the model a little shorter, so
+   the model, the board, the words strip and "Show the grown-up" fit above the toolbar. */
+@media (max-width: 420px) {
+  .bb-board .bb-word {
+    font-size: 0.85rem;
+    line-height: 1.1;
+  }
+}
+@media (max-width: 420px) and (max-height: 700px) {
+  .bb-tell {
+    --tall: 16vh;
   }
 }

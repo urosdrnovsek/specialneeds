@@ -36,7 +36,10 @@ export function showHelp(stage, selector, level) {
     hand.textContent = '👆';
     // The stage may scroll inside its frame (a game taller than the screen): count that in.
     hand.style.left = r.left - s.left + stage.scrollLeft + r.width / 2 + 'px';
-    hand.style.top = r.top - s.top + stage.scrollTop + r.height * 0.6 + 'px';
+    // ...but the hand never hangs below the game, where it would make the frame scroll: near the
+    // bottom it points from a little higher, over the lower part of the choice.
+    const room = stage.scrollHeight - 80;
+    hand.style.top = Math.max(0, Math.min(r.top - s.top + stage.scrollTop + r.height * 0.6, room)) + 'px';
     stage.append(hand);
   }
 }

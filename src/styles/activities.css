@@ -5998,3 +5998,33 @@ button.more-play {
     margin-right: 8px;
   }
 }
+
+/* Wide screens: once the feeling is rated, what helps goes under the scene, beside the thermometer
+   (not under both), so the whole game fits above the toolbar, also with Large targets. */
+@media (min-width: 760px) {
+  .thermo.rated {
+    grid-template-areas: 'scene meter' 'cards meter';
+    align-items: start;
+  }
+}
+@media (min-width: 760px) and (max-height: 820px) {
+  .thermo.rated {
+    row-gap: 8px;
+  }
+  .thermo.rated .thermo-kid {
+    width: auto;
+  }
+  .thermo.rated .thermo-kid svg {
+    width: auto;
+    height: 124px;
+  }
+}
+
+/* Wide, short screens (a landscape tablet or laptop): the word board's pictures are capped so two
+   rows of words and the sentence strip fit above the toolbar, also with Large targets. */
+@media (min-width: 1000px) and (max-height: 820px) {
+  .ask .aac :is(svg, img) {
+    max-height: 92px;
+    width: auto;
+  }
+}

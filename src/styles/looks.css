@@ -2580,3 +2580,165 @@
     padding: 8px 4px;
   }
 }
+
+/* Wide screens: the case file and its choices sit side by side (the choices are not pushed under the
+   file), so the clue, the sentence and every choice are in view together, also with Large targets. */
+@media (min-width: 1000px) {
+  .wordcase {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+  }
+  .wordcase .file-card {
+    width: min(600px, 54%);
+  }
+  .wordcase .file-options,
+  .wordcase .file-options.use {
+    flex-direction: column;
+    align-items: stretch;
+    width: min(480px, 42%);
+  }
+}
+/* Large targets on a wide, short screen: the market stall's sentence and tiles stand beside the
+   stall picture instead of under it, so the whole order fits above the toolbar. */
+@media (min-width: 1000px) {
+  :root[data-big] .stall {
+    grid-template-columns: minmax(0, min(560px, 60dvh)) minmax(0, 520px);
+    grid-template-areas: 'main sentence' 'main tiles';
+    justify-content: center;
+    align-content: center;
+    column-gap: 24px;
+  }
+  :root[data-big] .stall:has(.stall-check) {
+    grid-template-areas: 'main check' 'main sentence' 'main tiles';
+  }
+}
+
+/* Narrow phones: the clue chips, letter tiles and case-file choices pack three to a row (or tighter),
+   the two worry jars stand side by side,
+   so each game fits above the toolbar without scrolling. */
+@media (max-width: 420px) {
+  .lost-chips {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .look-lab .lost-chip {
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+    min-width: 0;
+    padding: 2px 4px;
+    font-size: 0.85rem;
+    line-height: 1.1;
+  }
+  .lab-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .wordlab {
+    gap: 10px;
+  }
+  .wordlab .lab-machine {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: 'slots slots' 'run out';
+    justify-items: stretch;
+    gap: 8px;
+    padding: 10px;
+  }
+  .wordlab .lab-slots {
+    grid-area: slots;
+    justify-self: center;
+  }
+  .wordlab .lab-btn.run {
+    grid-area: run;
+    padding: 6px 12px;
+  }
+  .wordlab .lab-out {
+    grid-area: out;
+    min-width: 0;
+    padding: 6px 10px;
+    overflow-wrap: anywhere;
+  }
+  /* Once the machine has made a word, the result gets the whole width. */
+  .wordlab .lab-machine:has(.lab-out:is(.ok, .bad)) {
+    grid-template-areas: 'slots slots' 'run run' 'out out';
+  }
+  .wordlab .lab-machine:has(.lab-out:is(.ok, .bad)) .lab-btn.run {
+    justify-self: center;
+  }
+  .look-lab .wordlab .lab-slot {
+    min-width: 76px;
+    padding: 4px 6px;
+    white-space: nowrap;
+  }
+  .wordlab .lab-slot .tok {
+    width: 1.7em;
+    height: 1.7em;
+    margin-right: 0.2em;
+  }
+  .look-lab .lab-tile {
+    min-width: 0;
+    min-height: 46px;
+    padding: 2px 4px;
+    font-size: 1rem;
+  }
+  .lost-chip .tok,
+  .lab-tile .tok {
+    width: 1.9em;
+    height: 1.9em;
+    margin-right: 0.25em;
+  }
+  .lost-chip .tok {
+    margin-right: 0;
+  }
+  .wordcase {
+    gap: 8px;
+  }
+  .worry-jars,
+  .worry-plans {
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .worry-jar,
+  .worry-plan {
+    width: auto;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .wordcase .file-card {
+    padding: 10px 12px;
+  }
+  .wordcase .file-scene {
+    margin: 0.2em 0;
+  }
+  .wordcase .file-text {
+    margin: 6px 0;
+  }
+  .wordcase .file-slot {
+    padding: 6px 10px;
+  }
+  .wordcase .file-options {
+    gap: 6px;
+  }
+  .wordcase .file-options:not(.use) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .wordcase .file-options:not(.use) .file-opt {
+    min-height: 48px;
+    padding: 4px 8px;
+    font-size: 0.95rem;
+    line-height: 1.15;
+  }
+  .wordcase .file-slot {
+    font-size: 0.95rem;
+  }
+  .wordcase .file-slot i {
+    font-size: 0.85rem;
+  }
+}

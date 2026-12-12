@@ -3324,6 +3324,58 @@ function state(child = {}, goals = null) {
     }
   }
 
+  // The games that used to overflow their frame now fit inside it (no scrolling inside the game):
+  // with Large targets on a short laptop screen the trays stand beside the scene, and on a small
+  // phone the chips and tiles pack tighter. No button's words are cut off.
+  for (const [id, band, w, h, big, steps] of [
+    ['feelings-scale', '5-8', 1280, 720, true, 2],
+    ['change-of-plan', '5-8', 1280, 720, true, 0],
+    ['change-of-plan', '5-8', 1280, 720, true, 2],
+    ['market-stall', '5-8', 1280, 720, true, 1],
+    ['word-files', '8-12', 1280, 720, true, 1],
+    ['ask-want', '5-8', 1280, 720, true, 2],
+    ['lost-desk', '8-12', 360, 640, false, 0],
+    ['word-lab', '8-12', 360, 640, false, 1],
+    ['word-files', '8-12', 360, 640, false, 0],
+    ['worry-jars', '5-8', 360, 640, false, 1]
+  ]) {
+    const { context, page, errors } = await open('#/try/' + id, {
+      seed: state({ band, big, help: 'errorless' }),
+      viewport: { width: w, height: h }
+    });
+    await page.waitForSelector('.stage');
+    await page.evaluate(() => document.fonts.ready);
+    for (let i = 0; i < steps; i++) {
+      await page.locator('.stage .help-glow').first().click({ force: true });
+      await page.waitForTimeout(300);
+    }
+    const tag = `${id} at ${w}×${h}${big ? ' (large targets)' : ''}, step ${steps}`;
+    const res = await page.evaluate(() => {
+      const stage = document.querySelector('.stage');
+      // A button's own words (not a corner badge such as the ✓ on a chosen tile) stay inside it.
+      const cut = [...stage.querySelectorAll('button')]
+        .filter(b => {
+          const box = b.getBoundingClientRect();
+          const walk = document.createTreeWalker(b, NodeFilter.SHOW_TEXT);
+          for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+            if (!n.textContent.trim()) continue;
+            if (getComputedStyle(n.parentElement).position === 'absolute') continue;
+            const range = document.createRange();
+            range.selectNodeContents(n);
+            const r = range.getBoundingClientRect();
+            if (r.left < box.left - 1 || r.right > box.right + 1) return true;
+          }
+          return false;
+        })
+        .map(b => b.textContent.trim());
+      return { over: stage.scrollHeight - stage.clientHeight, cut };
+    });
+    assert(res.over <= 2, `${tag}: the game fits its frame (it scrolls ${res.over}px)`);
+    assert.deepEqual(res.cut, [], `${tag}: no button's words are cut off`);
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
   // Taught letters bind a grown-up's own reading words too, and a planned game that cannot be played
   // is explained to the grown-up instead of quietly swapped for another game.
   {
@@ -4301,7 +4353,7 @@ function state(child = {}, goals = null) {
       const tileOf = l => `[data-act="wdTile"]:text-is("${l}")`;
       const spare = page
         .locator('[data-act="wdTile"]')
-        .filter({ hasNotText: /^[map]$/ })
+        .filter({ hasNotText: /^\s*[map]\s*$/ })
         .first();
       await spare.click();
       assert.match(await caption(page), /^That is \w, like/);
