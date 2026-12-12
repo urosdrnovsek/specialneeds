@@ -1482,6 +1482,7 @@ function progressCard(state, entry) {
     ${goal.template === 'missing' ? solvedWays(state, entry.id) : ''}
     ${goal.template === 'worddetective' ? builtAndMeant(state, entry.id) : ''}
     ${goal.template === 'barrier' ? whichOne(state, entry.id) : ''}
+    ${goal.template === 'clarify' ? askedOrGuessed(state, entry.id) : ''}
   </div>`;
 }
 
@@ -1516,6 +1517,19 @@ function whichOne(state, id) {
     ${n('ahead')} · added it when Teddy asked: ${n('asked')}. Both are good: the second is the repair this
     turn practises. This is what happened on the screen; whether your child does it in real talk is for you to
     notice.
+  </p>`;
+}
+
+/** I didn't understand: when Teddy was unclear, whether the child asked first or guessed. */
+function askedOrGuessed(state, id) {
+  const turns = state.trials.filter(t => t.g === id && t.ok && typeof t.ca === 'number');
+  if (!turns.length) return '';
+  const sum = k => turns.reduce((n, t) => n + (t[k] || 0), 0);
+  return html`<p class="small asked-guessed">
+    When Teddy was not clear (over ${turns.length} ${turns.length === 1 ? 'turn' : 'turns'}): asked first
+    ${sum('ca')} ${sum('ca') === 1 ? 'time' : 'times'} · guessed ${sum('cg')}
+    ${sum('cg') === 1 ? 'time' : 'times'}. A guess is not a mistake; asking is what this game practises. This
+    is what happened on the screen; notice whether your child asks when they have not understood in real talk.
   </p>`;
 }
 

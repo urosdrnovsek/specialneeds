@@ -571,6 +571,20 @@ GOALS.push(
     targets: ['jar', 'shelf', 'zip', 'bottle', 'paint']
   }),
   g({
+    id: 'ask-clarify',
+    area: 'talk',
+    template: 'clarify',
+    title: 'Notices when a message is unclear and asks (say it again, which one, what is that)',
+    activity: 'I didn’t understand',
+    why: 'Teddy is cooking and asks the child to pass him things. Sometimes he mumbles, sometimes there are two of what he asks for, and sometimes he uses a word the child may not know. The child notices, asks (“Say it again”, “Which one?”, “What is that?”) and then passes the right thing. When Teddy is clear, the child just passes it.',
+    how: 'Before playing, practise the three questions with real objects: mumble a word on purpose, ask for “the cup” when there are two, or use a new word. Praise the question itself, not only the right answer.',
+    away: 'In everyday talk, now and then give an unclear message on purpose (too quiet, “which one?”, a new word) and wait. When your child asks, answer warmly and straight away. In class, agree with the teacher a simple way for the child to ask (a card or a word) and that asking is always welcome.',
+    evidence:
+      'Children with language difficulties often do not notice when they have not understood, or do not ask. Teaching them to spot unclear messages and ask for clarification has been shown to work in small studies (Dollaghan & Kaston, 1986), and it is a common part of speech and language therapy. The evidence base is small: watch whether your child asks in real situations.',
+    targets: ['pancakes', 'salad', 'cookies'],
+    trials: 2
+  }),
+  g({
     id: 'ask-break',
     area: 'talk',
     template: 'breakcard',

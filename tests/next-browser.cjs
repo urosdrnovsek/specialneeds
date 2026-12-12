@@ -2019,8 +2019,8 @@ function state(child = {}, goals = null) {
     await page.waitForSelector('.games');
     assert.equal(
       await page.locator('.game-card').count(),
-      76,
-      '60 shared games and 8 for each older age group'
+      77,
+      '61 shared games and 8 for each older age group'
     );
     await axeCheck(page, 'games');
     const body = await page.locator('body').innerText();
@@ -3508,12 +3508,24 @@ function state(child = {}, goals = null) {
       assert.equal(await page.locator('.brk-lines path').count(), 3);
       const teddy = page.locator('.brk-teddy[data-act="breathe"]');
       assert.match(await teddy.getAttribute('aria-label'), /0 of\s+3/);
-      await teddy.focus();
-      await page.keyboard.press('Enter');
-      await page.waitForFunction(() => document.querySelectorAll('.brk-breaths i.on').length === 1);
+      // Enter and Space on Teddy (focused) each give one breath. If this stalls, say what the page shows.
+      const breaths = n =>
+        page
+          .waitForFunction(k => document.querySelectorAll('.brk-breaths i.on').length === k, n)
+          .catch(async e => {
+            const why = await page.evaluate(() => [
+              document.activeElement?.outerHTML.slice(0, 120),
+              document.querySelector('.brk')?.className,
+              document.querySelectorAll('.brk-breaths i.on').length,
+              document.querySelector('.say-text')?.textContent
+            ]);
+            throw new Error(`breath ${n} did not register: ${JSON.stringify(why)} (${e.message})`);
+          });
+      await teddy.press('Enter');
+      await breaths(1);
       assert.equal(await page.locator('.brk-lines path').count(), 2);
-      await page.keyboard.press('Space');
-      await page.waitForFunction(() => document.querySelectorAll('.brk-breaths i.on').length === 2);
+      await page.locator('.brk-teddy[data-act="breathe"]').press('Space');
+      await breaths(2);
       await page.click('.brk-teddy[data-act="breathe"]');
       await page.waitForSelector('.brk.is-back');
       assert.equal(await page.locator('.brk-lines path').count(), 0, 'calm');
@@ -3561,6 +3573,183 @@ function state(child = {}, goals = null) {
         await page.waitForTimeout(150);
       }
       await page.waitForSelector('.brk.is-done');
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+  }
+
+  // I didn't understand: Teddy cooks and asks for things. When he mumbles, when there are two of what he
+  // asks for, or when he uses a new word, the child asks (“Say it again”, “Which one?”, “What is that?”);
+  // when he is clear, the child just passes it. Guesses and the wrong question get natural answers, never
+  // a cross. Things are passed by dragging them to Teddy or tapping them; each goes into the bowl, and the
+  // special tool finishes the food. Grown-ups see how often the child asked first and how often they guessed.
+  {
+    const { pathToFileURL } = require('url');
+    const src = f => pathToFileURL(path.join(root, 'src', f)).href;
+    const { default: clr, RECIPES, TOOLS } = await import(src('templates/clarify.js'));
+    const { goalById } = await import(src('data/goals.js'));
+    const { KIDS, courseFor } = await import(src('art/children.js'));
+    const goal = goalById('ask-clarify');
+    assert.equal(goal.template, 'clarify');
+    const kinds = new Set();
+    for (const target of Object.keys(RECIPES))
+      for (const band of ['3-5', '5-8'])
+        for (let seed = 0; seed < 12; seed++) {
+          const t = clr.make({
+            goal: { ...goal, targets: [target] },
+            state: { child: { band, calm: false, taught: [] }, trials: [] },
+            entry: null,
+            round: 0,
+            seed,
+            activity: { bag: [] }
+          });
+          assert.equal(t.steps.length, 3);
+          assert.deepEqual(
+            t.steps.map(s => s.kind).filter(k => k === 'clear').length,
+            1,
+            'one clear request each turn'
+          );
+          assert.equal(t.steps[2].kind, 'word', 'the special tool has a new word');
+          assert(TOOLS[t.steps[2].id][1], 'and Teddy can explain it');
+          for (const s of t.steps) {
+            kinds.add(s.kind);
+            if (s.kind === 'which')
+              assert(['egg', 'tomato', 'cucumber', 'carrot', 'lettuce'].includes(s.id), s.id);
+            assert(
+              s.tray.some(a => a.split(':')[0] === s.id),
+              'the thing is on the counter'
+            );
+            assert(s.tray.length <= (band === '3-5' ? 3 : 4), 'fewer things for the youngest');
+          }
+        }
+    assert.deepEqual([...kinds].sort(), ['clear', 'quiet', 'which', 'word']);
+    const noah = KIDS.find(k => k.id === 'noah');
+    for (const band of ['3-5', '5-8'])
+      assert(courseFor(noah, { band }).goals.includes('ask-clarify'), `in Noah’s ${band} course`);
+
+    const say = page => page.locator('.say-text').innerText();
+    // What Teddy wants right now, from his speech bubble (once the request is clear).
+    const wanted = async page => {
+      const b = await page.locator('.clr-bubble').innerText();
+      const m = b.match(/The (big|small) (.+), please/) || b.match(/Pass me the (.+), please/);
+      return m.length === 3 ? `${m[2].replace(/ /g, '-')}:${m[1]}` : m[1].replace(/ /g, '-');
+    };
+    const seen = new Set();
+    // Play until both kinds of unclear request (mumbled, two sizes) have come up.
+    for (let sd = 1, run = 0; sd < 12 && !(seen.has('quiet') && seen.has('which')); sd++, run++) {
+      const target = Object.keys(RECIPES)[sd % 3];
+      const seed = state({ band: '5-8', activities: 1 }, []);
+      seed.goals = [{ id: 'ask-clarify', on: true, targets: [target], learned: [] }];
+      seed.child.seed = sd;
+      const { context, page, errors } = await open('#/play', {
+        seed,
+        viewport: { width: 1280, height: 800 }
+      });
+      if (await page.locator('[data-act="reward"]').count()) await page.click('[data-act="reward"] >> nth=0');
+      await page.waitForSelector('.clr');
+      await axeCheck(page, 'clarify ' + target);
+      for (let step = 0; step < 3; step++) {
+        const mumbled = await page.locator('.clr-mumble').count(),
+          two = await page.locator('.clr-item.is-small').count(),
+          tool = (await page.locator('.clr-item').first().innerText()).match(/handle|pinch|roller|holes/);
+        const before = await page.locator('.clr-art').getAttribute('aria-label');
+        if (mumbled) {
+          seen.add('quiet');
+          assert.match(await say(page), /mm-mm/);
+          await page.click('[data-act="ask"][data-arg="what"]');
+          assert.match(await caption(page), /could not hear me\. Ask me to say it again/);
+          // A guess (something that is not in the recipe at all) is not what Teddy said.
+          const args = await page.locator('.clr-item').evaluateAll(els => els.map(e => e.dataset.arg));
+          const guess = args.find(a => !RECIPES[target].food.includes(a));
+          await page.click(`[data-act="give"][data-arg="${guess}"]`);
+          assert.match(await caption(page), /not what I said/);
+          assert.equal(await page.locator('.clr-mumble').count(), 1, 'still mumbled');
+          await page.click('[data-act="ask"][data-arg="again"]');
+          assert.match(await caption(page), /Sorry, I mumbled!/);
+          assert.equal(await page.locator('.clr-mumble').count(), 0, 'now clear');
+        } else if (two) {
+          seen.add('which');
+          await page.click('[data-act="ask"][data-arg="what"]');
+          assert.match(await caption(page), /You know a /);
+          await page.click('[data-act="ask"][data-arg="which"]');
+          assert.match(await caption(page), /Good question! The (big|small) /);
+          assert.match(await page.locator('.clr-bubble').innerText(), /^The (big|small) /);
+          // The other size is “too big/small for my bowl”.
+          const want = await wanted(page);
+          const [id, size] = want.split(':');
+          await page.click(`[data-act="give"][data-arg="${id}:${size === 'big' ? 'small' : 'big'}"]`);
+          assert.match(await caption(page), /too (big|small) for my bowl\. I need the/);
+        } else if (tool) {
+          seen.add('word');
+          // A guess at the tool is not the right one: Teddy suggests asking, the bowl does not change.
+          const right = await wanted(page);
+          const wrong = await page
+            .locator(`.clr-item:not([data-arg="${right}"])`)
+            .first()
+            .getAttribute('data-arg');
+          await page.click(`[data-act="give"][data-arg="${wrong}"]`);
+          assert.match(await caption(page), /you can ask me what it is/);
+          await page.click('[data-act="ask"][data-arg="what"]');
+          assert.match(await caption(page), new RegExp(TOOLS[right][1].slice(0, 12)));
+          assert.match(await page.locator(`[data-arg="${right}"]`).innerText(), new RegExp(TOOLS[right][0]));
+        } else {
+          seen.add('clear');
+          await page.click('[data-act="ask"][data-arg="which"]');
+          assert.match(await caption(page), /There is only one/);
+        }
+        assert.equal(
+          await page.locator('.clr-art').getAttribute('aria-label'),
+          before,
+          'nothing went in yet'
+        );
+        const want = await wanted(page);
+        if (step % 2 === 0) await dragTo(page, `[data-act="give"][data-arg="${want}"]`, '.clr-scene');
+        else await page.click(`[data-act="give"][data-arg="${want}"]`);
+        if (step < 2)
+          await page.waitForFunction(
+            b => document.querySelector('.clr-art')?.getAttribute('aria-label') !== b,
+            before
+          );
+      }
+      // The food is made: the tool is in (or on) the bowl, and the finish names what was made.
+      await page.waitForSelector('.clr.is-done');
+      assert.match(await say(page), /Ta-da!/);
+      const s = await saved(page);
+      const tr = s.trials.find(x => x.g === 'ask-clarify');
+      assert(tr.ok);
+      assert.equal(tr.x, target);
+      assert.equal(tr.ca, 2, 'asked about both unclear requests');
+      assert.equal(typeof tr.cg, 'number');
+      if (run === 0) {
+        await page.goto('https://spot-match.test/#/grown/progress');
+        await page.waitForSelector('.asked-guessed');
+        assert.match(await page.locator('.asked-guessed').innerText(), /asked first 2 times · guessed \d/);
+        await axeCheck(page, 'progress asked or guessed');
+      }
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    assert.deepEqual([...seen].sort(), ['clear', 'quiet', 'which', 'word']);
+    // Fits a small phone and a short laptop with Large targets (tapping only).
+    for (const [viewport, flags] of [
+      [{ width: 360, height: 640 }, {}],
+      [{ width: 1280, height: 720 }, { big: true }]
+    ]) {
+      const { context, page, errors } = await open('#/try/ask-clarify', {
+        seed: state({ band: '5-8', help: 'errorless', ...flags }),
+        viewport
+      });
+      await page.waitForSelector('.clr');
+      for (let i = 0; i < 8 && !(await page.locator('.clr.is-done').count()); i++) {
+        const over = await page.evaluate(() => {
+          const s = document.querySelector('.stage');
+          return s.scrollHeight - s.clientHeight;
+        });
+        assert(over <= 2, `${viewport.width}: step ${i} fits its frame (scrolls ${over}px)`);
+        await page.locator('.stage .help-glow').first().click();
+        await page.waitForTimeout(150);
+      }
+      await page.waitForSelector('.clr.is-done');
       assert.deepEqual(errors, []);
       await context.close();
     }

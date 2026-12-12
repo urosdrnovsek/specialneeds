@@ -75,6 +75,7 @@ import myday from './myday.js';
 import changeplan from './changeplan.js';
 import worddetective from './worddetective.js';
 import breakcard from './breakcard.js';
+import clarify from './clarify.js';
 
 export const TEMPLATES = {
   find,
@@ -145,5 +146,6 @@ export const TEMPLATES = {
   myday,
   changeplan,
   worddetective,
-  breakcard
+  breakcard,
+  clarify
 };

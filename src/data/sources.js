@@ -70,6 +70,7 @@ export const SOURCES = {
     ['CO-OP review', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9082975']
   ],
   'ask-help': [NCAEP, ['Tiger, Hanley & Bruzek, 2008', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2846575/']],
+  'ask-clarify': [['Dollaghan & Kaston, 1986', 'https://doi.org/10.1044/jshd.5103.264']],
   'ask-break': [NCAEP, ['Tiger, Hanley & Bruzek, 2008', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2846575/']],
   'story-time': [
     [
