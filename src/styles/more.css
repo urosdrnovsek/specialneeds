@@ -1097,14 +1097,15 @@
   gap: 2px;
   min-height: 24px;
 }
+/* The van drives off the way it faces, loaded, and stays in sight (with reduced motion it is shown at
+   the end of its drive). */
 .post-van {
   font-size: 3rem;
   animation: drive-off 1.4s ease-in forwards;
 }
 @keyframes drive-off {
-  to {
-    transform: translateX(160px);
-    opacity: 0;
+  from {
+    transform: translateX(120px);
   }
 }
 

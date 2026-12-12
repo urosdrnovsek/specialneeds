@@ -223,15 +223,21 @@ export default {
           aria-label="${th.many} in the tray: ${t.stack}"
           ${kept(!t.stack, 'card')}
         >
-          ${raw(stackSvg(t.thing, t.stack))}<span>${t.stack} ${t.stack === 1 ? th.one : th.many}</span>
+          ${raw(stackSvg(t.thing, t.stack))}<span
+            >${st.done
+              ? `${t.stack} left in the tray`
+              : `${t.stack} ${t.stack === 1 ? th.one : th.many}`}</span
+          >
         </button>
-        ${t.step >= 2
+        ${t.step >= 2 && !st.done
           ? html`<button class="soft-btn ec-more" data-act="ecMore">＋ Get one more</button>
               <button class="soft-btn ec-back" data-act="ecBack" ${t.stack ? '' : html`disabled`}>
                 − Put one back
               </button>`
           : ''}
-        <button class="big-btn go ec-check" data-act="ecCheck">✓ Does everyone have one?</button>
+        ${st.done
+          ? ''
+          : html`<button class="big-btn go ec-check" data-act="ecCheck">✓ Does everyone have one?</button>`}
       </div>
     </div>`;
   },

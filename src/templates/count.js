@@ -14,10 +14,10 @@ import { bandOf } from '../core/age.js';
 const USE = {
   'building-block': ['stack', 'Teddy builds a tower!'],
   ball: ['bounce', 'Teddy bounces the balls!'],
-  duck: ['swim', 'The ducks swim away. Quack!'],
+  duck: ['swim', 'Splash! The ducks swim in the pond. Quack!'],
   egg: ['bowl', 'Crack, crack! Teddy makes pancakes.']
 };
-const useOf = id => USE[id] || ['eat', 'Munch, munch! Teddy eats them one by one.'];
+const useOf = id => USE[id] || ['eat', 'Munch, munch! Teddy takes a bite of each one.'];
 
 const plural = (n, id) => `${n} ${label(id)}${n === 1 ? '' : label(id).endsWith('s') ? '' : 's'}`;
 const dots = n =>

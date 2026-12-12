@@ -493,7 +493,7 @@ export default {
             : html`<div class="bb-hidden" aria-hidden="true">${raw(BOOK)}</div>`}
         </div>
       </div>
-      <button class="bb-go" data-act="bbCheck">${raw(COMPARE)} Compare</button>
+      ${st.done ? '' : html`<button class="bb-go" data-act="bbCheck">${raw(COMPARE)} Compare</button>`}
     </div>`;
   },
   // Toolbar: Change my answer puts a picked block back, or takes the last placed block off the table.
@@ -577,9 +577,9 @@ export default {
     },
     bbCheck(t, st) {
       if (st.done || t.phase !== 'build') return;
-      if (same(t.built, t.second)) return 'right';
+      // The barrier opens either way, so "Same!" is said with both buildings side by side.
       t.checked = true;
-      return 'say';
+      return same(t.built, t.second) ? 'right' : 'say';
     }
   },
   // Dragging works too: a block onto a place, a top block to another place, or back to the blocks.

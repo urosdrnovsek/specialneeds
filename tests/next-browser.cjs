@@ -1525,6 +1525,58 @@ function state(child = {}, goals = null) {
         assert.deepEqual(errors, []);
         await context.close();
       }
+      // Finished games show the result, not a control that can no longer do anything, and nothing that
+      // the child made happen fades away (with reduced motion it is shown in its final state).
+      {
+        const { context, page, errors } = await finish('barrier-build', '3-5');
+        assert.equal(await page.locator('.bb-reveal').count(), 1, 'the barrier opens for “Same!”');
+        assert.equal(await page.locator('.bb-go').count(), 0, 'no Compare button after the finish');
+        assert.deepEqual(errors, []);
+        await context.close();
+      }
+      {
+        const { context, page, errors } = await finish('switch-sort', '5-8');
+        await page.waitForTimeout(400);
+        assert.equal(
+          await page.locator('.post-van').evaluate(e => getComputedStyle(e).opacity),
+          '1',
+          'the van stays in sight'
+        );
+        assert.deepEqual(errors, []);
+        await context.close();
+      }
+      for (const band of ['3-5', '8-12']) {
+        const { context, page, errors } = await finish('enough-for-everyone', band);
+        assert.equal(
+          await page.locator('.ec-check, .ec-more, .ec-back').count(),
+          0,
+          `${band}: no buttons left`
+        );
+        assert.match(await page.locator('.ec-stack').innerText(), /left in the tray/);
+        assert.deepEqual(errors, []);
+        await context.close();
+      }
+      {
+        const { context, page, errors } = await finish('pack-bag', '5-8');
+        assert.equal(await page.locator('.pack-bag.closed').count(), 1);
+        assert.equal(await page.locator('.pack-close').count(), 0, 'no Close button on a closed bag');
+        assert.deepEqual(errors, []);
+        await context.close();
+      }
+      {
+        const { context, page, errors } = await finish('count-5', '5-8');
+        await page.waitForTimeout(400);
+        const shown = await page
+          .locator('.count-use .use-thing')
+          .evaluateAll(es => es.filter(e => getComputedStyle(e).opacity === '1').length);
+        assert.equal(
+          shown,
+          Number(await page.locator('.count.served .plate-count').innerText()),
+          'every counted thing still shows'
+        );
+        assert.deepEqual(errors, []);
+        await context.close();
+      }
     }
     {
       const { context, page, errors } = await open('#/try/garden-robot', { seed: state({ band: '8-12' }) });

@@ -107,9 +107,9 @@ export default {
           ${raw(bagFront(t.closed))}
         </div>
       </div>
-      <button class="big-btn go pack-close" data-act="close" ${t.closed ? 'disabled' : ''}>
-        🎒 Close the bag
-      </button>
+      ${t.closed
+        ? ''
+        : html`<button class="big-btn go pack-close" data-act="close">🎒 Close the bag</button>`}
     </div>`;
   },
   act: {

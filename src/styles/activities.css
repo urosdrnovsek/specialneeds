@@ -5653,13 +5653,27 @@ button.more-play {
   width: 100%;
   display: block;
 }
-.use-eat .use-thing {
-  animation: use-eaten 0.35s ease-in calc(0.5s + var(--k) * 0.3s) both;
+/* Teddy takes a bite of each in turn; every bitten thing stays, so the counted number is still there
+   to see (with reduced motion, all bitten at once). */
+.use-eat .use-thing .pic {
+  -webkit-mask: radial-gradient(circle at 88% 12%, transparent 26%, #000 27%);
+  mask: radial-gradient(circle at 88% 12%, transparent 26%, #000 27%);
 }
-@keyframes use-eaten {
-  to {
-    transform: translate(-60px, -30px) scale(0.2);
-    opacity: 0;
+.use-eat .use-thing {
+  animation: use-bite 0.35s ease-out calc(0.5s + var(--k) * 0.3s) both;
+}
+.use-eat .use-thing .pic {
+  animation: use-bite-mark 0.35s steps(1, end) calc(0.5s + var(--k) * 0.3s) both;
+}
+@keyframes use-bite {
+  from {
+    transform: scale(1.15);
+  }
+}
+@keyframes use-bite-mark {
+  from {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 .use-stack {
@@ -5688,14 +5702,15 @@ button.more-play {
 }
 .use-swim {
   border-radius: 40px;
-  background: linear-gradient(transparent 55%, #bfe3ff 55%);
+  background: #bfe3ff; /* the pond holds every row of ducks */
 }
 .use-swim .use-thing {
-  animation: use-swim 1.4s ease-in calc(0.4s + var(--k) * 0.2s) both;
+  animation: use-swim 1.4s ease-out calc(0.4s + var(--k) * 0.2s) both;
 }
+/* The ducks swim in from the side and stay in the pond. */
 @keyframes use-swim {
-  to {
-    transform: translateX(260px);
+  from {
+    transform: translateX(-200px);
     opacity: 0;
   }
 }
@@ -5728,6 +5743,7 @@ button.more-play {
 }
 @media (prefers-reduced-motion: reduce) {
   .use-thing,
+  .use-thing .pic,
   .use-made {
     animation-duration: 0.01s !important;
     animation-delay: 0s !important;
