@@ -6016,15 +6016,18 @@ button.more-play {
   }
   .thermo.rated .thermo-kid svg {
     width: auto;
-    height: 124px;
+    height: 112px;
+  }
+  .thermo.rated .th-show {
+    min-height: 92px;
   }
 }
 
-/* Wide, short screens (a landscape tablet or laptop): the word board's pictures are capped so two
+/* Wide, short screens (a landscape tablet or laptop): the word board's pictures are capped (72px) so two
    rows of words and the sentence strip fit above the toolbar, also with Large targets. */
 @media (min-width: 1000px) and (max-height: 820px) {
   .ask .aac :is(svg, img) {
-    max-height: 92px;
+    max-height: 72px;
     width: auto;
   }
 }
