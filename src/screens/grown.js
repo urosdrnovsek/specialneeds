@@ -39,6 +39,7 @@ import { REWARDS } from '../rewards/index.js';
 import { KIDS, FEELINGS } from '../art/children.js';
 import { CLUES as KID_CLUES } from '../templates/catch.js';
 import { TRIPS } from '../templates/pack.js';
+import { raceName } from '../templates/track.js';
 import { SCENES } from '../templates/social.js';
 import { MOVES } from '../templates/move.js';
 import { STUCK } from '../templates/help.js';
@@ -224,7 +225,7 @@ function targetName(goal, x) {
   if (goal.template === 'sequence') return ROUTINES[x]?.name || x;
   if (goal.template === 'follow') return `${x} ${x === '1' ? 'step' : 'steps'}`;
   if (goal.template === 'hunt') return `${x} pictures`;
-  if (goal.template === 'track') return `track to ${x}`;
+  if (goal.template === 'track') return raceName(x);
   if (goal.template === 'sounds') return `${x} (like ${FIRST_SOUNDS[x]?.[0] || ''})`;
   if (goal.template === 'pack') return TRIPS[x]?.name || x;
   if (goal.template === 'social') return SCENES[x]?.name || x;

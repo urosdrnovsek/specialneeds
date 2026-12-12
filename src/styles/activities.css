@@ -2460,7 +2460,7 @@ button.more-play {
   gap: 4px;
   width: min(100%, 980px);
   margin: 0;
-  padding: 0;
+  padding: 0 0 46px;
   list-style: none;
 }
 .track-start,
@@ -2473,6 +2473,9 @@ button.more-play {
 .track-start {
   align-items: center;
   font-size: 0.85rem;
+}
+.track-start-num {
+  font-size: clamp(1rem, 3.2vw, 1.8rem);
 }
 .track-sq {
   position: relative;
@@ -2501,10 +2504,11 @@ button.more-play {
 }
 .track-me {
   position: absolute;
-  left: 50%;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
   bottom: 42%;
   width: min(90%, 60px);
-  transform: translateX(-50%);
   cursor: grab;
   animation: hop 0.5s ease-out;
 }
@@ -2894,6 +2898,7 @@ button.more-play {
   .track-board {
     grid-template-columns: repeat(var(--n), minmax(0, 1fr));
     gap: 2px;
+    padding-bottom: 34px;
   }
   .track-start {
     grid-column: 1 / -1;
@@ -5589,12 +5594,15 @@ button.more-play {
   }
 }
 
-/* Number track: Teddy's counter races along the same track, sitting at the side of the square. */
+/* Number track: Teddy's counter races along the same track in its own lane under the squares, so
+   the numbers and the child's counter stay in view. */
 .track-ted {
   position: absolute;
-  right: 3%;
-  bottom: 3%;
-  width: min(42%, 44px);
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: min(72%, 36px);
   pointer-events: none;
   z-index: 1;
 }

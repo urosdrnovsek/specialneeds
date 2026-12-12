@@ -504,12 +504,13 @@ GOALS.push(
     template: 'track',
     title: 'Counts on along a number track',
     activity: 'Number track',
-    why: 'Plays a board game on a straight, numbered track: spin 1 or 2, move on and say the numbers on the squares (number order and size).',
-    how: 'Say the numbers on the squares as the counter moves (“5, 6”), not “1, 2”. Play it as a real board game when you can.',
-    away: 'Play snakes and ladders, or draw a 1 to 10 track with chalk and hop along it.',
+    why: 'Plays a board game on a straight, numbered track: spin, move on and say the numbers on the squares (number order and size). Ages 3–5 race to 5 or 10 with a 1 or 2 spinner. Ages 5–8 race from 10 to 20 or 20 to 30 with a 1 to 3 spinner. Ages 8–12 race across zero (minus 5 to 5) or along tenths (0 to 1).',
+    how: 'Say the numbers on the squares as the counter moves (“5, 6”, or “minus 1, 0, 1”, or “0.4, 0.5”), not “1, 2”. Play it as a real board game when you can.',
+    away: 'Play snakes and ladders, or draw a track with chalk and hop along it: 1 to 10, 10 to 20, minus 5 to 5, or 0 to 1 in tenths.',
     evidence:
-      'Playing a linear number board game for a few short sessions improved preschool children’s number line estimates, counting on and number comparison (Ramani & Siegler, 2008). Effects were measured soon after playing.',
+      'Playing a linear number board game for a few short sessions improved preschool children’s number line estimates, counting on and number comparison (Ramani & Siegler, 2008). Effects were measured soon after playing. The older tracks (teens, across zero, tenths) use the same design for older numbers; they have not been tested in their own trials.',
     targets: ['5', '10'],
+    bands: { '5-8': ['20', '30'], '8-12': ['zero', 'tenths'] },
     trials: 1
   }),
   g({

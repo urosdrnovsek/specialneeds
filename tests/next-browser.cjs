@@ -2970,6 +2970,127 @@ function state(child = {}, goals = null) {
     await context.close();
   }
   {
+    // Number track grows with the child: the same straight 10-square board with older numbers.
+    // 5–8 race through the teens or twenties; 8–12 race across zero or along tenths. Each kind is
+    // played to the end, saying the numbers on the squares (“minus 1, 0, 1”, “0.4, 0.5”).
+    const { pathToFileURL } = require('url');
+    const {
+      default: track,
+      RACES,
+      raceName
+    } = await import(pathToFileURL(path.join(root, 'src/templates/track.js')).href);
+    const { goalById, targetsFor } = await import(pathToFileURL(path.join(root, 'src/data/goals.js')).href);
+    const goal = goalById('number-track');
+    assert.deepEqual(targetsFor(goal, null, { band: '3-5', taught: [] }), ['5', '10']);
+    assert.deepEqual(targetsFor(goal, null, { band: '5-8', taught: [] }), ['20', '30']);
+    assert.deepEqual(targetsFor(goal, null, { band: '8-12', taught: [] }), ['zero', 'tenths']);
+    assert.equal(raceName('10'), 'track to 10');
+    assert.match(raceName('zero'), /minus 5 to 5/);
+    const made = (band, calm = false) =>
+      track.make({
+        goal,
+        state: { child: { band, calm, taught: [] }, trials: [] },
+        entry: null,
+        round: 0,
+        seed: 5
+      });
+    assert(
+      made('3-5').spins.every(s => s === 1 || s === 2),
+      '3–5 spins 1 or 2'
+    );
+    assert(
+      made('8-12', true).spins.every(s => s <= 2),
+      'calm spins 1 or 2'
+    );
+    assert(
+      made('8-12').spins.some(s => s === 3),
+      'older children can spin 3'
+    );
+    const expect = {
+      20: ['10', '11', '20', /^11\b/],
+      30: ['20', '21', '30', /^21\b/],
+      zero: ['−5', '−4', '5', /^minus 4\b/],
+      tenths: ['0', '0.1', '1', /^0\.1\b/]
+    };
+    assert.deepEqual(Object.keys(RACES).sort(), Object.keys(expect).sort());
+    for (const band of ['5-8', '8-12']) {
+      const { context, page, errors } = await open('#/', {
+        seed: state({ band, help: 'errorless' }),
+        viewport: { width: 1280, height: 800 }
+      });
+      const seen = new Set();
+      for (let day = 0; day < 12 && seen.size < 2; day++) {
+        await page.evaluate(day => {
+          const real = Date.prototype.constructor.now;
+          window.__day = day;
+          Date.now = () => real.call(Date) + window.__day * 86400000;
+          location.hash = '#/';
+        }, day);
+        await page.waitForTimeout(100);
+        await page.evaluate(() => (location.hash = '#/try/number-track'));
+        await page.waitForSelector('.track');
+        const sq = await page.locator('.track-sq b').allInnerTexts();
+        const kind = Object.keys(expect).find(k => expect[k][1] === sq[0] && expect[k][2] === sq[9]);
+        assert(kind, `${band}: known track ${sq}`);
+        if (seen.has(kind)) continue;
+        seen.add(kind);
+        assert.equal(sq.length, 10, 'ten squares');
+        assert.equal((await page.locator('.track-start-num').innerText()).trim(), expect[kind][0]);
+        assert.equal((await page.locator('.track-goal > b').innerText()).trim(), expect[kind][2]);
+        if (kind === 'zero')
+          assert.equal(
+            await page.locator('[data-act="square"][data-arg="1"]').getAttribute('aria-label'),
+            'minus 4'
+          );
+        // A wrong square says how to count on from the start number.
+        await page.click('[data-act="spin"]');
+        await page.click('[data-act="square"][data-arg="5"]');
+        assert.match(
+          await caption(page),
+          new RegExp(`Count on from ${kind === 'zero' ? 'minus 5' : expect[kind][0]}`)
+        );
+        // Play to the end with the help glows.
+        await page.evaluate(() => (window.__pace = 1));
+        let said = '';
+        for (let i = 0; i < 40 && !(await page.locator('.stage.cheer').count()); i++) {
+          const glow = page.locator('.stage .help-glow');
+          if (await glow.count()) await glow.first().click({ force: true });
+          else await page.click('[data-act="help"]');
+          await page.waitForTimeout(150);
+          if (!said && (await page.locator('.track-sq.here').count())) said = await caption(page);
+        }
+        assert.equal(await page.locator('.stage.cheer').count(), 1, `${band} ${kind}: finished`);
+        assert.match(said, expect[kind][3], `${kind}: says the numbers on the squares`);
+        assert.equal(await page.locator('[data-act="square"][data-arg="10"] .track-me').count(), 1);
+        // The finished board stays: the spinner shows the flag and takes no more spins.
+        assert.equal(await page.locator('.spinner').getAttribute('aria-label'), 'Finished');
+        assert.equal(await page.locator('.spinner').isDisabled(), true);
+        // Teddy's counter runs in its own lane under the squares: it never covers a square's number.
+        const covered = await page.evaluate(() =>
+          [...document.querySelectorAll('.track-sq .track-ted')].some(t => {
+            const a = t.getBoundingClientRect();
+            const b = t.parentElement.querySelector('b').getBoundingClientRect();
+            return a.top < b.bottom && a.bottom > b.top && a.left < b.right && a.right > b.left;
+          })
+        );
+        assert(!covered, `${kind}: Teddy leaves the numbers in view`);
+        await page.setViewportSize({ width: 360, height: 640 });
+        await page.waitForTimeout(200);
+        const over = await page.evaluate(() => {
+          const b = document.querySelector('.track-board').getBoundingClientRect();
+          const s = document.querySelector('.stage');
+          return [b.right <= innerWidth + 1 && b.left >= -1, s.scrollHeight - s.clientHeight];
+        });
+        assert(over[0], `${kind}: board fits a small phone`);
+        assert(over[1] <= 1, `${kind}: no scrolling inside the stage at 360×640 (${over[1]})`);
+        await page.setViewportSize({ width: 1280, height: 800 });
+      }
+      assert.equal(seen.size, 2, `${band}: both tracks: ${[...seen]}`);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+  }
+  {
     // Sound match (a sound hunt): a wrong picture says its own first letter; the right ones go in the sack.
     const { context, page, errors } = await open('#/try/first-sounds', { seed: state() });
     await page.waitForSelector('.sounds');
