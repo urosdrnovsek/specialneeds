@@ -1,5 +1,5 @@
 // Builds today's session from the child's goals and chooses each trial's target.
-import { GOALS, goalById, targetsFor, STARTER_GOALS } from '../data/goals.js';
+import { GOALS, goalById, targetsFor, taughtCheck, STARTER_GOALS } from '../data/goals.js';
 import { rng } from '../core/util.js';
 import { bandOf } from '../core/age.js';
 import { BAND_GAMES } from '../data/bandgoals.js';
@@ -58,6 +58,42 @@ export function planGoals(state) {
       if (fits(e)) list.push(e);
     }
   return list;
+}
+
+/** Why a game cannot be played now, in a grown-up's words, or null when it can. */
+export function blockedWhy(goal, entry, child) {
+  if (targetsFor(goal, entry, child).length) return null;
+  return taughtCheck(goal, child) ? 'needs more taught letters' : 'has nothing to practise yet';
+}
+
+/** The games a grown-up planned that cannot be played now (so they are not in today's session). */
+export function blockedPlan(state) {
+  return chosenGoals(state)
+    .map(e => ({ id: e.id, why: blockedWhy(goalById(e.id), e, state.child) }))
+    .filter(x => x.why);
+}
+
+/** True when a grown-up planned games but none can be played now. The app then asks the grown-up
+ * instead of quietly starting other games. */
+export function planBlocked(state) {
+  const chosen = chosenGoals(state);
+  return chosen.length > 0 && blockedPlan(state).length === chosen.length;
+}
+
+/** A game to offer instead of one that cannot be played: same area, right for the child's age, and
+ * with something to practise. The grown-up decides whether to use it. */
+export function insteadOf(state, goalId) {
+  const goal = goalById(goalId),
+    band = bandOf(state.child);
+  const ok = g =>
+    g.id !== goalId &&
+    (!g.band || g.band === band) &&
+    targetsFor(
+      g,
+      state.goals.find(e => e.id === g.id),
+      state.child
+    ).length > 0;
+  return GOALS.find(g => g.area === goal.area && ok(g)) || null;
 }
 
 export function buildSession(state, seed = Date.now()) {

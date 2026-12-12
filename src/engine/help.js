@@ -24,6 +24,8 @@ export function showHelp(stage, selector, level) {
   const el = stage.querySelector(selector);
   if (!el) return;
   el.classList.add('help-glow');
+  // The hint must be seen: in a game that scrolls inside its frame, bring the glowing choice into view.
+  el.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
   if (level >= 3) el.classList.add('help-show');
   if (level >= 2) {
     const s = stage.getBoundingClientRect(),
@@ -32,8 +34,9 @@ export function showHelp(stage, selector, level) {
     hand.className = 'help-hand';
     hand.setAttribute('aria-hidden', 'true');
     hand.textContent = '👆';
-    hand.style.left = r.left - s.left + r.width / 2 + 'px';
-    hand.style.top = r.top - s.top + r.height * 0.6 + 'px';
+    // The stage may scroll inside its frame (a game taller than the screen): count that in.
+    hand.style.left = r.left - s.left + stage.scrollLeft + r.width / 2 + 'px';
+    hand.style.top = r.top - s.top + stage.scrollTop + r.height * 0.6 + 'px';
     stage.append(hand);
   }
 }

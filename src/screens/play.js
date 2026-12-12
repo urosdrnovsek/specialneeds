@@ -10,7 +10,14 @@ import { sound } from '../core/sound.js';
 import { sleep, pause, reducedMotion } from '../core/util.js';
 import { goalById, activityName } from '../data/goals.js';
 import { SOURCES } from '../data/sources.js';
-import { buildSession, trySession, courseSession } from '../engine/session.js';
+import {
+  buildSession,
+  trySession,
+  courseSession,
+  planBlocked,
+  blockedPlan,
+  insteadOf
+} from '../engine/session.js';
 import { startingLevel, showHelp, HELP_STEPS } from '../engine/help.js';
 import { TEMPLATES } from '../templates/index.js';
 import { REWARDS } from '../rewards/index.js';
@@ -53,6 +60,9 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
   let homeId = null,
     homeOpen = false;
   let phase = tryGoal || friend || game || rewards.length < 2 ? 'task' : 'choose';
+  // The grown-up planned games, but none can be played now (for example, Word Detective with too few
+  // letters taught): ask the grown-up rather than quietly starting other games.
+  if (!tryGoal && !friend && !game && planBlocked(state)) phase = 'blocked';
   // Treats take turns: the one after the treat of the last session, so play does not always end the same way.
   if (!tryGoal && rewards.length && phase === 'task') {
     const last = [...state.sessions].reverse().find(x => x.r)?.r;
@@ -399,6 +409,41 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
     </div>`;
   }
 
+  /** For the grown-up: the planned games cannot be played now. They decide what happens instead. */
+  function blockedScreen() {
+    const state = getState(),
+      blocked = blockedPlan(state),
+      letters = blocked.some(b => b.why === 'needs more taught letters'),
+      first = goalById(blocked[0].id),
+      instead = insteadOf(state, first.id),
+      taught = state.child.taught || [];
+    return html`<section class="play plan-blocked">
+      <div class="card">
+        <h1 tabindex="-1">A grown-up check before playing</h1>
+        ${blocked.map(b => html`<p><b>${goalById(b.id).activity}</b> ${b.why}.</p>`)}
+        ${letters
+          ? html`<p>
+              There are no words yet that use only
+              ${taught.length ? taught.join(', ') : 'the letters taught so far (none are marked)'}. You can
+              add taught letters or choose another activity.
+            </p>`
+          : html`<p>You can choose another activity.</p>`}
+        <div class="plan-blocked-choices">
+          ${letters
+            ? html`<button class="big-btn go" data-act="blockedLetters">Review taught letters</button>`
+            : ''}
+          <button class="big-btn" data-act="blockedGoals">Choose another activity</button>
+          ${instead
+            ? html`<button class="big-btn" data-act="blockedInstead" data-arg="${instead.id}">
+                Play ${instead.activity} instead
+              </button>`
+            : ''}
+        </div>
+        <button class="soft-btn home-btn" data-act="home">🏠 Home</button>
+      </div>
+    </section>`;
+  }
+
   function chooseScreen() {
     return html`<section class="play choose-reward scan-zone">
       <h1 tabindex="-1">First we play</h1>
@@ -697,6 +742,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       return phase === 'task' ? activityName(goal(), getState().child) : 'Play';
     },
     render() {
+      if (phase === 'blocked') return blockedScreen();
       if (phase === 'choose') return chooseScreen();
       if (phase === 'between') return betweenScreen();
       if (phase === 'reward') return rewardScreen();
@@ -864,6 +910,15 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
         },
         home() {
           go('#/');
+        },
+        blockedLetters() {
+          go('#/grown/child');
+        },
+        blockedGoals() {
+          go('#/grown/goals');
+        },
+        blockedInstead(id) {
+          go('#/game/' + id);
         },
         library() {
           go('#/grown/library');

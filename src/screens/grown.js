@@ -14,7 +14,7 @@ import {
 } from '../core/store.js';
 import { say, record, voiceKey, canSpeak, englishVoices, bestVoiceName } from '../core/voice.js';
 import { render } from '../core/app.js';
-import { AREAS, GOALS, goalById, targetsFor } from '../data/goals.js';
+import { AREAS, GOALS, goalById, targetsFor, waitingTargets } from '../data/goals.js';
 import { picture, label, search, photoKey, hasPhoto, exists } from '../data/vocab.js';
 import {
   LETTERS,
@@ -27,7 +27,7 @@ import {
   FIRST_SOUNDS,
   SOUND_WORDS
 } from '../data/words.js';
-import { planGoals, chosenGoals, todaysExtras } from '../engine/session.js';
+import { planGoals, chosenGoals, todaysExtras, blockedPlan, planBlocked } from '../engine/session.js';
 import { BAND_GAMES } from '../data/bandgoals.js';
 import { HOME_CARDS } from '../data/homecards.js';
 import { homeCard, homeActions } from './homecard.js';
@@ -555,7 +555,8 @@ function homeSection(state) {
 // ---------- pages ----------
 const PAGES = {
   today(state) {
-    const plan = planGoals(state),
+    // When none of the planned games can be played, Play asks the grown-up; nothing else is planned.
+    const plan = planBlocked(state) ? [] : planGoals(state),
       chosen = chosenGoals(state),
       extras = todaysExtras(state),
       band = bandOf(state.child);
@@ -575,7 +576,7 @@ const PAGES = {
     ).length;
     return html` <div class="card hero-card">
         <h2>Today’s session</h2>
-        <p>
+        <p ${plan.length ? '' : 'hidden'}>
           ${plan.length} short ${plan.length === 1 ? 'activity' : 'activities'}, then
           ${state.child.rewards
             .map(r => REWARDS[r]?.name.toLowerCase())
@@ -598,6 +599,20 @@ const PAGES = {
             </li>`;
           })}
         </ol>
+        ${(() => {
+          // Planned games that cannot be played now are named, never silently swapped for others.
+          const blocked = blockedPlan(state);
+          if (!blocked.length) return '';
+          return html`<p class="notice warn plan-note" role="status">
+            ${planBlocked(state) ? html`<b>None of the planned games can be played now.</b> ` : ''}Not in
+            today’s session:
+            ${blocked.map((b, i) => html`${i ? '; ' : ''}<b>${goalById(b.id).activity}</b> ${b.why}`)}.
+            ${blocked.some(b => b.why === 'needs more taught letters')
+              ? html`<a href="#/grown/child">Review taught letters</a>`
+              : ''}
+            ${planBlocked(state) ? 'Play will ask what to do instead.' : ''}
+          </p>`;
+        })()}
         ${chosen.length
           ? ''
           : html`<p class="small">
@@ -879,6 +894,19 @@ const PAGES = {
           Letter and word games only use these letters. Add a letter when it has been taught away from the
           screen.
         </p>
+        ${(() => {
+          const all = GOALS.map(g => ({ g, list: waiting(state, g, entryFor(state, g.id)) })).filter(
+            x => x.list.length
+          );
+          return all.length
+            ? html`<p class="notice warn wait-note" role="status">
+                Some of your own words need letters not taught yet, so they wait:
+                ${all.map(
+                  ({ g, list }, i) => html`${i ? '; ' : ''}${g.activity}: ${list.map(x => x.w).join(', ')}`
+                )}.
+              </p>`
+            : '';
+        })()}
         <div class="chips letters">
           ${LETTERS.map(
             l =>
@@ -1192,10 +1220,31 @@ function goalCard(state, ui, goal) {
                 </button>`;
               })}
             </div>
+            ${waitNote(state, goal, entry)}
             ${openKey ? targetPanel(state, ui, goal, entry, openKey, stats.get(openKey)) : ''}
             ${addTargets(ui, goal, targets, options)}
           </div>`}
   </article>`;
+}
+
+/** Saved targets set aside until their letters are taught, each with the letters it still needs. */
+function waiting(state, goal, entry) {
+  const taught = state.child.taught || [];
+  return waitingTargets(goal, entry, state.child).map(w => ({
+    w,
+    need: [...new Set([...String(w)].filter(l => !taught.includes(l)))]
+  }));
+}
+function waitNote(state, goal, entry) {
+  const list = waiting(state, goal, entry);
+  if (!list.length) return '';
+  const none = !targetsFor(goal, entry, state.child).length;
+  return html`<p class="notice warn wait-note" role="status">
+    ${none ? html`<b>No words can be used yet.</b> ` : ''}Waiting for letters:
+    ${list.map(({ w, need }, i) => html`${i ? ', ' : ''}<b>${w}</b> (needs ${need.join(', ')})`)}. They stay
+    saved and come back by themselves when those letters are marked as taught (Child settings).
+    ${none ? 'Until then this game is not offered in a session.' : ''}
+  </p>`;
 }
 
 function targetPanel(state, ui, goal, entry, x, s) {

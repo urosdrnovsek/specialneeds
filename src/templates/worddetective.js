@@ -203,7 +203,10 @@ export default {
       c.at++;
     } else {
       word = pickTarget(state, entry, goal, round, seed, activity.bag);
-      if (!ITEMS[word]) word = 'map';
+      // A word the game cannot show falls back to a start word made of taught letters only.
+      if (!ITEMS[word])
+        word =
+          STARTS.find(w => readable(w, taught)) || Object.keys(ITEMS).find(w => readable(w, taught)) || 'map';
       activity.bag.push(word);
       activity.case = { list: chainOf(word, step === 2), at: 0 };
     }

@@ -990,9 +990,31 @@ export const activityName = (goal, child) =>
   goal?.older && bandOf(child) === '8-12' ? goal.older : goal?.activity || '';
 export const STARTER_GOALS = ['know-things', 'sort-groups', 'ask-want', 'routines'];
 
+/** For goals that use letters: whether a target only needs letters the child has been taught. Other
+ * goals return null (any target fits). */
+export function taughtCheck(goal, child) {
+  const taught = child?.taught || [];
+  const all = w => [...String(w)].every(l => taught.includes(l));
+  if (goal.id === 'letters' || goal.id === 'first-sounds') return l => taught.includes(l);
+  if (goal.id === 'sound-boxes') return w => (SOUND_WORDS[w] ? all(SOUND_WORDS[w].join('')) : all(w));
+  if (goal.id === 'build-words' || goal.id === 'word-detective') return all;
+  return null;
+}
+
+/** A grown-up's own targets that need letters not taught yet. They stay saved and come back by
+ * themselves once those letters are marked as taught. */
+export function waitingTargets(goal, entry, child) {
+  const fits = taughtCheck(goal, child);
+  return fits && entry?.targets?.length ? entry.targets.filter(t => !fits(t)) : [];
+}
+
 /** The targets for a child's goal: their own list, or the defaults (letters and words follow what is taught). */
 export function targetsFor(goal, entry, child) {
-  if (entry?.targets?.length) return entry.targets;
+  // A grown-up's own list still follows what is taught: words with untaught letters wait.
+  if (entry?.targets?.length) {
+    const fits = taughtCheck(goal, child);
+    return fits ? entry.targets.filter(fits) : entry.targets;
+  }
   // Older children get their own stories and numbers where a goal has them.
   if (goal.bands?.[bandOf(child)]) return goal.bands[bandOf(child)];
   if (goal.id === 'letters') return goal.letters.filter(l => child.taught.includes(l));

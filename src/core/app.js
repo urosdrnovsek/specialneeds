@@ -16,6 +16,9 @@ export function start(element) {
   root.addEventListener('change', onChange);
   root.addEventListener('pointerover', onDwellOver);
   root.addEventListener('pointerout', onDwellOut);
+  document.addEventListener('pointerdown', () => (pointerDown = true), true);
+  document.addEventListener('pointerup', endPress, true);
+  document.addEventListener('pointercancel', endPress, true);
 }
 
 export function mount(next) {
@@ -28,9 +31,17 @@ export function mount(next) {
 /** Re-renders the current screen, keeping keyboard focus on the same control. */
 export function render(fresh = false) {
   if (!view || !root) return;
+  if (holdRender && !fresh) return heldLater();
+  renders++;
   const active = document.activeElement,
     key = !fresh && active && root.contains(active) ? focusKey(active) : null;
+  // A game that scrolls inside its frame keeps its place when the screen is redrawn after a tap.
+  const kept = fresh ? null : root.querySelector('.stage')?.scrollTop;
   root.innerHTML = String(view.render());
+  if (kept) {
+    const stage = root.querySelector('.stage');
+    if (stage) stage.scrollTop = kept;
+  }
   answerWay();
   if (view.title) document.title = view.title + ' · Spot & Match';
   if (key) {
@@ -87,8 +98,44 @@ function onChange(event) {
   const el = event.target.closest('[data-change]');
   if (!el || !root.contains(el)) return;
   const value = el.type === 'checkbox' ? el.checked : el.type === 'file' ? el.files : el.value;
-  view?.on?.[el.dataset.change]?.(value, el, event);
+  // A typed field reports its change when it loses focus, often because a button is being pressed
+  // (type an age, then press Next). Redrawing now would replace that button mid-press and the press
+  // would be lost, so the value is saved at once and the redraw waits until the press is over.
+  const typed =
+    el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && !/^(checkbox|radio|file|range)$/.test(el.type));
+  if (!typed) return view?.on?.[el.dataset.change]?.(value, el, event);
+  holdRender = true;
+  try {
+    view?.on?.[el.dataset.change]?.(value, el, event);
+  } finally {
+    holdRender = false;
+  }
 }
+
+// Redraws asked for while a typed field reports its change wait until no pointer is pressed, and
+// then one more turn, so the click that ends the press reaches the button it started on.
+let holdRender = false,
+  heldRender = false,
+  pointerDown = false,
+  renders = 0;
+function heldLater() {
+  if (heldRender) return;
+  heldRender = true;
+  const seen = renders;
+  const flush = () => {
+    heldRender = false;
+    if (renders === seen) render(); // the press itself may already have redrawn the screen
+  };
+  if (pointerDown) pressEnded = () => setTimeout(flush, 0);
+  else setTimeout(flush, 0);
+}
+let pressEnded = null;
+const endPress = () => {
+  pointerDown = false;
+  const f = pressEnded;
+  pressEnded = null;
+  f?.();
+};
 
 // ---------- dragging (an optional second way; every drag also works as tap, then tap) ----------
 let drag = null;
@@ -170,6 +217,8 @@ function startScan() {
     if (!list.length) return;
     scanIndex = (scanIndex + 1) % list.length;
     list[scanIndex].classList.add('scan-on');
+    // A game taller than its frame scrolls inside it: bring the highlighted control into view.
+    list[scanIndex].scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
   };
   step();
   scanTimer = setInterval(step, getState().child.slow ? 3000 : 1800);

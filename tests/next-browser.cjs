@@ -3282,6 +3282,122 @@ function state(child = {}, goals = null) {
     await context.close();
   }
 
+  // The communication toolbar (Help, Again, Break, Finished) is always on screen and pressable: on a
+  // small phone and with Large targets on a short laptop screen. If a game does not fit, it scrolls
+  // inside its own frame instead of pushing the toolbar off the screen.
+  for (const [w, h, big] of [
+    [360, 640, false],
+    [1280, 720, true]
+  ]) {
+    for (const [id, band] of [
+      ['market-stall', '5-8'],
+      ['pack-bag', '5-8'],
+      ['barrier-build', '5-8'],
+      ['change-of-plan', '5-8'],
+      ['word-detective', '5-8'],
+      ['tell-my-day', '5-8'],
+      ['enough-for-everyone', '5-8'],
+      ['feelings-scale', '5-8'],
+      ['lost-desk', '8-12'],
+      ['move-plan', '5-8']
+    ]) {
+      const { context, page, errors } = await open('#/try/' + id, {
+        seed: state({ band, big }),
+        viewport: { width: w, height: h }
+      });
+      await page.waitForSelector('.play-tools');
+      const tag = `${id} at ${w}×${h}${big ? ' (large targets)' : ''}`;
+      const res = await page.evaluate(() => {
+        const bar = document.querySelector('.play-tools').getBoundingClientRect();
+        const hit = ['help', 'again', 'pause', 'stop'].map(act => {
+          const b = document.querySelector(`.play-tools [data-act="${act}"]`).getBoundingClientRect();
+          const top = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+          return !!top?.closest(`[data-act="${act}"]`);
+        });
+        return { bottom: bar.bottom, height: innerHeight, page: document.documentElement.scrollHeight, hit };
+      });
+      assert(res.bottom <= res.height + 1, `${tag}: toolbar ends at ${res.bottom} of ${res.height}`);
+      assert(res.page <= res.height + 1, `${tag}: the screen itself does not scroll`);
+      assert.deepEqual(res.hit, [true, true, true, true], `${tag}: every toolbar button can be pressed`);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+  }
+
+  // Taught letters bind a grown-up's own reading words too, and a planned game that cannot be played
+  // is explained to the grown-up instead of quietly swapped for another game.
+  {
+    const { pathToFileURL } = require('url');
+    const src = f => pathToFileURL(path.join(root, 'src', f)).href;
+    const { goalById, targetsFor, waitingTargets } = await import(src('data/goals.js'));
+    const wd = goalById('word-detective');
+    const entry = { id: 'word-detective', on: true, targets: ['map', 'sat'], learned: [] };
+    assert.deepEqual(targetsFor(wd, entry, { taught: ['s', 'a', 't'] }), ['sat']);
+    assert.deepEqual(waitingTargets(wd, entry, { taught: ['s', 'a', 't'] }), ['map']);
+    assert.deepEqual(targetsFor(wd, entry, { taught: ['s', 'a', 't', 'm', 'p'] }), ['map', 'sat']);
+    const seedWith = (taught, targets) => {
+      const s = state({ band: '5-8', taught }, ['word-detective']);
+      s.goals[0].targets = targets;
+      return s;
+    };
+    {
+      // m, a and t taught, and one saved word needs p: only "mat" is used, every tile a taught letter.
+      const { context, page, errors } = await open('#/game/word-detective', {
+        seed: seedWith(['m', 'a', 't'], ['map', 'mat'])
+      });
+      await page.waitForSelector('.wd-tile');
+      const tiles = await page.locator('.wd-tile').allInnerTexts();
+      assert(
+        tiles.every(l => ['m', 'a', 't'].includes(l.trim().toLowerCase())),
+        `taught tiles only: ${tiles}`
+      );
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      // Only s and t taught: no word fits. Play explains it and offers three ways on; nothing starts.
+      const { context, page, errors } = await open('#/play', { seed: seedWith(['s', 't'], ['map']) });
+      await page.waitForSelector('.plan-blocked');
+      const text = await page.locator('.plan-blocked').innerText();
+      assert.match(text, /Word Detective needs more taught letters/);
+      assert.match(text, /only s, t/);
+      assert.equal(await page.locator('.stage').count(), 0, 'no other game was started');
+      assert.equal(await page.locator('[data-act="blockedGoals"]').count(), 1);
+      const instead = page.locator('[data-act="blockedInstead"]');
+      if (await instead.count()) assert.match(await instead.innerText(), /instead/);
+      await page.click('[data-act="blockedLetters"]');
+      await page.waitForSelector('.wait-note');
+      assert.match(await page.locator('.wait-note').first().innerText(), /Word Detective: map/);
+      await page.goto(page.url().replace(/#.*$/, '#/grown/today'));
+      await page.waitForSelector('.plan-note');
+      assert.match(await page.locator('.plan-note').innerText(), /Word Detective needs more taught letters/);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+  }
+
+  // Setup: type the age and press Next straight away (no Tab first). The field saves when it loses
+  // focus; the first press must still move on, and the age must be kept.
+  for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 1280, height: 800 }
+  ]) {
+    const { context, page, errors } = await open('#/', { seed: null, viewport });
+    await page.click('[data-act="grown"]');
+    await page.waitForSelector('.setup');
+    await page.fill('#s-age', '7');
+    await page.click('[data-act="next"]');
+    await page.waitForSelector('[data-act="access"]', { timeout: 2000 });
+    assert.equal(await page.locator('#s-age').count(), 0, `${viewport.width}: one press of Next moved on`);
+    assert.equal(
+      await page.evaluate(k => JSON.parse(AppStorage.getItem(k)).child.age, KEY),
+      '7',
+      'the age was saved'
+    );
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
   // 6. Grown-ups: setup, goals, learned is the grown-up's decision, progress, library, lock.
   {
     const { context, page, errors } = await open('#/', { seed: null });
