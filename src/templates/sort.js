@@ -42,7 +42,8 @@ export default {
     return html`<div class="sort">
       <div class="sort-item">
         <button
-          class="thing big ${st.wrongId ? 'nope' : ''}"
+          class="thing big ${st.wrongId ? 'nope' : ''} ${st.done ? 'bought' : ''}"
+          ${st.done ? 'disabled' : ''}
           data-drag="item"
           data-act="hear"
           aria-label="${label(t.item)}: tap a home for it"
@@ -64,7 +65,12 @@ export default {
             <span class="home-pic">${picture(g.home)}</span><b>${g.name}</b>
             <span class="home-items"
               >${(activity.bins[gid] || []).map(
-                id => html`<span class="in-home">${picture(id)}</span>`
+                (id, k, all) =>
+                  // The thing just put away is shown large, as it was a moment ago at the top.
+                  html`<span
+                    class="in-home ${st.done && gid === t.answer && k === all.length - 1 ? 'new' : ''}"
+                    >${picture(id)}</span
+                  >`
               )}</span
             >
           </button>`;

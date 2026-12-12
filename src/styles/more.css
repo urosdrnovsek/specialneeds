@@ -1158,8 +1158,9 @@
     top 0.8s;
 }
 .web.done .web-spider {
-  right: 44%;
-  top: 30%;
+  /* Home on the web, just above the word: never on top of the word itself. */
+  right: calc(50% - 1rem);
+  top: 24%;
 }
 .web.done .web-svg {
   filter: drop-shadow(0 0 6px #fff6c2);

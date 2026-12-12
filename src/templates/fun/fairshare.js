@@ -200,6 +200,14 @@ export default {
               <div class="share-dish" data-drop="p${i}">
                 <span class="share-plate ${t.eaten ? 'eaten' : ''}" aria-hidden="true"></span>
                 <span class="share-pile">
+                  ${t.eaten
+                    ? // Eaten: the equal shares stay on the plates, each with a bite out of it, so the
+                      // fair result is still there to see.
+                      Array.from(
+                        { length: t.plates[i] },
+                        () => html`<span class="share-on bitten">${raw(tile(pic, 'sm'))}</span>`
+                      )
+                    : ''}
                   ${Array.from(
                     { length: t.eaten ? 0 : t.plates[i] },
                     () =>

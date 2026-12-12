@@ -7,6 +7,7 @@
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { bandStep } from '../../core/age.js';
+import { reducedMotion } from '../../core/util.js';
 
 const O = '#2e3a3f';
 const MOVES = { U: [0, -1, 'up'], D: [0, 1, 'down'], L: [-1, 0, 'left'], R: [1, 0, 'right'] };
@@ -120,9 +121,6 @@ const PLANT = (c, r, open, delay = 0) =>
 
 export const icon = `<svg viewBox="0 0 64 64" aria-hidden="true" class="act-icon"><rect x="6" y="6" width="52" height="52" rx="8" fill="#bfe3a8" stroke="${O}" stroke-width="3"/><path d="M6 32H58M32 6V58" stroke="#8cc276" stroke-width="2"/><rect x="11" y="38" width="16" height="13" rx="3" fill="#cfe3ef" stroke="${O}" stroke-width="2"/><circle cx="16" cy="43" r="1.6" fill="${O}"/><circle cx="22" cy="43" r="1.6" fill="${O}"/><circle cx="45" cy="18" r="6" fill="#ffd76a" stroke="${O}" stroke-width="2"/><circle cx="45" cy="18" r="2.4" fill="#e2675b"/><path d="M27 44H40V26" fill="none" stroke="${O}" stroke-width="2.5" stroke-dasharray="3 3"/></svg>`;
 
-const reduced = () =>
-  typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 export default {
   id: 'robot',
   icon,
@@ -164,12 +162,16 @@ export default {
     const g = GARDENS[t.garden];
     const shown = t.ran?.path || [g.start];
     const at = shown.at(-1);
-    const moves = shown.length > 1 && !reduced();
+    const moves = shown.length > 1 && !reducedMotion();
     const pts = shown.map(([c, r]) => `${c + 0.5} ${r + 0.5}`);
     const dur = Math.max(0.4, (shown.length - 1) * 0.35);
+    // On the plant's square the robot finishes a little to the left, behind the flowering plant,
+    // so the plant (the result) is never hidden under the robot.
+    const home = t.watered ? ` ${at[0] + 0.26} ${at[1] + 0.5}` : '';
     const robot = moves
-      ? `<g><animateMotion dur="${dur}s" fill="freeze" path="M${pts.join('L')}"/>${BOT}</g>`
-      : `<g transform="translate(${at[0] + 0.5} ${at[1] + 0.5})">${BOT}</g>`;
+      ? `<g><animateMotion dur="${dur}s" fill="freeze" path="M${pts.join('L')}${home ? 'L' + home : ''}"/>${BOT}</g>`
+      : `<g transform="translate(${home || `${at[0] + 0.5} ${at[1] + 0.5}`})">${BOT}</g>`;
+    const plant = PLANT(g.plant[0], g.plant[1], t.watered, moves ? dur : 0);
     const usable = Object.keys(MOVES).filter(m => t.step || (g.rows === 1 ? 'LR' : 'UD').includes(m));
     return html`<div class="bot-game">
       <div class="bot-board" style="--cols:${g.cols};--rows:${g.rows}">
@@ -178,13 +180,11 @@ export default {
             { length: g.cols * g.rows },
             (_, i) =>
               `<rect x="${i % g.cols}" y="${Math.floor(i / g.cols)}" width="1" height="1" fill="${((i % g.cols) + Math.floor(i / g.cols)) % 2 ? '#bfe3a8' : '#b2da98'}" stroke="#8cc276" stroke-width=".03"/>`
-          ).join(
-            ''
-          )}${g.rocks.map(([c, r]) => ROCK(c, r)).join('')}${PLANT(g.plant[0], g.plant[1], t.watered, moves ? dur : 0)}${
+          ).join('')}${g.rocks.map(([c, r]) => ROCK(c, r)).join('')}${t.watered ? '' : plant}${
             shown.length > 1
               ? `<polyline points="${pts.join(' ')}" fill="none" stroke="#7a5a3a" stroke-width=".06" stroke-dasharray=".12 .1" stroke-linecap="round"/>`
               : ''
-          }${t.ran?.bump >= 0 ? `<text x="${at[0] + 0.5}" y="${at[1] + 0.16}" font-size=".3" text-anchor="middle">💥</text>` : ''}${robot}</svg>`
+          }${t.ran?.bump >= 0 ? `<text x="${at[0] + 0.5}" y="${at[1] + 0.16}" font-size=".3" text-anchor="middle">💥</text>` : ''}${robot}${t.watered ? plant : ''}</svg>`
         )}
       </div>
       <div class="bot-side">

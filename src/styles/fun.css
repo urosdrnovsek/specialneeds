@@ -523,6 +523,20 @@
 .share-plate.eaten {
   border-color: #7cc46a;
 }
+/* After the bell: every treat has one bite out of it (the same bite on every plate). */
+.share-on.bitten {
+  display: inline-flex;
+  animation: share-bite 0.35s ease-out both;
+}
+.share-on.bitten img {
+  -webkit-mask: radial-gradient(circle at 88% 12%, transparent 26%, #000 27%);
+  mask: radial-gradient(circle at 88% 12%, transparent 26%, #000 27%);
+}
+@keyframes share-bite {
+  from {
+    transform: scale(1.15);
+  }
+}
 .share-pile {
   position: relative;
   display: flex;

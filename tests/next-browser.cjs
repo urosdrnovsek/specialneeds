@@ -75,6 +75,9 @@ function state(child = {}, goals = null) {
     } = {}
   ) {
     const context = await browser.newContext({ viewport, reducedMotion: 'reduce' });
+    // Finished scenes stay up as long as a child needs to look (also with reduced motion); the suite
+    // shortens those pauses to a quarter so it plays through quickly. Tests of the pause set it to 1.
+    await context.addInitScript(() => (window.__pace = 0.25));
     const page = await context.newPage();
     page.setDefaultTimeout(8000);
     const errors = [];
@@ -1402,6 +1405,97 @@ function state(child = {}, goals = null) {
       assert.equal(await page.locator('.share-plate.eaten').count(), 0, 'nobody eats yet');
       assert.deepEqual(errors, []);
       await context.close();
+    }
+    {
+      // Finished scenes keep the result in view (the suite runs with reduced motion, so these are the
+      // still pictures). Each game is played to the end by following the in-game help glow.
+      const finish = async (id, band) => {
+        const { context, page, errors } = await open('#/try/' + id, {
+          seed: state({ band, help: 'errorless' }),
+          viewport: { width: 1280, height: 800 }
+        });
+        await page.waitForSelector('.stage');
+        await page.evaluate(() => (window.__pace = 1)); // the real pause a child gets
+        for (let i = 0; i < 30 && !(await page.locator('.stage.cheer').count()); i++) {
+          const glow = page.locator('.stage .help-glow');
+          if (await glow.count()) await glow.first().click({ force: true });
+          else await page.click('[data-act="help"]');
+          await page.waitForTimeout(150);
+        }
+        assert.equal(await page.locator('.stage.cheer').count(), 1, `${id}: finished`);
+        return { context, page, errors };
+      };
+      {
+        const { context, page, errors } = await finish('fair-share', '5-8');
+        // After the bell every plate still holds its fair share, each treat with a bite out of it.
+        const piles = await page
+          .locator('.share-pile')
+          .evaluateAll(ps => ps.map(p => p.querySelectorAll('.bitten').length));
+        assert(
+          piles.length >= 2 && piles[0] > 0 && piles.every(n => n === piles[0]),
+          `equal bitten shares: ${piles}`
+        );
+        // Reduced motion removes movement, not looking time: the finished scene is still there a moment later.
+        await page.waitForTimeout(1200);
+        assert.equal(
+          (await page.locator('.stage.cheer .share-pile .bitten').count()) > 0,
+          true,
+          'still showing'
+        );
+        assert.deepEqual(errors, []);
+        await context.close();
+      }
+      {
+        const { context, page, errors } = await finish('garden-robot', '5-8');
+        // The flowering plant is drawn last, in front of the robot that reached it.
+        assert.equal(
+          await page.locator('.bot-board svg > g:last-child.plant.open').count(),
+          1,
+          'plant in front'
+        );
+        assert.deepEqual(errors, []);
+        await context.close();
+      }
+      {
+        const { context, page, errors } = await finish('know-food', '5-8');
+        // The food is in the basket and has left the shelf: one object, one place.
+        assert.equal(
+          await page.locator('.shop-row .thing.bought[disabled]').count(),
+          1,
+          'empty place on the shelf'
+        );
+        assert((await page.locator('.basket .in-basket').count()) >= 1, 'in the basket');
+        assert.deepEqual(errors, []);
+        await context.close();
+      }
+      {
+        const { context, page, errors } = await finish('sort-groups', '5-8');
+        assert.equal(await page.locator('.sort-item .thing.bought').count(), 1, 'it left the top');
+        const w = await page.locator('.in-home.new').evaluate(e => e.getBoundingClientRect().width);
+        assert(w >= 70, `put away and still large: ${w}`);
+        assert.deepEqual(errors, []);
+        await context.close();
+      }
+      {
+        const { context, page, errors } = await finish('word-web', '5-8');
+        // The spider goes home on the finished web without covering the word in the middle.
+        const [a, b] = await page.evaluate(() =>
+          ['.web-spider', '.web-word'].map(q => document.querySelector(q).getBoundingClientRect().toJSON())
+        );
+        assert(
+          a.bottom <= b.top + 1 || a.top >= b.bottom - 1 || a.right <= b.left + 1 || a.left >= b.right - 1,
+          'spider clear of the word'
+        );
+        assert.deepEqual(errors, []);
+        await context.close();
+      }
+      {
+        const { context, page, errors } = await finish('word-detective', '5-8');
+        // The picture shows Teddy with the thing, so the words say what he can do now.
+        assert.match(await page.locator('.say-text').innerText(), /^Now Teddy can /);
+        assert.deepEqual(errors, []);
+        await context.close();
+      }
     }
     {
       const { context, page, errors } = await open('#/try/garden-robot', { seed: state({ band: '8-12' }) });
@@ -4118,7 +4212,10 @@ function state(child = {}, goals = null) {
       await page.locator('[data-act="wdGive"]:not([data-arg="map"])').first().click();
       assert.match(await caption(page), /The note says “map”/);
       await dragTo(page, '[data-act="wdGive"][data-arg="map"]', '[data-drop="teddy"]');
-      assert.match(await page.locator('.say-text').innerText(), /Teddy reads the map and finds the way/);
+      assert.match(
+        await page.locator('.say-text').innerText(),
+        /Now Teddy can read the map and find the way!/
+      );
       // The next clue changes one sound: map → mat.
       await page.waitForSelector('.wd-build', { timeout: 12000 });
       assert.deepEqual(

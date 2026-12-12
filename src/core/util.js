@@ -1,6 +1,10 @@
 // Small helpers shared by the engine and the screens.
 export const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 export const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+/** A pause for a person to look (a finished scene, the "Next" card). Browser tests set
+ * `window.__pace` (between 0 and 1) to shorten these pauses; it can never make them longer. */
+export const pause = ms =>
+  sleep(ms * (typeof window !== 'undefined' && window.__pace > 0 && window.__pace < 1 ? window.__pace : 1));
 export const reducedMotion = () =>
   document.documentElement.dataset.motion === 'reduce' ||
   (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);

@@ -212,7 +212,7 @@ export default {
               : raw(tile(SPOKES[s].pic, 'sm'))}
           </button>`;
         })}
-        <span class="web-spider ${done ? 'home' : ''}" aria-hidden="true">🕷️</span>
+        <span class="web-spider ${done ? 'at-home' : ''}" aria-hidden="true">🕷️</span>
       </div>
       <div class="web-cards" role="group" aria-label="Cards">
         ${t.cards.map(

@@ -7,7 +7,7 @@ import { html, raw } from '../core/html.js';
 import { getState, getMedia, update } from '../core/store.js';
 import { say, stop as stopVoice, voiceKey } from '../core/voice.js';
 import { sound } from '../core/sound.js';
-import { sleep, reducedMotion } from '../core/util.js';
+import { sleep, pause, reducedMotion } from '../core/util.js';
 import { goalById, activityName } from '../data/goals.js';
 import { SOURCES } from '../data/sources.js';
 import { buildSession, trySession, courseSession } from '../engine/session.js';
@@ -235,16 +235,17 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       await say(st.doneSay);
       // A grown-up's own recording of "well done" follows, when there is one.
       if (getMedia()[voiceKey('well done')]) await speak('', 'well done');
-      // Give a reader time to see the message before the next round.
+      // Give a reader time to see the message and the finished scene before the next round.
       // With the voice off, a grown-up reads it aloud, so longer messages stay a little longer.
-      if (reducedMotion()) await sleep(600);
-      else if (!voiceOn()) await sleep(Math.max(1400, Math.min(3000, st.doneSay.length * 35)));
-      else if (!chatty()) await sleep(1400);
-      await sleep(reducedMotion() ? 300 : 700);
+      // Reduced motion removes movement, not looking time: the still result stays just as long.
+      if (!voiceOn()) await pause(Math.max(1400, Math.min(3000, st.doneSay.length * 35)));
+      else if (!chatty()) await pause(1400);
+      await pause(700);
       // Extra time (how the child answers): a longer look at what happened before the next turn.
-      if (getState().child.slow) await sleep(1500);
+      if (getState().child.slow) await pause(1500);
       // Some games finish with something to watch (Teddy eating what was counted): let it finish.
-      if (!reducedMotion() && t.linger) await sleep(t.linger(task));
+      // With reduced motion the same scene is shown at once as a still, and stays a moment longer.
+      if (t.linger) await (reducedMotion() ? pause(Math.min(1200, t.linger(task))) : sleep(t.linger(task)));
       if (!alive) return;
       next();
     }
@@ -264,9 +265,8 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       phase = 'between';
       render(true);
       say(`Next: ${activityName(goal(), getState().child)}.`);
-      setTimeout(
-        () => alive && phase === 'between' && !paused && startActivity(),
-        (reducedMotion() ? 1200 : 2200) + (getState().child.slow ? 2000 : 0)
+      pause(2200 + (getState().child.slow ? 2000 : 0)).then(
+        () => alive && phase === 'between' && !paused && startActivity()
       );
       return;
     }

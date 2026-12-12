@@ -218,6 +218,9 @@
   width: 44px;
   animation: drop-in 0.4s ease-out;
 }
+.in-home.new {
+  width: 76px;
+}
 
 /* ---- What comes next / Remember ---- */
 .seq {
@@ -476,7 +479,13 @@
   cursor: grab;
   touch-action: none;
 }
+/* The thing is in the basket now: an empty place is left on the shelf (one object, one place). */
 .thing.bought {
+  background: transparent;
+  border: 2px dashed rgba(35, 50, 58, 0.22);
+  box-shadow: none;
+}
+.thing.bought > * {
   visibility: hidden;
 }
 /* ---- Ask Teddy ---- */

@@ -55,6 +55,8 @@ export default {
       : st.level >= 3
         ? picture(t.target, { photo: t.photoTurn, cls: 'bubble-pic' })
         : '';
+    // Once the thing is in the basket it has left the shelf: its place stays, empty.
+    const bought = id => id === t.target && (t.phase !== 'find' || st.done);
     return html`<div class="shop">
       <div class="shop-shelf">
         ${raw(shopScene)}
@@ -64,9 +66,8 @@ export default {
               ${row.map(
                 id =>
                   html`<button
-                    class="thing ${st.wrongId === id ? 'nope' : ''} ${t.phase === 'pay' && id === t.target
-                      ? 'bought'
-                      : ''}"
+                    class="thing ${st.wrongId === id ? 'nope' : ''} ${bought(id) ? 'bought' : ''}"
+                    ${bought(id) ? 'disabled' : ''}
                     data-act="pick"
                     data-arg="${id}"
                     data-drag="${id}"

@@ -123,6 +123,14 @@ export const ITEMS = {
   frog: ['🐸', 'The pond is too wide to jump.', 'follows the frog across the stepping stones'],
   crab: ['🦀', 'The rope is tied in a tight knot.', 'asks the crab to snip the rope with its claw']
 };
+/** "goes to sleep in the bed" → "go to sleep in the bed". The finished picture shows Teddy with the
+ * thing (beside him or in his paw), not yet using it, so the words say what he can do now. */
+const canDo = s =>
+  s
+    .replace(/^(\w+)/, w =>
+      w === 'goes' ? 'go' : /(ch|sh)es$/.test(w) ? w.slice(0, -2) : w.replace(/s$/, '')
+    )
+    .replace(/ and (finds|keeps|reads) /, (m, v) => ` and ${v.slice(0, -1)} `);
 // Things too big to hold, or that walk: they stand on the ground beside Teddy. The rest are in his hand.
 const GROUND = [
   'mat',
@@ -246,7 +254,7 @@ export default {
         : 'Now slide along the arrow and say the word.';
     return `Teddy says: “${ITEMS[t.target][1]}” The note says what will help. Give it to Teddy.`;
   },
-  doneSay: t => `Teddy ${ITEMS[t.target][2]}!`,
+  doneSay: t => `Now Teddy can ${canDo(ITEMS[t.target][2])}!`,
   donePic: t => tile(ITEMS[t.target][0], 'lg'),
   // What the grown-up sees: built (no wrong letter) and meaning (first choice), kept apart.
   // Each counts only with no wrong try and no help in that part.
