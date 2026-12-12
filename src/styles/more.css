@@ -22,9 +22,8 @@
 .web-card.held,
 .lt-toy.held,
 .post-parcel.held {
-  border-color: var(--go);
-  box-shadow: 0 0 0 4px rgba(35, 119, 74, 0.25);
-  transform: translateY(-4px);
+  /* The ring and lift come from the shared "picked up" look at the end of this file. */
+  border-color: var(--ink);
 }
 :is(.chain-slot, .pup-slot, .brave-rung, .web-thread, .lt-spot, .tl-spot, .post-bag).ready {
   outline: 3px dashed rgba(35, 119, 74, 0.6);
@@ -1946,8 +1945,6 @@
 }
 .bb-piece.on {
   border-color: var(--ink);
-  background: #fff3c4;
-  box-shadow: 0 0 0 3px var(--sun);
 }
 .bb-table-row {
   display: flex;
@@ -2780,9 +2777,7 @@ button.ec-seat:focus-visible {
   background: #fbefee;
 }
 .cp-card.held {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 4px #bcd3ff;
-  transform: translateY(-2px);
+  border-color: var(--ink);
 }
 .cp-gap {
   border: 3px dashed #b9ab94;
@@ -3432,5 +3427,22 @@ span.wd-letter .wd-dot {
   }
   .bw-block-pic {
     width: 68px;
+  }
+}
+
+/* ---------- One look for "picked up", in every game ----------
+   Whatever a child has picked up (a card, a block, a tool, a word, a paint pot) shows it in the same
+   way: a dark ring with a warm yellow halo, lifted a little. The dark ring keeps 3:1 contrast on light
+   and dark backgrounds; focus keeps its own blue outline, so a picked-up thing that has focus shows
+   both. `translate` is used (not `transform`) so tilted or animated things keep their own transform. */
+.stage button[aria-pressed='true']:not(.soft-btn) {
+  box-shadow:
+    0 0 0 3px var(--ink),
+    0 0 0 8px var(--sun);
+  translate: 0 -4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage button[aria-pressed='true']:not(.soft-btn) {
+    translate: none;
   }
 }

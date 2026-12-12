@@ -380,6 +380,7 @@ function boardFor(t, st) {
               class="hand-toy ${t.held ? 'held' : ''}"
               data-act="pickToy"
               data-drag="${t.target}"
+              aria-pressed="${t.held ? 'true' : 'false'}"
               aria-label="${label(t.target)}: pick it up, then tap the ${SPOT_NAME[p.spot]}"
             >
               ${picture(t.target)}

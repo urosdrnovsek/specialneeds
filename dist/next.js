@@ -205,6 +205,7 @@
               class="hand-toy ${e.held?"held":""}"
               data-act="pickToy"
               data-drag="${e.target}"
+              aria-pressed="${e.held?"true":"false"}"
               aria-label="${x(e.target)}: pick it up, then tap the ${Fa[a.spot]}"
             >
               ${$(e.target)}

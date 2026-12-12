@@ -489,7 +489,7 @@ function state(child = {}, goals = null) {
       assert.deepEqual(await names(), [
         'Group chat',
         'The Kindness Café',
-        'Where will Teddy look?',
+        'Where will they look?',
         'Lost property desk',
         'Thought detective',
         'Body clues'
@@ -3519,6 +3519,13 @@ function state(child = {}, goals = null) {
     assert.equal(await page.locator('.bb-col .bb-block').count(), 0, 'dragged back');
     await page.click('.bb-piece >> nth=0');
     assert.equal(await page.locator('.bb-piece[aria-pressed="true"]').count(), 1);
+    // The shared "picked up" look: a dark ring with a yellow halo, lifted a little (every game).
+    const held = await page
+      .locator('.bb-piece[aria-pressed="true"]')
+      .evaluate(b => [getComputedStyle(b).boxShadow, getComputedStyle(b).translate]);
+    assert.match(held[0], /rgb\(35, 50, 58\) 0px 0px 0px 3px, rgb\(255, 201, 60\) 0px 0px 0px 8px/);
+    // The suite runs with reduced motion: the halo stays, the lift is dropped.
+    assert.equal(held[1], 'none');
     assert.match(
       await page.locator('.bb-col[data-arg="0"]').getAttribute('aria-label'),
       /Put the \w+ block here/

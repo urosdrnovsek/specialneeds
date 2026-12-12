@@ -53,11 +53,16 @@
   background: var(--ex-ink);
   border: 3px solid var(--ex-sun);
 }
-/* Shared explorer pieces: chunky cards with an outline and a hard shadow. */
-.look-explorer
-  :is(.worry-card, .worry-plan, .comic-option, .bridge-stone, .raft-plan li, .coins-tray, .map-clue) {
+/* Shared explorer pieces. Things to pick or move are chunky cards with an outline and a hard shadow;
+   places and information (the coin tray, a clue, the steps of a plan) stay soft, with a thin line and
+   no shadow, so they never look like something to press. */
+.look-explorer :is(.worry-card, .worry-plan, .comic-option, .bridge-stone) {
   border: 3px solid var(--ex-ink);
   box-shadow: 3px 3px 0 var(--ex-ink);
+}
+.look-explorer :is(.raft-plan li, .coins-tray, .map-clue) {
+  border: 2px solid rgba(43, 33, 24, 0.25);
+  box-shadow: none;
 }
 
 /* ================= Mission lab look (8–12) ================= */
@@ -1078,7 +1083,7 @@
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 4px;
   padding: 10px;
-  border: 4px solid var(--ex-ink, #2b2118);
+  border: 2px solid rgba(43, 33, 24, 0.3);
   border-radius: 30px;
   background: #5aa9d6;
   box-shadow: inset 0 0 0 10px #8fcbe9;
