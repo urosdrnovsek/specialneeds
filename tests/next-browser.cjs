@@ -3514,6 +3514,7 @@ function state(child = {}, goals = null) {
           .waitForFunction(k => document.querySelectorAll('.brk-breaths i.on').length === k, n)
           .catch(async e => {
             const why = await page.evaluate(() => [
+              window.__brkEvents,
               document.activeElement?.outerHTML.slice(0, 120),
               document.querySelector('.brk')?.className,
               document.querySelectorAll('.brk-breaths i.on').length,
@@ -3521,6 +3522,19 @@ function state(child = {}, goals = null) {
             ]);
             throw new Error(`breath ${n} did not register: ${JSON.stringify(why)} (${e.message})`);
           });
+      // (Kept for the failure message: which key and click events reached the page.)
+      await page.evaluate(() => {
+        window.__brkEvents = [];
+        for (const type of ['keydown', 'click'])
+          document.addEventListener(
+            type,
+            e =>
+              window.__brkEvents.push(
+                `${type}:${e.key || ''}:${e.target?.className?.baseVal ?? e.target?.className}:${e.defaultPrevented}`
+              ),
+            true
+          );
+      });
       await teddy.press('Enter');
       await breaths(1);
       assert.equal(await page.locator('.brk-lines path').count(), 2);
