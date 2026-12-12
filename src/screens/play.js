@@ -8,7 +8,7 @@ import { getState, getMedia, update } from '../core/store.js';
 import { say, stop as stopVoice, voiceKey } from '../core/voice.js';
 import { sound } from '../core/sound.js';
 import { sleep, reducedMotion } from '../core/util.js';
-import { goalById } from '../data/goals.js';
+import { goalById, activityName } from '../data/goals.js';
 import { SOURCES } from '../data/sources.js';
 import { buildSession, trySession, courseSession } from '../engine/session.js';
 import { startingLevel, showHelp, HELP_STEPS } from '../engine/help.js';
@@ -263,7 +263,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
     if (session.index < session.activities.length) {
       phase = 'between';
       render(true);
-      say(`Next: ${goal().activity}.`);
+      say(`Next: ${activityName(goal(), getState().child)}.`);
       setTimeout(
         () => alive && phase === 'between' && !paused && startActivity(),
         (reducedMotion() ? 1200 : 2200) + (getState().child.slow ? 2000 : 0)
@@ -360,10 +360,14 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
               : 'later';
       return html`<li
         class="sched ${state}"
-        aria-label="${g.activity}${state === 'done' ? ', done' : state === 'now' ? ', now' : ''}"
+        aria-label="${activityName(g, getState().child)}${state === 'done'
+          ? ', done'
+          : state === 'now'
+            ? ', now'
+            : ''}"
       >
         <span class="sched-icon">${raw(state === 'done' ? ICONS.done : TEMPLATES[g.template].icon)}</span
-        ><span class="sched-name">${g.activity}</span>
+        ><span class="sched-name">${activityName(g, getState().child)}</span>
       </li>`;
     });
     if (session.reward)
@@ -403,7 +407,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
           const g = goalById(a.goalId);
           return html`<li>
             <span class="choose-game-icon" aria-hidden="true">${raw(TEMPLATES[g.template].icon)}</span
-            >${g.activity}
+            >${activityName(g, getState().child)}
           </li>`;
         })}
       </ol>
@@ -427,7 +431,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       <div class="between-card">
         <p>Next</p>
         <span class="between-icon">${raw(TEMPLATES[g.template].icon)}</span>
-        <h1 tabindex="-1">${g.activity}</h1>
+        <h1 tabindex="-1">${activityName(g, getState().child)}</h1>
         <button class="big-btn go" data-act="startNext">Let’s go</button>
       </div>
     </section>`;
@@ -445,7 +449,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
           : ''}
         ${tryGoal
           ? html`<p class="trying">
-              <span class="wide-only">Trying: </span><b>${g.activity}</b
+              <span class="wide-only">Trying: </span><b>${activityName(g, getState().child)}</b
               ><span class="wide-only"> (not saved to progress)</span>
             </p>`
           : schedule()}
@@ -468,7 +472,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
         </span>
         ${tokens()}
       </header>
-      <h1 class="visually-hidden" tabindex="-1">${g.activity}</h1>
+      <h1 class="visually-hidden" tabindex="-1">${activityName(g, getState().child)}</h1>
       <p class="say-line" ${voiceOn() ? '' : html`aria-live="polite"`}>
         <span class="say-tag" aria-hidden="true"
           >${st.done && st.doneSay
@@ -532,7 +536,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
     return html`<div class="break why" role="dialog" aria-modal="true" aria-labelledby="why-title">
       <div class="break-card why-card">
         <p class="why-for">For grown-ups</p>
-        <h2 id="why-title">Why “${g.activity}”?</h2>
+        <h2 id="why-title">Why “${activityName(g, getState().child)}”?</h2>
         <section>
           <h3>How to help</h3>
           <p>${g.how}</p>
@@ -690,7 +694,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
 
   return {
     get title() {
-      return phase === 'task' ? goal().activity : 'Play';
+      return phase === 'task' ? activityName(goal(), getState().child) : 'Play';
     },
     render() {
       if (phase === 'choose') return chooseScreen();

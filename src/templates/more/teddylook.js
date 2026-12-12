@@ -6,12 +6,14 @@
 // window, and then he knows. Thought bubbles as a picture of what someone thinks helped autistic
 // children pass false-belief tasks (Wellman et al., 2002); teaching that seeing leads to knowing comes
 // first (Hadwin et al., 1996). Ages 3–5 use two places, 5–8 three; at 8–12 the toy moves twice, and
-// Teddy watches only the first move.
+// Teddy watches only the first move. Ages 8–12 play it in a club room instead of a playroom: a friend
+// (the one whose course it is, or Leo) leaves their headphones, water bottle or sketchbook in a crate.
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
 import { bandStep } from '../../core/age.js';
 import { tile } from '../../art/tokens.js';
+import { KIDS, kidSvg, kidHead } from '../../art/children.js';
 
 const O = '#2e3a3f';
 export const PLACES = [
@@ -24,6 +26,15 @@ const TOYS = [
   ['toy-car', 'car'],
   ['cookie', 'cookie']
 ];
+// Ages 8–12 play in a club room: a friend leaves something of theirs in a crate and goes to lunch.
+const CLUB = {
+  places: { red: 'red crate', blue: 'blue crate', basket: 'basket' },
+  things: [
+    ['headphones', 'headphones'],
+    ['water-bottle', 'water bottle'],
+    ['sketchbook', 'sketchbook']
+  ]
+};
 const MARK = {
   circle: '<circle cx="40" cy="58" r="7" fill="#fff" opacity=".9"/>',
   triangle: '<path d="M40 50L48 64H32Z" fill="#fff" opacity=".9"/>',
@@ -51,7 +62,7 @@ const shade = c => (c === '#e2675b' ? '#b94d43' : c === '#5b8fd9' ? '#3f6fb6' : 
 export default {
   id: 'teddylook',
   icon,
-  make({ goal, state, entry, round, seed, activity }) {
+  make({ goal, state, entry, round, seed, activity, friend }) {
     const target = pickTarget(state, entry, goal, round, seed, activity.bag);
     activity.bag.push(target);
     const r = rng(seed + round * 31);
@@ -59,12 +70,16 @@ export default {
     const n = step === 0 || state.child.calm ? 2 : 3;
     const places = PLACES.slice(0, n).map(p => p.id);
     const start = r.pick(places);
-    const toy = TOYS[(round + seed) % TOYS.length];
+    const club = step === 2;
+    const toy = (club ? CLUB.things : TOYS)[(round + seed) % TOYS.length];
+    const kid = KIDS.find(k => k.name === friend) || KIDS.find(k => k.id === 'leo');
     // away: Teddy sees nothing; peek: Teddy watches through the window; twice: he sees the first move only.
     const kind = ['away', 'peek', 'twice'].includes(target) ? target : 'away';
     return {
       target,
       step,
+      room: club ? 'club' : 'playroom',
+      kid: club ? kid.id : '',
       kind: kind === 'twice' && n < 3 ? 'away' : kind,
       places,
       toy,
@@ -79,30 +94,34 @@ export default {
   },
   say(t) {
     const toy = t.toy[1];
-    const where = name(t.at);
+    const where = name(t, t.at);
+    const w = who(t);
     if (t.phase === 'move') {
       const watch = t.teddy === 'window';
       const first = !t.moves.length;
-      if (t.held) return `Where will you put Teddy’s ${toy}?`;
-      return `${first ? `Teddy put his ${toy} in the ${where} and went out to play. ` : ''}${
-        watch ? 'Teddy is watching through the window! ' : 'Teddy cannot see. '
-      }Move the ${toy} to another place.`;
+      if (t.held) return `Where will you put ${own(t)} ${toy}?`;
+      const story = club(t)
+        ? `${w} put the ${toy} in the ${where} and went to lunch. `
+        : `Teddy put his ${toy} in the ${where} and went out to play. `;
+      return `${first ? story : ''}${watch ? `${w} is watching through the window! ` : `${w} cannot see. `}Move the ${toy} to another place.`;
     }
     if (t.phase === 'think')
-      return `Teddy is back. Where will Teddy look for his ${toy} first? Put his thought bubble on a place.`;
-    if (t.phase === 'help') return `Teddy cannot find his ${toy}. Show Teddy where it is.`;
+      return `${w} is back. Where will ${w} look for ${club(t) ? 'the' : 'his'} ${toy} first? Put the thought bubble on a place.`;
+    if (t.phase === 'help')
+      return `${w} cannot find ${club(t) ? 'the' : 'his'} ${toy}. Show ${w} where it is.`;
     return '';
   },
   model(t) {
     const b = belief(t.moves);
+    const w = who(t);
     if (t.phase === 'move')
-      return `Tap the ${name(t.at)} to pick up the ${t.toy[1]}, then tap another place.`;
+      return `Tap the ${name(t, t.at)} to pick up the ${t.toy[1]}, then tap another place.`;
     const saw = t.moves.some(m => m.seen);
     if (t.phase === 'think')
       return b === t.at
-        ? `Teddy saw you put it in the ${name(b)}. He knows it is there.`
-        : `Teddy last saw his ${t.toy[1]} in the ${name(b)}${saw ? '' : ': he did not see you move it'}. He thinks it is still there.`;
-    return `The ${t.toy[1]} is in the ${name(t.at)}.`;
+        ? `${w} saw you put it in the ${name(t, b)}. ${w} knows it is there.`
+        : `${w} last saw the ${t.toy[1]} in the ${name(t, b)}${saw ? '' : `: ${w} did not see you move it`}. ${w} thinks it is still there.`;
+    return `The ${t.toy[1]} is in the ${name(t, t.at)}.`;
   },
   cue(t) {
     if (t.phase === 'move') {
@@ -126,11 +145,16 @@ export default {
             ? 'at-' + t.at
             : t.teddy;
     const bubble = t.looked ? b : t.guess;
-    return html`<div class="tl">
+    const kid = club(t) && KIDS.find(k => k.id === t.kid);
+    const figure = kid
+      ? kidSvg(kid, 'happy', '', '8-12').replace('class="kid-art', 'class="tl-kid kid-art')
+      : tile('teddy-bear', 'tl-bear');
+    const peek = kid ? kidHead(kid, '8-12', 'tl-peek-kid') : tile('teddy-bear', 'tl-peek');
+    return html`<div class="tl ${kid ? 'tl-club' : ''}">
       <div class="tl-room" style="--n:${t.places.length}">
         <div class="tl-wall" aria-hidden="true">
           <span class="tl-window ${t.teddy === 'window' && t.phase === 'move' ? 'watching' : ''}">
-            ${t.teddy === 'window' && t.phase === 'move' ? raw(tile('teddy-bear', 'tl-peek')) : ''}
+            ${t.teddy === 'window' && t.phase === 'move' ? raw(peek) : ''}
           </span>
           <span class="tl-door ${t.teddy === 'out' && t.phase === 'move' ? 'shut' : ''}"></span>
         </div>
@@ -150,17 +174,17 @@ export default {
               data-drop="p-${id}"
               ${grab ? raw('data-drag="toy"') : ''}
               style="--i:${i}"
-              aria-label="${p.name}${grab ? `: Teddy’s ${t.toy[1]} is in it. Tap to pick it up.` : ''}"
+              aria-label="${name(t, id)}${grab ? `: ${own(t)} ${t.toy[1]} is in it. Tap to pick it up.` : ''}"
             >
               ${raw(
                 boxSvg(p, here && (open || t.phase === 'move') ? toyUrl : '', open || t.phase === 'move')
               )}
-              <span>${p.name}</span>
+              <span>${name(t, id)}</span>
             </button>`;
           })}
         </div>
         <span class="tl-teddy ${teddyAt}" style="--n:${t.places.length}" aria-hidden="true">
-          ${raw(tile('teddy-bear', 'tl-bear'))}
+          ${raw(figure)}
           ${bubble
             ? raw(
                 `<span class="tl-bubble ${t.looked ? 'his' : ''}"><i></i>${boxSvg(
@@ -189,7 +213,7 @@ export default {
           return 'say';
         }
         if (!t.held) {
-          st.sayNow = `First pick up the ${t.toy[1]}: tap the ${name(t.at)}.`;
+          st.sayNow = `First pick up the ${t.toy[1]}: tap the ${name(t, t.at)}.`;
           return 'step';
         }
         const seen = t.teddy === 'window';
@@ -198,11 +222,19 @@ export default {
         t.held = false;
         if (t.kind === 'twice' && t.moves.length === 1) {
           t.teddy = 'out';
-          st.sayNow = `Teddy saw that. Now Teddy goes to the swings: he cannot see any more. Move the ${t.toy[1]} again.`;
+          st.sayNow = club(t)
+            ? `${who(t)} saw that. Now ${who(t)} goes to the lunch hall and cannot see any more. Move the ${t.toy[1]} again.`
+            : `Teddy saw that. Now Teddy goes to the swings: he cannot see any more. Move the ${t.toy[1]} again.`;
           return 'step';
         }
         t.phase = 'think';
-        st.sayNow = seen ? 'Teddy saw where you put it. Here he comes!' : 'Shh! Here comes Teddy.';
+        st.sayNow = club(t)
+          ? seen
+            ? `${who(t)} saw where you put it. Here comes ${who(t)}!`
+            : `Shh! Here comes ${who(t)}.`
+          : seen
+            ? 'Teddy saw where you put it. Here he comes!'
+            : 'Shh! Here comes Teddy.';
         return 'step';
       }
       if (t.phase === 'think') {
@@ -213,32 +245,40 @@ export default {
           // Teddy saw: he goes straight to the toy.
           if (id === b) {
             t.phase = 'found';
-            st.sayNow = `Yes! Teddy saw you move it, so he knows where it is.`;
+            st.sayNow = club(t)
+              ? `Yes! ${who(t)} saw you move it, so ${who(t)} knows where it is.`
+              : `Yes! Teddy saw you move it, so he knows where it is.`;
             return 'right';
           }
           t.guess = null;
           t.looked = null;
           st.wrongId = id;
-          st.wrongSay = `Teddy was watching through the window: he saw you put it in the ${name(b)}. Seeing means knowing.`;
+          st.wrongSay = club(t)
+            ? `${who(t)} was watching through the window and saw you put it in the ${name(t, b)}. Seeing means knowing.`
+            : `Teddy was watching through the window: he saw you put it in the ${name(t, b)}. Seeing means knowing.`;
           return 'wrong';
         }
         t.phase = 'help';
         if (id === b) {
-          st.sayNow = `Yes! Teddy thinks it is still in the ${name(b)}: he did not see you move it. Now show him where it is.`;
+          st.sayNow = club(t)
+            ? `Yes! ${who(t)} thinks it is still in the ${name(t, b)}: ${who(t)} did not see you move it. Now show ${who(t)} where it is.`
+            : `Yes! Teddy thinks it is still in the ${name(t, b)}: he did not see you move it. Now show him where it is.`;
           return 'step';
         }
         st.wrongId = id;
-        st.wrongSay = `Teddy looked in the ${name(b)}, where he last saw it. He did not see you move it.`;
+        st.wrongSay = club(t)
+          ? `${who(t)} looked in the ${name(t, b)}, the last place ${who(t)} saw it. ${who(t)} did not see you move it.`
+          : `Teddy looked in the ${name(t, b)}, where he last saw it. He did not see you move it.`;
         return 'wrong';
       }
       if (t.phase === 'help') {
         if (id !== t.at) {
           st.wrongId = id;
-          st.wrongSay = `Not there: you put it in the ${name(t.at)}.`;
+          st.wrongSay = `Not there: you put it in the ${name(t, t.at)}.`;
           return 'wrong';
         }
         t.phase = 'found';
-        st.sayNow = `There it is! Thank you for showing Teddy.`;
+        st.sayNow = `There it is! Thank you for showing ${who(t)}.`;
         return 'right';
       }
     }
@@ -251,10 +291,15 @@ export default {
   linger: () => 900,
   praise: t =>
     t.moves.some(m => !m.seen)
-      ? 'Teddy did not see the toy move, so he thought it was still in the old place. You worked out what Teddy thought!'
-      : 'Teddy saw where it went, so he knew. Seeing means knowing!'
+      ? `${who(t)} did not see it move, so ${who(t)} thought it was still in the old place. You worked out what ${who(t)} thought!`
+      : `${who(t)} saw where it went, so ${who(t)} knew. Seeing means knowing!`
 };
 
-function name(id) {
+const club = t => t.room === 'club';
+/** Who is looking: Teddy, or (ages 8–12) the friend in the club room. */
+const who = t => (club(t) ? KIDS.find(k => k.id === t.kid)?.name || 'Leo' : 'Teddy');
+const own = t => `${who(t)}’s`;
+function name(t, id) {
+  if (club(t)) return CLUB.places[id] || id;
   return PLACES.find(p => p.id === id)?.name || id;
 }

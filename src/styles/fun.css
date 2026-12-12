@@ -442,6 +442,20 @@
   background: repeating-conic-gradient(#f39a8e 0 25%, #fff3ec 0 50%) 0 0 / 44px 44px;
   border: 4px solid #d9765b;
 }
+/* Ages 8–12: a table in the school café. A wooden table top instead of a picnic blanket, a tray of
+   snacks and a save-for-later box instead of a basket and the birds. */
+.share-cafe .share-blanket {
+  background: linear-gradient(#d9a86c, #c8935a);
+  border-color: #a8743f;
+}
+.share-cafe .share-basket {
+  background: #e6ebee;
+  border-color: #9aa8b0;
+}
+.share-cafe .share-birds {
+  background: #f4efe4;
+  border-color: #c9b48a;
+}
 .share-seat {
   display: flex;
   flex-direction: column;

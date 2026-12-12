@@ -773,6 +773,28 @@
   right: -8px;
   font-size: 1.6rem;
 }
+/* Ages 8–12: the friend stands where Teddy stands, feet at the same place on the floor; taller than
+   Teddy, so the figure starts higher. Their head shows in the window when they watch. */
+.tl-kid {
+  display: block;
+  width: 72px;
+  height: auto;
+  margin-top: -27px;
+}
+.tl-peek-kid {
+  width: 64px;
+  height: 64px;
+  margin-bottom: -10px;
+}
+/* The friend's head is higher than Teddy's: the face that shows their surprise sits beside it. */
+.tl-club .tl-yay {
+  top: -30px;
+  right: -16px;
+}
+.tl-club .tl-room {
+  background: linear-gradient(#eef1f4 0 var(--wall), #d8c7ae var(--wall));
+  border-color: #cfd6da;
+}
 /* Teddy's toy sits in the box it is in: tap the box (or drag it) to pick the toy up; it lifts out. */
 .tl-in {
   transition: transform 0.25s;
@@ -1266,10 +1288,14 @@
   gap: 6px;
   min-height: 70px;
 }
-/* Shelves: the toys stand on the plank. */
+/* Shelves: the toys stand on the plank (no gap under them). */
 .lt-top,
 .lt-bottom {
   border-bottom: 10px solid #8a5d3b;
+  padding-bottom: 0;
+}
+.lt-mat {
+  padding-bottom: 0;
 }
 .lt-floor {
   display: flex;
@@ -1319,6 +1345,41 @@
   width: 46px;
   height: 46px;
   margin: 0;
+}
+/* Ages 8–12: the club workshop. A pegboard wall behind the shelves, a red metal toolbox and a wooden
+   workbench; the shapes stay the same as the playroom so the places are found in the same way. */
+.lt-in-workshop .lt-shelves {
+  border-color: #6f7d84;
+  background:
+    radial-gradient(circle, rgba(46, 58, 63, 0.16) 1.6px, transparent 2px) 0 0 / 18px 18px,
+    #e9e2d3;
+}
+.lt-in-workshop .lt-top,
+.lt-in-workshop .lt-bottom {
+  border-bottom-color: #6f7d84;
+}
+.lt-in-workshop .lt-box {
+  background: #d8574b;
+  border-color: #8e2f28;
+}
+.lt-in-workshop .lt-box-front {
+  background: #c2463b;
+  border-top-color: #8e2f28;
+}
+/* The workbench top: tools stand on the wood, as toys stand on a shelf. */
+.lt-in-workshop .lt-mat {
+  background: none;
+  border-radius: 0;
+  border-bottom: 12px solid #c8935a;
+  box-shadow: 0 3px 0 #a8743f;
+}
+.lt-face {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #f4efe4;
 }
 .lt-count {
   width: 100%;
@@ -1512,6 +1573,14 @@
   .tok.tl-bear {
     width: 58px;
     height: 58px;
+  }
+  .tl-kid {
+    width: 56px;
+    margin-top: -22px;
+  }
+  .tl-peek-kid {
+    width: 50px;
+    height: 50px;
   }
   .tl-teddy:is(.at-red, .at-blue, .at-basket) {
     top: 80px;

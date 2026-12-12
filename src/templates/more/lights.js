@@ -5,11 +5,14 @@
 // skill is to stop and check the light before acting. Games like Red Light, Purple Light, played with
 // rules that change and get harder, improved young children's self-regulation (Tominey & McClelland,
 // 2011; Schmitt et al., 2015). Ages 3–5 use green and red; 5–8 get more turns; 8–12 add purple.
+// Ages 8–12 play in a club workshop instead of a playroom: a friend asks for the club's tools (hammer,
+// tape, paintbrush, screwdriver) to go on the shelves, in the toolbox or on the workbench.
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
 import { bandStep } from '../../core/age.js';
 import { tile } from '../../art/tokens.js';
+import { KIDS, kidHead } from '../../art/children.js';
 
 const O = '#2e3a3f';
 export const SPOTS = {
@@ -29,6 +32,26 @@ const LIGHT = {
   red: { say: 'Red: stop! Keep still.', fill: '#d94b4b', ink: '#a8262a' },
   purple: { say: 'Purple: do the opposite!', fill: '#8e5bd1', ink: '#6a35b0' }
 };
+// Ages 8–12 play the same game in a club workshop: a friend asks for the club's tools to be put away.
+// The places keep their ids (top, bottom, box, mat), so the rules and opposites are the same.
+const WORKSHOP = {
+  spots: {
+    top: { name: 'top shelf', say: 'on the top shelf' },
+    bottom: { name: 'bottom shelf', say: 'on the bottom shelf' },
+    box: { name: 'toolbox', say: 'in the toolbox' },
+    mat: { name: 'workbench', say: 'on the workbench' }
+  },
+  toys: {
+    ball: { pic: 'hammer', name: 'hammer' },
+    car: { pic: 'tape', name: 'tape' },
+    teddy: { pic: 'paintbrush', name: 'paintbrush' },
+    duck: { pic: 'screwdriver', name: 'screwdriver' }
+  }
+};
+/** The words and pictures for a turn's setting: the playroom, or the club workshop for ages 8–12. */
+const spotOf = (t, s) => (t.room === 'workshop' ? WORKSHOP.spots[s] : SPOTS[s]);
+const toyOf = (t, k) => (t.room === 'workshop' ? WORKSHOP.toys[k] : TOYS[k]);
+const asker = t => (t.room === 'workshop' ? t.friend : 'Teddy');
 /** The place a toy should go to under a light (null on red: nothing moves). */
 export const goalSpot = (ask, light) =>
   light === 'red' ? null : light === 'purple' ? SPOTS[ask.spot].opp : ask.spot;
@@ -61,19 +84,22 @@ export const icon = `<svg viewBox="0 0 64 64" aria-hidden="true" class="act-icon
 export default {
   id: 'lights',
   icon,
-  make({ goal, state, entry, round, seed, activity }) {
+  make({ goal, state, entry, round, seed, activity, friend }) {
     const target = pickTarget(state, entry, goal, round, seed, activity.bag);
     activity.bag.push(target);
     const r = rng(seed + round * 83 + String(target).length);
     const step = bandStep(state.child);
     const p = plan(step, r, state.child.calm);
-    return { target, step, asks: p.asks, at: p.at, now: 0, held: null };
+    // Ages 8–12: the club workshop, where the friend whose course this is asks (Lily if none).
+    const room = step === 2 ? 'workshop' : 'playroom';
+    const kid = KIDS.find(k => k.name === friend) || KIDS.find(k => k.id === 'lily');
+    return { target, step, room, friend: kid.name, kid: kid.id, asks: p.asks, at: p.at, now: 0, held: null };
   },
   say(t) {
     const a = t.asks[t.now];
     if (!a) return '';
-    if (t.held) return `Where does the ${TOYS[t.held].name} go?`;
-    return `Teddy says: “Put the ${TOYS[a.toy].name} ${SPOTS[a.spot].say}.” Look at the light!`;
+    if (t.held) return `Where does the ${toyOf(t, t.held).name} go?`;
+    return `${asker(t)} says: “Put the ${toyOf(t, a.toy).name} ${spotOf(t, a.spot).say}.” Look at the light!`;
   },
   model(t) {
     const a = t.asks[t.now];
@@ -81,8 +107,8 @@ export default {
     const to = goalSpot(a, a.light);
     if (!to) return 'The light is red: tap “Stay still” and move nothing.';
     return a.light === 'purple'
-      ? `Purple means the opposite: not ${SPOTS[a.spot].say} but ${SPOTS[to].say}.`
-      : `Green means do it: put the ${TOYS[a.toy].name} ${SPOTS[to].say}.`;
+      ? `Purple means the opposite: not ${spotOf(t, a.spot).say} but ${spotOf(t, to).say}.`
+      : `Green means do it: put the ${toyOf(t, a.toy).name} ${spotOf(t, to).say}.`;
   },
   cue(t) {
     const a = t.asks[t.now];
@@ -102,10 +128,10 @@ export default {
         data-arg="${k}"
         data-drag="${k}"
         aria-pressed="${t.held === k ? 'true' : 'false'}"
-        aria-label="${TOYS[k].name}, ${SPOTS[t.at[k]].say}"
+        aria-label="${toyOf(t, k).name}, ${spotOf(t, t.at[k]).say}"
         ${done ? 'disabled' : ''}
       >
-        ${raw(tile(TOYS[k].pic, 'lt-pic'))}<span>${TOYS[k].name}</span>
+        ${raw(tile(toyOf(t, k).pic, 'lt-pic'))}<span>${toyOf(t, k).name}</span>
       </button>`;
     const spot = (s, extra = '') =>
       html`<div
@@ -116,14 +142,16 @@ export default {
           class="lt-target"
           data-act="spot"
           data-arg="${s}"
-          aria-label="${SPOTS[s].name}"
+          aria-label="${spotOf(t, s).name}"
           ${done ? 'disabled' : ''}
         ></button>
         <span class="lt-toys">${toysAt(s).map(toyBtn)}</span>
         ${raw(extra)}
-        <small aria-hidden="true">${SPOTS[s].name}</small>
+        <small aria-hidden="true">${spotOf(t, s).name}</small>
       </div>`;
-    return html`<div class="lt ${done ? 'done' : ''}">
+    const kid = KIDS.find(k => k.id === t.kid);
+    const face = t.room === 'workshop' && kid ? kidHead(kid, '8-12', 'lt-face') : tile('teddy-bear', 'sm');
+    return html`<div class="lt lt-in-${t.room || 'playroom'} ${done ? 'done' : ''}">
       <div class="lt-ask">
         <div
           class="lt-light ${a.light} ${st.wrongId === 'still' ? 'nope' : ''}"
@@ -135,8 +163,9 @@ export default {
             .map(c => raw(`<i class="${c} ${a.light === c && !done ? 'on' : ''}"></i>`))}
         </div>
         <p class="lt-says">
-          ${raw(tile('teddy-bear', 'sm'))}<span
-            >“Put the ${TOYS[a.toy].name} ${SPOTS[a.spot].say}.”<br /><b style="color:${LIGHT[a.light].ink}"
+          ${raw(face)}<span
+            >“Put the ${toyOf(t, a.toy).name} ${spotOf(t, a.spot).say}.”<br /><b
+              style="color:${LIGHT[a.light].ink}"
               >${LIGHT[a.light].say}</b
             ></span
           >
@@ -169,7 +198,7 @@ export default {
       const a = t.asks[t.now];
       if (!a || !SPOTS[s]) return;
       if (!t.held) {
-        st.sayNow = 'First pick a toy.';
+        st.sayNow = t.room === 'workshop' ? 'First pick a tool.' : 'First pick a toy.';
         return 'step';
       }
       const k = t.held;
@@ -177,20 +206,20 @@ export default {
       const to = goalSpot(a, a.light);
       if (!to) {
         st.wrongId = 'still';
-        st.wrongSay = 'Stop! The light is red: red means keep still. The toy stays where it was.';
+        st.wrongSay = `Stop! The light is red: red means keep still. The ${toyOf(t, k).name} stays where it was.`;
         return 'wrong';
       }
       if (k !== a.toy) {
         st.wrongId = s;
-        st.wrongSay = `Teddy asked for the ${TOYS[a.toy].name}, not the ${TOYS[k].name}.`;
+        st.wrongSay = `${asker(t)} asked for the ${toyOf(t, a.toy).name}, not the ${toyOf(t, k).name}.`;
         return 'wrong';
       }
       if (s !== to) {
         st.wrongId = s;
         st.wrongSay =
           a.light === 'purple'
-            ? `The light is purple: do the opposite. Not ${SPOTS[a.spot].say}, but ${SPOTS[to].say}.`
-            : `Teddy said ${SPOTS[a.spot].say}.`;
+            ? `The light is purple: do the opposite. Not ${spotOf(t, a.spot).say}, but ${spotOf(t, to).say}.`
+            : `${asker(t)} said ${spotOf(t, a.spot).say}.`;
         return 'wrong';
       }
       t.at[k] = s;
@@ -204,8 +233,8 @@ export default {
         st.wrongId = 'still';
         st.wrongSay =
           a.light === 'green'
-            ? 'The light is green: green means go. Move the toy.'
-            : 'Purple means do the opposite: move the toy.';
+            ? `The light is green: green means go. Move the ${t.room === 'workshop' ? 'tool' : 'toy'}.`
+            : `Purple means do the opposite: move the ${t.room === 'workshop' ? 'tool' : 'toy'}.`;
         return 'wrong';
       }
       return advance(t, st, 'You stopped. Red means stop!');
@@ -218,7 +247,10 @@ export default {
   },
   linger: () => 600,
   // One short finished message (the last move's own feedback is not repeated in front of it).
-  doneSay: () => 'All tidy! You checked the light before every move.',
+  doneSay: t =>
+    t.room === 'workshop'
+      ? 'The workshop is tidy! You checked the light before every move.'
+      : 'All tidy! You checked the light before every move.',
   praise: () => 'You checked the light every time before you moved.'
 };
 

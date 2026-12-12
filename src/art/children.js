@@ -531,3 +531,16 @@ export function kidOnSwing(k, mood = 'happy') {
   const frame = `<path d="M-6 204L10 -8H130L146 204" fill="none" stroke="#6f7f86" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`;
   return `<svg viewBox="-12 -14 164 222" aria-hidden="true" class="kid-art kid-on-swing mood-${mood}">${frame}<g class="kid-swing">${ropes}${torso(k)}${seat}${shins}<rect x="62" y="84" width="16" height="12" fill="${k.skin}"/>${face(k, mood)}${hands}</g></svg>`;
 }
+
+/**
+ * A friend's head and shoulders, cut from their full drawing (at an age, the head sits higher and is a
+ * little smaller, so the crop follows it). Used where a friend speaks next to a game, at any size.
+ */
+export function kidHead(k, age = '', cls = 'kid-head-pic', mood = 'happy') {
+  const look = AGE_LOOK[age] || { lift: 0, size: 1 };
+  const headY = 190 - (190 - (58 - look.lift)) * look.size;
+  return kidSvg(k, mood, '', age).replace(
+    /<svg viewBox="0 0 140 200" aria-hidden="true" class="/,
+    `<svg viewBox="28 ${(headY - 38).toFixed(1)} 84 84" aria-hidden="true" class="${cls} `
+  );
+}

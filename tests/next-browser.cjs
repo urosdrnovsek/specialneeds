@@ -1796,6 +1796,63 @@ function state(child = {}, goals = null) {
       await context.close();
     }
     {
+      // Ages 8–12 play shared games in older settings, with a friend instead of Teddy: a club workshop,
+      // a club room, the school café and the art club. The rules and actions are the same.
+      const older = async (id, check) => {
+        const { context, page, errors } = await game(id, '8-12');
+        await check(page);
+        const text =
+          (await page.locator('.say-text').innerText()) + (await page.locator('.stage').innerText());
+        assert.doesNotMatch(text, /Teddy|toy box|picnic/i, id + ': no playroom words for ages 8–12');
+        assert.deepEqual(errors, [], id);
+        await context.close();
+      };
+      await older('light-toys', async page => {
+        assert.match(
+          await page.locator('h1').first().innerText(),
+          /Traffic light workshop/,
+          'the older name'
+        );
+        assert.equal(await page.locator('.lt-in-workshop .lt-face').count(), 1, 'a friend asks');
+        assert.match(
+          await page.locator('.say-text').innerText(),
+          /^\w+ says: “Put the (hammer|tape|paintbrush|screwdriver) /
+        );
+        assert.match(await page.locator('.lt-room').innerText(), /toolbox[\s\S]*workbench/);
+        // The tools stand on the workbench and shelves: no gap under them.
+        const gap = await page.evaluate(() =>
+          [...document.querySelectorAll('.lt-top, .lt-bottom, .lt-mat')].map(s => {
+            const toy = s.querySelector('.lt-toy');
+            return toy
+              ? Math.round(
+                  s.getBoundingClientRect().bottom -
+                    parseFloat(getComputedStyle(s).borderBottomWidth) -
+                    toy.getBoundingClientRect().bottom
+                )
+              : 0;
+          })
+        );
+        for (const g of gap) assert(g >= -1 && g <= 1, 'standing on the plank: ' + g);
+      });
+      await older('teddy-look', async page => {
+        assert.equal(await page.locator('.tl-club .tl-kid').count(), 1, 'the friend, not Teddy');
+        assert.match(
+          await page.locator('.say-text').innerText(),
+          /^\w+ put the (headphones|water bottle|sketchbook) in the (red crate|blue crate|basket) and went to lunch/
+        );
+      });
+      await older('fair-share', async page => {
+        assert.equal(await page.locator('.share-cafe').count(), 1);
+        assert.match(await page.locator('.share-basket').innerText(), /^Tray: \d+/m);
+        assert.match(await page.locator('.share-birds').innerText(), /For later: 0/);
+      });
+      await older('something-missing', async page => {
+        assert.equal(await page.locator('.ms-room .kid-art').count(), 1, 'a friend helps in the art club');
+        await page.click('[data-act="msAsk"]');
+        assert.match(await page.locator('.say-text').innerText(), /^\w+: “Here you are!”/);
+      });
+    }
+    {
       // Word web: a card that does not fit is explained; the right one is dragged onto its thread.
       const { context, page, errors } = await game('word-web', '5-8');
       const word = (await page.locator('.web-word b').innerText()).trim();

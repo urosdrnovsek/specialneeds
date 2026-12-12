@@ -10,7 +10,7 @@ import { say, stop as stopVoice } from '../core/voice.js';
 import { sound } from '../core/sound.js';
 import { reducedMotion } from '../core/util.js';
 import { KIDS, kidSvg, courseFor } from '../art/children.js';
-import { goalById } from '../data/goals.js';
+import { goalById, activityName } from '../data/goals.js';
 import { TEMPLATES } from '../templates/index.js';
 import { BANDS, bandOf } from '../core/age.js';
 
@@ -69,10 +69,11 @@ function offerCard(k) {
                 class="offer-game"
                 data-act="kidGame"
                 data-arg="${k.id}/${g.id}"
-                aria-label="Play ${g.activity} with ${k.name}"
+                aria-label="Play ${activityName(g, getState().child)} with ${k.name}"
               >
                 <span class="offer-icon" aria-hidden="true">${raw(TEMPLATES[g.template].icon)}</span
-                ><span>${g.activity}</span><span class="offer-play" aria-hidden="true">▶</span>
+                ><span>${activityName(g, getState().child)}</span
+                ><span class="offer-play" aria-hidden="true">▶</span>
               </button>
             </li>`
         )}

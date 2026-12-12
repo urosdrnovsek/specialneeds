@@ -745,6 +745,7 @@ GOALS.push(
     template: 'fairshare',
     title: 'Shares things out fairly',
     activity: 'Fair share picnic',
+    older: 'Fair share café',
     why: 'Treats in a basket are dealt onto friends’ plates until everyone has the same, then the bell rings to eat. A friend with fewer says so. Ages 3–5 share between two, 5–8 between up to three, and 8–12 also meet leftovers, which go to the birds.',
     how: 'Deal out loud: “One for you, one for you…” Count each plate together before ringing the bell.',
     away: 'Share real snacks, toys or cards fairly between family members and count them.',
@@ -865,6 +866,7 @@ GOALS.push(
     template: 'teddylook',
     title: 'Works out what someone else knows and thinks',
     activity: 'Where will Teddy look?',
+    older: 'Where will they look?',
     why: 'Teddy put his toy in a box and went out. The child moves the toy, then puts Teddy’s thought bubble where Teddy will look first. Teddy looks where HE thinks it is: if he did not see the move, he looks in the old place, and the child shows him where it is now. Sometimes Teddy watches through the window, and then he knows. At 8–12 the toy moves twice and Teddy sees only the first move.',
     how: 'Ask: “Did Teddy see? What does Teddy think?” Point to the thought bubble: “This is what is in Teddy’s head.”',
     away: 'Play hide-and-seek with a toy: “Daddy was not here when we moved it. Where will he look?”',
@@ -926,6 +928,7 @@ GOALS.push(
     template: 'lights',
     title: 'Stops and checks before acting',
     activity: 'Traffic light toys',
+    older: 'Traffic light workshop',
     why: 'Teddy asks for a toy to be tidied away (“Put the car on the top shelf”). A traffic light says what to do: green means do it, red means stop and keep still, and for 8–12 purple means do the opposite (top ↔ bottom, box ↔ mat). There is no clock: the skill is stopping to check the light before moving.',
     how: 'Before each move, ask: “What colour is the light?” Praise stopping on red as much as moving on green.',
     away: 'Play Red light, green light (and purple light: do the opposite!) when walking or tidying up.',
@@ -981,6 +984,10 @@ GOALS.push(
 GOALS.push(...BAND_GOALS);
 
 export const goalById = id => GOALS.find(goal => goal.id === id);
+/** A game's name as the child sees it: ages 8–12 see the name of their older setting where a game has
+ * one (the club workshop, the club room, the school café). Grown-ups' lists keep the usual name. */
+export const activityName = (goal, child) =>
+  goal?.older && bandOf(child) === '8-12' ? goal.older : goal?.activity || '';
 export const STARTER_GOALS = ['know-things', 'sort-groups', 'ask-want', 'routines'];
 
 /** The targets for a child's goal: their own list, or the defaults (letters and words follow what is taught). */

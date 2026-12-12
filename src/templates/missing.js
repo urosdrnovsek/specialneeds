@@ -8,12 +8,15 @@
 // Then the child paints the picture (or waters the plants) with what they chose, by tapping the tool
 // and then a part of the picture, or by dragging the tool there. The picture shows the choice: a brush
 // makes strokes and a sponge makes prints; a watering can pours a stream and a cup a splash.
+// Ages 8–12 play in the art club's studio, and a friend (the one whose course it is) helps instead
+// of Teddy.
 // Every answer is a good one. The grown-up can see which way the child chose (it is kept with the turn).
 import { html, raw } from '../core/html.js';
 import { pickTarget } from '../engine/session.js';
 import { bandOf } from '../core/age.js';
 import { rng } from '../core/util.js';
 import { teddy } from '../art/scenes.js';
+import { KIDS, kidSvg } from '../art/children.js';
 import { actionPic } from '../art/actions.js';
 
 const O = '#2b2118';
@@ -50,7 +53,7 @@ export const SCENES = {
       ask: 'You asked for the brush. Look at your brush strokes!',
       other: 'You found another way. Look at your sponge prints!',
       help: 'You asked for help, we found the brush together, and you painted it!',
-      finish: 'You said you are finished. That is fine: Teddy puts the paints away.'
+      finish: 'You said you are finished. That is fine: HELPER puts the paints away.'
     }
   },
   water: {
@@ -166,10 +169,17 @@ function partArt(scene, part, mark) {
 // ---------- the room: everything resting on the table, the missing thing shown as a dashed outline ----------
 function roomArt(t) {
   const s = SCENES[t.scene];
-  const bear = teddy({ mood: t.how ? 'happy' : 'ok' }).replace(
-    '<svg viewBox="0 0 140 200" class="teddy" aria-hidden="true"',
-    '<svg x="300" y="73" width="94" height="134" viewBox="0 0 140 200"'
-  );
+  // The helper stands on the floor beside the table: Teddy, or (ages 8–12) a friend from the club.
+  const friend = t.helper && KIDS.find(k => k.id === t.helper);
+  const bear = friend
+    ? kidSvg(friend, 'happy', '', '8-12').replace(
+        /<svg viewBox="0 0 140 200" aria-hidden="true"/,
+        '<svg x="300" y="73" width="94" height="134" viewBox="0 0 140 200"'
+      )
+    : teddy({ mood: t.how ? 'happy' : 'ok' }).replace(
+        '<svg viewBox="0 0 140 200" class="teddy" aria-hidden="true"',
+        '<svg x="300" y="73" width="94" height="134" viewBox="0 0 140 200"'
+      );
   const top = 132; // the table top: things rest on it
   const table = `<rect x="20" y="${top}" width="230" height="12" rx="4" fill="#b8865a" stroke="${O}" stroke-width="3"/><path d="M34 144V206M236 144V206" stroke="#8f6a43" stroke-width="10" stroke-linecap="round"/>`;
   const at = (name, x, size = 44, ghost = false) =>
@@ -198,22 +208,28 @@ function roomArt(t) {
   // The places to look when asking for help: under the table, in the box on the floor, behind the curtain.
   const window = `<rect x="212" y="18" width="76" height="70" fill="#cfe6f2" stroke="#a88a63" stroke-width="4"/><path d="M250 18V88M212 53H288" stroke="#a88a63" stroke-width="3"/><path d="M204 12H296" stroke="${O}" stroke-width="3" stroke-linecap="round"/><path d="M206 12Q210 50 204 96H226Q222 50 226 12Z" fill="#7a5fb0" stroke="${O}" stroke-width="2" stroke-linejoin="round"/><path d="M274 12Q278 50 274 96H294Q290 50 294 12Z" fill="#7a5fb0" stroke="${O}" stroke-width="2" stroke-linejoin="round"/>`;
   const box = `<path d="M256 176H296V200H256Z" fill="#d79a55" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/><path d="M256 176L262 168H290L296 176" fill="#e7b277" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/>`;
-  return `<svg viewBox="0 0 400 214" class="ms-room" aria-hidden="true"><rect width="400" height="214" fill="#f6eedd"/><rect y="200" width="400" height="14" fill="#e3caa1"/><path d="M0 200H400" stroke="#cdb185" stroke-width="3"/>${window}${box}${table}${things}${bear}</svg>`;
+  // The art studio (ages 8–12) has cool grey walls; the playroom is warm cream.
+  const wall = friend ? '#eceff1' : '#f6eedd';
+  return `<svg viewBox="0 0 400 214" class="ms-room" aria-hidden="true"><rect width="400" height="214" fill="${wall}"/><rect y="200" width="400" height="14" fill="#e3caa1"/><path d="M0 200H400" stroke="#cdb185" stroke-width="3"/>${window}${box}${table}${things}${bear}</svg>`;
 }
 
 const tray = t => t.tool;
+/** Who helps: Teddy, or (ages 8–12) the friend in the art studio. */
+const helper = t => (t.helper && KIDS.find(k => k.id === t.helper)?.name) || 'Teddy';
 export default {
   id: 'missing',
   icon: `<svg viewBox="0 0 64 64" aria-hidden="true" class="act-icon"><rect x="6" y="8" width="40" height="32" fill="#fff" stroke="${O}" stroke-width="3"/><circle cx="20" cy="22" r="7" fill="#f4c430" stroke="${O}" stroke-width="2"/><path d="M30 40L44 26" stroke="${O}" stroke-width="2" stroke-dasharray="3 3"/><circle cx="48" cy="46" r="13" fill="#4f7fd1" stroke="${O}" stroke-width="3"/><path d="M44 42Q44 37 48 37Q53 37 52 42Q51 45 48 46V49M48 53V54" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,
-  make({ goal, state, entry, round, seed, activity }) {
+  make({ goal, state, entry, round, seed, activity, friend }) {
     const pick = pickTarget(state, entry, goal, round, seed, activity.bag),
       scene = SCENES[pick] ? pick : 'paint';
     activity.bag.push(scene);
     const r = rng(seed + round * 41),
       n = state.child.calm || bandOf(state.child) === '3-5' ? 2 : 3;
+    const kid = KIDS.find(k => k.name === friend) || KIDS.find(k => k.id === 'mia');
     return {
       target: scene,
       scene,
+      helper: bandOf(state.child) === '8-12' ? kid.id : '',
       parts: SCENES[scene].parts.slice(0, n).map(p => p.id),
       phase: 'choose',
       how: null,
@@ -227,15 +243,15 @@ export default {
   say(t) {
     const s = SCENES[t.scene];
     if (t.phase === 'choose') return `${s.problem} What will you do?`;
-    if (t.phase === 'look') return 'Teddy: “Let’s look together. Where could it be?”';
+    if (t.phase === 'look') return `${helper(t)}: “Let’s look together. Where could it be?”`;
     const verb = s.doing === 'paint' ? 'Paint the picture' : 'Water the plants',
       toolName = t.tool === 'can' ? 'watering can' : t.tool,
       part = s.doing === 'paint' ? 'part' : 'plant';
     if (t.done.length || t.held) return `${verb}: tap the next ${part}, or drag the ${toolName} there.`;
-    const start = t.how === 'ask' ? 'Teddy: “Here you are!” ' : t.how === 'help' ? 'Found it! ' : '';
+    const start = t.how === 'ask' ? `${helper(t)}: “Here you are!” ` : t.how === 'help' ? 'Found it! ' : '';
     return `${start}${verb} with the ${toolName}: tap it, then tap a ${part}.`;
   },
-  doneSay: t => SCENES[t.scene].done[t.how],
+  doneSay: t => SCENES[t.scene].done[t.how].replace('HELPER', helper(t)),
   donePic: t => (t.how === 'finish' ? actionPic('finished') : toolPic(t.tool, 'ms-done-pic')),
   // Kept with the turn so a grown-up can see how the child solved the problem.
   how: t => t.how,
@@ -272,7 +288,7 @@ export default {
         ${t.scene === 'paint'
           ? 'On the table: paint pots, an empty brush jar and a sponge. A blank sheet of paper is on the wall.'
           : 'On the table: three plants in pots and a cup. The hook for the watering can is empty.'}
-        Teddy is standing by a box on the floor and a window with curtains.
+        ${helper(t)} is standing by a box on the floor and a window with curtains.
       </p>
       ${raw(roomArt(t))}
     </div>`;
@@ -325,7 +341,9 @@ export default {
           ${raw(toolPic(t.tool))}
         </button>
         ${t.how === 'help'
-          ? html`<p class="ms-note">Found ${SPOTS[t.hidden].word.toLowerCase()}, together with Teddy.</p>`
+          ? html`<p class="ms-note">
+              Found ${SPOTS[t.hidden].word.toLowerCase()}, together with ${helper(t)}.
+            </p>`
           : ''}
       </div>
       <div class="ms-paper" role="group" aria-label="${s.doing === 'paint' ? 'The picture' : 'The plants'}">
