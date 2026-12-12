@@ -101,6 +101,26 @@
   font-size: 1.6rem;
   line-height: 1;
 }
+/* At the finish the snail stays on the last square and eats the lettuce: the lettuce stands in front of
+   its head with a bite out of the side the snail eats from. */
+.snail-sq.ate {
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: flex-start;
+}
+.snail-sq.ate .snail-me {
+  width: 64%;
+  margin: 0;
+}
+.snail-sq.ate .snail-food {
+  order: 2;
+  margin: 0 0 6% -6%;
+}
+.snail-sq.ate .snail-food,
+.snail.line.ate .nl-food {
+  -webkit-mask: radial-gradient(circle at 0 45%, transparent 0 34%, #000 35%);
+  mask: radial-gradient(circle at 0 45%, transparent 0 34%, #000 35%);
+}
 .snail-me {
   display: block;
   width: 86%;
@@ -253,9 +273,16 @@
 }
 .nl-food {
   position: absolute;
-  right: -18px;
+  right: -36px;
   top: 30px;
   font-size: 1.7rem;
+  line-height: 1;
+}
+/* Past the end of the line, clear of the snail's number; at the finish, at the snail's head. */
+.snail.line.ate .nl-food {
+  right: -34px;
+  top: 6px;
+  font-size: 1.5rem;
 }
 .nl-sum {
   margin: 0;
@@ -1437,8 +1464,8 @@
     height: 32px;
   }
   .nl {
-    width: calc(100% - 28px);
-    margin: 0 14px;
+    width: calc(100% - 52px);
+    margin: 0 38px 0 14px; /* room past 100 for the lettuce */
     height: 110px;
   }
   .nl-tick {

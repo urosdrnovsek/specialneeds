@@ -99,7 +99,7 @@ export default {
   view(t, st) {
     if (t.mode === 'line') {
       const from = t.from ?? t.start;
-      return html`<div class="snail line">
+      return html`<div class="snail line ${t.pos === 100 ? 'ate' : ''}">
         <div
           class="snail-card ${st.wrongId === 'land' ? 'nope' : ''}"
           role="img"
@@ -151,6 +151,7 @@ export default {
     const rows = Array.from({ length: t.end / 10 }, (_, r) =>
       Array.from({ length: 10 }, (_, i) => r * 10 + i + 1)
     );
+    const done = t.pos >= t.end;
     const snailHere = n =>
       t.pos === n ? raw(`<span class="snail-me" data-drag="snail">${SNAIL}</span>`) : '';
     return html`<div class="snail board">
@@ -164,18 +165,21 @@ export default {
               ${row.map(
                 n =>
                   html`<button
-                    class="snail-sq ${n <= t.pos ? 'been' : ''} ${n === t.end
-                      ? 'lettuce'
+                    class="snail-sq ${n <= t.pos ? 'been' : ''} ${n === t.end ? 'lettuce' : ''} ${n ===
+                      t.end && done
+                      ? 'ate'
                       : ''} ${st.wrongId === n ? 'nope' : ''}"
                     data-act="square"
                     data-arg="${n}"
                     data-drop="s${n}"
                     aria-label="${n}${t.pos === n ? ': the snail is here' : ''}${n === t.end
-                      ? ': the lettuce'
+                      ? done
+                        ? ', eating the lettuce'
+                        : ': the lettuce'
                       : ''}"
                     ${t.left ? '' : 'disabled'}
                   >
-                    <b>${n}</b>${n === t.end && t.pos !== n
+                    <b>${n}</b>${n === t.end
                       ? raw(`<span class="snail-food" aria-hidden="true">${LETTUCE}</span>`)
                       : ''}${snailHere(n)}
                   </button>`
@@ -183,15 +187,17 @@ export default {
             </div>`
         )}
       </div>
-      <button
-        class="snail-spinner ${t.left ? 'used' : ''}"
-        data-act="spin"
-        aria-label="${t.left ? `The spinner shows ${t.spun}` : 'Spin the spinner'}"
-        ${t.left ? 'disabled' : ''}
-      >
-        <span class="spin-face" aria-hidden="true">${raw(DOTS(t.spun || 0))}<b>${t.spun || '?'}</b></span>
-        <span>${t.left ? `Move ${t.left}` : 'Spin'}</span>
-      </button>
+      ${done
+        ? ''
+        : html`<button
+            class="snail-spinner ${t.left ? 'used' : ''}"
+            data-act="spin"
+            aria-label="${t.left ? `The spinner shows ${t.spun}` : 'Spin the spinner'}"
+            ${t.left ? 'disabled' : ''}
+          >
+            <span class="spin-face" aria-hidden="true">${raw(DOTS(t.spun || 0))}<b>${t.spun || '?'}</b></span>
+            <span>${t.left ? `Move ${t.left}` : 'Spin'}</span>
+          </button>`}
     </div>`;
   },
   act: {

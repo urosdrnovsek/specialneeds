@@ -1497,6 +1497,34 @@ function state(child = {}, goals = null) {
         assert.deepEqual(errors, []);
         await context.close();
       }
+      {
+        // Snail race: the snail stays on the last square eating the lettuce (still there, bitten), and
+        // the spinner is put away; on the number line the lettuce is by the snail, clear of its number.
+        const { context, page, errors } = await finish('snail-race', '3-5');
+        assert.equal(await page.locator('.snail-sq.ate .snail-me').count(), 1, 'snail on the last square');
+        assert.equal(
+          await page.locator('.snail-sq.ate .snail-food').count(),
+          1,
+          'the lettuce is still there'
+        );
+        assert.match(await page.locator('.snail-sq.ate').getAttribute('aria-label'), /eating the lettuce/);
+        assert.equal(await page.locator('.snail-spinner').count(), 0, 'no spinner after the race');
+        assert.deepEqual(errors, []);
+        await context.close();
+      }
+      {
+        const { context, page, errors } = await finish('snail-race', '8-12');
+        assert.equal(await page.locator('.snail.line.ate').count(), 1);
+        const [num, food] = await page.evaluate(() =>
+          ['.nl-snail b', '.nl-food'].map(q => document.querySelector(q).getBoundingClientRect().toJSON())
+        );
+        assert(
+          food.left >= num.right - 1 || food.bottom <= num.top + 1,
+          'the lettuce does not cover the snail’s number'
+        );
+        assert.deepEqual(errors, []);
+        await context.close();
+      }
     }
     {
       const { context, page, errors } = await open('#/try/garden-robot', { seed: state({ band: '8-12' }) });
