@@ -3160,6 +3160,97 @@ function state(child = {}, goals = null) {
     }
   }
   {
+    // Count for Teddy with motion on (a child without reduced motion): Teddy uses what was counted, in
+    // turn, and when every animation has run the counted things are all still there. Eggs stand in a row
+    // above the bowl as open shells (the scene's own class once clashed with the bowl's and stacked the
+    // eggs in a column over Teddy); eaten things each keep their bite.
+    const served = async (thing, band, vp, motion) => {
+      const { context, page, errors } = await open('#/', {
+        seed: state({ band, help: 'errorless' }),
+        viewport: vp
+      });
+      await page.emulateMedia({ reducedMotion: motion });
+      let found = false;
+      for (let hour = 0; hour < 60 && !found; hour++) {
+        await page.evaluate(hour => {
+          window.__real = window.__real || Date.now.bind(Date);
+          Date.now = () => window.__real() + hour * 7 * 3600000;
+          location.hash = '#/';
+        }, hour);
+        await page.waitForTimeout(50);
+        await page.evaluate(() => (location.hash = '#/try/count-5'));
+        await page.waitForSelector('.stage .count');
+        found = (await page.locator(`.stage img[alt="${thing}"]`).count()) > 0;
+      }
+      assert(found, `${band}: a ${thing} round`);
+      await page.evaluate(() => (window.__pace = 1)); // the real look at the finished scene
+      for (let i = 0; i < 40 && !(await page.locator('.count.served').count()); i++) {
+        const glow = page.locator('.stage .help-glow');
+        if (await glow.count()) await glow.first().click({ force: true });
+        else await page.click('[data-act="help"]');
+        await page.waitForTimeout(150);
+      }
+      await page.evaluate(() =>
+        Promise.all(
+          document
+            .querySelector('.count-use')
+            .getAnimations({ subtree: true })
+            .map(a => a.finished)
+        )
+      );
+      const s = await page.evaluate(() => {
+        const r = e => e.getBoundingClientRect();
+        const cut = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+        const stage = r(document.querySelector('.stage'));
+        // Teddy as drawn (not the picture's box, which has room round him).
+        const svg = document.querySelector('.count.served .teddy-wrap svg');
+        const bb = svg.getBBox(),
+          m = svg.getScreenCTM();
+        const bear = {
+          left: m.a * bb.x + m.e,
+          right: m.a * (bb.x + bb.width) + m.e,
+          top: m.d * bb.y + m.f,
+          bottom: m.d * (bb.y + bb.height) + m.f
+        };
+        const els = [...document.querySelectorAll('.use-thing')];
+        const bowl = document.querySelector('.use-bowl');
+        return {
+          still: !!document.querySelector('.count.served'),
+          n: els.length,
+          plate: Number(document.querySelector('.plate-count').textContent),
+          shown: els.every(e => getComputedStyle(e).opacity === '1'),
+          bitten: els.every(e => getComputedStyle(e.querySelector('.pic')).maskImage.includes('gradient')),
+          shells: els.every(e => getComputedStyle(e.querySelector('.pic')).clipPath.startsWith('polygon')),
+          clear: els.every(e => !cut(r(e), bear)),
+          inside: els.every(e => r(e).bottom <= stage.bottom + 1 && r(e).right <= stage.right + 1),
+          scroll:
+            document.querySelector('.stage').scrollHeight - document.querySelector('.stage').clientHeight,
+          above: bowl ? els.every(e => r(e).bottom <= r(bowl).top + 2) : null,
+          pancake: bowl ? getComputedStyle(document.querySelector('.use-made')).opacity === '1' : null
+        };
+      });
+      const where = `${thing} ${band} ${vp.width} ${motion}`;
+      assert(s.still, `${where}: the finished scene is still showing`);
+      assert(s.scroll <= 1, `${where}: the scene and its number fit the stage (${s.scroll}px)`);
+      assert.equal(s.n, s.plate, `${where}: every counted thing is there`);
+      assert(
+        s.shown && s.clear && s.inside,
+        `${where}: all visible, clear of Teddy, inside the stage ${JSON.stringify(s)}`
+      );
+      if (thing === 'egg')
+        assert(
+          s.shells && s.above && s.pancake,
+          `${where}: open shells above the bowl, and the pancake ${JSON.stringify(s)}`
+        );
+      else assert(s.bitten, `${where}: every one has its bite`);
+      assert.deepEqual(errors, []);
+      await context.close();
+    };
+    await served('egg', '5-8', { width: 1100, height: 820 }, 'no-preference');
+    await served('egg', '8-12', { width: 360, height: 640 }, 'reduce');
+    await served('cookie', '8-12', { width: 1100, height: 820 }, 'no-preference');
+  }
+  {
     // Sound match (a sound hunt): a wrong picture says its own first letter; the right ones go in the sack.
     const { context, page, errors } = await open('#/try/first-sounds', { seed: state() });
     await page.waitForSelector('.sounds');

@@ -797,8 +797,15 @@
   border-radius: 6px;
   background: #fff1b8;
 }
+/* A new line is written in from the left, on its own row (it never passes over the line above). */
 .lyr-line.new {
-  animation: drop-in 0.4s;
+  animation: lyr-write 0.45s ease-out;
+}
+@keyframes lyr-write {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
 }
 .lyr-gap {
   color: #8a8f93;

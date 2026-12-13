@@ -15,7 +15,7 @@ const USE = {
   'building-block': ['stack', 'Teddy builds a tower!'],
   ball: ['bounce', 'Teddy bounces the balls!'],
   duck: ['swim', 'Splash! The ducks swim in the pond. Quack!'],
-  egg: ['bowl', 'Crack, crack! Teddy makes pancakes.']
+  egg: ['cook', 'Crack, crack! Teddy cracks each egg into the bowl and makes pancakes.']
 };
 const useOf = id => USE[id] || ['eat', 'Munch, munch! Teddy takes a bite of each one.'];
 
@@ -175,9 +175,16 @@ function servedView(t) {
   return html`<div class="count served">
     <div class="count-ask"><div class="teddy-wrap actor-wrap">${bear}</div></div>
     <div class="count-use use-${kind}" style="--n:${t.n}" role="img" aria-label="${useOf(t.thing)[1]}">
-      ${kind === 'bowl' ? html`<span class="use-bowl">${picture('bowl')}</span>` : ''}
-      ${things.map(k => html`<span class="use-thing" style="--k:${k}">${picture(t.thing)}</span>`)}
-      ${kind === 'bowl' ? html`<span class="use-made">${picture('pancake')}</span>` : ''}
+      ${kind === 'cook'
+        ? html`<span class="use-row"
+              >${things.map(
+                k => html`<span class="use-thing" style="--k:${k}">${picture(t.thing)}</span>`
+              )}</span
+            >
+            <span class="use-bowl"
+              >${picture('bowl')}<span class="use-made">${picture('pancake')}</span></span
+            >`
+        : things.map(k => html`<span class="use-thing" style="--k:${k}">${picture(t.thing)}</span>`)}
     </div>
     <p class="plate-count">${t.n}</p>
   </div>`;

@@ -5664,14 +5664,15 @@ button.more-play {
 /* Teddy takes a bite of each in turn; every bitten thing stays, so the counted number is still there
    to see (with reduced motion, all bitten at once). */
 .use-eat .use-thing .pic {
-  -webkit-mask: radial-gradient(circle at 88% 12%, transparent 26%, #000 27%);
-  mask: radial-gradient(circle at 88% 12%, transparent 26%, #000 27%);
+  --bite: radial-gradient(circle at 88% 12%, transparent 26%, #000 27%);
+  -webkit-mask-image: var(--bite);
+  mask-image: var(--bite);
 }
 .use-eat .use-thing {
   animation: use-bite 0.35s ease-out calc(0.5s + var(--k) * 0.3s) both;
 }
 .use-eat .use-thing .pic {
-  animation: use-bite-mark 0.35s steps(1, end) calc(0.5s + var(--k) * 0.3s) both;
+  animation: use-bite-mark 0.35s linear calc(0.5s + var(--k) * 0.3s) both;
 }
 @keyframes use-bite {
   from {
@@ -5679,9 +5680,14 @@ button.more-play {
   }
 }
 @keyframes use-bite-mark {
-  from {
+  0%,
+  99% {
     -webkit-mask-image: none;
     mask-image: none;
+  }
+  100% {
+    -webkit-mask-image: var(--bite);
+    mask-image: var(--bite);
   }
 }
 .use-stack {
@@ -5722,36 +5728,92 @@ button.more-play {
     opacity: 0;
   }
 }
-.use-bowl {
+.use-cook {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+}
+/* Making pancakes: the counted eggs stand in a row above the bowl. Teddy cracks each in turn: it
+   wobbles, its yolk drops towards the bowl and its open shell stays, so the counted number is still
+   there to see. Then the pancake comes out of the bowl. (With reduced motion, all at once.) */
+.use-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.use-cook .use-thing {
+  position: relative;
+  animation: use-wobble 0.3s ease-in-out calc(0.4s + var(--k) * 0.3s) both;
+}
+.use-cook .use-thing .pic {
+  --shell: polygon(0 46%, 16% 35%, 32% 48%, 48% 34%, 64% 48%, 80% 35%, 100% 46%, 100% 100%, 0 100%);
+  clip-path: var(--shell);
+  animation: use-shell 0.3s linear calc(0.4s + var(--k) * 0.3s) both;
+}
+.use-cook .use-thing::after {
+  content: '';
   position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 120px;
-  transform: translateX(-50%);
-  z-index: 1;
+  left: 38%;
+  top: 40%;
+  width: 24%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f6b928;
+  opacity: 0;
+  animation: use-yolk 0.5s ease-in calc(0.6s + var(--k) * 0.3s);
 }
-.use-bowl-wrap,
-.use-bowl ~ .use-thing {
-  animation: use-crack 0.4s ease-in calc(0.4s + var(--k) * 0.3s) both;
-}
-@keyframes use-crack {
-  to {
-    transform: translateY(70px) scale(0.5);
-    opacity: 0;
+@keyframes use-wobble {
+  30% {
+    transform: rotate(-12deg);
   }
+  70% {
+    transform: rotate(10deg);
+  }
+}
+@keyframes use-shell {
+  0%,
+  99% {
+    clip-path: inset(0);
+  }
+  100% {
+    clip-path: var(--shell);
+  }
+}
+@keyframes use-yolk {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(90px);
+  }
+}
+.use-bowl {
+  position: relative;
+  width: 120px;
 }
 .use-made {
   position: absolute;
-  left: 50%;
-  bottom: 60px;
-  width: 80px;
-  transform: translateX(-50%);
-  animation: hop 0.5s ease-out calc(0.9s + var(--n) * 0.3s) both;
-  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 52%;
+  width: 72px;
+  margin: 0 auto;
+  animation: use-made 0.5s ease-out calc(0.6s + var(--n) * 0.3s) both;
+}
+@keyframes use-made {
+  from {
+    transform: translateY(30px) scale(0.4);
+    opacity: 0;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .use-thing,
   .use-thing .pic,
+  .use-thing::after,
   .use-made {
     animation-duration: 0.01s !important;
     animation-delay: 0s !important;
@@ -5999,6 +6061,19 @@ button.more-play {
   }
   .count.served .use-thing {
     width: 40px;
+  }
+  /* Making pancakes on a phone: smaller eggs (seven to a row) and bowl, so the number stays in view. */
+  .count.served .use-cook .use-thing {
+    width: 34px;
+  }
+  .use-cook .use-row {
+    gap: 4px;
+  }
+  .use-cook .use-bowl {
+    width: 92px;
+  }
+  .use-cook .use-made {
+    width: 56px;
   }
 }
 @media (max-width: 640px) {
