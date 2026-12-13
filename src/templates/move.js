@@ -213,21 +213,21 @@ export default {
   view(t, st) {
     const steps = stepList(t, true);
     return html`<div class="move">
-      <div class="move-goal">
+      <div class="move-goal ${t.reached ? 'reached' : ''}">
         <span class="move-teddy actor-wrap" data-step="${t.phase}-${shownStep(t)}-${t.tries}"
           >${raw(moveActor(t.target, shownStep(t)))}</span
         >
         <p><b>Goal:</b> ${t.m.goal}</p>
+        ${t.reached ? html`<span class="move-stamp">✓ I did it!</span>` : ''}
       </div>
       <div class="move-steps">
         <span class="move-phases" aria-label="Goal, plan, do, check">
           ${['Goal', 'Plan', 'Do', 'Check'].map(
             (p, i) =>
               html`<b
-                class="${i === { plan: 1, do: 2, check: 3, tip: 3 }[t.phase] ? 'now' : ''} ${i <
-                { plan: 1, do: 2, check: 3, tip: 3 }[t.phase]
-                  ? 'past'
-                  : ''}"
+                class="${!t.reached && i === { plan: 1, do: 2, check: 3, tip: 3 }[t.phase]
+                  ? 'now'
+                  : ''} ${t.reached || i < { plan: 1, do: 2, check: 3, tip: 3 }[t.phase] ? 'past' : ''}"
                 >${p}</b
               >`
           )}
@@ -284,8 +284,17 @@ export default {
                 <button class="big-btn go" data-act="did">✔ Done</button>`
             : t.phase === 'check'
               ? html`<p class="move-now">Did you reach the goal?</p>
-                  <button class="big-btn go" data-act="worked">😀 Yes, I did it!</button>
-                  <button class="soft-btn move-tricky" data-act="tricky">🤔 Not yet, it was tricky</button>`
+                  <button
+                    class="big-btn go ${t.reached ? 'chosen' : ''}"
+                    data-act="worked"
+                    aria-pressed="${t.reached ? 'true' : 'false'}"
+                    ${t.reached ? 'disabled' : ''}
+                  >
+                    😀 Yes, I did it!
+                  </button>
+                  <button class="soft-btn move-tricky" data-act="tricky" ${t.reached ? 'disabled' : ''}>
+                    🤔 Not yet, it was tricky
+                  </button>`
               : t.m.tips
                   .map((tip, i) => [tip, i])
                   .filter(([tip]) => !t.tips.includes(tip[1]))
@@ -330,7 +339,9 @@ export default {
       return 'step';
     },
     worked(t) {
-      if (t.phase !== 'check') return;
+      if (t.phase !== 'check' || t.reached) return;
+      // The child's own check, shown as theirs ("I did it!"): the app cannot see the movement.
+      t.reached = true;
       return 'right';
     },
     tricky(t, st) {

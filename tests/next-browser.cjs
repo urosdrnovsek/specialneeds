@@ -1447,6 +1447,13 @@ function state(child = {}, goals = null) {
       await page.click(`.chef-cards [data-arg="${food}"]`);
       await page.click('[data-act="talk"]');
       await page.waitForSelector('.chef-plate.served');
+      // Served: the order card is ticked, and the food on the plate is big enough to see.
+      assert.equal(await page.locator('.chef-guest.served .chef-tick').count(), 1);
+      const served = await page
+        .locator('.chef-plate .tok')
+        .first()
+        .evaluate(e => e.getBoundingClientRect().width);
+      assert(served >= 48, `the food on the plate is ${served}px`);
       assert.deepEqual(errors, []);
       await context.close();
     }
@@ -1534,6 +1541,39 @@ function state(child = {}, goals = null) {
           'empty place on the shelf'
         );
         assert((await page.locator('.basket .in-basket').count()) >= 1, 'in the basket');
+        assert.deepEqual(errors, []);
+        await context.close();
+      }
+      {
+        // A letter in the basket stands up with its letter above the rim, so it can still be read.
+        const { context, page, errors } = await finish('letters', '3-5');
+        for (const size of [
+          { width: 1100, height: 820 },
+          { width: 768, height: 1024 },
+          { width: 360, height: 640 }
+        ]) {
+          await page.setViewportSize(size);
+          await page.waitForTimeout(100);
+          // Sample a grid over the letter: most of it shows (the handle may cross it; the rim must not hide it).
+          const seen = await page.evaluate(() => {
+            // Only the painted parts of the basket count, not the empty corners of its picture box.
+            const art = document.querySelector('.basket .basket-art');
+            art.style.pointerEvents = 'none';
+            art.querySelectorAll('path').forEach(p => (p.style.pointerEvents = 'visiblePainted'));
+            const card = document.querySelector('.in-basket .letter-card');
+            const range = document.createRange();
+            range.selectNodeContents(card);
+            const r = range.getBoundingClientRect();
+            let hits = 0;
+            for (const fx of [0.3, 0.5, 0.7])
+              for (const fy of [0.25, 0.45, 0.65, 0.85])
+                hits += card.contains(
+                  document.elementFromPoint(r.left + r.width * fx, r.top + r.height * fy)
+                );
+            return hits / 12;
+          });
+          assert(seen >= 0.8, `${size.width}px: the letter in the basket can be seen (${seen})`);
+        }
         assert.deepEqual(errors, []);
         await context.close();
       }
@@ -3704,6 +3744,11 @@ function state(child = {}, goals = null) {
     for (let i = 0; i <= n; i++) await page.click('[data-act="did"]');
     await page.click('[data-act="worked"]');
     await page.waitForSelector('.stage.cheer');
+    // The child's own check stays on screen as theirs: the goal is stamped, the answer stays pressed.
+    assert.equal((await page.locator('.move-goal.reached .move-stamp').innerText()).trim(), '✓ I did it!');
+    assert.equal(await page.locator('[data-act="worked"][aria-pressed="true"]').count(), 1);
+    assert(await page.locator('[data-act="tricky"]').isDisabled());
+    assert.equal(await page.locator('.move-phases b.past').count(), 4);
     assert.deepEqual(errors, []);
     await context.close();
   }

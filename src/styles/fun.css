@@ -203,6 +203,45 @@
 .chef-plate.served {
   border-color: #7cc46a;
 }
+/* Food sits on the plate itself (no round picture tile), big enough to see what was cooked. */
+.chef-plate .tok {
+  width: 2.9em;
+  height: 2.9em;
+  background: none;
+  box-shadow: none;
+}
+.chef-plate .tok img {
+  width: 100%;
+  height: 100%;
+}
+.chef-plate.few .tok {
+  width: 3.8em;
+  height: 3.8em;
+}
+.chef-plate.few .tok-emoji {
+  font-size: 2.4em;
+}
+.chef-order {
+  position: relative;
+}
+.chef-guest.served .chef-order {
+  border: 2px solid #7cc46a;
+  background: #eef9ec;
+}
+.chef-tick {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--go);
+  color: #fff;
+  font-weight: 800;
+  animation: pop-in 0.4s ease-out;
+}
 .chef-talk {
   display: flex;
   flex-direction: column;

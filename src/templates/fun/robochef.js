@@ -114,7 +114,7 @@ export default {
     return html`<div class="chef">
       <div class="chef-counter">
         <div
-          class="chef-guest"
+          class="chef-guest ${t.served ? 'served' : ''}"
           role="img"
           aria-label="${k.name}’s order: ${t.order.map(named).join(' and ')}"
         >
@@ -128,11 +128,14 @@ export default {
                   >${Array.from({ length: o.n }, () => raw(tile(FOODS[o.food].pic, 'sm')))}</span
                 >`
             )}
+            ${t.served ? html`<span class="chef-tick">✓</span>` : ''}
           </span>
           <b>${k.name}</b>
         </div>
         <div
-          class="chef-plate ${t.served ? 'served' : ''}"
+          class="chef-plate ${t.served ? 'served' : ''} ${(t.made || []).reduce((n, o) => n + o.n, 0) <= 2
+            ? 'few'
+            : ''}"
           role="img"
           aria-label="${t.made
             ? 'Robo-Chef made ' + (t.made.length ? t.made.map(named).join(' and ') : 'nothing')
