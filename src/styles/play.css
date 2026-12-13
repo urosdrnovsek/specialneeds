@@ -140,10 +140,15 @@
   background: #fff;
   box-shadow: var(--shadow);
 }
+.stage.cheer {
+  /* The glow sits behind the game, so the finished picture keeps its true colours. */
+  isolation: isolate;
+}
 .stage.cheer::after {
   content: '';
   position: absolute;
   inset: 0;
+  z-index: -1;
   border-radius: inherit;
   pointer-events: none;
   background: radial-gradient(circle at 50% 40%, rgba(255, 216, 102, 0.35), transparent 60%);

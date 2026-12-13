@@ -37,7 +37,12 @@ export default {
       <div class="spy-clue" data-drop="clue">
         <span class="spy-glass" aria-hidden="true">🔍</span
         ><span>I spy something that <b>${t.clue}</b>.</span>
-        ${st.level >= 3 ? html`<span class="clue-pic">${picture(t.target)}</span>` : ''}
+        ${st.level >= 3 && !t.found ? html`<span class="clue-pic">${picture(t.target)}</span>` : ''}
+        ${t.found
+          ? html`<span class="spy-answer"
+              ><span class="clue-pic">${picture(t.target)}</span><b>${label(t.target)}</b></span
+            >`
+          : ''}
       </div>
       <div class="spy-room">
         ${raw(roomScene)}

@@ -149,7 +149,10 @@
       <div class="spy-clue" data-drop="clue">
         <span class="spy-glass" aria-hidden="true">🔍</span
         ><span>I spy something that <b>${e.clue}</b>.</span>
-        ${t.level>=3?n`<span class="clue-pic">${y(e.target)}</span>`:""}
+        ${t.level>=3&&!e.found?n`<span class="clue-pic">${y(e.target)}</span>`:""}
+        ${e.found?n`<span class="spy-answer"
+              ><span class="clue-pic">${y(e.target)}</span><b>${k(e.target)}</b></span
+            >`:""}
       </div>
       <div class="spy-room">
         ${g($d)}

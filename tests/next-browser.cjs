@@ -3722,6 +3722,33 @@ function state(child = {}, goals = null) {
     assert.deepEqual(errors, []);
     await context.close();
   }
+  {
+    // I spy: the find stays marked (a ring round it, the answer beside the clue), and the cheer's
+    // glow sits behind the game so the finished picture keeps its true colours.
+    const { context, page, errors } = await open('#/try/spy-clues', { seed: state() });
+    await page.waitForSelector('.spy-room');
+    for (let i = 0; i < 4 && !(await page.locator('.spy-thing.help-glow').count()); i++)
+      await page.click('[data-act="help"]');
+    const right = await page.locator('.spy-thing.help-glow').getAttribute('data-arg');
+    const name = await page.locator('.spy-thing.help-glow').getAttribute('aria-label');
+    await page.click(`.spy-thing[data-arg="${right}"]`);
+    await page.waitForSelector('.stage.cheer');
+    const found = page.locator('.spy-thing.found');
+    assert.equal(await found.count(), 1);
+    assert.equal(await found.getAttribute('data-arg'), right);
+    assert.notEqual(await found.evaluate(e => getComputedStyle(e).boxShadow), 'none', 'the ring stays');
+    assert.equal((await page.locator('.spy-answer').innerText()).trim(), name);
+    assert.deepEqual(
+      await page.evaluate(() => {
+        const stage = document.querySelector('.stage.cheer');
+        return [getComputedStyle(stage).isolation, getComputedStyle(stage, '::after').zIndex];
+      }),
+      ['isolate', '-1'],
+      'the glow is behind the game, not over it'
+    );
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
 
   // 3f. The research games added for each friend (asking for help, shared reading, watch and do,
   // ten-frames, story retell, sound boxes, feelings thermometer, turn-taking): all can be finished.
