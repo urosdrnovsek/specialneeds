@@ -843,9 +843,7 @@
         <div class="help-scene">
           <div
             class="help-teddy actor-wrap"
-            ${a?n`data-drop="use" data-act="give"`:""}
-            role="img"
-            aria-label="Teddy"
+            ${a&&!e.used?n`data-drop="use" data-act="give" role="button" tabindex="0" aria-label="${e.s.use[1]}"`:n`role="img" aria-label="Teddy"`}
           >
             ${g(Rg(e))}
           </div>

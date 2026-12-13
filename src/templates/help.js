@@ -164,9 +164,9 @@ export default {
         <div class="help-scene">
           <div
             class="help-teddy actor-wrap"
-            ${toTeddy ? html`data-drop="use" data-act="give"` : ''}
-            role="img"
-            aria-label="Teddy"
+            ${toTeddy && !t.used
+              ? html`data-drop="use" data-act="give" role="button" tabindex="0" aria-label="${t.s.use[1]}"`
+              : html`role="img" aria-label="Teddy"`}
           >
             ${raw(teddyScene(t))}
           </div>

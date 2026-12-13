@@ -154,6 +154,19 @@ function state(child = {}, goals = null) {
       }
       const glow = page.locator('.stage .help-glow');
       if (await glow.count()) {
+        // What the help points at can be reached with Tab and used with Enter, not only tapped.
+        const kb = await glow
+          .first()
+          .evaluate(
+            e =>
+              !e.closest('[inert],[aria-hidden="true"]') &&
+              e.matches('button:not([disabled]), [tabindex]:not([tabindex="-1"]), a[href], input, select')
+          );
+        assert(
+          kb,
+          'keyboard can reach the help target: ' +
+            (await glow.first().evaluate(e => e.outerHTML.slice(0, 160)))
+        );
         await tap(glow.first(), { force: true });
         await page.waitForTimeout(80);
         continue;
@@ -3767,6 +3780,37 @@ function state(child = {}, goals = null) {
     await page.waitForSelector('.feel-kind.chosen');
     assert.deepEqual(errors, []);
     await context.close();
+  }
+  {
+    // I need help: when the thing goes to Teddy (a ball off the shelf, a book from the bag), Teddy can be
+    // reached with Tab and given it with Enter, like every other help target.
+    let found = false;
+    for (let day = 0; day < 12 && !found; day++) {
+      const { context, page, errors } = await open('#/', { seed: state({ help: 'errorless' }) });
+      await page.evaluate(day => {
+        const real = Date.now.bind(Date);
+        Date.now = () => real() + day * 86400000;
+        location.hash = '#/try/ask-help';
+      }, day);
+      await page.waitForSelector('.help-game');
+      for (let i = 0; i < 10 && !(await page.locator('.help-game.helped').count()); i++) {
+        const glow = page.locator('.stage .help-glow');
+        if (await glow.count()) await glow.first().click({ force: true });
+        else await page.click('[data-act="help"]');
+      }
+      const teddy = page.locator('.help-teddy[data-act="give"]');
+      if (await teddy.count()) {
+        found = true;
+        assert.equal(await teddy.getAttribute('tabindex'), '0');
+        assert.equal(await teddy.getAttribute('role'), 'button');
+        await teddy.focus();
+        await page.keyboard.press('Enter');
+        await page.waitForSelector('.stage.cheer');
+      }
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    assert(found, 'a turn where the thing goes to Teddy');
   }
   {
     // I spy: the find stays marked (a ring round it, the answer beside the clue), and the cheer's
