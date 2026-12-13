@@ -118,12 +118,18 @@ function focusKey(el) {
   );
 }
 
-let suppressClick = false;
+// When a drag ends, the browser may send a click as well; that click is not a tap. Only that one is
+// ignored: a pointer click (detail > 0) right after the drag ends. A key press (Enter on Teddy) or a
+// later tap always counts, also when the browser runs timers late (a busy or background page).
+let dragEndedAt = null;
 function onClick(event) {
-  if (suppressClick) {
-    suppressClick = false;
-    event.preventDefault();
-    return;
+  if (dragEndedAt !== null) {
+    const dragClick = event.detail > 0 && event.timeStamp - dragEndedAt < 400;
+    dragEndedAt = null;
+    if (dragClick) {
+      event.preventDefault();
+      return;
+    }
   }
   const el = event.target.closest('[data-act]');
   if (!el || !root.contains(el) || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
@@ -227,8 +233,8 @@ function onPointerUp(event) {
     from = drag.el.dataset.drag;
   cancelDrag();
   if (moved) {
-    suppressClick = true;
-    setTimeout(() => (suppressClick = false), 0);
+    const at = (dragEndedAt = event.timeStamp);
+    setTimeout(() => dragEndedAt === at && (dragEndedAt = null), 0);
     if (target) view?.drop?.(from, target.dataset.drop, target);
   }
 }

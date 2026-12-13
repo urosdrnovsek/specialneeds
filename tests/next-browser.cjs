@@ -3468,6 +3468,46 @@ function state(child = {}, goals = null) {
     }
   }
   {
+    // The click a browser may send when a drag ends is ignored, and only that one: a key press right
+    // after a drop still counts, also when the page runs its timers late (a busy or background tab).
+    {
+      const seed = state({ band: '5-8', activities: 1 }, []);
+      seed.goals = [{ id: 'ask-break', on: true, targets: ['shop'], learned: [] }];
+      const { context, page, errors } = await open('#/play', {
+        seed,
+        viewport: { width: 1280, height: 800 }
+      });
+      await page.evaluate(() => {
+        const later = window.setTimeout;
+        window.setTimeout = (f, d, ...a) => later(f, d || 1000, ...a);
+      });
+      if (await page.locator('[data-act="reward"]').count()) await page.click('[data-act="reward"] >> nth=0');
+      await page.waitForSelector('.brk.is-busy');
+      // "Break please" dragged a little and let go on nothing: not a tap on it.
+      const b = await page.locator('.brk-word[data-arg="break"]').boundingBox();
+      await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(b.x + b.width / 2 + 30, b.y + b.height / 2, { steps: 5 });
+      await page.mouse.move(b.x + b.width / 2 + 4, b.y + b.height / 2, { steps: 5 });
+      await page.mouse.up();
+      await page.waitForTimeout(150);
+      assert.match(
+        await page.locator('.brk').getAttribute('class'),
+        /is-busy/,
+        'a drag let go on nothing is no tap'
+      );
+      await dragTo(page, '.brk-word[data-arg="break"]', '.brk-teddy');
+      await page.waitForSelector('.brk.is-choose');
+      await dragTo(page, '.brk-teddy', '.brk-corner');
+      await page.waitForSelector('.brk-corner .brk-teddy');
+      await dragTo(page, '.brk-rest >> nth=0', '.brk-teddy');
+      await page.waitForSelector('.brk.is-rest');
+      await page.locator('.brk-teddy[data-act="breathe"]').press('Enter');
+      await page.waitForFunction(() => document.querySelectorAll('.brk-breaths i.on').length === 1);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+
     // Sound match (a sound hunt): a wrong picture says its own first letter; the right ones go in the sack.
     const { context, page, errors } = await open('#/try/first-sounds', { seed: state() });
     await page.waitForSelector('.sounds');
