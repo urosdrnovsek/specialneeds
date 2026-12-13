@@ -1557,9 +1557,10 @@ function state(child = {}, goals = null) {
           // Sample a grid over the letter: most of it shows (the handle may cross it; the rim must not hide it).
           const seen = await page.evaluate(() => {
             // Only the painted parts of the basket count, not the empty corners of its picture box.
-            const art = document.querySelector('.basket .basket-art');
-            art.style.pointerEvents = 'none';
-            art.querySelectorAll('path').forEach(p => (p.style.pointerEvents = 'visiblePainted'));
+            for (const art of document.querySelectorAll('.basket .basket-art')) {
+              art.style.pointerEvents = 'none';
+              art.querySelectorAll('path').forEach(p => (p.style.pointerEvents = 'visiblePainted'));
+            }
             const card = document.querySelector('.in-basket .letter-card');
             const range = document.createRange();
             range.selectNodeContents(card);

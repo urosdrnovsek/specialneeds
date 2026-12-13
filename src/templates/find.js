@@ -9,6 +9,10 @@ import { targetsFor } from '../data/goals.js';
 import { LETTER_WORD } from '../data/words.js';
 import { rng } from '../core/util.js';
 import { teddy, basketArt, shopScene, ICONS } from '../art/scenes.js';
+
+// The same basket picture twice: its handle drawn behind what is in the basket, its body in front. Things
+// in the basket are still inside (the front hides their lower part), but the handle does not cover them.
+const basketBack = basketArt.replace('class="basket-art"', 'class="basket-art basket-back"');
 import { bandStep } from '../core/age.js';
 
 export default {
@@ -98,7 +102,7 @@ export default {
           ${t.phase === 'pay' ? raw('data-drag="basket"') : ''}
           aria-label="Teddy's basket: ${activity.bag.length} things"
         >
-          ${raw(basketArt)}
+          ${raw(basketBack)}${raw(basketArt)}
           <div class="basket-items">
             ${activity.bag.map(
               id =>
