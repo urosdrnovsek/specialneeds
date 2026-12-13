@@ -61,7 +61,9 @@ export default {
       <div class="coins-shop">
         <div class="coins-toy ${t.sold ? 'sold' : ''}">
           ${picture(t.toy)}
-          <span class="price-tag" aria-label="Price ${t.price}">${t.price}</span>
+          ${t.sold
+            ? html`<span class="price-tag yours" aria-label="Paid: it is yours">✓ Yours!</span>`
+            : html`<span class="price-tag" aria-label="Price ${t.price}">${t.price}</span>`}
         </div>
         <button
           class="coins-till ${st.wrongId === 'pay' ? 'nope' : ''}"
@@ -72,25 +74,34 @@ export default {
           ${raw(
             `<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="10" y="34" width="100" height="52" rx="6" fill="#e2675b" stroke="${O}" stroke-width="3"/><rect x="24" y="8" width="72" height="30" rx="4" fill="#2b3a44" stroke="${O}" stroke-width="3"/><text x="60" y="30" font-size="20" font-weight="900" fill="#7ef0b8" text-anchor="middle">${t.sold ? '✔' : have}</text><rect x="30" y="50" width="60" height="8" rx="3" fill="#fbd3c4"/><rect x="30" y="64" width="60" height="8" rx="3" fill="#fbd3c4"/></svg>`
           )}
-          <b>Pay</b>
+          ${t.sold
+            ? html`<span class="till-drawer" aria-label="In the till: ${t.price}"
+                >${t.tray.map(
+                  (v, i) => html`<span class="till-coin" style="--k:${i}">${raw(coinSvg(v))}</span>`
+                )}</span
+              >`
+            : ''}
+          <b>${t.sold ? 'Paid' : 'Pay'}</b>
         </button>
       </div>
-      <div class="coins-tray" data-drop="tray-zone" aria-label="The tray: ${have}">
-        <b>Tray: ${have}</b>
+      <div class="coins-tray" data-drop="tray-zone" aria-label="The tray: ${t.sold ? 0 : have}">
+        <b>Tray: ${t.sold ? 0 : have}</b>
         <span class="coins-in">
-          ${t.tray.length
-            ? t.tray.map(
-                (v, i) =>
-                  html`<button
-                    class="coin-btn in"
-                    data-act="back"
-                    data-arg="${i}"
-                    aria-label="${v} coin in the tray: tap to take it back"
-                  >
-                    ${raw(coinSvg(v))}
-                  </button>`
-              )
-            : html`<i class="coins-empty">empty</i>`}
+          ${t.sold
+            ? html`<i class="coins-empty">The coins went into the till.</i>`
+            : t.tray.length
+              ? t.tray.map(
+                  (v, i) =>
+                    html`<button
+                      class="coin-btn in"
+                      data-act="back"
+                      data-arg="${i}"
+                      aria-label="${v} coin in the tray: tap to take it back"
+                    >
+                      ${raw(coinSvg(v))}
+                    </button>`
+                )
+              : html`<i class="coins-empty">empty</i>`}
         </span>
       </div>
       <div class="coins-purse" role="group" aria-label="Purse">

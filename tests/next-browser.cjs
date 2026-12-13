@@ -766,6 +766,23 @@ function state(child = {}, goals = null) {
       assert.equal(await page.locator('.coins-in .coin-btn').count(), 1);
       await page.click('.coins-in .coin-btn');
       assert.equal(await page.locator('.coins-in .coin-btn').count(), 0);
+      // Paying the exact amount: the coins go into the till's drawer and stay there to see, the tray
+      // is empty, and the price tag says the toy is yours.
+      const price = Number(await page.locator('.price-tag').innerText());
+      let left = price;
+      for (const c of [10, 5, 2, 1])
+        while (left >= c) {
+          await page.click(`[data-act="coin"][data-arg="${c}"]`);
+          left -= c;
+        }
+      await page.click('[data-act="pay"]');
+      await page.waitForSelector('.price-tag.yours');
+      const paid = await page
+        .locator('.till-drawer .coin text')
+        .evaluateAll(ts => ts.reduce((a, t) => a + Number(t.textContent), 0));
+      assert.equal(paid, price, 'the paid coins are in the till');
+      assert.equal(await page.locator('.coins-in .coin-btn').count(), 0, 'the tray is empty');
+      assert.match(await page.locator('.coins-tray').innerText(), /went into the till/);
       assert.deepEqual(errors, []);
       await context.close();
     }
@@ -844,6 +861,25 @@ function state(child = {}, goals = null) {
       assert.equal((await page.locator('.lost-item.out').count()) <= 1, true);
       await dragTo(page, '.lost-chip.k-colour', '[data-drop="gap-colour"]');
       assert.equal(await page.locator('.form-gap.full').count(), 2);
+      // Found: the card says so, and the found thing leaves an empty dashed space on the shelf.
+      for (let i = 0; i < 20 && !(await page.locator('.stage.cheer').count()); i++) {
+        const glow = page.locator('.stage .help-glow');
+        if (await glow.count()) await glow.first().click({ force: true });
+        else await page.click('[data-act="help"]');
+        await page.waitForTimeout(150);
+      }
+      assert.equal(await page.locator('.lost-mine.found').count(), 1);
+      assert.match(await page.locator('.lost-mine .lab-chip').innerText(), /^found$/i);
+      assert.equal(await page.locator('.lost-item.out').count(), 1);
+      await page.waitForTimeout(500);
+      assert.equal(
+        await page
+          .locator('.lost-item.out')
+          .evaluate(e => [getComputedStyle(e.querySelector('svg')).opacity, getComputedStyle(e).outlineStyle])
+          .then(v => v.join()),
+        '0,dashed',
+        'an empty space, not a dark shadow'
+      );
       assert.deepEqual(errors, []);
       await context.close();
     }

@@ -110,8 +110,12 @@ export default {
           </button>`
         : html`<span class="form-gap" data-drop="gap-${k}" aria-label="Empty gap for the ${k}">${k}</span>`;
     return html`<div class="lostdesk">
-      <div class="lost-mine" role="img" aria-label="What you lost: a ${name(t.mine)}">
-        <span class="lab-chip">Lost</span>${raw(lostSvg(t.mine))}
+      <div
+        class="lost-mine ${st.done ? 'found' : ''}"
+        role="img"
+        aria-label="${st.done ? 'Found' : 'What you lost'}: a ${name(t.mine)}"
+      >
+        <span class="lab-chip">${st.done ? 'Found' : 'Lost'}</span>${raw(lostSvg(t.mine))}
       </div>
       <div class="lost-shelf" role="img" aria-label="The lost property shelf">
         ${t.shelf.map(
