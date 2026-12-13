@@ -1137,18 +1137,21 @@
   width: 90px;
   height: 90px;
 }
+/* The letter planks fill the gap between the two banks, level with them, so the walker crosses on one
+   path: from the bank onto the planks and off onto the far bank. */
 .bridge-river {
+  --plank: 58px;
   position: relative;
   width: min(640px, 100%);
   display: grid;
-  grid-template-columns: 60px 1fr 60px;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   padding: 50px 0 34px;
   border-radius: 16px;
   background: linear-gradient(transparent 58%, #5aa9d6 58%);
 }
 .bridge-bank {
-  height: 80px;
+  height: calc(52px + 8px + var(--plank));
   align-self: end;
   background: #8bc26a;
   border: 3px solid var(--ex-ink, #2b2118);
@@ -1171,7 +1174,7 @@
 }
 .bridge-plank {
   min-width: 64px;
-  height: 58px;
+  height: var(--plank);
   display: grid;
   place-items: center;
   border: 3px dashed var(--ex-ink, #2b2118);
@@ -1187,11 +1190,22 @@
 .bridge-walker {
   position: absolute;
   left: 2px;
-  bottom: 112px;
+  bottom: calc(34px + 52px + 8px + var(--plank));
   width: 54px;
+}
+.bridge-walker svg {
+  display: block;
 }
 .bridge-river.crossed .bridge-walker {
   animation: walk-across 2s ease-in-out forwards;
+}
+.bridge-river.crossed .bridge-walker svg {
+  animation: walk-step 0.25s ease-in-out 8 alternate;
+}
+@keyframes walk-step {
+  to {
+    transform: translateY(-4px) rotate(3deg);
+  }
 }
 @keyframes walk-across {
   to {
@@ -2215,16 +2229,14 @@
     height: 64px;
   }
   .bridge-river {
-    grid-template-columns: 30px 1fr 30px;
+    --plank: 50px;
   }
   .bridge-plank {
     min-width: 48px;
-    height: 50px;
     font-size: 1.3rem;
   }
   .bridge-walker {
     width: 40px;
-    bottom: 100px;
   }
   .bridge-stone {
     min-width: 58px;

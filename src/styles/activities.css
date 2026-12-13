@@ -901,31 +901,83 @@ button.more-play {
   width: 112px;
   height: 96px;
 }
+/* The finished pictures stay in view (with reduced motion they are shown at once):
+   - the tower falls into a messy heap on the ground beside Teddy;
+   - Teddy floats up with the balloons and gets smaller as he rises, so the balloons stay inside the
+     scene; his shadow stays on the ground;
+   - the basket goes into Teddy's paws, then Teddy hops. */
+.more-tower {
+  --bw: 64px;
+  --bh: 34px;
+}
+.blk:nth-child(1) {
+  --tx: -0.08;
+  --ty: 0;
+  --tr: -4deg;
+}
+.blk:nth-child(2) {
+  --tx: 1.02;
+  --ty: 1;
+  --tr: 3deg;
+}
+.blk:nth-child(3) {
+  --tx: 0.12;
+  --ty: 1;
+  --tr: 8deg;
+}
+.blk:nth-child(4) {
+  --tx: 0.98;
+  --ty: 2;
+  --tr: -7deg;
+}
+.blk:nth-child(5) {
+  --tx: 0.55;
+  --ty: 2;
+  --tr: 12deg;
+}
 .ask.more.k-tower.gone .blk {
-  animation: tumble 0.8s ease-in forwards;
-}
-.ask.more.k-tower.gone .blk:nth-child(odd) {
-  animation-name: tumble-left;
-}
-.ask.more.k-bunch.gone .more-play {
-  animation: float-away 1.6s ease-in forwards;
-}
-.ask.more.k-basket.gone .teddy-wrap svg {
-  animation: hop 0.7s ease-out;
+  animation: tumble 0.8s cubic-bezier(0.5, 0, 0.75, 1.1) calc((4 - var(--i)) * 0.06s) forwards;
 }
 @keyframes tumble {
   to {
-    transform: translate(70px, calc(var(--i) * 30px + 40px)) rotate(80deg);
+    transform: translate(calc(var(--tx) * var(--bw)), calc(var(--ty) * var(--bh))) rotate(var(--tr));
   }
 }
-@keyframes tumble-left {
-  to {
-    transform: translate(-70px, calc(var(--i) * 30px + 40px)) rotate(-80deg);
-  }
+.ask.more.k-bunch.gone .more-teddy {
+  transform-origin: 50% 100%;
+  animation: float-away 1.6s ease-in-out forwards;
+}
+.ask.more.k-bunch.gone .more-teddy .teddy > ellipse:first-child {
+  opacity: 0;
+}
+.ask.more.k-bunch.gone .more-play::after {
+  content: '';
+  position: absolute;
+  left: 18%;
+  bottom: 1px;
+  width: 64%;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(46, 58, 63, 0.12);
 }
 @keyframes float-away {
   to {
-    transform: translateY(-120px);
+    transform: translateY(var(--rise, -60px)) scale(0.75);
+  }
+}
+.more-apples {
+  --tw: 120px;
+}
+.ask.more.k-basket.gone .more-apples {
+  position: relative;
+  animation: give-basket 0.6s ease-in-out forwards;
+}
+.ask.more.k-basket.gone .more-play {
+  animation: hop 0.6s ease-out 0.6s;
+}
+@keyframes give-basket {
+  to {
+    transform: translate(calc(-6px - 56px - var(--tw) / 2), -2px);
   }
 }
 @media (max-width: 640px) {
@@ -997,7 +1049,7 @@ button.more-play {
     font-size: 0.95rem;
   }
   .more-scene {
-    min-height: 200px;
+    min-height: 214px;
   }
   .more-play .teddy-wrap,
   .more-teddy,
@@ -1006,16 +1058,31 @@ button.more-play {
   }
   /* Five blocks of 26px reach Teddy's height (137px when Teddy is 96px wide). */
   .more-tower {
+    --bw: 54px;
+    --bh: 26px;
     height: calc(var(--need) * 26px);
   }
   .blk {
     height: 26px;
     width: 54px;
   }
-  /* Teddy's paw is at (73, 94) when Teddy is 96px wide. */
+  /* Teddy's paw is at (73, 94) when Teddy is 96px wide; the balloons are drawn at 70%, so the strings
+     meet at (28, 139) and the bunch fits inside the scene. */
   .more-bunch {
-    left: 33px;
-    top: -106px;
+    width: 112px;
+    height: 140px;
+    left: 45px;
+    top: -45px;
+  }
+  .ask.more.k-bunch {
+    --rise: -40px;
+  }
+  .more-apples {
+    --tw: 96px;
+  }
+  /* A smaller "more" button, so the whole game fits a phone screen. */
+  .ask.more .board {
+    grid-template-columns: minmax(0, 92px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1023,9 +1090,7 @@ button.more-play {
   button.more-play {
     animation: none;
   }
-  .room-toy.new,
-  .ask.more.gone .blk,
-  .ask.more.gone .more-play {
+  .room-toy.new {
     animation: none !important;
   }
 }

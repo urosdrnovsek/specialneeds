@@ -3251,6 +3251,223 @@ function state(child = {}, goals = null) {
     await served('cookie', '8-12', { width: 1100, height: 820 }, 'no-preference');
   }
   {
+    // More, more, more (ages 3-5): the finished picture stays in the scene, with motion on and as the
+    // reduced-motion still. The tower falls into a heap on the ground beside Teddy (its blocks once fell
+    // out of the scene); Teddy floats up with all the balloons inside the scene and leaves his shadow on
+    // the ground; the basket goes into Teddy's paws. On a phone the game fits without scrolling.
+    for (const [vp, motion] of [
+      [{ width: 1100, height: 820 }, 'no-preference'],
+      [{ width: 360, height: 640 }, 'reduce'],
+      [{ width: 360, height: 640 }, 'no-preference']
+    ]) {
+      const { context, page, errors } = await open('#/try/ask-more', {
+        seed: state({ band: '3-5', help: 'errorless' }),
+        viewport: vp
+      });
+      await page.emulateMedia({ reducedMotion: motion });
+      await page.evaluate(() => (window.__pace = 1));
+      const kinds = [];
+      for (let round = 0; round < 3; round++) {
+        await page.waitForSelector('.ask.more:not(.gone)');
+        await page.waitForTimeout(400);
+        const fit = await page.evaluate(() => {
+          const st = document.querySelector('.stage');
+          return st.scrollHeight - st.clientHeight;
+        });
+        for (let i = 0; i < 20 && !(await page.locator('.ask.more.gone').count()); i++) {
+          const glow = page.locator('.stage .help-glow');
+          if (await glow.count()) await glow.first().click({ force: true });
+          await page.waitForTimeout(150);
+        }
+        await page.evaluate(() =>
+          Promise.all(
+            document
+              .querySelector('.more-scene')
+              .getAnimations({ subtree: true })
+              .filter(a => a.effect.getTiming().iterations !== Infinity)
+              .map(a => a.finished)
+          )
+        );
+        const s = await page.evaluate(() => {
+          const r = e => e.getBoundingClientRect();
+          const scene = r(document.querySelector('.more-scene'));
+          const ground =
+            scene.bottom - parseFloat(getComputedStyle(document.querySelector('.more-scene')).paddingBottom);
+          const kind = document.querySelector('.ask.more').className.match(/k-(\w+)/)[1];
+          const items = [
+            ...document.querySelectorAll('.blk, .more-bunch .bln, .more-apples, .more-teddy')
+          ].map(r);
+          const teddy = r(document.querySelector('.more-teddy .teddy'));
+          const blocks = [...document.querySelectorAll('.blk')].map(r);
+          const line = document.querySelector('.more-tower');
+          const basket = document.querySelector('.more-apples');
+          const shadow = document.querySelector('.more-teddy .teddy > ellipse');
+          return {
+            still: !!document.querySelector('.ask.more.gone'),
+            kind,
+            inside: items.every(
+              b =>
+                b.top >= scene.top - 1 &&
+                b.bottom <= scene.bottom + 1 &&
+                b.left >= scene.left - 1 &&
+                b.right <= scene.right + 1
+            ),
+            fell: blocks.length ? Math.min(...blocks.map(b => b.top)) > r(line).top + 40 : null,
+            onGround: blocks.length ? blocks.every(b => b.bottom <= ground + 4) : null,
+            floats: teddy.bottom < ground - 12,
+            shadowLeft: getComputedStyle(shadow).opacity === '0',
+            held: basket
+              ? r(basket).left < teddy.left + teddy.width / 2 &&
+                r(basket).right > teddy.left + teddy.width / 2
+              : null
+          };
+        });
+        const where = `More (${s.kind}) ${vp.width} ${motion}`;
+        assert(fit <= 1, `${where}: the game fits without scrolling (${fit}px)`);
+        assert(
+          s.still && s.inside,
+          `${where}: the finished picture is inside the scene ${JSON.stringify(s)}`
+        );
+        if (s.kind === 'tower')
+          assert(s.fell && s.onGround, `${where}: a heap on the ground ${JSON.stringify(s)}`);
+        if (s.kind === 'bunch') assert(s.floats && s.shadowLeft, `${where}: Teddy floats, shadow left below`);
+        if (s.kind === 'basket') assert(s.held && !s.floats, `${where}: the basket is in Teddy's paws`);
+        kinds.push(s.kind);
+      }
+      assert.deepEqual([...kinds].sort(), ['basket', 'bunch', 'tower']);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+  }
+  {
+    // Sound bridge: the letter planks are level with both banks, so the explorer walks from the bank
+    // onto the planks and off onto the far bank (they once floated above a lower beam and passed
+    // through the letters). The bridge is exactly as wide as its planks.
+    for (const vp of [
+      { width: 1100, height: 820 },
+      { width: 360, height: 640 }
+    ]) {
+      const { context, page, errors } = await open('#/try/sound-bridge', {
+        seed: state({ band: '5-8', help: 'errorless' }),
+        viewport: vp
+      });
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.evaluate(() => (window.__pace = 1));
+      await page.waitForSelector('.bridge-river');
+      const geo = () =>
+        page.evaluate(() => {
+          const r = e => e.getBoundingClientRect();
+          const walker = r(document.querySelector('.bridge-walker'));
+          const banks = [...document.querySelectorAll('.bridge-bank')].map(r);
+          const planks = [...document.querySelectorAll('.bridge-plank')].map(r);
+          const st = document.querySelector('.stage');
+          return {
+            feet: walker.bottom,
+            left: walker.left,
+            right: walker.right,
+            tops: [...banks, ...planks].map(b => b.top),
+            joins: [planks[0].left - banks[0].right, banks[1].left - planks[planks.length - 1].right],
+            farBank: banks[1],
+            scroll: st.scrollHeight - st.clientHeight
+          };
+        });
+      const a = await geo();
+      assert(
+        a.tops.every(t => Math.abs(t - a.feet) <= 1),
+        `${vp.width}: one level path ${JSON.stringify(a)}`
+      );
+      assert(
+        a.joins.every(j => Math.abs(j) <= 1),
+        `${vp.width}: the planks meet both banks`
+      );
+      for (let i = 0; i < 12 && !(await page.locator('.bridge-river.crossed').count()); i++) {
+        const glow = page.locator('.stage .help-glow');
+        if (await glow.count()) await glow.first().click({ force: true });
+        await page.waitForTimeout(200);
+      }
+      await page.waitForSelector('.bridge-river.crossed');
+      await page.evaluate(() =>
+        Promise.all(
+          document
+            .querySelector('.bridge-river')
+            .getAnimations({ subtree: true })
+            .map(x => x.finished)
+        )
+      );
+      const b = await geo();
+      assert(Math.abs(b.feet - a.feet) <= 1, `${vp.width}: still on the path`);
+      assert(
+        b.left >= b.farBank.left - 1 && b.right <= b.farBank.right + 1,
+        `${vp.width}: across, on the far bank ${JSON.stringify(b)}`
+      );
+      assert(b.scroll <= 1);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+  }
+  {
+    // Plan it, do it (throw): the beanbag lands inside the open box. It is drawn after the box's back and
+    // before its front panel, and its top shows above the rim (it was once painted over a closed box).
+    const { pathToFileURL } = require('url');
+    const src = f => pathToFileURL(path.join(root, 'src', f)).href;
+    const { moveActor } = await import(src('templates/move.js'));
+    const art = moveActor('throw', 2);
+    const fly = art.indexOf('class="t-fly"'),
+      inside = art.indexOf('fill="#6e4a2a"'),
+      front = art.indexOf('<rect x="170" y="164"');
+    assert(inside >= 0 && fly > inside && front > fly, 'box back, then the beanbag, then the front panel');
+    const [, y] = art.slice(fly).match(/<image[^>]* y="([\d.]+)"/) || art.slice(fly).match(/ y="([\d.]+)"/);
+    assert(Number(y) < 164, 'the top of the beanbag shows above the rim');
+  }
+  {
+    // A redraw keeps what is already on screen still: adding a counter to the ten-frame animates only
+    // the new one (every counter once dropped in again on each tap). Feedback still plays every time:
+    // the same wrong stone splashes again on a second tap.
+    const running = page =>
+      page.evaluate(() =>
+        document
+          .querySelector('#root')
+          .getAnimations({ subtree: true })
+          .filter(a => a.playState === 'running' && a.effect.getTiming().iterations !== Infinity)
+          .map(a => a.animationName)
+      );
+    {
+      const { context, page, errors } = await open('#/try/ten-frame', {
+        seed: state({ band: '3-5', help: 'errorless' })
+      });
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.waitForSelector('.tf-frame');
+      for (let i = 0; i < 4; i++) {
+        await page.click('[data-act="addRed"]');
+        await page.waitForTimeout(50);
+        const drops = (await running(page)).filter(n => n === 'drop-in').length;
+        assert.equal(drops, 1, `counter ${i + 1}: only the new one drops in`);
+        await page.waitForTimeout(400);
+      }
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      const { context, page, errors } = await open('#/try/sound-bridge', { seed: state({ band: '5-8' }) });
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.waitForSelector('.bridge-river');
+      await page.click('[data-act="help"]');
+      const good = await page.locator('.stage .help-glow').getAttribute('data-arg');
+      const wrong = await page
+        .locator(`.bridge-stone:not([data-arg="${good}"])`)
+        .first()
+        .getAttribute('data-arg');
+      for (let i = 0; i < 2; i++) {
+        await page.click(`.bridge-stone[data-arg="${wrong}"]`);
+        await page.waitForTimeout(50);
+        assert((await running(page)).includes('splash'), `wrong tap ${i + 1}: the stone splashes`);
+        await page.waitForTimeout(700);
+      }
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+  }
+  {
     // Sound match (a sound hunt): a wrong picture says its own first letter; the right ones go in the sack.
     const { context, page, errors } = await open('#/try/first-sounds', { seed: state() });
     await page.waitForSelector('.sounds');

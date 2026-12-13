@@ -37,7 +37,9 @@ export function render(fresh = false) {
     key = !fresh && active && root.contains(active) ? focusKey(active) : null;
   // A game that scrolls inside its frame keeps its place when the screen is redrawn after a tap.
   const kept = fresh ? null : root.querySelector('.stage')?.scrollTop;
+  const was = fresh ? null : animTimes();
   root.innerHTML = String(view.render());
+  keepAnimations(was);
   if (kept) {
     const stage = root.querySelector('.stage');
     if (stage) stage.scrollTop = kept;
@@ -58,6 +60,45 @@ export function render(fresh = false) {
   }
   view.mounted?.(root);
   startScan();
+}
+
+// A redraw replaces the whole screen, which would start every CSS animation again: each counter on a
+// ten-frame would drop in again whenever another one is added. So an animation on a thing that was
+// already there (same place, class, animation and label) carries on from where it was, and only new
+// things animate in. Feedback that should play again on every tap (a wrong-answer shake, a splash, a
+// drum hit, a spinner, Teddy or the puppets showing an action again) is left to start afresh.
+const REPLAY =
+  /^(nope|splash|wobble|help-wobble|drum-hit|music-jump|note-up|burst|spin|rh-|halo|ripple|t-|pup-)/;
+let started = [];
+function animKey(a) {
+  const el = a.effect?.target;
+  if (!el || !root.contains(el)) return null;
+  let path = '';
+  for (let n = el; n && n !== root; n = n.parentElement) {
+    let i = 0;
+    for (let s = n.previousElementSibling; s; s = s.previousElementSibling) i++;
+    path = i + '>' + path;
+  }
+  const label = el.getAttribute('data-arg') ?? el.getAttribute('aria-label') ?? '';
+  return [path, el.getAttribute('class'), a.effect.pseudoElement || '', a.animationName, label].join('|');
+}
+function animTimes() {
+  const times = new Map();
+  for (const a of started) {
+    const key = animKey(a);
+    if (key && a.currentTime !== null) times.set(key, a.currentTime);
+  }
+  return times;
+}
+function keepAnimations(was) {
+  started = root.getAnimations
+    ? root.getAnimations({ subtree: true }).filter(a => a.animationName && !REPLAY.test(a.animationName))
+    : [];
+  if (!was?.size) return;
+  for (const a of started) {
+    const t = was.get(animKey(a));
+    if (t !== undefined) a.currentTime = t;
+  }
 }
 
 /** The first element matching `selector` that can take keyboard focus (not a picture that only

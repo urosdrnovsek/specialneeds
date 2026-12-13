@@ -456,12 +456,12 @@ function pileArt(t, kind) {
   if (kind === 'bunch') {
     const b = BALLOONS.slice(0, t.count);
     return raw(
-      `<svg class="more-bunch" viewBox="0 0 160 200" aria-hidden="true">${b
+      `<svg class="more-bunch" viewBox="0 0 160 200" aria-hidden="true"><g>${b
         .map(
           ([x, y]) =>
             `<path d="M${x} ${y + 22}Q${(x + 40) / 2 + 6} ${(y + 200) / 2} 40 198" fill="none" stroke="#6a7780" stroke-width="1.6"/>`
         )
-        .join('')}${b
+        .join('')}</g>${b
         .map(
           ([x, y], i) =>
             `<g class="bln" style="--i:${i}"><ellipse cx="${x}" cy="${y}" rx="16" ry="20" fill="${BLOCK[i % BLOCK.length]}" stroke="#2e3a3f" stroke-width="2"/><path d="M${x - 3} ${y + 20}L${x} ${y + 25}L${x + 3} ${y + 20}Z" fill="${BLOCK[i % BLOCK.length]}" stroke="#2e3a3f" stroke-width="1.5"/><ellipse cx="${x - 6}" cy="${y - 8}" rx="4" ry="6" fill="#fff" opacity=".5"/></g>`

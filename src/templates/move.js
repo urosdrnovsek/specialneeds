@@ -90,6 +90,10 @@ const look = (x, y) =>
   `<path class="t-look" d="M82 54L${x} ${y}" stroke="#7aa6c9" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round" fill="none"/>`;
 const fly = (id, [x0, y0], [x, y], size, lift = 40) =>
   `<g class="t-fly" style="--dx:${Math.round(x0 - x)}px;--dy:${Math.round(y0 - y)}px;--lift:${-lift}px">${pic(id, x - size / 2, y - size / 2, size)}</g>`;
+// The open box for the throw, in two layers so the beanbag lands inside it: the back (open flaps,
+// the dark inside and the right side) is behind the beanbag, the front panel in front of it.
+const BOX_BACK = `<path d="M180 156H224L221 141H184Z" fill="#c08850" stroke="${OUT_LINE}" stroke-width="2.5" stroke-linejoin="round"/><path d="M170 164L180 156L171 145L161 152Z" fill="#c08850" stroke="${OUT_LINE}" stroke-width="2.5" stroke-linejoin="round"/><path d="M170 164L180 156H224L214 164Z" fill="#6e4a2a" stroke="${OUT_LINE}" stroke-width="2.5" stroke-linejoin="round"/><path d="M214 164L224 156V188L214 196Z" fill="#c08850" stroke="${OUT_LINE}" stroke-width="2.5" stroke-linejoin="round"/>`;
+const BOX_FRONT = `<rect x="170" y="164" width="44" height="32" fill="#d9a066" stroke="${OUT_LINE}" stroke-width="2.5" stroke-linejoin="round"/><path d="M192 166V194" stroke="#b37a3e" stroke-width="2"/>`;
 const ROPE = `<path d="M110 193q5 -5 10 0t10 0t10 0" fill="none" stroke="#d9534f" stroke-width="5" stroke-linecap="round"/>`;
 const COAT = '#3f8f5f';
 const coat = (open, zip) =>
@@ -99,11 +103,11 @@ const coat = (open, zip) =>
 
 export const SHOW = {
   throw: [
-    () => ({ arms: arm('l') + arm('r', 0, { hold: 'beanbag', size: 30 }), back: look(196, 168) }),
+    () => ({ arms: arm('l') + arm('r', 0, { hold: 'beanbag', size: 30 }), back: look(196, 160) }),
     () => ({ arms: arm('l') + arm('r', -160, { hold: 'beanbag', size: 30 }) }),
     () => ({
       arms: arm('l') + arm('r', -78, { from: -160 }),
-      back: fly('beanbag', paw('r', -160), [196, 170], 26, 60)
+      back: fly('beanbag', paw('r', -160), [194, 163], 26, 60)
     })
   ],
   balance: [
@@ -156,8 +160,13 @@ export function moveActor(target, i) {
     i < 0
       ? { arms: arm('l') + arm('r', 0, target === 'throw' ? { hold: 'beanbag', size: 30 } : {}) }
       : steps[Math.min(steps.length - 1, i)]();
-  const props = target === 'throw' ? pic('box', 168, 148, 56) : '';
-  return stage({ ...spec, back: props + (spec.back || ''), cls: spec.cls || '' });
+  const box = target === 'throw';
+  return stage({
+    ...spec,
+    back: (box ? BOX_BACK : '') + (spec.back || ''),
+    front: (spec.front || '') + (box ? BOX_FRONT : ''),
+    cls: spec.cls || ''
+  });
 }
 
 export default {
