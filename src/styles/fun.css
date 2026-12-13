@@ -598,7 +598,7 @@
   align-items: center;
   width: min(260px, 70vw);
   /* What the monster says goes above its head, in space kept for it, so it never covers the monster. */
-  padding-top: 52px;
+  padding-top: 60px;
 }
 .monster {
   width: 100%;

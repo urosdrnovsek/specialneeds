@@ -33,6 +33,9 @@ const PART_NAME = {
 const valueName = (f, v) =>
   f === 'colour' ? v : f === 'eyes' ? NUM[v] : v === 'none' ? `no ${f}` : f === 'hat' ? 'hat' : v;
 
+/** What the half-awake monster says when a part does not match the order. */
+export const complaintFor = (order, f) => `Yawn… The order says ${PARTS[f].say(order[f])}.`;
+
 /** The order as a sentence: “Make a green monster with three eyes and no horns.” */
 export function orderText(order) {
   const colour = order.colour;
@@ -233,8 +236,10 @@ export default {
       const f = Object.keys(t.order).find(x => t.monster[x] !== t.order[x]);
       if (f) {
         st.wrongId = 'wake';
-        t.complaint = `Yawn… The order says ${PARTS[f].say(t.order[f])}. I have ${PARTS[f].say(t.monster[f])}.`;
-        st.wrongSay = t.complaint;
+        // The bubble says what the order wants (short, so it fits above the monster); the caption also
+        // says what it has instead.
+        t.complaint = complaintFor(t.order, f);
+        st.wrongSay = `${t.complaint} I have ${PARTS[f].say(t.monster[f])}.`;
         return 'wrong';
       }
       t.awake = true;

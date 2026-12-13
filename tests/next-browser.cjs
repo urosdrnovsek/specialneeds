@@ -1702,6 +1702,12 @@ function state(child = {}, goals = null) {
     }
     // What the monster says never covers it, and the workshop fits without scrolling on a phone, a
     // portrait tablet and a laptop, before and after waking it.
+    const { complaintFor: complaint, PARTS: P } = await import(
+      require('url').pathToFileURL(path.join(root, 'src/templates/fun/monster.js')).href
+    );
+    const longest = Object.entries(P)
+      .flatMap(([f, p]) => p.values.map(v => complaint({ [f]: v }, f)))
+      .sort((a, b) => b.length - a.length)[0];
     for (const [w, h] of [
       [360, 640],
       [600, 900],
@@ -1716,7 +1722,8 @@ function state(child = {}, goals = null) {
       const look = () =>
         page.evaluate(() => {
           const s = document.querySelector('.stage'),
-            b = document.querySelector('.mon-body').getBoundingClientRect(),
+            // The whole drawing area: a hat on long legs reaches its very top.
+            b = document.querySelector('.monster').getBoundingClientRect(),
             say = document.querySelector('.mon-says')?.getBoundingClientRect();
           const covers =
             say &&
@@ -1729,6 +1736,8 @@ function state(child = {}, goals = null) {
       assert.equal((await look()).over <= 1, true, `${w}×${h}: fits before waking`);
       await page.click('[data-act="wake"]');
       await page.waitForSelector('.mon-says');
+      // Whatever the order, the longest thing it can say still does not cover it.
+      await page.evaluate(t => (document.querySelector('.mon-says').textContent = t), longest);
       const after = await look();
       assert(after.over <= 1, `${w}×${h}: fits after waking (${after.over}px)`);
       assert.equal(after.covers, false, `${w}×${h}: what it says does not cover the monster`);
