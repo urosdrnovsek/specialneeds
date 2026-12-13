@@ -3813,6 +3813,70 @@ function state(child = {}, goals = null) {
     assert(found, 'a turn where the thing goes to Teddy');
   }
   {
+    // Arrow keys move between the things in a game by where they are on screen (no wrapping at the
+    // edge), so a keyboard player crosses a grid of cards without many Tab presses. From the first thing
+    // in the game, the arrows reach every other one.
+    for (const [id, band] of [
+      ['pairs', '5-8'],
+      ['star-grid', '3-5'],
+      ['party-budget', '8-12'],
+      ['spot-diff', '3-5']
+    ]) {
+      const { context, page, errors } = await open('#/try/' + id, {
+        seed: state({ band }),
+        viewport: { width: 1100, height: 820 }
+      });
+      await page.evaluate(() => (window.__pace = 50));
+      await page.waitForSelector('.stage');
+      const n = await page.evaluate(() => {
+        const els = [
+          ...document.querySelectorAll(
+            '.stage button:not([disabled]), .stage [tabindex]:not([tabindex="-1"]), .stage a[href]'
+          )
+        ].filter(e => e.getBoundingClientRect().width && !e.closest('[inert],[aria-hidden="true"]'));
+        els.forEach((e, i) => e.setAttribute('data-k', i));
+        return els.length;
+      });
+      const at = () => page.evaluate(() => document.activeElement?.getAttribute('data-k'));
+      const seen = new Set(['0']),
+        queue = ['0'];
+      while (queue.length) {
+        const i = queue.shift();
+        for (const key of ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp']) {
+          await page.locator(`[data-k="${i}"]`).focus();
+          await page.keyboard.press(key);
+          const j = await at();
+          if (j != null && !seen.has(j)) (seen.add(j), queue.push(j));
+        }
+      }
+      assert.equal(seen.size, n, `${id}: the arrows reach all ${n} things in the game`);
+      if (id === 'pairs') {
+        const where = () =>
+          page.evaluate(() => {
+            const r = document.activeElement.getBoundingClientRect();
+            return [Math.round(r.left), Math.round(r.top)];
+          });
+        await page.locator('.pair-card').first().focus();
+        const [x0, y0] = await where();
+        await page.keyboard.press('ArrowRight');
+        const [x1, y1] = await where();
+        assert(x1 > x0 && y1 === y0, 'right: the next card in the row');
+        await page.keyboard.press('ArrowDown');
+        const [x2, y2] = await where();
+        assert(x2 === x1 && y2 > y1, 'down: the card below');
+        await page.keyboard.press('ArrowUp');
+        await page.keyboard.press('ArrowUp');
+        assert.deepEqual(await where(), [x1, y1], 'no wrapping past the top row');
+        // Enter still turns the focused card.
+        assert.equal(await page.locator('.pair-card.up').count(), 0);
+        await page.keyboard.press('Enter');
+        await page.waitForSelector('.pair-card.up');
+      }
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+  }
+  {
     // I spy: the find stays marked (a ring round it, the answer beside the clue), and the cheer's
     // glow sits behind the game so the finished picture keeps its true colours.
     const { context, page, errors } = await open('#/try/spy-clues', { seed: state() });

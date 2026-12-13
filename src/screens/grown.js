@@ -1077,9 +1077,10 @@ const PAGES = {
       <h2>Ways to play</h2>
       <p>
         Everything works with a tap. Things that can be dragged can also be tapped: tap the thing, then tap
-        where it goes (or just tap where it goes). Keyboards work with Tab and Enter. For a single switch,
-        choose <b>One switch</b> in Child settings; choices light up in turn and the switch (Space or Enter)
-        chooses. <b>Look or rest to choose</b> suits eye-gaze and head pointers.
+        where it goes (or just tap where it goes). Keyboards work with Tab and Enter, and the arrow keys move
+        to the next thing in a game in that direction. For a single switch, choose <b>One switch</b> in Child
+        settings; choices light up in turn and the switch (Space or Enter) chooses.
+        <b>Look or rest to choose</b> suits eye-gaze and head pointers.
       </p>
       <h2>Your photos and your voice</h2>
       <p>

@@ -274,7 +274,46 @@ function stopScan() {
   clearInterval(scanTimer);
   scanTimer = null;
 }
+// ---------- arrow keys: move between the things in a game by where they are on screen ----------
+const ARROWS = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] };
+const FOCUSABLE = 'button:not([disabled]), [tabindex]:not([tabindex="-1"]), a[href]';
+
+/** The nearest focusable thing in the game in the arrow's direction (or null: no wrapping). */
+export function nextByArrow(from, key, stage) {
+  const [dx, dy] = ARROWS[key];
+  const box = r => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+  const at = box(from.getBoundingClientRect());
+  let best = null,
+    bestScore = Infinity;
+  for (const el of stage.querySelectorAll(FOCUSABLE)) {
+    if (el === from || el.contains(from) || el.closest('[inert], [aria-hidden="true"]')) continue;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) continue;
+    const c = box(r);
+    const along = (c.x - at.x) * dx + (c.y - at.y) * dy; // how far in the arrow's direction
+    if (along <= 2) continue;
+    const across = Math.abs((c.x - at.x) * dy) + Math.abs((c.y - at.y) * dx); // how far off to the side
+    const score = along + 2 * across;
+    if (score < bestScore) ((best = el), (bestScore = score));
+  }
+  return best;
+}
+
+function onArrow(event) {
+  if (!ARROWS[event.key] || scanTimer || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
+    return false;
+  const from = document.activeElement;
+  const stage = from?.closest?.('.stage');
+  if (!stage || from.matches('input, textarea, select, [role="slider"]')) return false;
+  const to = nextByArrow(from, event.key, stage);
+  if (!to) return false;
+  event.preventDefault();
+  to.focus();
+  return true;
+}
+
 function onKey(event) {
+  if (onArrow(event)) return;
   if (![' ', 'Enter'].includes(event.key)) return;
   // A drawn object that works like a button (Teddy to breathe with, a place to go to) answers Enter and
   // Space the way a real button does.
