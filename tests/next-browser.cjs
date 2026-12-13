@@ -1270,6 +1270,29 @@ function state(child = {}, goals = null) {
     // The monster's feet stand on the ground line with short and long legs.
     for (const legs of PARTS.legs.values)
       assert.match(monsterSvg({ legs, eyes: '2' }), /cy="186" rx="15" ry="6"/);
+    // Asleep its eyes are closed but can still be counted; woken while it does not match the order they
+    // are half open; awake they are wide open, its arms are up and it roars. Only the body moves: the
+    // ground line is drawn outside it.
+    for (const eyes of ['1', '2', '3']) {
+      const m = { legs: 'short', eyes, horns: 'horns', hat: 'hat' };
+      const asleep = monsterSvg(m, 'asleep'),
+        drowsy = monsterSvg(m, 'drowsy'),
+        awake = monsterSvg(m, 'dance');
+      assert.equal((asleep.match(/<circle/g) || []).length, 0, `${eyes}: asleep, eyes closed`);
+      assert.equal(
+        (asleep.match(/Q\d+ \d+ \d+ \d+" fill="none" stroke="#2e3a3f" stroke-width="3"/g) || []).length,
+        +eyes,
+        `${eyes}: a lid for each eye`
+      );
+      assert.match(asleep, /class="mon-z"/);
+      assert.equal((drowsy.match(/A11 11 0 0 1/g) || []).length, +eyes, `${eyes}: half-open lids`);
+      assert.equal((awake.match(/stroke="#e2675b" stroke-width="3.5"/g) || []).length, 6, 'roaring');
+      for (const svg of [asleep, drowsy, awake])
+        assert(
+          svg.indexOf('M10 192H190') < svg.indexOf('class="mon-body"'),
+          'the ground stays outside the body'
+        );
+    }
 
     const words = page =>
       page.evaluate(() => {
@@ -1425,6 +1448,16 @@ function state(child = {}, goals = null) {
         assert.equal(await page.locator('.stage.cheer').count(), 1, `${id}: finished`);
         return { context, page, errors };
       };
+      // The finished scene's animations have run (a busy machine can draw its first frame late), and then
+      // a little longer: what is checked next must still be there, not only for a moment.
+      const settled = async page => {
+        await page.waitForFunction(() =>
+          document
+            .getAnimations()
+            .every(a => a.playState !== 'running' || a.effect.getTiming().iterations === Infinity)
+        );
+        await page.waitForTimeout(400);
+      };
       {
         const { context, page, errors } = await finish('fair-share', '5-8');
         // After the bell every plate still holds its fair share, each treat with a bite out of it.
@@ -1536,7 +1569,7 @@ function state(child = {}, goals = null) {
       }
       {
         const { context, page, errors } = await finish('switch-sort', '5-8');
-        await page.waitForTimeout(400);
+        await settled(page);
         assert.equal(
           await page.locator('.post-van').evaluate(e => getComputedStyle(e).opacity),
           '1',
@@ -1565,7 +1598,7 @@ function state(child = {}, goals = null) {
       }
       {
         const { context, page, errors } = await finish('count-5', '5-8');
-        await page.waitForTimeout(400);
+        await settled(page);
         const shown = await page
           .locator('.count-use .use-thing')
           .evaluateAll(es => es.filter(e => getComputedStyle(e).opacity === '1').length);
@@ -1620,6 +1653,7 @@ function state(child = {}, goals = null) {
       );
       await page.click('[data-act="wake"]');
       assert.match(await page.locator('.mon-says').innerText(), /The order says/);
+      assert.equal(await page.locator('.monster.drowsy').count(), 1, 'woken, it is drowsy');
       const part = await page.locator('.mon-part:not(.on)').first().getAttribute('data-arg');
       await dragTo(page, `.mon-part[data-arg="${part}"]`, '.mon-stage');
       assert.equal(
@@ -1627,6 +1661,41 @@ function state(child = {}, goals = null) {
         1,
         'a part dragged onto the monster'
       );
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    // What the monster says never covers it, and the workshop fits without scrolling on a phone, a
+    // portrait tablet and a laptop, before and after waking it.
+    for (const [w, h] of [
+      [360, 640],
+      [600, 900],
+      [768, 1024],
+      [1100, 820]
+    ]) {
+      const { context, page, errors } = await open('#/try/monster-maker', {
+        seed: state({ band: '8-12' }),
+        viewport: { width: w, height: h }
+      });
+      await page.waitForSelector('.mon');
+      const look = () =>
+        page.evaluate(() => {
+          const s = document.querySelector('.stage'),
+            b = document.querySelector('.mon-body').getBoundingClientRect(),
+            say = document.querySelector('.mon-says')?.getBoundingClientRect();
+          const covers =
+            say &&
+            say.bottom > b.top + 1 &&
+            say.top < b.bottom - 1 &&
+            say.right > b.left + 1 &&
+            say.left < b.right - 1;
+          return { over: s.scrollHeight - s.clientHeight, covers: !!covers };
+        });
+      assert.equal((await look()).over <= 1, true, `${w}×${h}: fits before waking`);
+      await page.click('[data-act="wake"]');
+      await page.waitForSelector('.mon-says');
+      const after = await look();
+      assert(after.over <= 1, `${w}×${h}: fits after waking (${after.over}px)`);
+      assert.equal(after.covers, false, `${w}×${h}: what it says does not cover the monster`);
       assert.deepEqual(errors, []);
       await context.close();
     }

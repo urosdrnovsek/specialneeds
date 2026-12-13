@@ -43,7 +43,10 @@ export function orderText(order) {
   return `Make a ${colour ? colour + ' ' : ''}monster${list ? ' with ' + list : ''}.`;
 }
 
-/** The monster, standing on the ground line (y = 190): its feet always touch the ground. */
+/** The monster, standing on the ground line (y = 190): its feet always touch the ground. Its state is
+ * the class: asleep (eyes closed but still countable, z's, slow breathing), drowsy (woken while it does
+ * not match the order: eyes half open while it says what is wrong) or dance (awake: eyes wide, arms up,
+ * roaring). Only the body moves; the ground line stays where it is. */
 export function monsterSvg(m, cls = '') {
   const leg = m.legs === 'long' ? 52 : 22;
   const cy = 190 - 6 - leg - 46; // body centre: legs reach from the body down to the feet
@@ -51,15 +54,54 @@ export function monsterSvg(m, cls = '') {
   const eyes = +m.eyes || 2;
   const ex = eyes === 1 ? [100] : eyes === 2 ? [82, 118] : [72, 100, 128];
   const hornY = cy - 46 * 0.84;
-  return `<svg viewBox="0 0 200 200" aria-hidden="true" class="monster ${cls}"><path d="M10 192H190" stroke="${O}" stroke-width="3" stroke-linecap="round"/>${
+  const asleep = /\basleep\b/.test(cls),
+    drowsy = /\bdrowsy\b/.test(cls),
+    awake = /\bdance\b/.test(cls);
+  const eye = x => {
+    const y = cy - 12;
+    // Closed: a lid line where each eye is, so the number of eyes can still be counted.
+    if (asleep)
+      return `<path d="M${x - 10} ${y - 1}Q${x} ${y + 8} ${x + 10} ${y - 1}" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`;
+    const white = `<circle cx="${x}" cy="${y}" r="11" fill="#fff" stroke="${O}" stroke-width="2.5"/>`;
+    // Half open: the lid (in the body colour) covers the top of the eye; the pupil looks down.
+    if (drowsy)
+      return `${white}<circle cx="${x + 1}" cy="${y + 5}" r="4.5" fill="${O}"/><path d="M${x - 11} ${y + 1}A11 11 0 0 1 ${x + 11} ${y + 1}Z" fill="${fill}" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/>`;
+    return `${white}<circle cx="${x + (awake ? 0 : 2)}" cy="${y + (awake ? 0 : 2)}" r="${awake ? 6 : 5}" fill="${O}"/>`;
+  };
+  // Arms hang down; awake, they are raised for the roar.
+  const arm = side => {
+    const k = side === 'l' ? -1 : 1,
+      x0 = 100 + k * 52;
+    const d = awake
+      ? `M${x0} ${cy - 4}Q${100 + k * 76} ${cy - 14} ${100 + k * 74} ${cy - 40}`
+      : `M${x0} ${cy + 4}Q${100 + k * 74} ${cy + 14} ${100 + k * 70} ${cy + 34}`;
+    return `<path d="${d}" fill="none" stroke="${O}" stroke-width="12" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${fill}" stroke-width="7" stroke-linecap="round"/>`;
+  };
+  const roar = awake
+    ? [-1, 1]
+        .map(k =>
+          [
+            [cy + 4, cy - 2],
+            [cy + 18, cy + 18],
+            [cy + 32, cy + 38]
+          ]
+            .map(
+              ([y1, y2]) =>
+                `<path d="M${100 + k * 60} ${y1}L${100 + k * 80} ${y2}" stroke="#e2675b" stroke-width="3.5" stroke-linecap="round"/>`
+            )
+            .join('')
+        )
+        .join('')
+    : '';
+  const zs = asleep
+    ? `<g class="mon-z" fill="#5b6b8a" font-family="inherit" font-weight="800"><text x="158" y="${cy - 34}" font-size="14">z</text><text x="170" y="${cy - 50}" font-size="18">z</text><text x="184" y="${cy - 70}" font-size="22">Z</text></g>`
+    : '';
+  return `<svg viewBox="0 0 200 200" aria-hidden="true" class="monster ${cls}"><path d="M10 192H190" stroke="${O}" stroke-width="3" stroke-linecap="round"/><g class="mon-body">${
     m.horns === 'horns'
       ? `<path d="M64 ${hornY + 8}L58 ${hornY - 26}L80 ${hornY + 2}Z" fill="#f4e3b5" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><path d="M136 ${hornY + 8}L142 ${hornY - 26}L120 ${hornY + 2}Z" fill="#f4e3b5" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>`
       : ''
-  }<rect x="76" y="${cy + 30}" width="16" height="${190 - cy - 34}" rx="7" fill="${fill}" stroke="${O}" stroke-width="3"/><rect x="108" y="${cy + 30}" width="16" height="${190 - cy - 34}" rx="7" fill="${fill}" stroke="${O}" stroke-width="3"/><ellipse cx="80" cy="186" rx="15" ry="6" fill="${fill}" stroke="${O}" stroke-width="3"/><ellipse cx="120" cy="186" rx="15" ry="6" fill="${fill}" stroke="${O}" stroke-width="3"/><path d="M48 ${cy + 4}Q26 ${cy + 14} 30 ${cy + 34}" fill="none" stroke="${O}" stroke-width="12" stroke-linecap="round"/><path d="M48 ${cy + 4}Q26 ${cy + 14} 30 ${cy + 34}" fill="none" stroke="${fill}" stroke-width="7" stroke-linecap="round"/><path d="M152 ${cy + 4}Q174 ${cy + 14} 170 ${cy + 34}" fill="none" stroke="${O}" stroke-width="12" stroke-linecap="round"/><path d="M152 ${cy + 4}Q174 ${cy + 14} 170 ${cy + 34}" fill="none" stroke="${fill}" stroke-width="7" stroke-linecap="round"/><ellipse cx="100" cy="${cy}" rx="55" ry="46" fill="${fill}" stroke="${O}" stroke-width="3"/>${ex
-    .map(
-      x =>
-        `<circle cx="${x}" cy="${cy - 12}" r="11" fill="#fff" stroke="${O}" stroke-width="2.5"/><circle cx="${x + 2}" cy="${cy - 10}" r="5" fill="${O}"/>`
-    )
+  }<rect x="76" y="${cy + 30}" width="16" height="${190 - cy - 34}" rx="7" fill="${fill}" stroke="${O}" stroke-width="3"/><rect x="108" y="${cy + 30}" width="16" height="${190 - cy - 34}" rx="7" fill="${fill}" stroke="${O}" stroke-width="3"/><ellipse cx="80" cy="186" rx="15" ry="6" fill="${fill}" stroke="${O}" stroke-width="3"/><ellipse cx="120" cy="186" rx="15" ry="6" fill="${fill}" stroke="${O}" stroke-width="3"/>${arm('l')}${arm('r')}<ellipse cx="100" cy="${cy}" rx="55" ry="46" fill="${fill}" stroke="${O}" stroke-width="3"/>${ex
+    .map(eye)
     .join('')}${
     m.mouth === 'teeth'
       ? `<path d="M76 ${cy + 16}H124L118 ${cy + 26}H82Z" fill="${O}"/><path d="M80 ${cy + 16}L85 ${cy + 23}L90 ${cy + 16}L95 ${cy + 23}L100 ${cy + 16}L105 ${cy + 23}L110 ${cy + 16}L115 ${cy + 23}L120 ${cy + 16}Z" fill="#fff"/>`
@@ -68,7 +110,7 @@ export function monsterSvg(m, cls = '') {
     m.hat === 'hat'
       ? `<rect x="78" y="${cy - 52}" width="44" height="8" rx="3" fill="#2b2b3a" stroke="${O}" stroke-width="2"/><rect x="86" y="${cy - 80}" width="28" height="30" rx="3" fill="#2b2b3a" stroke="${O}" stroke-width="2"/><rect x="86" y="${cy - 60}" width="28" height="6" fill="#e2675b"/>`
       : ''
-  }</svg>`;
+  }${roar}</g>${zs}</svg>`;
 }
 
 /** A small picture for one part value, for the part buttons. */
@@ -147,7 +189,7 @@ export default {
           class="mon-stage ${t.awake ? 'awake' : ''} ${st.wrongId === 'wake' ? 'nope' : ''}"
           data-drop="monster"
         >
-          ${raw(monsterSvg(t.monster, t.awake ? 'dance' : 'asleep'))}
+          ${raw(monsterSvg(t.monster, t.awake ? 'dance' : t.complaint ? 'drowsy' : 'asleep'))}
           ${t.complaint ? html`<p class="mon-says" role="status">${t.complaint}</p>` : ''}
           <button class="big-btn go mon-wake" data-act="wake" ${t.awake ? 'disabled' : ''}>
             ⚡ Wake up!
