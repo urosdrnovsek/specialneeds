@@ -3877,6 +3877,81 @@ function state(child = {}, goals = null) {
     }
   }
   {
+    // Screen readers: every redraw replaces the game, so the words a screen reader should hear go to one
+    // region that stays on the page, outside the redrawn part. With the voice off, a wrong try's hint, the
+    // help level, the finish message and Again all reach it (the caption itself is hidden from screen
+    // readers), without the hidden icons. Changed words in the game are quiet for that moment, so they
+    // are read once.
+    const { context, page, errors } = await open('#/try/spy-clues', {
+      seed: state({ band: '3-5', help: 'errorless' })
+    });
+    await page.evaluate(() => (window.__pace = 50));
+    await page.waitForSelector('.stage .help-glow');
+    const live = await page.evaluate(() => {
+      const el = document.getElementById('live');
+      window.__said = [];
+      new MutationObserver(() => el.textContent && window.__said.push(el.textContent)).observe(el, {
+        childList: true,
+        characterData: true,
+        subtree: true
+      });
+      return {
+        outside: !document.getElementById('root').contains(el),
+        live: el.getAttribute('aria-live'),
+        atomic: el.getAttribute('aria-atomic')
+      };
+    });
+    assert.deepEqual(live, { outside: true, live: 'polite', atomic: 'true' });
+    const heard = async (re, what) => {
+      await page.waitForFunction(re => window.__said.some(s => new RegExp(re).test(s)), re.source, {
+        timeout: 4000
+      });
+      const all = await page.evaluate(() => window.__said);
+      assert(!all.some(s => s.includes('💬')), `${what}: hidden icons are not read`);
+    };
+    await page.locator('.spy-thing:not(.help-glow)').first().click();
+    await heard(/^That is the .*Help: /, 'a wrong try: the hint first, then the help level');
+    assert.equal(await page.locator('.say-caption').getAttribute('aria-hidden'), 'true');
+    await page.evaluate(() => (window.__said = []));
+    await page.click('[data-act="again"]');
+    await heard(/I spy/, 'Again reads the instruction again');
+    await page.evaluate(() => (window.__said = []));
+    await page.locator('.stage .help-glow').click();
+    await page.waitForSelector('.stage.cheer');
+    assert.equal(
+      await page.locator('.say-line').getAttribute('aria-live'),
+      'off',
+      'the bar is quiet while its words go to the lasting region'
+    );
+    await heard(/^Yes! /, 'the finish message');
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  {
+    // Ask Teddy: the sentence strip reads as the sentence ("I want apple"), not the picture names twice
+    // or the Speak and Clear buttons.
+    const { context, page, errors } = await open('#/try/ask-want', { seed: state({ band: '3-5' }) });
+    await page.waitForSelector('.board [data-act="core"]');
+    await page.evaluate(() => {
+      const el = document.getElementById('live');
+      window.__said = [];
+      new MutationObserver(() => el.textContent && window.__said.push(el.textContent)).observe(el, {
+        childList: true,
+        subtree: true
+      });
+    });
+    await page.click('.board [data-act="core"]');
+    const thing = page.locator('.board [data-act="thing"]').first();
+    const name = (await thing.locator('b').textContent()).trim().toLowerCase();
+    await thing.click();
+    await page.waitForFunction(n => window.__said.some(s => s.toLowerCase().startsWith('i want ' + n)), name);
+    const said = await page.evaluate(() => window.__said.join(' | '));
+    assert(!/Speak|Clear|🔊|✕/.test(said), 'no button names in the sentence: ' + said);
+    assert(!new RegExp(`${name} ${name}`, 'i').test(said), 'each word once: ' + said);
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  {
     // I spy: the find stays marked (a ring round it, the answer beside the clue), and the cheer's
     // glow sits behind the game so the finished picture keeps its true colours.
     const { context, page, errors } = await open('#/try/spy-clues', { seed: state() });

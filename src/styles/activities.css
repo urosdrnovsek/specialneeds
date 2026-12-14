@@ -551,6 +551,18 @@
   border: 4px solid #cbd8e6;
   background: #f4f8fc;
 }
+.strip-words {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: inherit;
+  min-width: 0;
+}
+.strip-pic {
+  display: flex;
+  justify-content: center;
+  line-height: 0;
+}
 .strip-empty {
   flex: 1;
   color: var(--ink-soft);

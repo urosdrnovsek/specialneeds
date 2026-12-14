@@ -400,17 +400,20 @@ function boardFor(t, st) {
 }
 
 function strip(t, core) {
-  return html`<div class="strip" role="group" data-drop="strip" aria-live="polite" aria-label="Your sentence">
-    ${t.strip.length
-      ? t.strip.map(
-          x =>
-            html`<span class="strip-card ${x.core ? 'core' : ''}"
-              >${x.core ? raw(coreIcon(t.more ? 'more' : 'want')) : picture(x.id)}<b
-                >${x.core ? core : label(x.id)}</b
-              ></span
-            >`
-        )
-      : html`<span class="strip-empty">Tap the cards to make a sentence</span>`}
+  // Only the words are live: a screen reader hears "I want puppet", not the picture names or the buttons.
+  return html`<div class="strip" role="group" data-drop="strip" aria-label="Your sentence">
+    <span class="strip-words" aria-live="polite">
+      ${t.strip.length
+        ? t.strip.map(
+            x =>
+              html`<span class="strip-card ${x.core ? 'core' : ''}"
+                ><span class="strip-pic" aria-hidden="true"
+                  >${x.core ? raw(coreIcon(t.more ? 'more' : 'want')) : picture(x.id)}</span
+                ><b>${x.core ? core : label(x.id)}</b>
+              </span>`
+          )
+        : html`<span class="strip-empty">Tap the cards to make a sentence</span>`}
+    </span>
     <button
       class="speak"
       data-act="speak"

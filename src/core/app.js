@@ -10,6 +10,15 @@ let root = null,
 
 export function start(element) {
   root = element;
+  liveEl = document.getElementById('live');
+  if (!liveEl) {
+    liveEl = document.createElement('div');
+    liveEl.id = 'live';
+    liveEl.className = 'visually-hidden';
+    liveEl.setAttribute('aria-live', 'polite');
+    liveEl.setAttribute('aria-atomic', 'true');
+    root.after(liveEl);
+  }
   root.addEventListener('click', onClick);
   root.addEventListener('pointerdown', onPointerDown);
   document.addEventListener('keydown', onKey, true);
@@ -38,8 +47,10 @@ export function render(fresh = false) {
   // A game that scrolls inside its frame keeps its place when the screen is redrawn after a tap.
   const kept = fresh ? null : root.querySelector('.stage')?.scrollTop;
   const was = fresh ? null : animTimes();
+  const said = fresh ? null : liveTexts();
   root.innerHTML = String(view.render());
   keepAnimations(was);
+  if (said) announceChanges(said);
   if (kept) {
     const stage = root.querySelector('.stage');
     if (stage) stage.scrollTop = kept;
@@ -60,6 +71,85 @@ export function render(fresh = false) {
   }
   view.mounted?.(root);
   startScan();
+}
+
+// Screen readers. A redraw replaces the whole screen, and a live region that is replaced (rather than
+// changed) is often not read at all. So one region outside #root stays on the page: after a redraw,
+// any status text in the game that is new or different from the last redraw is passed to it. The
+// region inside the game that changed is quietened for a moment, so a screen reader that does read it
+// hears the words once. A new screen is not announced: focus moves to its heading, which is read instead.
+let liveEl = null,
+  liveQueue = [],
+  liveTimer = 0;
+const LIVE = '[aria-live]:not([aria-live="off"]), [role="status"], [role="alert"], [data-quiet]';
+// The words a screen reader would read: pictures and icons hidden from it are left out.
+function liveText(el) {
+  let text = '';
+  const walk = node => {
+    for (const n of node.childNodes) {
+      if (n.nodeType === 3) text += n.nodeValue;
+      else if (n.nodeType === 1 && n.getAttribute('aria-hidden') !== 'true') {
+        // A named control or picture is read by its name, not by what is drawn inside it.
+        const name = n.getAttribute('aria-label') ?? (n.matches('img') ? n.alt : null);
+        if (name != null) text += ' ' + name + ' ';
+        else walk(n);
+      }
+    }
+  };
+  walk(el);
+  return text.replace(/\s+/g, ' ').trim();
+}
+
+function liveTexts() {
+  const seen = new Map();
+  for (const el of root.querySelectorAll(LIVE)) {
+    if (el.closest('[hidden], [aria-hidden="true"]')) continue;
+    const key = (el.classList[0] || el.tagName) + '|' + (el.getAttribute('role') || '');
+    seen.set(key, [...(seen.get(key) || []), liveText(el)]);
+  }
+  return seen;
+}
+
+function announceChanges(before) {
+  const count = new Map();
+  for (const el of root.querySelectorAll(LIVE)) {
+    if (el.closest('[hidden], [aria-hidden="true"]')) continue;
+    const key = (el.classList[0] || el.tagName) + '|' + (el.getAttribute('role') || ''),
+      n = count.get(key) || 0,
+      text = liveText(el);
+    count.set(key, n + 1);
+    if (!text || before.get(key)?.[n] === text) continue;
+    announce(text, !!el.closest('footer'));
+    // Quiet only for this redraw: a game that later changes the same words itself is read as usual.
+    const had = el.getAttribute('aria-live');
+    el.setAttribute('aria-live', 'off');
+    el.dataset.quiet = '';
+    setTimeout(() => {
+      had ? el.setAttribute('aria-live', had) : el.removeAttribute('aria-live');
+      delete el.dataset.quiet;
+    }, 1000);
+  }
+}
+
+/** Reads words out on a screen reader (polite: after what it is reading now). The same words said again
+ * are read again; words sent together are read together, the game's own words first and the help
+ * level or other tool-bar notes (`last`) after them. */
+export function announce(text, last = false) {
+  text = String(text || '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!text || !liveEl) return;
+  if (!liveQueue.some(q => q.text === text)) liveQueue.push({ text, last });
+  clearTimeout(liveTimer);
+  liveEl.textContent = '';
+  liveTimer = setTimeout(() => {
+    // Words that are already part of a longer message sent with them (the bar and a speech bubble
+    // saying the same thing) are read once.
+    const texts = [...liveQueue.filter(q => !q.last), ...liveQueue.filter(q => q.last)].map(q => q.text),
+      low = texts.map(t => t.toLowerCase());
+    liveEl.textContent = texts.filter((t, i) => !low.some((u, j) => j !== i && u.includes(low[i]))).join(' ');
+    liveQueue = [];
+  }, 150);
 }
 
 // A redraw replaces the whole screen, which would start every CSS animation again: each counter on a

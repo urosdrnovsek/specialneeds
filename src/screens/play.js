@@ -27,7 +27,7 @@ import { bandOf } from '../core/age.js';
 import { ANSWER_WAYS } from '../data/answer.js';
 import { star, ICONS } from '../art/scenes.js';
 import { actionPic, actionLabel } from '../art/actions.js';
-import { render, mount } from '../core/app.js';
+import { render, mount, announce } from '../core/app.js';
 import { homeOffer, homeActions, offerFor } from './homecard.js';
 import { rehearsalOverlay, rehearsalActions, rehearsalButton, rehearsalOpen } from './rehearsal.js';
 
@@ -161,7 +161,8 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
   // sentence aloud tires children (and grown-ups) quickly.
   const chatty = () => getState().child.talk === 'all';
   const brief = words => chatty() || String(words).trim().split(/\s+/).length <= 4;
-  function caption(text, force = false) {
+  // `spoken`: the voice says the same words, so a screen reader is not sent them as well.
+  function caption(text, force = false, spoken = false) {
     const stage = rootEl?.querySelector('.stage');
     if (!stage || !text) return;
     let el = stage.querySelector('.say-caption');
@@ -174,11 +175,14 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
     if (!el) {
       el = document.createElement('p');
       el.className = 'say-caption';
-      el.setAttribute('aria-hidden', 'true'); // screen readers already hear the spoken words
+      el.setAttribute('aria-hidden', 'true'); // its words reach screen readers through announce() below
       stage.append(el);
     }
     el.textContent = text;
     el.classList.remove('gone');
+    // The caption itself is hidden from screen readers (it comes and goes); its words go to the page's
+    // one lasting announcement region instead whenever the voice does not say them.
+    if (!spoken || !voiceOn()) announce(text);
     clearTimeout(captionTimer);
     // With the voice off, the words arrive only as text: the caption stays long enough to read
     // aloud (it never takes taps, and the instruction itself stays in the bar above the game).
@@ -201,7 +205,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       const words = st.sayNow || t.stepSay?.(task, st);
       st.sayNow = null;
       if (words) {
-        caption(words);
+        caption(words, false, brief(words));
         if (brief(words)) say(words);
       }
       return;
@@ -214,7 +218,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       const words = st.sayNow;
       st.sayNow = null;
       if (words) {
-        caption(words);
+        caption(words, false, brief(words));
         if (brief(words)) say(words);
       }
       return;
@@ -228,9 +232,11 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       const again = st.wrongSay || 'Not that one.';
       st.wrongSay = '';
       // The caption carries the hint; the instruction itself is always on the line above the game.
-      caption(st.level >= 3 ? `${again} ${t.model(task, st)}` : again);
-      if (chatty())
-        await say(st.level >= 3 ? `${again} ${t.model(task, st)}` : `${again} ${t.say(task, st)}`);
+      // The hint and the shown answer can say the same thing ("You can do something about this one"):
+      // then it is written and said once.
+      const both = (a, b) => (a.toLowerCase().includes(b.trim().toLowerCase()) ? a : `${a} ${b}`);
+      caption(st.level >= 3 ? both(again, t.model(task, st)) : again, false, chatty());
+      if (chatty()) await say(st.level >= 3 ? both(again, t.model(task, st)) : both(again, t.say(task, st)));
       else if (st.level >= 3) await say(t.model(task, st));
       return;
     }
@@ -810,7 +816,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
           st.used = Math.max(st.used, st.level);
           render();
           if (st.level >= 3) {
-            caption(tpl().model(task, st));
+            caption(tpl().model(task, st), false, true);
             say(tpl().model(task, st));
           }
         },
