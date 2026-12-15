@@ -2189,12 +2189,6 @@
     height: 54px;
     padding: 4px;
   }
-}
-/* The narrowest phones (or a big zoom): the parts wrap onto a second line rather than run off the side. */
-@media (max-width: 400px) {
-  .raft-tray {
-    flex-wrap: wrap;
-  }
   .worry-card {
     font-size: 1rem;
     padding: 8px 10px;
@@ -2526,6 +2520,21 @@
     font-size: 1rem;
   }
 }
+/* The narrowest phones (or a big zoom): the parts wrap onto a second line rather than run off the side. */
+@media (max-width: 400px) {
+  .raft-tray {
+    flex-wrap: wrap;
+  }
+}
+/* Word lab on the narrowest phones (or a big zoom, or wider text): the three parts and two plus signs
+   wrap onto a second line rather than run off the side. From 340 px they fit on one line. */
+@media (max-width: 340px) {
+  .wordlab .lab-slots {
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 100%;
+  }
+}
 
 /* ---------- Pictures with words (round 14): every option, clue and sentence has a picture ---------- */
 .tok {
@@ -2763,10 +2772,6 @@
   .wordlab .lab-slots {
     grid-area: slots;
     justify-self: center;
-    /* Three parts and two plus signs wrap onto a second line rather than run off the side. */
-    flex-wrap: wrap;
-    justify-content: center;
-    max-width: 100%;
   }
   .wordlab .lab-btn.run {
     grid-area: run;
@@ -2786,14 +2791,17 @@
     justify-self: center;
   }
   .look-lab .wordlab .lab-slot {
-    min-width: 76px;
-    padding: 4px 6px;
+    min-width: 64px;
+    padding: 4px 5px;
     white-space: nowrap;
   }
+  .wordlab .lab-slots {
+    gap: 4px;
+  }
   .wordlab .lab-slot .tok {
-    width: 1.7em;
-    height: 1.7em;
-    margin-right: 0.2em;
+    width: 1.5em;
+    height: 1.5em;
+    margin-right: 0.15em;
   }
   .look-lab .lab-tile {
     min-width: 0;
