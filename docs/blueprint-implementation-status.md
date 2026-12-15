@@ -28,8 +28,8 @@ This is the first integrated implementation, not full sign-off against every blu
 - Independent educator review of the pilot curriculum and qualified editorial review of research notes.
 - Complete journal credential verification and independent editorial review of the 30 abstract-based summaries.
 - Actual browser layout, keyboard-focus and physical touch/device sign-off. Managed Sites requires its supported browser workflow; no callable cua_repl/browser tool was available. DOM tests are not browser/device tests.
-- Full migration of legacy global scripts into the proposed module architecture and player interface; current work uses compatibility adapters.
-- Complete release-wide storage migration/export coverage beyond course notes. Research filters and scheduled source checks are now implemented.
+- Full migration of legacy global scripts into the proposed module architecture and player interface. Since December 2026 all 69 classic scripts have their source in `src/classic/` and are built into `dist/` by `scripts/build-classic.cjs` (`npm run check` fails if `dist/` is out of date). Six are ES modules (storage, router, up-next and the three studio cores); the other 63 are still classic scripts that share globals in `classic.html` order.
+- Storage export now covers the whole app (December 2026): the classic device backup includes the play app's profile, practice, photos and recordings, and the play app's copy can be restored on either side. Research filters and scheduled source checks are implemented. Not yet tested with real quota limits or private browsing on devices.
 - Adult/child usability sessions, new photographic generalisation assets, fuller content sets and any further new mechanics needed after those reviews.
 
 Do not describe this as all blueprint work finished or all device tests passed. The owner-private app exposes curriculum and research draft statuses explicitly.

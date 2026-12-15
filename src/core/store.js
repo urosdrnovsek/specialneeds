@@ -133,14 +133,62 @@ export function saving() {
   return storage()?.status?.() || { persistent: false, pending: 0, damaged: [] };
 }
 
+/** A practice copy of the whole play app: the profile, goals, practice records, and the photos and
+ * recordings made on this device. */
 export const exportData = () =>
-  JSON.stringify({ app: 'spot-and-match-next', exported: new Date().toISOString(), state }, null, 2);
+  JSON.stringify(
+    { app: 'spot-and-match-next', version: 2, exported: new Date().toISOString(), state, media },
+    null,
+    2
+  );
 
+/**
+ * Restores a practice copy: one saved here (Save a copy), or a device backup from the classic
+ * library's "Keep your practice safe" page, which carries this app's practice too. The copy's
+ * practice replaces this device's; its photos and recordings are added to the ones here.
+ * Returns what was restored, for a plain message.
+ */
 export function importData(text) {
-  const data = JSON.parse(text);
-  const next = hydrate(data?.state);
-  if (!data?.state || next.version !== 1) throw Error('This file is not a Spot & Match practice file.');
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    throw Error('This file is not a Spot & Match practice file.');
+  }
+  let saved = data?.state,
+    files = data?.media;
+  const device = data?.app === 'spot-and-match' && data?.schemaVersion === 1;
+  if (device) {
+    const raw = data.data?.['spotmatch-next-v1'];
+    if (typeof raw !== 'string')
+      throw Error(
+        'This device backup has no practice from the play app. Restore it in the classic library: My practice → Keep your practice safe.'
+      );
+    try {
+      saved = JSON.parse(raw);
+      const m = data.data['spotmatch-next-media-v1'];
+      files = typeof m === 'string' ? JSON.parse(m) : null;
+    } catch {
+      throw Error('This file is not a Spot & Match practice file.');
+    }
+  } else if (data?.app !== 'spot-and-match-next')
+    throw Error('This file is not a Spot & Match practice file.');
+  const next = hydrate(saved);
+  if (!saved || next.version !== 1) throw Error('This file is not a Spot & Match practice file.');
+  const check = storage()?.valid;
+  if (check && !check(KEY, JSON.stringify(next))) throw Error('This practice file could not be read.');
+  let added = 0,
+    mediaSkipped = false;
+  if (files && typeof files === 'object' && !Array.isArray(files)) {
+    const merged = { ...media, ...files };
+    if (!check || check(MEDIA, JSON.stringify(merged))) {
+      added = Object.keys(files).length;
+      media = merged;
+      write(MEDIA, media);
+    } else mediaSkipped = true;
+  }
   state = next;
   write(KEY, state);
   for (const fn of listeners) fn(state);
+  return { media: added, mediaSkipped, device };
 }

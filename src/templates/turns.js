@@ -109,8 +109,11 @@ export default {
       </div>
       ${tray('adult')}
       ${t.phase === 'pass'
-        ? html`<button class="big-btn go turns-pass" data-act="pass">
-            ⭐ Pass the star to ${t.turn === 'child' ? 'the grown-up' : 'the child'}
+        ? html`<button
+            class="big-btn go turns-pass to-${t.turn === 'child' ? 'adult' : 'child'}"
+            data-act="pass"
+          >
+            ⭐ Pass the star to ${t.turn === 'child' ? 'the grown‑up' : 'the child'}
           </button>`
         : ''}
     </div>`;

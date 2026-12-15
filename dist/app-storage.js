@@ -1,17 +1,42 @@
-(function (root) {
-  'use strict';
-  const object = v => !!v && typeof v === 'object' && !Array.isArray(v),
-    integers = v => object(v) && Object.values(v).every(n => Number.isSafeInteger(n) && n >= 0),
-    map = v => object(v) && Object.values(v).every(object),
-    nested = v => object(v) && Object.values(v).every(map);
-  const safe = v => {
+// Built by scripts/build-classic.cjs from src/classic/core/app-storage.js. Do not edit.
+var AppStorage = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all) __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if ((from && typeof from === 'object') || typeof from === 'function') {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, {
+            get: () => from[key],
+            enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+          });
+    }
+    return to;
+  };
+  var __toCommonJS = mod => __copyProps(__defProp({}, '__esModule', { value: true }), mod);
+
+  // src/classic/core/app-storage.js
+  var app_storage_exports = {};
+  __export(app_storage_exports, {
+    default: () => app_storage_default
+  });
+  var object = v => !!v && typeof v === 'object' && !Array.isArray(v);
+  var integers = v => object(v) && Object.values(v).every(n => Number.isSafeInteger(n) && n >= 0);
+  var map = v => object(v) && Object.values(v).every(object);
+  var nested = v => object(v) && Object.values(v).every(map);
+  var safe = v => {
     let nodes = 0;
     function walk(x, depth) {
-      if (++nodes > 50000 || depth > 14) return false;
+      if (++nodes > 5e4 || depth > 14) return false;
       if (x === null || typeof x === 'boolean') return true;
       if (typeof x === 'number') return Number.isFinite(x);
-      if (typeof x === 'string') return x.length <= 3000000;
-      if (Array.isArray(x)) return x.length <= 10000 && x.every(y => walk(y, depth + 1));
+      if (typeof x === 'string') return x.length <= 3e6;
+      if (Array.isArray(x)) return x.length <= 1e4 && x.every(y => walk(y, depth + 1));
       if (object(x))
         return Object.entries(x).every(
           ([k, y]) => !['__proto__', 'constructor', 'prototype'].includes(k) && walk(y, depth + 1)
@@ -20,12 +45,11 @@
     }
     return walk(v, 0);
   };
-  // Dated visit records (see studio-visits.js): dates, versions and fixed option ids only.
-  const visitOptions = {
+  var visitOptions = {
     task: ['modelled', 'pointed', 'repeated', 'fewer', 'aac', 'real'],
     device: ['steadied', 'moved', 'access']
   };
-  const visit = x =>
+  var visit = x =>
     object(x) &&
     typeof x.date === 'string' &&
     /^\d{4}-\d\d-\d\d$/.test(x.date) &&
@@ -42,11 +66,11 @@
     ) &&
     (!('transfer' in x) || ['yes', 'not-yet'].includes(x.transfer)) &&
     (!('revisit' in x) || x.revisit === true);
-  const visits = v =>
+  var visits = v =>
     object(v) &&
     Object.keys(v).every(k => k.length < 150) &&
     Object.values(v).every(list => Array.isArray(list) && list.length <= 200 && list.every(visit));
-  const notes = v =>
+  var notes = v =>
     map(v) &&
     Object.values(v).every(
       n =>
@@ -59,7 +83,7 @@
         (!('visits' in n) || visits(n.visits)) &&
         (!('activityVersions' in n) || integers(n.activityVersions))
     );
-  const definitions = {
+  var definitions = {
     'spotmatch-v1': { group: 'practice', check: map },
     'spotmatch-learning-v1': { group: 'practice', check: nested },
     'spotmatch-support-v1': { group: 'practice', check: nested },
@@ -95,7 +119,7 @@
       check: v =>
         object(v) &&
         typeof v.courseId === 'string' &&
-        (v.index === null || (Number.isInteger(v.index) && v.index >= 0 && v.index < 10000))
+        (v.index === null || (Number.isInteger(v.index) && v.index >= 0 && v.index < 1e4))
     },
     'spotmatch-device-backup-v1': { group: 'internal', check: object },
     'spotmatch-direct-objects-v1': { group: 'internal', raw: true, check: v => v === 'true' },
@@ -118,7 +142,7 @@
       check: v =>
         object(v) &&
         Object.values(v).every(
-          x => typeof x === 'string' && /^data:(image|audio)\//.test(x) && x.length < 400000
+          x => typeof x === 'string' && /^data:(image|audio)\//.test(x) && x.length < 4e5
         )
     }
   };
@@ -126,7 +150,7 @@
     if (raw === null) return true;
     const d = definitions[key];
     if (!d) return false;
-    if (typeof raw !== 'string' || raw.length > 3000000) return false;
+    if (typeof raw !== 'string' || raw.length > 3e6) return false;
     try {
       const v = d.raw ? raw : JSON.parse(raw);
       return safe(v) && d.check(v);
@@ -135,10 +159,10 @@
     }
   }
   function create(provider) {
-    const cache = new Map(),
-      dirty = new Map(),
-      damaged = new Map(),
-      listeners = new Set();
+    const cache = /* @__PURE__ */ new Map(),
+      dirty = /* @__PURE__ */ new Map(),
+      damaged = /* @__PURE__ */ new Map(),
+      listeners = /* @__PURE__ */ new Set();
     let available = true;
     const recoveryKey = 'spotmatch-recovery-v1';
     function emit() {
@@ -149,9 +173,10 @@
     }
     try {
       const x = JSON.parse(provider().getItem(recoveryKey) || '{}');
-      if (object(x) && safe(x))
+      if (object(x) && safe(x)) {
         for (const [k, v] of Object.entries(x))
           if (definitions[k] && typeof v === 'string') damaged.set(k, v);
+      }
     } catch {
       available = false;
     }
@@ -291,13 +316,16 @@
       }
     };
   }
-  const api = create(() => root.localStorage);
+  var api = create(() => globalThis.localStorage);
   api.create = create;
   api.valid = valid;
   api.definitions = definitions;
   api.safe = safe;
   api.visits = visits;
   api.visitOptions = visitOptions;
-  root.AppStorage = api;
-  if (typeof module !== 'undefined') module.exports = api;
-})(globalThis);
+  globalThis.AppStorage = api;
+  var app_storage_default = api;
+  return __toCommonJS(app_storage_exports);
+})();
+AppStorage = AppStorage.default;
+if (typeof module !== 'undefined') module.exports = AppStorage;

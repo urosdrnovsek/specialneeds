@@ -98,7 +98,7 @@ const StudioDevice = (() => {
         'Keep your practice safe',
         'Back up this device or bring practice from another browser.'
       ) +
-      '<div class="studio-device-grid"><section class="studio-card"><h2>A portable practice backup</h2><p>Includes course exploration, supported reading observations, earlier game history, picture collections, rotating sets and display preferences. Expert review notes have their own export in the review workspace.</p><button class="primary" id="deviceExport">Download practice backup</button><a href="#review" data-studio-go>Open expert review notes →</a></section><section class="studio-card"><h2>Bring practice here</h2><p>Existing exploration and picture collections are kept. Course versions must match; mismatched course observations are skipped. Preferences change only if you choose that below. For an older course-only export, use <a href="#practice" data-studio-go>Import practice file in My practice</a>.</p><label>Choose a practice backup<input id="deviceImport" type="file" accept="application/json"></label><label><input id="deviceSettings" type="checkbox"> Also restore display and pacing preferences</label><p id="devicePreview" role="status">Choose a file to see what can be restored.</p><button class="primary" id="deviceRestore" disabled>Restore practice</button></section><section class="studio-card"><h2>Saving on this browser</h2><p id="deviceState"></p><button id="deviceRetry" class="secondary">Try saving again</button><p id="deviceRestoreStatus" role="status"></p></section><section class="studio-card"><h2>Recovery copy</h2><p>Unreadable data is kept separately and is never used as game progress. A downloaded recovery copy is for troubleshooting; keep it private.</p><p id="deviceRecoveryCount"></p><button id="deviceRecovery" class="secondary">Download recovery copy</button><button id="deviceUndo" class="secondary">Undo the last restore</button><p>Undo returns practice and preferences to the local copy taken immediately before the last restore. Review notes are kept separately.</p></section></div>';
+      '<div class="studio-device-grid"><section class="studio-card"><h2>A portable practice backup</h2><p>Includes course exploration, supported reading observations, earlier game history, picture collections, rotating sets and display preferences, and the play app’s child profile, goals, practice records, photos and recordings. Expert review notes have their own export in the review workspace.</p><button class="primary" id="deviceExport">Download practice backup</button><a href="#review" data-studio-go>Open expert review notes →</a></section><section class="studio-card"><h2>Bring practice here</h2><p>Existing exploration and picture collections are kept. Course versions must match; mismatched course observations are skipped. Preferences change only if you choose that below. A copy saved in the play app (Child settings → Save a copy) can be restored here too. For an older course-only export, use <a href="#practice" data-studio-go>Import practice file in My practice</a>.</p><label>Choose a practice backup<input id="deviceImport" type="file" accept="application/json"></label><label><input id="deviceSettings" type="checkbox"> Also restore display and pacing preferences</label><p id="devicePreview" role="status">Choose a file to see what can be restored.</p><button class="primary" id="deviceRestore" disabled>Restore practice</button></section><section class="studio-card"><h2>Saving on this browser</h2><p id="deviceState"></p><button id="deviceRetry" class="secondary">Try saving again</button><p id="deviceRestoreStatus" role="status"></p></section><section class="studio-card"><h2>Recovery copy</h2><p>Unreadable data is kept separately and is never used as game progress. A downloaded recovery copy is for troubleshooting; keep it private.</p><p id="deviceRecoveryCount"></p><button id="deviceRecovery" class="secondary">Download recovery copy</button><button id="deviceUndo" class="secondary">Undo the last restore</button><p>Undo returns practice and preferences to the local copy taken immediately before the last restore. Review notes are kept separately.</p></section></div>';
     const status = () => {
       const s = AppStorage.status();
       app.querySelector('#deviceState').textContent = s.persistent
@@ -172,17 +172,31 @@ const StudioDevice = (() => {
         prepare();
         if (!preview) return;
         const before = AppStorage.snapshot(),
-          entries = preview.entries;
-        const undo = {
-          entries: Object.fromEntries(Object.keys(entries).map(k => [k, before[k] ?? null])),
-          settings: app.querySelector('#deviceSettings').checked
-        };
+          entries = { ...preview.entries },
+          undoOf = () => ({
+            entries: Object.fromEntries(Object.keys(entries).map(k => [k, before[k] ?? null])),
+            settings: app.querySelector('#deviceSettings').checked
+          });
+        let undo = undoOf(),
+          skipped = '';
+        // The undo copy must fit in the browser too; photos and recordings are left out rather than
+        // restored without a way back.
+        if (
+          !AppStorage.valid('spotmatch-device-backup-v1', JSON.stringify(undo)) &&
+          entries['spotmatch-next-media-v1']
+        ) {
+          delete entries['spotmatch-next-media-v1'];
+          undo = undoOf();
+          skipped = ' Photos and recordings were not restored: there is no room for an undo copy of them.';
+        }
         AppStorage.setItem('spotmatch-device-backup-v1', JSON.stringify(undo));
         const state = AppStorage.commit(entries);
         apply(undo.settings);
-        app.querySelector('#deviceRestoreStatus').textContent = state.persistent
-          ? 'Practice restored. Your previous local data is available through Undo.'
-          : 'Practice restored for this visit. Download a backup before closing; saving is unavailable.';
+        app.querySelector('#deviceRestoreStatus').textContent =
+          (state.persistent
+            ? 'Practice restored. Your previous local data is available through Undo.'
+            : 'Practice restored for this visit. Download a backup before closing; saving is unavailable.') +
+          skipped;
         preview = null;
         incoming = null;
         app.querySelector('#deviceRestore').disabled = true;

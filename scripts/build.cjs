@@ -64,7 +64,15 @@ for (const [, name] of next.matchAll(/(?:src|href)="([\w./-]+\.(?:js|css))(?:\?v
 }
 fs.writeFileSync(path.join(out, 'index.html'), next);
 
-for (const name of ['manifest.webmanifest', 'icon.svg', 'sw.js', 'studio-pilots.json'])
+for (const name of [
+  'manifest.webmanifest',
+  'icon.svg',
+  'icon-192.png',
+  'icon-512.png',
+  'apple-touch-icon.png',
+  'sw.js',
+  'studio-pilots.json'
+])
   if (fs.existsSync(path.join(dist, name))) fs.copyFileSync(path.join(dist, name), path.join(out, name));
 fs.cpSync(path.join(dist, 'vocabulary'), path.join(out, 'vocabulary'), { recursive: true });
 

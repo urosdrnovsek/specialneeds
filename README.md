@@ -168,6 +168,8 @@ The **classic library** (all earlier courses, games, reading adventures and rese
   - `styles/`
 - `npm run build:next` bundles it with esbuild into `dist/next.js` and `dist/next.css`; both are committed, so `npm start` still needs no build. `npm run dev:next` rebuilds when files change.
 - `npm run check` fails when the bundle is stale.
+- The classic library's scripts have their source in `src/classic/` (`core/`, `courses/`, `reading/`, `studio/`). Edit them there, not in `dist/`. `npm run build:classic` writes `dist/`, and `npm run check` fails when `dist/` is out of date. Most are classic scripts copied as they are, sharing globals in `classic.html` order. Six are ES modules (`app-storage`, `router`, `up-next` and the three studio cores), bundled by esbuild into a script that sets the same global as before.
+- `node scripts/make-icons.cjs` renders `dist/icon.svg` to the PNG home-screen icons.
 - Storage goes through `AppStorage`, with keys `spotmatch-next-v1` (profile, goals, trials) and `spotmatch-next-media-v1` (photos and recordings).
 - `npm run test:next` covers:
   - the circle

@@ -447,6 +447,137 @@ function state(child = {}, goals = null) {
   }
   const caption = page => page.locator('.say-caption').innerText();
 
+  {
+    // The child can say "not this one" from the break card: that turn is left out (not counted as wrong
+    // or as a break), the game goes on with a different one, and the grown-up sees it in the record.
+    // Afterwards a grown-up can mark the turn just finished as done together.
+    const seed = state({ band: '3-5', help: 'errorless' }, ['know-food', 'know-animals']);
+    seed.child.activities = 2;
+    const { context, page, errors } = await open('#/play', { seed });
+    await page.evaluate(() => (window.__pace = 50));
+    await page.waitForSelector('.stage .help-glow');
+    const tokens = () => page.locator('.tokens').getAttribute('aria-label');
+    const t0 = await tokens();
+    const n0 = Number(t0.match(/of (\d+)/)[1]);
+    await page.click('[data-act="pause"]');
+    await page.waitForSelector('.break [data-act="decline"]');
+    await page.click('.break [data-act="decline"]');
+    await page.waitForSelector('.break', { state: 'detached' });
+    assert.equal(await tokens(), t0.replace(`of ${n0}`, `of ${n0 - 1}`), 'one turn fewer');
+    assert.match(await page.locator('.stage .say-caption').innerText(), /Not this one\. Here is another\./);
+    // The next turn goes as usual; after it, the grown-up marks it as done together.
+    await page.locator('.stage .help-glow').first().click();
+    await page.waitForTimeout(400);
+    await page.click('[data-act="why"]');
+    await page.waitForSelector('[data-act="lastTogether"]');
+    assert.equal(await page.locator('[data-act="lastTogether"]').getAttribute('aria-pressed'), 'false');
+    await page.click('[data-act="lastTogether"]');
+    assert.equal(await page.locator('[data-act="lastTogether"]').getAttribute('aria-pressed'), 'true');
+    let s = await saved(page);
+    assert.equal(s.trials.length, 1, 'the declined turn left no trial');
+    assert.equal(s.trials[0].pa, 1, 'the last turn is saved as together');
+    await page.click('[data-act="lastTogether"]');
+    s = await saved(page);
+    assert.equal(s.trials[0].pa, undefined, 'and can be put back');
+    await page.click('[data-act="lastTogether"]');
+    await page.click('[data-act="resume"]');
+    await page.click('[data-act="stop"]');
+    s = await saved(page);
+    const rec = s.sessions.at(-1).a[0];
+    assert.equal(rec.dn, 1);
+    assert.deepEqual(rec.k, { together: 1 });
+    await page.goto('https://spot-match.test/#/grown/progress');
+    await page.waitForSelector('.recent-sessions');
+    assert.match(await page.locator('.recent-sessions').innerText(), /said “not this one” once/);
+    assert.match(await page.locator('.recent-sessions').innerText(), /together/);
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
+  {
+    // Save a copy holds the whole play app (profile, practice, photos and recordings); Restore a copy
+    // brings it back on another device, and a classic device backup restores here too.
+    const pic =
+      'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+    const seed = state({ name: 'Ana' }, ['know-food']);
+    seed.trials = [{ t: 1000, g: 'know-food', x: 'apple', ok: true, p: 0, w: 0 }];
+    const { context, page, errors } = await open('#/grown/child', { seed });
+    await page.evaluate(
+      p => AppStorage.setItem('spotmatch-next-media-v1', JSON.stringify({ 'photo:apple': p })),
+      pic
+    );
+    await page.reload();
+    await page.waitForSelector('[data-act="exportFile"]');
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.click('[data-act="exportFile"]')
+    ]);
+    const copy = JSON.parse(fs.readFileSync(await download.path(), 'utf8'));
+    assert.equal(copy.app, 'spot-and-match-next');
+    assert.equal(copy.state.child.name, 'Ana');
+    assert.equal(copy.state.trials.length, 1);
+    assert.equal(copy.media['photo:apple'], pic, 'photos travel in the copy');
+    assert.match(
+      await page
+        .locator('.notice, .message, [role="status"]')
+        .allInnerTexts()
+        .then(x => x.join(' ')),
+      /photos and recordings/
+    );
+    // Another device: nothing there yet; the copy restores the practice and the photo.
+    const p2 = page;
+    await p2.evaluate(() => {
+      for (const k of ['spotmatch-next-v1', 'spotmatch-next-media-v1']) AppStorage.removeItem(k);
+    });
+    await p2.reload();
+    await p2.waitForSelector('[data-change="importFile"]');
+    await p2.setInputFiles('[data-change="importFile"]', {
+      name: 'copy.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(copy))
+    });
+    await p2.waitForFunction(() => /Practice file restored/.test(document.body.innerText));
+    assert.match(await p2.locator('body').innerText(), /Practice file restored, with 1 photo or recording\./);
+    const back = await p2.evaluate(() => [
+      JSON.parse(AppStorage.getItem('spotmatch-next-v1')),
+      JSON.parse(AppStorage.getItem('spotmatch-next-media-v1'))
+    ]);
+    assert.equal(back[0].child.name, 'Ana');
+    assert.equal(back[0].trials.length, 1);
+    assert.equal(back[1]['photo:apple'], pic);
+    // A classic device backup carries this app's practice too and restores here.
+    const device = {
+      app: 'spot-and-match',
+      schemaVersion: 1,
+      data: {
+        'spotmatch-next-v1': JSON.stringify({ ...copy.state, child: { ...copy.state.child, name: 'Bo' } })
+      }
+    };
+    await p2.setInputFiles('[data-change="importFile"]', {
+      name: 'device.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(device))
+    });
+    await p2.waitForFunction(() => /classic library: My practice/.test(document.body.innerText));
+    assert.equal(
+      await p2.evaluate(() => JSON.parse(AppStorage.getItem('spotmatch-next-v1')).child.name),
+      'Bo'
+    );
+    // Something else is refused with a plain message and changes nothing.
+    await p2.setInputFiles('[data-change="importFile"]', {
+      name: 'x.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from('{"hello":1}')
+    });
+    await p2.waitForFunction(() => /not a Spot & Match practice file/.test(document.body.innerText));
+    assert.equal(
+      await p2.evaluate(() => JSON.parse(AppStorage.getItem('spotmatch-next-v1')).child.name),
+      'Bo'
+    );
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
   // 1h. Round 12: separate games with their own look for 5–8 (Explorer) and 8–12 (Mission lab). Play
   // brings the age group's own games, each friend offers their own, and every one can be finished.
   {
@@ -4365,52 +4496,106 @@ function state(child = {}, goals = null) {
 
   // The games that used to overflow their frame now fit inside it (no scrolling inside the game):
   // with Large targets on a short laptop screen the trays stand beside the scene, and on a small
-  // phone the chips and tiles pack tighter. No button's words are cut off.
-  for (const [id, band, w, h, big, steps] of [
+  // phone the chips and tiles pack tighter. No button's words are cut off. Each game is checked at
+  // every turn up to the step where it used to overflow. With a larger text size (the phone's text
+  // setting, simulated by a larger root font) a game may scroll inside its frame, but no words are
+  // cut off and the toolbar stays on screen.
+  for (const [id, band, w, h, big, steps, text] of [
     ['feelings-scale', '5-8', 1280, 720, true, 2],
-    ['change-of-plan', '5-8', 1280, 720, true, 0],
     ['change-of-plan', '5-8', 1280, 720, true, 2],
     ['market-stall', '5-8', 1280, 720, true, 1],
     ['word-files', '8-12', 1280, 720, true, 1],
     ['ask-want', '5-8', 1280, 720, true, 2],
+    ['count-10', '3-5', 1280, 720, true, 9],
+    ['count-5', '3-5', 1280, 720, true, 1],
+    ['move-plan', '3-5', 1280, 720, true, 1],
+    ['feelings', '3-5', 1280, 720, true, 2],
+    ['routines', '3-5', 1280, 720, true, 2],
+    ['treasure-map', '5-8', 1280, 720, true, 1],
+    ['thought-detective', '8-12', 1280, 720, true, 5],
+    ['barrier-build', '3-5', 1280, 720, true, 5],
+    ['brave-steps', '8-12', 1280, 720, true, 11],
+    ['change-of-plan', '8-12', 1280, 720, true, 1],
+    ['day-planner', '8-12', 1280, 720, true, 2],
+    ['take-turns', '3-5', 1280, 720, true, 2],
+    ['star-grid', '8-12', 1280, 720, true, 2],
+    ['robo-chef', '8-12', 1280, 720, true, 7],
+    ['body-clues', '8-12', 1280, 720, true, 8],
+    ['catch-clues', '8-12', 1280, 720, true, 4],
+    ['fair-share', '8-12', 1280, 720, true, 13],
     ['lost-desk', '8-12', 360, 640, false, 0],
     ['word-lab', '8-12', 360, 640, false, 1],
     ['word-files', '8-12', 360, 640, false, 0],
-    ['worry-jars', '5-8', 360, 640, false, 1]
+    ['worry-jars', '5-8', 360, 640, false, 1],
+    ['thought-detective', '8-12', 320, 568, false, 5],
+    ['watch-do', '3-5', 320, 568, false, 10],
+    ['take-turns', '3-5', 320, 568, false, 2],
+    ['feelings', '3-5', 320, 568, false, 3],
+    ['comic-chat', '5-8', 320, 568, false, 1],
+    ['something-missing', '3-5', 320, 568, false, 1],
+    ['count-10', '3-5', 320, 568, false, 10],
+    ['take-turns', '3-5', 360, 640, false, 4],
+    ['comic-chat', '5-8', 360, 640, false, 1],
+    ['market-stall', '5-8', 360, 640, false, 3],
+    ['barrier-build', '3-5', 360, 640, false, 1],
+    ['thought-detective', '8-12', 360, 640, false, 4],
+    ['tell-my-day', '3-5', 360, 640, false, 6, 130],
+    ['party-budget', '8-12', 360, 640, false, 5, 130],
+    ['ask-help', '3-5', 360, 640, false, 6, 130],
+    ['day-planner', '8-12', 360, 640, false, 1, 130],
+    ['feelings', '3-5', 360, 640, false, 3, 130]
   ]) {
     const { context, page, errors } = await open('#/try/' + id, {
       seed: state({ band, big, help: 'errorless' }),
       viewport: { width: w, height: h }
     });
     await page.waitForSelector('.stage');
+    if (text) await page.addStyleTag({ content: `html { font-size: ${text}% }` });
     await page.evaluate(() => document.fonts.ready);
-    for (let i = 0; i < steps; i++) {
-      await page.locator('.stage .help-glow').first().click({ force: true });
+    const tag = `${id} (${band}) at ${w}×${h}${big ? ' (large targets)' : ''}${text ? `, text ${text}%` : ''}`;
+    let over = 0;
+    const cut = new Set();
+    // A game is measured once its layout has settled: a turn's animation (a friend hopping, a card
+    // flying to its place) can make the frame scroll for a moment, so an overflow must last.
+    const measure = () =>
+      page.evaluate(() => {
+        const stage = document.querySelector('.stage');
+        // A button's own words (not a corner badge such as the ✓ on a chosen tile) stay inside it.
+        const cut = [...stage.querySelectorAll('button')]
+          .filter(b => {
+            const box = b.getBoundingClientRect();
+            const walk = document.createTreeWalker(b, NodeFilter.SHOW_TEXT);
+            for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+              if (!n.textContent.trim()) continue;
+              if (getComputedStyle(n.parentElement).position === 'absolute') continue;
+              const range = document.createRange();
+              range.selectNodeContents(n);
+              const r = range.getBoundingClientRect();
+              if (r.left < box.left - 1 || r.right > box.right + 1) return true;
+            }
+            return false;
+          })
+          .map(b => b.textContent.trim());
+        const bar = document.querySelector('.play-tools').getBoundingClientRect();
+        return { over: stage.scrollHeight - stage.clientHeight, cut, bar: bar.bottom <= innerHeight + 1 };
+      });
+    for (let i = 0; i <= steps; i++) {
+      let res = await measure();
+      for (let k = 0; k < 10 && res.over > 2 && !text; k++) {
+        await page.waitForTimeout(150);
+        res = await measure();
+      }
+      over = Math.max(over, res.over);
+      res.cut.forEach(c => cut.add(`step ${i}: ${c}`));
+      assert(res.bar, `${tag}, step ${i}: the toolbar is on screen`);
+      if (i === steps) break;
+      const glow = page.locator('.stage .help-glow').first();
+      if (!(await glow.count())) break;
+      await glow.click({ force: true });
       await page.waitForTimeout(300);
     }
-    const tag = `${id} at ${w}×${h}${big ? ' (large targets)' : ''}, step ${steps}`;
-    const res = await page.evaluate(() => {
-      const stage = document.querySelector('.stage');
-      // A button's own words (not a corner badge such as the ✓ on a chosen tile) stay inside it.
-      const cut = [...stage.querySelectorAll('button')]
-        .filter(b => {
-          const box = b.getBoundingClientRect();
-          const walk = document.createTreeWalker(b, NodeFilter.SHOW_TEXT);
-          for (let n = walk.nextNode(); n; n = walk.nextNode()) {
-            if (!n.textContent.trim()) continue;
-            if (getComputedStyle(n.parentElement).position === 'absolute') continue;
-            const range = document.createRange();
-            range.selectNodeContents(n);
-            const r = range.getBoundingClientRect();
-            if (r.left < box.left - 1 || r.right > box.right + 1) return true;
-          }
-          return false;
-        })
-        .map(b => b.textContent.trim());
-      return { over: stage.scrollHeight - stage.clientHeight, cut };
-    });
-    assert(res.over <= 2, `${tag}: the game fits its frame (it scrolls ${res.over}px)`);
-    assert.deepEqual(res.cut, [], `${tag}: no button's words are cut off`);
+    if (!text) assert(over <= 2, `${tag}: the game fits its frame (it scrolls ${over}px)`);
+    assert.deepEqual([...cut], [], `${tag}: no button's words are cut off`);
     assert.deepEqual(errors, []);
     await context.close();
   }

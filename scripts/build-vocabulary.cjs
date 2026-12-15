@@ -51,10 +51,12 @@ const data = {
   categories: catalog.categories
 };
 fs.writeFileSync(path.join(root, 'dist/vocabulary/catalog.json'), JSON.stringify(data));
-fs.writeFileSync(
-  path.join(root, 'dist/vocabulary-data.js'),
-  "'use strict';\nconst vocabularyData=" + JSON.stringify(data) + ';\n'
-);
+// The classic script's source (src/classic/) and its copy in dist/ stay the same file.
+for (const file of ['src/classic/courses/vocabulary-data.js', 'dist/vocabulary-data.js'])
+  fs.writeFileSync(
+    path.join(root, file),
+    "'use strict';\nconst vocabularyData=" + JSON.stringify(data) + ';\n'
+  );
 fs.writeFileSync(
   path.join(root, 'dist/vocabulary/README.txt'),
   'Original object illustrations for Spot & Match. Each object has one canonical ID; spelling variants and repeated category references do not increase the object count. Source vocabulary: the user-provided100-category everyday-word list. Images are original SVG artwork generated from the included source recipes, with no third-party font or image service.\n'

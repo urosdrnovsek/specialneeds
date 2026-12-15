@@ -28,10 +28,15 @@ for (const page of pages) {
   });
   outputs.push([file, html, out]);
 }
-// Service worker: cache both pages' files plus the classic page, manifest and icon.
-const extra = ['classic.html', 'manifest.webmanifest', 'icon.svg'].filter(n =>
-  fs.existsSync(path.join(dist, n))
-);
+// Service worker: cache both pages' files plus the classic page, manifest and icons.
+const extra = [
+  'classic.html',
+  'manifest.webmanifest',
+  'icon.svg',
+  'icon-192.png',
+  'icon-512.png',
+  'apple-touch-icon.png'
+].filter(n => fs.existsSync(path.join(dist, n)));
 const swFile = path.join(dist, 'sw.js');
 let swChanged = false,
   swOut = null;

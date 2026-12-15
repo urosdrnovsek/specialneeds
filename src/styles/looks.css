@@ -220,6 +220,28 @@
   border-radius: 10px;
   background: var(--lab-panel2);
   color: var(--lab-text);
+}
+/* The shared font is only a default (no extra weight), so each game's own text size, also its
+   smaller size on phones, applies. */
+:where(.look-lab)
+  :is(
+    .scan-sig,
+    .plan-card,
+    .plan-slot,
+    .case-clue,
+    .case-thought,
+    .case-col,
+    .chat-reply,
+    .lost-chip,
+    .lost-bell,
+    .form-gap,
+    .budget-item,
+    .budget-in,
+    .budget-till,
+    .file-opt,
+    .lab-tile,
+    .lab-slot
+  ) {
   font: inherit;
   font-weight: 800;
 }
@@ -1350,6 +1372,7 @@
 }
 .plan-time {
   grid-column: 1;
+  grid-row: var(--r);
   align-self: start;
   color: var(--lab-dim, #555);
   font-weight: 800;
@@ -1365,6 +1388,7 @@
 .plan-block,
 .plan-slot {
   grid-column: 2;
+  grid-row: var(--r) / span var(--n, 1);
   display: grid;
   align-items: center;
   padding: 4px 12px;
@@ -1803,7 +1827,8 @@
 .budget-shelf {
   grid-area: shelf;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* Four on a row; three when a larger text size makes the names wider than the cards. */
+  grid-template-columns: repeat(auto-fit, minmax(max(72px, 4.6rem), 1fr));
   gap: 8px;
 }
 .budget-item {
@@ -2437,7 +2462,7 @@
     gap: 6px 8px;
   }
   .budget-shelf {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(max(60px, 4.1rem), 1fr));
     gap: 4px;
   }
   .budget-item {
@@ -2863,5 +2888,260 @@
   }
   .wordcase .file-slot i {
     font-size: 0.85rem;
+  }
+}
+
+/* Afternoon planner with Large targets on a wide screen: eight half-hour rows of 88px do not fit a
+   short laptop screen, so the afternoon runs left to right (like a timeline) with the task cards in a
+   row below it. Every time and card keeps its 88px minimum. */
+@media (min-width: 900px) {
+  :root[data-big] .planner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root[data-big] .plan-day {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-rows: auto minmax(88px, auto);
+    padding: 0;
+  }
+  :root[data-big] .plan-time {
+    grid-row: 1;
+    grid-column: var(--r);
+  }
+  :root[data-big] .plan-block,
+  :root[data-big] .plan-slot {
+    grid-row: 2;
+    grid-column: var(--r) / span var(--n, 1);
+    min-width: 0;
+  }
+  :root[data-big] .plan-end {
+    top: 0;
+    right: 0;
+    bottom: auto;
+    left: auto;
+  }
+  :root[data-big] .plan-tray {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  :root[data-big] .plan-tray .plan-card {
+    flex: 1 1 200px;
+  }
+}
+
+/* Phones up to 700 px tall (320 × 568 to 360 × 640): the case file and the clue take less height, so
+   the whole game fits above the toolbar. Words keep their size; buttons stay at least 44 px tall. */
+@media (max-width: 420px) and (max-height: 700px) {
+  .detective {
+    gap: 6px;
+  }
+  .case-file {
+    padding: 6px 8px;
+  }
+  .case-what,
+  .case-hot {
+    margin-bottom: 3px;
+    line-height: 1.2;
+  }
+  .case-file .tok {
+    width: 1.8em;
+    height: 1.8em;
+  }
+  .case-meter {
+    height: 14px;
+  }
+  .case-meter i {
+    line-height: 14px;
+    font-size: 0.7rem;
+  }
+  /* "Clue 2 of 4" stays in the clue group's name for screen readers; the stars show the progress. */
+  .case-clues .case-count {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .case-clues {
+    position: relative;
+  }
+  .look-lab .case-clue.now {
+    padding: 6px 10px;
+  }
+  .look-lab .case-clue.placed {
+    padding: 2px 5px;
+  }
+  .look-lab .case-clue.now .tok.lg {
+    width: 2.4em;
+    height: 2.4em;
+  }
+  .case-col {
+    min-height: 0;
+    gap: 4px;
+    padding: 4px;
+  }
+  .case-thoughts {
+    gap: 4px;
+  }
+  .look-lab .case-thought {
+    padding: 3px 8px;
+    line-height: 1.15;
+  }
+  .case-thought .tok {
+    width: 1.6em;
+    height: 1.6em;
+  }
+}
+/* Word lab on narrow phones: the made word stays in one piece; its meaning moves below it if needed. */
+@media (max-width: 420px) {
+  .wordlab .lab-out {
+    flex-wrap: wrap;
+    column-gap: 8px;
+    row-gap: 0;
+  }
+  .wordlab .lab-out b {
+    overflow-wrap: break-word;
+  }
+}
+@media (max-width: 420px) and (max-height: 600px) {
+  .wordlab {
+    gap: 6px;
+  }
+  .wordlab .lab-brief {
+    margin: 0;
+    line-height: 1.2;
+  }
+  .wordlab .lab-brief .tok {
+    width: 1.8em;
+    height: 1.8em;
+  }
+  .wordlab .lab-machine {
+    gap: 6px;
+    padding: 6px;
+  }
+  .wordlab .lab-btn.run {
+    min-height: 44px;
+  }
+  .wordlab .lab-out {
+    min-height: 44px;
+    padding: 4px 8px;
+    font-size: 0.85rem;
+    line-height: 1.2;
+  }
+}
+/* Group chat and the lost property desk on small phones. */
+@media (max-width: 420px) and (max-height: 600px) {
+  .phone {
+    height: min(236px, 33vh);
+  }
+  .chat-reply {
+    min-height: 44px;
+    padding: 4px 10px;
+    line-height: 1.2;
+  }
+  .lostdesk {
+    gap: 4px 6px;
+  }
+  .lost-mine {
+    padding: 4px;
+  }
+  .lost-mine svg {
+    width: 44px;
+  }
+  .lost-form {
+    gap: 4px;
+    padding: 4px 6px;
+    line-height: 1.15;
+  }
+  .lostdesk .lost-desk {
+    gap: 6px;
+  }
+  .lost-bell {
+    width: 56px;
+    min-height: 56px;
+    padding: 2px;
+    font-size: 0.8rem;
+  }
+  .lost-bell svg {
+    width: 32px;
+    height: 32px;
+  }
+  .look-lab .lost-form .form-gap {
+    min-width: 52px;
+    padding: 2px 6px;
+  }
+  .look-lab .lost-chip {
+    flex-direction: row;
+    gap: 4px;
+    min-height: 44px;
+  }
+  .lost-chips {
+    gap: 3px;
+  }
+  .lostdesk {
+    row-gap: 3px;
+  }
+}
+/* Comic chat and Market stall on phones: the pictures give up a little height. */
+@media (max-width: 420px) and (max-height: 700px) {
+  .comic-strip {
+    gap: 4px;
+  }
+  .comic-kid {
+    width: 40px;
+  }
+  .comic-options {
+    gap: 4px;
+  }
+  .comic-panel {
+    padding: 2px;
+  }
+  .comic-option {
+    min-height: 44px;
+    padding: 3px 10px;
+    line-height: 1.2;
+  }
+  .stall {
+    gap: 4px;
+  }
+  .stall-main,
+  .stall:has(.k-n) .stall-main {
+    width: min(100%, 40dvh);
+  }
+  .stall-match .stall-main,
+  .stall-match:has(.k-n) .stall-main {
+    width: min(100%, 28dvh);
+  }
+  .stall-sentence {
+    line-height: 1.15;
+  }
+}
+/* Sound bridge on small phones. */
+@media (max-width: 420px) and (max-height: 600px) {
+  .bridge {
+    gap: 4px;
+  }
+  .bridge-word .pic {
+    width: 48px;
+    height: 48px;
+  }
+  .bridge-stones {
+    gap: 4px;
+  }
+}
+
+/* Large targets on a landscape screen: the map keeps 88px squares in a narrower grid, and the
+ * sorted case keeps its column labels small. */
+@media (min-width: 900px) {
+  :root[data-big] .map-grid {
+    width: min(480px, 100%);
+  }
+}
+@media (min-width: 900px) and (max-height: 820px) {
+  /* Once every clue is sorted, the column headings are labels, not targets. */
+  :root[data-big] .detective.sorted .case-col-btn {
+    min-height: 48px;
+  }
+  :root[data-big] .detective.sorted {
+    gap: 6px;
   }
 }

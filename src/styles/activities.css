@@ -2102,6 +2102,10 @@ button.more-play {
   --ring: min(84vw, calc(100dvh - 330px), 540px);
   margin: calc(var(--ring) * 0.07) 0 calc(var(--ring) * 0.03);
 }
+/* Large targets make each friend at least 88 px tall, taller than the ring allows for, so the ring is a little smaller and the bottom friend's hop stays inside the stage. */
+:root[data-big] .ring.catch-ring {
+  --ring: min(84vw, calc(100dvh - 360px), 540px);
+}
 .catch.no-names .kid-name {
   display: none;
 }
@@ -5146,7 +5150,8 @@ button.more-play {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 120px;
+  /* Wider with a larger text size, so the prize's name stays inside. */
+  width: max(120px, 6.4em);
   padding: 6px;
   border: 3px solid #e8d49a;
   border-radius: 20px;
@@ -5166,7 +5171,7 @@ button.more-play {
     width: 110px;
   }
   .help-prize-btn {
-    width: 100px;
+    width: max(100px, 6.4em);
   }
   .help-prize-btn .pic {
     width: 60px;
@@ -6645,5 +6650,425 @@ button.more-play {
     min-width: 0;
     flex: 1 1 0;
     font-size: 0.85rem;
+  }
+}
+
+/* My turn, your turn with Large targets on a wide screen: a tower of six 88px blocks is taller than a
+   short laptop screen. The blocks in the tower (tapped only to find the new one) are 132 × 60px, a
+   bigger area than 88 × 88, and the Pass the star button stands beside the tower on the side the star
+   goes to, instead of on a row of its own. */
+@media (min-width: 900px) {
+  :root[data-big] .stage .turns-piece.stacked {
+    width: 132px;
+    min-width: 132px;
+    height: 60px;
+    min-height: 60px;
+  }
+  :root[data-big] .stage .turns-build.train .turns-piece.stacked {
+    width: 88px;
+    min-width: 88px;
+    height: 88px;
+    min-height: 88px;
+  }
+  :root[data-big] .turns {
+    grid-template-rows: auto auto;
+  }
+  :root[data-big] .turns > .turns-tray.child {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  :root[data-big] .turns > .turns-build {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  :root[data-big] .turns > .turns-tray.adult {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  :root[data-big] .turns-pass {
+    grid-row: 1;
+    align-self: end;
+    max-width: 100%;
+  }
+  :root[data-big] .turns-pass.to-adult {
+    grid-column: 3;
+  }
+  :root[data-big] .turns-pass.to-child {
+    grid-column: 1;
+  }
+}
+
+/* Ask Teddy on small phones (about 320 × 568): the playroom, the sentence strip and the picture
+   board each take less height; every picture card keeps its picture and word and stays 60 px or
+   more, so the whole game fits above the toolbar. */
+@media (max-width: 420px) and (max-height: 600px) {
+  .ask {
+    gap: 6px;
+  }
+  .ask-board {
+    gap: 4px;
+  }
+  .ask-room {
+    padding: 4px 6px;
+    gap: 2px;
+  }
+  .ask-shelf {
+    min-height: 40px;
+    padding: 2px 6px 4px;
+    border-bottom-width: 6px;
+  }
+  .shelf-toy {
+    width: 38px;
+  }
+  .room-spot {
+    width: 56px;
+  }
+  .room-spot.spot-teddy {
+    width: 50px;
+  }
+  .room-spot.spot-drum {
+    width: 46px;
+  }
+  .room-toy {
+    width: 36px;
+  }
+  .ask .strip {
+    min-height: 56px;
+    padding: 2px 4px;
+  }
+  .ask .strip-card {
+    width: 56px;
+    padding: 2px;
+  }
+  .ask .strip-card svg,
+  .ask .strip-card img {
+    width: 28px;
+  }
+  .ask .aac {
+    padding: 2px;
+    min-height: 60px;
+    justify-content: center;
+  }
+  .ask .aac svg,
+  .ask .aac img {
+    width: auto;
+    height: 32px;
+  }
+}
+
+/* Plan it, do it; Story time; Feelings thermometer on small phones (about 320 × 568): pictures and
+   gaps give up a little height so the game fits above the toolbar. Buttons stay 44 px or taller. */
+@media (max-width: 420px) and (max-height: 600px) {
+  .move {
+    gap: 4px;
+  }
+  .move-goal {
+    padding: 4px 8px;
+  }
+  .move-goal p {
+    font-size: 0.9rem;
+    line-height: 1.2;
+  }
+  .move-teddy.actor-wrap {
+    width: 60px;
+  }
+  .move-slot {
+    min-height: 28px;
+    padding: 0 8px;
+    border-width: 2px;
+    line-height: 1.15;
+  }
+  .move-num {
+    width: 20px;
+    height: 20px;
+  }
+  .move-card {
+    padding: 2px 8px;
+    line-height: 1.15;
+  }
+  .move-phases b {
+    padding-block: 2px;
+  }
+  .move-act {
+    gap: 4px;
+  }
+  .move-act .big-btn {
+    min-height: 46px;
+    padding: 4px 16px;
+  }
+  .move-card {
+    min-height: 44px;
+  }
+  .move-plan {
+    gap: 3px;
+  }
+  .story {
+    gap: 4px;
+  }
+  .story-kid {
+    width: 54px;
+  }
+  .story-thing {
+    width: 42px;
+  }
+  .story-prompt {
+    gap: 4px;
+  }
+  .story-choice {
+    width: 84px;
+  }
+  .thermo {
+    row-gap: 4px;
+  }
+  .thermo-kid {
+    width: 60px;
+  }
+  .thermo-step {
+    min-height: 34px;
+  }
+  .th-do {
+    gap: 4px;
+    padding: 6px 10px;
+  }
+  .th-do-title {
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+  .th-show {
+    min-height: 64px;
+  }
+  .thermo-card .cope-pic {
+    max-width: min(150px, 13vh);
+  }
+}
+/* Sorting, the calm breaths, counting and the story map on small phones. */
+@media (max-width: 420px) and (max-height: 600px) {
+  .sort {
+    gap: 8px;
+  }
+  .sort-item .thing.big {
+    width: 104px;
+    padding: 6px;
+  }
+  .thing-name {
+    font-size: 1.2rem;
+  }
+  .sort-homes {
+    gap: 8px;
+  }
+  .home {
+    min-height: 0;
+    padding: 8px;
+  }
+  .home-pic {
+    width: 60px;
+  }
+  .breath-bubble {
+    width: 112px;
+    height: 112px;
+  }
+  .calm-choose .calm-card img {
+    width: 48px;
+    height: 48px;
+  }
+  .count {
+    gap: 4px;
+  }
+  .count-ask .teddy-wrap {
+    width: 56px;
+  }
+  .count-table {
+    gap: 4px;
+  }
+  .pile {
+    padding: 4px;
+  }
+  .plate-wrap {
+    gap: 4px;
+  }
+  /* The Ready bell appears under the plate when the last thing is on it: the count above it is a
+     line no taller than its digits, so the bell still fits. */
+  .plate-count {
+    line-height: 1.1;
+  }
+  .retell-map.tell {
+    gap: 2px;
+  }
+  .retell-map.tell li {
+    padding: 2px 6px;
+  }
+  .pack {
+    gap: 6px;
+  }
+  .pack-list {
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 4px 8px;
+  }
+  .pack-title {
+    font-size: 1rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .pack-need {
+    flex: none;
+    width: 38px;
+  }
+  .pack .pack-close {
+    min-height: 50px;
+    padding: 4px 18px;
+  }
+  .calm-stage {
+    gap: 10px;
+  }
+  .calm-teddy {
+    width: 84px;
+  }
+  .calm-choose .calm-grid {
+    gap: 4px;
+  }
+  .calm-choose .calm-card {
+    padding: 2px 4px;
+  }
+}
+/* Feelings, Watch and do and Take turns on small phones. */
+@media (max-width: 420px) {
+  /* Each kind action is a picture above its words, so a word is never broken in the middle. */
+  .feel-kind {
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px;
+    overflow-wrap: break-word;
+    text-align: center;
+  } /* Three feelings share a row: the longest word ("surprised") stays inside its button. */
+  .feel-choices {
+    width: 100%;
+  }
+  .feel-choice {
+    padding: 6px 2px;
+    font-size: 0.95rem;
+  }
+}
+/* Feelings, model and take turns on phones (up to 700px tall). */
+@media (max-width: 420px) and (max-height: 700px) {
+  .feel {
+    gap: 4px;
+  }
+  .feel-kind span {
+    font-size: 1.3rem;
+  }
+  /* Once every step is done, the list shows them in order; the used cards make way. */
+  .model:not(:has(.model-done li:not(.filled))) .model-cards {
+    display: none;
+  }
+  .model {
+    gap: 6px;
+  }
+  .model-card {
+    min-height: 48px;
+    padding: 2px 6px;
+    line-height: 1.15;
+  }
+  /* A long step ("Turn on the tap and wet your hands") wraps over three short lines, not five: the
+     done tick becomes a corner badge so the words have the width. */
+  .model-done li {
+    position: relative;
+    gap: 4px;
+    line-height: 1.1;
+  }
+  .model-done li.filled {
+    padding-right: 4px;
+    font-size: 0.72rem;
+  }
+  .model-done li.filled i {
+    position: absolute;
+    top: -7px;
+    right: -5px;
+    padding: 0 3px;
+    border-radius: 50%;
+    background: #fff;
+    font-size: 0.75rem;
+  }
+  .turns {
+    gap: 4px;
+  }
+  .turns-build {
+    min-height: 170px;
+    padding-top: 20px;
+  }
+  .turns-piece.stacked {
+    height: 24px;
+  }
+  .turns-pass {
+    min-height: 48px;
+    padding: 4px 12px;
+  }
+}
+
+/* Large targets on a landscape screen (laptop, tablet on its side): the 88px choices make some
+ * games taller than the stage, so these layouts trade space they do not need. */
+@media (min-width: 900px) {
+  /* Count: Teddy and the request sit beside the table, so the pile, a full plate and the bell fit. */
+  :root[data-big] .count:not(.served) {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    width: min(100%, 1100px);
+  }
+  :root[data-big] .count:not(.served) > .count-ask {
+    grid-template-columns: 120px;
+    justify-items: center;
+  }
+  :root[data-big] .count:not(.served) .count-speech {
+    justify-self: center;
+  }
+  :root[data-big] .count:not(.served) .count-speech::after {
+    left: 50%;
+    top: -12px;
+    transform: translateX(-50%);
+    border: 12px solid transparent;
+    border-bottom-color: #e1d5c0;
+    border-top: 0;
+  }
+  /* Plan it, do it: the four step cards stay on one row. */
+  :root[data-big] .move-act:not(:has(.move-now)) {
+    flex-wrap: nowrap;
+  }
+  :root[data-big] .move-act:not(:has(.move-now)) .move-card {
+    flex: 1 1 0;
+  }
+}
+@media (min-width: 900px) and (max-height: 820px) {
+  :root[data-big] .feel-kid .kid-art {
+    max-height: calc(100dvh - 540px);
+  }
+  :root[data-big] .seq {
+    gap: 8px;
+  }
+  :root[data-big] .move-teddy.actor-wrap {
+    width: min(100%, 190px);
+  }
+  :root[data-big] .seq-card {
+    width: clamp(120px, 14vw, 160px);
+  }
+}
+@media (min-width: 900px) and (max-height: 820px) {
+  /* Star grid: the button (or the stars still to place) beside the 4×4 board. */
+  :root[data-big] .memgrid {
+    display: grid;
+    grid-template-columns: auto minmax(0, 240px);
+    align-items: center;
+    justify-items: center;
+    gap: 10px 24px;
+  }
+  :root[data-big] .memgrid > .grid-count {
+    grid-column: 1 / -1;
+  }
+  /* Feelings thermometer: a slimmer frame round the five 88px steps. */
+  :root[data-big] .thermo {
+    row-gap: 4px;
+  }
+  :root[data-big] .thermo-meter {
+    gap: 2px;
+    padding: 2px;
   }
 }

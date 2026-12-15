@@ -1,8 +1,35 @@
-(function (root) {
-  'use strict';
-  const record = v => v !== null && typeof v === 'object' && !Array.isArray(v);
-  const activityId = (a, i) =>
-    a.id || a.key || [a.engine, a.category || a.mode || '', a.index ?? i].join(':');
+// Built by scripts/build-classic.cjs from src/classic/studio/studio-core.js. Do not edit.
+var StudioCore = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all) __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if ((from && typeof from === 'object') || typeof from === 'function') {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, {
+            get: () => from[key],
+            enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+          });
+    }
+    return to;
+  };
+  var __toCommonJS = mod => __copyProps(__defProp({}, '__esModule', { value: true }), mod);
+
+  // src/classic/studio/studio-core.js
+  var studio_core_exports = {};
+  __export(studio_core_exports, {
+    activityId: () => activityId,
+    matches: () => matches,
+    pack: () => pack,
+    unpack: () => unpack
+  });
+  var record = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+  var activityId = (a, i) => a.id || a.key || [a.engine, a.category || a.mode || '', a.index ?? i].join(':');
   function pack(notes, courses) {
     const out = { schemaVersion: 2, courses: {} };
     for (const c of courses) {
@@ -87,7 +114,6 @@
     if (f.age && !(a.ageGroups || ['unknown']).includes(f.age)) return false;
     return true;
   }
-  const api = { activityId, pack, unpack, matches };
-  root.StudioCore = api;
-  if (typeof module !== 'undefined') module.exports = api;
-})(globalThis);
+  return __toCommonJS(studio_core_exports);
+})();
+if (typeof module !== 'undefined') module.exports = StudioCore;

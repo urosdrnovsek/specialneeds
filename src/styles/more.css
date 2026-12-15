@@ -2660,6 +2660,12 @@ button.ec-seat:focus-visible {
     flex: none;
     font-size: 0.7rem;
   }
+  /* A larger text size: a long word hyphenates instead of running out of the card. */
+  .md-answers .md-card .md-words {
+    min-width: 0;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
   .md-answers .md-card:last-child:nth-child(odd) {
     grid-column: 1 / -1;
     justify-content: center;
@@ -2859,6 +2865,12 @@ button.ec-seat:focus-visible {
 .cp-opt .tok,
 .cp-say .tok {
   margin: 0;
+}
+/* A long place name ("Playground") breaks inside a narrow place on a phone with large text. */
+.cp-room span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 .cp-room.closed {
   background: repeating-linear-gradient(135deg, #fff 0 12px, #fdeceb 12px 24px);
@@ -3540,5 +3552,160 @@ span.wd-letter .wd-dot {
 @media (max-width: 420px) and (max-height: 700px) {
   .bb-tell {
     --tall: 16vh;
+  }
+}
+
+/* Traffic lights, Barrier builders' card and the Puppet show on phones up to 700 px tall. */
+@media (max-width: 420px) and (max-height: 700px) {
+  .lt {
+    gap: 4px;
+  }
+  .lt-ask {
+    gap: 4px;
+  }
+  .lt-light i {
+    width: 22px;
+    height: 22px;
+  }
+  .lt-still {
+    min-height: 44px;
+  }
+  .lt-room {
+    gap: 4px;
+  }
+  .lt-spot {
+    min-height: 52px;
+  }
+  .lt-says {
+    line-height: 1.2;
+    padding: 4px 8px;
+  }
+  .lt-shelves {
+    padding-top: 2px;
+  }
+  .lt-toys {
+    min-height: 48px;
+  }
+  .tok.lt-pic {
+    width: 30px;
+    height: 30px;
+  }
+  .bb-card {
+    gap: 4px;
+    padding: 10px 12px 12px;
+  }
+  .bb-card-title {
+    font-size: 1.4rem;
+  }
+  .bb-card-pic .bb-pic {
+    max-height: 18vh;
+  }
+  .bb-card-who {
+    padding: 2px 10px;
+  }
+  .bb-card-who .bb-pic {
+    width: 52px;
+  }
+  .bb-word {
+    min-height: 52px;
+  }
+  .bb .bb-go,
+  .bb .bb-ready {
+    min-height: 50px;
+    padding: 4px 16px;
+    font-size: 1rem;
+    line-height: 1.15;
+  }
+  .bb-btn-pic {
+    width: 1.5em;
+    height: 1.5em;
+  }
+  .pup {
+    gap: 4px;
+  }
+  .pup-theatre {
+    min-height: 96px;
+    padding-top: 22px;
+  }
+  .pup-floor {
+    min-height: 44px;
+  }
+  .puppet {
+    font-size: 1.9rem;
+  }
+  .pup-sentence {
+    padding: 2px 4px;
+  }
+  .pup-slot {
+    min-height: 44px;
+  }
+  .pup-cards {
+    gap: 4px;
+  }
+  .pup-card {
+    min-height: 44px;
+  }
+}
+/* Make enough for everyone on small phones. */
+@media (max-width: 420px) and (max-height: 600px) {
+  .ec {
+    gap: 4px;
+  }
+  .ec-side {
+    gap: 4px;
+  }
+}
+/* Tell me about my day on small phones. */
+@media (max-width: 420px) and (max-height: 600px) {
+  .md {
+    gap: 4px;
+  }
+  .md-cards {
+    gap: 4px;
+  }
+  .md-card {
+    min-height: 48px;
+    padding-block: 2px;
+    line-height: 1.15;
+  }
+  .md-bubble {
+    line-height: 1.2;
+  }
+}
+
+/* Large targets on a landscape screen: a smaller picture on the handoff card leaves room for Ready. */
+@media (min-width: 900px) and (max-height: 820px) {
+  :root[data-big] .bb-card-pic .bb-pic {
+    max-height: 21vh;
+  }
+}
+@media (min-width: 900px) and (max-height: 820px) {
+  /* While the friend climbs, the rungs show the plan; they are not targets, so they can be lower. */
+  :root[data-big] .stage .brave-rung:disabled {
+    min-height: 60px;
+  }
+  :root[data-big] .cp-rows {
+    gap: 4px;
+  }
+}
+@media (min-width: 900px) and (max-height: 820px) {
+  /* While the ladder is built, the friend waits on the grass at its foot, beside it rather than under
+   * it, so five 88px rungs fit. */
+  :root[data-big] .brave-ladder {
+    gap: 2px;
+  }
+  :root[data-big] .brave-ground:not(:has(.brave-climb)) {
+    position: absolute;
+    right: calc(100% + 8px);
+    bottom: -4px;
+    width: 76px;
+    min-height: 0;
+    padding-top: 4px;
+  }
+}
+/* Something's missing on small phones: a slightly smaller room picture leaves room for the choices. */
+@media (max-width: 420px) and (max-height: 600px) {
+  .ms-room {
+    max-height: 24vh;
   }
 }

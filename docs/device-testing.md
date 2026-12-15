@@ -2,6 +2,8 @@
 
 Everything in the automated suites runs in emulated Chromium. That catches a lot, but it cannot tell how the app feels under a finger, with a real screen reader, or on Safari. This checklist takes about an afternoon with three devices.
 
+Items marked *(automated)* are also checked by a test on every push (see "What the tests already check" at the end). Check them on the devices anyway: the tests run in emulated Chromium only.
+
 ## Devices
 - An iPad (Safari), ideally also in a guided-access / kiosk setting used at school.
 - An Android tablet or phone (Chrome).
@@ -11,33 +13,34 @@ Everything in the automated suites runs in emulated Chromium. That catches a lot
 Open the deployed site (or `npm run build` and serve `build/` over HTTPS on the local network).
 
 ## 1. First visit
-- [ ] The home loads quickly on mobile data; nothing overlaps the bottom navigation.
+- [ ] The home loads quickly on mobile data; the sticky top bar never covers what you are reading or tapping.
 - [ ] "Not sure where to start?" → answer three questions → sensible suggestions appear.
-- [ ] Add to Home Screen works; the icon and name look right; it opens full screen.
+- [ ] Add to Home Screen works; the icon and name look right; it opens full screen. *(automated: manifest, 192/512 px PNG icons and the apple-touch-icon)*
 
 ## 2. Playing (repeat on each device)
 Pick: *Find my twin* (Notice what belongs together), *Hear It, Find It* (Every way to answer), *Here Around Me* (Find a comfortable pause), *Labels for a mixed-up shop* (Read short words), *Duck's Canal Rescue* and *The Anywhere Adventure Bus*.
-- [ ] The pictures to choose from are visible without scrolling (portrait and landscape).
-- [ ] Tapping a picture selects it on the first tap; no accidental double-selection.
+- [ ] The pictures to choose from are visible without scrolling (portrait and landscape). *(automated at six screen sizes)*
+- [ ] Tapping a picture selects it on the first tap; no accidental double-selection. *(automated with emulated touch)*
 - [ ] Dragging works smoothly with a finger: the object lifts, targets show a dashed outline, it snaps in.
 - [ ] Tap-then-tap placement works as an alternative to dragging.
 - [ ] Wrong answer: the picture fades with ↻; right answer: ✓, pop and stars (none with Reduce movement).
 - [ ] "Show me how" points at the right thing and the hand animation is visible.
 - [ ] The canal: unloading Duck and the parcel at the landing works by tapping the landing.
-- [ ] Nothing scrolls the page sideways; pinch-zoom is still possible.
+- [ ] Nothing scrolls the page sideways; pinch-zoom is still possible. *(automated: no sideways scrolling at six sizes; the viewport allows zoom)*
 
 ## 3. Settings
-- [ ] Text size Large and Larger: nothing is cut off; games still fit or scroll sensibly.
-- [ ] High contrast and Dark: text readable; picture cards stay light.
+- [ ] Text size Large and Larger: nothing is cut off; games still fit or scroll sensibly. *(automated for the six games above, and for the play app with a larger root font)*
+- [ ] The phone's own text size (Settings → Display/Accessibility → Text size) at its two largest steps: the same as above. The tests only simulate this.
+- [ ] High contrast and Dark: text readable; picture cards stay light. *(picture cards automated)*
 - [ ] Sound on: tap / right / try again / finish sounds play, volume works, silent switch respected (iPad).
-- [ ] Child mode: menus hidden; holding the lock for 2 seconds leaves it; a quick tap does not.
-- [ ] Visit goal 3: after three activities "That's today's visit" appears.
-- [ ] Slovenščina: menus, course bar and visit screen switch language.
+- [ ] Child mode: menus hidden; holding the lock for 2 seconds leaves it; a quick tap does not. *(automated)*
+- [ ] Visit goal 3: after three activities "That's today's visit" appears. *(automated with visit goal 2)*
+- [ ] Slovenščina: menus, course bar and visit screen switch language. *(menus automated)*
 
 ## 4. Switch and dwell access
-- [ ] One switch (automatic scanning): highlight moves through the game's buttons at the chosen speed; the switch selects.
-- [ ] Two switches: Space moves, Enter selects.
-- [ ] Dwell: holding the pointer still selects after the chosen time; moving away cancels.
+- [ ] One switch (automatic scanning): highlight moves through the game's buttons at the chosen speed; the switch selects. *(automated with a keyboard key as the switch)*
+- [ ] Two switches: Space moves, Enter selects. *(automated)*
+- [ ] Dwell: holding the pointer still selects after the chosen time; moving away cancels. *(selection automated)*
 
 ## 5. Screen readers
 VoiceOver (iPad), TalkBack (Android), NVDA or JAWS (Windows):
@@ -48,7 +51,23 @@ VoiceOver (iPad), TalkBack (Android), NVDA or JAWS (Windows):
 
 ## 6. Offline
 - [ ] Load the app once online, open one course, then switch on airplane mode.
-- [ ] Reload: the app opens; courses and games work; word pictures seen before still show.
+- [ ] Reload: the app opens; courses and games work; word pictures seen before still show. *(automated: a fresh load with the network off)*
 
 ## Recording results
 Note device, OS/browser version, the step, what happened and a screenshot. Problems with touch, layout or announcements are the most valuable findings: none of them can be caught by the automated suites.
+
+## What the tests already check
+
+All in emulated Chromium (`npm test` runs them):
+
+- `tests/device-checklist-browser.cjs` (`npm run test:checklist`):
+  - the manifest, PNG icons, apple-touch-icon and a viewport that allows pinch zoom;
+  - the six games in section 2 at 320×568, 375×667, 667×375, 844×390, 768×1024 and 1024×768, at text size Normal, Large and Larger: the choices fit on one screen, nothing scrolls sideways, no button is off the side and no button's words are cut off;
+  - one tap with emulated touch selects exactly one picture;
+  - picture cards stay light in Dark, High contrast and both together;
+  - one-switch automatic scanning moves on by itself, and the switch selects.
+- `tests/play-plus-browser.cjs`: settings and translation, the setup questions, visit goal and visit screen, two-switch scanning, dwell, child mode, phone fit for eight courses, and offline loading through the service worker.
+- `tests/next-browser.cjs` (the play app): every game's toolbar stays on screen at phone sizes and with Large targets; a list of games that used to overflow now fits at 1280×720 with Large targets, at 320×568 and at 360×640; with a 130% root font (a stand-in for the phone's text size) no button's words are cut off.
+- `tests/a11y-browser.cjs`: axe checks, names and pressed states of choices, and contrast.
+
+Not covered by any test: how touch feels, Safari and iPadOS, the phone's real text-size setting, real switches and eye gaze, screen readers, sound and the silent switch.

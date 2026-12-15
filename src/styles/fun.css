@@ -1527,3 +1527,73 @@
     padding: 8px 16px;
   }
 }
+
+/* Rhyme pond on small phones (about 320 × 568): a shorter pond and frogs, so the game fits. */
+@media (max-width: 420px) and (max-height: 600px) {
+  .pond-water {
+    padding: 4px;
+  }
+  .pond-pad {
+    min-height: 96px;
+    padding: 4px 10px 8px;
+  }
+  .pond-frog {
+    padding: 2px;
+  }
+  .frog-svg {
+    width: 52px;
+  }
+}
+
+/* Large targets on a landscape screen: the games use the width instead of scrolling. */
+@media (min-width: 900px) and (max-height: 820px) {
+  /* Robo-chef: the counter beside the message, the word cards below. */
+  :root[data-big] .chef {
+    display: grid;
+    grid-template-columns: auto minmax(0, 640px);
+    justify-content: center;
+    align-items: center;
+    gap: 10px 16px;
+  }
+  :root[data-big] .chef > :not(.chef-counter, .chef-msg) {
+    grid-column: 1 / -1;
+  }
+  /* Body clues: the clue cards in two columns. */
+  :root[data-big] .bc-tray {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 440px;
+  }
+}
+@media (min-width: 900px) {
+  /* Fair share: the basket, birds and bell in a column beside the blanket; two treats side by side
+   * on each plate. */
+  :root[data-big] .share {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  :root[data-big] .share-top {
+    flex: none;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: center;
+    width: 200px;
+  }
+  :root[data-big] .share-blanket {
+    flex: 1;
+    flex-wrap: nowrap;
+  }
+  :root[data-big] .share-seat {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+  :root[data-big] .share-dish {
+    width: 100%;
+    padding-inline: 4px;
+  }
+  :root[data-big] .share-pile {
+    max-width: 182px;
+  }
+}

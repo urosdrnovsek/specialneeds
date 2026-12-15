@@ -227,3 +227,106 @@ denied.setItem('spotmatch-comfort', 'true');
 assert.equal(denied.getItem('spotmatch-comfort'), 'true');
 assert(!denied.status().persistent);
 console.log('Storage property access may throw; session play remains usable.');
+
+// The whole app travels in one device backup: the play app's profile, goals, practice records,
+// photos and recordings are packed with the classic library's data. On restore its saved turns and
+// sessions are merged (each kept once), this device's own profile stays, and photos are added.
+{
+  const nextState = extra => ({
+    version: 1,
+    child: { name: 'Ana', setUp: true },
+    goals: [{ id: 'know-food', on: true }],
+    trials: [{ t: 1, g: 'know-food', x: 'apple', ok: true, p: 0, w: 0 }],
+    sessions: [{ t: 10, n: 1, of: 1, r: 'bubbles' }],
+    real: {},
+    home: { saved: [], done: {} },
+    ...extra
+  });
+  const pic = 'data:image/png;base64,AAAA';
+  const here = {
+    'spotmatch-next-v1': JSON.stringify(nextState()),
+    'spotmatch-next-media-v1': JSON.stringify({ 'photo-a': pic }),
+    'spotmatch-preferences-v1': JSON.stringify({ text: 'large' })
+  };
+  const packed = Device.pack(here, cs, Core);
+  assert.equal(packed.data['spotmatch-next-v1'], here['spotmatch-next-v1']);
+  assert.equal(packed.data['spotmatch-next-media-v1'], here['spotmatch-next-media-v1']);
+  assert.equal(packed.data['spotmatch-preferences-v1'], here['spotmatch-preferences-v1']);
+  const other = {
+    'spotmatch-next-v1': JSON.stringify(
+      nextState({
+        child: { name: 'Other', setUp: true },
+        goals: [
+          { id: 'know-food', on: true },
+          { id: 'take-turns', on: true }
+        ],
+        trials: [
+          { t: 1, g: 'know-food', x: 'apple', ok: true, p: 0, w: 0 },
+          { t: 2, g: 'take-turns', x: 'red', ok: true, p: 1, w: 0, pa: 1 }
+        ],
+        sessions: [{ t: 20, n: 1, of: 1, r: 'music' }]
+      })
+    ),
+    'spotmatch-next-media-v1': JSON.stringify({ 'photo-a': 'data:image/png;base64,BBBB', 'photo-b': pic })
+  };
+  const merged = Device.plan(packed, other, cs, Core, Storage, refs);
+  const next = JSON.parse(merged.entries['spotmatch-next-v1']);
+  assert.equal(next.child.name, 'Other', "this device's own profile stays");
+  assert.deepEqual(
+    next.trials.map(x => x.t),
+    [1, 2],
+    'each saved turn once'
+  );
+  assert.deepEqual(
+    next.sessions.map(x => x.t),
+    [10, 20]
+  );
+  assert.deepEqual(
+    next.goals.map(g => g.id),
+    ['know-food', 'take-turns']
+  );
+  const media = JSON.parse(merged.entries['spotmatch-next-media-v1']);
+  assert.equal(media['photo-a'], 'data:image/png;base64,BBBB', "this device's own photo stays");
+  assert.equal(media['photo-b'], pic, 'a photo from the backup is added');
+  assert(Storage.valid('spotmatch-next-v1', merged.entries['spotmatch-next-v1']));
+  assert(!merged.entries['spotmatch-preferences-v1'], 'preferences only when chosen');
+  assert.equal(
+    Device.plan(packed, other, cs, Core, Storage, refs, { settings: true }).entries[
+      'spotmatch-preferences-v1'
+    ],
+    here['spotmatch-preferences-v1']
+  );
+  // A new device takes the play app's practice as it is.
+  assert.equal(
+    Device.plan(packed, {}, cs, Core, Storage, refs).entries['spotmatch-next-v1'],
+    here['spotmatch-next-v1']
+  );
+  // A copy saved in the play app (Save a copy) restores here too, without touching course notes.
+  const copy = { app: 'spot-and-match-next', version: 2, state: nextState(), media: { 'photo-c': pic } };
+  const fromCopy = Device.plan(copy, other, cs, Core, Storage, refs);
+  assert(!fromCopy.entries['spotmatch-course-notes-v1']);
+  assert.deepEqual(Object.keys(JSON.parse(fromCopy.entries['spotmatch-next-media-v1'])).sort(), [
+    'photo-a',
+    'photo-b',
+    'photo-c'
+  ]);
+  // Photos and recordings too large together are left out with a warning; the rest is restored.
+  const big = 'data:image/png;base64,' + 'A'.repeat(390000);
+  const many = Object.fromEntries(Array.from({ length: 6 }, (_, i) => ['p' + i, big]));
+  const heavy = {
+    'spotmatch-next-media-v1': JSON.stringify(
+      Object.fromEntries(Array.from({ length: 5 }, (_, i) => ['q' + i, big]))
+    )
+  };
+  const tooBig = Device.plan({ ...copy, media: many }, heavy, cs, Core, Storage, refs);
+  assert(!tooBig.entries['spotmatch-next-media-v1']);
+  assert(tooBig.warnings.some(w => /Photos and recordings omitted/.test(w)));
+  assert(tooBig.entries['spotmatch-next-v1']);
+  // A damaged play-app value in a backup is refused, not restored.
+  const broken = structuredClone(packed);
+  broken.data['spotmatch-next-v1'] = '{"version":2}';
+  assert(!Device.plan(broken, {}, cs, Core, Storage, refs).entries['spotmatch-next-v1']);
+  console.log(
+    'Whole-app backup: play-app profile, practice, photos and preferences packed; merged once per turn, own profile and photos kept, copies from the play app accepted, oversized photos left out with a warning.'
+  );
+}

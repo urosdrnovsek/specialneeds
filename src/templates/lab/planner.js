@@ -143,12 +143,12 @@ export default {
       const fixed = t.fixed.find(b => b.start === i);
       const placed = Object.values(t.placed).find(b => b.start === i);
       const covered = [...t.fixed, ...Object.values(t.placed)].some(b => i > b.start && i < b.start + b.len);
-      cells.push(html`<span class="plan-time" style="grid-row:${i + 1}">${TIMES[i]}</span>`);
+      cells.push(html`<span class="plan-time" style="--r:${i + 1}">${TIMES[i]}</span>`);
       if (fixed)
         cells.push(
           html`<span
             class="plan-block fixed"
-            style="grid-row:${i + 1} / span ${fixed.len}"
+            style="--r:${i + 1};--n:${fixed.len}"
             aria-label="${label(t, fixed)}"
             >${raw(tile(picOf(fixed.name), 'sm'))}${fixed.name}</span
           >`
@@ -157,7 +157,7 @@ export default {
         cells.push(
           html`<button
             class="plan-block mine"
-            style="grid-row:${i + 1} / span ${placed.len}"
+            style="--r:${i + 1};--n:${placed.len}"
             data-act="unplan"
             data-arg="${placed.id}"
             ${st.done ? 'disabled' : ''}
@@ -170,7 +170,7 @@ export default {
         cells.push(
           html`<button
             class="plan-slot ${t.sel ? 'ready' : ''} ${st.wrongId === 'slot' + i ? 'nope' : ''}"
-            style="grid-row:${i + 1}"
+            style="--r:${i + 1}"
             data-act="slot"
             data-arg="${i}"
             data-drop="slot-${i}"

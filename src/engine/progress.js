@@ -34,20 +34,22 @@ export function kindWords(counts) {
     .map(([k, name]) => `${counts[k]} ${name.charAt(0).toLowerCase() + name.slice(1)}`)
     .join(', ');
 }
-/** Breaks asked for and games stopped before the end, for one game over the last `days` days, from
+/** Breaks asked for, turns the child said "not this one" to, and games stopped before the end, for one game over the last `days` days, from
  * the session records. A break or a stop is the child communicating, not a failure. */
 export function communication(state, goalId, days = 14) {
   const since = Date.now() - days * 86400000;
   let breaks = 0,
-    stopped = 0;
+    stopped = 0,
+    declined = 0;
   for (const x of state.sessions)
     if (x.t >= since && Array.isArray(x.a))
       for (const p of x.a)
         if (p.g === goalId) {
           breaks += p.b | 0;
+          declined += p.dn | 0;
           if (p.at) stopped++;
         }
-  return { breaks, stopped };
+  return { breaks, stopped, declined };
 }
 
 /** Per-target numbers for one goal. */

@@ -89,6 +89,7 @@ function sessionLines(state, x) {
         plural(p.d | 0, 'turn') + (how ? `: ${how}` : ''),
         how ? '' : HINT_USED[Math.max(0, Math.min(3, p.p | 0))],
         p.b ? `asked for ${plural(p.b, 'break')}` : '',
+        p.dn ? `said “not this one” ${p.dn === 1 ? 'once' : `${p.dn} times`}` : '',
         p.at ? `stopped during round ${p.at}` : p.d >= p.of ? 'finished' : ''
       ].filter(Boolean);
       return html`<li class="session-line">
@@ -331,8 +332,19 @@ export function grownView(tab = 'today') {
         if (!file) return;
         file.text().then(text => {
           try {
-            importData(text);
-            ui.message = 'Practice file restored.';
+            const r = importData(text);
+            ui.message =
+              'Practice file restored' +
+              (r.media
+                ? `, with ${r.media === 1 ? '1 photo or recording' : `${r.media} photos and recordings`}`
+                : '') +
+              '.' +
+              (r.mediaSkipped
+                ? ' Its photos and recordings were too large for this browser and were left out.'
+                : '') +
+              (r.device
+                ? ' Its course notes are restored separately, in the classic library: My practice → Keep your practice safe.'
+                : '');
           } catch (e) {
             ui.message = e.message || 'That file could not be read.';
           }
@@ -497,8 +509,7 @@ function actions(ui) {
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-      ui.message =
-        'A copy of the practice was saved to your downloads. Photos and recordings stay on this device.';
+      ui.message = 'A copy of the practice, with its photos and recordings, was saved to your downloads.';
       render();
     },
     askReset() {
@@ -944,6 +955,12 @@ const PAGES = {
       <div class="card">
         <h2>Your data</h2>
         <p class="small">Everything stays in this browser on this device. Nothing is sent anywhere.</p>
+        <p class="small">
+          A copy holds the profile, goals, practice records, photos and recordings. Restoring a copy replaces
+          this device's practice and adds its photos and recordings. The classic library's device backup (My
+          practice → Keep your practice safe) holds this practice too, together with the classic course notes,
+          and can be restored here or there.
+        </p>
         <div class="row">
           <button class="soft-btn" data-act="exportFile">⬇ Save a copy</button>
           <label class="soft-btn file-btn"
@@ -1399,8 +1416,8 @@ function chart(days) {
  * difference between "did it" and "did it on their own" stays visible. */
 function howItWent(state, id) {
   const last = state.trials.filter(t => t.g === id && t.ok).slice(-10);
-  const { breaks, stopped } = communication(state, id);
-  if (!last.length && !breaks && !stopped) return '';
+  const { breaks, stopped, declined } = communication(state, id);
+  if (!last.length && !breaks && !stopped && !declined) return '';
   const counts = kindCounts(last);
   return html`<p class="how-went small">
     ${last.length
@@ -1408,11 +1425,12 @@ function howItWent(state, id) {
             counts
           )}.`
       : ''}
-    ${breaks || stopped
+    ${breaks || stopped || declined
       ? html`<span
           >In the last two weeks:
           ${[
             breaks ? `asked for ${plural(breaks, 'break')}` : '',
+            declined ? `said “not this one” to ${plural(declined, 'turn')}` : '',
             stopped ? `stopped ${stopped === 1 ? 'once' : `${stopped} times`} before the end` : ''
           ]
             .filter(Boolean)

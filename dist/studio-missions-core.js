@@ -1,7 +1,40 @@
-(function (root) {
-  'use strict';
-  // name: the tool as a child would say it; thing: what the child touches; did: the finished job.
-  const jobs = [
+// Built by scripts/build-classic.cjs from src/classic/studio/studio-missions-core.js. Do not edit.
+var StudioMissionCore = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all) __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if ((from && typeof from === 'object') || typeof from === 'function') {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, {
+            get: () => from[key],
+            enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+          });
+    }
+    return to;
+  };
+  var __toCommonJS = mod => __copyProps(__defProp({}, '__esModule', { value: true }), mod);
+
+  // src/classic/studio/studio-missions-core.js
+  var studio_missions_core_exports = {};
+  __export(studio_missions_core_exports, {
+    claims: () => claims,
+    create: () => create,
+    jobs: () => jobs,
+    neighbors: () => neighbors,
+    recipients: () => recipients,
+    reduce: () => reduce,
+    rooms: () => rooms,
+    routes: () => routes,
+    spaces: () => spaces,
+    task: () => task
+  });
+  var jobs = [
     {
       tool: 'spoon',
       job: 'soup',
@@ -35,13 +68,13 @@
       did: 'The watering can watered the plant.'
     }
   ];
-  const spaces = [
+  var spaces = [
     { object: 'ball', place: 'in' },
     { object: 'block', place: 'on' },
     { object: 'ball', place: 'beside' },
     { object: 'block', place: 'in' }
   ];
-  const routes = [
+  var routes = [
     [
       ['bag', 'cat'],
       ['cup', 'dog']
@@ -59,20 +92,20 @@
       ['bag', 'pig']
     ]
   ];
-  const rooms = [
+  var rooms = [
     { room: 'Kitchen', target: 'cup', items: ['cup', 'spoon'] },
     { room: 'Picnic shelter', target: 'cup', items: ['bottle', 'cup'] },
     { room: 'Bedroom', target: 'hat', items: ['hat', 'sock'] },
     { room: 'Hallway', target: 'hat', items: ['shoe', 'hat'] }
   ];
-  const claims = [
+  var claims = [
     { tickets: ['red hat', 'tan bag'], items: ['red hat', 'tan hat', 'red bag', 'tan bag'] },
     { tickets: ['tan hat', 'red bag'], items: ['tan bag', 'red bag', 'tan hat', 'red hat'] },
     { tickets: ['red cap', 'tan mug'], items: ['red mug', 'tan cap', 'red cap', 'tan mug'] },
     { tickets: ['tan cap', 'red mug'], items: ['tan mug', 'red cap', 'red mug', 'tan cap'] }
   ];
-  const neighbors = [[1], [0, 2, 3], [1], [1]],
-    recipients = ['depot', 'cat', 'dog', 'pig'];
+  var neighbors = [[1], [0, 2, 3], [1], [1]];
+  var recipients = ['depot', 'cat', 'dog', 'pig'];
   function create(mode, round = 0) {
     return {
       mode,
@@ -120,7 +153,6 @@
       return s;
     }
     if (a.type === 'demo') {
-      // Show me: point at the tool and the place to use it; the child still does the job.
       s.help = true;
       s.demo = true;
       s.selected = null;
@@ -175,7 +207,6 @@
       }
     }
     if (s.mode === 'tools' && a.type === 'use') {
-      // Short words to the child; the answer is not revealed. After two tries, Show me is offered.
       const tool = jobs.find(j => j.tool === a.value);
       if (a.value !== task(s).tool) {
         s.misses++;
@@ -239,7 +270,6 @@
     }
     return s;
   }
-  const api = { create, task, reduce, jobs, spaces, routes, rooms, claims, neighbors, recipients };
-  root.StudioMissionCore = api;
-  if (typeof module !== 'undefined') module.exports = api;
-})(globalThis);
+  return __toCommonJS(studio_missions_core_exports);
+})();
+if (typeof module !== 'undefined') module.exports = StudioMissionCore;

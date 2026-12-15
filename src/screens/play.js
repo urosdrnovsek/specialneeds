@@ -76,7 +76,10 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
     whyOpen = false,
     alive = true,
     refocus = false,
-    rootEl = null;
+    rootEl = null,
+    // The turn finished last in this session, so a grown-up can mark afterwards that it was done
+    // together (kind: how it is counted now; orig: how it went on the screen).
+    lastTurn = null;
 
   const activity = () => session.activities[session.index];
   const goal = () => goalById(activity().goalId);
@@ -102,7 +105,8 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       state: getState(),
       entry: entry(),
       round: a.cur,
-      seed: held ? a.seed + (a.done + 1) * 101 : a.seed,
+      // A turn the child said "not this one" to is followed by a different one.
+      seed: (held ? a.seed + (a.done + 1) * 101 : a.seed) + (a.dn || 0) * 7919,
       activity: a,
       friend: friend?.name || ''
     });
@@ -135,10 +139,18 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
     // How each turn went (on their own, after a hint, together…), for the plain session record.
     const kind = kindOf({ ok, p: st.used, w: st.wrong, pa: session.together ? 1 : 0 });
     a.kinds = { ...a.kinds, [kind]: (a.kinds?.[kind] || 0) + 1 };
+    const t = Date.now();
+    lastTurn = {
+      a,
+      kind,
+      orig: kindOf({ ok, p: st.used, w: st.wrong }),
+      g: goal().id,
+      t: tryGoal ? null : t
+    };
     if (tryGoal) return; // a grown-up trying an activity does not change the child's progress
     const g = goal();
     update(s => {
-      const trial = { t: Date.now(), g: g.id, x: String(task.target ?? ''), ok, p: st.used, w: st.wrong };
+      const trial = { t, g: g.id, x: String(task.target ?? ''), ok, p: st.used, w: st.wrong };
       // A grown-up marked that they are doing the turns together with the child (hand over hand,
       // pointing together, shared play): kept apart from what the child did on their own.
       if (session.together) trial.pa = 1;
@@ -318,6 +330,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
         p: Math.max(a.help || 0, current && st ? st.used : 0),
         ...(a.kinds ? { k: a.kinds } : {}),
         ...(a.breaks ? { b: a.breaks } : {}),
+        ...(a.dn ? { dn: a.dn } : {}),
         ...(current ? { at: a.done + 1 } : {})
       };
     });
@@ -330,7 +343,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       update(s => {
         s.sessions.push({
           t: Date.now(),
-          n: session.activities.filter(a => a.done >= a.trials).length,
+          n: session.activities.filter(a => a.done > 0 && a.done >= a.trials).length,
           of: session.activities.length,
           r: session.reward,
           a: playedRecord(false),
@@ -362,7 +375,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       update(s => {
         s.sessions.push({
           t: Date.now(),
-          n: session.activities.filter(x => x.done >= x.trials).length,
+          n: session.activities.filter(x => x.done > 0 && x.done >= x.trials).length,
           of: session.activities.length,
           r: null,
           stopped: true,
@@ -699,6 +712,12 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
           <span aria-hidden="true">➕</span> Add one more turn
         </button>
       </p>
+      <p class="why-hold-note small">
+        ${a.hold != null
+          ? 'Difficulty held: the remaining turns stay like this one, each with a new object.'
+          : 'Keep this difficulty: the remaining turns stay like this one, with new objects (the number of turns does not change).'}
+        Add one more turn: one extra turn in this game (now ${a.trials} in all).
+      </p>
       <p class="why-level">
         <button class="soft-btn" data-act="together" aria-pressed="${String(!!session.together)}">
           <span aria-hidden="true">${session.together ? '✓' : '🤝'}</span> We are doing this together
@@ -709,12 +728,24 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
           ? 'On: the turns from now on are saved as “together with a grown-up”, not as done on their own.'
           : 'Switch this on when you guide the turns yourself (hand over hand, pointing together). It stays on for this session.'}
       </p>
-      <p class="why-hold-note small">
-        ${a.hold != null
-          ? 'Difficulty held: the remaining turns stay like this one, each with a new object.'
-          : 'Keep this difficulty: the remaining turns stay like this one, with new objects (the number of turns does not change).'}
-        Add one more turn: one extra turn in this game (now ${a.trials} in all).
-      </p>
+      ${lastTurn
+        ? html`<p class="why-level">
+              <button
+                class="soft-btn"
+                data-act="lastTogether"
+                aria-pressed="${String(lastTurn.kind === 'together')}"
+              >
+                <span aria-hidden="true">${lastTurn.kind === 'together' ? '✓' : '🤝'}</span> The last turn was
+                done together
+              </button>
+            </p>
+            <p class="why-hold-note small">
+              Only the turn finished last
+              changes${lastTurn.kind === 'together'
+                ? ': it is saved as “together with a grown-up”.'
+                : ', for example when you helped with that one.'}
+            </p>`
+        : ''}
     </section>`;
   }
 
@@ -725,6 +756,11 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
         <h2>Break</h2>
         <p>Rest for as long as you need.</p>
         <button class="big-btn go" data-act="resume" autofocus>Back to play</button>
+        ${phase === 'task' && st && !st.done
+          ? html`<button class="soft-btn decline-btn" data-act="decline">
+              <span aria-hidden="true">⏭</span> Not this one
+            </button>`
+          : ''}
         <button class="soft-btn" data-act="stop">Stop for today</button>
       </div>
     </div>`;
@@ -905,6 +941,39 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
         together() {
           session.together = !session.together;
           render();
+        },
+        // The turn just finished was done together after all (or was not): only that turn changes.
+        lastTogether() {
+          const L = lastTurn;
+          if (!L) return;
+          const now = L.kind === 'together' ? L.orig : 'together';
+          L.a.kinds[L.kind]--;
+          if (!L.a.kinds[L.kind]) delete L.a.kinds[L.kind];
+          L.a.kinds[now] = (L.a.kinds[now] || 0) + 1;
+          L.kind = now;
+          if (L.t)
+            update(s => {
+              const trial = s.trials.find(x => x.t === L.t && x.g === L.g);
+              if (!trial) return;
+              if (now === 'together') trial.pa = 1;
+              else delete trial.pa;
+            });
+          render();
+        },
+        // The child says "not this one" (from the break card): this turn is left out, the game goes on
+        // with a different one (or to the next game when it was the last). It is saved for the grown-up
+        // as the child's choice, not as a wrong answer or a break.
+        decline() {
+          if (phase !== 'task' || !st || st.done) return;
+          const a = activity();
+          if (a.breaks) a.breaks--;
+          a.dn = (a.dn || 0) + 1;
+          a.trials--;
+          paused = false;
+          whyOpen = false;
+          stopVoice();
+          next();
+          if (phase === 'task' && task) caption('Not this one. Here is another.', true);
         },
         // One more turn in this game; the difficulty follows its usual course unless it is held.
         addTurn() {
