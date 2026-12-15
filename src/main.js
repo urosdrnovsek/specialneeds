@@ -1,9 +1,10 @@
 // Spot & Match: the entrance. A small hash router:
 //   #/            the welcome circle
 //   #/play        today's session        #/with/<kid>   a friend's course (#/with/<kid>/<goal>: one of its games)
-//   #/try/<goal>  one activity, tried by a grown-up
+//   #/try/<goal>  one activity, tried by a grown-up with this child's settings (…/demo: a demonstration)
 //   #/games       all games, for the child   #/game/<goal>  play one game (saved as practice)
 //   #/grown/<tab> the grown-ups area     #/setup        first-time setup
+//   #/grown/goals/<goal>  the goals page, opened at that goal's word list
 // Older links (#course-…, ?library and the like) belong to the classic library and are sent there.
 import './styles/base.css';
 import './styles/entrance.css';
@@ -36,7 +37,7 @@ function legacyRedirect() {
 let unlocked = false; // the grown-ups lock is asked once per visit
 function route() {
   if (legacyRedirect()) return;
-  const [, place = '', arg = '', extra = ''] = (location.hash || '#/').split('/');
+  const [, place = '', arg = '', extra = '', more = ''] = (location.hash || '#/').split('/');
   const child = getState().child;
   const grownArea = place === 'grown' || place === 'setup' || place === 'try';
   if (grownArea && child.lock && !unlocked) {
@@ -46,7 +47,7 @@ function route() {
       history.replaceState(
         null,
         '',
-        location.pathname + location.search + '#/' + [place, arg].filter(Boolean).join('/')
+        location.pathname + location.search + '#/' + [place, arg, extra, more].filter(Boolean).join('/')
       );
       unlocked = true;
       route();
@@ -56,13 +57,19 @@ function route() {
   if (place === 'play') return mount(playView());
   // #/with/<kid>/<goal>: one game from a friend's list, played with that friend.
   if (place === 'with' && KIDS.some(k => k.id === arg))
-    return mount(playView({ kid: arg, game: goalById(extra) ? extra : null }));
-  if (place === 'try' && goalById(arg)) return mount(playView({ tryGoal: arg }));
+    return mount(playView({ kid: arg, game: goalById(extra) ? extra : null, words: more === 'library' }));
+  // #/try/<goal>: a grown-up tries a game with this child's settings; #/try/<goal>/demo shows the
+  // game's example content instead (clearly called a demonstration); #/try/<goal>/library tries it
+  // with the library's words that fit the taught letters.
+  if (place === 'try' && goalById(arg))
+    return mount(playView({ tryGoal: arg, demo: extra === 'demo', words: extra === 'library' }));
   if (place === 'games') return mount(gamesView());
-  if (place === 'game' && goalById(arg)) return mount(playView({ game: arg }));
+  // #/game/<goal>/library: the library's words that fit the taught letters, when the grown-up's own
+  // list for the game is waiting for letters (chosen by the grown-up on the grown-up check).
+  if (place === 'game' && goalById(arg)) return mount(playView({ game: arg, words: extra === 'library' }));
   if (place === 'grown') {
     unlocked = true;
-    return mount(grownView(arg || 'today'));
+    return mount(grownView(arg || 'today', extra));
   }
   if (place === 'setup') return mount(setupView());
   mount(entranceView());

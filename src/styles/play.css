@@ -1065,3 +1065,57 @@
     padding: 2px 8px;
   }
 }
+
+/* A grown-up check before playing: what cannot be played, why, and the ways on. */
+.plan-blocked .card {
+  max-width: 640px;
+  margin-inline: auto;
+}
+.blocked-words {
+  margin: 0 0 8px;
+  padding-left: 1.2em;
+}
+.blocked-words li {
+  margin-block: 2px;
+}
+.plan-blocked-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block: 12px;
+}
+/* One suggested way on (green); the others are quieter, so the grown-up sees what is suggested. */
+.plan-blocked-choices .big-btn:not(.go) {
+  color: var(--ink);
+  background: var(--card);
+  border: 2px solid var(--line);
+  box-shadow: 0 4px 0 var(--line);
+  font-size: 1.1rem;
+}
+/* A demonstration looks different from a try with the child's settings. */
+.trying.is-demo {
+  background: #e4effa;
+  outline: 2px dashed var(--accent);
+  outline-offset: -2px;
+}
+
+/* For the grown-up at the end of a session: how the child took part (optional). */
+.took-part {
+  max-width: 640px;
+  margin: 8px auto;
+  padding: 10px 14px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  text-align: left;
+}
+.took-part summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.took-part-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}

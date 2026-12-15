@@ -16,7 +16,9 @@ import {
   courseSession,
   planBlocked,
   blockedPlan,
-  insteadOf
+  insteadOf,
+  availability,
+  demoState
 } from '../engine/session.js';
 import { startingLevel, showHelp, HELP_STEPS } from '../engine/help.js';
 import { kindOf } from '../engine/progress.js';
@@ -24,7 +26,7 @@ import { TEMPLATES } from '../templates/index.js';
 import { REWARDS } from '../rewards/index.js';
 import { KIDS, kidSvg, courseFor } from '../art/children.js';
 import { bandOf } from '../core/age.js';
-import { ANSWER_WAYS } from '../data/answer.js';
+import { ANSWER_WAYS, TOOK_PART } from '../data/answer.js';
 import { star, ICONS } from '../art/scenes.js';
 import { actionPic, actionLabel } from '../art/actions.js';
 import { render, mount, announce } from '../core/app.js';
@@ -43,16 +45,51 @@ function speak(text, word) {
 /** Games for older children bring their own look: Explorer (5–8) or Mission lab (8–12). */
 const lookOf = g => (g?.band ? ` look look-${g.band === '5-8' ? 'explorer' : 'lab'}` : '');
 
-export function playView({ tryGoal = null, kid = null, game = null } = {}) {
+/** "m, a and p" */
+const andList = list =>
+  list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`;
+
+/** The state with one game's own list left aside, so it uses the library's words that fit the
+ * taught letters (chosen by a grown-up while their own words wait for letters). */
+const libraryState = (state, goalId) => ({
+  ...state,
+  goals: state.goals.map(e => (e.id === goalId ? { ...e, targets: null } : e))
+});
+
+/**
+ * What cannot be played on this way in, as availability reports (see session.js). Every way a game
+ * opens asks the same question, so a grown-up always knows which game will start: today's session,
+ * Repeat this activity and one game from All games (#/game/…), a friend's game or course (#/with/…),
+ * and a grown-up's try with this child's settings (#/try/…). Only a demonstration always plays.
+ */
+export function blockedOn(
+  state,
+  { tryGoal = null, kid = null, game = null, demo = false, words = false } = {}
+) {
+  const check = id => availability(words ? libraryState(state, id) : state, id);
+  if (tryGoal) return demo ? [] : [check(tryGoal)].filter(Boolean);
+  if (game) return [check(game)].filter(Boolean);
+  const friend = kid ? KIDS.find(k => k.id === kid) : null;
+  if (friend) {
+    const ids = courseFor(friend, state.child).goals;
+    const all = ids.map(check);
+    return all.every(Boolean) ? all : [];
+  }
+  return planBlocked(state) ? blockedPlan(state).map(b => check(b.id)) : [];
+}
+
+export function playView({ tryGoal = null, kid = null, game = null, demo = false, words = false } = {}) {
   const state = getState();
+  const blocked = blockedOn(state, { tryGoal, kid, game, demo, words });
   // A friend from the circle brings their own activity; it counts as real practice.
   const friend = !tryGoal && kid ? KIDS.find(k => k.id === kid) || null : null;
+  const from = words && game ? libraryState(state, game) : state;
   const session = tryGoal
     ? trySession(tryGoal)
     : friend
-      ? courseSession(state, game ? [game] : courseFor(friend, state.child).goals)
+      ? courseSession(from, game ? [game] : courseFor(friend, state.child).goals)
       : game
-        ? courseSession(state, [game])
+        ? courseSession(from, [game])
         : buildSession(state);
   const rewards = (state.child.rewards || []).filter(id => REWARDS[id]);
   // A friend's course starts straight away with the first game (the treat comes at the end); the
@@ -61,9 +98,9 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
   let homeId = null,
     homeOpen = false;
   let phase = tryGoal || friend || game || rewards.length < 2 ? 'task' : 'choose';
-  // The grown-up planned games, but none can be played now (for example, Word Detective with too few
-  // letters taught): ask the grown-up rather than quietly starting other games.
-  if (!tryGoal && !friend && !game && planBlocked(state)) phase = 'blocked';
+  // The game (or every planned game) cannot be played now, for example Word Detective with too few
+  // letters taught: ask the grown-up rather than quietly starting other games.
+  if (blocked.length) phase = 'blocked';
   // Treats take turns: the one after the treat of the last session, so play does not always end the same way.
   if (!tryGoal && rewards.length && phase === 'task') {
     const last = [...state.sessions].reverse().find(x => x.r)?.r;
@@ -79,7 +116,9 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
     rootEl = null,
     // The turn finished last in this session, so a grown-up can mark afterwards that it was done
     // together (kind: how it is counted now; orig: how it went on the screen).
-    lastTurn = null;
+    lastTurn = null,
+    // When this session's record was saved (at the end), so the grown-up's answer joins that record.
+    savedAt = null;
 
   const activity = () => session.activities[session.index];
   const goal = () => goalById(activity().goalId);
@@ -90,8 +129,18 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
       targets: null,
       learned: []
     };
+    // A demonstration, or the library's words chosen while the grown-up's own words wait for letters,
+    // leaves the grown-up's own list aside (it stays saved).
+    const own = demo || words ? { ...e, targets: null } : e;
     // A grown-up trying a game can switch its way to play without changing the child's settings.
-    return session.mode ? { ...e, mode: session.mode } : e;
+    return session.mode ? { ...own, mode: session.mode } : own;
+  };
+  const tryName = () => (getState().child.name ? `${getState().child.name}’s` : 'this child’s');
+  /** The state a game is made from: the child's, or for a demonstration the game's example content. */
+  const playState = () => {
+    const s = getState(),
+      id = activity().goalId;
+    return demo ? demoState(s, id) : words ? libraryState(s, id) : s;
   };
 
   function newTrial() {
@@ -102,7 +151,7 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
     a.cur = held ? a.hold : a.done;
     task = tpl().make({
       goal: g,
-      state: getState(),
+      state: playState(),
       entry: entry(),
       round: a.cur,
       // A turn the child said "not this one" to is followed by a different one.
@@ -339,10 +388,11 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
   function finish() {
     phase = 'end';
     homeId = offerFor(session.activities.filter(a => a.done > 0).map(a => a.goalId));
+    savedAt = tryGoal ? null : Date.now();
     if (!tryGoal)
       update(s => {
         s.sessions.push({
-          t: Date.now(),
+          t: savedAt,
           n: session.activities.filter(a => a.done > 0 && a.done >= a.trials).length,
           of: session.activities.length,
           r: session.reward,
@@ -437,30 +487,91 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
     </div>`;
   }
 
-  /** For the grown-up: the planned games cannot be played now. They decide what happens instead. */
+  /** One game that cannot be played now, explained in a grown-up's words: whose words need which
+   * letters, and what the child can already practise with the letters marked as taught. */
+  function blockedItem(b, name) {
+    const g = goalById(b.id),
+      taught = getState().child.taught || [],
+      only = taught.length ? taught.join(', ') : 'the letters taught so far (none are marked)';
+    if (b.own?.length) {
+      const shown = b.own.slice(0, 6),
+        more = b.own.length - shown.length;
+      return html`<div class="blocked-item">
+        <p><b>Your word list for ${g.activity} needs more taught letters.</b></p>
+        <ul class="blocked-words">
+          ${shown.map(o => html`<li><b>${o.w}</b> needs ${andList(o.need)}</li>`)}
+          ${more > 0 ? html`<li>and ${more} more</li>` : ''}
+        </ul>
+        ${b.library.length
+          ? html`<p>
+              ${name} can already practise
+              <b>${andList(b.library.slice(0, 4))}</b>${b.library.length > 4
+                ? ` and ${b.library.length - 4} more words`
+                : ''}
+              from the app’s own list, using the letters marked as taught (${only}).
+            </p>`
+          : html`<p>No word in the app’s own list uses only ${only} yet either.</p>`}
+        <p class="small">Your words stay saved and come back by themselves once their letters are taught.</p>
+      </div>`;
+    }
+    if (b.why === 'needs more taught letters')
+      return html`<div class="blocked-item">
+        <p><b>${g.activity}</b> needs more taught letters.</p>
+        <p>
+          There are no words yet that use only ${only}. You can add taught letters or choose another activity.
+        </p>
+      </div>`;
+    return html`<div class="blocked-item">
+      <p><b>${g.activity}</b> ${b.why}. You can choose another activity.</p>
+    </div>`;
+  }
+
+  /** For the grown-up: the game (or every planned game) cannot be played now. They decide what
+   * happens instead; nothing else starts by itself. */
   function blockedScreen() {
     const state = getState(),
-      blocked = blockedPlan(state),
+      name = state.child.name || 'Your child',
       letters = blocked.some(b => b.why === 'needs more taught letters'),
+      own = blocked.find(b => b.own?.length),
+      withWords = blocked.find(b => b.library?.length),
       first = goalById(blocked[0].id),
-      instead = insteadOf(state, first.id),
-      taught = state.child.taught || [];
+      instead = tryGoal ? null : insteadOf(state, first.id);
     return html`<section class="play plan-blocked">
       <div class="card">
-        <h1 tabindex="-1">A grown-up check before playing</h1>
-        ${blocked.map(b => html`<p><b>${goalById(b.id).activity}</b> ${b.why}.</p>`)}
-        ${letters
-          ? html`<p>
-              There are no words yet that use only
-              ${taught.length ? taught.join(', ') : 'the letters taught so far (none are marked)'}. You can
-              add taught letters or choose another activity.
+        <h1 tabindex="-1">${tryGoal ? 'Before you try this' : 'A grown-up check before playing'}</h1>
+        ${tryGoal
+          ? html`<p class="small">
+              Trying uses ${state.child.name ? `${state.child.name}’s` : 'this child’s'} settings, so you see
+              what they would see.
             </p>`
-          : html`<p>You can choose another activity.</p>`}
+          : ''}
+        ${blocked.map(b => blockedItem(b, name))}
         <div class="plan-blocked-choices">
-          ${letters
-            ? html`<button class="big-btn go" data-act="blockedLetters">Review taught letters</button>`
+          ${withWords
+            ? html`<button class="big-btn go" data-act="blockedLibrary" data-arg="${withWords.id}">
+                Practise the available words
+              </button>`
             : ''}
-          <button class="big-btn" data-act="blockedGoals">Choose another activity</button>
+          ${own
+            ? html`<button
+                class="big-btn ${withWords ? '' : 'go'}"
+                data-act="blockedOwn"
+                data-arg="${own.id}"
+              >
+                Edit my word list
+              </button>`
+            : ''}
+          ${letters
+            ? html`<button class="big-btn ${withWords || own ? '' : 'go'}" data-act="blockedLetters">
+                Review taught letters
+              </button>`
+            : ''}
+          ${tryGoal
+            ? html`<button class="big-btn" data-act="blockedDemo" data-arg="${tryGoal}">
+                  See a demonstration
+                </button>
+                <button class="big-btn" data-act="library">Back to the library</button>`
+            : html`<button class="big-btn" data-act="blockedGoals">Choose another activity</button>`}
           ${instead
             ? html`<button class="big-btn" data-act="blockedInstead" data-arg="${instead.id}">
                 Play ${instead.activity} instead
@@ -521,9 +632,14 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
             >`
           : ''}
         ${tryGoal
-          ? html`<p class="trying">
-              <span class="wide-only">Trying: </span><b>${activityName(g, getState().child)}</b
-              ><span class="wide-only"> (not saved to progress)</span>
+          ? html`<p class="trying ${demo ? 'is-demo' : ''}">
+              <span class="wide-only">${demo ? 'Demonstration' : 'Trying'}: </span
+              ><b>${activityName(g, getState().child)}</b
+              ><span class="wide-only"
+                >${demo
+                  ? ' (example content, not this child’s settings; not saved)'
+                  : ` (${tryName()} settings; not saved to progress)`}</span
+              >
             </p>`
           : schedule()}
         <span class="grown-tools">
@@ -775,6 +891,36 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
     </section>`;
   }
 
+  /** For the grown-up, optional: how the child took part. Kept with this session's record only. */
+  function tookPart() {
+    const rec = getState().sessions.find(x => x.t === savedAt),
+      name = getState().child.name;
+    if (!rec) return '';
+    return html`<details class="took-part" ${rec.part || getState().child.access === 'adult' ? 'open' : ''}>
+      <summary>
+        For the grown-up: how did ${name || 'your child'} take part today? <small>(optional)</small>
+      </summary>
+      <div class="took-part-choices" role="group" aria-label="How ${name || 'your child'} took part">
+        ${TOOK_PART.map(
+          ([id, words]) =>
+            html`<button
+              class="soft-btn ${rec.part === id ? 'on' : ''}"
+              data-act="tookPart"
+              data-arg="${id}"
+              aria-pressed="${String(rec.part === id)}"
+            >
+              ${rec.part === id ? '✓ ' : ''}${words}
+            </button>`
+        )}
+      </div>
+      <p class="small">
+        ${rec.part
+          ? 'Saved with this session in Progress. Press it again to take it back.'
+          : 'It helps tell apart help with reaching the screen and help with the thinking. It does not change the turns.'}
+      </p>
+    </details>`;
+  }
+
   function endScreen() {
     const name = getState().child.name;
     const done = session.activities.reduce((n, a) => n + a.done, 0);
@@ -794,7 +940,8 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
           : html`<button class="big-btn go" data-act="home">🏠 Home</button
               ><button class="soft-btn" data-act="again-session">Play again</button>`}
       </div>
-      ${homeId ? homeOffer(homeId, homeOpen) : ''} ${rehearsalOverlay()}
+      ${tryGoal || !savedAt ? '' : tookPart()} ${homeId ? homeOffer(homeId, homeOpen) : ''}
+      ${rehearsalOverlay()}
     </section>`;
   }
 
@@ -1022,11 +1169,32 @@ export function playView({ tryGoal = null, kid = null, game = null } = {}) {
         blockedInstead(id) {
           go('#/game/' + id);
         },
+        // Play this game once with the library's words that fit the taught letters (the grown-up's own
+        // list stays saved): the same way in as before, so a friend's game stays with that friend.
+        blockedLibrary(id) {
+          go((tryGoal ? `#/try/${id}` : friend ? `#/with/${friend.id}/${id}` : `#/game/${id}`) + '/library');
+        },
+        tookPart(id) {
+          if (!TOOK_PART.some(([k]) => k === id)) return;
+          update(s => {
+            const rec = s.sessions.find(x => x.t === savedAt);
+            if (rec) rec.part = rec.part === id ? undefined : id;
+            if (rec && !rec.part) delete rec.part;
+          });
+          render();
+          announce(getState().sessions.find(x => x.t === savedAt)?.part ? 'Saved.' : 'Taken back.');
+        },
+        blockedOwn(id) {
+          go('#/grown/goals/' + id);
+        },
+        blockedDemo(id) {
+          go(`#/try/${id}/demo`);
+        },
         library() {
           go('#/grown/library');
         },
         'again-session'() {
-          mount(playView({ kid, game }));
+          mount(playView({ kid, game, words }));
         }
       },
       {

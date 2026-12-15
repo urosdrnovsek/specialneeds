@@ -5071,6 +5071,159 @@ function state(child = {}, goals = null) {
     }
   }
 
+  // Every way a game opens asks the same question (can it be played with this child's settings?), so a
+  // grown-up always knows which game starts: Repeat, one game, a friend's game, a grown-up's try.
+  {
+    const seedWD = (taught, targets, extra = {}) => {
+      const s = state({ band: '5-8', taught }, ['word-detective']);
+      s.goals[0].targets = targets;
+      return { ...s, ...extra };
+    };
+    const tilesOf = page =>
+      page
+        .locator('.wd-tile')
+        .allInnerTexts()
+        .then(t => t.map(x => x.trim().toLowerCase()));
+    {
+      // Repeat this activity from Progress, after the taught letters changed: the grown-up check, not Shopping.
+      const seed = seedWD(['s', 't'], ['map'], {
+        sessions: [{ t: Date.now() - 60000, n: 1, of: 1, r: null, a: [{ g: 'word-detective', d: 3, of: 3 }] }]
+      });
+      const { context, page, errors } = await open('#/grown/progress', { seed });
+      await page.getByText('Repeat this activity').first().click();
+      await page.waitForSelector('.plan-blocked');
+      const text = await page.locator('.plan-blocked').innerText();
+      assert.match(text, /A grown-up check before playing/);
+      assert.match(text, /Word Detective needs more taught letters/);
+      assert.match(text, /map needs m, a and p/);
+      assert.equal(await page.locator('.stage').count(), 0, 'Repeat started no other game');
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    for (const hash of ['#/game/word-detective', '#/with/zara/word-detective']) {
+      // One game from All games or a saved link, and a friend's game: the same check.
+      const { context, page, errors } = await open(hash, { seed: seedWD(['s', 't'], null) });
+      await page.waitForSelector('.plan-blocked');
+      assert.match(await page.locator('.plan-blocked').innerText(), /no words yet that use only s, t/);
+      assert.equal(await page.locator('.stage').count(), 0, `${hash}: no other game started`);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      // A grown-up's Try uses the child's settings: with s and t taught it explains instead of showing
+      // untaught letters, and offers a demonstration, which says it is one.
+      const { context, page, errors } = await open('#/grown/library', { seed: seedWD(['s', 't'], null) });
+      await page.locator('a[href="#/try/word-detective"]').click();
+      await page.waitForSelector('.plan-blocked');
+      const text = await page.locator('.plan-blocked').innerText();
+      assert.match(text, /Before you try this/);
+      assert.match(text, /Maja’s settings/);
+      assert.equal(await page.locator('.stage').count(), 0);
+      await page.click('[data-act="blockedDemo"]');
+      await page.waitForSelector('.wd-tile');
+      assert.match(await page.locator('.trying.is-demo').innerText(), /Demonstration/);
+      assert.match(
+        await page.locator('.trying.is-demo').evaluate(e => e.textContent),
+        /example content, not this child’s settings/
+      );
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      // With m, a and p taught, Try shows Word Detective with those letters only, labelled as the child's settings.
+      const { context, page, errors } = await open('#/try/word-detective', {
+        seed: seedWD(['m', 'a', 'p'], ['map'])
+      });
+      await page.waitForSelector('.wd-tile');
+      const tiles = await tilesOf(page);
+      assert(
+        tiles.every(l => ['m', 'a', 'p'].includes(l)),
+        `taught letters only: ${tiles}`
+      );
+      assert.match(await page.locator('.trying').evaluate(e => e.textContent), /Maja’s settings/);
+      assert.equal(await page.locator('.trying.is-demo').count(), 0);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    {
+      // n, e and t taught, the grown-up's own list is "map": the message names the list as the reason
+      // and what can already be practised (net). Practising those words uses taught letters only and
+      // is saved as Word Detective practice; the own list stays saved.
+      const { context, page, errors } = await open('#/play', { seed: seedWD(['n', 'e', 't'], ['map']) });
+      await page.waitForSelector('.plan-blocked');
+      const text = await page.locator('.plan-blocked').innerText();
+      assert.match(text, /Your word list for Word Detective needs more taught letters/);
+      assert.match(text, /map needs m, a and p/);
+      assert.match(text, /Maja can already practise\s+net/);
+      assert.doesNotMatch(text, /no words yet that use only/);
+      for (const act of ['blockedLibrary', 'blockedOwn', 'blockedLetters', 'blockedGoals'])
+        assert.equal(await page.locator(`[data-act="${act}"]`).count(), 1, act);
+      await page.click('[data-act="blockedLibrary"]');
+      await page.waitForSelector('.wd-tile');
+      const tiles = await tilesOf(page);
+      assert(
+        tiles.every(l => ['n', 'e', 't'].includes(l)),
+        `taught letters only: ${tiles}`
+      );
+      assert.equal((await saved(page)).goals[0].targets.join(), 'map', 'the own list stays saved');
+      await page.goto(page.url().replace(/#.*$/, '#/play'));
+      await page.waitForSelector('.plan-blocked');
+      await page.click('[data-act="blockedOwn"]');
+      await page.waitForSelector('#goal-word-detective.goal-focus');
+      assert.equal(
+        await page.evaluate(() => document.activeElement.closest('article')?.id),
+        'goal-word-detective',
+        'Edit my word list moves to the Word Detective card'
+      );
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+  }
+  // At the end of a session a grown-up can say how the child took part (optional). With "Partner
+  // points" it is open; the answer joins this session's record only and shows in Progress.
+  {
+    const { context, page, errors } = await open('#/game/market-stall', {
+      seed: state({ access: 'adult', band: '5-8' }, ['market-stall'])
+    });
+    await playThrough(page);
+    await page.waitForSelector('.took-part[open]');
+    assert.equal(await page.locator('[data-act="tookPart"]').count(), 4);
+    assert.equal((await saved(page)).sessions.at(-1).part, undefined, 'nothing is saved until chosen');
+    await page.click('[data-act="tookPart"][data-arg="access"]');
+    assert.equal((await saved(page)).sessions.at(-1).part, 'access');
+    assert.equal(
+      await page.locator('[data-act="tookPart"][data-arg="access"]').getAttribute('aria-pressed'),
+      'true'
+    );
+    const turns = (await saved(page)).trials.length;
+    await page.click('[data-act="tookPart"][data-arg="access"]');
+    assert.equal((await saved(page)).sessions.at(-1).part, undefined, 'pressed again: taken back');
+    await page.click('[data-act="tookPart"][data-arg="guided"]');
+    assert.equal((await saved(page)).trials.length, turns, 'the answer does not change the turns');
+    await page.goto(page.url().replace(/#.*$/, '#/grown/progress'));
+    await page.waitForSelector('.took-part-note');
+    assert.match(
+      await page.locator('.took-part-note').first().innerText(),
+      /You noted: needed some guidance/
+    );
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  {
+    // With touch it is there but folded away; a grown-up's try never asks.
+    const { context, page } = await open('#/game/market-stall', {
+      seed: state({ band: '5-8' }, ['market-stall'])
+    });
+    await playThrough(page);
+    await page.waitForSelector('.took-part');
+    assert.equal(await page.locator('.took-part[open]').count(), 0);
+    await context.close();
+    const t = await open('#/try/market-stall', { seed: state({ band: '5-8' }, ['market-stall']) });
+    await playThrough(t.page);
+    assert.equal(await t.page.locator('.took-part').count(), 0);
+    await t.context.close();
+  }
+
   // Setup: type the age and press Next straight away (no Tab first). The field saves when it loses
   // focus; the first press must still move on, and the age must be kept.
   for (const viewport of [

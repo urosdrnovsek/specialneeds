@@ -48,6 +48,8 @@ VoiceOver (iPad), TalkBack (Android), NVDA or JAWS (Windows):
 - [ ] After a round changes, focus lands somewhere sensible (the heading or the first choice), not at the top of the page.
 - [ ] Feedback ("Well done", "Let's try another picture") is announced.
 - [ ] The course bar controls (Pause, Finish for now, Continue automatically) are reachable and labelled.
+- [ ] The grown-up check (open Repeat this activity for a game that has nothing to practise): the heading, the reason and every button are read; Edit my word list lands on that goal. *(content and focus automated)*
+- [ ] At the end of a session, "How did your child take part today?" is read as a group, and each answer is read with its pressed state. *(automated in Chromium)*
 
 ## 6. Offline
 - [ ] Load the app once online, open one course, then switch on airplane mode.

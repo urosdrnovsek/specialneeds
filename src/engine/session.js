@@ -1,5 +1,6 @@
 // Builds today's session from the child's goals and chooses each trial's target.
-import { GOALS, goalById, targetsFor, taughtCheck, STARTER_GOALS } from '../data/goals.js';
+import { GOALS, goalById, targetsFor, taughtCheck, waitingTargets, STARTER_GOALS } from '../data/goals.js';
+import { SOUND_WORDS, LETTERS } from '../data/words.js';
 import { rng } from '../core/util.js';
 import { bandOf } from '../core/age.js';
 import { BAND_GAMES } from '../data/bandgoals.js';
@@ -71,6 +72,48 @@ export function blockedPlan(state) {
   return chosenGoals(state)
     .map(e => ({ id: e.id, why: blockedWhy(goalById(e.id), e, state.child) }))
     .filter(x => x.why);
+}
+
+/** The letters a word still needs before it can be used (a sound-box word by its spellings). */
+export function lettersNeeded(goal, word, child) {
+  const taught = child?.taught || [];
+  const spelled = goal.id === 'sound-boxes' && SOUND_WORDS[word] ? SOUND_WORDS[word].join('') : String(word);
+  return [...new Set([...spelled].filter(l => !taught.includes(l)))];
+}
+
+/**
+ * Whether one game can be played now with this child's settings, and if not, what a grown-up needs
+ * to know: the reason, the grown-up's own words that wait for letters (with the letters each needs)
+ * and the library's words that already fit the taught letters. Every way a game opens (today's
+ * session, Repeat, one game, a friend's game, a grown-up's try) asks this, so none of them quietly
+ * starts a different game.
+ */
+export function availability(state, goalId) {
+  const goal = goalById(goalId);
+  if (!goal) return { id: goalId, why: 'is not in this app' };
+  const entry = state.goals.find(e => e.id === goalId);
+  const why = blockedWhy(goal, entry, state.child);
+  if (!why) return null;
+  const own = waitingTargets(goal, entry, state.child).map(w => ({
+    w,
+    need: lettersNeeded(goal, w, state.child)
+  }));
+  // The library's own words (not the grown-up's list) that use only taught letters.
+  const library = own.length ? targetsFor(goal, { ...entry, targets: null }, state.child) : [];
+  return { id: goalId, why, own, library };
+}
+
+/** Every letter, so a demonstration can show a game's example content whatever has been taught. */
+export const ALL_LETTERS = LETTERS;
+
+/** The state a grown-up's demonstration plays with: the child's age and access settings, but the
+ * game's example content (every letter counts as taught, the grown-up's own list is left aside). */
+export function demoState(state, goalId) {
+  return {
+    ...state,
+    child: { ...state.child, taught: [...ALL_LETTERS] },
+    goals: state.goals.map(e => (e.id === goalId ? { ...e, targets: null } : e))
+  };
 }
 
 /** True when a grown-up planned games but none can be played now. The app then asks the grown-up

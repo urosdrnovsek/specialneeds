@@ -32,3 +32,16 @@ export const ANSWER_WAYS = [
   ['dwell', 'Look or rest'],
   ['adult', 'Partner points']
 ];
+
+/**
+ * How the child took part in a session, as the grown-up saw it (asked once at the end, optional).
+ * It separates help with reaching the screen (the grown-up pressed what the child chose) from help
+ * with thinking (guidance), which the screen cannot tell apart. It describes the session only: it is
+ * never used to judge what the child can do.
+ */
+export const TOOK_PART = [
+  ['own', 'Chose on their own'],
+  ['access', 'Told me their answer and I pressed it'],
+  ['guided', 'Needed some guidance'],
+  ['together', 'We worked through it together']
+];

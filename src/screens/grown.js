@@ -50,7 +50,7 @@ import { WORRIES } from '../templates/thermo.js';
 import { BUILDS } from '../templates/turns.js';
 import { EVENTS as MYDAY } from '../templates/myday.js';
 import { CHANGES } from '../templates/changeplan.js';
-import { ACCESS, ANSWER_AIDS } from '../data/answer.js';
+import { ACCESS, ANSWER_AIDS, TOOK_PART } from '../data/answer.js';
 
 const TABS = [
   ['today', 'Today'],
@@ -100,6 +100,7 @@ function sessionLines(state, x) {
       </li>`;
     });
 }
+const lowerFirst = w => w[0].toLowerCase() + w.slice(1);
 function recentSessions(state) {
   const recent = state.sessions.slice(-5).reverse();
   if (!recent.length) return '';
@@ -117,13 +118,18 @@ function recentSessions(state) {
             <ul>
               ${sessionLines(state, x)}
             </ul>
+            ${TOOK_PART.some(([k]) => k === x.part)
+              ? html`<p class="small took-part-note">
+                  You noted: ${lowerFirst(TOOK_PART.find(([k]) => k === x.part)[1])}.
+                </p>`
+              : ''}
           </li>`
       )}
     </ul>
     <p class="small honest">
       “On their own” and the hints describe the game only; a grown-up may still have helped. “Together with a
-      grown-up” is what you marked in Grown-up controls. Breaks and stopping early are your child telling you
-      something, not failures.
+      grown-up” is what you marked in Grown-up controls; “You noted” is your answer at the end of a session.
+      Breaks and stopping early are your child telling you something, not failures.
     </p>
   </div>`;
 }
@@ -261,7 +267,7 @@ const hasPicture = goal =>
   ['find', 'spy', 'ask', 'build', 'myday'].includes(goal.template) && goal.variant !== 'letter';
 
 // ---------- the area shell ----------
-export function grownView(tab = 'today') {
+export function grownView(tab = 'today', focusGoal = '') {
   if (!TABS.some(([id]) => id === tab)) tab = 'today';
   const ui = { open: null, query: '', message: '', recording: null, confirmReset: false, progressGoal: null };
 
@@ -294,6 +300,18 @@ export function grownView(tab = 'today') {
     },
     mounted() {
       ui.message = '';
+      // #/grown/goals/<goal> (from a grown-up check): open that goal's card and move to it.
+      if (tab === 'goals' && focusGoal) {
+        const card = document.getElementById('goal-' + focusGoal);
+        if (card) {
+          card.classList.add('goal-focus');
+          card.scrollIntoView({ block: 'start' });
+          const h = card.querySelector('h3');
+          h.tabIndex = -1;
+          h.focus({ preventScroll: true });
+        }
+        focusGoal = '';
+      }
     },
     on: {
       ...actions(ui),
@@ -1037,6 +1055,9 @@ const PAGES = {
     return html` <p class="intro">
         Every activity uses the same help button, the same stars and the same treat at the end. Try one with
         your child (trying does not change progress), or add it to the plan.
+        <b>Try</b> uses ${state.child.name ? `${state.child.name}’s` : 'this child’s'} settings (taught
+        letters, own words, age and access), so you see what they would see. <b>Demo</b> shows the game’s
+        example content instead.
       </p>
       ${AREAS.map(
         area =>
@@ -1050,7 +1071,20 @@ const PAGES = {
                   <h3>${g.activity}</h3>
                   <p>${g.title}</p>
                   <div class="row">
-                    <a class="soft-btn" href="#/try/${g.id}">▶ Try</a>
+                    <a
+                      class="soft-btn"
+                      href="#/try/${g.id}"
+                      aria-label="Try ${g.activity} with ${state.child.name
+                        ? `${state.child.name}’s`
+                        : 'this child’s'} settings"
+                      >▶ Try</a
+                    >
+                    <a
+                      class="soft-btn"
+                      href="#/try/${g.id}/demo"
+                      aria-label="See a demonstration of ${g.activity}"
+                      >👁 Demo</a
+                    >
                     <button
                       class="soft-btn ${on ? 'on' : ''}"
                       data-act="goalOn"
@@ -1188,7 +1222,7 @@ function goalCard(state, ui, goal) {
   const options = optionsFor(goal);
   const media = getMedia();
   const openKey = ui.open?.startsWith(goal.id + '::') ? ui.open.split('::')[1] : null;
-  return html`<article class="goal ${entry.on ? 'on' : ''}">
+  return html`<article class="goal ${entry.on ? 'on' : ''}" id="goal-${goal.id}">
     <header class="goal-head">
       <span class="goal-icon">${raw(TEMPLATES[goal.template].icon)}</span>
       <div>
