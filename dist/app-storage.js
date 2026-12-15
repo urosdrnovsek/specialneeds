@@ -293,6 +293,31 @@ var AppStorage = (() => {
       }
       return commit(Object.fromEntries(dirty));
     }
+    function clearAll() {
+      let ok = true;
+      for (const k of [...Object.keys(definitions), recoveryKey]) {
+        cache.set(k, null);
+        dirty.delete(k);
+        damaged.delete(k);
+        try {
+          provider().removeItem(k);
+        } catch {
+          ok = false;
+        }
+      }
+      try {
+        const storage = provider();
+        for (let i = storage.length - 1; i >= 0; i--) {
+          const k = storage.key(i);
+          if (k && k.startsWith('spotmatch-')) storage.removeItem(k);
+        }
+      } catch {
+        ok = false;
+      }
+      available = ok;
+      emit();
+      return ok;
+    }
     function recovery() {
       let old = {};
       try {
@@ -309,6 +334,7 @@ var AppStorage = (() => {
       commit,
       retry,
       recovery,
+      clearAll,
       status,
       subscribe(fn) {
         listeners.add(fn);

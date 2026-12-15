@@ -64,6 +64,14 @@ for (const [, name] of next.matchAll(/(?:src|href)="([\w./-]+\.(?:js|css))(?:\?v
 }
 fs.writeFileSync(path.join(out, 'index.html'), next);
 
+// The privacy notice: a plain page that uses only the shared storage layer (for its Clear button).
+if (fs.existsSync(path.join(dist, 'privacy.html'))) {
+  const privacy = fs.readFileSync(path.join(dist, 'privacy.html'), 'utf8');
+  for (const [, name] of privacy.matchAll(/(?:src|href)="([\w./-]+\.(?:js|css))(?:\?v=\w+)?"/g))
+    fs.copyFileSync(path.join(dist, name), path.join(out, name));
+  fs.writeFileSync(path.join(out, 'privacy.html'), privacy);
+}
+
 for (const name of [
   'manifest.webmanifest',
   'icon.svg',

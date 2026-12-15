@@ -42,6 +42,12 @@ Pick: *Find my twin* (Notice what belongs together), *Hear It, Find It* (Every w
 - [ ] Two switches: Space moves, Enter selects. *(automated)*
 - [ ] Dwell: holding the pointer still selects after the chosen time; moving away cancels. *(selection automated)*
 
+## 4b. Voices and privacy
+- [ ] Chrome and Edge (desktop and Android) with voice on: the voice list in Child settings shows only on-device voices; no “Google …” voice in Chrome and no “… Online (Natural)” voice in Edge. *(automated with stubbed voice lists; real browsers' `localService` flags are not)*
+- [ ] Safari on iPhone/iPad: on-device voices are listed and speak.
+- [ ] A browser with no on-device English voice: the app stays silent and Child settings says why.
+- [ ] Clear everything, then open the classic library: no course progress, notes or settings remain. *(automated)*
+
 ## 5. Screen readers
 VoiceOver (iPad), TalkBack (Android), NVDA or JAWS (Windows):
 - [ ] Every picture choice is announced with a name and its pressed state.

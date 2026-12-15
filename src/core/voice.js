@@ -1,5 +1,6 @@
 // Speaks instructions, words and praise. A grown-up's own recording (made on this device) is used
-// when one exists for the phrase; otherwise the browser's voice. Nothing is sent anywhere.
+// when one exists for the phrase; otherwise one of the browser's voices that run on this device
+// (never an online voice, which would send the words to its provider). Nothing is sent anywhere.
 import { getMedia, getState } from './store.js';
 
 let current = null;
@@ -46,10 +47,13 @@ export function say(text, { force = false } = {}) {
     () =>
       new Promise(resolve => {
         if (mine !== ticket) return resolve();
-        const u = new SpeechSynthesisUtterance(String(text));
         const voice = chooseVoice();
-        if (voice) u.voice = voice;
-        u.lang = voice?.lang || 'en-GB';
+        // No voice on this device: stay silent (the words are on the screen) rather than let the
+        // browser pick its default, which can be an online voice.
+        if (!voice) return resolve();
+        const u = new SpeechSynthesisUtterance(String(text));
+        u.voice = voice;
+        u.lang = voice.lang;
         // A little slower than the browser default, at the voice's own pitch (a lowered pitch sounds odd).
         u.rate = child.rate || 0.95;
         u.pitch = 1;
@@ -82,21 +86,27 @@ function voicesReady() {
 }
 
 // ---------- choosing a calm, natural woman's voice ----------
-// Browsers offer the device's own voices. The natural ("neural", "enhanced", "premium") women's voices
+// Only the device's own voices are used (see englishVoices). The natural ("neural", "enhanced", "premium") women's voices
 // sound far less robotic than the defaults, so they are chosen first. A grown-up can pick another
 // voice in Child settings (child.voiceName).
 const WOMEN =
   /female|woman|samantha|serena|kate|martha|libby|sonia|maisie|hazel|susan|jenny|aria|emma|ava|allison|karen|moira|tessa|fiona|victoria|zira|catherine|natasha|clara|joanna|amy|olivia|siri.*voice 2|google uk english female|google us english/i;
 const MEN =
   /\bmale\b|daniel|alex\b|fred|arthur|oliver|rishi|george|ryan|guy|thomas|aaron|gordon|lee\b|james|david|mark|brian|eddy|reed|rocko|grandpa|ralph|albert|junior/i;
-const NATURAL = /natural|neural|enhanced|premium|online|wavenet|siri/i;
+const NATURAL = /natural|neural|enhanced|premium|siri/i;
 const NOVELTY =
   /bad news|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|organ|superstar|trinoids|whisper|zarvox|bahh|wobble/i;
 
+/**
+ * English voices that run on this device. Only voices the browser marks as local (`localService`) are
+ * used: some browsers also offer online voices (for example Google's in Chrome, or Microsoft's
+ * "Online (Natural)" ones in Edge) that send the spoken text to the voice provider. Those are never
+ * chosen, listed or used as a fallback.
+ */
 export function englishVoices() {
   try {
     return (globalThis.speechSynthesis?.getVoices() || []).filter(
-      v => /^en([-_]|$)/i.test(v.lang) && !NOVELTY.test(v.name)
+      v => v.localService === true && /^en([-_]|$)/i.test(v.lang) && !NOVELTY.test(v.name)
     );
   } catch {
     return [];

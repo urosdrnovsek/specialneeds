@@ -23,6 +23,15 @@
   font-weight: 800;
   text-decoration: none;
 }
+/* The privacy notice, always one tap away in the grown-ups area (after the heading, at the end). */
+.grown-top .privacy-link {
+  order: 3;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
 .tabs {
   position: sticky;
   top: 0;

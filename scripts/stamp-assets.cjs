@@ -9,7 +9,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const dist = path.resolve(process.env.APP_DIST || path.resolve(__dirname, '../dist'));
 const hash = buf => crypto.createHash('sha256').update(buf).digest('hex').slice(0, 10);
-const pages = ['index.html', 'classic.html'].filter(p => fs.existsSync(path.join(dist, p)));
+const pages = ['index.html', 'classic.html', 'privacy.html'].filter(p => fs.existsSync(path.join(dist, p)));
 if (!pages.length) throw Error('No app page found in ' + dist);
 let changed = 0;
 const assets = new Set(),
@@ -28,9 +28,10 @@ for (const page of pages) {
   });
   outputs.push([file, html, out]);
 }
-// Service worker: cache both pages' files plus the classic page, manifest and icons.
+// Service worker: cache the pages' files plus the classic page, the privacy notice, manifest and icons.
 const extra = [
   'classic.html',
+  'privacy.html',
   'manifest.webmanifest',
   'icon.svg',
   'icon-192.png',

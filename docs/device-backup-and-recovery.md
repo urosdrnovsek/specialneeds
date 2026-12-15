@@ -15,6 +15,13 @@ If local saving is unavailable, activities and notes remain usable for this visi
 
 Unreadable or structurally invalid values are not loaded as progress. Their originals are retained in a separate recovery copy where the browser permits, or in session memory if storage is blocked. The app does not erase the original merely to load a default. Download recovery copies separately for troubleshooting, and keep them private. A recovery copy is not an importable practice backup.
 
+**Clear everything** (Grown-ups → Child → Your data, or the button on `privacy.html`) erases everything the app keeps in this browser, through `AppStorage.clearAll()`. That covers:
+- every allowlisted key of the play app and the classic library, expert-review notes included;
+- the recovery copy;
+- any older `spotmatch-` key.
+
+It also drops the values waiting in session memory. Other sites' keys and downloaded files are not touched. The smaller reset buttons in the classic library keep their own narrower scopes.
+
 ## Programmer notes
 
 `src/classic/core/app-storage.js` (built into `dist/app-storage.js` by `scripts/build-classic.cjs`) provides a shared legacy-compatible adapter, known-key/schema checks, bounded parsing, dangerous-key rejection, session caching, preservation of corrupt raw values and pending writes. Group commit attempts roll back partial native writes; a failed commit retains the complete desired state in session memory for export or retry.

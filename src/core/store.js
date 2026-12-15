@@ -120,12 +120,20 @@ export function setMedia(name, dataUrl) {
   write(MEDIA, media);
 }
 
+/**
+ * "Clear everything": erases all of this app's data in this browser, the classic library's notes and
+ * progress included (AppStorage.clearAll), and starts again from the defaults. Nothing new is written
+ * until the grown-up sets the app up again. Returns false when the browser would not remove it all.
+ */
 export function resetAll() {
   state = defaultState();
   media = {};
-  write(KEY, state);
-  write(MEDIA, media);
+  let ok = false;
+  try {
+    ok = storage()?.clearAll?.() ?? false;
+  } catch {}
   for (const fn of listeners) fn(state);
+  return ok;
 }
 
 /** Saving status from AppStorage, for an honest notice when the browser blocks storage. */

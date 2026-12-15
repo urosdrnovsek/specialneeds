@@ -234,19 +234,41 @@ const I18n = (() => {
   return { t, strings, languages: { en: 'English', sl: 'Slovenščina' } };
 })();
 
-// Optional device voice for whole words ("🔊 Say it"). Uses the browser's own speech synthesis, so
-// nothing is downloaded or recorded; buttons are only shown where a voice is available.
+// Optional device voice for whole words ("🔊 Say it"). Uses only voices that run on this device
+// (`localService`): online voices some browsers offer send the text to their provider, so they are
+// never used. Nothing is downloaded or recorded; buttons are only shown where such a voice exists.
 const Speech = (() => {
-  const available = () =>
+  const api = () =>
     typeof window !== 'undefined' &&
     'speechSynthesis' in window &&
     typeof SpeechSynthesisUtterance === 'function';
+  const lang = () => (typeof Prefs !== 'undefined' && Prefs.get('language') === 'sl' ? 'sl' : 'en');
+  /** An on-device voice for the page's language (British English first), or null. */
+  function localVoice() {
+    try {
+      const want = lang(),
+        list = speechSynthesis
+          .getVoices()
+          .filter(v => v.localService === true && v.lang.toLowerCase().startsWith(want));
+      return list.find(v => /^en[-_]gb/i.test(v.lang)) || list[0] || null;
+    } catch {
+      return null;
+    }
+  }
+  const available = () => api() && !!localVoice();
+  // Browsers load their voice list a moment after the page; asking early starts that.
+  try {
+    if (api()) speechSynthesis.getVoices();
+  } catch {}
   function say(text) {
-    if (!available() || !text) return false;
+    if (!api() || !text) return false;
+    const voice = localVoice();
+    if (!voice) return false;
     try {
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(String(text));
-      u.lang = Prefs.get('language') === 'sl' ? 'sl-SI' : 'en-GB';
+      u.voice = voice;
+      u.lang = voice.lang;
       u.rate = 0.8;
       speechSynthesis.speak(u);
       return true;

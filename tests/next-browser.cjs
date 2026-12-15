@@ -2514,14 +2514,20 @@ function state(child = {}, goals = null) {
     });
     await p2.addInitScript(
       ([key, value]) => {
+        // localService: false marks online voices (they send the words to the voice provider).
         const voices = [
-          { name: 'eSpeak English', lang: 'en' },
-          { name: 'Daniel', lang: 'en-GB' },
-          { name: 'Microsoft David - English (United States)', lang: 'en-US' },
-          { name: 'Microsoft Sonia Online (Natural) - English (United Kingdom)', lang: 'en-GB' },
-          { name: 'Google UK English Female', lang: 'en-GB' },
-          { name: 'Zarvox', lang: 'en-US' },
-          { name: 'Thomas', lang: 'fr-FR' }
+          { name: 'eSpeak English', lang: 'en', localService: true },
+          { name: 'Daniel', lang: 'en-GB', localService: true },
+          { name: 'Microsoft David - English (United States)', lang: 'en-US', localService: true },
+          { name: 'Serena (Enhanced)', lang: 'en-GB', localService: true },
+          {
+            name: 'Microsoft Sonia Online (Natural) - English (United Kingdom)',
+            lang: 'en-GB',
+            localService: false
+          },
+          { name: 'Google UK English Female', lang: 'en-GB', localService: false },
+          { name: 'Zarvox', lang: 'en-US', localService: true },
+          { name: 'Thomas', lang: 'fr-FR', localService: true }
         ];
         window.spoken = [];
         let loaded = false;
@@ -2558,17 +2564,91 @@ function state(child = {}, goals = null) {
     await p2.waitForFunction(() => window.spoken.length > 0);
     let spoken = await p2.evaluate(() => window.spoken);
     assert.equal(spoken.length, 1, 'one hello, spoken once the voices are there');
-    assert.equal(spoken.at(-1).voice, 'Microsoft Sonia Online (Natural) - English (United Kingdom)');
+    assert.equal(spoken.at(-1).voice, 'Serena (Enhanced)', 'the best on-device voice, never an online one');
     assert.match(spoken.at(-1).text, /Hello! I talk with my tablet\. My friends don’t always understand/);
     assert(spoken.at(-1).rate >= 0.9 && spoken.at(-1).rate <= 1, 'a little slower than usual, not odd');
     assert.equal(spoken.at(-1).pitch, 1, 'the voice keeps its own pitch');
     await p2.goto('https://spot-match.test/#/grown/child');
     await p2.waitForSelector('#f-voice-name');
-    await p2.selectOption('#f-voice-name', 'Google UK English Female');
+    for (const online of ['Google UK English Female', 'Sonia Online'])
+      assert.equal(
+        await p2.locator('#f-voice-name option', { hasText: online }).count(),
+        0,
+        `${online} not offered`
+      );
+    await p2.selectOption('#f-voice-name', 'Daniel');
     await p2.click('[data-act="tryVoice"]');
     spoken = await p2.evaluate(() => window.spoken);
-    assert.equal(spoken.at(-1).voice, 'Google UK English Female');
+    assert.equal(spoken.at(-1).voice, 'Daniel');
     assert.equal(await p2.locator('#f-voice-name option', { hasText: 'Zarvox' }).count(), 0);
+    // An online voice saved by an earlier version is not used: the best on-device voice speaks instead.
+    await p2.evaluate(k => {
+      const s = JSON.parse(AppStorage.getItem(k));
+      s.child.voiceName = 'Google UK English Female';
+      AppStorage.setItem(k, JSON.stringify(s));
+    }, KEY);
+    await p2.reload();
+    await p2.waitForSelector('#f-voice-name');
+    await p2.click('[data-act="tryVoice"]');
+    await p2.waitForFunction(n => window.spoken.length > n, 0);
+    spoken = await p2.evaluate(() => window.spoken);
+    assert.equal(spoken.at(-1).voice, 'Serena (Enhanced)');
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  }
+  {
+    // Only online voices in this browser: the app stays silent (the words stay on the screen) and says why.
+    const ctx = await browser.newContext({ viewport: { width: 1100, height: 820 } });
+    const p3 = await ctx.newPage();
+    const errors = [];
+    p3.on('pageerror', e => errors.push(e.message));
+    await p3.route('https://spot-match.test/**', r => {
+      const n = new URL(r.request().url()).pathname.slice(1) || 'index.html';
+      return r.fulfill({
+        contentType: types[path.extname(n)] || 'text/html',
+        body: fs.readFileSync(path.join(root, 'dist', n))
+      });
+    });
+    await p3.addInitScript(
+      ([key, value]) => {
+        const voices = [
+          { name: 'Google US English', lang: 'en-US', localService: false },
+          {
+            name: 'Microsoft Aria Online (Natural) - English (United States)',
+            lang: 'en-US',
+            localService: false
+          }
+        ];
+        window.spoken = [];
+        Object.defineProperty(window, 'speechSynthesis', {
+          value: {
+            getVoices: () => voices,
+            speak: u => window.spoken.push(u.text),
+            cancel() {},
+            addEventListener() {},
+            removeEventListener() {}
+          }
+        });
+        window.SpeechSynthesisUtterance = function (text) {
+          this.text = text;
+        };
+        if (!sessionStorage.getItem('seeded')) {
+          sessionStorage.setItem('seeded', '1');
+          localStorage.setItem(key, JSON.stringify(value));
+        }
+      },
+      [KEY, state({ voice: true, voiceChosen: true })]
+    );
+    await p3.goto('https://spot-match.test/#/play');
+    await p3.waitForSelector('.stage');
+    await p3.waitForTimeout(600);
+    await p3.goto('https://spot-match.test/#/grown/child');
+    await p3.waitForSelector('[data-act="tryVoice"]');
+    await p3.click('[data-act="tryVoice"]');
+    await p3.waitForTimeout(300);
+    assert.deepEqual(await p3.evaluate(() => window.spoken), [], 'nothing is spoken with an online voice');
+    assert.equal(await p3.locator('#f-voice-name').count(), 0, 'no online voice to choose');
+    assert.match(await p3.locator('.grown').innerText(), /no English voice that runs on this device/);
     assert.deepEqual(errors, []);
     await ctx.close();
   }
@@ -5222,6 +5302,145 @@ function state(child = {}, goals = null) {
     await playThrough(t.page);
     assert.equal(await t.page.locator('.took-part').count(), 0);
     await t.context.close();
+  }
+
+  // Clear everything erases all this app keeps in the browser: the new app, the classic library's
+  // progress, notes, settings and review notes, the recovery copy and older keys. Only this app's keys.
+  {
+    const classic = {
+      'spotmatch-v1': '{"spot":{"done":true}}',
+      'spotmatch-course-notes-v1': '{"x":{"note":"Says more at snack time"}}',
+      'spotmatch-preferences-v1': '{"language":"en"}',
+      'spotmatch-editor-review-v1': '{"a":{"ok":true}}',
+      'spotmatch-recovery-v1': '{"spotmatch-v1":"broken"}',
+      'spotmatch-old-unlisted': 'kept by an older version',
+      'other-site-key': 'not ours'
+    };
+    for (const where of ['#/grown/child', 'privacy.html']) {
+      const { context, page, errors } = await open('#/grown/child', { seed: state({ name: 'Maja' }) });
+      await page.waitForSelector('[data-act="askReset"]');
+      await page.evaluate(entries => {
+        for (const [k, v] of Object.entries(entries)) localStorage.setItem(k, v);
+      }, classic);
+      if (where === '#/grown/child') {
+        await page.click('[data-act="askReset"]');
+        assert.match(
+          await page.locator('.notice.warn').innerText(),
+          /classic library’s notes, progress and settings/
+        );
+        await page.click('[data-act="reset"]');
+        await page.waitForSelector('.notice.ok');
+        assert.match(await page.locator('.notice.ok').innerText(), /this app and the classic library/);
+      } else {
+        await page.click('a.privacy-link');
+        await page.waitForSelector('#clear-ask');
+        await page.click('#clear-ask');
+        await page.click('#clear-yes');
+        assert.match(await page.locator('#clear-status').innerText(), /Everything was cleared/);
+      }
+      const left = await page.evaluate(() => Object.keys(localStorage));
+      assert.deepEqual(left, ['other-site-key'], `${where}: only another site's key is left (${left})`);
+      // Nothing comes back by itself after a reload.
+      await page.goto(new URL(page.url()).origin + '/#/');
+      await page.waitForSelector('.entrance, .setup');
+      assert.deepEqual(
+        (await page.evaluate(() => Object.keys(localStorage))).filter(k => k.startsWith('spotmatch-')),
+        [],
+        `${where}: nothing is written again on opening`
+      );
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+  }
+  // The privacy notice: reachable from setup and the grown-ups area, readable offline-style as one page,
+  // with the school note and no request to another website.
+  {
+    const { context, page, errors } = await open('#/setup', { seed: null });
+    const hosts = new Set();
+    page.on('request', r => hosts.add(new URL(r.url()).host));
+    await page.waitForSelector('.setup');
+    assert.match(await page.locator('.setup').innerText(), /use a nickname/);
+    await page.click('.setup a[href="privacy.html"]');
+    await page.waitForSelector('h1');
+    const text = await page.locator('main').innerText();
+    for (const part of [
+      /only in this browser on this device/,
+      /no accounts/i,
+      /only voices that run on this device/,
+      /Cloudflare/,
+      /How to delete it/,
+      /Grown-ups → Child → Your data → Clear everything/,
+      /Use a nickname/,
+      /Skip photos and voice recordings/,
+      /Avoid shared browser profiles/,
+      /Clear the data afterwards/,
+      /Downloaded copies/,
+      /Contact/
+    ])
+      assert.match(text, part);
+    assert.deepEqual([...hosts], ['spot-match.test'], 'the page asks no other website for anything');
+    await page.click('#clear-ask');
+    assert.equal(await page.locator('#clear-ask').getAttribute('aria-expanded'), 'true');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'clear-yes');
+    await axeCheck(page, 'privacy notice');
+    await page.click('#clear-no');
+    assert(await page.locator('#clear-confirm').isHidden());
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  // The classic library's "Say it" uses only on-device voices too: with only online voices it shows no
+  // button and says nothing; with an on-device voice it uses that voice.
+  for (const local of [false, true]) {
+    const ctx = await browser.newContext({ viewport: { width: 1100, height: 820 } });
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await page.route('https://spot-match.test/**', r => {
+      const n = new URL(r.request().url()).pathname.slice(1) || 'index.html';
+      return r.fulfill({
+        contentType: types[path.extname(n)] || 'text/html',
+        body: fs.readFileSync(path.join(root, 'dist', n))
+      });
+    });
+    await page.addInitScript(withLocal => {
+      const voices = [
+        { name: 'Google UK English Female', lang: 'en-GB', localService: false },
+        ...(withLocal ? [{ name: 'Daniel', lang: 'en-GB', localService: true }] : [])
+      ];
+      window.spoken = [];
+      Object.defineProperty(window, 'speechSynthesis', {
+        value: {
+          getVoices: () => voices,
+          speak: u => window.spoken.push({ text: u.text, voice: u.voice?.name }),
+          cancel() {},
+          addEventListener() {},
+          removeEventListener() {}
+        }
+      });
+      window.SpeechSynthesisUtterance = function (text) {
+        this.text = text;
+      };
+    }, local);
+    await page.goto('https://spot-match.test/classic.html');
+    await page.waitForSelector('#app *');
+    const out = await page.evaluate(() => ({
+      available: Speech.available(),
+      said: Speech.say('cat'),
+      button: Speech.button('cat') !== '',
+      spoken: window.spoken
+    }));
+    if (local) {
+      assert.deepEqual(out, {
+        available: true,
+        said: true,
+        button: true,
+        spoken: [{ text: 'cat', voice: 'Daniel' }]
+      });
+    } else {
+      assert.deepEqual(out, { available: false, said: false, button: false, spoken: [] }, 'no online voice');
+    }
+    assert.deepEqual(errors, []);
+    await ctx.close();
   }
 
   // Setup: type the age and press Next straight away (no Tab first). The field saves when it loses

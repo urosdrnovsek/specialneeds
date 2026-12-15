@@ -268,6 +268,37 @@ function create(provider) {
     }
     return commit(Object.fromEntries(dirty));
   }
+  /**
+   * Erases everything this app keeps in this browser: every allowlisted key (the new app and the
+   * classic library alike, review notes included), the copy of unreadable data kept for recovery, and
+   * any older key of this app. The session fallback (values waiting to be saved) is dropped too.
+   * Returns true when the browser confirmed every removal.
+   */
+  function clearAll() {
+    let ok = true;
+    for (const k of [...Object.keys(definitions), recoveryKey]) {
+      cache.set(k, null);
+      dirty.delete(k);
+      damaged.delete(k);
+      try {
+        provider().removeItem(k);
+      } catch {
+        ok = false;
+      }
+    }
+    try {
+      const storage = provider();
+      for (let i = storage.length - 1; i >= 0; i--) {
+        const k = storage.key(i);
+        if (k && k.startsWith('spotmatch-')) storage.removeItem(k);
+      }
+    } catch {
+      ok = false;
+    }
+    available = ok;
+    emit();
+    return ok;
+  }
   function recovery() {
     let old = {};
     try {
@@ -284,6 +315,7 @@ function create(provider) {
     commit,
     retry,
     recovery,
+    clearAll,
     status,
     subscribe(fn) {
       listeners.add(fn);

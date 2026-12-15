@@ -278,6 +278,7 @@ export function grownView(tab = 'today', focusGoal = '') {
       return html`<section class="grown">
         <header class="grown-top">
           <a class="back-play" href="#/"><span aria-hidden="true">←</span> Back to the circle</a>
+          <a class="privacy-link" href="privacy.html">Privacy</a>
           <h1 tabindex="-1">
             Grown-ups${state.child.name ? html` · <span class="child-name">${state.child.name}</span>` : ''}
           </h1>
@@ -293,13 +294,17 @@ export function grownView(tab = 'today', focusGoal = '') {
               >`
           )}
         </nav>
-        ${savingNotice()} ${ui.message ? html`<p class="notice ok" role="status">${ui.message}</p>` : ''}
+        ${savingNotice()}
+        ${ui.message
+          ? html`<p class="notice ${ui.warn ? 'warn' : 'ok'}" role="status">${ui.message}</p>`
+          : ''}
         <div class="grown-body">${PAGES[tab](state, ui)}</div>
         ${rehearsalOverlay()}
       </section>`;
     },
     mounted() {
       ui.message = '';
+      ui.warn = false;
       // #/grown/goals/<goal> (from a grown-up check): open that goal's card and move to it.
       if (tab === 'goals' && focusGoal) {
         const card = document.getElementById('goal-' + focusGoal);
@@ -535,9 +540,12 @@ function actions(ui) {
       render();
     },
     reset() {
-      resetAll();
+      const ok = resetAll();
       ui.confirmReset = false;
-      ui.message = 'Everything was cleared from this device.';
+      ui.warn = !ok;
+      ui.message = ok
+        ? 'Everything was cleared from this browser: this app and the classic library. Copies you downloaded are not affected; delete those files yourself.'
+        : 'This browser would not let the app remove everything. To be sure, clear this site’s data in the browser’s settings.';
       render();
     },
     print() {
@@ -720,7 +728,7 @@ const PAGES = {
         <h2>About your child</h2>
         <div class="fields">
           <label class="field"
-            >Name (shown on the circle)<input
+            >Name or nickname (shown on the circle)<input
               id="f-name"
               data-change="field"
               data-key="name"
@@ -972,7 +980,11 @@ const PAGES = {
       </div>
       <div class="card">
         <h2>Your data</h2>
-        <p class="small">Everything stays in this browser on this device. Nothing is sent anywhere.</p>
+        <p class="small">
+          Everything is saved only in this browser on this device. The app has no accounts and does not send
+          your child’s data anywhere; speech uses only voices that run on this device.
+          <a href="privacy.html">Privacy notice</a>.
+        </p>
         <p class="small">
           A copy holds the profile, goals, practice records, photos and recordings. Restoring a copy replaces
           this device's practice and adds its photos and recordings. The classic library's device backup (My
@@ -992,7 +1004,9 @@ const PAGES = {
         </div>
         ${ui.confirmReset
           ? html`<p class="notice warn">
-              This removes the profile, goals, practice, photos and recordings from this device.
+              This removes everything this app saved in this browser: the profile, goals, practice, photos and
+              recordings, and the classic library’s notes, progress and settings. Downloaded copies are not
+              affected.
               <button class="soft-btn danger" data-act="reset">Yes, clear everything</button>
             </p>`
           : ''}
@@ -1161,7 +1175,14 @@ const PAGES = {
 
 function voicePicker(c) {
   const voices = englishVoices();
-  if (!voices.length) return '';
+  if (!voices.length)
+    return canSpeak()
+      ? html`<p class="small">
+          This browser shows no English voice that runs on this device, so the app stays silent and the words
+          stay on the screen. (Online voices are not used: they would send the words to the voice provider.)
+          Your own recordings still play.
+        </p>`
+      : '';
   const best = bestVoiceName();
   return html`<label class="field"
       >Voice
@@ -1178,9 +1199,11 @@ function voicePicker(c) {
       </select></label
     >
     <p class="small">
-      The voices come from this device. The most natural ones are often called “Natural”, “Enhanced” or
-      “Premium”; on iPhone and iPad more can be downloaded in Settings → Accessibility → Spoken Content →
-      Voices. For the warmest sound, record your own voice below.
+      Only voices that run on this device are listed and used. Online voices that some browsers offer (for
+      example Google voices in Chrome or “Online (Natural)” voices in Edge) send the words to the voice
+      provider, so the app does not use them. Better voices are often called “Enhanced” or “Premium”; on
+      iPhone and iPad more can be downloaded in Settings → Accessibility → Spoken Content → Voices. For the
+      warmest sound, record your own voice below.
     </p>`;
 }
 
@@ -1625,10 +1648,14 @@ export function setupView() {
         c = state.child;
       const body = [
         () =>
-          html`<p>This helps the app talk to your child. It stays on this device.</p>
+          html`<p>
+              This helps the app talk to your child. It is saved only in this browser on this device and is
+              not sent anywhere. A first name or a nickname is enough; at school, use a nickname.
+              <a href="privacy.html">Privacy notice</a>
+            </p>
             <div class="fields">
               <label class="field"
-                >Your child’s name (optional)<input
+                >Your child’s name or nickname (optional)<input
                   id="s-name"
                   data-change="field"
                   data-key="name"
@@ -1783,6 +1810,7 @@ export function setupView() {
       return html`<section class="grown setup">
         <header class="grown-top">
           <a class="back-play" href="#/"><span aria-hidden="true">←</span> Back to the circle</a>
+          <a class="privacy-link" href="privacy.html">Privacy</a>
           <h1 tabindex="-1">Set up for your child</h1>
         </header>
         <ol class="steps" aria-label="Steps">
