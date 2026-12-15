@@ -5375,10 +5375,11 @@ function state(child = {}, goals = null) {
       /Avoid shared browser profiles/,
       /Clear the data afterwards/,
       /Downloaded copies/,
-      /Contact/
+      /Your data stays with you/
     ])
       assert.match(text, part);
     assert.deepEqual([...hosts], ['spot-match.test'], 'the page asks no other website for anything');
+    assert.doesNotMatch(text, /@|to be added/, 'no e-mail address and no placeholder');
     await page.click('#clear-ask');
     assert.equal(await page.locator('#clear-ask').getAttribute('aria-expanded'), 'true');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'clear-yes');
