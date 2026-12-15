@@ -935,6 +935,13 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  } /* The six tools stay on one row, also in a wider font. */
+  :root[data-big] .play-tools.has-choice,
+  :root[data-big] .play-tools.has-choice .choice-tools {
+    gap: 8px;
+  }
+  :root[data-big] .play-tools.has-choice .tool {
+    padding-inline: 14px;
   }
 }
 

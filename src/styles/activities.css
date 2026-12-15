@@ -6875,7 +6875,7 @@ button.more-play {
     gap: 4px;
   }
   .count-ask .teddy-wrap {
-    width: 56px;
+    width: 46px;
   }
   .count-table {
     gap: 4px;
@@ -6964,10 +6964,17 @@ button.more-play {
   .model {
     gap: 6px;
   }
+  /* The cards' words get most of the width: a smaller picture and gap, so a long step takes three
+     lines, also in a wider font. */
   .model-card {
+    gap: 4px;
     min-height: 48px;
-    padding: 2px 6px;
+    padding: 2px 4px;
+    font-size: 0.78rem;
     line-height: 1.15;
+  }
+  .model-card .pic {
+    width: 30px;
   }
   /* A long step ("Turn on the tap and wet your hands") wraps over three short lines, not five: the
      done tick becomes a corner badge so the words have the width. */
@@ -7049,6 +7056,12 @@ button.more-play {
   }
   :root[data-big] .seq-card {
     width: clamp(120px, 14vw, 160px);
+  }
+  /* A filled step's picture is a little smaller, so a name on two lines ("Brush, brush, brush" in a
+     wider font) still fits. */
+  :root[data-big] .slot.filled .pic {
+    width: 140px;
+    height: auto;
   }
 }
 @media (min-width: 900px) and (max-height: 820px) {

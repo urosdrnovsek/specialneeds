@@ -2969,6 +2969,7 @@
   }
   .look-lab .case-clue.placed {
     padding: 2px 5px;
+    line-height: 1.1;
   }
   .look-lab .case-clue.now .tok.lg {
     width: 2.4em;
@@ -3081,6 +3082,24 @@
     row-gap: 3px;
   }
 }
+/* Comic chat on small phones (about 320 × 568): the friends are a little smaller (the ones still to
+   talk smaller again), the bubbles' lines tighter and the reply pictures smaller, so the strip and
+   three replies fit with a wider font too. */
+@media (max-width: 420px) and (max-height: 600px) {
+  .comic-panel .comic-kid {
+    width: 34px;
+  }
+  .comic-panel.later .comic-kid {
+    width: 30px;
+  }
+  .comic-panel .comic-bubble {
+    line-height: 1.15;
+  }
+  .comic-option .tok {
+    width: 2em;
+    height: 2em;
+  }
+}
 /* Comic chat and Market stall on phones: the pictures give up a little height. */
 @media (max-width: 420px) and (max-height: 700px) {
   .comic-strip {
@@ -3143,5 +3162,11 @@
   }
   :root[data-big] .detective.sorted {
     gap: 6px;
+  }
+  /* The three thoughts share the row, so a long thought takes fewer lines (wider fonts wrap more). */
+  :root[data-big] .detective.sorted .case-thought {
+    flex: 1 1 0;
+    max-width: none;
+    padding-block: 6px;
   }
 }

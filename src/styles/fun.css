@@ -1578,7 +1578,8 @@
     flex-direction: column;
     flex-wrap: nowrap;
     align-items: center;
-    width: 200px;
+    /* Wide enough for two 88 px treats side by side in the birds' corner (and its padding). */
+    width: 212px;
   }
   :root[data-big] .share-blanket {
     flex: 1;
