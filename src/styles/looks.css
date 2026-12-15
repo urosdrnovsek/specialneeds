@@ -3163,6 +3163,18 @@
   :root[data-big] .detective.sorted {
     gap: 6px;
   }
+  /* Sorted clues are slim strips (they are not targets), so three in one column still fit. */
+  :root[data-big] .look-lab .case-clue.placed {
+    padding: 2px 8px;
+    line-height: 1.15;
+  }
+  :root[data-big] .look-lab .case-clue.placed .tok.sm {
+    width: 1.3em;
+    height: 1.3em;
+  }
+  :root[data-big] .case-col {
+    gap: 4px;
+  }
   /* The three thoughts share the row, so a long thought takes fewer lines (wider fonts wrap more). */
   :root[data-big] .detective.sorted .case-thought {
     flex: 1 1 0;
