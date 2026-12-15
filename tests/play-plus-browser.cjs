@@ -419,10 +419,31 @@ const types = {
       { served: true, stored: true, old: false },
       'a damaged saved picture is repaired'
     );
+    // Opening the privacy notice and a missing page online must not change what the app opens offline:
+    // each page is saved under its own address only.
+    await warm.goto(origin + '/privacy.html');
+    await warm.waitForSelector('#clear-ask');
+    // The test server answers 404 with an empty body, which the browser reports as a failed load.
+    await warm.goto(origin + '/no-such-page.html').catch(() => {});
+    await warm.waitForTimeout(300);
     await context.setOffline(true);
     const fresh = await context.newPage();
     await fresh.goto(origin + '/#courses');
     assert.equal(await fresh.locator('h1').first().innerText(), 'Choose a useful learning goal');
+    const notice = await context.newPage();
+    await notice.goto(origin + '/privacy.html');
+    assert.equal(
+      await notice.locator('h1').innerText(),
+      'Privacy notice',
+      'the privacy notice opens offline'
+    );
+    await notice.goto(origin + '/no-such-page.html#courses');
+    assert.equal(
+      await notice.locator('h1').first().innerText(),
+      'Choose a useful learning goal',
+      'an unknown address opens the app offline'
+    );
+    await notice.close();
     await fresh.evaluate(() => skillLaunch('matching', 0));
     assert.equal(await fresh.locator('h1').first().innerText(), 'Find my twin');
     const offlinePicture = await fresh.evaluate(async () =>

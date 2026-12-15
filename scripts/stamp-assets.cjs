@@ -44,7 +44,10 @@ let swChanged = false,
 if (fs.existsSync(swFile)) {
   const sw = fs.readFileSync(swFile, 'utf8');
   const list = [...assets, ...extra];
-  const version = hash(Buffer.from(outputs.map(o => o[2]).join('\n') + list.join('\n')));
+  // The worker's own code counts too (without the two lines rewritten here), so a change to how it
+  // caches also starts a fresh offline copy.
+  const code = sw.replace(/const VERSION = '[^']*';/, '').replace(/const ASSETS = \[[^\]]*\];/, '');
+  const version = hash(Buffer.from(outputs.map(o => o[2]).join('\n') + list.join('\n') + code));
   swOut = sw
     .replace(/const VERSION = '[^']*';/, `const VERSION = '${version}';`)
     .replace(/const ASSETS = \[[^\]]*\];/, `const ASSETS = ${JSON.stringify(list)};`);
