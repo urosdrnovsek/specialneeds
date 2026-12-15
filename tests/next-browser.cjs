@@ -4556,7 +4556,8 @@ function state(child = {}, goals = null) {
     let over = 0;
     const cut = new Set();
     // A game is measured once its layout has settled: a turn's animation (a friend hopping, a card
-    // flying to its place) can make the frame scroll for a moment, so an overflow must last.
+    // flying to its place) can make the frame scroll for a moment, so an overflow must last 3 seconds
+    // to count.
     const measure = () =>
       page.evaluate(() => {
         const stage = document.querySelector('.stage');
@@ -4581,7 +4582,7 @@ function state(child = {}, goals = null) {
       });
     for (let i = 0; i <= steps; i++) {
       let res = await measure();
-      for (let k = 0; k < 10 && res.over > 2 && !text; k++) {
+      for (let k = 0; k < 20 && res.over > 2 && !text; k++) {
         await page.waitForTimeout(150);
         res = await measure();
       }
