@@ -64,8 +64,15 @@
 }
 .snail-row {
   display: grid;
-  grid-template-columns: repeat(10, 1fr);
+  grid-template-columns: repeat(10, minmax(0, 1fr));
   gap: 4px;
+}
+/* On the narrowest phones (or a big zoom) a row of ten wraps into two lines of five, still read left to
+   right, so the lettuce at the end of the track stays on screen and each square stays big enough to tap. */
+@media (max-width: 400px) {
+  .snail-row {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }
 .snail-sq {
   position: relative;

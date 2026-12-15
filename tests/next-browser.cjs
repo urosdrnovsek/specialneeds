@@ -3877,6 +3877,56 @@ function state(child = {}, goals = null) {
     }
   }
   {
+    // Narrow screens and wider text (WCAG reflow at 320 px, and the text-spacing override): nothing
+    // runs off the side. The snail's track wraps into rows of five so the lettuce stays on screen; the
+    // raft parts wrap; Change my answer / Something else wrap their words; a goal's on/off switch stays
+    // beside its name.
+    const SPACING =
+      '* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }';
+    const offSide = page =>
+      page.evaluate(() => {
+        const W = innerWidth;
+        return [
+          document.documentElement.scrollWidth > W + 1 ? 'page ' + document.documentElement.scrollWidth : '',
+          ...[...document.querySelectorAll('#root button')]
+            .filter(b => {
+              const r = b.getBoundingClientRect();
+              return (
+                r.width && !b.closest('[hidden],[aria-hidden="true"]') && (r.left < -1 || r.right > W + 1)
+              );
+            })
+            .map(b => b.className)
+        ].filter(Boolean);
+      });
+    const small = { width: 320, height: 568 };
+    for (const [route, band, spacing, ready] of [
+      ['#/try/snail-race', '5-8', false, '.snail-sq.lettuce'],
+      ['#/try/build-plan', '5-8', false, '.raft-part'],
+      ['#/try/ask-want', '3-5', true, '.choice-tools .tool'],
+      ['#/try/word-lab', '8-12', true, '.lab-slots'],
+      ['#/grown/goals', '5-8', true, '.goal .switch']
+    ]) {
+      const { context, page, errors } = await open(route, { seed: state({ band }), viewport: small });
+      if (await page.locator('.gate').count()) {
+        const [a, b] = (await page.locator('#gate-q').innerText()).match(/\d+/g);
+        await page.click(`.gate-answer[data-n="${Number(a) + Number(b)}"]`);
+      }
+      await page.waitForSelector(ready);
+      if (spacing) await page.addStyleTag({ content: SPACING });
+      await page.waitForTimeout(200);
+      assert.deepEqual(await offSide(page), [], `${route} at 320 px${spacing ? ' with wider text' : ''}`);
+      if (route.includes('snail')) {
+        const r = await page.locator('.snail-sq.lettuce').boundingBox();
+        assert(
+          r.x + r.width <= 320 && r.width >= 44,
+          'the lettuce square is on screen and big enough to tap'
+        );
+      }
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+  }
+  {
     // Screen readers: every redraw replaces the game, so the words a screen reader should hear go to one
     // region that stays on the page, outside the redrawn part. With the voice off, a wrong try's hint, the
     // help level, the finish message and Again all reach it (the caption itself is hidden from screen

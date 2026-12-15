@@ -940,9 +940,13 @@
     justify-content: center;
     gap: 6px;
     min-height: 44px;
+    min-width: 0;
     padding: 4px 8px;
     font-size: 0.8rem;
-    white-space: nowrap;
+    line-height: 1.15;
+    /* One line where it fits; with wider letter spacing or a bigger text size the words wrap inside
+       the button instead of pushing it off the screen. */
+    text-align: center;
   }
   .choice-tools .tool > svg {
     width: 22px;

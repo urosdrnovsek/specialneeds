@@ -291,6 +291,9 @@
 }
 .goal-head > div {
   flex: 1;
+  /* A long goal name wraps, so the on/off switch beside it stays on screen on a narrow phone. */
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 .goal-head h3 {
   margin: 0 0 2px;

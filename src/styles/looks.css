@@ -2189,6 +2189,12 @@
     height: 54px;
     padding: 4px;
   }
+}
+/* The narrowest phones (or a big zoom): the parts wrap onto a second line rather than run off the side. */
+@media (max-width: 400px) {
+  .raft-tray {
+    flex-wrap: wrap;
+  }
   .worry-card {
     font-size: 1rem;
     padding: 8px 10px;
@@ -2360,10 +2366,8 @@
     font-size: 0.85rem;
   }
   .look-lab .case-clue.placed {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
     font-size: 0.72rem;
+    line-height: 1.25;
     padding: 3px 6px;
   }
   .look-lab .case-clue.now {
@@ -2707,6 +2711,25 @@
    the two worry jars stand side by side,
    so each game fits above the toolbar without scrolling. */
 @media (max-width: 420px) {
+  /* Thought detective: the column headings take one or two short lines, so the sorted clues (written
+     out in full) still fit. */
+  .case-col-btn {
+    min-height: 44px;
+    padding: 4px 6px;
+    font-size: 0.85rem;
+    line-height: 1.15;
+  }
+  .case-col-btn .tok,
+  .look-lab .case-thought .tok {
+    flex: none;
+    width: 1.9em;
+    height: 1.9em;
+  }
+  .look-lab .case-thought {
+    padding: 6px 10px;
+    font-size: 0.95rem;
+    line-height: 1.2;
+  }
   .lost-chips {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2740,6 +2763,10 @@
   .wordlab .lab-slots {
     grid-area: slots;
     justify-self: center;
+    /* Three parts and two plus signs wrap onto a second line rather than run off the side. */
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 100%;
   }
   .wordlab .lab-btn.run {
     grid-area: run;
