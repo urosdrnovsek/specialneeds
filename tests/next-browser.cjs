@@ -4594,7 +4594,32 @@ function state(child = {}, goals = null) {
       await glow.click({ force: true });
       await page.waitForTimeout(300);
     }
-    if (!text) assert(over <= 2, `${tag}: the game fits its frame (it scrolls ${over}px)`);
+    // On a failure, say what took the room: the frames around the game, the font's width (fonts
+    // differ between machines), and the game's boxes.
+    const why =
+      over > 2 && !text
+        ? await page.evaluate(() => {
+            const r = e => (e ? Math.round(e.getBoundingClientRect().height) : '-');
+            const stage = document.querySelector('.stage');
+            const probe = document.createElement('span');
+            probe.textContent = 'Which thought fits all the clues?';
+            probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font-weight:800';
+            document.body.append(probe);
+            const fontWidth = Math.round(probe.getBoundingClientRect().width);
+            probe.remove();
+            const tree = (e, d) =>
+              d > 3
+                ? ''
+                : [...e.children]
+                    .map(
+                      c =>
+                        `\n${'  '.repeat(d)}${c.tagName.toLowerCase()}.${String(c.className).trim().replace(/\s+/g, '.')} ${r(c)}x${Math.round(c.getBoundingClientRect().width)}${tree(c, d + 1)}`
+                    )
+                    .join('');
+            return `stage ${stage.clientHeight}/${stage.scrollHeight} at ${Math.round(stage.getBoundingClientRect().top)}; top ${r(document.querySelector('.play-top'))}, say ${r(document.querySelector('.say-line'))}, tools ${r(document.querySelector('.play-tools'))}; probe text ${fontWidth}px${tree(stage, 0)}`;
+          })
+        : '';
+    if (!text) assert(over <= 2, `${tag}: the game fits its frame (it scrolls ${over}px) ${why}`);
     assert.deepEqual([...cut], [], `${tag}: no button's words are cut off`);
     assert.deepEqual(errors, []);
     await context.close();
