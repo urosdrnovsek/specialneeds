@@ -12,8 +12,8 @@ import { ICONS } from '../art/scenes.js';
 import { bandStep } from '../core/age.js';
 
 export const TRIPS = {
-  school: { name: 'School day', for: 'school', need: ['lunchbox', 'water-bottle', 'book', 'pencil'] },
-  swim: { name: 'Swimming', for: 'swimming', need: ['swimsuit', 'towel', 'goggles'] },
+  school: { name: 'School day', for: 'a school day', need: ['lunchbox', 'water-bottle', 'book', 'pencil'] },
+  swim: { name: 'Swimming', for: 'swimming lessons', need: ['swimsuit', 'towel', 'goggles'] },
   rain: { name: 'Rainy walk', for: 'a rainy walk', need: ['raincoat', 'umbrella', 'boot'] },
   picnic: { name: 'Picnic', for: 'a picnic', need: ['sandwich', 'apple', 'water-bottle', 'blanket'] },
   snow: { name: 'Snowy day', for: 'a snowy day', need: ['coat', 'scarf', 'mitten'] },

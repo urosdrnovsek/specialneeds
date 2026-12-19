@@ -1594,3 +1594,388 @@ c56ac3d5	Die Tasche ist fertig für {0}. Du hast deine Liste geprüft!
 70f10202	Die Tasche{0}
 cd456719	Auf der Liste steht: {0}. Leg es in die Tasche: {1}.
 769d043e	Dinge zum Einpacken
+1be9accb	, leer
+2c76045b	, verdeckt
+fe6b92fd	{0}. Ein Paar!
+e0edade6	{0}. Nicht gleich. Schau noch einmal.
+0376375f	Karte
+1c596ba9	Finde noch ein Paar.
+d4effadc	Versuch diese Karte.
+266f7ce2	Dreh zwei Karten um. Findest du ein passendes Paar?
+7c4b3c31	Wo ist die andere Karte: {0}? Hier.
+30389a45	Du hast alle {0} Paare gefunden!
+5c4eade6	{0}. Was kommt als Nächstes?
+f5a4b15a	{0}. Du hast das Muster fertig!
+a25d33b7	Als Nächstes kommt: {0}.
+0a546812	Nicht {0}. Sag das Muster: {1}, …
+9715c230	Die Perlenkette
+7017a2f2	{0}: Tippe, wohin es kommt
+8430754b	{0}. Hier.
+95e3b76d	neben dem Korb
+f94a8474	auf dem Tisch
+09fa9a0c	Das Spielzeug ({0}) soll {1} sein.
+b3da75a5	Das ist {0}. Das Spielzeug ({1}) soll {2} sein.
+da23adc3	unter dem Tisch
+a0fedd73	Ja! Das Spielzeug ({0}) ist {1}.
+436d5993	{0} · hör zu
+82b94611	▶ Weiter
+36141fe4	✔ Geschichte bauen
+ff8fba34	✔ Ich habe die Geschichte erzählt
+3c23c72f	Im Zoo teilt Ben einen Apfel mit dem Freund. Gemeinsames Mittagessen!
+4dd49d83	Ava und Oma rühren einen neuen Kuchen an und stellen einen Wecker.
+f1795e90	Ava ist mit Oma in der Küche.
+4437f2c2	Ava möchte einen Kuchen für Papa backen.
+70bf5c8f	Ben fährt in den Zoo.
+71783b84	Ben ist im Schulbus.
+7760096c	Ben hat die Brotdose zu Hause vergessen. Oh nein!
+77099c03	Ben sagt es der Lehrerin. Ein Freund teilt sein Sandwich.
+5576b249	Bau die Geschichtenkarte. {0} Finde diese Karte.
+89a8a63d	Ende
+c4a1cc96	Wie endet es?
+1474dfb6	Leo bittet den Parkwächter um Hilfe. Der Parkwächter holt eine Leiter.
+9f0102dd	Leo hat einen neuen Drachen.
+6c26fe21	Leo ist im Park.
+5dd19920	Hör zu, dann tippe auf „Weiter“.
+47481fc7	Hör zu: „{0}“. {1}
+b4cb146a	Mia gibt dem Welpen statt der Socke einen Ball zum Spielen.
+325df838	Mia hat einen kleinen Welpen.
+fd2119a4	Mia ist zu Hause und zieht sich an.
+1b1c7108	Mia sucht überall. Die Socke ist unter der Bank.
+3117d07a	Weiter ({0})
+933e3376	Jetzt erzähl deinem Erwachsenen die ganze Geschichte. Die Karten helfen dir.
+1baa06b4	Problem
+bb984683	Sam ist am See und schaut die Boote an.
+4357b788	Sam trägt einen neuen Hut.
+46995ca3	Sams Mama fängt den Hut mit einem Kescher.
+094ed4fb	Fang an mit: „{0}“
+f509076f	Geschichtenkarte
+3d3439fa	Diese Karte ist: {0}. {1}
+460fafac	Die Busfahrt
+aaadf547	Der Kuchen
+424afb81	Der Kuchen ist zu lange im Ofen. Er verbrennt!
+13a9e671	Der Hut trocknet in der Sonne, und sie füttern die Enten mit Brot.
+c84fe87f	Der Drachen
+f3778536	Der Drachen kommt herunter. Leo lässt ihn wieder steigen, weit weg von den Bäumen.
+cf85d3d0	Der neue Kuchen ist perfekt. Papa bläst die Kerze aus und lächelt.
+4fa32c0a	Der Welpe schnappt sich Mias Socke und rennt weg!
+7580c531	Der Sockendieb
+f78552b9	Die Geschichtenkarte ist fertig! Jetzt erzähl deinem Erwachsenen die ganze Geschichte.
+acc3581a	Der Wind weht Sams Hut ins Wasser!
+8a156d8f	Der Wind weht den Drachen in einen Baum. Er steckt fest!
+127584c2	Der windige Tag
+5d6cda25	Was für ein Erzähler! „{0}“: wer, wo, das Problem, was sie gemacht haben und das Ende.
+31cf7a07	Was tun sie dagegen?
+e3142dce	Was geht schief?
+bfa5d3f3	Was sie gemacht haben
+525f61b6	Wo
+6a324a8d	Wo passiert es?
+7d531617	Wer
+6cd8db7e	Um wen geht es in der Geschichte?
+1d43b458	{0} kommt später. Was kommt zuerst?
+e5ceb177	{0} kommt später. Was kommt als Nächstes?
+ef2aab5b	einen Schultag
+285caf3a	den Schwimmkurs
+b2b601b2	{0}. Was kommt zuerst?
+916a78d7	Zuerst
+d1c69a85	Zuletzt
+b7d93209	Dann
+86d489f7	Ja! {0}.
+759f078a	, fühlt sich
+2044f0c4	„Alles okay? Ich hole Hilfe.“
+96b91f20	„Darf ich als Nächstes?“
+66bc5e93	„Darf ich mitspielen?“
+c3abfd95	„Abgemacht! Fußball, dann Fangen.“
+66dceb24	„Möchtest du bei uns sitzen?“
+e61c65d7	„Lass los! Das gehört mir!“
+0b7e0cf1	„Gutes Spiel! Noch mal?“
+e7dec2ce	„Guter Plan! Lass uns beide testen.“
+e7cc8747	„Hey! Das war mein Turm!“
+9fdb9acf	„Hey! Die Teile sind überall!“
+86ded839	„Hab ich nicht! Das ist unfair.“
+b344c75a	„Dein Bild gefällt mir!“
+19fab719	„Ich war’s nicht!“
+ee22a885	„Lass uns zuerst deins spielen, dann meins.“
+01376f70	„Lass uns beide Ideen ausprobieren und dann wählen.“
+3fd9238d	„Nein! Ich war zuerst hier!“
+8b3e0be2	„Okay! Noch fünfmal schaukeln, dann bist du dran.“
+bd63125c	„Entschuldigung! Ich helfe dir.“
+6d8f2d65	„Danke. Das hilft.“
+6634922c	„Danke! Ich habe meinen Hund gemalt.“
+9400a4f2	„Du bist so bestimmerisch!“
+7ce5f504	„Schon gut. Danke fürs Helfen.“
+e29d1441	„Das ist hässlich.“
+f3428c33	„Wir spielen MEIN Spiel, oder ich gehe!“
+2c81000f	„Doch! Ich hab’s gesehen!“
+26537062	„Ja, bitte! Danke.“
+f1f1aad0	„Ja! Du kannst den nächsten Stein draufsetzen.“
+031665c4	„Ja! Diesmal darfst du anfangen.“
+9777b363	„Du hast geschummelt!“
+6a1c1019	„Deine Idee ist doof.“
+978e119a	{0} könnte sagen: {1}
+55ad5ed8	{0} Lass uns etwas anderes versuchen.
+092af1c9	{0} auf der Schaukel
+90e2b2f6	{0} Was könnte {1} sagen oder tun?
+f5e14d63	{a} stößt aus Versehen mit {b} zusammen. Der Saft ist verschüttet.
+b1b84368	{a} verliert ein Brettspiel gegen {b}.
+504daf34	{a} möchte Fangen spielen. {b} möchte Fußball spielen.
+30166187	{b} weiß nicht, dass {a} mitspielen möchte.
+76cd37a1	{b} hat ein Bild gemalt und zeigt es {a}.
+43d1c2d0	{b} isst wieder allein zu Mittag.
+d11f0e18	{b} fühlt sich traurig und allein.
+84970061	{b} wird still und hört auf zu helfen.
+6fa68a02	{b} baut einen Turm. {a} möchte mitspielen.
+f290dc3f	{b} ist wütend und nass.
+d94b841c	{b} ist wütend: „Das ist auch mein Projekt!“
+4d7f6af0	{b} ist neu in der Schule und sitzt beim Mittagessen allein.
+44aa959f	{b} ist auf der Schaukel. {a} möchte auch mal.
+aea66ea8	{b} erschrickt und fängt an zu weinen.
+dcc2de5b	{b} hat immer noch Schmerzen, ganz allein.
+e1b36f42	{b} spielt allein, und {a} ist auch allein.
+8fd47b04	{b} legt das Bild traurig weg.
+d14d334a	{b} sieht das Flüstern und fühlt sich ausgeschlossen.
+0f40189e	{b} denkt, dass {a} es egal ist.
+d8f618a5	Jemand verletzt sich
+fb71caf8	Ein neues Spiel! {a} und {b} lachen.
+554e471e	Ein Pflaster aufs Knie. {b} fühlt sich besser.
+45b76c5c	Alles sauber! {b} lächelt.
+6694c1dc	Beide Ideen stehen auf der Liste. Jetzt wählt zusammen!
+f85e4d72	Bring einen Stuhl an den Tisch für {b}.
+e2b68e7e	Aussuchen, was wir spielen
+6e7f75c9	Das ganze Projekt allein machen
+fb264c43	Fünf! Jetzt ist {a} dran mit Schaukeln.
+f4fb555a	Gib {b} den Erste-Hilfe-Kasten.
+36317e95	Häng das Bild von {b} an die Wand.
+350cbc16	Häng das Bild hier auf
+74ea3663	Idee 1
+fb9d59e3	Idee 2
+89410f0d	Bei einem Klassenprojekt hat {b} eine andere Idee als {a}.
+204e6b85	Jemand Neues dazuholen
+bb76090a	Weiterspielen
+0620352a	Freundliche Worte, freundliche Hilfe. {0} und {1} sind froh.
+99ae9ab2	Lachen
+dd39e6bf	Wegschauen
+8d99b6e4	Ein Spiel verlieren
+4fbd383a	Jetzt sitzt {b} bei Freunden.
+9907ae14	Jetzt können alle das Bild sehen!
+af7e8d62	{b} von der Schaukel ziehen
+a39b76e9	{0} anschubsen
+012d2a2a	Schubs die Schaukel an. Zähl die fünf Schwünge von {b}!
+13fcfda4	Setz einen Stein auf den Turm. Dann setzt {b} einen drauf.
+570ffa98	Würfle, um ein neues Spiel zu starten. Würfle dreimal.
+7f114fd6	Etwas Nettes sagen
+71a9212d	Sich entschuldigen
+2a8bec50	Stell den Wecker, damit ihr beide mal aussuchen dürft.
+de9f172a	Verschütteter Saft
+1d65481b	Dastehen und zuschauen, nichts sagen
+2a1c40c5	Zehn Minuten für jeden. Fair für beide!
+f3743522	Das Spiel auf den Boden werfen
+7741c2e8	Turm, {0} Steine
+16596b4b	Warten, bis man dran ist
+02e6ee65	Weggehen und schmollen
+0de9adac	Vorbeigehen
+b597448f	Was für einen hohen Turm ihr zusammen gebaut habt!
+cda9e385	Was könnte {0} sagen oder tun?
+4a96d487	Beim Ballspielen ist {b} gestolpert und hat sich am Knie wehgetan.
+e424a042	Mit Freunden über {b} tuscheln
+61fed1f0	Wisch den Saft auf. Dreimal reiben.
+b58e154e	Im Team arbeiten
+7026bf72	Schreib beide Ideen auf die Liste. Zwei Ideen, zwei Versuche.
+0ae3b0cb	Weglaufen
+517726d9	{0}: Tippe auf einen Platz dafür
+273c72c9	Badsachen
+00b1e4f5	Kleidung
+43d31eb9	Küchensachen
+eb8c0b6e	Zu: {0}
+309fa1b5	{0} gehört nicht zu: {1}. Wohin gehört es?
+d70b6968	{0} gehört zu: {1}.
+a6cc5166	Spielsachen
+adcf2240	Ja! {0} gehört zu: {1}.
+76fd240c	Noch {0}!
+fadb8f88	{0} von {1} gefunden
+cdb45d28	{0}, Platz {1}: {2}
+6b109420	Finde {0} Unterschiede.
+013fbf3c	Erstes Bild
+cc5845c7	Schau hierhin: {0}. Prüf einen Platz nach dem anderen: links, dann rechts.
+0feca720	nichts
+a18b5c3d	Zweites Bild
+2e0e2255	Die sehen gleich aus. Schau noch einmal.
+cd00a148	Ja! Noch {0}.
+f27115af	Du hast alle {0} gefunden! Genau hingeschaut.
+bfa735b2	Ich sehe etwas, {0}
+40988b9c	Ich sehe etwas, {0}.
+db2ed75e	was hier ist
+7462a094	Es ist: {0}. {1} ist etwas, {2}.
+55a4c2b6	Das ist: {0}. Ich sehe etwas, {1}.
+f0fa8121	Ja! {0} ist etwas, {1}.
+8d4125a0	· Seite {0} von {1}
+e19d0e61	{0} Blättere um.
+2687a7a6	▶ Umblättern
+dc495e3e	✔ Ende
+2fe30506	💬 Wir haben darüber gesprochen
+633cf46b	Eine große Welle kommt! Sie kommt bis zur Sandburg.
+8413bfb6	Eine Decke! Eine weiche Decke auf dem Gras.
+3ea69fdf	Ein Tag am Strand
+bf352afb	Eine Ente! Enten mögen Regen.
+9c14203e	Ein Welpe kommt angelaufen. Schnüffel, schnüffel! Der Welpe will ein Sandwich.
+9c0fa095	Ein Regenspaziergang
+c5c89f41	Eine Muschel! Eine hübsche Muschel vom Strand.
+534f11e9	Eine Schaufel! Grab, grab, grab im Sand.
+801bb624	Eine Zahnbürste. Putz, putz, putz!
+c38842e6	Jeder Tipp ist gut. Wähl einen aus.
+51810f89	Ava öffnet ein großes Geschenk. Es ist weich und kuschelig.
+75606db2	Avas Geburtstag
+fc190dda	Luftballons! Rote, blaue und gelbe Luftballons.
+6bcdf674	Kerzen! Ava pustet sie aus. Fuuh!
+407166a6	Guter Tipp! Lass uns umblättern und nachsehen.
+25f313c2	Warst du schon mal am Strand? Was hast du dort gemacht?
+4ac98362	Da kommt der Kuchen mit fünf Kerzen. Alle singen.
+c92d3309	Im Korb sind Sandwiches, Äpfel und Käse.
+0b233be3	Es ist ein Teddybär! Ava umarmt ihn und sagt Danke.
+653a6365	Ava hat Geburtstag! Überall sind Luftballons.
+527a008d	Es ist Schlafenszeit. Noah putzt sich die Zähne und zieht den Schlafanzug an.
+14ab9526	Es regnet. Mia zieht Gummistiefel an und macht sich für einen Spaziergang fertig.
+c953dc8e	Es ist: {0}.
+7ef6d7a2	Leo und Oma gehen zum Picknick in den Park. Sie legen eine Decke aufs Gras.
+e9e18b8b	Leo wirft einen Ball. Der Welpe rennt hinterher, und die Sandwiches sind sicher!
+440267c7	Noah geht ins Bett. Aber wo ist Teddy? Teddy ist nicht auf dem Kissen.
+a6d234d9	Noah schaut ins Regal und in die Spielzeugkiste. Kein Teddy.
+3023d730	Platsch! Mia springt in die Pfützen. Dann sieht Mia etwas auf dem Wasser.
+44abdd38	Platsch! Die Welle spült die Sandburg weg. Zara lacht und baut eine neue.
+3062d093	Sprecht zusammen darüber, dann tippe auf „Wir haben darüber gesprochen“.
+64da9b9f	Tippe auf „Ende“.
+bbe40b06	Teddy ist weg. Oh nein!
+715b989a	Teddy ist unter der Decke! Noah drückt Teddy ganz fest und schläft ein.
+500ff250	Das ist: {0}. Schau dir das Bild noch einmal an.
+b5a45ad4	Das ist das Ende der Geschichte. Tippe auf „Ende“.
+5e8ed392	{0}? {1}
+cc02cedf	Das Ende von „{0}“. Danke fürs gemeinsame Lesen!
+00548dee	Das Picknick
+88287fbe	Der Regenschirm landet in einem Baum. Mias Papa holt ihn herunter. Sie gehen nach Hause und trinken etwas Warmes.
+536f1d1f	Blättere um.
+94b5f444	Womit kann Zara graben?
+689da760	Worauf sitzen sie?
+b6f3b41d	Was machst du gern, wenn es regnet? Erzähl es deinem Erwachsenen.
+f3959d64	Was glaubst du, was als Nächstes passiert?
+364368a6	Was glaubst du, was passiert?
+e0f06520	Was glaubst du, was drin ist?
+bf206b5a	Was glaubst du, was der Welpe macht?
+b3bd7d55	Was sieht Mia auf dem Wasser?
+bbc0ae79	Womit putzt Noah sich die Zähne?
+22345c57	Was findet Zara im Sand?
+bd928dbc	Was hilft dir abends beim Einschlafen?
+be676547	Was schwebt in der Luft?
+555a356f	Was ist oben auf dem Kuchen?
+63ac7efe	Was hält den Regen von Mia ab?
+f4de19c4	Was wünschst du dir zum Geburtstag? Warum?
+c697e4be	Was glaubst du, wo Teddy ist?
+2495b52f	Wo ist Teddy?
+29951932	Was davon ist Obst?
+4a0785ac	Wer fehlt?
+fae3481c	Wen würdest du zum Picknick mitnehmen? Was würdest du essen?
+17f1bdaa	Wusch! Der Wind weht. Der Regenschirm fliegt in die Luft.
+ef809557	Ja, ein Apfel ist Obst. Knack!
+115a0333	Ja! Ein Regenschirm hält den Regen ab.
+0361bff7	Zara baut eine große Sandburg. Daneben findet Zara etwas Hübsches.
+70a0fb04	Zara geht mit Eimer und Schaufel an den Strand.
+24483b14	· Gewünscht: {0}
+257e3b6e	{0} und {1} sind 10!
+d56938fc	✔ Prüfen
+d702ab5e	Eine volle Reihe ist 5, und noch {0}.
+2f24a9e3	Dazu: {0}
+512b0b7d	Zurück zu {0}.
+7d44bc44	Blau
+b96d96e5	blauer Chip
+4e8bdbe3	blaue Chips
+3a47350b	Braun
+507932bf	braunes Ei
+4e7b1dcd	braune Eier
+08f0f3ea	Muffinblech
+a2c321f8	Zähl beim Hineinlegen: {0}.
+47fbd2fc	Zähl die {0}: {1}.
+08e21cad	Zähl die {0}.
+d8040703	Eierkarton
+aa7ce8be	Füll die leeren Plätze mit {0}, damit es 10 sind.
+453dc007	Voll: 10! Wie viele {0} hast du dazugelegt?
+72e41e12	Wie viele {0} hast du dazugelegt? {1} und wie viele sind 10?
+160d821d	Wie viele {0}?
+4c3d2daf	Eine volle Reihe ist 5.
+54076359	Rosa
+5b4e3f23	rosa Muffin
+25557214	rosa Muffins
+635f75d5	Leg {0} {1} hinein: {2}. Dann tippe auf „Prüfen“.
+43c871f4	Leg auf jeden leeren Platz: {0}.
+2bee42fd	Leg noch mehr hinein.
+cc9db3a7	Rot
+c593ff0f	roter Chip
+5392922a	rote Chips
+35fab14f	Raus: {0}
+1e5a897c	Nimm ein paar weg.
+c09c9663	Das sind {0}. Wir brauchen {1}. {2}
+37af938d	Voll ist: {0}.
+37619fc1	Weiß
+3eec2b96	weißes Ei
+f0f5e6d8	weiße Eier
+3526f607	Gelb
+5dee9f63	gelber Muffin
+d73f2937	gelbe Muffins
+331c0d6d	Ja, {0}! {1}Jetzt füll die leeren Plätze mit {2}.
+b9e11b5b	{0} Wie groß wäre das Gefühl? Stell die Markierung aufs Thermometer.
+a92c7d5e	{0} Zeilen geschrieben
+12bcdcce	{0} Was könnte noch helfen?
+0a0e00bc	{0}: {1}. Das ist ein großes Gefühl. Vielen würde es so gehen.
+d800eec3	{0}: {1}. Das ist verständlich.
+e1966d6d	{0}. Was könnte {1} tun, das hilft?
+387cd56a	{0}{1}. Das hilft! {2} ist wieder ruhig.
+8c40b0fb	1: ruhig. Manche bleiben ruhig. Andere würden mehr fühlen.
+a6f81880	Ein bisschen aufgeregt
+10d463b4	Ein neues Bild!
+fde9783c	Alles repariert!
+1870f5a9	Jede Zahl ist richtig. Wähl, wie groß es sich für dich anfühlen würde.
+106b117c	Um Hilfe bitten
+f7121aa8	Fragen, ob ich beim nächsten Spiel mitmachen darf
+8ae651e8	In der Pause wählen die anderen Teams, und Zara wird nicht gewählt.
+46e40458	Ava muss lange warten, bis sie auf die Rutsche darf.
+783fbe21	Ben findet einen großen Fehler in einer Hausaufgabe, die ewig gedauert hat.
+967f724f	Einatmen … und ausatmen
+eb208e24	Langsam atmen
+3db5f173	Trotzdem ruhig
+6b8a96e6	Ein Spielzeug aussuchen
+66e12969	Zählen
+fb50e4b9	Beim Warten zählen
+aff16943	Ohren zuhalten und rausgehen
+bfa50c7a	Malen
+6ac96bd3	Etwas anderes zum Spielen finden
+2225de7c	Zuerst: Geschichte
+7a42433f	Einen Teil reparieren
+0e8bfa59	Einen Teil nach dem anderen reparieren
+4c2b5a36	Ein neues Blatt nehmen und neu anfangen
+5e24a3c2	In die Ruheecke gehen
+5c2aaf64	Gutes Spiel!
+8dfe8062	Jemanden schlagen
+fd351db5	Schlagen tut jemandem weh, und dann sind zwei Leute aufgeregt.
+6ce50696	Ein … und aus.
+a4574044	Zuletzt: Mittagessen
+7a4ed560	Leo fragt, ob er Ball spielen darf, und ein Freund sagt „Nein“.
+c876753e	Leo verliert ein Spiel vor der ganzen Klasse.
+ce7ad3c2	Auf meinen Bilder-Tagesplan schauen
+466becbf	Schau bei: {0}
+7a925b76	Schau hier
+06ce0db9	Zusammen mit einem Erwachsenen suchen
+90905fa8	Mia kann ihren Lieblingsteddy nirgends finden.
+e95ba6a8	Neues Blatt, {0} Linien gemalt
+2f593d95	Nächstes Bild
+3ab79125	Nicht hier.
+99e1b89b	Jetzt weiß ich, was als Nächstes kommt.
+a93b5aa0	Üben
+39ad8b65	Ein bisschen üben, dann ausruhen
+37e796bc	Geübt!
+a66c9bda	Weglaufen ist nicht sicher, und niemand weiß, wo du bist.
+53b22dc7	Sam verschüttet Saft über eine ganze Zeichnung.
+96271a1f	„Gutes Spiel“ sagen und noch mal spielen
+b1d9e5ec	Die Hand geben
+39d13e0b	Jemanden anschreien
+03456a4f	Schreien regt alle auf, und das Problem ist immer noch da.
+326a0bda	Einem Erwachsenen zeigen, dem ich vertraue
+46e156ff	Jemand schreibt im Klassenchat etwas Gemeines über Mia.
+9765c8b5	Etwas, das hilft: {0}.
+5bea1a86	Die Hände drücken

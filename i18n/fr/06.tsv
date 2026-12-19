@@ -1594,3 +1594,388 @@ c56ac3d5	Le sac est prêt pour {0}. Tu as vérifié ta liste !
 70f10202	Le sac{0}
 cd456719	La liste dit : {0}. Mets-le dans le sac : {1}.
 769d043e	Choses à emporter
+1be9accb	, vide
+2c76045b	, face cachée
+fe6b92fd	{0}. Une paire !
+e0edade6	{0}. Pas pareilles. Regarde encore.
+0376375f	Carte
+1c596ba9	Trouve une autre paire.
+d4effadc	Essaie cette carte.
+266f7ce2	Retourne deux cartes. Trouves-tu une paire ?
+7c4b3c31	Où est l’autre carte : {0} ? Ici.
+30389a45	Tu as trouvé les {0} paires !
+5c4eade6	{0}. Qu’est-ce qui vient ensuite ?
+f5a4b15a	{0}. Tu as fini le motif !
+a25d33b7	Ensuite vient : {0}.
+0a546812	Pas {0}. Dis le motif : {1}, …
+9715c230	Le collier de perles
+7017a2f2	{0} : touche où il va
+8430754b	{0}. Ici.
+95e3b76d	à côté du panier
+f94a8474	sur la table
+09fa9a0c	Mets le jouet ({0}) {1}.
+b3da75a5	Ça, c’est {0}. Mets le jouet ({1}) {2}.
+da23adc3	sous la table
+a0fedd73	Oui ! Le jouet ({0}) est {1}.
+436d5993	{0} · écoute
+82b94611	▶ Suivant
+36141fe4	✔ Construire l’histoire
+ff8fba34	✔ J’ai raconté l’histoire
+3c23c72f	Au zoo, Ben partage une pomme avec son copain. On déjeune ensemble !
+4dd49d83	Ava et mamie préparent un nouveau gâteau et mettent un minuteur.
+f1795e90	Ava est dans la cuisine avec mamie.
+4437f2c2	Ava veut faire un gâteau pour papa.
+70bf5c8f	Ben va au zoo.
+71783b84	Ben est dans le bus scolaire.
+7760096c	Ben a oublié son sac-repas à la maison. Oh non !
+77099c03	Ben le dit à la maîtresse. Un copain partage son sandwich.
+5576b249	Construis la carte de l’histoire. {0} Trouve cette carte.
+89a8a63d	Fin
+c4a1cc96	Comment ça finit ?
+1474dfb6	Leo demande de l’aide au gardien du parc. Le gardien apporte une échelle.
+9f0102dd	Leo a un nouveau cerf-volant.
+6c26fe21	Leo est au parc.
+5dd19920	Écoute, puis touche « Suivant ».
+47481fc7	Écoute : « {0} ». {1}
+b4cb146a	Mia donne une balle au chiot pour jouer, à la place de la chaussette.
+325df838	Mia a un petit chiot.
+fd2119a4	Mia est à la maison et s’habille.
+1b1c7108	Mia cherche partout. La chaussette est sous le banc.
+3117d07a	Suivant ({0})
+933e3376	Maintenant, raconte toute l’histoire à ton adulte. Les cartes t’aident.
+1baa06b4	Problème
+bb984683	Sam est au bord du lac et regarde les bateaux.
+4357b788	Sam porte un nouveau chapeau.
+46995ca3	La maman de Sam rattrape le chapeau avec une épuisette.
+094ed4fb	Commence par : « {0} »
+f509076f	Carte de l’histoire
+3d3439fa	Cette carte, c’est : {0}. {1}
+460fafac	Le trajet en bus
+aaadf547	Le gâteau
+424afb81	Le gâteau reste trop longtemps au four. Il brûle !
+13a9e671	Le chapeau sèche au soleil, et ils donnent du pain aux canards.
+c84fe87f	Le cerf-volant
+f3778536	Le cerf-volant redescend. Leo le refait voler, loin des arbres.
+cf85d3d0	Le nouveau gâteau est parfait. Papa souffle la bougie et sourit.
+4fa32c0a	Le chiot attrape la chaussette de Mia et s’enfuit !
+7580c531	Le voleur de chaussettes
+f78552b9	La carte de l’histoire est prête ! Maintenant, raconte toute l’histoire à ton adulte.
+acc3581a	Le vent emporte le chapeau de Sam dans l’eau !
+8a156d8f	Le vent emporte le cerf-volant dans un arbre. Il est coincé !
+127584c2	La journée de vent
+5d6cda25	Quel conteur ! « {0} » : qui, où, le problème, ce qu’ils ont fait et la fin.
+31cf7a07	Que font-ils pour régler ça ?
+e3142dce	Qu’est-ce qui ne va pas ?
+bfa5d3f3	Ce qu’ils ont fait
+525f61b6	Où
+6a324a8d	Où ça se passe ?
+7d531617	Qui
+6cd8db7e	De qui parle l’histoire ?
+1d43b458	{0} vient plus tard. Qu’est-ce qui vient d’abord ?
+e5ceb177	{0} vient plus tard. Qu’est-ce qui vient ensuite ?
+ef2aab5b	une journée d’école
+285caf3a	la piscine
+b2b601b2	{0}. Qu’est-ce qui vient d’abord ?
+916a78d7	D’abord
+d1c69a85	À la fin
+b7d93209	Ensuite
+86d489f7	Oui ! {0}.
+759f078a	, ressent :
+2044f0c4	« Ça va ? Je vais chercher de l’aide. »
+96b91f20	« Je peux avoir mon tour après ? »
+66bc5e93	« Je peux jouer aussi ? »
+c3abfd95	« D’accord ! Foot, puis chat. »
+66dceb24	« Tu veux t’asseoir avec nous ? »
+e61c65d7	« Lâche ! C’est à moi ! »
+0b7e0cf1	« Bien joué ! On rejoue ? »
+e7dec2ce	« Bon plan ! Testons les deux. »
+e7cc8747	« Hé ! C’était ma tour ! »
+9fdb9acf	« Hé ! Les pièces sont partout ! »
+86ded839	« C’est pas vrai ! C’est pas juste. »
+b344c75a	« J’aime ton dessin ! »
+19fab719	« C’est pas moi ! »
+ee22a885	« On joue d’abord au tien, puis au mien. »
+01376f70	« Essayons les deux idées et choisissons. »
+3fd9238d	« Non ! J’étais là avant ! »
+8b3e0be2	« D’accord ! Encore cinq balancements, puis c’est ton tour. »
+bd63125c	« Pardon ! Je vais t’aider. »
+6d8f2d65	« Merci. Ça m’aide. »
+6634922c	« Merci ! J’ai dessiné mon chien. »
+9400a4f2	« T’es trop autoritaire ! »
+7ce5f504	« C’est pas grave. Merci de m’aider. »
+e29d1441	« C’est moche. »
+f3428c33	« On joue à MON jeu ou je m’en vais ! »
+2c81000f	« Si ! Je t’ai vu ! »
+26537062	« Oui, s’il te plaît ! Merci. »
+f1f1aad0	« Oui ! Tu peux mettre le prochain cube. »
+031665c4	« Oui ! Cette fois, tu peux commencer. »
+9777b363	« T’as triché ! »
+6a1c1019	« Ton idée est nulle. »
+978e119a	{0} pourrait dire : {1}
+55ad5ed8	{0} Essayons autre chose.
+092af1c9	{0} sur la balançoire
+90e2b2f6	{0} Que pourrait dire ou faire {1} ?
+f5e14d63	{a} bouscule {b} sans faire exprès. Le jus est renversé.
+b1b84368	{a} perd à un jeu de société contre {b}.
+504daf34	{a} veut jouer au chat. {b} veut jouer au foot.
+30166187	{b} ne sait pas que {a} veut jouer.
+76cd37a1	{b} a fait un dessin et le montre à {a}.
+43d1c2d0	{b} déjeune encore tout seul.
+d11f0e18	{b} se sent triste et seul.
+84970061	{b} se tait et arrête d’aider.
+6fa68a02	{b} construit une tour. {a} veut jouer aussi.
+f290dc3f	{b} est fâché et mouillé.
+d94b841c	{b} est fâché : « C’est aussi mon projet ! »
+4d7f6af0	{b} est nouveau à l’école et déjeune seul.
+44aa959f	{b} est sur la balançoire. {a} veut son tour.
+aea66ea8	{b} a peur et se met à pleurer.
+dcc2de5b	{b} a encore mal, tout seul.
+e1b36f42	{b} joue seul, et {a} aussi.
+8fd47b04	{b} range son dessin, triste.
+d14d334a	{b} voit les chuchotements et se sent mis à l’écart.
+0f40189e	{b} pense que {a} s’en fiche.
+d8f618a5	Un copain se fait mal
+fb71caf8	Un nouveau jeu ! {a} et {b} rient.
+554e471e	Un pansement sur le genou. {b} se sent mieux.
+45b76c5c	Tout est propre ! {b} sourit.
+6694c1dc	Les deux idées sont sur la liste. Maintenant, choisissez ensemble !
+f85e4d72	Apporte une chaise à la table pour {b}.
+e2b68e7e	Choisir à quoi jouer
+6e7f75c9	Faire tout le projet tout seul
+fb264c43	Cinq ! Maintenant, c’est le tour de {a} sur la balançoire.
+f4fb555a	Donne la trousse de secours à {b}.
+36317e95	Accroche le dessin de {b} au mur.
+350cbc16	Accroche le dessin ici
+74ea3663	Idée 1
+fb9d59e3	Idée 2
+89410f0d	Pour un projet de classe, {b} a une autre idée que {a}.
+204e6b85	Accueillir quelqu’un de nouveau
+bb76090a	Continuer à jouer
+0620352a	Des mots gentils, une aide gentille. {0} et {1} sont contents.
+99ae9ab2	Rire
+dd39e6bf	Regarder ailleurs
+8d99b6e4	Perdre un jeu
+4fbd383a	Maintenant, {b} est assis avec des copains.
+9907ae14	Maintenant, tout le monde peut voir le dessin !
+af7e8d62	Faire descendre {b} de force
+a39b76e9	Pousser {0} sur la balançoire
+012d2a2a	Pousse la balançoire. Compte les cinq balancements de {b} !
+13fcfda4	Pose un cube sur la tour. Puis {b} en pose un.
+570ffa98	Lance le dé pour commencer une nouvelle partie. Lance trois fois.
+7f114fd6	Dire quelque chose de gentil
+71a9212d	Demander pardon
+2a8bec50	Règle le minuteur pour que chacun puisse choisir à son tour.
+de9f172a	Le jus renversé
+1d65481b	Rester là à regarder sans rien dire
+2a1c40c5	Dix minutes chacun. C’est juste pour les deux !
+f3743522	Jeter le jeu par terre
+7741c2e8	Tour, {0} cubes
+16596b4b	Attendre son tour
+02e6ee65	Partir et bouder
+0de9adac	Passer son chemin
+b597448f	Quelle grande tour vous avez construite ensemble !
+cda9e385	Que pourrait dire ou faire {0} ?
+4a96d487	En jouant au ballon, {b} a trébuché et s’est fait mal au genou.
+e424a042	Chuchoter sur {b} avec des copains
+61fed1f0	Essuie le jus. Frotte trois fois.
+b58e154e	Travailler en équipe
+7026bf72	Écris les deux idées sur la liste. Deux idées, deux essais.
+0ae3b0cb	S’enfuir
+517726d9	{0} : touche un endroit pour le ranger
+273c72c9	affaires de bain
+00b1e4f5	vêtements
+43d31eb9	affaires de cuisine
+eb8c0b6e	Mettre avec : {0}
+309fa1b5	{0} ne va pas avec : {1}. Où ça va ?
+d70b6968	{0} va avec : {1}.
+a6cc5166	jouets
+adcf2240	Oui ! {0} va avec : {1}.
+76fd240c	Encore {0} !
+fadb8f88	{0} sur {1} trouvés
+cdb45d28	{0}, place {1} : {2}
+6b109420	Trouve {0} différences.
+013fbf3c	Première image
+cc5845c7	Regarde : {0}. Vérifie un endroit à la fois : à gauche, puis à droite.
+0feca720	rien
+a18b5c3d	Deuxième image
+2e0e2255	Ils ont l’air pareils. Regarde encore.
+cd00a148	Oui ! Encore {0}.
+f27115af	Tu les as toutes trouvées ({0}) ! Bien regardé.
+bfa735b2	Je vois quelque chose {0}
+40988b9c	Je vois quelque chose {0}.
+db2ed75e	qui est ici
+7462a094	C’est : {0}. {1}, c’est quelque chose {2}.
+55a4c2b6	Ça, c’est : {0}. Je vois quelque chose {1}.
+f0fa8121	Oui ! {0}, c’est quelque chose {1}.
+8d4125a0	· page {0} sur {1}
+e19d0e61	{0} Tourne la page.
+2687a7a6	▶ Tourner la page
+dc495e3e	✔ Fin
+2fe30506	💬 On en a parlé
+633cf46b	Une grosse vague arrive ! Elle arrive jusqu’au château de sable.
+8413bfb6	Une couverture ! Une couverture douce sur l’herbe.
+3ea69fdf	Une journée à la plage
+bf352afb	Un canard ! Les canards aiment la pluie.
+9c14203e	Un chiot arrive en courant. Snif, snif ! Le chiot veut un sandwich.
+9c0fa095	Une promenade sous la pluie
+c5c89f41	Un coquillage ! Un joli coquillage de la plage.
+534f11e9	Une pelle ! Creuse, creuse, creuse dans le sable.
+801bb624	Une brosse à dents. Brosse, brosse, brosse !
+c38842e6	Toute idée est bonne. Choisis-en une.
+51810f89	Ava ouvre un gros cadeau. C’est doux et câlin.
+75606db2	L’anniversaire d’Ava
+fc190dda	Des ballons ! Des ballons rouges, bleus et jaunes.
+6bcdf674	Des bougies ! Ava les souffle. Fffff !
+407166a6	Bonne idée ! Tournons la page pour voir.
+25f313c2	Es-tu déjà allé à la plage ? Qu’as-tu fait là-bas ?
+4ac98362	Voici le gâteau avec cinq bougies. Tout le monde chante.
+c92d3309	Dans le panier, il y a des sandwichs, des pommes et du fromage.
+0b233be3	C’est un nounours ! Ava lui fait un câlin et dit merci.
+653a6365	C’est l’anniversaire d’Ava ! Il y a des ballons partout.
+527a008d	C’est l’heure du coucher. Noah se brosse les dents et met son pyjama.
+14ab9526	Il pleut. Mia met ses bottes et se prépare pour une promenade.
+c953dc8e	C’est : {0}.
+7ef6d7a2	Leo et mamie vont pique-niquer au parc. Ils posent une couverture sur l’herbe.
+e9e18b8b	Leo lance une balle. Le chiot court après, et les sandwichs sont sauvés !
+440267c7	Noah se met au lit. Mais où est Nounours ? Nounours n’est pas sur l’oreiller.
+a6d234d9	Noah regarde sur l’étagère et dans le coffre à jouets. Pas de Nounours.
+3023d730	Plouf ! Mia saute dans les flaques. Puis Mia voit quelque chose sur l’eau.
+44abdd38	Splash ! La vague emporte le château de sable. Zara rit et en construit un autre.
+3062d093	Parlez-en ensemble, puis touche « On en a parlé ».
+64da9b9f	Touche « Fin ».
+bbe40b06	Nounours a disparu. Oh non !
+715b989a	Nounours est sous la couverture ! Noah lui fait un gros câlin et s’endort.
+500ff250	Ça, c’est : {0}. Regarde encore l’image.
+b5a45ad4	C’est la fin de l’histoire. Touche « Fin ».
+5e8ed392	{0} ? {1}
+cc02cedf	Fin de « {0} ». Merci d’avoir lu ensemble !
+00548dee	Le pique-nique
+88287fbe	Le parapluie atterrit dans un arbre. Le papa de Mia le fait descendre. Ils rentrent boire quelque chose de chaud.
+536f1d1f	Tourne la page.
+94b5f444	Avec quoi Zara peut-elle creuser ?
+689da760	Sur quoi sont-ils assis ?
+b6f3b41d	Qu’aimes-tu faire quand il pleut ? Raconte-le à ton adulte.
+f3959d64	À ton avis, que se passe-t-il ensuite ?
+364368a6	À ton avis, que se passe-t-il ?
+e0f06520	À ton avis, qu’y a-t-il dedans ?
+bf206b5a	À ton avis, que fait le chiot ?
+b3bd7d55	Que voit Mia sur l’eau ?
+bbc0ae79	Avec quoi Noah se brosse-t-il les dents ?
+22345c57	Que trouve Zara sur le sable ?
+bd928dbc	Qu’est-ce qui t’aide à t’endormir le soir ?
+be676547	Qu’est-ce qui flotte dans l’air ?
+555a356f	Qu’y a-t-il sur le gâteau ?
+63ac7efe	Qu’est-ce qui protégera Mia de la pluie ?
+f4de19c4	Qu’aimerais-tu pour ton anniversaire ? Pourquoi ?
+c697e4be	À ton avis, où est Nounours ?
+2495b52f	Où est Nounours ?
+29951932	Lequel est un fruit ?
+4a0785ac	Qui manque ?
+fae3481c	Qui emmènerais-tu en pique-nique ? Que mangerais-tu ?
+17f1bdaa	Whoosh ! Le vent souffle. Le parapluie s’envole.
+ef809557	Oui, une pomme est un fruit. Croc !
+115a0333	Oui ! Un parapluie protège de la pluie.
+0361bff7	Zara construit un grand château de sable. À côté, Zara trouve quelque chose de joli.
+70a0fb04	Zara va à la plage avec un seau et une pelle.
+24483b14	· Demandé : {0}
+257e3b6e	{0} et {1} font 10 !
+d56938fc	✔ Vérifier
+d702ab5e	Une rangée pleine, c’est 5, et encore {0}.
+2f24a9e3	Ajouter : {0}
+512b0b7d	Retour à {0}.
+7d44bc44	Bleu
+b96d96e5	jeton bleu
+4e8bdbe3	jetons bleus
+3a47350b	Marron
+507932bf	œuf brun
+4e7b1dcd	œufs bruns
+08f0f3ea	plaque à gâteaux
+a2c321f8	Compte en les mettant : {0}.
+47fbd2fc	Compte les {0} : {1}.
+08e21cad	Compte les {0}.
+d8040703	boîte à œufs
+aa7ce8be	Remplis les cases vides avec des {0} pour faire 10.
+453dc007	Plein : 10 ! Combien de {0} as-tu ajoutés ?
+72e41e12	Combien de {0} as-tu ajoutés ? {1} et combien font 10 ?
+160d821d	Combien de {0} ?
+4c3d2daf	Une rangée pleine, c’est 5.
+54076359	Rose
+5b4e3f23	gâteau rose
+25557214	gâteaux roses
+635f75d5	Mets {0} {1} ici : {2}. Puis touche « Vérifier ».
+43c871f4	Mets dans chaque case vide : {0}.
+2bee42fd	Mets-en plus.
+cc9db3a7	Rouge
+c593ff0f	jeton rouge
+5392922a	jetons rouges
+35fab14f	Enlever : {0}
+1e5a897c	Enlèves-en quelques-uns.
+c09c9663	Ça fait {0}. Il nous faut {1}. {2}
+37af938d	C’est plein : {0}.
+37619fc1	Blanc
+3eec2b96	œuf blanc
+f0f5e6d8	œufs blancs
+3526f607	Jaune
+5dee9f63	gâteau jaune
+d73f2937	gâteaux jaunes
+331c0d6d	Oui, {0} ! {1}Maintenant, remplis les cases vides avec des {2}.
+b9e11b5b	{0} Quelle serait la taille de ce sentiment ? Place le repère sur le thermomètre.
+a92c7d5e	{0} lignes écrites
+12bcdcce	{0} Qu’est-ce qui pourrait aider d’autre ?
+0a0e00bc	{0} : {1}. C’est un grand sentiment. Beaucoup de gens ressentiraient ça.
+d800eec3	{0} : {1}. Ça se comprend.
+e1966d6d	{0}. Que pourrait faire {1} pour aller mieux ?
+387cd56a	{0}{1}. Ça aide ! {2} se sent de nouveau calme.
+8c40b0fb	1 : calme. Certains restent calmes. D’autres ressentiraient plus.
+a6f81880	Un peu contrarié
+10d463b4	Un nouveau dessin !
+fde9783c	Tout est réparé !
+1870f5a9	Tous les nombres sont bons. Choisis la taille que ça aurait pour toi.
+106b117c	Demander de l’aide
+f7121aa8	Demander à jouer à la prochaine partie
+8ae651e8	À la récré, les autres font des équipes, et Zara n’est pas choisie.
+46e40458	Ava doit attendre longtemps son tour au toboggan.
+783fbe21	Ben trouve une grosse erreur dans des devoirs qui lui ont pris des heures.
+967f724f	Inspire… et expire
+eb208e24	Respirer lentement
+3db5f173	Calme malgré tout
+6b8a96e6	Choisir un jouet
+66e12969	Compter
+fb50e4b9	Compter en attendant
+aff16943	Me boucher les oreilles et sortir
+bfa50c7a	Dessiner
+6ac96bd3	Trouver autre chose à faire
+2225de7c	D’abord : histoire
+7a42433f	Réparer une partie
+0e8bfa59	Réparer une partie à la fois
+4c2b5a36	Prendre une nouvelle feuille et recommencer
+5e24a3c2	Aller dans le coin calme
+5c2aaf64	Bien joué !
+8dfe8062	Taper quelqu’un
+fd351db5	Taper fait mal à quelqu’un, et ensuite deux personnes sont contrariées.
+6ce50696	Inspire… et expire.
+a4574044	À la fin : déjeuner
+7a4ed560	Leo demande à jouer au ballon, et un copain dit « Non ».
+c876753e	Leo perd une partie devant toute la classe.
+ce7ad3c2	Regarder mon emploi du temps en images
+466becbf	Regarder près de : {0}
+7a925b76	Regarder ici
+06ce0db9	Chercher avec un adulte
+90905fa8	Mia ne trouve son nounours préféré nulle part.
+e95ba6a8	Nouvelle feuille, {0} traits dessinés
+2f593d95	Image suivante
+3ab79125	Pas ici.
+99e1b89b	Maintenant, je sais ce qui vient ensuite.
+a93b5aa0	S’entraîner
+39ad8b65	M’entraîner un peu, puis me reposer
+37e796bc	Entraîné !
+a66c9bda	S’enfuir n’est pas sûr, et personne ne sait où tu es.
+53b22dc7	Sam renverse du jus sur tout un dessin.
+96271a1f	Dire « bien joué » et rejouer
+b1d9e5ec	Se serrer la main
+39d13e0b	Crier sur quelqu’un
+03456a4f	Crier contrarie tout le monde, et le problème est toujours là.
+326a0bda	Montrer à un adulte de confiance
+46e156ff	Quelqu’un écrit quelque chose de méchant sur Mia dans le groupe de discussion de la classe.
+9765c8b5	Quelque chose qui aide : {0}.
+5bea1a86	Serrer mes mains

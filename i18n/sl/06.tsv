@@ -1594,3 +1594,388 @@ c56ac3d5	Torba je pripravljena za: {0}. Preveril si seznam!
 70f10202	Torba{0}
 cd456719	Na seznamu piše: {0}. Daj v torbo: {1}.
 769d043e	Stvari za v torbo
+1be9accb	, prazno
+2c76045b	, obrnjena navzdol
+fe6b92fd	{0}. Par!
+e0edade6	{0}. Nista enaki. Poglej še enkrat.
+0376375f	Kartica
+1c596ba9	Poišči še en par.
+d4effadc	Poskusi to kartico.
+266f7ce2	Obrni dve kartici. Najdeš par, ki se ujema?
+7c4b3c31	Kje je druga kartica: {0}? Tukaj.
+30389a45	Našel si vse pare ({0})!
+5c4eade6	{0}. Kaj pride naslednje?
+f5a4b15a	{0}. Vzorec je dokončan!
+a25d33b7	Naslednje pride: {0}.
+0a546812	Ne {0}. Povej vzorec: {1}, …
+9715c230	Niz kroglic
+7017a2f2	{0}: tapni, kam gre
+8430754b	{0}. Tukaj.
+95e3b76d	ob košari
+f94a8474	na mizi
+09fa9a0c	Naj bo {0} {1}.
+b3da75a5	To je {0}. Naj bo {1} {2}.
+da23adc3	pod mizo
+a0fedd73	Ja! {0} je {1}.
+436d5993	{0} · poslušaj
+82b94611	▶ Naprej
+36141fe4	✔ Sestavi zgodbo
+ff8fba34	✔ Povedal sem zgodbo
+3c23c72f	V živalskem vrtu Ben deli jabolko s prijateljem. Skupno kosilo!
+4dd49d83	Ava in babica zamešata novo torto in nastavita budilko.
+f1795e90	Ava je v kuhinji z babico.
+4437f2c2	Ava želi speči torto za očija.
+70bf5c8f	Ben gre v živalski vrt.
+71783b84	Ben je na šolskem avtobusu.
+7760096c	Ben je pozabil torbico s kosilom doma. Ojoj!
+77099c03	Ben pove učiteljici. Prijatelj z njim deli sendvič.
+5576b249	Sestavi zemljevid zgodbe. {0} Poišči to kartico.
+89a8a63d	Konec
+c4a1cc96	Kako se konča?
+1474dfb6	Leo prosi oskrbnika parka za pomoč. Oskrbnik prinese lestev.
+9f0102dd	Leo ima novega zmaja.
+6c26fe21	Leo je v parku.
+5dd19920	Poslušaj, nato tapni »Naprej«.
+47481fc7	Poslušaj: »{0}«. {1}
+b4cb146a	Mia da kužku žogo za igro namesto nogavice.
+325df838	Mia ima majhnega kužka.
+fd2119a4	Mia je doma in se oblači.
+1b1c7108	Mia išče povsod. Nogavica je pod klopjo.
+3117d07a	Naprej ({0})
+933e3376	Zdaj povej celo zgodbo svojemu odraslemu. Kartice ti pomagajo.
+1baa06b4	Težava
+bb984683	Sam je ob jezeru in gleda čolne.
+4357b788	Sam nosi nov klobuk.
+46995ca3	Samova mama ujame klobuk z mrežo za ribe.
+094ed4fb	Začni z: »{0}«
+f509076f	Zemljevid zgodbe
+3d3439fa	Ta kartica je: {0}. {1}
+460fafac	Vožnja z avtobusom
+aaadf547	Torta
+424afb81	Torta je predolgo v pečici. Zažge se!
+13a9e671	Klobuk se posuši na soncu in skupaj hranijo race s kruhom.
+c84fe87f	Zmaj
+f3778536	Zmaj pride dol. Leo ga spet spusti, daleč od dreves.
+cf85d3d0	Nova torta je odlična. Oči upihne svečko in se nasmehne.
+4fa32c0a	Kužek zgrabi Mijino nogavico in steče stran!
+7580c531	Tat nogavic
+f78552b9	Zemljevid zgodbe je pripravljen! Zdaj povej celo zgodbo svojemu odraslemu.
+acc3581a	Veter odnese Samov klobuk v vodo!
+8a156d8f	Veter odnese zmaja na drevo. Obtiči!
+127584c2	Vetrovni dan
+5d6cda25	Kakšen pripovedovalec! »{0}«: kdo, kje, težava, kaj so naredili in konec.
+31cf7a07	Kaj naredijo glede tega?
+e3142dce	Kaj gre narobe?
+bfa5d3f3	Kaj so naredili
+525f61b6	Kje
+6a324a8d	Kje se dogaja?
+7d531617	Kdo
+6cd8db7e	O kom je zgodba?
+1d43b458	{0} pride pozneje. Kaj pride najprej?
+e5ceb177	{0} pride pozneje. Kaj pride naslednje?
+ef2aab5b	šolski dan
+285caf3a	plavanje
+b2b601b2	{0}. Kaj pride najprej?
+916a78d7	Najprej
+d1c69a85	Na koncu
+b7d93209	Potem
+86d489f7	Ja! {0}.
+759f078a	, počutje:
+2044f0c4	»Si v redu? Grem po pomoč.«
+96b91f20	»Sem lahko naslednji na vrsti?«
+66bc5e93	»Se lahko igram tudi jaz?«
+c3abfd95	»Velja! Nogomet, potem lovljenje.«
+66dceb24	»Bi sedel z nami?«
+e61c65d7	»Spusti! To je moje!«
+0b7e0cf1	»Dobra igra! Še enkrat?«
+e7dec2ce	»Dober načrt! Preizkusimo obe.«
+e7cc8747	»Hej! To je bil moj stolp!«
+9fdb9acf	»Hej! Figure so povsod!«
+86ded839	»Nisem! To ni pošteno.«
+b344c75a	»Všeč mi je tvoja risba!«
+19fab719	»Jaz nimam nič s tem!«
+ee22a885	»Najprej se igrajva tvojo, potem mojo.«
+01376f70	»Preizkusiva obe ideji in izberiva.«
+3fd9238d	»Ne! Jaz sem tu že od prej!«
+8b3e0be2	»V redu! Še pet zamahov, potem si ti na vrsti.«
+bd63125c	»Oprosti! Naj ti pomagam.«
+6d8f2d65	»Hvala. To pomaga.«
+6634922c	»Hvala! To je moj pes.«
+9400a4f2	»To je ukazovalno!«
+7ce5f504	»Nič hudega. Hvala za pomoč.«
+e29d1441	»To je grdo.«
+f3428c33	»Igramo MOJO igro, sicer grem!«
+2c81000f	»Ja, si! Vse se je videlo!«
+26537062	»Ja, prosim! Hvala.«
+f1f1aad0	»Ja! Lahko daš naslednjo kocko gor.«
+031665c4	»Ja! Tokrat lahko začneš ti.«
+9777b363	»Goljufaš!«
+6a1c1019	»Tvoja ideja je neumna.«
+978e119a	{0} lahko reče: {1}
+55ad5ed8	{0} Poskusimo nekaj drugega.
+092af1c9	{0} na gugalnici
+90e2b2f6	{0} Kaj lahko {1} reče ali naredi?
+f5e14d63	{a} in {b} se po nesreči zaletita. Sok se polije.
+b1b84368	Družabna igra: {b} zmaga, {a} izgubi.
+504daf34	{a} se želi igrati lovljenje. {b} želi igrati nogomet.
+30166187	{b} ne ve, da se {a} želi igrati.
+76cd37a1	{b} ima novo risbo in jo pokaže. {a} gleda.
+43d1c2d0	{b} spet je kosilo brez družbe.
+d11f0e18	{b} se počuti žalostno in osamljeno.
+84970061	{b} utihne in neha pomagati.
+6fa68a02	{b} gradi stolp. {a} se želi igrati zraven.
+f290dc3f	{b} se jezi, oblačila so mokra.
+d94b841c	{b} se jezi: »To je tudi moj projekt!«
+4d7f6af0	{b} je v šoli prvi teden in pri kosilu sedi brez družbe.
+44aa959f	{b} je na gugalnici. {a} bi rad prišel na vrsto.
+aea66ea8	{b} se ustraši in začne jokati.
+dcc2de5b	{b} ima še vedno bolečine, nikogar ni zraven.
+e1b36f42	{b} se igra brez družbe in tudi {a} je brez družbe.
+8fd47b04	{b} žalostno pospravi risbo.
+d14d334a	{b} vidi šepetanje in se počuti izključeno.
+0f40189e	{b} misli: »{a} se ne meni zame.«
+d8f618a5	Prijatelj se poškoduje
+fb71caf8	Nova igra! {a} in {b} se smejita.
+554e471e	Obliž na kolenu. {b} se počuti bolje.
+45b76c5c	Vse je čisto! {b} se nasmehne.
+6694c1dc	Obe ideji sta na seznamu. Zdaj izberita skupaj!
+f85e4d72	Prinesi stol k mizi za prijatelja ({b}).
+e2b68e7e	Izbira igre
+6e7f75c9	Naredi cel projekt sam
+fb264c43	Pet! Zdaj je na gugalnici na vrsti {a}.
+f4fb555a	Daj škatlo za prvo pomoč prijatelju ({b}).
+36317e95	Pomagaj: {b} in ti obesita risbo na steno.
+350cbc16	Obesi risbo sem
+74ea3663	Ideja 1
+fb9d59e3	Ideja 2
+89410f0d	Pri razrednem projektu imata {a} in {b} različni ideji.
+204e6b85	Sprejmemo nekoga novega
+bb76090a	Igraj se naprej
+0620352a	Prijazne besede, prijazna pomoč. {0} in {1} se veselita.
+99ae9ab2	Smej se
+dd39e6bf	Glej stran
+8d99b6e4	Izguba v igri
+4fbd383a	Zdaj {b} sedi s prijatelji.
+9907ae14	Zdaj lahko vsi vidijo risbo!
+af7e8d62	Potegni prijatelja ({b}) z gugalnice
+a39b76e9	Poganjaj gugalnico: {0}
+012d2a2a	Poganjaj gugalnico in preštej pet zamahov ({b})!
+13fcfda4	Daj kocko na stolp. Potem jo da še {b}.
+570ffa98	Vrzi kocko za začetek nove igre. Vrzi trikrat.
+7f114fd6	Povemo nekaj prijaznega
+71a9212d	Opravičimo se
+2a8bec50	Nastavi budilko, da vsak pride na vrsto pri izbiranju.
+de9f172a	Polit sok
+1d65481b	Stoj in glej, nič ne reci
+2a1c40c5	Vsak po deset minut. Pošteno za oba!
+f3743522	Vrzi igro na tla
+7741c2e8	Stolp, kocke: {0}
+16596b4b	Čakanje na vrsto
+02e6ee65	Odidi in se kujaj
+0de9adac	Pojdi mimo
+b597448f	Kako visok stolp sta zgradila skupaj!
+cda9e385	Kaj lahko {0} reče ali naredi?
+4a96d487	Med igro z žogo se {b} spotakne in udari koleno.
+e424a042	S prijatelji šepetaj o prijatelju ({b})
+61fed1f0	Obriši sok. Podrgni trikrat.
+b58e154e	Delo v skupini
+7026bf72	Napiši obe ideji na seznam. Dve ideji, dva poskusa.
+0ae3b0cb	Zbeži
+517726d9	{0}: tapni prostor zanj
+273c72c9	stvari za kopalnico
+00b1e4f5	oblačila
+43d31eb9	kuhinjske stvari
+eb8c0b6e	Daj k: {0}
+309fa1b5	{0} ne spada k: {1}. Kam spada?
+d70b6968	{0} spada k: {1}.
+a6cc5166	igrače
+adcf2240	Ja! {0} spada k: {1}.
+76fd240c	Še {0}!
+fadb8f88	Najdeno: {0} od {1}
+cdb45d28	{0}, mesto {1}: {2}
+6b109420	Poišči različne stvari: {0}.
+013fbf3c	Prva slika
+cc5845c7	Poglej: {0}. Preverjaj eno mesto naenkrat: levo, nato desno.
+0feca720	nič
+a18b5c3d	Druga slika
+2e0e2255	Ti sta videti enaki. Poglej še enkrat.
+cd00a148	Ja! Še {0}.
+f27115af	Našel si vse ({0})! Pozorno gledanje.
+bfa735b2	Vidim nekaj, {0}
+40988b9c	Vidim nekaj, {0}.
+db2ed75e	kar je tukaj
+7462a094	To je {0}. {1} je nekaj, {2}.
+55a4c2b6	To je {0}. Vidim nekaj, {1}.
+f0fa8121	Ja! {0} je nekaj, {1}.
+8d4125a0	· stran {0} od {1}
+e19d0e61	{0} Obrni stran.
+2687a7a6	▶ Obrni stran
+dc495e3e	✔ Konec
+2fe30506	💬 Pogovorila sva se
+633cf46b	Prihaja velik val! Prihaja vse do gradu iz peska.
+8413bfb6	Odeja! Mehka odeja na travi.
+3ea69fdf	Dan na plaži
+bf352afb	Raca! Race imajo rade dež.
+9c14203e	Pritece kuža. Njuh, njuh! Kuža bi rad sendvič.
+9c0fa095	Sprehod v dežju
+c5c89f41	Školjka! Lepa školjka s plaže.
+534f11e9	Lopatka! Koplji, koplji, koplji v pesku.
+801bb624	Zobna ščetka. Ščetkaj, ščetkaj, ščetkaj!
+c38842e6	Vsako ugibanje je v redu. Izberi eno.
+51810f89	Ava odpre veliko darilo. Je mehko in prijetno za crkljanje.
+75606db2	Avin rojstni dan
+fc190dda	Baloni! Rdeči, modri in rumeni baloni.
+6bcdf674	Svečke! Ava jih upihne. Fuuu!
+407166a6	Dobro ugibanje! Obrniva stran in poglejva.
+25f313c2	Si bil že na plaži? Kaj si počel tam?
+4ac98362	Prihaja torta s petimi svečkami. Vsi pojejo.
+c92d3309	V košari so sendviči, jabolka in sir.
+0b233be3	To je medvedek! Ava ga objame in reče hvala.
+653a6365	Ava ima rojstni dan! Povsod so baloni.
+527a008d	Čas je za spanje. Noah si umije zobe in obleče pižamo.
+14ab9526	Dežuje. Mia obuje škornje in se pripravi na sprehod.
+c953dc8e	To je: {0}.
+7ef6d7a2	Leo in babica gresta v park na piknik. Na travo položita odejo.
+e9e18b8b	Leo vrže žogo. Kuža steče za njo in sendviči so na varnem!
+440267c7	Noah gre v posteljo. Kje pa je Medo? Meda ni na blazini.
+a6d234d9	Noah pogleda na polico in v škatlo za igrače. Meda ni.
+3023d730	Čof! Mia skače po lužah. Potem Mia nekaj zagleda na vodi.
+44abdd38	Pljusk! Val odplakne grad iz peska. Zara se zasmeje in zgradi novega.
+3062d093	Pogovorita se o tem, nato tapni »Pogovorila sva se«.
+64da9b9f	Tapni »Konec«.
+bbe40b06	Meda ni. Ojoj!
+715b989a	Medo je pod odejo! Noah ga močno objame in zaspi.
+500ff250	To je: {0}. Še enkrat poglej sliko.
+b5a45ad4	To je konec zgodbe. Tapni »Konec«.
+5e8ed392	{0}? {1}
+cc02cedf	Konec zgodbe »{0}«. Hvala za skupno branje!
+00548dee	Piknik
+88287fbe	Dežnik pristane na drevesu. Mijin ati ga sname. Gresta domov na topel napitek.
+536f1d1f	Obrni stran.
+94b5f444	S čim lahko Zara koplje?
+689da760	Na čem sedijo?
+b6f3b41d	Kaj rad počneš, ko dežuje? Povej svojemu odraslemu.
+f3959d64	Kaj misliš, kaj se zgodi potem?
+364368a6	Kaj misliš, kaj se zgodi?
+e0f06520	Kaj misliš, kaj je notri?
+bf206b5a	Kaj misliš, kaj naredi kuža?
+b3bd7d55	Kaj Mia vidi na vodi?
+bbc0ae79	S čim si Noah umije zobe?
+22345c57	Kaj Zara najde na pesku?
+bd928dbc	Kaj ti pomaga zaspati zvečer?
+be676547	Kaj lebdi v zraku?
+555a356f	Kaj je na vrhu torte?
+63ac7efe	Kaj bo Mio obvarovalo pred dežjem?
+f4de19c4	Kaj bi si želel za rojstni dan? Zakaj?
+c697e4be	Kaj misliš, kje je Medo?
+2495b52f	Kje je Medo?
+29951932	Kaj od tega je sadež?
+4a0785ac	Kdo manjka?
+fae3481c	Koga bi vzel s sabo na piknik? Kaj bi jedel?
+17f1bdaa	Fuuu! Zapiha veter. Dežnik odleti v zrak.
+ef809557	Ja, jabolko je sadež. Hrsk!
+115a0333	Ja! Dežnik varuje pred dežjem.
+0361bff7	Zara zgradi velik grad iz peska. Zraven najde nekaj lepega.
+70a0fb04	Zara gre na plažo z vedrom in lopatko.
+24483b14	· Zahtevano: {0}
+257e3b6e	{0} in {1} je 10!
+d56938fc	✔ Preveri
+d702ab5e	Polna vrsta je 5, in še {0}.
+2f24a9e3	Dodaj: {0}
+512b0b7d	Nazaj na {0}.
+7d44bc44	Modra
+b96d96e5	moder žeton
+4e8bdbe3	modri žetoni
+3a47350b	Rjava
+507932bf	rjavo jajce
+4e7b1dcd	rjava jajca
+08f0f3ea	pladenj za kolačke
+a2c321f8	Štej, ko jih daješ notri: {0}.
+47fbd2fc	Preštej – {0}: {1}.
+08e21cad	Preštej: {0}.
+d8040703	škatla za jajca
+aa7ce8be	Zapolni prazna mesta, da bo 10. Uporabi: {0}.
+453dc007	Polno: 10! {0}: koliko si jih dodal?
+72e41e12	{0}: koliko si jih dodal? {1} in koliko je 10?
+160d821d	{0}: koliko jih je?
+4c3d2daf	Ena polna vrsta je 5.
+54076359	Roza
+5b4e3f23	roza kolaček
+25557214	roza kolački
+635f75d5	{0} × {1} daj sem: {2}. Nato tapni »Preveri«.
+43c871f4	Na vsako prazno mesto daj: {0}.
+2bee42fd	Daj jih še več notri.
+cc9db3a7	Rdeča
+c593ff0f	rdeč žeton
+5392922a	rdeči žetoni
+35fab14f	Vzemi ven: {0}
+1e5a897c	Nekaj jih vzemi ven.
+c09c9663	To je {0}. Potrebujemo {1}. {2}
+37af938d	Polno je: {0}.
+37619fc1	Bela
+3eec2b96	belo jajce
+f0f5e6d8	bela jajca
+3526f607	Rumena
+5dee9f63	rumen kolaček
+d73f2937	rumeni kolački
+331c0d6d	Ja, {0}! {1}Zdaj zapolni prazna mesta. Uporabi: {2}.
+b9e11b5b	{0} Kako velik bi bil občutek? Postavi oznako na termometer.
+a92c7d5e	Napisane vrstice: {0}
+12bcdcce	{0} Kaj bi še lahko pomagalo?
+0a0e00bc	{0}: {1}. To je velik občutek. Veliko ljudi bi se počutilo tako.
+d800eec3	{0}: {1}. To je razumljivo.
+e1966d6d	{0}. Kaj lahko {1} naredi, da pomaga?
+387cd56a	{0}{1}. To pomaga! {2} se spet počuti mirno.
+8c40b0fb	1: mirno. Nekateri ostanejo mirni. Drugi bi čutili več.
+a6f81880	Malo razburjeno
+10d463b4	Nova slika!
+fde9783c	Vse popravljeno!
+1870f5a9	Vsaka številka je v redu. Izberi, kako velik bi bil zate.
+106b117c	Prosim za pomoč
+f7121aa8	Vprašam, ali se lahko pridružim naslednji igri
+8ae651e8	Med odmorom drugi izbirajo ekipe, Zare pa nihče ne izbere.
+46e40458	Ava mora dolgo čakati, da pride na vrsto na toboganu.
+783fbe21	Ben najde veliko napako v domači nalogi, ki mu je vzela veliko časa.
+967f724f	Vdihni … in izdihni
+eb208e24	Dihaj počasi
+3db5f173	Kljub temu mirno
+6b8a96e6	Izberem igračo
+66e12969	Štej
+fb50e4b9	Med čakanjem štejem
+aff16943	Zatisnem si ušesa in odidem ven
+bfa50c7a	Rišem
+6ac96bd3	Najdem nekaj drugega za igro
+2225de7c	Najprej: pravljica
+7a42433f	Popravi en del
+0e8bfa59	Popravljam en del naenkrat
+4c2b5a36	Vzamem nov list in začnem znova
+5e24a3c2	Grem v kotiček za umiritev
+5c2aaf64	Dobra igra!
+8dfe8062	Nekoga udarim
+fd351db5	Udarec nekoga boli in potem sta razburjena dva.
+6ce50696	Vdih … in izdih.
+a4574044	Na koncu: kosilo
+7a4ed560	Leo vpraša, ali se lahko igra z žogo, prijatelj pa reče »Ne«.
+c876753e	Leo izgubi igro pred celim razredom.
+ce7ad3c2	Pogledam svoj slikovni urnik
+466becbf	Poglej ob: {0}
+7a925b76	Poglej tukaj
+06ce0db9	Iščem skupaj z odraslim
+90905fa8	Mia nikjer ne najde svojega najljubšega medvedka.
+e95ba6a8	Nov list, narisane črte: {0}
+2f593d95	Naslednja slika
+3ab79125	Ni tukaj.
+99e1b89b	Zdaj vem, kaj pride naslednje.
+a93b5aa0	Vadim
+39ad8b65	Malo vadim, nato počivam
+37e796bc	Vadil sem!
+a66c9bda	Bežati ni varno in nihče ne ve, kje si.
+53b22dc7	Sam polije sok po celi risbi.
+96271a1f	Rečem »dobra igra« in se igram znova
+b1d9e5ec	Podam roko
+39d13e0b	Na nekoga zakričim
+03456a4f	Kričanje razburi vse, težava pa ostane.
+326a0bda	Pokažem odraslemu, ki mu zaupam
+46e156ff	Nekdo v razredni skupinski klepet napiše nekaj neprijaznega o Mii.
+9765c8b5	Nekaj, kar pomaga: {0}.
+5bea1a86	Stisnem dlani

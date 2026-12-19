@@ -164,7 +164,8 @@ af9887a7	{0} caught it! {1}	src/templates/catch.js
 4d8d8efa	{0} Choose a picture.	src/templates/myday.js
 6b041a3a	{0} coin	src/templates/explorer/coins.js
 98564d89	{0} coin in the tray: tap to take it back	src/templates/explorer/coins.js
-01d806ab	{0} comes later. What comes {1}?	src/templates/sequence.js
+1d43b458	{0} comes later. What comes first?	src/templates/sequence.js
+e5ceb177	{0} comes later. What comes next?	src/templates/sequence.js
 d2415f6d	{0} Compare	src/templates/barrier.js
 978e119a	{0} could say: {1}	src/templates/social.js
 908e35e7	{0} did it: {1}! The worry went down by staying.	src/templates/more/brave.js
@@ -539,6 +540,7 @@ c38e5ff1	a rainy walk	src/templates/pack.js
 a8447662	a rock	src/templates/explorer/map.js src/templates/fun/robot.js
 baf08994	A rolling pin makes dough flat. It is a long round roller.	src/templates/clarify.js
 6e373835	a salad	src/templates/clarify.js
+ef2aab5b	a school day	src/templates/pack.js
 64110922	a seed	src/rewards/index.js
 c5c89f41	A shell! A pretty shell from the beach.	src/templates/story.js
 f83fdeda	a shoot	src/rewards/index.js
@@ -2861,6 +2863,7 @@ b39f1392	Swap in “{0}”: does the sentence still make sense?	* src/templates/
 b89f90f3	swim	src/data/goals.js
 1ea2992a	Swimming	src/templates/pack.js
 87f653e7	Swimming lesson	src/templates/lab/planner.js
+285caf3a	swimming lessons	src/templates/pack.js
 a1821603	Swing your arm back	src/templates/move.js
 dae6808e	Swing your arms and jump	src/templates/move.js
 29344dd2	Switch this on when you guide the turns yourself (hand over hand, pointing together). It stays on for this session.	src/screens/play.js

@@ -80,7 +80,9 @@ export default {
       const i = Number(arg);
       if (i !== t.placed.length) {
         st.wrongId = arg;
-        st.wrongSay = tr`${t.steps[i][1]} comes later. What comes ${t.placed.length ? 'next' : 'first'}?`;
+        st.wrongSay = t.placed.length
+          ? tr`${t.steps[i][1]} comes later. What comes next?`
+          : tr`${t.steps[i][1]} comes later. What comes first?`;
         return 'wrong';
       }
       t.placed.push(i);
