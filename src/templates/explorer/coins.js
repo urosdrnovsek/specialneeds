@@ -2,6 +2,7 @@
 // pays the exact amount: coins of 1, 2, 5 and 10 go from the purse into the tray (tap a coin, or drag
 // it), a coin in the tray goes back with a tap, and the child pays by tapping the till. Too little
 // or too much and the shopkeeper says so; the right amount and the toy is yours. Making amounts from tens and ones: number sense and early money skills.
+import { tr } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { picture, label } from '../../data/vocab.js';
 import { pickTarget } from '../../engine/session.js';
@@ -39,14 +40,14 @@ export default {
   },
   say: t =>
     t.tray.length
-      ? `The tray has ${sum(t.tray)}. The ${label(t.toy)} costs ${t.price}.`
-      : `The ${label(t.toy)} costs ${t.price}. Put coins in the tray to make ${t.price}, then tap the till.`,
+      ? tr`The tray has ${sum(t.tray)}. The ${label(t.toy)} costs ${t.price}.`
+      : tr`The ${label(t.toy)} costs ${t.price}. Put coins in the tray to make ${t.price}, then tap the till.`,
   model(t) {
     const have = sum(t.tray);
-    if (have > t.price) return `That is too much. Take a coin back out of the tray.`;
-    if (have === t.price) return 'That is just right. Tap the till to pay.';
+    if (have > t.price) return tr`That is too much. Take a coin back out of the tray.`;
+    if (have === t.price) return tr('That is just right. Tap the till to pay.');
     const next = [...COINS].reverse().find(c => c <= t.price - have);
-    return `You have ${have}. Add a ${next} coin to make ${have + next}.`;
+    return tr`You have ${have}. Add a ${next} coin to make ${have + next}.`;
   },
   cue(t) {
     const have = sum(t.tray);
@@ -62,33 +63,33 @@ export default {
         <div class="coins-toy ${t.sold ? 'sold' : ''}">
           ${picture(t.toy)}
           ${t.sold
-            ? html`<span class="price-tag yours" aria-label="Paid: it is yours">✓ Yours!</span>`
-            : html`<span class="price-tag" aria-label="Price ${t.price}">${t.price}</span>`}
+            ? html`<span class="price-tag yours" aria-label="${tr`Paid: it is yours`}">${tr`✓ Yours!`}</span>`
+            : html`<span class="price-tag" aria-label="${tr`Price ${t.price}`}">${t.price}</span>`}
         </div>
         <button
           class="coins-till ${st.wrongId === 'pay' ? 'nope' : ''}"
           data-act="pay"
           data-drop="till"
-          aria-label="The till: tap to pay ${have}"
+          aria-label="${tr`The till: tap to pay ${have}`}"
         >
           ${raw(
             `<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="10" y="34" width="100" height="52" rx="6" fill="#e2675b" stroke="${O}" stroke-width="3"/><rect x="24" y="8" width="72" height="30" rx="4" fill="#2b3a44" stroke="${O}" stroke-width="3"/><text x="60" y="30" font-size="20" font-weight="900" fill="#7ef0b8" text-anchor="middle">${t.sold ? '✔' : have}</text><rect x="30" y="50" width="60" height="8" rx="3" fill="#fbd3c4"/><rect x="30" y="64" width="60" height="8" rx="3" fill="#fbd3c4"/></svg>`
           )}
           ${t.sold
-            ? html`<span class="till-drawer" aria-label="In the till: ${t.price}"
+            ? html`<span class="till-drawer" aria-label="${tr`In the till: ${t.price}`}"
                 >${t.tray.map(
                   (v, i) => html`<span class="till-coin" style="--k:${i}">${raw(coinSvg(v))}</span>`
                 )}</span
               >`
             : ''}
-          <b>${t.sold ? 'Paid' : 'Pay'}</b>
+          <b>${t.sold ? tr('Paid') : tr('Pay')}</b>
         </button>
       </div>
-      <div class="coins-tray" data-drop="tray-zone" aria-label="The tray: ${t.sold ? 0 : have}">
-        <b>Tray: ${t.sold ? 0 : have}</b>
+      <div class="coins-tray" data-drop="tray-zone" aria-label="${tr`The tray: ${t.sold ? 0 : have}`}">
+        <b>${tr`Tray: ${t.sold ? 0 : have}`}</b>
         <span class="coins-in">
           ${t.sold
-            ? html`<i class="coins-empty">The coins went into the till.</i>`
+            ? html`<i class="coins-empty">${tr`The coins went into the till.`}</i>`
             : t.tray.length
               ? t.tray.map(
                   (v, i) =>
@@ -96,15 +97,15 @@ export default {
                       class="coin-btn in"
                       data-act="back"
                       data-arg="${i}"
-                      aria-label="${v} coin in the tray: tap to take it back"
+                      aria-label="${tr`${v} coin in the tray: tap to take it back`}"
                     >
                       ${raw(coinSvg(v))}
                     </button>`
                 )
-              : html`<i class="coins-empty">empty</i>`}
+              : html`<i class="coins-empty">${tr`empty`}</i>`}
         </span>
       </div>
-      <div class="coins-purse" role="group" aria-label="Purse">
+      <div class="coins-purse" role="group" aria-label="${tr`Purse`}">
         ${COINS.map(
           v =>
             html`<button
@@ -112,7 +113,7 @@ export default {
               data-act="coin"
               data-arg="${v}"
               data-drag="${v}"
-              aria-label="${v} coin"
+              aria-label="${tr`${v} coin`}"
               ${t.sold ? 'disabled' : ''}
             >
               ${raw(coinSvg(v))}
@@ -139,17 +140,17 @@ export default {
         st.wrongId = 'pay';
         st.wrongSay =
           have < t.price
-            ? `${have} is not enough. The ${label(t.toy)} costs ${t.price}.`
-            : `${have} is too much, and there is no change today. Take a coin back.`;
+            ? tr`${have} is not enough. The ${label(t.toy)} costs ${t.price}.`
+            : tr`${have} is too much, and there is no change today. Take a coin back.`;
         return 'wrong';
       }
       t.sold = true;
-      st.sayNow = `${t.price}, just right. The ${label(t.toy)} is yours!`;
+      st.sayNow = tr`${t.price}, just right. The ${label(t.toy)} is yours!`;
       return 'right';
     }
   },
   drop(t, st, drag, drop) {
     if (drop === 'tray-zone') return COINS.includes(+drag) ? this.act.coin(t, st, drag) : undefined;
   },
-  praise: t => `You paid exactly ${t.price}.`
+  praise: t => tr`You paid exactly ${t.price}.`
 };

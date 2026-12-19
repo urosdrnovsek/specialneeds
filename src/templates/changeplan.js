@@ -12,6 +12,7 @@
 //  minute” (the game waits) at any time. A grown-up can choose the change that is really happening
 //  today in Goals, and go through it just before it happens.
 // Ages 3–5: three cards and one change; 5–8: four cards; 8–12: five cards and two changes.
+import { tr, localize } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { pickTarget } from '../engine/session.js';
 import { rng } from '../core/util.js';
@@ -34,6 +35,7 @@ const ACTS = {
   draw: { words: 'Drawing', pic: 'crayon', place: 'classroom', noun: 'drawing' },
   puzzle: { words: 'Puzzles', pic: '🧩', place: 'classroom', noun: 'puzzles' }
 };
+localize(ACTS, '*');
 const ORDER = ['hello', 'book', 'snack', 'music', 'pe', 'outside', 'lunch'];
 const INSTEAD = ['paint', 'blocks', 'draw', 'puzzle'];
 const ROOMS = {
@@ -43,6 +45,7 @@ const ROOMS = {
   playground: { name: 'Playground', the: 'the playground', pic: 'slide' },
   dining: { name: 'Dining room', the: 'the dining room', pic: '🍽️' }
 };
+localize(ROOMS, '*');
 const ROOM_ORDER = Object.keys(ROOMS);
 
 // ---------- the changes (the grown-up chooses which; ages 8–12 get a second, from `with`) ----------
@@ -104,6 +107,7 @@ export const CHANGES = {
     with: ['library', 'rain', 'picnic', 'swap']
   }
 };
+localize(CHANGES, '*');
 
 const words = a => ACTS[a].words;
 /** The activity inside a sentence (“We still have time to choose a book today.”). */
@@ -122,9 +126,9 @@ const options = t => Array.from({ length: t.nOpts }, (_, k) => INSTEAD[(t.optAt 
 function changeLine(t, i) {
   const c = t.today[i],
     u = t.usual[i];
-  if (c.off) return `${words(c.a)}: not today.`;
-  if (c.a !== u.a) return `${words(c.a)} is number ${i + 1} today.`;
-  return `${words(c.a)} is in ${ROOMS[c.place].the} today, not ${ROOMS[u.place].the}.`;
+  if (c.off) return tr`${words(c.a)}: not today.`;
+  if (c.a !== u.a) return tr`${words(c.a)} is number ${i + 1} today.`;
+  return tr`${words(c.a)} is in ${ROOMS[c.place].the} today, not ${ROOMS[u.place].the}.`;
 }
 /** The next thing to do, for help and for “Where do I go?”. */
 function nextMove(t) {
@@ -137,22 +141,22 @@ function nextMove(t) {
   const c = t.today[i];
   if (c.off) {
     if (t.mine[i].off)
-      return { sel: '[data-act="cpOpt"]', i, say: `Choose something to do instead of ${low(c.a)}.` };
+      return { sel: '[data-act="cpOpt"]', i, say: tr`Choose something to do instead of ${low(c.a)}.` };
     return t.held === i
-      ? { sel: '[data-act="cpOff"]', i, say: `No ${low(c.a)} today: it goes in “Not today”.` }
+      ? { sel: '[data-act="cpOff"]', i, say: tr`No ${low(c.a)} today: it goes in “Not today”.` }
       : {
           sel: `[data-act="cpCard"][data-arg="${i}"]`,
           i,
-          say: `No ${low(c.a)} today: it goes in “Not today”.`
+          say: tr`No ${low(c.a)} today: it goes in “Not today”.`
         };
   }
   const j = t.mine.findIndex(m => m.a === c.a);
   if (j !== i) {
-    const say = `${words(c.a)} is number ${i + 1} today.`;
+    const say = tr`${words(c.a)} is number ${i + 1} today.`;
     if (t.held === j) return { sel: `[data-act="cpCard"][data-arg="${i}"]`, i, say };
     return { sel: `[data-act="cpCard"][data-arg="${j}"]`, i, say };
   }
-  const say = `${words(c.a)} is in ${ROOMS[c.place].the} today.`;
+  const say = tr`${words(c.a)} is in ${ROOMS[c.place].the} today.`;
   return t.held === i
     ? { sel: `[data-act="cpRoom"][data-arg="${c.place}"]`, i, say, room: c.place }
     : { sel: `[data-act="cpCard"][data-arg="${i}"]`, i, say, room: c.place };
@@ -225,30 +229,30 @@ export default {
     if (t.phase === 'spot') {
       const n = t.changed.length - t.found.length;
       return t.found.length
-        ? `Find what else changed: ${n} more.`
-        : `Something is different today. Look at your plan and the teacher’s board. Tap what changed.`;
+        ? tr`Find what else changed: ${n} more.`
+        : tr`Something is different today. Look at your plan and the teacher’s board. Tap what changed.`;
     }
-    if (waiting(t) >= 0) return 'What would you like to do instead? Choose one.';
-    return 'Change your plan to match today. Move each card that changed.';
+    if (waiting(t) >= 0) return tr('What would you like to do instead? Choose one.');
+    return tr('Change your plan to match today. Move each card that changed.');
   },
   doneSay(t) {
     const done = t.ids.map(id => {
       const ch = CHANGES[id];
-      if (ch.type === 'place') return `${words(ch.acts[0])} is in ${ROOMS[ch.to].the}.`;
-      if (ch.type === 'order') return `${words(ch.acts[0])} and ${low(ch.acts[1])} swapped.`;
+      if (ch.type === 'place') return tr`${words(ch.acts[0])} is in ${ROOMS[ch.to].the}.`;
+      if (ch.type === 'order') return tr`${words(ch.acts[0])} and ${low(ch.acts[1])} swapped.`;
       const c = t.mine.find(m => m.was === ch.acts[0]);
-      return `You chose ${low(c?.a || 'paint')} instead of ${low(ch.acts[0])}.`;
+      return tr`You chose ${low(c?.a || 'paint')} instead of ${low(ch.acts[0])}.`;
     });
-    return `Your plan matches today. ${done.join(' ')} Everything else is the same.`;
+    return tr`Your plan matches today. ${done.join(' ')} Everything else is the same.`;
   },
   donePic: () => icon,
   model(t) {
     if (t.phase === 'spot') {
       const i = nextMove(t).i;
-      return `Look at row ${i + 1}. Your plan says ${words(t.usual[i].a)} in ${ROOMS[t.usual[i].place].the}; the teacher’s board is different.`;
+      return tr`Look at row ${i + 1}. Your plan says ${words(t.usual[i].a)} in ${ROOMS[t.usual[i].place].the}; the teacher’s board is different.`;
     }
     const m = nextMove(t);
-    return m ? `${m.say} Move the card.` : '';
+    return m ? tr`${m.say} Move the card.` : '';
   },
   cue: t => nextMove(t)?.sel || '[data-act="cpCard"]',
   focus: t => nextMove(t)?.sel || '[data-act="cpCard"]',
@@ -268,7 +272,7 @@ export default {
       html`${raw(tile(ACTS[c.a].pic))}<span class="cp-words"
           ><b>${words(c.a)}</b><small>${raw(tile(ROOMS[c.place].pic))}${ROOMS[c.place].name}</small></span
         >`;
-    const news = html`<div class="cp-news" role="note" aria-label="What is different today">
+    const news = html`<div class="cp-news" role="note" aria-label="${tr`What is different today`}">
       ${t.ids.map(
         id =>
           html`<p>
@@ -283,7 +287,7 @@ export default {
       if (c.off && !c.chosen)
         return html`<span class="cp-card cp-gap" data-drop="slot:${i}">
           ${raw(tile('❔'))}<span class="cp-words"
-            ><b>Choose instead</b><small>Instead of ${low(c.a)}</small></span
+            ><b>${tr`Choose instead`}</b><small>${tr`Instead of ${low(c.a)}`}</small></span
           >
         </span>`;
       const state = fix && t.changed.includes(i) ? (ok(t, i) ? 'cp-ok' : 'cp-todo') : '';
@@ -295,9 +299,9 @@ export default {
         data-drag="card:${i}"
         data-drop="slot:${i}"
         aria-pressed="${t.held === i ? 'true' : 'false'}"
-        aria-label="My plan, ${i + 1}: ${words(c.a)}, ${ROOMS[c.place].name}${state === 'cp-todo'
-          ? ' (to change)'
-          : ''}"
+        aria-label="${tr`My plan, ${i + 1}: ${words(c.a)}, ${ROOMS[c.place].name}${
+          state === 'cp-todo' ? tr(' (to change)') : ''
+        }`}"
       >
         ${face(c)}
       </button>`;
@@ -306,7 +310,7 @@ export default {
       const inner = c.off
         ? html`${raw(tile(ACTS[c.a].pic))}<span class="cp-words"
               ><b><s>${words(c.a)}</s></b
-              ><small>Not today</small></span
+              ><small>${tr`Not today`}</small></span
             >`
         : face(c);
       const cls = `cp-card ${c.off ? 'cp-off' : ''} ${found ? 'cp-found' : ''}`;
@@ -315,16 +319,17 @@ export default {
         class="${cls} ${st.wrongId === 's' + i ? 'nope' : ''}"
         data-act="cpSpot"
         data-arg="${i}"
-        aria-label="Today, ${i + 1}: ${c.off
-          ? words(c.a) + ', not today'
-          : words(c.a) + ', ' + ROOMS[c.place].name}${found ? ' (changed)' : isSame ? ' (same)' : ''}"
+        aria-label="${tr`Today, ${i + 1}: ${
+          c.off ? words(c.a) + tr(', not today') : words(c.a) + ', ' + ROOMS[c.place].name
+        }${found ? tr(' (changed)') : isSame ? tr(' (same)') : ''}`}"
       >
         ${inner}
       </button>`;
     };
     const boards = html`<div class="cp-boards">
       <div class="cp-heads" aria-hidden="true">
-        <b>${fix ? 'My plan' : 'My plan (usual)'}</b><span></span><b>Today (teacher’s board)</b>
+        <b>${fix ? tr('My plan') : tr('My plan (usual)')}</b><span></span
+        ><b>${tr`Today (teacher’s board)`}</b>
       </div>
       <ol class="cp-rows">
         ${t.today.map((c, i) => {
@@ -332,10 +337,10 @@ export default {
             isSame = t.same.includes(i) || (fix && !t.changed.includes(i));
           const mark = found
             ? fix && ok(t, i)
-              ? html`<span class="cp-mark cp-done"><i aria-hidden="true">✓</i>Changed</span>`
-              : html`<span class="cp-mark cp-changed"><i aria-hidden="true">≠</i>Changed</span>`
+              ? html`<span class="cp-mark cp-done"><i aria-hidden="true">✓</i>${tr`Changed`}</span>`
+              : html`<span class="cp-mark cp-changed"><i aria-hidden="true">≠</i>${tr`Changed`}</span>`
             : isSame
-              ? html`<span class="cp-mark cp-same"><i aria-hidden="true">=</i>Same</span>`
+              ? html`<span class="cp-mark cp-same"><i aria-hidden="true">=</i>${tr`Same`}</span>`
               : html`<span class="cp-mark"><i aria-hidden="true">?</i></span>`;
           return html`<li class="cp-row">
             ${myCard(t.mine[i], i)}${mark}${todayCard(c, i, found, isSame)}
@@ -350,7 +355,7 @@ export default {
     );
     const wait = waiting(t);
     const places = fix
-      ? html`<div class="cp-places" role="group" aria-label="Places">
+      ? html`<div class="cp-places" role="group" aria-label="${tr`Places`}">
           ${rooms.map(
             r =>
               html`<button
@@ -372,15 +377,17 @@ export default {
             class="cp-room cp-not ${st.wrongId === 'off' ? 'nope' : ''}"
             data-act="cpOff"
             data-drop="off"
-            aria-label="Not today${t.mine.some(c => c.off)
-              ? ': ' +
-                t.mine
-                  .filter(c => c.off)
-                  .map(c => words(c.was || c.a))
-                  .join(', ')
-              : ''}"
+            aria-label="${tr`Not today${
+              t.mine.some(c => c.off)
+                ? ': ' +
+                  t.mine
+                    .filter(c => c.off)
+                    .map(c => words(c.was || c.a))
+                    .join(', ')
+                : ''
+            }`}"
           >
-            ${raw(tile('🚫'))}<span>Not today</span>${t.mine
+            ${raw(tile('🚫'))}<span>${tr`Not today`}</span>${t.mine
               .filter(c => c.off)
               .map(c => html`<em class="cp-gone">${words(c.was || c.a)}</em>`)}
           </button>
@@ -388,7 +395,11 @@ export default {
       : '';
     const instead =
       wait >= 0
-        ? html`<div class="cp-instead" role="group" aria-label="Instead of ${low(t.mine[wait].a)}, choose">
+        ? html`<div
+            class="cp-instead"
+            role="group"
+            aria-label="${tr`Instead of ${low(t.mine[wait].a)}, choose`}"
+          >
             ${options(t).map(
               a =>
                 html`<button class="cp-opt" data-act="cpOpt" data-arg="${a}" data-drag="opt:${a}">
@@ -398,11 +409,13 @@ export default {
           </div>`
         : '';
     // Things the child can say at any time.
-    const talk = html`<div class="cp-talk" role="group" aria-label="Say">
+    const talk = html`<div class="cp-talk" role="group" aria-label="${tr`Say`}">
       <button class="cp-say" data-act="cpAsk">
-        ${raw(tile('🙋'))}<span>${fix ? 'Where do I go?' : 'What changed?'}</span>
+        ${raw(tile('🙋'))}<span>${fix ? tr('Where do I go?') : tr('What changed?')}</span>
       </button>
-      <button class="cp-say" data-act="pause">${raw(actionPic('break'))}<span>I need a minute</span></button>
+      <button class="cp-say" data-act="pause">
+        ${raw(actionPic('break'))}<span>${tr`I need a minute`}</span>
+      </button>
     </div>`;
     return html`<div class="cp ${fix ? 'cp-fix' : 'cp-spot'}">
       <div class="cp-head">${news}${talk}</div>
@@ -420,13 +433,13 @@ export default {
         st.sayNow = changeLine(t, i);
         if (t.found.length === t.changed.length) {
           t.phase = 'fix';
-          st.sayNow += ' Everything else is the same. Now change your plan.';
+          st.sayNow += tr(' Everything else is the same. Now change your plan.');
         }
         return 'step';
       }
       t.same.push(i);
       st.wrongId = 's' + i;
-      st.sayNow = `${words(t.today[i].a)} is the same as usual.`;
+      st.sayNow = tr`${words(t.today[i].a)} is the same as usual.`;
       return 'miss';
     },
     // Pick up a card on my plan (or swap it with the one already picked up).
@@ -443,18 +456,18 @@ export default {
       if (h !== null && (t.mine[h].a === t.today[i].a || m.a === t.today[h].a)) {
         remember(t);
         [t.mine[h], t.mine[i]] = [t.mine[i], t.mine[h]];
-        st.sayNow = `${words(t.mine[i].a)} is number ${i + 1} now.`;
+        st.sayNow = tr`${words(t.mine[i].a)} is number ${i + 1} now.`;
         return finish(t, st);
       }
       t.held = i;
-      st.sayNow = `${words(m.a)}: where does it go today?`;
+      st.sayNow = tr`${words(m.a)}: where does it go today?`;
       return 'step';
     },
     // Put the picked-up card in a room.
     cpRoom(t, st, room) {
       if (t.phase !== 'fix' || !ROOMS[room]) return;
       if (t.held === null) {
-        st.sayNow = 'First choose a card on your plan.';
+        st.sayNow = tr('First choose a card on your plan.');
         return 'step';
       }
       const m = t.mine[t.held],
@@ -462,52 +475,52 @@ export default {
         closed = closedRooms(t);
       st.wrongId = 'r' + room;
       if (!want || want.off) {
-        st.wrongSay = `No ${low(m.a)} today. It goes in “Not today”.`;
+        st.wrongSay = tr`No ${low(m.a)} today. It goes in “Not today”.`;
         return 'wrong';
       }
       if (closed[room]) {
-        st.wrongSay = `${ROOMS[room].name}: ${closed[room].toLowerCase()}. We still have ${low(m.a)}, somewhere else.`;
+        st.wrongSay = tr`${ROOMS[room].name}: ${closed[room].toLowerCase()}. We still have ${low(m.a)}, somewhere else.`;
         return 'wrong';
       }
       if (room !== want.place) {
         st.wrongSay =
           want.place === ACTS[m.a].place
-            ? `${words(m.a)} is the same as usual: in ${ROOMS[want.place].the}.`
-            : `Look at the teacher’s board: where does “${words(m.a)}” go today?`;
+            ? tr`${words(m.a)} is the same as usual: in ${ROOMS[want.place].the}.`
+            : tr`Look at the teacher’s board: where does “${words(m.a)}” go today?`;
         return 'wrong';
       }
       st.wrongId = null;
       if (m.place === room) {
-        st.sayNow = `${words(m.a)} stays in ${ROOMS[room].the}: the same as usual.`;
+        st.sayNow = tr`${words(m.a)} stays in ${ROOMS[room].the}: the same as usual.`;
         t.held = null;
         return 'step';
       }
       remember(t);
       m.place = room;
       t.hint = null;
-      st.sayNow = `${words(m.a)} is in ${ROOMS[room].the} today.`;
+      st.sayNow = tr`${words(m.a)} is in ${ROOMS[room].the} today.`;
       return finish(t, st);
     },
     // Put the picked-up card in Not today.
     cpOff(t, st) {
       if (t.phase !== 'fix') return;
       if (t.held === null) {
-        st.sayNow = 'First choose a card on your plan.';
+        st.sayNow = tr('First choose a card on your plan.');
         return 'step';
       }
       const m = t.mine[t.held],
         want = todayOf(t, m.a);
       if (!want?.off) {
         st.wrongId = 'off';
-        st.wrongSay = `We still have ${low(m.a)} today.${
-          want && want.place !== ACTS[m.a].place ? ` It is in ${ROOMS[want.place].the}.` : ''
+        st.wrongSay = tr`We still have ${low(m.a)} today.${
+          want && want.place !== ACTS[m.a].place ? tr` It is in ${ROOMS[want.place].the}.` : ''
         }`;
         return 'wrong';
       }
       remember(t);
       m.off = true;
       t.held = null;
-      st.sayNow = `No ${low(m.a)} today. What would you like to do instead?`;
+      st.sayNow = tr`No ${low(m.a)} today. What would you like to do instead?`;
       return 'step';
     },
     // Choose what to do instead of a cancelled activity: any choice is a good one.
@@ -516,7 +529,7 @@ export default {
       if (t.phase !== 'fix' || i < 0 || !INSTEAD.includes(a)) return;
       remember(t);
       t.mine[i] = { a, place: ACTS[a].place, chosen: true, off: true, was: t.mine[i].a };
-      st.sayNow = `${words(a)} instead of ${low(t.mine[i].was)}.`;
+      st.sayNow = tr`${words(a)} instead of ${low(t.mine[i].was)}.`;
       return finish(t, st);
     },
     cpOther(t) {
@@ -559,5 +572,5 @@ export default {
     if (drop.startsWith('room:')) return this.act.cpRoom(t, st, drop.slice(5));
     if (drop === 'off') return this.act.cpOff(t, st);
   },
-  praise: () => 'Your plan is ready!'
+  praise: () => tr('Your plan is ready!')
 };

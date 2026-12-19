@@ -1,0 +1,221 @@
+# src/screens/grown.js
+42ddcbdb	Indice pointé
+d328d8d4	indice pointé utilisé
+5c137ded	{"one":"Fichier d’entraînement restauré, avec 1 photo ou enregistrement.","other":"Fichier d’entraînement restauré, avec {n} photos et enregistrements."}
+954319de	Fichier d’entraînement restauré.
+0c327cf1	Travailler « {goal} »
+0541692f	En cours
+3ed9f194	Imprimer ou enregistrer en PDF
+cf01481f	Confidentialité
+ec7c829b	Avis de confidentialité
+1b90271d	Progrès
+3a63bf67	Séances récentes
+1c54132b	Enregistrer
+3a32b23f	Réenregistrer
+1c5e81d1	Enregistrez-les avec votre voix ; elles remplacent la voix de l’ordinateur. Les mots de chaque cible peuvent être enregistrés dans Objectifs.
+3be15b61	« {text} » enregistré.
+efc38724	Enregistrement… parlez maintenant
+f059d5f0	Retirer de la liste
+c8f5eda8	Retirer la photo
+1ebdc276	Refaire cette activité
+ba7c2578	Restaurer une copie
+98cc5e59	Revoir les lettres apprises
+9432c523	Rangées (à côté)
+180ab684	A dit « fini »
+8aacb53f	{"one":"a dit « pas celui-là » une fois","other":"a dit « pas celui-là » {n} fois"}
+8dcbcddf	{"one":"a dit « pas celui-là » à 1 tour","other":"a dit « pas celui-là » à {n} tours"}
+9056f96b	Enregistrer une copie
+bce06414	Rechercher
+7007855c	Voir une démonstration de {game}
+ad506cd7	Voir les progrès →
+4e7efc9d	Voir les cartes pour la maison
+95427182	Vu dans la vraie vie
+9e2c6320	Séance et récompenses
+a5041fda	Régler
+63eb9865	Régler pour votre enfant
+449f8877	Des cartes courtes pour essayer l’idée d’un jeu loin de l’écran, avec de vrais objets. Lisez-en une, posez l’appareil et essayez quand cela vous convient à tous les deux.
+16206218	Montrer d’abord, puis retirer
+72c621e7	Afficher toute la bibliothèque
+65f3f0f1	Asseyez-vous avec votre enfant. Dites chaque consigne une fois, puis attendez. Le bouton Aide donne plus d’aide étape par étape.
+99dd0ade	Jusqu’ici
+fa498519	Sons doux
+e1d35505	Résolu
+a0c9a117	Certains de vos mots demandent des lettres pas encore apprises ; ils attendent donc :
+44b801d7	Une partie de l’entraînement enregistré n’a pas pu être lue et a été mise de côté en sécurité. Le nouvel entraînement s’enregistre normalement.
+e7918985	Dire les consignes et les mots
+8096976b	Dire les consignes à voix haute
+cfa1db7f	Vitesse de parole
+2e1b074b	Cuillères
+ee54ba0c	Commencer la séance
+bae7d5be	État
+cdde4f20	Étapes
+12e46e68	{"one":"s’est arrêté une fois avant la fin","other":"s’est arrêté {n} fois avant la fin"}
+24fc464a	arrêté pendant le tour {n}
+adb14a77	Retirer
+61ad50a9	Cible
+d35260a0	Cibles
+708f19db	Ce fichier n’a pas pu être lu.
+e8b24686	La bibliothèque classique
+c786a376	La bibliothèque classique est pour l’instant en anglais seulement.
+8ab18d3e	Le bouton d’aide
+2687f7fb	{"one":"Le dernier tour :","other":"Les {n} derniers tours :"}
+92088a6c	Les deux dernières semaines
+e441aab2	Les jeux de lettres et sons, de construction de mots, de rimes et de sens des mots, ainsi que le théâtre de marionnettes (ordre de la phrase), ne sont proposés qu’en anglais pour l’instant : ils reposent sur l’orthographe, les sons et la grammaire de l’anglais, et de vraies versions demandent un contenu créé pour chaque langue.
+0f951916	Le micro n’est pas disponible. Vérifiez l’autorisation du navigateur pour cette page.
+a3591491	Les traductions sont nouvelles et sont encore en cours de vérification par des locuteurs natifs.
+54e77f37	La récompense
+b139cd55	Ces réglages changent les commandes, pas le jeu : votre enfant garde la même activité pour son âge et le même niveau. La parole, les signes, le pointage, le regard et une aide à la communication comptent tous comme réponses.
+405813cd	Ces réglages changent l’apprentissage : quels jeux, leur difficulté et la façon dont l’aide est donnée. Choisissez les compétences elles-mêmes dans {goals}.
+dfe57b26	Ces chiffres montrent ce qui s’est passé à l’écran. Vous seul pouvez dire si votre enfant utilise un mot ou une compétence au quotidien : « acquis » est donc toujours votre décision.
+06ef18f6	Ils restent enregistrés et reviennent d’eux-mêmes quand ces lettres sont marquées comme apprises (Réglages de l’enfant).
+29153b73	Ce navigateur n’a pas de voix intégrée. Vos enregistrements sont toujours lus.
+7758a243	Ce navigateur n’enregistre pas en ce moment (navigation privée ou stockage bloqué). L’entraînement fonctionne, mais sera oublié à la fermeture de la page. Utilisez Enfant → Enregistrer une copie pour le garder.
+af65ef2a	Ce navigateur n’affiche aucune voix {language} qui fonctionne sur cet appareil : l’application reste donc silencieuse et les mots restent à l’écran. (Les voix en ligne ne sont pas utilisées : elles enverraient les mots au fournisseur de la voix.) Vos enregistrements sont toujours lus.
+25aae190	Ce navigateur n’a pas laissé l’application tout supprimer. Par sécurité, effacez les données de ce site dans les réglages du navigateur.
+2f279221	les réglages de cet enfant
+978a87bc	Cela aide l’application à parler à votre enfant. C’est enregistré uniquement dans ce navigateur sur cet appareil et n’est envoyé nulle part. Un prénom ou un surnom suffit ; à l’école, utilisez un surnom.
+5ed8851b	Voici ce qui s’est passé à l’écran ; ce n’est pas un test de lecture. Écoutez votre enfant lire les mots pour juger sa lecture.
+4f22d910	Cela supprime tout ce que cette application a enregistré dans ce navigateur : le profil, les objectifs, l’entraînement, les photos et enregistrements, ainsi que les notes, progrès et réglages de la bibliothèque classique. Les copies téléchargées ne sont pas concernées.
+24345a14	Aujourd’hui
+1623f1fc	La séance du jour
+ff78fc62	Tours (dessus)
+b0201262	Récompenses au choix à la fin
+72677028	Essayer
+b18ddbc0	Essayer {game} avec {whose}
+758bd36c	réessaie
+349f4466	Essayer d’abord, puis aider
+0fd29c2d	À essayer à la maison
+cbfc770f	Tester la voix
+3037e104	Tours
+d152e53e	D’ici là, ce jeu n’est pas proposé dans une séance.
+6f6a2858	utiliser les réglages par défaut
+4c396dc5	Utilise les lettres apprises jusqu’ici (Réglages de l’enfant) : {letters}.
+3091c844	Voix
+33aee5d1	Voix et son
+ea604e02	En attente de lettres :
+40edf8e3	Arrosage : l’arrosoir manque
+b782f855	Façon de répondre
+c0facdd1	Façons de jouer
+ab399058	bravo
+4231fc9c	Réussi 3 fois de suite à l’écran. Votre enfant le sait-il aussi dans la vraie vie ?
+51f61423	Qu’est-ce qu’on travaille ?
+053a3b41	Ce que dit la recherche :
+dcc72b89	Ce qu’est cette application, et ce qu’elle n’est pas
+f78c2b8e	Que travailler
+8f7f59ed	Qu’aimerais-tu travailler aujourd’hui ?
+c473e0c9	{"one":"Quand Nounours n’était pas clair (sur 1 tour) :","other":"Quand Nounours n’était pas clair (sur {n} tours) :"}
+81e01292	Tu voulais dire lequel ? (long ou court)
+00b15aa9	avec {name}
+d8b8033a	Avec {try}, un essai qui ne convient pas ajoute une étape. Avec {show}, l’aide commence forte et diminue à mesure que votre enfant réussit. L’aide la plus forte utilisée est enregistrée à chaque tour : les progrès montrent donc quels tours ont demandé un indice dans le jeu. « Sans indice dans le jeu » décrit seulement le jeu : un adulte a peut-être quand même touché ou pointé pour l’enfant.
+d203eead	Sans âge : 3–5
+a929df0d	À regarder
+5cb0c569	Oui, tout effacer
+fde1df28	Votre note : {answer}.
+03329105	Votre enfant choisit une récompense, voit le plan en images en haut et fait quelques courtes activités. Chaque tour rapporte une étoile. À la fin vient la récompense. Il n’y a de minuteur nulle part : prenez le temps qu’il faut, et utilisez {break} dès que cela aide.
+4fbc88aa	Prénom ou surnom de votre enfant (facultatif)
+48cd18da	Vos données
+efb97557	Votre propre voix
+fec44ccb	Vos photos et votre voix
+# src/screens/homecard.js
+f0e4eab4	(facultatif, pour un adulte)
+fe44e5e3	Fait pour aujourd’hui
+67bf7d38	Va avec le jeu {game}.
+0e4b8279	Si rien ne se passe encore
+c4dc6039	Marqué comme fait pour aujourd’hui.
+5b221e9c	Imprimer
+efc007a3	Enregistrer
+c0ae8f6e	Enregistrée
+eca2766a	Enregistrée sur cet appareil.
+9a5bff18	Enregistrée. Vous la retrouverez dans Espace adultes → Aujourd’hui.
+849383a2	Montre-moi un tour
+a21e81cb	Sa réponse peut être
+fc101c68	Mots à utiliser
+67f10b12	Il vous faut
+# src/screens/play.js
+7b7a874f	({whose} ; non enregistré dans les progrès)
+2eca5ad9	(contenu d’exemple, pas les réglages de cet enfant ; non enregistré)
+b16c7ac6	(facultatif)
+e386c59d	{"one":"{done} étoile sur {n}","other":"{done} étoiles sur {n}"}
+ef0c57d2	{list} et {last}
+33e44603	{"one":"{n} étoile","other":"{n} étoiles"}
+cf48d320	{name} peut déjà travailler {words} de la liste de l’application, avec les lettres marquées comme apprises ({letters}).
+076fef6d	À la fin : {treat}. On joue !
+c83b7071	{word} demande {letters}
+6cf3a671	Une vérification d’adulte avant de jouer
+3bf7e4db	Ajouter un tour
+279661ac	Ajouter un tour : un tour de plus dans ce jeu (maintenant {n} en tout).
+910a8a8d	Encore : redire la consigne
+c9750a17	Encore : remontrer la consigne
+5acf853b	Tout est fini ! C’est l’heure de : {treat}.
+6963af2d	et {n} de plus
+885cd2a5	{"one":"et 1 mot de plus","other":"et {n} mots de plus"}
+fd30317f	Loin de l’écran
+d9342847	Retour au jeu
+3af45b33	Retour à la bibliothèque
+27698c42	Avant d’essayer
+76332803	Choisir une autre activité
+722360c4	Démonstration
+8eb8e6a4	Difficulté maintenue : les tours restants restent comme celui-ci, chacun avec un nouvel objet.
+d5958ec2	Modifier ma liste de mots
+418096bc	Plus de temps
+2a32ac86	Fini : arrêter de jouer pour l’instant
+dca6fcde	Fini ! Tu as réussi, {name} !
+4777c33a	Fini ! Tu as réussi !
+8d7a954d	Fini.
+37ec6ece	D’abord on joue
+a995a990	Pour les adultes
+9b88cee5	Pour l’adulte : comment {name} a-t-il participé aujourd’hui ?
+be50abf5	Adulte
+c1f58767	Commandes adulte
+df91bb5f	Notes et commandes adulte
+de7d16f6	Aide : {step}
+5e0bf17c	Participation de {name}
+ac40e1ae	Comment aider
+092bca2c	Cela aide à distinguer l’aide pour atteindre l’écran de l’aide pour réfléchir. Cela ne change pas les tours.
+19c94755	Garder cette difficulté
+01d106bf	Garder cette difficulté : les tours restants restent comme celui-ci, avec de nouveaux objets (le nombre de tours ne change pas).
+b442f546	Grandes cibles
+8edd453d	C’est parti
+a910125a	Ensuite : {game}.
+4be07aed	Aucun mot de la liste de l’application n’utilise encore seulement {letters}.
+296314db	Pas celui-là.
+febeb00d	Pas celui-là
+ffa2aec0	Pas celui-là. En voici un autre.
+b23679bd	Activé : les tours à partir de maintenant sont enregistrés « avec un adulte », pas comme faits seul.
+ed397c8f	Seul le dernier tour terminé change, par exemple quand vous avez aidé pour celui-là.
+5573762f	Seul le dernier tour terminé change : il est enregistré « avec un adulte ».
+b044a91c	Jouer plutôt à {game}
+576766d3	Rejouer
+a7ef5cb0	Tu joues avec {friend}
+a75665fc	Travailler les mots disponibles
+29166beb	Repose-toi aussi longtemps qu’il le faut.
+76fb8296	Enregistré avec cette séance dans Progrès. Appuyez encore pour annuler.
+9d4af690	Enregistré.
+b4c2a1b3	Voir une démonstration
+a6e2d9d0	Arrêter pour aujourd’hui
+29344dd2	Activez ceci quand vous guidez vous-même les tours (main sur main, pointer ensemble). Cela reste activé pour cette séance.
+fe8dd634	Annulé.
+d6873fd0	Merci d’avoir joué avec {friend}.
+c4c1507e	L’application ne voit que des touchers et des glissements. Elle ne peut pas savoir si un enfant a acquis une compétence ni si un jeu l’aide ; c’est à vous et à l’enseignant ou au thérapeute de l’enfant d’en juger.
+4350b4d0	Les jeux
+80beec0e	Le dernier tour a été fait ensemble
+ba43eb57	les lettres apprises jusqu’ici (aucune n’est marquée)
+aa6f4fc9	Puis une récompense. Laquelle ?
+377a7502	Ensuite : {treat}
+1e808d6d	Il n’y a pas encore de mots qui n’utilisent que {letters}. Vous pouvez ajouter des lettres apprises ou choisir une autre activité.
+c166402d	Le plan du jour
+773fd0d1	Essai
+57f3d853	L’essai utilise {whose}, pour que vous voyiez ce que l’enfant verrait.
+c83c7d0c	Voix coupée. Un adulte peut lire les mots à voix haute.
+20b8580a	On le fait ensemble
+ec6479b1	Ce que cela entraîne
+afb378f2	Ce que dit la recherche
+53503c58	Pourquoi « {game} » ?
+2720e90d	Tu peux choisir une autre activité.
+b3439cfa	Tu as réussi, {name} ! Bravo !
+7d9a8160	Tu as réussi ! Bravo !
+f7339bb0	votre enfant
+6983150e	Votre enfant
+0e8ae2fb	Votre enfant garde le même tour et le même niveau.
+10aa1be9	Votre liste de mots pour {game} demande plus de lettres apprises.
+4859fdec	Vos mots restent enregistrés et reviennent d’eux-mêmes dès que leurs lettres sont apprises.

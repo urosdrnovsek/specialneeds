@@ -3,16 +3,20 @@
 // shows which piece is new, so both look at the same thing (joint attention). Adult-mediated play
 // that builds turn-taking and joint attention (as in JASPER) has good support for young autistic
 // children; the help comes from the grown-up playing along, and the app only gives the structure.
+import { term } from '../data/terms.js';
+import { tr, localize } from '../core/i18n.js';
 import { html } from '../core/html.js';
 import { pickTarget } from '../engine/session.js';
 import { ICONS } from '../art/scenes.js';
 
 const COLOURS = { red: '#e2675b', blue: '#4f9fd9', yellow: '#f2c53d', green: '#7cc4a4' };
 const WHO = { child: 'You', adult: 'Grown-up' };
+localize(WHO, '*');
 export const BUILDS = {
   tower: { name: 'a tower', piece: 'block', where: 'on top' },
   train: { name: 'a train', piece: 'carriage', where: 'at the end' }
 };
+localize(BUILDS, '*');
 
 export default {
   id: 'turns',
@@ -31,19 +35,19 @@ export default {
   },
   say(t) {
     const p = t.b.piece;
-    if (t.phase === 'look') return `What did your grown-up add? Show the new ${p}.`;
+    if (t.phase === 'look') return tr`What did your grown-up add? Show the new ${p}.`;
     if (t.phase === 'pass')
       return t.turn === 'child'
-        ? 'Now pass the turn star to your grown-up.'
-        : 'Grown-up: pass the turn star back to the child.';
+        ? tr('Now pass the turn star to your grown-up.')
+        : tr('Grown-up: pass the turn star back to the child.');
     return t.turn === 'child'
-      ? `Your turn! Choose a ${p} and put it ${t.pieces.length ? t.b.where : 'down'}.`
-      : `Grown-up’s turn. Grown-up: choose a ${p} and put it ${t.pieces.length ? t.b.where : 'down'}.`;
+      ? tr`Your turn! Choose a ${p} and put it ${t.pieces.length ? t.b.where : 'down'}.`
+      : tr`Grown-up’s turn. Grown-up: choose a ${p} and put it ${t.pieces.length ? t.b.where : 'down'}.`;
   },
   model(t) {
-    if (t.phase === 'look') return `Point to the ${t.pieces.at(-1).colour} ${t.b.piece}, the last one.`;
-    if (t.phase === 'pass') return 'Give the star to the other player.';
-    return `${t.turn === 'child' ? 'You' : 'The grown-up'} can choose any colour.`;
+    if (t.phase === 'look') return tr`Point to the ${t.pieces.at(-1).colour} ${t.b.piece}, the last one.`;
+    if (t.phase === 'pass') return tr('Give the star to the other player.');
+    return tr`${t.turn === 'child' ? tr('You') : tr('The grown-up')} can choose any colour.`;
   },
   cue(t) {
     if (t.phase === 'look') return `[data-act="look"][data-arg="${t.pieces.length - 1}"]`;
@@ -63,7 +67,7 @@ export default {
           ? html`<span
               class="turn-star ${t.phase === 'pass' ? 'go' : ''}"
               data-drag="star"
-              aria-label="Turn star"
+              aria-label="${tr`Turn star`}"
               >⭐</span
             >`
           : html`<span class="turn-star empty" aria-hidden="true"></span>`}
@@ -76,7 +80,7 @@ export default {
                 data-act="add"
                 data-arg="${who}:${c}"
                 data-drag="${who}:${c}"
-                aria-label="${c} ${t.b.piece}"
+                aria-label="${term(c)} ${term(t.b.piece)}"
                 ${t.turn === who && t.phase === 'place' ? '' : 'disabled'}
               ></button>`
           )}
@@ -87,9 +91,9 @@ export default {
       <div
         class="turns-build ${t.target}"
         data-drop="build"
-        aria-label="${t.b.name}: ${t.pieces.length} of ${t.size}"
+        aria-label="${tr`${t.b.name}: ${t.pieces.length} of ${t.size}`}"
       >
-        <span class="turns-count">${t.pieces.length} of ${t.size}</span>
+        <span class="turns-count">${tr`${t.pieces.length} of ${t.size}`}</span>
         <div class="turns-stack">
           ${t.pieces.map(
             (p, i) =>
@@ -101,7 +105,7 @@ export default {
                 style="--c:${COLOURS[p.colour]}"
                 data-act="look"
                 data-arg="${i}"
-                aria-label="${p.colour} ${t.b.piece}, added by ${p.by === 'child' ? 'you' : 'the grown-up'}"
+                aria-label="${tr`${term(p.colour)} ${term(t.b.piece)}, added by ${p.by === 'child' ? tr('you') : tr('the grown-up')}`}"
               ></button>`
           )}
         </div>
@@ -113,7 +117,7 @@ export default {
             class="big-btn go turns-pass to-${t.turn === 'child' ? 'adult' : 'child'}"
             data-act="pass"
           >
-            ⭐ Pass the star to ${t.turn === 'child' ? 'the grown‑up' : 'the child'}
+            ${tr`⭐ Pass the star to ${t.turn === 'child' ? tr('the grown‑up') : tr('the child')}`}
           </button>`
         : ''}
     </div>`;
@@ -123,7 +127,7 @@ export default {
       const [who, colour] = String(arg).split(':');
       if (t.phase !== 'place' || !COLOURS[colour]) return;
       if (who !== t.turn) {
-        st.sayNow = `Wait: it is ${t.turn === 'child' ? 'your' : 'the grown-up’s'} turn. The star shows whose turn it is.`;
+        st.sayNow = tr`Wait: it is ${t.turn === 'child' ? 'your' : tr('the grown-up’s')} turn. The star shows whose turn it is.`;
         return 'miss';
       }
       t.pieces.push({ by: who, colour });
@@ -133,7 +137,7 @@ export default {
         return 'say';
       }
       t.phase = 'pass';
-      st.sayNow = `A ${colour} ${t.b.piece}! Now pass the turn star.`;
+      st.sayNow = tr`A ${term(colour)} ${term(t.b.piece)}! Now pass the turn star.`;
       return 'step';
     },
     look(t, st, arg) {
@@ -141,11 +145,11 @@ export default {
       const i = Number(arg);
       if (i !== t.pieces.length - 1) {
         st.wrongId = arg;
-        st.sayNow = `That ${t.b.piece} was already there. Which one is new?`;
+        st.sayNow = tr`That ${t.b.piece} was already there. Which one is new?`;
         return 'miss';
       }
       t.phase = 'pass';
-      st.sayNow = `Yes! The grown-up added a ${t.pieces[i].colour} ${t.b.piece}.`;
+      st.sayNow = tr`Yes! The grown-up added a ${t.pieces[i].colour} ${t.b.piece}.`;
       return 'step';
     },
     pass(t) {
@@ -160,5 +164,5 @@ export default {
       return drop !== t.turn && (drop === 'child' || drop === 'adult') ? this.act.pass(t) : undefined;
     if (drop === 'build') return this.act.add(t, st, drag);
   },
-  praise: t => `You built ${t.b.name} together, taking turns: ${t.size} ${t.b.piece}s!`
+  praise: t => tr`You built ${t.b.name} together, taking turns: ${t.size} × ${term(t.b.piece)}!`
 };

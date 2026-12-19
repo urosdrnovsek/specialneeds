@@ -1,0 +1,241 @@
+# src/screens/rehearsal.js
+785581c6	{n}… {name} gleda grickalice.
+d22a26ef	{name} je pokazao nakon {n} sekundi. Prestanite brojiti i odgovorite na pokazivanje.
+dabd39d7	{name} pokazuje
+0c4e8132	Primjer od jedne minute: što reći, koliko čekati i što učiniti kad dijete pokaže umjesto da govori.
+bbfa773e	Zatvori
+e9b450d1	Gotovo
+cc4e0827	Za odrasle · otprilike minuta
+5e337f99	Sada počnite brojiti.
+abd98bf9	Korak {n} od {all}
+a0f08d90	Ponovno pogledaj čekanje
+b42307fc	Vi:
+# src/art/actions.js
+fcd76105	Opet
+7c9d6bf3	Stanka
+3b0f049a	Promijeni odgovor
+355bcc57	Gotovo
+c47ae153	Pomoć
+48f88ac3	Nešto drugo
+# src/art/children.js
+39c9f980	Tražim tabletom
+038264bf	Mirno tijelo
+77343daa	Igre za pažnju
+cfb3cde7	Bok! Vidim te!
+ca4fa61a	Bok! Razgovaram tabletom.
+7ca0107d	Bok! Korak, korak, korak!
+6905f34d	Bok! Gledaj kako se vrti moja čigra!
+c1f848ee	Bok! Čujem te svojim slušnim pomagalima.
+7889e3a5	Bok! Ja sam Leo. Brm, brm!
+2567b15b	Bok! Moje slušalice za zaštitu od buke čuvaju tišinu.
+1dcbb3ef	Bok! Tap, tap, radi moj štap.
+d9f4fba4	Ne znam kako se uključiti u igru za vrijeme odmora, pa se često igram sam.
+afb63bf8	Na satu stalno gledam oko sebe. Ne mogu se usredotočiti na zadatak koji mi da učiteljica.
+59d6604e	Uključivanje u igru
+166de5d4	Slova i glasovi su mi teški kad učimo čitati.
+db954c3a	Moje tijelo ne radi ono što planiram. Hvatanje, ravnoteža i zakopčavanje jakne su teški.
+f82f5766	Prijatelji me ne razumiju uvijek što želim reći.
+c7fc2c90	Igre s brojevima
+085e9b82	Na matematici mi se brojevi pomiješaju u glavi.
+b09d133e	Planiraj i kreći se
+d63139c2	Vježbaj tražiti ono što želiš i tražiti pomoć
+e1b0d48d	Vježbaj pažnju: gledaj, slušaj i provjeri
+108723a9	Vježbaj čuti glasove i povezati ih sa slovima
+5e570cfe	Vježbaj uključiti se u igru i čekati red
+8d513795	Vježbaj nove riječi, priče i upute
+b1f1c0ca	Vježbaj primijetiti jake osjećaje i smiriti se
+d8fcf9c0	Vježbaj planirati pokrete, korak po korak
+5589b14c	Vježbaj vidjeti brojeve i brojiti dalje
+3be0810e	Glasovi i slova
+fe1b92ff	Učiteljica kaže puno riječi koje ne znam i onda ne znam što trebam raditi.
+621d936b	Ove igre mi pomažu tražiti ono što želim i tražiti pomoć kad zapnem.
+fa76f2a0	Ove igre mi pomažu čuti svaki glas u riječi, povezati ga sa slovima te pročitati i upotrijebiti riječ.
+acab8ef9	Ove igre mi pomažu učiti riječi, uživati u pričama, prepričavati ih i slijediti upute.
+0f162a15	Ove igre mi pomažu pažljivo gledati, slušati i provjeriti svoj rad.
+09bb7043	Ove igre mi pomažu primijetiti koliko su jaki moji osjećaji, smiriti tijelo, pripremiti se kad se plan promijeni i reći kako se osjećam.
+6ee06845	Ove igre mi pomažu isplanirati pokret, raditi svakodnevne poslove korak po korak i provjeriti ih.
+e89863e0	Ove igre mi pomažu vježbati što reći prijateljima i kako čekati red.
+44393109	Ove igre mi pomažu vidjeti brojeve, složiti 10 i brojiti dalje.
+95148038	Kad je u razredu glasno, moje tijelo osjeća previše i ne mogu se smiriti.
+398f4e17	Riječi i priče
+# src/art/choices.js
+3792e942	A B C ✓
+d0a4fdc6	AAAAA!
+6de682ed	Opet!
+6a28541c	aaah…
+64d3cf73	i pusti
+12fb7d38	Jesi li dobro?
+746dfb95	Loša ideja!
+c1e24b10	Mogu li se igrati?
+5cea2c6d	VARALICA!
+3471b2b8	TRAS!
+f08bdc8d	Dobra igra!
+0c4d5e8e	HA HA!
+d84d06de	Pomozi, molim te!
+7d03c0de	Uzrujan sam.
+47d3b078	Sviđa mi se!
+3ceb26e2	udah… izdah…
+10e93828	Pogledaj ovo.
+cc30b53d	Gledaj!
+815e677a	Jesam li ja sljedeći?
+2ac9f978	I moj!
+647e0003	MOJE!
+e3bf9c60	MOJA IGRA!
+c468e797	Sljedeća igra?
+ed250f9c	Nisam ja!
+bfe02031	BUM!
+1cb9c15e	pst…
+4007c406	CRRR!
+aee389d4	Sjedneš s nama?
+22959ede	Oprosti!
+34b8c795	pljas!
+422ef418	Probaj oboje!
+ca82b526	Ružno!
+3764ad93	Gdje?
+da76d000	Ti prvi!
+4ae636cc	z z z
+# src/core/age.js
+e64f3924	Istraživačke igre s vlastitim izgledom i teže inačice ostalih
+268dac46	Igre laboratorija misija s vlastitim izgledom i teže inačice ostalih
+76c69c0e	Kratke, jednostavne igre s puno slika
+# src/core/store.js
+f4289668	Ova sigurnosna kopija uređaja nema vježbanja iz aplikacije za igru. Vratite je u klasičnoj knjižnici: My practice → Keep your practice safe.
+0633fb53	Ova datoteka nije datoteka vježbanja Spot & Match.
+51c82f1c	Ova datoteka vježbanja nije se mogla pročitati.
+# src/engine/help.js
+d5545dea	Svjetlo
+dad0d047	Bez nagovještaja u igri
+f79a2842	Pokazivanje
+d97d1ee3	Prikaz
+# src/engine/progress.js
+49415724	„{0}” trenutačno treba puno pomoći. Pokušajte s manje ciljnih stavki, stilom pomoći bez pogrešaka ili najprije vježbajte sa stvarnim predmetima.
+24ff22b9	{"one":"{n} ciljna stavka u „{goal}” uspjela je na zaslonu 3 puta zaredom. Provjerite je u stvarnom životu prije nego što je označite kao naučenu.","few":"{n} ciljne stavke u „{goal}” uspjele su na zaslonu 3 puta zaredom. Provjerite ih u stvarnom životu prije nego što ih označite kao naučene.","other":"{n} ciljnih stavki u „{goal}” uspjelo je na zaslonu 3 puta zaredom. Provjerite ih u stvarnom životu prije nego što ih označite kao naučene."}
+cda66cbd	Nakon nagovještaja u igri
+d4e14379	Nakon što je igra pokazala odgovor
+cd01befa	Samostalno
+0c5d0c82	Samostalno nakon novog pokušaja
+81e353a1	Zajedno s odraslom osobom
+# src/engine/session.js
+19e289ef	još nema ništa za vježbanje
+b16861a7	nije u ovoj aplikaciji
+1d62a788	zasad je samo na engleskom
+5586cbd5	treba više naučenih slova
+# src/rewards/index.js
+7766e534	Puknuto: {count}
+8e76e32d	{name} svira: {instrument}
+06d3b146	cvijet
+64110922	sjemenka
+f83fdeda	izdanak
+4a2dbff5	Opet: ponovno poslušaj pjesmu
+9ccab1a6	bendžo
+48b104cb	zvončići
+c763b213	Mjehurić
+58356fb4	Mjehurići
+93ef455d	Mjehurići za pucanje
+9d941e7c	Ponovi pjesmu
+1804bfc9	bubanj
+91213d3c	Cvjetni vrt
+22942b7c	gitara
+4ec00394	Kako se igra
+968143af	Raste! Opet je zalij.
+78cd2ebb	Slušaj i gledaj…
+22b3bc77	Glazbeni krug
+f29be6e4	Ups! Poslušaj opet.
+5c07d1e4	klavir
+de0b4e42	Najprije posadi sjemenku.
+d987e0cb	Posadi sjemenke i zalij ih!
+99928bd9	Posađeno! Posadi sljedeću ili je zalij.
+bbcfa8c1	Svirajmo zajedno
+bee515f4	Probuši mjehuriće!
+72543b04	Lonac {n}: {state}
+c2c36709	saksofon
+505d6a6a	Sjemenke
+1dabdb84	Zvukovi su isključeni. Odrasla osoba ih može uključiti u postavkama.
+af6d5cbe	Uzmi sjemenke i u svaki lonac posadi po jednu.
+5f786778	Najprije uzmi sjemenke.
+10484be6	Uzmi kantu za zalijevanje.
+b5fc1baa	Dodirni prijatelje i sviraj glazbu!
+c1761162	Ta već cvjeta!
+e0c0a4ac	U ovom loncu je sjemenka. Treba joj voda.
+562540cd	truba
+06384a70	violina
+de9b1be4	Voda
+59b3490d	Zalijevaj ih dok sve ne procvjetaju.
+aec89426	Ponovio si pjesmu!
+531ae551	Tvoj vrt je pun cvijeća!
+b13be081	Ti si na redu: {done} od {n}
+5ca73644	{"one":"Ti si na redu! Odsviraj pjesmu: {n} ton.","few":"Ti si na redu! Odsviraj pjesmu: {n} tona.","other":"Ti si na redu! Odsviraj pjesmu: {n} tonova."}
+# src/templates/ask.js
+e8df0579	{0}… Reci i „Želim”.
+293c381c	{0}… Što želiš?
+0ef13eb6	{0} {1}! Medo je opet stao.
+477fdfe8	{0} Izvoli!
+576ae46b	{0} Pogledaj svoju igraonicu!
+7388d667	{0} od {1}
+5bc21f44	{0} Medo ti daje… ovo: {1}?
+370d8f0a	{0}: podigni, zatim dodirni: {1}
+fefe2393	krevet
+1f7a75f5	Bum, bum, bum! Medo pleše.
+96e93030	Bum!
+a3f39d35	Očisti rečenicu
+9fdffc92	oblaci
+9614f6ed	TRAS! Toranj se sruši.
+08ad4a56	Pusti zmaja do oblaka!
+97735c44	Daj balon Medi.
+6b85469f	Daj košaru Medi
+34d53385	obruč
+6c34821c	Želim
+c5575583	Želim… {0}.
+0c574be2	Ako nisi želio ovo: {0}, dodirni „Ne”.
+38eacc1c	U obruču! Kakvo bacanje!
+9cd2c835	Sruši toranj
+7c45227d	Neka Medo poleti
+ddc45ce7	Sagradimo toranj visok kao Medo! Traži još kocaka.
+de2a1743	Napunimo Medinu košaru jabukama. Traži još jabuka!
+e7c95b4c	još
+1bc12a2c	Još. Želim još.
+9b7525b7	Premjesti: {0} → {1}.
+49242e1a	Laku noć, medvjediću. Pst!
+29db8bd5	Ne, želim: {0}
+076eb912	Ne, želim: {0}. Ups! Oprosti, evo: {1}.
+4b405683	Sada dodirni: {0}.
+f1423624	od {0}
+9012c45d	tanjur
+f8d7253f	Sviraj bubanj: dodirni ga 3 puta!
+0eb196d6	Igraonica
+597e95c6	Stavi jabuku na Medin tanjur.
+2af3a123	Stavi auto na vrh rampe!
+4f84d9e2	Stavi medvjedića u krevet.
+05ba9423	rampa
+80637186	Pokaži lutku Medi.
+40933c40	Nešto drugo? Medo donosi druge igračke.
+bbbdd5fc	Izgovori rečenicu
+68c7f956	Dodirni: {0}.
+48f60d9c	Dodiruj kartice i složi rečenicu
+fd0ef5db	Dodirni bubanj
+78ede2e9	Medo
+07c9c050	Medo ti je dao: {0}
+3d4ea816	Medo ti je dao: {0}. Ti si tražio: {1}.
+9f130179	Medo ti je dao: {0}. Je li to ono što si želio?
+048e3b8f	Medo ima puno balona! Dodirni Medu da poleti.
+ec9b060a	Medo drži balon. Medo je tako sretan!
+2dfe905d	Medo kaže: „Hvala! Jabuke za sve!”
+d87c366c	Medo je stao. Traži još: {0}!
+d0348514	Medo želi puno balona. Traži još balona!
+db2d03b1	Medina polica: {0}
+cdffda60	{0} ide ovamo: {1}.
+9d59f5d5	Jabuka je na Medinom tanjuru. Medo kaže: „Hvala! Njam!”
+45250ecb	Košara je puna! Daj košaru Medi.
+8750b4c3	Lutka pozdravlja. Medo se smije!
+050ea142	Toranj je visok kao Medo! Sruši ga!
+da20c00f	Baci loptu u obruč!
+fe83b728	Gore, gore, gore! Zmaj leti nebom.
+11952d67	Juhu! Auto juri niz rampu.
+26f50c3c	S kojom se igračkom želiš igrati? Pitaj Medu pomoću ploče.
+40d79410	Fiju! Medo poleti s balonima.
+cd468ccf	Da, to je u redu
+24be6e07	Da, i ovo je u redu: {0}. Izvoli!
+abb7438c	Tražio si još {0} puta. Još, još, još!
+4926e184	Tražio si: {0} i igrao si se s tim.
+b1ff9c9b	Rekao si Medi „Ne” i tražio ponovno. Tako si to popravio!
+3a434d83	Tvoja rečenica

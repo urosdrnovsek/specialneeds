@@ -3,6 +3,7 @@
 // They change the page directly (no full re-render), so floating bubbles and dancing children
 // keep moving smoothly while the child plays.
 import { html, raw } from '../core/html.js';
+import { tr, trn, localize } from '../core/i18n.js';
 import { sound, soundsOn, SCALE } from '../core/sound.js';
 import { rng, reducedMotion } from '../core/util.js';
 import { KIDS, kidSvg } from '../art/children.js';
@@ -16,7 +17,7 @@ function bubbleHtml(r, i) {
     left = 4 + r.int(84),
     delay = -(r.next() * 9).toFixed(2),
     dur = 9 + r.int(6);
-  return `<button class="bubble" data-act="pop" data-arg="${i}" aria-label="Bubble" style="--size:${size}vmin;left:${left}%;--delay:${delay}s;--dur:${dur}s;--hue:${HUES[i % HUES.length]}"><span></span></button>`;
+  return `<button class="bubble" data-act="pop" data-arg="${i}" aria-label="${tr('Bubble')}" style="--size:${size}vmin;left:${left}%;--delay:${delay}s;--dur:${dur}s;--hue:${HUES[i % HUES.length]}"><span></span></button>`;
 }
 
 export const REWARDS = {
@@ -30,9 +31,9 @@ export const REWARDS = {
       return html`<div
         class="reward bubbles ${reducedMotion() ? 'still' : ''}"
         role="group"
-        aria-label="Bubbles to pop"
+        aria-label="${tr('Bubbles to pop')}"
       >
-        <p class="pop-count" aria-live="polite"><b>0</b> popped</p>
+        <p class="pop-count" aria-live="polite">${tr('{count} popped', { count: raw('<b>0</b>') })}</p>
         ${raw(Array.from({ length: 12 }, (_, i) => bubbleHtml(r, i)).join(''))}
       </div>`;
     },
@@ -64,19 +65,19 @@ export const REWARDS = {
     // The song grows by one note each time it is copied. A slip simply plays the song again.
     view() {
       song = { mode: 'free', seq: [], pos: 0, busy: false, level: 2 };
-      return html`<div class="reward music" role="group" aria-label="Music circle">
-        <div class="music-modes" role="group" aria-label="How to play">
+      return html`<div class="reward music" role="group" aria-label="${tr('Music circle')}">
+        <div class="music-modes" role="group" aria-label="${tr('How to play')}">
           <button class="soft-btn music-mode on" data-act="musicMode" data-arg="free" aria-pressed="true">
-            🎶 Play together
+            🎶 ${tr('Play together')}
           </button>
           <button class="soft-btn music-mode" data-act="musicMode" data-arg="song" aria-pressed="false">
-            👂 Copy the song
+            👂 ${tr('Copy the song')}
           </button>
         </div>
         ${soundsOn()
           ? ''
           : html`<p class="music-off" role="status">
-              🔇 Sounds are turned off. A grown-up can turn them on in Settings.
+              🔇 ${tr('Sounds are turned off. A grown-up can turn them on in Settings.')}
             </p>`}
         <div class="ring small music-ring">
           ${KIDS.map(
@@ -86,7 +87,7 @@ export const REWARDS = {
                 style="--i:${i};--c:${k.shirt}"
                 data-act="note"
                 data-arg="${i}"
-                aria-label="${k.name} plays the ${BAND[i]}"
+                aria-label="${tr('{name} plays the {instrument}', { name: k.name, instrument: BAND[i] })}"
               >
                 ${raw(kidSvg(k))}<span class="band-tag" aria-hidden="true">${BAND_SIGN[i]}</span
                 ><span class="note-float" aria-hidden="true"><i>♪</i><i>♫</i><i>♪</i></span>
@@ -98,7 +99,7 @@ export const REWARDS = {
             <button
               class="soft-btn song-again"
               data-act="songAgain"
-              aria-label="Again: hear the song again"
+              aria-label="${tr('Again: hear the song again')}"
               hidden
             >
               ${actionLabel('again')}
@@ -113,18 +114,18 @@ export const REWARDS = {
       sing(el, i);
       if (song.mode !== 'song' || !song.seq.length) return;
       if (song.seq[song.pos] !== i) {
-        status(root, 'Oops! Listen again.');
+        status(root, tr('Oops! Listen again.'));
         song.pos = 0;
         setTimeout(() => playSong(root), 700);
         return;
       }
       song.pos++;
       if (song.pos < song.seq.length) {
-        status(root, `Your turn: ${song.pos} of ${song.seq.length}`);
+        status(root, tr('Your turn: {done} of {n}', { done: song.pos, n: song.seq.length }));
         return;
       }
       song.busy = true;
-      status(root, `You copied the song! ${'⭐'.repeat(song.seq.length - 1)}`);
+      status(root, tr('You copied the song!') + ' ' + '⭐'.repeat(song.seq.length - 1));
       setTimeout(() => {
         sound.finish();
         root.querySelectorAll('.music-ring .ring-kid').forEach((k, n) => setTimeout(() => bounce(k), n * 60));
@@ -167,8 +168,8 @@ export const REWARDS = {
     intro: 'Plant the seeds and water them!',
     view() {
       plot = { tool: '', stage: [0, 0, 0, 0, 0] };
-      return html`<div class="reward garden" role="group" aria-label="Flower garden">
-        <p class="garden-status" aria-live="polite">Take the seeds and plant one in each pot.</p>
+      return html`<div class="reward garden" role="group" aria-label="${tr('Flower garden')}">
+        <p class="garden-status" aria-live="polite">${tr('Take the seeds and plant one in each pot.')}</p>
         <div class="garden-tools">
           <button
             class="garden-tool"
@@ -177,7 +178,7 @@ export const REWARDS = {
             data-drag="seeds"
             aria-pressed="false"
           >
-            ${raw(SEEDS)}<b>Seeds</b>
+            ${raw(SEEDS)}<b>${tr('Seeds')}</b>
           </button>
           <button
             class="garden-tool"
@@ -186,7 +187,7 @@ export const REWARDS = {
             data-drag="water"
             aria-pressed="false"
           >
-            ${raw(CAN)}<b>Water</b>
+            ${raw(CAN)}<b>${tr('Water')}</b>
           </button>
         </div>
         <div class="garden-pots">
@@ -197,7 +198,7 @@ export const REWARDS = {
                 data-act="pot"
                 data-arg="${i}"
                 data-drop="pot-${i}"
-                aria-label="Pot ${i + 1}: empty"
+                aria-label="${tr('Pot {n}: {state}', { n: i + 1, state: 'empty' })}"
               >
                 ${raw(potSvg(0, i))}
               </button>`
@@ -222,22 +223,25 @@ export const REWARDS = {
       };
       if (!pot) return;
       const stage = plot.stage[i];
-      if (stage === 3) return say('That one is in flower!');
-      if (!tool) return say(stage ? 'Take the water can.' : 'Take the seeds first.');
-      if (tool === 'seeds' && stage > 0) return say('This pot has a seed. It needs water.');
-      if (tool === 'water' && stage === 0) return say('Plant a seed first.');
+      if (stage === 3) return say(tr('That one is in flower!'));
+      if (!tool) return say(stage ? tr('Take the water can.') : tr('Take the seeds first.'));
+      if (tool === 'seeds' && stage > 0) return say(tr('This pot has a seed. It needs water.'));
+      if (tool === 'water' && stage === 0) return say(tr('Plant a seed first.'));
       plot.stage[i] = stage + 1;
       pot.innerHTML = potSvg(plot.stage[i], i) + (tool === 'water' ? WATER : '');
       pot.setAttribute(
         'aria-label',
-        `Pot ${i + 1}: ${['empty', 'a seed', 'a shoot', 'a flower'][plot.stage[i]]}`
+        tr('Pot {n}: {state}', {
+          n: i + 1,
+          state: ['empty', tr('a seed'), tr('a shoot'), tr('a flower')][plot.stage[i]]
+        })
       );
       if (tool === 'water') sound.note(i + plot.stage[i] * 2, 'marimba');
       else sound.tap();
       if (plot.stage[i] === 3) sound.right();
       const left = plot.stage.filter(x => x < 3).length;
       if (!left) {
-        say('Your garden is full of flowers! 🦋');
+        say(tr('Your garden is full of flowers!') + ' 🦋');
         root.querySelector('.garden')?.classList.add('bloomed');
         sound.finish();
         return;
@@ -245,9 +249,9 @@ export const REWARDS = {
       say(
         plot.stage.some(x => x === 0)
           ? tool === 'seeds'
-            ? 'Planted! Plant the next one, or water it.'
-            : 'It’s growing! Water it again.'
-          : 'Water them until they all flower.'
+            ? tr('Planted! Plant the next one, or water it.')
+            : tr('It’s growing! Water it again.')
+          : tr('Water them until they all flower.')
       );
     },
     drop(drag, drop, root) {
@@ -256,6 +260,8 @@ export const REWARDS = {
     }
   }
 };
+
+localize(REWARDS, ['name', 'intro']);
 
 // The music circle: each friend's instrument and note. The drum is rhythm, the rest are notes
 // of a pentatonic scale, so anything played together sounds pleasant.
@@ -290,7 +296,8 @@ function potSvg(stage, i) {
   return `<svg viewBox="0 0 100 120" aria-hidden="true">${grow}<path d="M24 76H76L70 116H30Z" fill="#d9774a" stroke="#2e3a3f" stroke-width="3" stroke-linejoin="round"/><rect x="20" y="72" width="60" height="10" rx="3" fill="#e58a5c" stroke="#2e3a3f" stroke-width="3"/>${soil}${seed}</svg>`;
 }
 
-const BAND = ['piano', 'drum', 'bells', 'guitar', 'trumpet', 'saxophone', 'violin', 'banjo'];
+const BAND = localize(['piano', 'drum', 'bells', 'guitar', 'trumpet', 'saxophone', 'violin', 'banjo'], ['']);
+
 const BAND_SIGN = ['🎹', '🥁', '🔔', '🎸', '🎺', '🎷', '🎻', '🪕'];
 const INST = ['piano', 'drum', 'bell', 'guitar', 'trumpet', 'sax', 'violin', 'banjo'];
 const PITCH = [2, 0, 5, 3, 6, 4, 1, 7];
@@ -325,7 +332,7 @@ function playSong(root) {
   song.busy = true;
   const again = root.querySelector('.song-again');
   if (again) again.hidden = true;
-  status(root, 'Listen and watch…');
+  status(root, tr('Listen and watch…'));
   const kids = root.querySelectorAll('.music-ring .ring-kid');
   const step = reducedMotion() ? 900 : 750;
   song.seq.forEach((k, n) =>
@@ -343,7 +350,10 @@ function playSong(root) {
     () => {
       if (song.mode !== 'song') return;
       song.busy = false;
-      status(root, `Your turn! Play the song: ${song.seq.length} notes.`);
+      status(
+        root,
+        trn(song.seq.length, 'Your turn! Play the song: 1 note.', 'Your turn! Play the song: {n} notes.')
+      );
       if (again) again.hidden = false;
     },
     400 + song.seq.length * step

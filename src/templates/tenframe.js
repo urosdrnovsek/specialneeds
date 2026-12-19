@@ -3,6 +3,7 @@
 // make 10"). Ten-frames and part–whole thinking are at the heart of early maths programmes with good
 // trial evidence. Counters go in by tapping the pot or by dragging them onto the frame; tap a red
 // counter on the frame to take it off again.
+import { tr, localize } from '../core/i18n.js';
 import { html } from '../core/html.js';
 import { pickTarget } from '../engine/session.js';
 import { ICONS } from '../art/scenes.js';
@@ -28,6 +29,7 @@ const THEMES = [
     b: ['blue counter', 'blue counters', 'Blue']
   }
 ];
+localize(THEMES, '*');
 
 export default {
   id: 'tenframe',
@@ -41,15 +43,15 @@ export default {
   },
   say(t) {
     const { box, a, b } = t.th;
-    if (t.phase === 'red') return `Put ${t.n} ${t.n === 1 ? a[0] : a[1]} in the ${box}. Then tap “Check”.`;
-    if (t.phase === 'blue') return `Fill the empty spaces with ${b[1]}, to make 10.`;
-    return `How many ${b[1]} did you add? ${t.n} and how many make 10?`;
+    if (t.phase === 'red') return tr`Put ${t.n} ${t.n === 1 ? a[0] : a[1]} in the ${box}. Then tap “Check”.`;
+    if (t.phase === 'blue') return tr`Fill the empty spaces with ${b[1]}, to make 10.`;
+    return tr`How many ${b[1]} did you add? ${t.n} and how many make 10?`;
   },
   model(t) {
     if (t.phase === 'red')
-      return `Count as you put them in: ${Array.from({ length: t.n }, (_, i) => i + 1).join(', ')}.`;
-    if (t.phase === 'blue') return `Put a ${t.th.b[0]} in every empty space.`;
-    return `Count the ${t.th.b[1]}: ${10 - t.n}.`;
+      return tr`Count as you put them in: ${Array.from({ length: t.n }, (_, i) => i + 1).join(', ')}.`;
+    if (t.phase === 'blue') return tr`Put a ${t.th.b[0]} in every empty space.`;
+    return tr`Count the ${t.th.b[1]}: ${10 - t.n}.`;
   },
   cue(t) {
     if (t.phase === 'red')
@@ -72,13 +74,13 @@ export default {
           class="tf-frame"
           data-drop="frame"
           role="img"
-          aria-label="${box}: ${t.red} ${a[2].toLowerCase()}, ${t.blue} ${b[2].toLowerCase()}, ${10 -
-          t.red -
-          t.blue} empty"
+          aria-label="${tr`${box}: ${t.red} ${a[2].toLowerCase()}, ${t.blue} ${b[2].toLowerCase()}, ${
+            10 - t.red - t.blue
+          } empty`}"
         >
           ${cells.map((c, i) =>
             c === 'red' && t.phase === 'red'
-              ? html`<button class="tf-cell" data-act="takeRed" aria-label="Take a ${a[0]} out">
+              ? html`<button class="tf-cell" data-act="takeRed" aria-label="${tr`Take a ${a[0]} out`}">
                   <span class="tf-counter red"></span>
                 </button>`
               : html`<span class="tf-cell ${!c && t.phase === 'blue' ? 'empty-glow' : ''}"
@@ -92,23 +94,33 @@ export default {
             </p>`
           : html`<p class="tf-count">
               ${t.phase === 'red'
-                ? html`${a[2]}: <b>${t.red}</b> · Asked for: <b>${t.n}</b>`
+                ? html`${a[2]}: <b>${t.red}</b> ${tr`· Asked for: ${html`<b>${t.n}</b>`}`}`
                 : html`${b[2]}: <b>${t.blue}</b>`}
             </p>`}
       </div>
       <div class="tf-side">
         ${t.phase === 'red'
-          ? html`<button class="tf-pot red" data-act="addRed" data-drag="red" aria-label="Add a ${a[0]}">
+          ? html`<button
+                class="tf-pot red"
+                data-act="addRed"
+                data-drag="red"
+                aria-label="${tr`Add a ${a[0]}`}"
+              >
                 <span class="tf-counter red"></span><span class="tf-counter red"></span
                 ><span class="tf-counter red"></span><b>${a[2]}</b>
               </button>
-              <button class="big-btn go" data-act="check">✔ Check</button>`
+              <button class="big-btn go" data-act="check">${tr`✔ Check`}</button>`
           : t.phase === 'blue'
-            ? html`<button class="tf-pot blue" data-act="addBlue" data-drag="blue" aria-label="Add a ${b[0]}">
+            ? html`<button
+                class="tf-pot blue"
+                data-act="addBlue"
+                data-drag="blue"
+                aria-label="${tr`Add a ${b[0]}`}"
+              >
                 <span class="tf-counter blue"></span><span class="tf-counter blue"></span
                 ><span class="tf-counter blue"></span><b>${b[2]}</b>
               </button>`
-            : html`<div class="tf-many" role="group" aria-label="How many ${b[1]}?">
+            : html`<div class="tf-many" role="group" aria-label="${tr`How many ${b[1]}?`}">
                 ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(
                   k =>
                     html`<button
@@ -127,7 +139,7 @@ export default {
     addRed(t, st) {
       if (t.phase !== 'red') return;
       if (t.red >= 10) {
-        st.sayNow = `The ${t.th.box} is full.`;
+        st.sayNow = tr`The ${t.th.box} is full.`;
         return 'step';
       }
       t.red++;
@@ -137,17 +149,17 @@ export default {
     takeRed(t, st) {
       if (t.phase !== 'red' || !t.red) return;
       t.red--;
-      st.sayNow = `Back to ${t.red}.`;
+      st.sayNow = tr`Back to ${t.red}.`;
       return 'step';
     },
     check(t, st) {
       if (t.phase !== 'red') return;
       if (t.red !== t.n) {
-        st.wrongSay = `That is ${t.red}. We need ${t.n}. ${t.red < t.n ? 'Put more in.' : 'Take some off.'}`;
+        st.wrongSay = tr`That is ${t.red}. We need ${t.n}. ${t.red < t.n ? tr('Put more in.') : tr('Take some off.')}`;
         return 'wrong';
       }
       t.phase = 'blue';
-      st.sayNow = `Yes, ${t.n}! ${t.n > 5 ? `A full row is 5, and ${t.n - 5} more. ` : t.n === 5 ? 'One full row is 5. ' : ''}Now fill the empty spaces with ${t.th.b[1]}.`;
+      st.sayNow = tr`Yes, ${t.n}! ${t.n > 5 ? tr`A full row is 5, and ${t.n - 5} more. ` : t.n === 5 ? tr('One full row is 5. ') : ''}Now fill the empty spaces with ${t.th.b[1]}.`;
       return 'step';
     },
     addBlue(t, st) {
@@ -155,7 +167,7 @@ export default {
       t.blue++;
       if (t.red + t.blue >= 10) {
         t.phase = 'many';
-        st.sayNow = `Full: 10! How many ${t.th.b[1]} did you add?`;
+        st.sayNow = tr`Full: 10! How many ${t.th.b[1]} did you add?`;
       } else st.sayNow = String(t.blue);
       return 'step';
     },
@@ -163,7 +175,7 @@ export default {
       if (t.phase !== 'many') return;
       if (Number(arg) !== 10 - t.n) {
         st.wrongId = arg;
-        st.wrongSay = `Count the ${t.th.b[1]}.`;
+        st.wrongSay = tr`Count the ${t.th.b[1]}.`;
         return 'wrong';
       }
       t.answered = true;
@@ -175,5 +187,5 @@ export default {
     if (drag === 'red') return this.act.addRed(t, st);
     if (drag === 'blue') return this.act.addBlue(t, st);
   },
-  praise: t => `${t.n} and ${10 - t.n} make 10!`
+  praise: t => tr`${t.n} and ${10 - t.n} make 10!`
 };

@@ -1,0 +1,253 @@
+# src/templates/changeplan.js
+1a23bcc9	 (changé)
+182dba65	 (pareil)
+56001a5b	 (à changer)
+9e141d1c	 Tout le reste est pareil. Maintenant, change ton planning.
+c6493241	 C’est {0}.
+97dcd822	, pas aujourd’hui
+5c257f2a	{0} et {1} ont échangé leur place.
+2b821b76	{0} à la place de : {1}.
+413cf076	{0} : aujourd’hui {1}, pas {2}.
+1dc78fff	{0} : aujourd’hui {1}.
+dc5c874d	{0} : {1}.
+d84ea56f	{0} est maintenant en position {1}.
+393f4ae4	{0} est en position {1} aujourd’hui.
+72116c15	{0} : comme d’habitude, {1}.
+f34760b3	{0} : comme d’habitude.
+40ab0c06	{0} Déplace la carte.
+ab19e627	{0} reste {1}, comme d’habitude.
+4bed14eb	{0} : {1}. Il y a quand même {2}, mais ailleurs.
+be743310	{0} : pas aujourd’hui.
+e5a6de2f	{0} : où ça va aujourd’hui ?
+9d914bfc	Construction
+d731c626	Occupée aujourd’hui
+51623b69	Change ton planning pour qu’il soit comme aujourd’hui. Déplace chaque carte qui a changé.
+cb5424f6	Changé
+0c78a07f	Choisir un livre
+2db6ca7d	Choisir autre chose
+6aa18165	Annulé aujourd’hui : {0}. Choisis une autre activité.
+958c43ff	Classe
+57130ea5	Fermée aujourd’hui
+0e3c56af	Cantine
+9de36050	Dessin
+bce82ad1	Trouve ce qui a encore changé : encore {0}.
+9da0107b	Choisis d’abord une carte sur ton planning.
+a3b092bb	Salle
+2cd977a9	Salle prête pour un spectacle
+a61d7e71	l’accueil
+769669a6	Accueil
+fb5030b0	J’ai besoin d’une minute
+4c8e38cd	À la place de : {0}
+f49f1d5a	À la place de : {0}. Choisis
+9bedd770	Il pleut, alors on joue dans la salle.
+56f25346	Il fait beau : le déjeuner est un pique-nique dans la cour.
+1f9e3f5c	Bibliothèque fermée
+8310fd0b	Regarde la ligne {0}. Ton planning dit : {1}, {2} ; le tableau de la maîtresse est différent.
+b30e78dc	Regarde le tableau de la maîtresse : où va « {0} » aujourd’hui ?
+585ecb76	Déjeuner
+131260cb	Musique
+7a15e7e3	Mon planning
+004c6e12	Mon planning (habituel)
+4301ccc0	Mon planning, {0} : {1}, {2}{3}
+7196ab4b	Annulé aujourd’hui : {0}. Ça va dans « Pas aujourd’hui ».
+51f4f1d8	Annulé aujourd’hui : {0}. Ça va dans « Pas aujourd’hui ».
+1ed6717c	Annulé aujourd’hui : {0}. Qu’est-ce que tu aimerais faire à la place ?
+e12e52c5	Pas de musique aujourd’hui
+80beddf3	Pas aujourd’hui
+c1e0123e	Pas aujourd’hui{0}
+f880552c	la récré dehors
+d69cc39c	Peinture
+3ddbb551	Sport
+9c5e0de2	Le sport et le goûter échangent
+f8febd51	Aujourd’hui, le sport et le goûter échangent leur place.
+b31924d4	Pique-nique dehors
+0cd35974	Lieux
+b129e24d	Jouer dehors
+a68eb230	Cour
+9a10b95a	Puzzles
+c6ffa871	Jour de pluie
+b76aee97	Pareil
+c90361a3	Dire
+071a0788	Goûter
+b355b3d0	Quelque chose est différent aujourd’hui. Regarde ton planning et le tableau de la maîtresse. Touche ce qui a changé.
+93590400	dans la classe
+485e60d8	à la cantine
+e5cc0c77	dans la salle
+e2a232f2	La salle est prête pour le spectacle de l’école, alors le sport a lieu dans la cour.
+64f7b5ea	à la bibliothèque
+68f33cd5	La bibliothèque est fermée aujourd’hui.
+8cda0d66	La maîtresse de musique est absente, alors il n’y a pas de musique aujourd’hui.
+4a75e506	dans la cour
+ca5eedd4	le choix du livre
+d63702c6	Aujourd’hui (tableau de la maîtresse)
+3ab4c5d9	Aujourd’hui, {0} : {1}{2}
+c53fa502	Trop mouillée aujourd’hui
+eff8640b	Il y a quand même {0} aujourd’hui.{1}
+f9f44248	Qu’est-ce qui a changé ?
+f793ca32	Ce qui est différent aujourd’hui
+9c532a48	Qu’est-ce que tu aimerais faire à la place ? Choisis-en une.
+fc1df85f	Où je vais ?
+9d756449	Tu as choisi : {0}. À la place de : {1}.
+fa0a78b0	Ton planning est prêt !
+8ea46da5	Ton planning correspond à aujourd’hui. {0} Tout le reste est pareil.
+# src/templates/clarify.js
+c4e044c6	 Il me faut le grand modèle.
+9fb8643f	 Il me faut le petit modèle.
+2d7a2f56	{thing}, grand modèle
+fee12100	{thing}, petit modèle
+583584a7	Bonne question ! {thing}, grand modèle, s’il te plaît.
+d7feaaad	Bonne question ! {thing}, petit modèle, s’il te plaît.
+24c5ac8f	{thing} : c’est trop grand pour mon bol.
+9b570a11	{thing} : c’est trop petit pour mon bol.
+c564d9d7	{thing}, grand modèle, s’il te plaît.
+df4ca348	{thing}, petit modèle, s’il te plaît.
+05cbb46a	Le grand modèle, comme je l’ai dit.
+637ecaaa	Le petit modèle, comme je l’ai dit.
+2dccf9ec	 À ton avis, lequel je voulais dire ?
+0d030df5	{0} ? Hmm, ce n’est pas ce que j’ai dit. J’ai marmonné : tu peux me demander de répéter.
+00f2eb28	une boîte avec des trous coupants
+8999c075	une tasse profonde au bout d’un long manche
+cae84456	une pelle plate au bout d’un manche
+46e4ccdd	un petit bol au bout d’un manche
+90191a4f	un long rouleau tout rond
+5e12e132	un bol en filet avec de tout petits trous
+baf08994	Un rouleau à pâtisserie aplatit la pâte. C’est un long rouleau tout rond.
+6e373835	une salade
+7bc641a0	Un fouet sert à mélanger. Il a des boucles de fil au bout d’un manche.
+df869245	Tu m’as entendu ? Tu peux me demander de répéter.
+637480cd	mm-mm
+534ab2d6	Maintenant : « {0} »
+c0ae8d5f	Bien sûr : « {0} »
+0d5bac9f	Passe-moi ceci, s’il te plaît : {0}.
+babc7910	Passe-moi le mm-mm, s’il te plaît.
+96604139	des pointes au bout d’un manche
+0102daff	Répète
+46e6e246	Pardon, j’ai marmonné ! J’ai dit : « Passe-moi ceci, s’il te plaît : {0}. »
+4405e644	Ta-da ! Nounours mélange la salade avec la pince. De la salade pour tout le monde !
+9dcc7e87	Ta-da ! La pâte est mélangée, et voici les crêpes.
+6a4cbce8	Ta-da ! La pâte est étalée, et voici les biscuits.
+6befb71f	Touche « {0} ».
+ab8f7499	Nounours dit : « {0} »
+d9a280e1	Le repas de Nounours est prêt !
+d7b37218	La cuisine de Nounours. Dans le bol : {0}.
+e7cef4a1	Merci ! Hop, dedans. {0}
+7f910ff5	Ce n’est pas ça : {0}. Si tu ne connais pas le mot, tu peux me demander ce que c’est.
+004411d8	Ça, c’est : {0}. J’ai demandé : {1}.
+6a581afb	Il n’y en a qu’un : {0}. {1}
+e5b15bc2	Les objets sur le plan de travail
+cb1fd3f2	Une pince sert à attraper la nourriture. Elle a deux bras qui pincent, comme un bec.
+6bcd1b60	deux bras qui pincent
+d8baec73	Qu’est-ce que c’est ?
+a6386c4c	Quoi, quoi ? Ah, tu ne m’as pas entendu. Demande-moi de répéter.
+0ba0840d	Quand quelque chose n’est pas clair, tu peux demander à Nounours.
+f9b0a114	Lequel ?
+db7fe1ef	des boucles de fil au bout d’un manche
+a9d1abe2	Oui, c’est celui-là, bien deviné ! La prochaine fois, tu peux demander « {0} ».
+f11c76f2	Tu as demandé quand tu n’as pas compris.
+9c8e2a07	Tu connais ça : {0} ! C’est juste là, sur le plan de travail.
+8f366484	Tu as remarqué que tu ne comprenais pas, et tu as demandé !
+# src/templates/count.js
+c6ac3db8	{0} {1} : reprendre
+dcfe74b7	{0} plus {1} font {2}
+b779a802	{0} : mettre sur l’assiette
+4ed7417f	{0}. Oui ! {1}. {2}
+c5124b0d	🔔 Prêt
+a96a2448	Un sac de {0} × {1}
+cd3ca8da	Crac, crac ! Nounours casse chaque œuf dans le bol et fait des crêpes.
+01676c93	Miam, miam ! Nounours croque un morceau de chacun.
+177534ac	Encore un. Compte avec moi : {0}.
+a8f9057f	Mets-le
+8bf611f0	Mets-les
+0bcd4758	Sonne la cloche : l’assiette est prête
+50008946	Plouf ! Les canards nagent dans la mare. Coin-coin !
+c9da1f59	Nounours fait rebondir les balles !
+f9bc5d6e	Nounours construit une tour !
+558d65e5	Nounours a {0} et en veut {1}. Compte à partir de {2}, puis sonne la cloche.
+716497ac	Nounours a {0} et en veut {1}. Combien en plus ? Mets-les, puis sonne.
+c6b85a74	Nounours veut {0}. {1} sur l’assiette, puis sonne la cloche.
+06cc01e9	L’assiette de Nounours : {0}
+b03932c6	Ça fait {0}. Sonne la cloche.
+69aa5128	Ça fait {0}. Nounours en veut {1}.
+088c774f	Les choses à compter
+# src/templates/explorer/bridge.js src/templates/explorer/stall.js
+2209549e	Un trou vide
+# src/templates/explorer/coins.js
+6b041a3a	pièce de {0}
+98564d89	Pièce de {0} dans le plateau : touche pour la reprendre
+831d1b9f	{0}, ce n’est pas assez. Ça coûte {2} : {1}.
+0587d2ef	{0}, c’est trop, et il n’y a pas de monnaie aujourd’hui. Reprends une pièce.
+0d8e6a98	{0}, c’est juste. C’est à toi : {1} !
+c5bcd268	✓ À toi !
+3a44003f	Dans la caisse : {0}
+dc9d4584	Payé
+7797220f	Payé : c’est à toi
+80c37573	Payer
+8239ee01	Prix {0}
+801ad0d7	Porte-monnaie
+e5e1aa6e	C’est juste. Touche la caisse pour payer.
+fc6c80f0	C’est trop. Reprends une pièce du plateau.
+0cb20f33	Ça coûte {1} : {0}. Mets des pièces dans le plateau pour faire {2}, puis touche la caisse.
+8bc6275b	Les pièces sont allées dans la caisse.
+94f7413c	La caisse : touche pour payer {0}
+7f1cf11b	Le plateau contient {0}. Ça coûte {2} : {1}.
+bc77f9e9	Le plateau : {0}
+e816496b	Plateau : {0}
+522e378c	Tu as {0}. Ajoute une pièce de {1} pour faire {2}.
+3ee8972e	Tu as payé exactement {0}.
+# src/templates/explorer/comic.js
+75485aa7	 Essaie une autre bulle.
+23bb6acf	(attrape la feuille)
+5e4fb442	(se met à lire un livre)
+798372f3	(se détourne)
+5578838b	(s’en va)
+a4aec627	(part)
+8c9895c0	{0} dit : « {1} » Aide Leo à répondre. Quelle bulle fait continuer la conversation ?
+8503741d	{0} dit : « {1} » Que pourrait dire Leo ensuite ?
+f7ce7de8	Biscuit ! Il mâchouille mes chaussettes.
+5f56f1a4	Brrr ! Tu as trouvé des coquillages ?
+61805134	Je peux le voir ?
+df633984	Trop bien ! Tu t’es baigné dans la mer ?
+92bc3c34	Tu aimes les trains ?
+c452cfb8	Les dragons n’existent pas, donc c’est nul.
+960e1ce9	Beurk, dégoûtant !
+b12cbc87	Le foot, c’est nul.
+6c59ed87	Ha ! Je pourrai le rencontrer un jour ?
+ae2b1e3e	Le voilà ! Il crache du feu.
+214d9bb4	Hé, tu vas où ?
+342699e7	J’ai dessiné un dragon !
+f4241326	J’ai un nouveau chiot !
+412f1452	J’ai un chat.
+1a404162	J’aime la pizza.
+b48d23a7	J’aime les balançoires.
+e38ade8f	J’ai marqué un but !
+49fc8f06	J’ai faim.
+5aa024d4	Il est génial ! On en dessine un ensemble ?
+e216c285	On est mardi.
+ea511a19	La bulle vide de Leo
+64d679a3	Regarde mes chaussures.
+168fe518	Mon papa a une voiture.
+83c25101	mon dragon
+19f8b502	Mon crayon est bleu.
+76bcb24f	mon chiot
+4f56c9cc	ma dent
+94eb19a9	notre match de foot
+2ca41af2	Ma dent est tombée !
+4a94a9d8	Non, elle bougeait depuis longtemps.
+00477f7b	Oh. Ça me rend triste.
+71dd08b9	Les chiots, c’est ennuyeux.
+50c9a123	Bulles pour Leo
+720db612	La BD
+8ae08f57	la mer
+562c58eb	La mer, c’est nul.
+9c61c5c3	Celle-ci reste dans le sujet : « {0} »
+31011bca	Euh… je parlais de ça : {0}.
+7690042b	On est allés à la mer !
+18ed0b07	On a gagné notre match de foot !
+d0507444	Bravo ! Tu as marqué ?
+4782651f	Qu’est-ce qu’on mange à midi ?
+8dc1051b	Ouah ! Ça a fait mal ?
+68b67df5	Tu vas la mettre sous ton oreiller ?
+ef824da1	Ouah ! Je peux jouer avec vous à la récré ?
+24eef354	Ouah ! Comment il s’appelle ?
+d723fbfc	Oui ! L’eau était super froide !
+0f78d7aa	Tu as fait continuer la conversation. Ton ami s’est bien amusé à parler !

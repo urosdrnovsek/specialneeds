@@ -1,0 +1,241 @@
+# src/screens/rehearsal.js
+785581c6	{n}… {name} se uită la gustări.
+d22a26ef	{name} a arătat după {n} secunde. Opriți numărătoarea și răspundeți la gest.
+dabd39d7	{name} arată
+0c4e8132	Un exemplu de un minut: ce să spuneți, cât să așteptați și ce să faceți când copilul arată în loc să vorbească.
+bbfa773e	Închide
+e9b450d1	Gata
+cc4e0827	Pentru adulți · cam un minut
+5e337f99	Începeți să numărați acum.
+abd98bf9	Pasul {n} din {all}
+a0f08d90	Revezi așteptarea
+b42307fc	Dvs.:
+# src/art/actions.js
+fcd76105	Din nou
+7c9d6bf3	Pauză
+3b0f049a	Schimbă răspunsul
+355bcc57	Gata
+c47ae153	Ajutor
+48f88ac3	Altceva
+# src/art/children.js
+39c9f980	Cer cu tableta mea
+038264bf	Corp calm
+77343daa	Jocuri de atenție
+cfb3cde7	Bună! Te văd!
+ca4fa61a	Bună! Vorbesc cu tableta mea.
+7ca0107d	Bună! Pas, pas, pas!
+6905f34d	Bună! Uite cum se învârte titirezul meu!
+c1f848ee	Salut! Te aud cu aparatele mele auditive.
+7889e3a5	Salut! Eu sunt Leo. Brum, brum!
+2567b15b	Salut! Căștile mele antifonice țin zgomotul departe.
+1dcbb3ef	Salut! Tac, tac face bastonul meu.
+d9f4fba4	Nu știu cum să intru în joc în pauză, așa că mă joc des singur.
+afb63bf8	La ore mă tot uit în jur. Nu pot să rămân atent la ce îmi dă doamna învățătoare.
+59d6604e	Intru în joc
+166de5d4	Literele și sunetele sunt grele pentru mine când învățăm să citim.
+db954c3a	Corpul meu nu face ce plănuiesc. Prinsul, echilibrul și închisul fermoarului la geacă sunt grele.
+f82f5766	Prietenii mei nu înțeleg mereu ce vreau să spun.
+c7fc2c90	Jocuri cu numere
+085e9b82	Numerele mi se încurcă în cap la matematică.
+b09d133e	Plănuiește și mișcă-te
+d63139c2	Exersează să ceri ce vrei și să ceri ajutor
+e1b0d48d	Exersează atenția: uită-te, ascultă și verifică
+108723a9	Exersează să auzi sunetele și să le potrivești cu literele
+5e570cfe	Exersează să intri în joc și să aștepți rândul
+8d513795	Exersează cuvinte noi, povești și instrucțiuni
+b1f1c0ca	Exersează să observi emoțiile mari și să te calmezi
+d8fcf9c0	Exersează să plănuiești mișcările, pas cu pas
+5589b14c	Exersează să vezi numerele și să numeri mai departe
+3be0810e	Sunete și litere
+fe1b92ff	Doamna învățătoare spune multe cuvinte pe care nu le știu și apoi nu știu ce să fac.
+621d936b	Jocurile astea mă ajută să cer ce vreau și să cer ajutor când mă blochez.
+fa76f2a0	Jocurile astea mă ajută să aud fiecare sunet dintr-un cuvânt, să-l potrivesc cu literele și să citesc și să folosesc cuvântul.
+acab8ef9	Jocurile astea mă ajută să învăț cuvinte, să mă bucur de povești, să le povestesc din nou și să urmez instrucțiuni.
+0f162a15	Jocurile astea mă ajută să mă uit cu atenție, să ascult și să-mi verific lucrul.
+09bb7043	Jocurile astea mă ajută să observ cât de mari sunt emoțiile mele, să-mi calmez corpul, să mă pregătesc când se schimbă un plan și să spun cum mă simt.
+6ee06845	Jocurile astea mă ajută să plănuiesc o mișcare, să fac treburile zilnice pas cu pas și să le verific.
+e89863e0	Jocurile astea mă ajută să exersez ce să le spun prietenilor și cum să aștept rândul.
+44393109	Jocurile astea mă ajută să văd numerele, să fac 10 și să număr mai departe.
+95148038	Când clasa devine gălăgioasă, corpul meu simte prea mult și nu mă pot calma.
+398f4e17	Cuvinte și povești
+# src/art/choices.js
+3792e942	A B C ✓
+d0a4fdc6	AAAAA!
+6de682ed	Încă o dată!
+6a28541c	ahh…
+64d3cf73	și dă drumul
+12fb7d38	Ești bine?
+746dfb95	Idee proastă!
+c1e24b10	Pot să mă joc și eu?
+5cea2c6d	TRIȘORULE!
+3471b2b8	BUF!
+f08bdc8d	Joc frumos!
+0c4d5e8e	HA HA!
+d84d06de	Ajutor, te rog!
+7d03c0de	Sunt supărat.
+47d3b078	Îmi place!
+3ceb26e2	inspiră… expiră…
+10e93828	Uite asta.
+cc30b53d	Uite!
+815e677a	Urmez eu?
+2ac9f978	Și al meu!
+647e0003	AL MEU!
+e3bf9c60	JOCUL MEU!
+c468e797	Următorul joc?
+ed250f9c	Nu eu!
+bfe02031	POC!
+1cb9c15e	pst…
+4007c406	ZBRR!
+aee389d4	Stai cu noi?
+22959ede	Scuze!
+34b8c795	fleoșc!
+422ef418	Încearcă-le pe amândouă!
+ca82b526	Urât!
+3764ad93	Unde?
+da76d000	Tu primul!
+4ae636cc	z z z
+# src/core/age.js
+e64f3924	Jocuri de explorator cu aspect propriu, plus versiuni mai grele ale celorlalte
+268dac46	Jocuri din laboratorul misiunilor cu aspect propriu, plus versiuni mai grele ale celorlalte
+76c69c0e	Jocuri scurte și simple, cu multe imagini
+# src/core/store.js
+f4289668	Această copie de siguranță nu are exersare din aplicația de joc. Restaurați-o în biblioteca clasică: My practice → Keep your practice safe.
+0633fb53	Acest fișier nu este un fișier de exersare Spot & Match.
+51c82f1c	Acest fișier de exersare nu a putut fi citit.
+# src/engine/help.js
+d5545dea	Lumină
+dad0d047	Fără indiciu în joc
+f79a2842	Arătare
+d97d1ee3	Demonstrare
+# src/engine/progress.js
+49415724	„{0}” are nevoie acum de mult ajutor. Încercați mai puține ținte, stilul de ajutor fără greșeli sau exersați întâi cu obiecte reale.
+24ff22b9	{"one":"{n} țintă din „{goal}” a mers bine pe ecran de 3 ori la rând. Verificați-o în viața reală înainte s-o marcați ca învățată.","few":"{n} ținte din „{goal}” au mers bine pe ecran de 3 ori la rând. Verificați-le în viața reală înainte să le marcați ca învățate.","other":"{n} de ținte din „{goal}” au mers bine pe ecran de 3 ori la rând. Verificați-le în viața reală înainte să le marcați ca învățate."}
+cda66cbd	După un indiciu în joc
+d4e14379	După ce jocul a arătat răspunsul
+cd01befa	Singur
+0c5d0c82	Singur, după încă o încercare
+81e353a1	Împreună cu un adult
+# src/engine/session.js
+19e289ef	nu are încă nimic de exersat
+b16861a7	nu este în această aplicație
+1d62a788	este deocamdată doar în engleză
+5586cbd5	are nevoie de mai multe litere predate
+# src/rewards/index.js
+7766e534	Sparte: {count}
+8e76e32d	{name} cântă: {instrument}
+06d3b146	o floare
+64110922	o sămânță
+f83fdeda	un lăstar
+4a2dbff5	Din nou: ascultă iar cântecul
+9ccab1a6	banjo
+48b104cb	clopoței
+c763b213	Balon de săpun
+58356fb4	Baloane de săpun
+93ef455d	Baloane de spart
+9d941e7c	Repetă cântecul
+1804bfc9	tobă
+91213d3c	Grădina cu flori
+22942b7c	chitară
+4ec00394	Cum se joacă
+968143af	Crește! Ud-o din nou.
+78cd2ebb	Ascultă și privește…
+22b3bc77	Cercul muzical
+f29be6e4	Hopa! Ascultă din nou.
+5c07d1e4	pian
+de0b4e42	Întâi plantează o sămânță.
+d987e0cb	Plantează semințele și udă-le!
+99928bd9	Plantată! Plantează următoarea sau ud-o.
+bbcfa8c1	Cântăm împreună
+bee515f4	Sparge baloanele!
+72543b04	Ghiveciul {n}: {state}
+c2c36709	saxofon
+505d6a6a	Semințe
+1dabdb84	Sunetele sunt oprite. Un adult le poate porni din Setări.
+af6d5cbe	Ia semințele și plantează câte una în fiecare ghiveci.
+5f786778	Întâi ia semințele.
+10484be6	Ia stropitoarea.
+b5fc1baa	Atinge-ți prietenii ca să faci muzică!
+c1761162	Aceea a înflorit!
+e0c0a4ac	Ghiveciul ăsta are o sămânță. Are nevoie de apă.
+562540cd	trompetă
+06384a70	vioară
+de9b1be4	Apă
+59b3490d	Udă-le până înfloresc toate.
+aec89426	Ai repetat cântecul!
+531ae551	Grădina ta e plină de flori!
+b13be081	E rândul tău: {done} din {n}
+5ca73644	{"one":"E rândul tău! Cântă melodia: 1 notă.","few":"E rândul tău! Cântă melodia: {n} note.","other":"E rândul tău! Cântă melodia: {n} de note."}
+# src/templates/ask.js
+e8df0579	{0}… Spune și „Vreau”.
+293c381c	{0}… Ce vrei?
+0ef13eb6	{0} {1}! Ursulețul s-a oprit din nou.
+477fdfe8	{0} Poftim!
+576ae46b	{0} Uite-ți camera de joacă!
+7388d667	{0} din {1}
+5bc21f44	{0} Ursulețul îți dă… asta: {1}?
+370d8f0a	{0}: ridică-l, apoi atinge: {1}
+fefe2393	pat
+1f7a75f5	Bum, bum, bum! Ursulețul dansează.
+96e93030	Bum!
+a3f39d35	Șterge propoziția
+9fdffc92	nori
+9614f6ed	BUF! Turnul cade.
+08ad4a56	Înalță zmeul până la nori!
+97735c44	Dă-i balonul Ursulețului.
+6b85469f	Dă-i coșul Ursulețului
+34d53385	cerc
+6c34821c	Vreau
+c5575583	Vreau… {0}.
+0c574be2	Dacă nu voiai asta: {0}, atinge „Nu”.
+38eacc1c	În cerc! Ce aruncare!
+9cd2c835	Dărâmă turnul
+7c45227d	Lasă Ursulețul să zboare
+ddc45ce7	Hai să construim un turn cât Ursulețul de înalt! Cere mai multe cuburi.
+de2a1743	Hai să umplem coșul Ursulețului cu mere. Cere mai multe mere!
+e7c95b4c	mai mult
+1bc12a2c	Mai mult. Vreau mai mult.
+9b7525b7	Mută: {0} → {1}.
+49242e1a	Noapte bună, ursulețule. Șșș!
+29db8bd5	Nu, vreau: {0}
+076eb912	Nu, vreau: {0}. Hopa! Scuze, poftim: {1}.
+4b405683	Acum atinge: {0}.
+f1423624	din {0}
+9012c45d	farfurie
+f8d7253f	Cântă la tobă: atinge-o de 3 ori!
+0eb196d6	Camera de joacă
+597e95c6	Pune mărul în farfuria Ursulețului.
+2af3a123	Pune mașina sus pe rampă!
+4f84d9e2	Pune ursulețul în pat.
+05ba9423	rampă
+80637186	Arată-i păpușa Ursulețului.
+40933c40	Altceva? Ursulețul aduce alte jucării.
+bbbdd5fc	Rostește propoziția
+68c7f956	Atinge: {0}.
+48f60d9c	Atinge cartonașele ca să faci o propoziție
+fd0ef5db	Atinge toba
+78ede2e9	Ursulețul
+07c9c050	Ursulețul ți-a dat: {0}
+3d4ea816	Ursulețul ți-a dat: {0}. Tu ai cerut: {1}.
+9f130179	Ursulețul ți-a dat: {0}. Asta voiai?
+048e3b8f	Ursulețul are multe baloane! Atinge-l ca să zboare.
+ec9b060a	Ursulețul ține balonul. Ursulețul e atât de fericit!
+2dfe905d	Ursulețul spune: „Mulțumesc! Mere pentru toată lumea!”
+d87c366c	Ursulețul s-a oprit. Cere mai mult: {0}!
+d0348514	Ursulețul vrea multe baloane. Cere mai multe baloane!
+db2d03b1	Raftul Ursulețului: {0}
+cdffda60	{0} merge aici: {1}.
+9d59f5d5	Mărul e în farfuria Ursulețului. Ursulețul spune: „Mulțumesc! Mmm!”
+45250ecb	Coșul e plin! Dă-i coșul Ursulețului.
+8750b4c3	Păpușa spune salut. Ursulețul râde!
+050ea142	Turnul e cât Ursulețul de înalt! Dărâmă-l!
+da20c00f	Aruncă mingea în cerc!
+fe83b728	Sus, sus, sus! Zmeul zboară pe cer.
+11952d67	Uiii! Mașina coboară în viteză pe rampă.
+26f50c3c	Cu ce jucărie vrei să te joci? Întreabă Ursulețul cu tabla.
+40d79410	Fâș! Ursulețul zboară cu baloanele.
+cd468ccf	Da, e în regulă
+24be6e07	Da, și asta e în regulă: {0}. Poftim!
+abb7438c	Ai cerut mai mult de {0} ori. Mai mult, mai mult, mai mult!
+4926e184	Ai cerut: {0} și te-ai jucat cu asta.
+b1ff9c9b	I-ai spus Ursulețului „Nu” și ai cerut din nou. Așa s-a rezolvat!
+3a434d83	Propoziția ta

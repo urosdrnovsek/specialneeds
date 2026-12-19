@@ -1,6 +1,7 @@
 // Application state: the child's profile, goals and practice records, saved through AppStorage
 // (the allowlisted, recoverable storage layer shared with the classic library).
 import { STARTER_GOALS } from '../data/goals.js';
+import { tr } from './i18n.js';
 
 const KEY = 'spotmatch-next-v1';
 const MEDIA = 'spotmatch-next-media-v1';
@@ -26,6 +27,7 @@ export function defaultChild() {
     activities: 3, // activities per session before the reward
     taught: ['s', 'a', 't', 'p', 'i', 'n', 'm', 'd', 'g', 'o', 'c', 'k', 'e', 'u', 'r', 'h', 'b', 'f', 'l'],
     lock: false, // hold to open the grown-ups area
+    lang: '', // the app's language (see core/i18n.js); '' = from the browser until a grown-up chooses
     setUp: false
   };
 }
@@ -161,7 +163,7 @@ export function importData(text) {
   try {
     data = JSON.parse(text);
   } catch {
-    throw Error('This file is not a Spot & Match practice file.');
+    throw Error(tr('This file is not a Spot & Match practice file.'));
   }
   let saved = data?.state,
     files = data?.media;
@@ -170,21 +172,23 @@ export function importData(text) {
     const raw = data.data?.['spotmatch-next-v1'];
     if (typeof raw !== 'string')
       throw Error(
-        'This device backup has no practice from the play app. Restore it in the classic library: My practice → Keep your practice safe.'
+        tr(
+          'This device backup has no practice from the play app. Restore it in the classic library: My practice → Keep your practice safe.'
+        )
       );
     try {
       saved = JSON.parse(raw);
       const m = data.data['spotmatch-next-media-v1'];
       files = typeof m === 'string' ? JSON.parse(m) : null;
     } catch {
-      throw Error('This file is not a Spot & Match practice file.');
+      throw Error(tr('This file is not a Spot & Match practice file.'));
     }
   } else if (data?.app !== 'spot-and-match-next')
-    throw Error('This file is not a Spot & Match practice file.');
+    throw Error(tr('This file is not a Spot & Match practice file.'));
   const next = hydrate(saved);
-  if (!saved || next.version !== 1) throw Error('This file is not a Spot & Match practice file.');
+  if (!saved || next.version !== 1) throw Error(tr('This file is not a Spot & Match practice file.'));
   const check = storage()?.valid;
-  if (check && !check(KEY, JSON.stringify(next))) throw Error('This practice file could not be read.');
+  if (check && !check(KEY, JSON.stringify(next))) throw Error(tr('This practice file could not be read.'));
   let added = 0,
     mediaSkipped = false;
   if (files && typeof files === 'object' && !Array.isArray(files)) {

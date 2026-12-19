@@ -3,6 +3,7 @@
 // order of the plan. A part added too early does not fit and the build says why (“the sail needs the
 // mast first”). When the last part is on, the raft sails, the tree house lights up, the kart rolls.
 // Following a multi-step visual plan: planning and sequencing (executive function).
+import { tr, localize } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { picture, label } from '../../data/vocab.js';
 import { pickTarget } from '../../engine/session.js';
@@ -49,6 +50,7 @@ export const BUILDS = {
     ]
   }
 };
+localize(BUILDS, '*');
 const EXTRAS = ['hammer', 'paintbrush', 'bucket', 'kite', 'pillow', 'umbrella'];
 
 export const icon = `<svg viewBox="0 0 64 64" aria-hidden="true" class="act-icon"><rect y="44" width="64" height="20" fill="#5aa9d6"/><rect x="8" y="38" width="48" height="8" rx="4" fill="#b07a45" stroke="${O}" stroke-width="3"/><path d="M30 38V8" stroke="${O}" stroke-width="4"/><path d="M32 10L52 34H32Z" fill="#fff4d6" stroke="${O}" stroke-width="3" stroke-linejoin="round"/></svg>`;
@@ -126,14 +128,14 @@ export default {
   },
   say: t =>
     t.n
-      ? `Step ${t.n + 1}: what does the plan say now?`
-      : `Let’s build a ${t.name}! Follow the plan: step 1, 2, 3, 4.`,
-  model: t => `Step ${t.n + 1}: ${t.steps[t.n].words}. Use the ${label(t.steps[t.n].part)}.`,
+      ? tr`Step ${t.n + 1}: what does the plan say now?`
+      : tr`Let’s build a ${t.name}! Follow the plan: step 1, 2, 3, 4.`,
+  model: t => tr`Step ${t.n + 1}: ${t.steps[t.n].words}. Use the ${label(t.steps[t.n].part)}.`,
   cue: t => `[data-act="part"][data-arg="${t.steps[t.n]?.part}"]`,
   view(t, st) {
     const done = t.n >= t.steps.length;
     return html`<div class="raft">
-      <ol class="raft-plan" aria-label="The plan">
+      <ol class="raft-plan" aria-label="${tr`The plan`}">
         ${t.steps.map(
           (s, i) =>
             html`<li class="${i < t.n ? 'done' : ''} ${i === t.n ? 'now' : ''}">
@@ -145,11 +147,11 @@ export default {
         class="raft-build ${done ? 'finished' : ''}"
         data-drop="build"
         role="img"
-        aria-label="The ${t.name}, ${t.n} of ${t.steps.length} steps done"
+        aria-label="${tr`The ${t.name}, ${t.n} of ${t.steps.length} steps done`}"
       >
         ${raw(buildArt(t.target, t.n, done))}
       </div>
-      <div class="raft-tray" role="group" aria-label="Parts">
+      <div class="raft-tray" role="group" aria-label="${tr`Parts`}">
         ${t.tray
           .filter(p => !t.steps.slice(0, t.n).some(s => s.part === p))
           .map(
@@ -175,7 +177,9 @@ export default {
       if (p !== step.part) {
         st.wrongId = p;
         const later = t.steps.find(s => s.part === p);
-        st.wrongSay = later ? later.needs || 'Not yet.' : `We don’t need the ${label(p)} for the ${t.name}.`;
+        st.wrongSay = later
+          ? later.needs || tr('Not yet.')
+          : tr`We don’t need the ${label(p)} for the ${t.name}.`;
         return 'wrong';
       }
       t.n++;
@@ -183,13 +187,13 @@ export default {
         st.sayNow = t.end;
         return 'right';
       }
-      st.sayNow = `${step.words}: done!`;
+      st.sayNow = tr`${step.words}: done!`;
       return 'step';
     }
   },
   drop(t, st, drag, drop) {
     return drop === 'build' ? this.act.part(t, st, drag) : undefined;
   },
-  praise: t => `You followed the plan and built the ${t.name}.`,
+  praise: t => tr`You followed the plan and built the ${t.name}.`,
   linger: () => 1400
 };

@@ -5,12 +5,13 @@
 // and offer their own short course. When every friend has been greeted the whole circle dances and the
 // ball goes all the way round. The page is about difference: we are all different, and we all play.
 import { html, raw } from '../core/html.js';
+import { tr } from '../core/i18n.js';
 import { getState, update } from '../core/store.js';
 import { say, stop as stopVoice } from '../core/voice.js';
 import { sound } from '../core/sound.js';
 import { reducedMotion } from '../core/util.js';
 import { KIDS, kidSvg, courseFor } from '../art/children.js';
-import { goalById, activityName } from '../data/goals.js';
+import { goalById, activityName, offered } from '../data/goals.js';
 import { TEMPLATES } from '../templates/index.js';
 import { BANDS, bandOf } from '../core/age.js';
 
@@ -43,25 +44,35 @@ const ageButtons = band =>
 function offerCard(k) {
   const band = bandOf(getState().child);
   const course = courseFor(k, getState().child);
-  const goals = course.goals.map(goalById);
+  // In other languages the English-only reading games are left out of the friend's list.
+  const goals = course.goals.map(goalById).filter(g => g && offered(g));
   return html`<div class="offer-card ${band !== '3-5' ? 'band-' + band : ''}" data-kid="${k.id}">
-    <div class="offer-age" role="group" aria-label="How old is the player? ${k.name}’s games change">
-      <span class="offer-age-label">Ages</span>${ageButtons(band)}
+    <div
+      class="offer-age"
+      role="group"
+      aria-label="${tr('How old is the player? {name}’s games change', { name: k.name })}"
+    >
+      <span class="offer-age-label">${tr('Ages')}</span>${ageButtons(band)}
     </div>
     <span class="offer-kid" aria-hidden="true">${raw(kidSvg(k, 'happy', '', band))}</span>
     <div class="offer-text">
       <p class="offer-hello">${k.hello}</p>
-      <p class="offer-problem"><span class="offer-at">At school:</span> “${k.problem}”</p>
+      <p class="offer-problem"><span class="offer-at">${tr('At school:')}</span> “${k.problem}”</p>
       <p>
-        <b>${k.name}’s games:</b> ${course.title}${band !== '3-5'
+        <b>${tr('{name}’s games:', { name: k.name })}</b> ${course.title}${band !== '3-5'
           ? html` <span class="offer-band"
-              >${band === '5-8' ? 'Explorer games' : 'Mission lab'} · ages
-              ${BANDS.find(b => b.id === band).name}</span
+              >${band === '5-8' ? tr('Explorer games') : tr('Mission lab')} ·
+              ${tr('ages {band}', { band: BANDS.find(b => b.id === band).name })}</span
             >`
           : ''}
-        <small class="offer-tip">Tap a game to play just that one.</small>
+        <small class="offer-tip">${tr('Tap a game to play just that one.')}</small>
+        ${goals.length < course.goals.length
+          ? html`<small class="offer-tip"
+              >${tr('Some of {name}’s games are in English only for now.', { name: k.name })}</small
+            >`
+          : ''}
       </p>
-      <ul class="offer-steps" aria-label="${k.name}’s games: tap one to play it now">
+      <ul class="offer-steps" aria-label="${tr('{name}’s games: tap one to play it now', { name: k.name })}">
         ${goals.map(
           g =>
             html`<li>
@@ -69,7 +80,10 @@ function offerCard(k) {
                 class="offer-game"
                 data-act="kidGame"
                 data-arg="${k.id}/${g.id}"
-                aria-label="Play ${activityName(g, getState().child)} with ${k.name}"
+                aria-label="${tr('Play {game} with {name}', {
+                  game: activityName(g, getState().child),
+                  name: k.name
+                })}"
               >
                 <span class="offer-icon" aria-hidden="true">${raw(TEMPLATES[g.template].icon)}</span
                 ><span>${activityName(g, getState().child)}</span
@@ -80,12 +94,23 @@ function offerCard(k) {
       </ul>
     </div>
     <button class="big-btn go offer-go" data-act="withKid" data-arg="${k.id}">
-      ▶ Play all with ${k.name}
+      ▶ ${tr('Play all with {name}', { name: k.name })}
     </button>
   </div>`;
 }
 
+const voiceLabel = on =>
+  on
+    ? tr('Voice on. Turn it off so a grown-up can read aloud')
+    : tr('Voice off: a grown-up reads. Turn the voice on');
+const voiceInner = on =>
+  String(
+    html`<span aria-hidden="true">${on ? '🔊' : '🔇'}</span
+      ><span class="wide-only"> ${on ? tr('Voice on') : tr('Voice off')}</span>`
+  );
+
 /** An SVG string as a node, to swap one picture without re-rendering the page. */
+
 function svgNode(svg) {
   const t = document.createElement('template');
   t.innerHTML = svg;
@@ -174,35 +199,40 @@ export function entranceView() {
   }
 
   return {
-    title: 'Welcome',
+    get title() {
+      return tr('Welcome');
+    },
     render() {
       const { child } = getState();
       return html`<section class="entrance">
         ${raw(SKY)}
         <header class="entrance-top">
           <p class="brand"><span class="brand-dot" aria-hidden="true"></span>Spot &amp; Match</p>
-          <button class="games-btn" data-act="games"><span aria-hidden="true">🎲</span> All games</button>
+          <button class="games-btn" data-act="games">
+            <span aria-hidden="true">🎲</span> ${tr('All games')}
+          </button>
           <button
             class="games-btn voice-switch ${child.voice ? '' : 'off'}"
             data-act="voiceSwitch"
             aria-pressed="${child.voice ? 'true' : 'false'}"
-            aria-label="${child.voice
-              ? 'Voice on. Turn it off so a grown-up can read aloud'
-              : 'Voice off: a grown-up reads. Turn the voice on'}"
+            aria-label="${voiceLabel(child.voice)}"
           >
-            <span aria-hidden="true">${child.voice ? '🔊' : '🔇'}</span
-            ><span class="wide-only"> ${child.voice ? 'Voice on' : 'Voice off'}</span>
+            ${raw(voiceInner(child.voice))}
           </button>
-          <button class="grown-btn ${child.setUp ? '' : 'first'}" data-act="grown" aria-label="Grown-ups">
-            <span aria-hidden="true">🔑</span> Grown-ups${child.setUp
+          <button
+            class="grown-btn ${child.setUp ? '' : 'first'}"
+            data-act="grown"
+            aria-label="${tr('Grown-ups')}"
+          >
+            <span aria-hidden="true">🔑</span> ${tr('Grown-ups')}${child.setUp
               ? ''
-              : html`<span class="wide-only">: set up</span>`}
+              : html`<span class="wide-only">: ${tr('set up')}</span>`}
           </button>
         </header>
         <div class="circle-wrap scan-zone">
-          <h1 class="hello" tabindex="-1">Circle of friends</h1>
-          <p class="motto">We are all different — and we all play together.</p>
-          <div class="ring" role="group" aria-label="Friends in the circle">
+          <h1 class="hello" tabindex="-1">${tr('Circle of friends')}</h1>
+          <p class="motto">${tr('We are all different — and we all play together.')}</p>
+          <div class="ring" role="group" aria-label="${tr('Friends in the circle')}">
             <svg class="ring-path" viewBox="0 0 100 100" aria-hidden="true">
               <circle
                 cx="50"
@@ -222,13 +252,15 @@ export function entranceView() {
                   style="--i:${i}"
                   data-act="kid"
                   data-arg="${k.id}"
-                  aria-label="Say hello to ${k.name}. ${k.gain}."
+                  aria-label="${tr('Say hello to {name}.', { name: k.name })} ${k.gain}."
                 >
                   ${raw(kidSvg(k, 'happy', '', bandOf(child)))}<span class="kid-name">${k.name}</span>
-                  <span class="kid-gain" aria-hidden="true"><b>With ${k.name}:</b> ${k.gain}</span>
+                  <span class="kid-gain" aria-hidden="true"
+                    ><b>${tr('With {name}:', { name: k.name })}</b> ${k.gain}</span
+                  >
                 </button>`
             )}
-            <button class="play-btn" data-act="play" aria-label="Play">
+            <button class="play-btn" data-act="play" aria-label="${tr('Play')}">
               <span class="play-glow" aria-hidden="true"></span>
               <svg viewBox="0 0 100 100" aria-hidden="true">
                 <path
@@ -239,14 +271,14 @@ export function entranceView() {
                   stroke-linejoin="round"
                 />
               </svg>
-              <b>Play</b>
+              <b>${tr('Play')}</b>
             </button>
             <span class="ball" aria-hidden="true">${raw(BALL)}</span>
             <p class="kid-bubble" aria-live="polite" hidden></p>
           </div>
           <div class="entrance-offer" aria-live="polite">
             <p class="entrance-hint">
-              Tap a friend: they catch the ball and show you their games. Or press Play!
+              ${tr('Tap a friend: they catch the ball and show you their games. Or press Play!')}
             </p>
           </div>
         </div>
@@ -276,7 +308,7 @@ export function entranceView() {
           greeted.clear();
           const ring = el.closest('.ring'),
             bubble = ring.querySelector('.kid-bubble');
-          bubble.textContent = 'Everyone is here! We are all different, and we all play together!';
+          bubble.textContent = tr('Everyone is here! We are all different, and we all play together!');
           bubble.hidden = false;
           clearTimeout(bubbleTimer);
           bubbleTimer = setTimeout(() => (bubble.hidden = true), 5200);
@@ -287,7 +319,7 @@ export function entranceView() {
             passAround(ring, i);
           }, 800);
           setTimeout(() => ring.classList.remove('party'), 5200);
-          say('Everyone is here! We are all different, and we all play together!');
+          say(tr('Everyone is here! We are all different, and we all play together!'));
         } else say(`${k.hello} ${k.problem} ${k.offer}`);
       },
       play() {
@@ -304,14 +336,9 @@ export function entranceView() {
         // Only this button changes (a re-render would close a friend's open card).
         el.classList.toggle('off', !on);
         el.setAttribute('aria-pressed', String(on));
-        el.setAttribute(
-          'aria-label',
-          on
-            ? 'Voice on. Turn it off so a grown-up can read aloud'
-            : 'Voice off: a grown-up reads. Turn the voice on'
-        );
-        el.innerHTML = `<span aria-hidden="true">${on ? '🔊' : '🔇'}</span><span class="wide-only"> ${on ? 'Voice on' : 'Voice off'}</span>`;
-        if (on) say('Voice on.');
+        el.setAttribute('aria-label', voiceLabel(on));
+        el.innerHTML = voiceInner(on);
+        if (on) say(tr('Voice on.'));
       },
       ageBand(id, el) {
         update(s => (s.child.band = id));
@@ -335,7 +362,9 @@ export function entranceView() {
           ?.querySelectorAll('.age-btn')
           .forEach(b => b.setAttribute('aria-pressed', String(b.dataset.arg === id)));
         const band = BANDS.find(b => b.id === id);
-        say(`Games for ages ${band.name.replace('–', ' to ')}.`);
+        say(
+          tr('Games for ages {from} to {to}.', { from: band.name.split('–')[0], to: band.name.split('–')[1] })
+        );
       },
       games() {
         sound.right();

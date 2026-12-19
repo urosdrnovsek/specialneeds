@@ -1,0 +1,229 @@
+# src/templates/barrier.js
+e68bc614	kocka: {0}
+f73943ca	{0} Si zgradil? Pokaži odraslemu
+d2415f6d	{0} Primerjaj
+9b04852a	{0} Skrij
+5f30ef16	{0} Še ne
+3568db2d	Levo mesto
+76e8d942	Srednje mesto
+b661fec2	Desno mesto
+14d0b195	{0}: prazno.
+913024f3	{0} Sem postavi kocko: {1}.
+1d6c385e	{0} Pripravljen
+f25ca34b	{0} Enako
+f99a0a1d	{0} Odstrani kocko: {1}.
+7382b0b3	Vse tvoje kocke so na mizi
+719ea396	Počisti
+4296766a	Počisti besede
+a0710da0	Najdi kocko: {0}.
+fa1d950e	Odrasli: zgradite in nato tapnite Skrij.
+4ba50a9c	Odrasli: to zgradite s svojimi kockami za pregrado, nato skrijte sliko.
+f54c2b0b	Odrasli: to zgradite s svojimi kockami za pregrado.
+bb9dffd2	Odrasli: poglejte svoje kocke in povejte. Imejte jih za pregrado.
+e82895f5	Odrasli: postavite svojo zgradbo poleg slike.
+a4e119e2	Odrasli: sedite za knjigo ali pokrovom škatle z enakimi kockami.
+92232b7b	Odrasli: naslednji zaslon je za vas.
+c6591558	Kocke odraslega
+b7eda37d	Je enako?
+810796bc	Poslušaj in gradi. Tapni kocko, nato tapni, kam gre. Potem primerjaj.
+a3f653d4	Poglej oboje. Če se ujemata, tapni Enako. Če ne, tapni Še ne in se pogovorita.
+5b308555	Ne glej do naslednje kartice
+8c5e9e6b	Jaz gradim
+777ad687	Jaz povem tebi
+52094cb0	Jaz povem tebi. Ne glej, medtem ko odrasli gleda sliko.
+3f304d52	Še ni enako. Pogovorita se, kaj je drugače, in to spremeni.
+12a33b7b	Zdaj tapni, kam gre.
+9bae6da7	na vrhu kocke
+f91c3ee7	Enako! Poslušal si in zgradil.
+2c3b6345	Enako! Ti si povedal, jaz sem zgradil. Jaz sem povedal, ti si zgradil.
+2bb04d4b	Začni s spodnjo kocko: »{0}«. Nato povej, kaj gre na vrh ali poleg nje.
+05c64edc	Tabla za pogovor
+4c0c57c4	Najprej tapni kocko, nato tapni sem.
+98ace8f5	Tapni Primerjaj.
+23693e92	Tapni zgornjo kocko, da jo odstraniš.
+333fe5f4	Povej odraslemu, kako naj zgradi: pokaži, uporabi znak, povej ali uporabi tablo.
+74a6a733	Ta stolp je dovolj visok. Poskusi drugo mesto.
+e4f0b588	Slika
+f3c71f8e	Obrni telefon. Je zgradba odraslega enaka kot na sliki?
+e21a2e8f	Kaj je drugače? Povej mi, kaj naj spremenim.
+29e4df98	Kar si povedal
+b272f0ae	Ko sta oba pripravljena, tapni Pripravljen.
+9639c21f	Tvoje kocke
+7c5277c9	Tvoja zgradba
+3cb2e977	Ti gradiš
+a0ea38ed	Ti gradiš! Poslušaj odraslega in zgradi tukaj.
+3e206be2	Ti poveš meni
+63a681e6	Ti poveš meni! Videl boš nekaj kock. Povej odraslemu, kako naj jih zgradi.
+f5d74c3b	Tvoje besede se pokažejo tukaj
+# src/templates/barrierwhich.js
+b9170aed	»Dolgo ali kratko?«
+4b3321cf	Še ni enako. Katero si mislil? S »spremeni« odstrani kocko, nato Medu povej znova.
+a09e93c7	še nič
+76aa5614	Enako! Medo je razumel, katero si mislil.
+7e9cff37	Reci »{0}«: {1}.
+72750092	Reci »{0}«.
+97601641	{size} {colour}
+c47b240b	Medo ne vidi tvojih kock. Povej mu, kako naj jih zgradi, od spodaj navzgor.
+84066b85	Medo na svojem stolpu še nima kock.
+9a483364	Medo ima dve kocki, obe: {0}. »Dolgo ali kratko?«
+d6cab11c	Medo ima dve kocki, obe: {0}. Reci »{1}« in »{2}«.
+daeabe3b	Medo posluša.
+58fd30a6	Medo postavi kocko na tla: {block}.
+420d826a	Medo postavi kocko na vrh: {block}.
+4aa8990d	Medo odstrani kocko: {0}.
+c1e25ab6	Medo: »Kocka – {0}. Katere barve?«
+4ee0e42a	Medo: »Nimam kocke te barve: {0}.«
+352fc80d	Medo: »Kocko te barve sem že porabil: {0}.«
+8aea9015	Medo: »Kocki te barve sem že porabil: {0}.«
+ceee2ac6	Medo: »Dolgo ali kratko?«
+1ab0773b	Medov stolp
+2bfb6657	Medov stolp je visok kot tvoj. S »spremeni« odstrani kocko.
+3bf25f6b	Medov stolp: {0}
+663e996b	Dolgo ali kratko?
+264abd77	Zgornja kocka ni enaka. Tapni »spremeni«, da jo odstraniš.
+a00fdb9c	Ta: kocka {0}
+e4242d60	Kaj gre na vrh? Povej Medu.
+2fd7a601	Tvoje kocke: {0}
+# src/templates/breakcard.js
+7668d0b4	»Odmor, prosim!« Ja, Medo lahko ima odmor. Odpelji ga v tihi kotiček.
+22b6b5c8	{0} Odmor, potem pa nazaj!
+7557bcd8	{0} Za Meda je preveč. Kaj lahko Medo reče?
+73e75b27	{0} Zdaj z njim počasi dihaj.
+aecd5373	kozarec vode
+f5631c09	mirna knjiga
+03b7c05c	mehka žogica za stiskanje
+80fc3c43	mehka odejica
+7268efa6	Končal sem
+7c365dfe	Končano? Medo še vedno želi: {0}. Najprej potrebuje le kratek počitek.
+2a13a47d	Nazaj: {0}
+7506619a	Bum! En nežen udarec. Medo je zaigral na boben.
+6e7bbd1f	Odmor, prosim
+0e53d0e0	Vdih … in izdih. Medo je malo mirnejši.
+078348dd	Počasi dihaj z Medom: tapni Meda ob vsakem vdihu.
+ce500528	Dihaj z Medom ({0} od {1})
+1fb0fffe	Klik! Zadnji košček je na mestu. Medo je sestavil sestavljanko.
+55e16bde	Končano! Medo je napisal zadnjo besedo.
+6d279005	pojesti kosilo
+52788b5d	dokončati pisanje
+afb67319	dokončati sestavljanko
+10337c10	dokončati nakupovanje
+5c24b81a	Daj Medu sendvič.
+dd7b74db	Daj Medu kartico »Odmor, prosim«.
+c062672a	Daj Medu sendvič
+bc58f4df	Pomagaj Medu napisati zadnjo besedo.
+25b36b4b	Pomoč? Medo to zna. Le zdaj je vsega preveč.
+b750ced7	Noter! Medo je končal nakupovanje.
+3abe85bb	Vdih … in izdih. Skoraj miren.
+4bab2d8f	Več
+617777f4	Več? Medo noče več hrupa in vrveža. Že tako je preveč.
+ab3626ff	Njam! Medo poje sendvič.
+74f204c7	Glasbena ura
+6b01158b	Glasbena ura je danes zelo glasna.
+534dde64	Zaigraj en nežen udarec na boben.
+8406d3b7	igrati na boben
+9130946f	Igraj na boben
+7af50764	Vstavi zadnji košček
+2c143443	Daj jabolko v voziček
+b5c2d87c	Daj jabolko v voziček.
+ce95d920	Vstavi zadnji košček v sestavljanko.
+a5c23b21	Tihi kotiček
+6a537957	Odpelji Meda v tihi kotiček.
+4826db0c	Medo je miren. Odmora je konec: pripelji Meda nazaj.
+018b77b8	Medo je miren. Odmora je konec! Pripelji Meda nazaj.
+5e84015d	Medo počasi pije vodo.
+7be9a205	Medo drži mehko odejico.
+a287d9fd	Medo je nazaj. {0}
+a1d7784e	Medo je v tihem kotičku. Kaj mu pomaga počivati?
+c1728089	Medo gleda mirno knjigo.
+1f60d0fd	Medo stiska mehko žogico.
+5b523d92	Velika sestavljanka
+54d1f998	Polna trgovina
+65cab76e	Jedilnica
+ae57d505	V jedilnici je hrupno in polno ljudi.
+c25a7f78	Sestavljanka je dolga in zahtevna.
+b35e70b0	Tihi kotiček
+aa044aa8	Trgovina je polna in svetla.
+66f8141c	Pisanje postaja težko.
+8e632dcc	Kaj Medu pomaga počivati
+fe174f42	Kaj Medu pomaga počivati? Daj mu eno.
+d3d6466d	Napiši zadnjo besedo
+5366e2ea	Čas za pisanje
+1155c561	Prosil si za odmor, počival in se vrnil!
+# src/templates/build.js
+d36f1d45	{0} se začne z {1}{2}. Najdi črko {3}.
+716e6fed	{0}. {1}! Sestavil si {2}.
+bed178bc	Sestavimo {0}. Kateri glas je prvi?
+13d29cd9	Črka {0}
+b247866a	Naslednji glas v {0}?
+9cc96e11	To se reče /{0}/. Poslušaj: {1}.
+# src/templates/calm.js
+3055759c	{0} Zdaj skupaj počasi dihajta.
+d428cabb	{0} od {1} vdihov
+1ed93935	{0} Medovi občutki so močni. Kaj bi Medu pomagalo?
+f4e20b0c	Močno
+45461202	Pihni
+56e96956	Upihni svečko
+f537647f	Upihni svečko.
+8f3ff0e7	Vdihni … povohaj rožo.
+63786709	Izdihni … fuuu.
+48ecdb45	Počasi dihaj z Medom: tapni mehurček za dih.
+7930bf9f	Mirno
+91783685	Izberi katero koli. Kaj pomaga tebi?
+a0687165	Daj Medu: {0}.
+8eca92cb	Vdih … in izdih. Malo mirnejši.
+73ec287c	Vdih … in izdih. Skoraj miren.
+35ada09e	Vdih … in izdih. Tapni mehurček ob vsakem počasnem vdihu.
+8e310679	V razredu je zelo glasno.
+976d1157	Premakni k Medu: {0}.
+4cd5f8d4	Zdaj tapni svečko in jo upihni. Počasi izdihni.
+74261b3c	Počasen vdih
+c74fd971	Majhno
+30219022	Manjše
+1f2ab546	Vohaj
+3b9d096c	Povohaj rožo
+f2a8d7f1	Povohaj rožo.
+9a79a0e3	Tapni rožo in jo povohaj. Počasi vdihni.
+e6ff972e	Medo mora čakati dolgo, dolgo časa.
+2fde9ebc	Medo močno objame medvedka.
+d0bfa4b3	Medo je spet miren. Pomagala sta: {0} in počasni vdihi. Pokaži odraslemu, kaj pomaga tebi.
+3552aa22	Medo gleda svojo najljubšo knjigo.
+570ae33e	Medo je izgubil igro.
+60f140b0	Medo si nadene slušalke. Hrup je zdaj tišji.
+bc39d7a3	Medo stiska mehko blazino.
+6aaa5403	Medo se zavije v odejo. Prijetno in toplo.
+0169e3e0	Medovi občutki: {0} od 3
+72f275e3	{0}. Zdaj ga daj Medu.
+acc914aa	Sestavljanka je pretežka.
+52462209	Trije počasni vdihi. Odlično.
+# src/templates/catch.js
+af9887a7	{0} – ujeto! {1}
+07cf8df5	{0} jo ima.
+6280235e	{0} ima žogo
+7e98a95f	{0} ima zdaj žogo. {1}
+26fb6862	{0} ima žogo!
+3c6a3062	{0} od {1} ulovov
+ff0e9dc7	{0}Vrzi:
+1b913bf1	{0}Vrzi prijatelju, ki
+dd3abc51	Avina očala pomagajo Avi videti jasno.
+6ea0cc22	Benova bela palica pomaga Benu najti pot.
+7e68c806	To je {0}, prijatelj, ki {1}.
+2ad91dbe	To je {0}.
+2220d3b8	Leov invalidski voziček pelje Lea povsod.
+727605a6	Lilyjina vrtavka pomaga Lily ostati mirna in pripravljena.
+37efd0eb	Mijina tablica izgovori besede, ki jih izbere Mia.
+7aee303c	Noahovi slušni aparati pomagajo Noahu slišati.
+20d21555	Samovi glušniki utišajo glasne prostore.
+6661b437	To je {0}. Najdi prijatelja, ki {1}.
+4739d263	To je {0}. Kje je {1}?
+9c45fdf7	Žoga: tapni prijatelja, da jo vržeš
+49a895bc	Vrzi žogo: {0}.
+2cc91b99	Vrzi žogo prijatelju, ki {0}.
+0895f72f	ima vrtavko
+a1828503	govori s tablico
+24d5dc2c	uporablja invalidski voziček
+d2ff05f7	uporablja belo palico
+61135573	hodi s hojco
+509dd101	nosi glušnike
+5aceb768	nosi slušne aparate
+f47e2612	nosi vijolična očala
+e261276a	Zarina hojca pomaga Zari varno hoditi.

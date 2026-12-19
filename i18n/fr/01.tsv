@@ -1,0 +1,198 @@
+# src/screens/entrance.js
+46c3f4d9	Les jeux de {name} :
+c51ba180	Les jeux de {name} : touche un jeu pour y jouer tout de suite
+31ac1df6	Âges
+7764671e	{band} ans
+f0ae1a18	Tous les jeux
+e32cbc4a	À l’école :
+e9609789	Le cercle des amis
+71448cd8	Tout le monde est là ! Nous sommes tous différents, et nous jouons tous ensemble !
+f043c43c	Jeux d’explorateur
+7bdca099	Les amis du cercle
+6f410c58	Jeux pour les {from} à {to} ans.
+738c5ae3	Espace adultes
+68bb95b0	Quel âge a l’enfant qui joue ? Les jeux de {name} s’adaptent
+63008cf5	Labo des missions
+5d12bd53	Jouer
+9faed9e7	Jouer à {game} avec {name}
+326db921	Tout jouer avec {name}
+22fd94b0	Dis bonjour à {name}.
+eafa3ec6	régler
+3498da51	Certains jeux de {name} sont pour l’instant en anglais seulement.
+9fa58580	Touche un ami : il attrape le ballon et te montre ses jeux. Ou appuie sur Jouer !
+1fadbed2	Touche un jeu pour ne jouer qu’à celui-là.
+32fb3eb3	Voix coupée
+b4e3009d	Voix coupée : un adulte lit. Activer la voix
+30b686da	Voix activée
+5038752a	Voix activée.
+b011c4b5	Voix activée. Coupe-la pour qu’un adulte lise à voix haute
+1ce19980	Nous sommes tous différents – et nous jouons tous ensemble.
+ca4f9dcf	Bienvenue
+267e8afb	Avec {name} :
+# src/screens/games.js
+6fa9f393	Choisis un jeu
+8bc7c89e	Choisis un jeu.
+1670a0fe	Indices
+546f23de	Jeux d’explorateur · 5–8 ans
+398ed329	Jeux
+f5401330	Jeux pour tous
+70f8bb9a	Accueil
+da29732e	Labo des missions · 8–12 ans
+2b7c08c3	Noms
+61e4adf4	Objets de la maison
+086054a7	Jusqu’à 10
+baa64d1c	Jusqu’à 5
+# src/screens/gate.js
+77dfd213	Annuler
+6b3c4d9d	Pour les adultes : combien font {a} + {b} ?
+# src/screens/grown.js
+519aee6b	« Seul » et les indices décrivent seulement le jeu ; un adulte a peut-être quand même aidé. « Avec un adulte » est ce que vous avez coché dans les Commandes adulte ; « Votre note » est votre réponse à la fin d’une séance. Les pauses et les arrêts anticipés sont un message de votre enfant, pas des échecs.
+03b4e70b	Tours « Tu voulais dire lequel ? » terminés : {n}. A précisé lequel avant que Nounours demande : {ahead} · l’a ajouté quand Nounours a demandé : {asked}.
+9e33d373	(par défaut)
+bd4bf5bf	(il faut {letters})
+ff8a8a14	(arrêté plus tôt)
+5d9a9274	{a} et {b} font 10
+5c6eb528	{classic} contient les anciens jeux et les notes de recherche sur lesquelles ils reposent.
+cd2fe091	{done} sur {n}
+8784c29e	{"one":"{done} jeu sur {n} terminé","other":"{done} jeux sur {n} terminés"}
+7b8525a7	{letter} (comme {word})
+c05b591d	{"one":"{n} paire","other":"{n} paires"}
+e66f0fcf	{"one":"{n} image","other":"{n} images"}
+75c56891	{"one":"{n} courte activité, puis {treats}.","other":"{n} courtes activités, puis {treats}."}
+51a5da2a	{"one":"{n} étape","other":"{n} étapes"}
+33040328	{"one":"{n} objet","other":"{n} objets"}
+7d85c632	{"one":"{n} tour","other":"{n} tours"}
+5e17a067	{"one":"{n} tour ces deux dernières semaines ; {own} sans indice dans le jeu.","other":"{n} tours ces deux dernières semaines ; {own} sans indice dans le jeu."}
+63871b9b	{"one":"{n} tour en deux semaines, {own} sans indice dans le jeu","other":"{n} tours en deux semaines, {own} sans indice dans le jeu"}
+7c7907f6	{"one":"{n} tour aujourd’hui.","other":"{n} tours aujourd’hui."}
+c7f9a022	{"one":"{n} tour.","other":"{n} tours."}
+c8835f38	les réglages de {name}
+555fd32c	motif {pattern}
+a4b171f5	{try} utilise {whose} (lettres apprises, mots personnels, âge et accès), pour que vous voyiez ce que l’enfant verrait. {demo} montre plutôt le contenu d’exemple du jeu.
+a2252945	Une copie contient le profil, les objectifs, les relevés d’entraînement, les photos et les enregistrements. Restaurer une copie remplace l’entraînement de cet appareil et ajoute ses photos et enregistrements. La sauvegarde de la bibliothèque classique (My practice → Keep your practice safe) contient aussi cet entraînement, avec les notes des cours classiques, et peut être restaurée ici ou là-bas.
+10e80a31	Une copie de l’entraînement, avec ses photos et enregistrements, a été enregistrée dans vos téléchargements.
+6fc02b45	Deviner n’est pas une erreur ; c’est justement le fait de demander que ce jeu entraîne. Voici ce qui s’est passé à l’écran ; observez si votre enfant demande quand il n’a pas compris dans une vraie conversation.
+86ab73f8	Environ {min}–{max} minutes.
+03f29f2f	À propos de votre enfant
+44ae5dce	Activités avant la récompense
+87537999	Ajouter un jeu pour aujourd’hui seulement
+67b2f988	Ajouter une photo
+5bd76edd	Ajouter parmi 1 100 images
+c08bc0ff	Ajouter des cibles
+8ce82b2f	Ajouter au plan
+db15804a	ajouté pour aujourd’hui
+ff9f1ff3	Âge
+5741e56a	Âge (facultatif)
+4572b799	tous les objectifs
+6d47bb90	Tous les anciens jeux, cours, aventures de lecture et notes de recherche sont toujours là, inchangés.
+badbe6e1	Réponse montrée
+e501423c	réponse montrée par le jeu
+7f1d0dda	Dans « Demande à Nounours », toute demande est juste : ceci montre donc ce que votre enfant a choisi de demander.
+ed694748	Poser une question d’adulte (un petit calcul) avant d’ouvrir cet espace
+a5b57ce2	{"one":"a demandé en premier une fois","other":"a demandé en premier {n} fois"}
+813d4bcb	{"one":"a demandé une pause","other":"a demandé {n} pauses"}
+76b2d492	A demandé de l’aide
+d4588d92	L’a demandé
+6e7263ae	À la maison :
+bccda735	À la fin de chaque séance, votre enfant choisit une récompense. Choisissez celles à proposer.
+b52b36b7	Retour
+8dfc9bee	Retour au cercle
+17ce4bb6	Les deux (dessus et à côté)
+4af98794	Les deux sont bien : la seconde est la réparation que ce tour entraîne. Voici ce qui s’est passé à l’écran ; c’est à vous d’observer si votre enfant le fait dans une vraie conversation.
+4a13c6a0	Construis : {thing}
+1c4fef04	Mot construit sans mauvaise lettre et sans aide : {done} sur {n}
+3c8c5019	Voix de femme calme (automatique : {name})
+7aea1a84	Voix de femme calme (automatique)
+e75d8241	L’emporter dans la journée
+9db2060d	Vérifier dans la vraie vie
+6842c74c	Enfant
+41af93ff	Les enfants comprennent souvent mieux leur propre tasse qu’un dessin de tasse. Dans Objectifs, touchez une cible pour ajouter une photo ; la boutique montre alors votre photo un tour sur deux. Enregistrez un mot avec votre propre voix : il sera utilisé à la place de la voix de l’ordinateur.
+883d7b7b	Choisissez ce qu’il faut travailler. Chaque séance prend les objectifs travaillés il y a le plus longtemps. Touchez une cible pour voir ses chiffres, ajouter une photo ou enregistrer le mot.
+38905cd0	A choisi le sens du premier coup, sans aide : {done} sur {n}
+ba09a6e9	Choisi
+8e7a7755	Tout effacer…
+72cbe41b	Tasses
+07dacc4c	Supprimer l’enregistrement : {phrase}
+e52c854d	Démo
+97f286b5	p. ex. tasse, chien, toboggan
+8a1cb797	Chaque activité utilise le même bouton d’aide, les mêmes étoiles et la même récompense à la fin. Essayez-en une avec votre enfant (essayer ne change pas les progrès) ou ajoutez-la au plan.
+6c2a43ff	Tout est enregistré uniquement dans ce navigateur sur cet appareil. L’application n’a pas de comptes et n’envoie les données de votre enfant nulle part ; la parole n’utilise que des voix qui fonctionnent sur cet appareil.
+d1cfe99c	Tout a été effacé de ce navigateur : cette application et la bibliothèque classique. Les copies téléchargées ne sont pas concernées ; supprimez ces fichiers vous-même.
+0dd8e60d	Tout fonctionne en touchant. Ce qui se fait glisser peut aussi se toucher : touchez l’objet, puis l’endroit où il va (ou seulement l’endroit). Le clavier fonctionne avec Tab et Entrée, et les flèches vont à l’élément suivant du jeu dans cette direction. Pour un contacteur unique, choisissez {switch} dans les Réglages de l’enfant ; les choix s’allument tour à tour et le contacteur (Espace ou Entrée) choisit. {look} convient au suivi du regard et aux pointeurs de tête.
+76e2f43a	Tout, y compris les retours
+b74bdee9	Terminer
+68a4fd27	Selon l’âge
+42e88806	A trouvé un autre moyen
+9fdd7c37	Jeux pour les âges
+8b14d735	Jeux pour : {area}
+f90e72ff	Indice lumineux
+33483d2c	indice lumineux utilisé
+48d8c627	Objectifs
+c555d53a	Verrou adultes
+3ffed489	Rubriques pour adultes
+5d9a0b7a	{"one":"a deviné une fois","other":"a deviné {n} fois"}
+022cb064	Bonjour. On joue ensemble ? Tu trouves la tasse ?
+25c80b95	L’aide arrive partout par les mêmes étapes :
+f08d585d	L’aide est montrée tout de suite et diminue à mesure que votre enfant réussit. Bien pour les nouvelles compétences et pour les enfants que les erreurs contrarient.
+6f471270	Aide la dernière fois
+790b614e	Masquer toute la bibliothèque
+23118fc4	Comment se passe une séance
+7628e479	Comment l’enfant répond-il ?
+2e871c62	Comment l’aide est donnée
+abae5f9d	Ce que dit la voix
+492f80d5	Comment il répond
+4bf92644	Comment l’enseigner
+ffe1b3cf	Comment votre enfant a résolu :
+736b0dbe	Ces deux dernières semaines :
+75009b4d	Dans le plan
+d98a2c44	Dans le plan : {games}. Vous pouvez le modifier à tout moment dans Objectifs.
+211ea987	C’est un outil d’entraînement à utiliser ensemble, par un adulte et un enfant, autour des mots du quotidien, des routines, des demandes, des lettres et du calme. Il ne pose pas de diagnostic, et les chiffres ne prouvent pas qu’une compétence est acquise ni que l’entraînement aide. Parlez des objectifs avec l’orthophoniste, l’enseignant ou d’autres professionnels de votre enfant ; ils peuvent définir les cibles ici.
+a3fd8aaa	Ses notes de cours se restaurent séparément, dans la bibliothèque classique : My practice → Keep your practice safe.
+79a3488f	Ses photos et enregistrements étaient trop lourds pour ce navigateur et ont été laissés de côté.
+89b86ab0	Langue
+db07be18	Langues
+f123721a	Dernier choix pour se calmer : {choice} ({date}). Proposez-le pour de vrai quand les émotions sont fortes.
+16f3b7a0	Dernière séance : {date}, {done} activités sur {n} (arrêtée plus tôt, ce qui est très bien).
+6a5ea768	Dernière séance : {date}, {done} activités sur {n}.
+3a552046	La dernière fois : {way}. Toutes les façons sont bonnes.
+1cf6d898	Acquis
+cd970655	Acquis (toucher pour annuler)
+d76e786f	On joue
+69c35c50	on joue
+ac0d49ea	Les jeux de lettres et de mots n’utilisent que ces lettres. Ajoutez une lettre quand elle a été apprise en dehors de l’écran.
+1e61f257	Lettres apprises jusqu’ici
+b8100f5b	Bibliothèque
+d525a6da	Faciliter la réponse
+c1e3c905	Marquer comme acquis
+46f78eb4	Plus de cartes pour la maison
+b1b83d87	Prénom ou surnom (affiché dans le cercle)
+6403f2b7	Nouveau
+382a5a13	Nouvelle photo
+bc981983	Suivant
+5dd544e0	Pas de compte ni de pistage. Le profil, l’entraînement, les photos et les enregistrements restent uniquement dans ce navigateur. Utilisez {save} dans les Réglages de l’enfant pour garder une sauvegarde ou changer d’appareil.
+70f5833b	Aucun objectif choisi pour l’instant : voici donc des jeux pour l’âge de votre enfant. Choisissez des objectifs dans {goals} et ils guideront chaque séance.
+af74352e	Pas d’aide au début. Chaque essai qui ne convient pas, ou un appui sur Aide, en ajoute un peu plus.
+e2a84d55	Sans indice dans le jeu pour {own} des {of} derniers. Dernier : {date}.
+72e06609	aucun indice utilisé dans le jeu
+21f9bd69	Aucune image trouvée pour « {query} ».
+31e12aeb	Pas encore d’entraînement. Lancez une séance depuis {today}.
+644b345a	Pas encore de cartes enregistrées.
+7f789a9e	Pas encore de tours ces deux dernières semaines.
+f3083fb0	Pas encore de tours aujourd’hui.
+d573af1c	Aucun mot ne peut encore être utilisé.
+0bafbecd	Aucun des jeux prévus ne peut être joué maintenant.
+bbba5e25	Pas dans la séance du jour :
+2f7ae906	Pas encore travaillé.
+8de95fd5	Pas encore
+5ae105df	rien pour l’instant (choisissez un ou deux jeux)
+7e1505dd	Maintenant : {band}
+e218bb4f	Les plus grands ont des versions plus difficiles des mêmes jeux (plus de choses à trouver et à retenir, compter à partir d’un nombre et additionner) et leurs propres histoires (perdre une partie, un nouvel élève à la cantine, une interro demain). L’enfant peut aussi choisir sur l’écran d’accueil.
+4183da1f	{"one":"À l’écran, sur {n} mot ({words}) :","other":"À l’écran, sur {n} mots ({words}) :"}
+083f2fab	Seul (5 derniers)
+2d69afc9	Seulement les consignes et les mots courts (recommandé)
+0ab8d10f	Seules les voix qui fonctionnent sur cet appareil sont listées et utilisées. Les voix en ligne proposées par certains navigateurs (par exemple les voix Google dans Chrome ou les voix « Online (Natural) » dans Edge) envoient les mots au fournisseur de la voix : l’application ne les utilise donc pas. Les meilleures voix s’appellent souvent « Améliorée » (Enhanced) ou « Premium » ; sur iPhone et iPad, on peut en télécharger d’autres dans Réglages → Accessibilité → Contenu énoncé → Voix. Pour le son le plus chaleureux, enregistrez votre propre voix ci-dessous.
+f44e7a34	Ouvrir la bibliothèque classique →
+4e520d93	Peinture : le pinceau manque
+678c00db	Photo enregistrée sur cet appareil.
+490edfe5	Assiettes
+3eb204ca	Le jeu demandera quoi faire à la place.

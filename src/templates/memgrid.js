@@ -2,6 +2,7 @@
 // hides the stars when ready, then puts the stars back where they were. Placing the last star checks
 // the pattern; if some are wrong the child sees which, looks again and tries again. Later rounds have
 // more stars and a bigger grid. Nothing is timed: the child decides when to hide.
+import { tr } from '../core/i18n.js';
 import { actionLabel } from '../art/actions.js';
 import { html, raw } from '../core/html.js';
 import { pickTarget } from '../engine/session.js';
@@ -28,15 +29,15 @@ export default {
   say: t =>
     t.phase === 'look'
       ? t.looks > 1
-        ? 'Look again. Tap Hide when you remember.'
-        : `Remember where the ${t.cells.length} stars are. Then tap Hide.`
+        ? tr('Look again. Tap Hide when you remember.')
+        : tr`Remember where the ${t.cells.length} stars are. Then tap Hide.`
       : t.phase === 'check'
-        ? 'Some are in the wrong place.'
-        : 'Put the stars back.',
+        ? tr('Some are in the wrong place.')
+        : tr('Put the stars back.'),
   model: t =>
     t.phase === 'recall'
-      ? 'Say where they were: “top corner, middle…”. Then tap that square.'
-      : 'Say where the stars are: “top corner, middle…”. Then tap Hide.',
+      ? tr('Say where they were: “top corner, middle…”. Then tap that square.')
+      : tr('Say where the stars are: “top corner, middle…”. Then tap Hide.'),
   cue: t =>
     t.phase === 'look'
       ? '[data-act="hide"]'
@@ -49,10 +50,10 @@ export default {
     return html`<div class="memgrid">
       <p class="grid-count">
         ${t.phase === 'look'
-          ? html`<b>${t.cells.length} stars</b> · look carefully`
-          : html`<b>${t.placed.length} of ${t.cells.length}</b> stars back`}
+          ? html`${tr`${html`<b>${tr`${t.cells.length} stars`}</b>`} · look carefully`}`
+          : html`${tr`${html`<b>${tr`${t.placed.length} of ${t.cells.length}`}</b>`} stars back`}`}
       </p>
-      <div class="grid-board size-${t.size} ${t.phase}" role="group" aria-label="Grid">
+      <div class="grid-board size-${t.size} ${t.phase}" role="group" aria-label="${tr`Grid`}">
         ${Array.from({ length: n }, (_, i) => {
           const on = showStars ? t.cells.includes(i) : t.placed.includes(i);
           const state =
@@ -67,7 +68,7 @@ export default {
             class="grid-cell ${on ? 'on' : ''} ${state}"
             data-act="cell"
             data-arg="${i}"
-            aria-label="Row ${Math.floor(i / t.size) + 1}, square ${(i % t.size) + 1}${on ? ': star' : ''}"
+            aria-label="${tr`Row ${Math.floor(i / t.size) + 1}, square ${(i % t.size) + 1}${on ? tr(': star') : ''}`}"
             aria-pressed="${on ? 'true' : 'false'}"
             ${t.phase === 'recall' ? '' : 'disabled'}
           >
@@ -76,9 +77,13 @@ export default {
         })}
       </div>
       ${t.phase === 'look'
-        ? html`<button class="big-btn go" data-act="hide">🙈 I remember! Hide them</button>`
+        ? html`<button class="big-btn go" data-act="hide">${tr`🙈 I remember! Hide them`}</button>`
         : t.phase === 'check'
-          ? html`<button class="big-btn go" data-act="lookAgain" aria-label="Again: show the stars again">
+          ? html`<button
+              class="big-btn go"
+              data-act="lookAgain"
+              aria-label="${tr`Again: show the stars again`}"
+            >
               ${actionLabel('again')}
             </button>`
           : html`<p class="grid-pile" aria-hidden="true">
@@ -105,7 +110,7 @@ export default {
       if (t.placed.length < t.cells.length) return 'step';
       if (t.placed.every(x => t.cells.includes(x))) return 'right';
       t.phase = 'check';
-      st.wrongSay = 'Some are in the wrong place. Look again.';
+      st.wrongSay = tr('Some are in the wrong place. Look again.');
       return 'wrong';
     },
     lookAgain(t) {
@@ -115,5 +120,5 @@ export default {
       return 'say';
     }
   },
-  praise: t => `All ${t.cells.length} stars in the right place!`
+  praise: t => tr`All ${t.cells.length} stars in the right place!`
 };

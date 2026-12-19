@@ -1,0 +1,221 @@
+# src/screens/grown.js
+42ddcbdb	Zeige-Hinweis
+d328d8d4	Zeige-Hinweis genutzt
+5c137ded	{"one":"Übungsdatei wiederhergestellt, mit 1 Foto oder Aufnahme.","other":"Übungsdatei wiederhergestellt, mit {n} Fotos und Aufnahmen."}
+954319de	Übungsdatei wiederhergestellt.
+0c327cf1	„{goal}“ üben
+0541692f	Wird geübt
+3ed9f194	Drucken oder als PDF speichern
+cf01481f	Datenschutz
+ec7c829b	Datenschutzhinweis
+1b90271d	Fortschritt
+3a63bf67	Letzte Übungseinheiten
+1c54132b	Aufnehmen
+3a32b23f	Neu aufnehmen
+1c5e81d1	Nehmen Sie diese mit Ihrer Stimme auf; sie werden statt der Computerstimme verwendet. Wörter für jeden Übungsinhalt können unter Ziele aufgenommen werden.
+3be15b61	„{text}“ aufgenommen.
+efc38724	Aufnahme … jetzt sprechen
+f059d5f0	Aus der Liste entfernen
+c8f5eda8	Foto entfernen
+1ebdc276	Diese Aktivität wiederholen
+ba7c2578	Kopie wiederherstellen
+98cc5e59	Gelernte Buchstaben ansehen
+9432c523	Reihen (daneben)
+180ab684	Hat „fertig“ gesagt
+8aacb53f	{"one":"einmal „nicht das“ gesagt","other":"{n}-mal „nicht das“ gesagt"}
+8dcbcddf	{"one":"bei 1 Runde „nicht das“ gesagt","other":"bei {n} Runden „nicht das“ gesagt"}
+9056f96b	Kopie speichern
+bce06414	Suchen
+7007855c	Vorführung von {game} ansehen
+ad506cd7	Fortschritt ansehen →
+4e7efc9d	Karten für zu Hause ansehen
+95427182	Im echten Leben gesehen
+9e2c6320	Übungseinheit und Belohnungen
+a5041fda	Einrichten
+63eb9865	Für Ihr Kind einrichten
+449f8877	Kurze Karten, um die Idee eines Spiels abseits des Bildschirms mit echten Dingen auszuprobieren. Lesen Sie eine, legen Sie das Gerät weg und probieren Sie es aus, wenn es Ihnen beiden passt.
+16206218	Erst zeigen, dann ausblenden
+72c621e7	Ganze Bibliothek zeigen
+65f3f0f1	Setzen Sie sich zu Ihrem Kind. Sagen Sie jede Anweisung einmal und warten Sie dann. Der Hilfe-Knopf gibt Schritt für Schritt mehr Hilfe.
+99dd0ade	Bisher
+fa498519	Leise Töne
+e1d35505	Gelöst
+a0c9a117	Einige Ihrer eigenen Wörter brauchen noch nicht gelernte Buchstaben und warten deshalb:
+44b801d7	Einige gespeicherte Übungsdaten konnten nicht gelesen werden und wurden sicher beiseitegelegt. Neue Übung wird normal gespeichert.
+e7918985	Anweisungen und Wörter sprechen
+8096976b	Anweisungen laut sprechen
+cfa1db7f	Sprechtempo
+2e1b074b	Löffel
+ee54ba0c	Übungseinheit starten
+bae7d5be	Stand
+cdde4f20	Schritte
+12e46e68	{"one":"einmal vor dem Ende aufgehört","other":"{n}-mal vor dem Ende aufgehört"}
+24fc464a	in Runde {n} aufgehört
+adb14a77	Herausnehmen
+61ad50a9	Übungsinhalt
+d35260a0	Übungsinhalte
+708f19db	Diese Datei konnte nicht gelesen werden.
+e8b24686	Die klassische Bibliothek
+c786a376	Die klassische Bibliothek gibt es vorerst nur auf Englisch.
+8ab18d3e	Der Hilfe-Knopf
+2687f7fb	{"one":"Die letzte Runde:","other":"Die letzten {n} Runden:"}
+92088a6c	Die letzten zwei Wochen
+e441aab2	Die Spiele zu Buchstaben und Lauten, Wörterbauen, Reimen und Wortbedeutungen sowie das Puppentheater (Satzstellung) gibt es vorerst nur auf Englisch: Sie beruhen auf englischer Schreibung, Lauten und Grammatik, und gute Fassungen brauchen eigene Inhalte für jede Sprache.
+0f951916	Das Mikrofon ist nicht verfügbar. Prüfen Sie die Berechtigung des Browsers für diese Seite.
+a3591491	Die Übersetzungen sind neu und werden noch von Muttersprachlern geprüft.
+54e77f37	Die Belohnung
+b139cd55	Diese ändern die Bedienung, nicht das Spiel: Ihr Kind behält dieselbe Aktivität für sein Alter und dieselbe Stufe. Sprechen, Gebärden, Zeigen, Blicken und eine Kommunikationshilfe zählen alle als Antwort.
+405813cd	Diese ändern das Lernen: welche Spiele, wie schwer sie sind und wie Hilfe gegeben wird. Die Fähigkeiten selbst wählen Sie unter {goals}.
+dfe57b26	Diese Zahlen zeigen, was auf dem Bildschirm passiert ist. Nur Sie können beurteilen, ob Ihr Kind ein Wort oder eine Fähigkeit im Alltag nutzt; „gelernt“ ist deshalb immer Ihre Entscheidung.
+06ef18f6	Sie bleiben gespeichert und kommen von selbst zurück, wenn diese Buchstaben als gelernt markiert sind (Kindeinstellungen).
+29153b73	Dieser Browser hat keine eingebaute Stimme. Ihre eigenen Aufnahmen werden weiterhin abgespielt.
+7758a243	Dieser Browser speichert gerade nicht (privater Modus oder gesperrter Speicher). Die Übung funktioniert, wird aber vergessen, wenn die Seite geschlossen wird. Nutzen Sie Kind → Kopie speichern, um sie zu behalten.
+af65ef2a	Dieser Browser zeigt keine Stimme für {language}, die auf diesem Gerät läuft; die App bleibt daher stumm und die Wörter bleiben auf dem Bildschirm. (Online-Stimmen werden nicht verwendet: Sie würden die Wörter an den Anbieter senden.) Ihre eigenen Aufnahmen werden weiterhin abgespielt.
+25aae190	Dieser Browser hat der App nicht erlaubt, alles zu entfernen. Löschen Sie zur Sicherheit die Daten dieser Seite in den Browser-Einstellungen.
+2f279221	die Einstellungen dieses Kindes
+978a87bc	So kann die App Ihr Kind ansprechen. Es wird nur in diesem Browser auf diesem Gerät gespeichert und nirgendwohin gesendet. Ein Vorname oder Spitzname reicht; in der Schule nehmen Sie einen Spitznamen.
+5ed8851b	So lief es auf dem Bildschirm; das ist kein Lesetest. Hören Sie Ihrem Kind beim Lesen der Wörter zu, um sein Lesen einzuschätzen.
+4f22d910	Damit wird alles entfernt, was diese App in diesem Browser gespeichert hat: Profil, Ziele, Übung, Fotos und Aufnahmen sowie Notizen, Fortschritt und Einstellungen der klassischen Bibliothek. Heruntergeladene Kopien sind nicht betroffen.
+24345a14	Heute
+1623f1fc	Heutige Übungseinheit
+ff78fc62	Türme (oben drauf)
+b0201262	Belohnungen zur Auswahl am Ende
+72677028	Ausprobieren
+b18ddbc0	{game} ausprobieren ({whose})
+758bd36c	noch einmal versuchen
+349f4466	Erst versuchen, dann Hilfe
+0fd29c2d	Zu Hause ausprobieren
+cbfc770f	Stimme testen
+3037e104	Runden
+d152e53e	Bis dahin wird dieses Spiel in keiner Übungseinheit angeboten.
+6f6a2858	Standard verwenden
+4c396dc5	Verwendet die bisher gelernten Buchstaben (Kindeinstellungen): {letters}.
+3091c844	Stimme
+33aee5d1	Stimme und Ton
+ea604e02	Warten auf Buchstaben:
+40edf8e3	Gießen: Die Gießkanne fehlt
+b782f855	Antwortweg
+c0facdd1	Spielweisen
+ab399058	gut gemacht
+4231fc9c	Hat auf dem Bildschirm 3-mal hintereinander geklappt. Kann Ihr Kind es auch im echten Leben?
+51f61423	Was üben wir?
+053a3b41	Was die Forschung sagt:
+dcc72b89	Was diese App ist und was nicht
+f78c2b8e	Was geübt wird
+8f7f59ed	Was möchtest du heute üben?
+c473e0c9	{"one":"Als Teddy unklar war (bei 1 Runde):","other":"Als Teddy unklar war (bei {n} Runden):"}
+81e01292	Welches meintest du? (lang oder kurz)
+00b15aa9	mit {name}
+d8b8033a	Bei {try} gibt ein unpassender Versuch einen Schritt mehr Hilfe. Bei {show} beginnt die Hilfe hoch und nimmt ab, je erfolgreicher Ihr Kind ist. Die größte genutzte Hilfe wird bei jeder Runde gespeichert, daher zeigt der Fortschritt, welche Runden einen Hinweis im Spiel brauchten. „Ohne Hinweis im Spiel“ beschreibt nur das Spiel: Vielleicht hat trotzdem ein Erwachsener für das Kind getippt oder gezeigt.
+d203eead	Ohne Alter: 3–5
+a929df0d	Einen Blick wert
+5cb0c569	Ja, alles löschen
+fde1df28	Ihre Notiz: {answer}.
+03329105	Ihr Kind wählt eine Belohnung, sieht oben den Bilderplan und macht ein paar kurze Aktivitäten. Jede Runde bringt einen Stern. Am Ende kommt die Belohnung. Es gibt nirgends eine Zeitbegrenzung: Nehmen Sie sich so viel Zeit wie nötig und nutzen Sie {break}, wann immer es hilft.
+4fbc88aa	Name oder Spitzname Ihres Kindes (optional)
+48cd18da	Ihre Daten
+efb97557	Ihre eigene Stimme
+fec44ccb	Ihre Fotos und Ihre Stimme
+# src/screens/homecard.js
+f0e4eab4	(optional, für Erwachsene)
+fe44e5e3	Für heute erledigt
+67bf7d38	Passt zum Spiel {game}.
+0e4b8279	Wenn noch nichts passiert
+c4dc6039	Für heute als erledigt markiert.
+5b221e9c	Drucken
+efc007a3	Speichern
+c0ae8f6e	Gespeichert
+eca2766a	Auf diesem Gerät gespeichert.
+9a5bff18	Gespeichert. Sie finden es wieder unter Für Erwachsene → Heute.
+849383a2	Zeig mir eine Runde
+a21e81cb	Die Antwort kann sein
+fc101c68	Wörter dazu
+67f10b12	Sie brauchen
+# src/screens/play.js
+7b7a874f	({whose}; nicht im Fortschritt gespeichert)
+2eca5ad9	(Beispielinhalte, nicht die Einstellungen dieses Kindes; nicht gespeichert)
+b16c7ac6	(optional)
+e386c59d	{"one":"{done} von {n} Stern","other":"{done} von {n} Sternen"}
+ef0c57d2	{list} und {last}
+33e44603	{"one":"{n} Stern","other":"{n} Sterne"}
+cf48d320	{name} kann schon {words} aus der Liste der App üben, mit den als gelernt markierten Buchstaben ({letters}).
+076fef6d	Am Ende: {treat}. Lass uns spielen!
+c83b7071	{word} braucht {letters}
+6cf3a671	Eine Erwachsenenfrage vor dem Spielen
+3bf7e4db	Eine Runde mehr
+279661ac	Eine Runde mehr: eine zusätzliche Runde in diesem Spiel (jetzt insgesamt {n}).
+910a8a8d	Nochmal: Anweisung noch einmal sagen
+c9750a17	Nochmal: Anweisung noch einmal zeigen
+5acf853b	Alles fertig! Jetzt ist Zeit für: {treat}.
+6963af2d	und {n} weitere
+885cd2a5	{"one":"und 1 weiteres Wort","other":"und {n} weitere Wörter"}
+fd30317f	Abseits des Bildschirms
+d9342847	Zurück zum Spiel
+3af45b33	Zurück zur Bibliothek
+27698c42	Bevor Sie das ausprobieren
+76332803	Andere Aktivität wählen
+722360c4	Vorführung
+8eb8e6a4	Schwierigkeit gehalten: Die übrigen Runden bleiben wie diese, jede mit einem neuen Gegenstand.
+d5958ec2	Meine Wortliste bearbeiten
+418096bc	Mehr Zeit
+2a32ac86	Fertig: für jetzt aufhören
+dca6fcde	Fertig! Du hast es geschafft, {name}!
+4777c33a	Fertig! Du hast es geschafft!
+8d7a954d	Fertig.
+37ec6ece	Erst spielen wir
+a995a990	Für Erwachsene
+9b88cee5	Für Erwachsene: Wie hat {name} heute mitgemacht?
+be50abf5	Erwachsene
+c1f58767	Steuerung für Erwachsene
+df91bb5f	Notizen und Steuerung für Erwachsene
+de7d16f6	Hilfe: {step}
+5e0bf17c	Wie {name} mitgemacht hat
+ac40e1ae	So helfen Sie
+092bca2c	Es hilft, Hilfe beim Erreichen des Bildschirms von Hilfe beim Denken zu unterscheiden. Die Runden ändern sich nicht.
+19c94755	Diese Schwierigkeit halten
+01d106bf	Diese Schwierigkeit halten: Die übrigen Runden bleiben wie diese, mit neuen Gegenständen (die Zahl der Runden ändert sich nicht).
+b442f546	Große Schaltflächen
+8edd453d	Los geht’s
+a910125a	Als Nächstes: {game}.
+4be07aed	Auch in der Liste der App gibt es noch kein Wort, das nur {letters} verwendet.
+296314db	Nicht das.
+febeb00d	Nicht das
+ffa2aec0	Nicht das. Hier ist ein anderes.
+b23679bd	An: Die Runden ab jetzt werden als „zusammen mit einem Erwachsenen“ gespeichert, nicht als allein geschafft.
+ed397c8f	Nur die zuletzt beendete Runde ändert sich, zum Beispiel wenn Sie dabei geholfen haben.
+5573762f	Nur die zuletzt beendete Runde ändert sich: Sie wird als „zusammen mit einem Erwachsenen“ gespeichert.
+b044a91c	Stattdessen {game} spielen
+576766d3	Nochmal spielen
+a7ef5cb0	Du spielst mit {friend}
+a75665fc	Die verfügbaren Wörter üben
+29166beb	Ruh dich aus, so lange du brauchst.
+76fb8296	Mit dieser Übungseinheit im Fortschritt gespeichert. Nochmal drücken, um es zurückzunehmen.
+9d4af690	Gespeichert.
+b4c2a1b3	Vorführung ansehen
+a6e2d9d0	Für heute aufhören
+29344dd2	Schalten Sie das ein, wenn Sie die Runden selbst führen (Hand über Hand, gemeinsam zeigen). Es bleibt für diese Übungseinheit an.
+fe8dd634	Zurückgenommen.
+d6873fd0	Danke, dass du mit {friend} gespielt hast.
+c4c1507e	Die App sieht nur Tippen und Ziehen. Sie kann nicht erkennen, ob ein Kind eine Fähigkeit gelernt hat oder ob ein Spiel ihm hilft; das beurteilen Sie und die Lehrkraft oder Therapeutin des Kindes.
+4350b4d0	Die Spiele
+80beec0e	Die letzte Runde wurde gemeinsam gemacht
+ba43eb57	die bisher gelernten Buchstaben (keine markiert)
+aa6f4fc9	Dann eine Belohnung. Welche?
+377a7502	Dann: {treat}
+1e808d6d	Es gibt noch keine Wörter, die nur {letters} verwenden. Sie können gelernte Buchstaben hinzufügen oder eine andere Aktivität wählen.
+c166402d	Heutiger Plan
+773fd0d1	Ausprobieren
+57f3d853	Ausprobieren verwendet {whose}, damit Sie sehen, was Ihr Kind sehen würde.
+c83c7d0c	Stimme aus. Ein Erwachsener kann die Wörter vorlesen.
+20b8580a	Wir machen das zusammen
+ec6479b1	Was es übt
+afb378f2	Was die Forschung sagt
+53503c58	Warum „{game}“?
+2720e90d	Du kannst eine andere Aktivität wählen.
+b3439cfa	Du hast es geschafft, {name}! Super!
+7d9a8160	Du hast es geschafft! Super!
+f7339bb0	Ihr Kind
+6983150e	Ihr Kind
+0e8ae2fb	Ihr Kind behält dieselbe Runde und dieselbe Stufe.
+10aa1be9	Ihre Wortliste für {game} braucht mehr gelernte Buchstaben.
+4859fdec	Ihre Wörter bleiben gespeichert und kommen von selbst zurück, sobald ihre Buchstaben gelernt sind.

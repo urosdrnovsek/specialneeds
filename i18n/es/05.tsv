@@ -1,0 +1,253 @@
+# src/templates/changeplan.js
+1a23bcc9	 (cambiado)
+182dba65	 (igual)
+56001a5b	 (por cambiar)
+9e141d1c	 Todo lo demás es igual. Ahora cambia tu plan.
+c6493241	 Es {0}.
+97dcd822	, hoy no
+5c257f2a	{0} y {1} han cambiado de sitio.
+2b821b76	{0} en lugar de: {1}.
+413cf076	{0}: hoy es {1}, no {2}.
+1dc78fff	{0}: hoy es {1}.
+dc5c874d	{0}: es {1}.
+d84ea56f	{0} va ahora en el puesto {1}.
+393f4ae4	{0} va hoy en el puesto {1}.
+72116c15	{0} es igual que siempre: {1}.
+f34760b3	{0} es igual que siempre.
+40ab0c06	{0} Mueve la tarjeta.
+ab19e627	{0} sigue siendo {1}, como siempre.
+4bed14eb	{0}: {1}. Seguimos teniendo {2}, pero en otro sitio.
+be743310	{0}: hoy no.
+e5a6de2f	{0}: ¿dónde va hoy?
+9d914bfc	Construcciones
+d731c626	Ocupado hoy
+51623b69	Cambia tu plan para que sea como el de hoy. Mueve cada tarjeta que ha cambiado.
+cb5424f6	Cambiado
+0c78a07f	Elegir un libro
+2db6ca7d	Elegir otra cosa
+6aa18165	Hoy se suspende: {0}. Elige otra cosa para hacer.
+958c43ff	Clase
+57130ea5	Cerrado hoy
+0e3c56af	Comedor
+9de36050	Dibujo
+bce82ad1	Busca qué más ha cambiado: quedan {0}.
+9da0107b	Primero elige una tarjeta de tu plan.
+a3b092bb	Salón de actos
+2cd977a9	Salón de actos preparado para una función
+a61d7e71	el saludo
+769669a6	Saludo
+fb5030b0	Necesito un minuto
+4c8e38cd	En lugar de: {0}
+f49f1d5a	En lugar de: {0}. Elige
+9bedd770	Está lloviendo, así que jugamos en el salón de actos.
+56f25346	Hace sol: la comida es un pícnic en el patio.
+1f9e3f5c	Biblioteca cerrada
+8310fd0b	Mira la fila {0}. Tu plan dice: {1}, {2}; la pizarra del profe es diferente.
+b30e78dc	Mira la pizarra del profe: ¿dónde va «{0}» hoy?
+585ecb76	Comida
+131260cb	Música
+7a15e7e3	Mi plan
+004c6e12	Mi plan (de siempre)
+4301ccc0	Mi plan, {0}: {1}, {2}{3}
+7196ab4b	Hoy se suspende: {0}. Va en «Hoy no».
+51f4f1d8	Hoy se suspende: {0}. Va en «Hoy no».
+1ed6717c	Hoy se suspende: {0}. ¿Qué te gustaría hacer en su lugar?
+e12e52c5	Hoy no hay música
+80beddf3	Hoy no
+c1e0123e	Hoy no{0}
+f880552c	el juego fuera
+d69cc39c	Pintura
+3ddbb551	Educación física
+9c5e0de2	Educación física y merienda cambian
+f8febd51	Hoy educación física y la merienda cambian de sitio.
+b31924d4	Comida de pícnic fuera
+0cd35974	Lugares
+b129e24d	Jugar fuera
+a68eb230	Patio
+9a10b95a	Puzles
+c6ffa871	Día de lluvia
+b76aee97	Igual
+c90361a3	Decir
+071a0788	Merienda
+b355b3d0	Hoy hay algo diferente. Mira tu plan y la pizarra del profe. Toca lo que ha cambiado.
+93590400	en la clase
+485e60d8	en el comedor
+e5cc0c77	en el salón de actos
+e2a232f2	El salón de actos está preparado para la función del cole, así que educación física es en el patio.
+64f7b5ea	en la biblioteca
+68f33cd5	Hoy la biblioteca está cerrada.
+8cda0d66	La profe de música no está, así que hoy no hay música.
+4a75e506	en el patio
+ca5eedd4	elegir un libro
+d63702c6	Hoy (pizarra del profe)
+3ab4c5d9	Hoy, {0}: {1}{2}
+c53fa502	Demasiado mojado hoy
+eff8640b	Hoy seguimos teniendo: {0}.{1}
+f9f44248	¿Qué ha cambiado?
+f793ca32	Qué es diferente hoy
+9c532a48	¿Qué te gustaría hacer en su lugar? Elige una.
+fc1df85f	¿Adónde voy?
+9d756449	Has elegido: {0}. En lugar de: {1}.
+fa0a78b0	¡Tu plan está listo!
+8ea46da5	Tu plan coincide con el de hoy. {0} Todo lo demás es igual.
+# src/templates/clarify.js
+c4e044c6	 Necesito el de tamaño grande.
+9fb8643f	 Necesito el de tamaño pequeño.
+2d7a2f56	{thing}, tamaño grande
+fee12100	{thing}, tamaño pequeño
+583584a7	¡Buena pregunta! {thing} de tamaño grande, por favor.
+d7feaaad	¡Buena pregunta! {thing} de tamaño pequeño, por favor.
+24c5ac8f	{thing}: es demasiado grande para mi bol.
+9b570a11	{thing}: es demasiado pequeño para mi bol.
+c564d9d7	{thing} de tamaño grande, por favor.
+df4ca348	{thing} de tamaño pequeño, por favor.
+05cbb46a	El de tamaño grande, como te dije.
+637ecaaa	El de tamaño pequeño, como te dije.
+2dccf9ec	 ¿Cuál crees que quería decir?
+0d030df5	¿{0}? Mmm, eso no es lo que dije. He murmurado: puedes pedirme que lo repita.
+00f2eb28	una caja con agujeros afilados
+8999c075	una taza honda con un mango largo
+cae84456	una pala plana con mango
+46e4ccdd	un cuenco pequeño con mango
+90191a4f	un rodillo largo y redondo
+5e12e132	un cuenco de malla con agujeros diminutos
+baf08994	El rodillo aplana la masa. Es un rodillo largo y redondo.
+6e373835	una ensalada
+7bc641a0	Las varillas sirven para batir. Tienen lazos de alambre en un mango.
+df869245	¿Me has oído? Puedes pedirme que lo repita.
+637480cd	mm-mm
+534ab2d6	Ahora: «{0}»
+c0ae8d5f	Claro: «{0}»
+0d5bac9f	Pásame esto, por favor: {0}.
+babc7910	Pásame el mm-mm, por favor.
+96604139	puntas en un mango
+0102daff	Repítelo
+46e6e246	¡Perdón, he murmurado! He dicho: «Pásame esto, por favor: {0}».
+4405e644	¡Tachán! Osito mezcla la ensalada con las pinzas. ¡Ensalada para todos!
+9dcc7e87	¡Tachán! La masa está batida y aquí están las tortitas.
+6a4cbce8	¡Tachán! La masa está estirada y aquí están las galletas.
+6befb71f	Toca «{0}».
+ab8f7499	Osito dice: «{0}»
+d9a280e1	¡La comida de Osito está lista!
+d7b37218	La cocina de Osito. En el bol: {0}.
+e7cef4a1	¡Gracias! Adentro. {0}
+7f910ff5	Eso no es: {0}. Si no conoces la palabra, puedes preguntarme qué es.
+004411d8	Eso es: {0}. Yo te pedí: {1}.
+6a581afb	Solo hay uno: {0}. {1}
+e5b15bc2	Cosas en la encimera
+cb1fd3f2	Las pinzas sirven para coger comida. Tienen dos brazos que pellizcan, como un pico.
+6bcd1b60	dos brazos que pellizcan
+d8baec73	¿Qué es eso?
+a6386c4c	¿Qué es qué? Ah, no me has oído. Pídeme que lo repita.
+0ba0840d	Cuando algo no está claro, puedes preguntarle a Osito.
+f9b0a114	¿Cuál?
+db7fe1ef	lazos de alambre en un mango
+a9d1abe2	¡Sí, ese, buena suposición! La próxima vez puedes preguntar «{0}».
+f11c76f2	Preguntaste cuando no entendías.
+9c8e2a07	¡Conoces esto: {0}! Está ahí, en la encimera.
+8f366484	¡Te diste cuenta de que no entendías y preguntaste!
+# src/templates/count.js
+c6ac3db8	{0} {1}: devolver
+dcfe74b7	{0} más {1} son {2}
+b779a802	{0}: poner en el plato
+4ed7417f	{0}. ¡Sí! {1}. {2}
+c5124b0d	🔔 Listo
+a96a2448	Una bolsa con {0} × {1}
+cd3ca8da	¡Crac, crac! Osito casca cada huevo en el bol y hace tortitas.
+01676c93	¡Ñam, ñam! Osito le da un mordisco a cada uno.
+177534ac	Uno más. Cuenta conmigo: {0}.
+a8f9057f	Ponlo
+8bf611f0	Ponlos
+0bcd4758	Toca el timbre: el plato está listo
+50008946	¡Chof! Los patos nadan en el estanque. ¡Cuac!
+c9da1f59	¡Osito hace botar las pelotas!
+f9bc5d6e	¡Osito construye una torre!
+558d65e5	Osito tiene {0} y quiere {1}. Sigue contando desde {2} y luego toca el timbre.
+716497ac	Osito tiene {0} y quiere {1}. ¿Cuántos más? Ponlos y luego toca el timbre.
+c6b85a74	Osito quiere {0}. {1} en el plato y luego toca el timbre.
+06cc01e9	El plato de Osito: {0}
+b03932c6	Son {0}. Toca el timbre.
+69aa5128	Son {0}. Osito quiere {1}.
+088c774f	Cosas para contar
+# src/templates/explorer/bridge.js src/templates/explorer/stall.js
+2209549e	Un hueco vacío
+# src/templates/explorer/coins.js
+6b041a3a	moneda de {0}
+98564d89	Moneda de {0} en la bandeja: toca para devolverla
+831d1b9f	{0} no es suficiente. Esto cuesta {2}: {1}.
+0587d2ef	{0} es demasiado, y hoy no hay cambio. Saca una moneda.
+0d8e6a98	{0}, justo. ¡Ya es tuyo: {1}!
+c5bcd268	✓ ¡Tuyo!
+3a44003f	En la caja: {0}
+dc9d4584	Pagado
+7797220f	Pagado: es tuyo
+80c37573	Pagar
+8239ee01	Precio {0}
+801ad0d7	Monedero
+e5e1aa6e	Justo. Toca la caja para pagar.
+fc6c80f0	Es demasiado. Saca una moneda de la bandeja.
+0cb20f33	Esto cuesta {1}: {0}. Pon monedas en la bandeja hasta tener {2} y luego toca la caja.
+8bc6275b	Las monedas han ido a la caja.
+94f7413c	La caja: toca para pagar {0}
+7f1cf11b	En la bandeja hay {0}. Esto cuesta {2}: {1}.
+bc77f9e9	La bandeja: {0}
+e816496b	Bandeja: {0}
+522e378c	Tienes {0}. Añade una moneda de {1} para tener {2}.
+3ee8972e	Has pagado exactamente {0}.
+# src/templates/explorer/comic.js
+75485aa7	 Prueba con otro bocadillo.
+23bb6acf	(le quita el papel)
+5e4fb442	(se pone a leer un libro)
+798372f3	(se da la vuelta)
+5578838b	(se va)
+a4aec627	(se marcha)
+8c9895c0	{0} dice: «{1}» Ayuda a Leo a contestar. ¿Qué bocadillo hace que la charla siga?
+8503741d	{0} dice: «{1}» ¿Qué podría decir Leo ahora?
+f7ce7de8	¡Galleta! Me muerde los calcetines.
+5f56f1a4	¡Brrr! ¿Encontraste conchas?
+61805134	¿Puedo verlo?
+df633984	¡Qué guay! ¿Nadaste en el mar?
+92bc3c34	¿Te gustan los trenes?
+c452cfb8	Los dragones no existen, así que está mal.
+960e1ce9	¡Puaj, qué asco!
+b12cbc87	El fútbol es una tontería.
+6c59ed87	¡Ja! ¿Puedo conocerlo algún día?
+ae2b1e3e	¡Aquí está! Echa fuego.
+214d9bb4	Oye, ¿adónde vas?
+342699e7	¡He dibujado un dragón!
+f4241326	¡Tengo un cachorro nuevo!
+412f1452	Tengo un gato.
+1a404162	Me gusta la pizza.
+b48d23a7	Me gustan los columpios.
+e38ade8f	¡Metí un gol!
+49fc8f06	Tengo hambre.
+5aa024d4	¡Es genial! ¿Dibujamos uno juntos?
+e216c285	Hoy es martes.
+ea511a19	El bocadillo vacío de Leo
+64d679a3	Mira mis zapatos.
+168fe518	Mi padre tiene coche.
+83c25101	mi dragón
+19f8b502	Mi lápiz es azul.
+76bcb24f	mi cachorro
+4f56c9cc	mi diente
+94eb19a9	nuestro partido de fútbol
+2ca41af2	¡Se me ha caído un diente!
+4a94a9d8	No, se movía desde hacía mucho.
+00477f7b	Oh. Eso me pone triste.
+71dd08b9	Los cachorros son aburridos.
+50c9a123	Bocadillos para Leo
+720db612	El cómic
+8ae08f57	la playa
+562c58eb	La playa es una tontería.
+9c61c5c3	Este sigue el tema: «{0}»
+31011bca	Eh… estaba hablando de esto: {0}.
+7690042b	¡Fuimos a la playa!
+18ed0b07	¡Ganamos nuestro partido de fútbol!
+d0507444	¡Muy bien! ¿Metiste algún gol?
+4782651f	¿Qué hay de comer?
+8dc1051b	¡Hala! ¿Te dolió?
+68b67df5	¿Lo vas a poner debajo de la almohada?
+ef824da1	¡Hala! ¿Puedo jugar con vosotros en el recreo?
+24eef354	¡Hala! ¿Cómo se llama?
+d723fbfc	¡Sí! ¡El agua estaba helada!
+0f78d7aa	Hiciste que la charla siguiera. ¡A tu amigo le gustó mucho hablar contigo!

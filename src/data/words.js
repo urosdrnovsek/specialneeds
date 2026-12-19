@@ -1,4 +1,5 @@
 // Content for the reading, sequencing, sorting, I-spy and placing templates.
+import { localize } from '../core/i18n.js';
 
 // Short words a child can sound out, each with a picture from the library.
 export const DECODABLE = [
@@ -223,3 +224,10 @@ export const SOUND_WORDS = {
   desk: ['d', 'e', 's', 'k'],
   milk: ['m', 'i', 'l', 'k']
 };
+
+// Names, steps and clues in the app's language (the letter and sound lists stay English: the reading
+// games that use them are offered in English only).
+localize(ROUTINES, ['name', '#1']);
+localize(GROUPS, ['name']);
+localize(CLUES, Object.keys(CLUES));
+localize(PLACES, Object.keys(PLACES));

@@ -1,3 +1,4 @@
+import { localize } from '../core/i18n.js';
 // How a child answers (access): the way they choose and what makes answering easier. Kept apart from
 // what they practise (age band, help style, goals): changing these never changes the game or its level.
 export const ACCESS = [
@@ -45,3 +46,9 @@ export const TOOK_PART = [
   ['guided', 'Needed some guidance'],
   ['together', 'We worked through it together']
 ];
+
+// The names and notes in the app's language.
+localize(ACCESS, ['#1', '#2']);
+localize(ANSWER_AIDS, ['#1']);
+localize(ANSWER_WAYS, ['#1']);
+localize(TOOK_PART, ['#1']);

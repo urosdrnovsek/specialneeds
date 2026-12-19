@@ -2,6 +2,7 @@
 // wherever the action appears, so a child who learns Break in one game finds it at once in the next.
 // The toolbar keeps them in the same places: Help, Again, Break and Finished always first and in that
 // order; Change my answer and Something else follow them in games where they make sense.
+import { localize } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 
 const INK = '#2e3a3f';
@@ -55,3 +56,4 @@ export const ACTIONS = {
 export const actionPic = name => raw(ACTIONS[name].pic);
 /** The picture and the word, for a button's content. */
 export const actionLabel = name => html`${raw(ACTIONS[name].pic)}<span>${ACTIONS[name].word}</span>`;
+localize(ACTIONS, ['word']);

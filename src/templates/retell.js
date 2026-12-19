@@ -3,6 +3,7 @@
 // grown-up using the map. Teaching story structure with picture cards and retelling (narrative
 // intervention) is promising for children with language difficulties; the evidence is still
 // emerging. The app cannot hear the retelling: the grown-up listens and taps when it is done.
+import { tr, localize } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { picture } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
@@ -17,6 +18,7 @@ export const PARTS = [
   ['action', '🔧', 'What they did', 'What do they do about it?'],
   ['end', '🏁', 'Ending', 'How does it end?']
 ];
+localize(PARTS, '*');
 
 // Each story: kid, then [picture, words] for where, problem, action and end. The "who" card shows the kid.
 export const TALES = {
@@ -66,6 +68,7 @@ export const TALES = {
     end: ['apple', 'At the zoo, Ben shares an apple with the friend. Lunch together!']
   }
 };
+localize(TALES, '*');
 
 export default {
   id: 'retell',
@@ -89,14 +92,14 @@ export default {
   },
   say(t) {
     if (t.phase === 'listen')
-      return t.heard ? words(t, PARTS[t.heard][0]) : `Listen: “${t.tale.title}”. ${words(t, 'who')}`;
-    if (t.phase === 'build') return `Build the story map. ${PARTS[t.placed][3]} Find that card.`;
-    return 'Now tell the whole story to your grown-up. Use the cards to help you.';
+      return t.heard ? words(t, PARTS[t.heard][0]) : tr`Listen: “${t.tale.title}”. ${words(t, 'who')}`;
+    if (t.phase === 'build') return tr`Build the story map. ${PARTS[t.placed][3]} Find that card.`;
+    return tr('Now tell the whole story to your grown-up. Use the cards to help you.');
   },
   model(t) {
-    if (t.phase === 'listen') return 'Listen, then tap “Next”.';
+    if (t.phase === 'listen') return tr('Listen, then tap “Next”.');
     if (t.phase === 'build') return `${PARTS[t.placed][2]}: ${words(t, PARTS[t.placed][0])}`;
-    return `Start with: “${words(t, 'who')}”`;
+    return tr`Start with: “${words(t, 'who')}”`;
   },
   cue(t) {
     if (t.phase === 'listen') return '[data-act="next"]';
@@ -107,18 +110,18 @@ export default {
     if (t.phase === 'listen') {
       const [key, , name] = PARTS[t.heard];
       return html`<div class="retell">
-        <p class="retell-title"><b>${t.tale.title}</b> · listen</p>
+        <p class="retell-title">${tr`${html`<b>${t.tale.title}</b>`} · listen`}</p>
         <div class="retell-big">${card(t, t.heard, true)}</div>
         <div class="model-dots" aria-hidden="true">
           ${PARTS.map((_, i) => html`<span class="${i <= t.heard ? 'on' : ''}"></span>`)}
         </div>
-        <button class="big-btn go" data-act="next" aria-label="Next (${name})" data-part="${key}">
-          ${t.heard < PARTS.length - 1 ? '▶ Next' : '✔ Build the story'}
+        <button class="big-btn go" data-act="next" aria-label="${tr`Next (${name})`}" data-part="${key}">
+          ${t.heard < PARTS.length - 1 ? tr('▶ Next') : tr('✔ Build the story')}
         </button>
       </div>`;
     }
     return html`<div class="retell">
-      <ol class="retell-map ${t.phase}" data-drop="map" aria-label="Story map">
+      <ol class="retell-map ${t.phase}" data-drop="map" aria-label="${tr`Story map`}">
         ${PARTS.map(
           ([, sign, name], i) =>
             html`<li
@@ -147,7 +150,7 @@ export default {
                   </button>`
               )}
           </div>`
-        : html`<button class="big-btn go" data-act="told">✔ I told the story</button>`}
+        : html`<button class="big-btn go" data-act="told">${tr`✔ I told the story`}</button>`}
     </div>`;
   },
   act: {
@@ -163,13 +166,13 @@ export default {
       if (!(i >= t.placed && i < PARTS.length)) return;
       if (i !== t.placed) {
         st.wrongId = arg;
-        st.wrongSay = `That card is the ${PARTS[i][2].toLowerCase()}. ${PARTS[t.placed][3]}`;
+        st.wrongSay = tr`That card is the ${PARTS[i][2].toLowerCase()}. ${PARTS[t.placed][3]}`;
         return 'wrong';
       }
       t.placed++;
       if (t.placed === PARTS.length) {
         t.phase = 'tell';
-        st.sayNow = 'The story map is ready! Now tell the whole story to your grown-up.';
+        st.sayNow = tr('The story map is ready! Now tell the whole story to your grown-up.');
       } else st.sayNow = `${PARTS[i][2]}: ${words(t, PARTS[i][0])}`;
       return 'step';
     },
@@ -180,7 +183,8 @@ export default {
   drop(t, st, drag, drop) {
     return drop === 'map' ? this.act.place(t, st, drag) : undefined;
   },
-  praise: t => `What a storyteller! “${t.tale.title}”: who, where, the problem, what they did and the ending.`
+  praise: t =>
+    tr`What a storyteller! “${t.tale.title}”: who, where, the problem, what they did and the ending.`
 };
 
 function words(t, key) {

@@ -4,6 +4,7 @@
 // fidget spinner. Each friend tells about something that is hard for them at school and offers a short
 // course of games that help with it. Every figure stands (or sits) on the ground line y = 192 in a
 // 140 × 200 box.
+import { localize } from '../core/i18n.js';
 
 import { bandOf } from '../core/age.js';
 
@@ -386,6 +387,9 @@ export const BAND_COURSES = {
     lily: ['signal-scan', 'window-mosaic', 'light-toys', 'day-planner', 'word-lab', 'rhyme-pond']
   }
 };
+// The friends' words in the app's language (their names stay the same).
+localize(KIDS, ['hello', 'gain', 'problem', 'offer', 'title']);
+
 /** A friend's course for this child's age group: their own games for older children. */
 export function courseFor(k, child) {
   const list = BAND_COURSES[bandOf(child)]?.[k.id];

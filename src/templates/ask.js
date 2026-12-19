@@ -5,6 +5,7 @@
 // toy, and the child fixes it: "No, I want …" (repairing a misunderstanding).
 // "more" variant: Teddy stops after each piece and waits. Asking "more" adds the next one until the
 // tower (or balloon bunch, or apple basket) is full, and then the child knocks it down or lets it go.
+import { tr, localize } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { picture, label } from '../data/vocab.js';
 import { targetsFor } from '../data/goals.js';
@@ -52,7 +53,9 @@ export const PLAY = {
   puppet: { spot: 'teddy', go: 'Show the puppet to Teddy.', done: 'The puppet says hello. Teddy laughs!' },
   drum: { taps: 3, go: 'Play the drum: tap it 3 times!', done: 'Boom, boom, boom! Teddy dances.' }
 };
+localize(PLAY, '*');
 const SPOT_NAME = { hoop: 'hoop', ramp: 'ramp', cloud: 'clouds', bed: 'bed', plate: 'plate', teddy: 'Teddy' };
+localize(SPOT_NAME, Object.keys(SPOT_NAME));
 
 // "More": what fills up, and how the round ends.
 export const MORE = {
@@ -78,6 +81,7 @@ export const MORE = {
     done: 'Teddy says: “Thank you! Apples for everyone!”'
   }
 };
+localize(MORE, '*');
 const plural = id => `${label(id)}s`;
 
 export default {
@@ -117,20 +121,20 @@ export default {
       return t.phase === 'end'
         ? MORE[t.target].end
         : t.count
-          ? `Teddy stopped. Ask for more ${plural(t.target)}!`
+          ? tr`Teddy stopped. Ask for more ${plural(t.target)}!`
           : MORE[t.target].start;
-    if (t.phase === 'check') return `Teddy gave you the ${label(t.given)}. Is that what you wanted?`;
+    if (t.phase === 'check') return tr`Teddy gave you the ${label(t.given)}. Is that what you wanted?`;
     if (t.phase === 'play') return PLAY[t.target].go;
-    return 'Which toy do you want to play with? Ask Teddy with the board.';
+    return tr('Which toy do you want to play with? Ask Teddy with the board.');
   },
   model(t) {
-    if (t.more) return t.phase === 'end' ? `${MORE[t.target].endTap}.` : 'More. I want more.';
-    if (t.phase === 'check') return `If you wanted the ${label(t.asked)}, tap “No”.`;
+    if (t.more) return t.phase === 'end' ? `${MORE[t.target].endTap}.` : tr('More. I want more.');
+    if (t.phase === 'check') return tr`If you wanted the ${label(t.asked)}, tap “No”.`;
     if (t.phase === 'play')
       return PLAY[t.target].taps
-        ? `Tap the ${label(t.target)}.`
-        : `Move the ${label(t.target)} to the ${SPOT_NAME[PLAY[t.target].spot]}.`;
-    return `I want … ${label(t.things[0])}.`;
+        ? tr`Tap the ${label(t.target)}.`
+        : tr`Move the ${label(t.target)} to the ${SPOT_NAME[PLAY[t.target].spot]}.`;
+    return tr`I want … ${label(t.things[0])}.`;
   },
   cue(t) {
     if (t.more) return t.phase === 'end' ? '[data-act="finish"]' : '[data-act="core"]';
@@ -174,14 +178,14 @@ export default {
         start = (t.others = (t.others || 0) + 1) * t.things.length;
       t.things = t.things.map((_, i) => rest[(start + i) % rest.length]);
       t.strip = t.strip.filter(x => x.core);
-      st.sayNow = 'Something else? Teddy brings other toys.';
+      st.sayNow = tr('Something else? Teddy brings other toys.');
       return 'step';
     },
     speak(t, st) {
       if (t.phase !== 'ask') return;
       const hasCore = t.strip.some(x => x.core),
         thing = t.strip.find(x => !x.core)?.id;
-      const words = [hasCore ? (t.more ? 'more' : 'I want') : '', thing ? label(thing) : '']
+      const words = [hasCore ? (t.more ? tr('more') : tr('I want')) : '', thing ? label(thing) : '']
         .filter(Boolean)
         .join(' ');
       const said = words ? `${words[0].toUpperCase()}${words.slice(1)}.` : '';
@@ -192,12 +196,12 @@ export default {
         if (t.count >= t.need) {
           t.phase = 'end';
           st.sayNow = `${said} ${MORE[t.target].end}`;
-        } else st.sayNow = `${said} ${t.count}! Teddy stopped again.`;
+        } else st.sayNow = tr`${said} ${t.count}! Teddy stopped again.`;
         return 'step';
       }
       if (!(hasCore && thing)) {
         // Only half a sentence: say it, then show what is missing. Not a mistake.
-        st.sayNow = hasCore ? `${said} … What do you want?` : `${said} … Say “I want” too.`;
+        st.sayNow = hasCore ? tr`${said} … What do you want?` : tr`${said} … Say “I want” too.`;
         st.level = Math.max(st.level, 1);
         return 'step';
       }
@@ -205,10 +209,10 @@ export default {
       if (t.mixup) {
         t.given = t.things.find(id => id !== thing);
         t.phase = 'check';
-        st.sayNow = `${said} Teddy gives you … the ${label(t.given)}?`;
+        st.sayNow = tr`${said} Teddy gives you … the ${label(t.given)}?`;
         return 'step';
       }
-      return give(t, st, thing, `${said} Here you are!`);
+      return give(t, st, thing, tr`${said} Here you are!`);
     },
     no(t, st) {
       if (t.phase !== 'check') return;
@@ -217,17 +221,17 @@ export default {
         t,
         st,
         t.asked,
-        `No, I want the ${label(t.asked)}. Oops! Sorry, here is the ${label(t.asked)}.`
+        tr`No, I want the ${label(t.asked)}. Oops! Sorry, here is the ${label(t.asked)}.`
       );
     },
     yes(t, st) {
       if (t.phase !== 'check') return;
-      return give(t, st, t.given, `Yes, the ${label(t.given)} is fine too. Here you are!`);
+      return give(t, st, t.given, tr`Yes, the ${label(t.given)} is fine too. Here you are!`);
     },
     pickToy(t, st) {
       if (t.phase !== 'play' || PLAY[t.target].taps) return;
       t.held = true;
-      st.sayNow = `Now tap the ${SPOT_NAME[PLAY[t.target].spot]}.`;
+      st.sayNow = tr`Now tap the ${SPOT_NAME[PLAY[t.target].spot]}.`;
       return 'step';
     },
     playAt(t, st, spot) {
@@ -235,7 +239,7 @@ export default {
       const want = PLAY[t.target].spot;
       if (!want) return;
       if (spot !== want) {
-        st.sayNow = `The ${label(t.target)} goes to the ${SPOT_NAME[want]}.`;
+        st.sayNow = tr`The ${label(t.target)} goes to the ${SPOT_NAME[want]}.`;
         return 'miss';
       }
       t.phase = 'done';
@@ -250,7 +254,7 @@ export default {
         st.sayNow = PLAY[t.target].done;
         return 'right';
       }
-      st.sayNow = 'Boom!';
+      st.sayNow = tr('Boom!');
       return 'step';
     },
     finish(t, st) {
@@ -271,11 +275,11 @@ export default {
     activity.bag.push(t.target);
   },
   praise(t) {
-    if (t.more) return `You asked for more ${t.need} times. More, more, more!`;
+    if (t.more) return tr`You asked for more ${t.need} times. More, more, more!`;
     const asked = t.repaired
-      ? `You told Teddy “No” and asked again. That fixed it!`
-      : `You asked for the ${label(t.target)}, and you played with it.`;
-    return t.last ? `${asked} Look at your playroom!` : asked;
+      ? tr`You told Teddy “No” and asked again. That fixed it!`
+      : tr`You asked for the ${label(t.target)}, and you played with it.`;
+    return t.last ? tr`${asked} Look at your playroom!` : asked;
   }
 };
 
@@ -320,8 +324,8 @@ function wantView(t, st) {
     id => id !== (t.phase === 'check' ? t.given : t.phase === 'ask' ? null : t.target)
   );
   return html`<div class="ask want">
-    <div class="ask-room" aria-label="Playroom">
-      <div class="ask-shelf" role="img" aria-label="Teddy’s shelf: ${shelf.map(label).join(', ')}">
+    <div class="ask-room" aria-label="${tr`Playroom`}">
+      <div class="ask-shelf" role="img" aria-label="${tr`Teddy’s shelf: ${shelf.map(label).join(', ')}`}">
         ${shelf.map(id => html`<span class="shelf-toy">${picture(id)}</span>`)}
       </div>
       <div class="ask-floor">
@@ -347,14 +351,20 @@ function wantView(t, st) {
 function boardFor(t, st) {
   if (t.phase === 'check')
     return html`<div class="ask-given">
-        <span class="given-toy" aria-label="Teddy gave you the ${label(t.given)}">${picture(t.given)}</span>
-        <p>Teddy gave you the <b>${label(t.given)}</b>. You asked for the <b>${label(t.asked)}</b>.</p>
+        <span class="given-toy" aria-label="${tr`Teddy gave you the ${label(t.given)}`}"
+          >${picture(t.given)}</span
+        >
+        <p>
+          ${tr`Teddy gave you the ${html`<b>${label(t.given)}</b>`}. You asked for the ${html`<b>${label(t.asked)}</b>`}.`}
+        </p>
       </div>
       <div class="board two">
         <button class="aac core no" data-act="no">
-          ${raw(coreIcon('no'))}<b>No, I want ${label(t.asked)}</b>
+          ${raw(coreIcon('no'))}<b>${tr`No, I want ${label(t.asked)}`}</b>
         </button>
-        <button class="aac core yes" data-act="yes">${raw(coreIcon('yes'))}<b>Yes, that is fine</b></button>
+        <button class="aac core yes" data-act="yes">
+          ${raw(coreIcon('yes'))}<b>${tr`Yes, that is fine`}</b>
+        </button>
       </div>`;
   if (t.phase === 'play' || t.phase === 'done') {
     const p = PLAY[t.target];
@@ -366,11 +376,11 @@ function boardFor(t, st) {
           ? html`<button
                 class="hand-toy drum ${t.beats ? `hit h${t.beats % 2}` : ''}"
                 data-act="beat"
-                aria-label="Tap the drum"
+                aria-label="${tr`Tap the drum`}"
               >
                 ${picture(t.target)}
               </button>
-              <span class="beats" aria-label="${t.beats} of ${p.taps}">
+              <span class="beats" aria-label="${tr`${t.beats} of ${p.taps}`}">
                 ${Array.from(
                   { length: p.taps },
                   (_, i) => html`<span class="${i < t.beats ? 'on' : ''}"></span>`
@@ -381,15 +391,17 @@ function boardFor(t, st) {
               data-act="pickToy"
               data-drag="${t.target}"
               aria-pressed="${t.held ? 'true' : 'false'}"
-              aria-label="${label(t.target)}: pick it up, then tap the ${SPOT_NAME[p.spot]}"
+              aria-label="${tr`${label(t.target)}: pick it up, then tap the ${SPOT_NAME[p.spot]}`}"
             >
               ${picture(t.target)}
             </button>`}
     </div>`;
   }
-  return html`${strip(t, 'I want')}
+  return html`${strip(t, tr('I want'))}
     <div class="board">
-      <button class="aac core" data-act="core" data-drag="core">${raw(coreIcon('want'))}<b>I want</b></button>
+      <button class="aac core" data-act="core" data-drag="core">
+        ${raw(coreIcon('want'))}<b>${tr`I want`}</b>
+      </button>
       ${t.things.map(
         id =>
           html`<button class="aac" data-act="thing" data-arg="${id}" data-drag="${id}">
@@ -401,7 +413,7 @@ function boardFor(t, st) {
 
 function strip(t, core) {
   // Only the words are live: a screen reader hears "I want puppet", not the picture names or the buttons.
-  return html`<div class="strip" role="group" data-drop="strip" aria-label="Your sentence">
+  return html`<div class="strip" role="group" data-drop="strip" aria-label="${tr`Your sentence`}">
     <span class="strip-words" aria-live="polite">
       ${t.strip.length
         ? t.strip.map(
@@ -412,18 +424,18 @@ function strip(t, core) {
                 ><b>${x.core ? core : label(x.id)}</b>
               </span>`
           )
-        : html`<span class="strip-empty">Tap the cards to make a sentence</span>`}
+        : html`<span class="strip-empty">${tr`Tap the cards to make a sentence`}</span>`}
     </span>
     <button
       class="speak"
       data-act="speak"
-      aria-label="Speak the sentence"
+      aria-label="${tr`Speak the sentence`}"
       ${t.strip.length ? '' : 'disabled'}
     >
       🔊
     </button>
     ${t.strip.length
-      ? html`<button class="clear" data-act="clear" aria-label="Clear the sentence">✕</button>`
+      ? html`<button class="clear" data-act="clear" aria-label="${tr`Clear the sentence`}">✕</button>`
       : ''}
   </div>`;
 }
@@ -494,7 +506,9 @@ function moreView(t) {
     >${m.kind === 'bunch' ? '' : pileArt(t, m.kind)}`;
   return html`<div class="ask more k-${m.kind} ${done ? 'gone' : ''}">
     <div class="more-scene">
-      <span class="more-goal" aria-label="${t.count} of ${t.need}"><b>${t.count}</b> of ${t.need}</span>
+      <span class="more-goal" aria-label="${tr`${t.count} of ${t.need}`}"
+        ><b>${t.count}</b> ${tr`of ${t.need}`}</span
+      >
       ${end
         ? html`<button class="more-play" data-act="finish" data-drag="pile" aria-label="${m.endTap}">
             ${scene}
@@ -507,7 +521,7 @@ function moreView(t) {
         : html`${strip(t, 'more')}
             <div class="board">
               <button class="aac core" data-act="core" data-drag="core">
-                ${raw(coreIcon('more'))}<b>more</b>
+                ${raw(coreIcon('more'))}<b>${tr`more`}</b>
               </button>
             </div>`}
     </div>

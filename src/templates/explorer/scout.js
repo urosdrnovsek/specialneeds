@@ -2,6 +2,7 @@
 // lost at the camp, the beach, the jungle or the attic, each turned the way it lies in the scene. The child looks through a busy scene, where leaves and rocks
 // half-hide some things, and puts each listed thing into the backpack (tap it, or drag it there).
 // Things not on the list stay where they are. Careful looking and matching shapes: visual attention.
+import { tr, localize } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { picture, label } from '../../data/vocab.js';
 import { pickTarget } from '../../engine/session.js';
@@ -77,6 +78,7 @@ export const SCENES = {
     ]
   }
 };
+localize(SCENES, '*');
 // What half-hides a thing in each scene (drawn in front of it).
 const COVER = { jungle: 'leaf', beach: 'rock', camp: 'leaf', attic: 'cloth' };
 
@@ -115,11 +117,11 @@ export default {
   },
   say: t =>
     t.found.length
-      ? `${3 - t.found.length} more to find. Look at the shapes on the list.`
-      : `Explorer, we lost three things at ${t.name}! Find the shapes on the list and put them in the backpack.`,
+      ? tr`${3 - t.found.length} more to find. Look at the shapes on the list.`
+      : tr`Explorer, we lost three things at ${t.name}! Find the shapes on the list and put them in the backpack.`,
   model(t) {
     const left = t.need.find(id => !t.found.includes(id));
-    return `Find the ${label(left)}. Put it in the backpack.`;
+    return tr`Find the ${label(left)}. Put it in the backpack.`;
   },
   cue(t) {
     const left = t.need.find(id => !t.found.includes(id));
@@ -127,7 +129,7 @@ export default {
   },
   view(t, st) {
     return html`<div class="scout scene-${t.target}">
-      <div class="scout-scene" role="group" aria-label="Things at ${t.name}">
+      <div class="scout-scene" role="group" aria-label="${tr`Things at ${t.name}`}">
         ${t.spread.map(
           s =>
             html`<span class="scout-spot lift-${s.lift}" style="--tilt:${s.tilt}deg"
@@ -153,14 +155,14 @@ export default {
         class="scout-pack"
         data-drop="pack"
         role="img"
-        aria-label="The backpack list: ${t.need
+        aria-label="${tr`The backpack list: ${t.need
           .map(id => label(id) + (t.found.includes(id) ? ' found' : ''))
-          .join(', ')}"
+          .join(', ')}`}"
       >
         <span class="scout-bag" aria-hidden="true">${raw(BAG)}</span>
         <span class="scout-tag">
           <span class="scout-hole" aria-hidden="true"></span>
-          <b>Backpack list</b>
+          <b>${tr`Backpack list`}</b>
           <span class="scout-list">
             ${t.need.map(id => {
               // The shape is turned exactly as the thing lies in the scene. Once found, the same slot
@@ -183,12 +185,12 @@ export default {
       if (t.found.includes(id)) return;
       if (!t.need.includes(id)) {
         st.wrongId = id;
-        st.wrongSay = `The ${label(id)} is not on the list. Look at the shapes.`;
+        st.wrongSay = tr`The ${label(id)} is not on the list. Look at the shapes.`;
         return 'wrong';
       }
       t.found.push(id);
       if (t.found.length === t.need.length) return 'right';
-      st.sayNow = `The ${label(id)}! Into the backpack.`;
+      st.sayNow = tr`The ${label(id)}! Into the backpack.`;
       return 'step';
     }
   },
@@ -196,7 +198,7 @@ export default {
     return drop === 'pack' ? this.act.scout(t, st, drag) : undefined;
   },
   doneSay: t =>
-    `All three are packed: the ${label(t.need[0])}, the ${label(t.need[1])} and the ${label(t.need[2])}.`,
+    tr`All three are packed: the ${label(t.need[0])}, the ${label(t.need[1])} and the ${label(t.need[2])}.`,
   donePic: () => icon,
-  praise: t => `All three found at ${t.name}. Great looking, explorer!`
+  praise: t => tr`All three found at ${t.name}. Great looking, explorer!`
 };

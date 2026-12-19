@@ -1,5 +1,6 @@
 // Word builder: look at the picture and build its word from letter tiles, one sound at a time.
 // Only words made of the letters the child has been taught are used.
+import { tr } from '../core/i18n.js';
 import { html } from '../core/html.js';
 import { picture } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
@@ -26,10 +27,10 @@ export default {
     return { target, letters, tiles, placed: [], spoken: targetsFor(goal, entry, state.child).length };
   },
   say: t =>
-    t.placed.length ? `Next sound in ${t.target}?` : `Let’s build ${t.target}. What sound comes first?`,
+    t.placed.length ? tr`Next sound in ${t.target}?` : tr`Let’s build ${t.target}. What sound comes first?`,
   model: t => {
     const l = t.letters[t.placed.length];
-    return l ? `${t.target} starts with ${t.placed.length ? '' : ''}${l}. Find the letter ${l}.` : '';
+    return l ? tr`${t.target} starts with ${t.placed.length ? '' : ''}${l}. Find the letter ${l}.` : '';
   },
   cue(t) {
     const tile = t.tiles.find(x => x.i === t.placed.length);
@@ -58,7 +59,7 @@ export default {
                 data-act="tile"
                 data-arg="${x.k}"
                 data-drag="${x.k}"
-                aria-label="Letter ${x.l}"
+                aria-label="${tr`Letter ${x.l}`}"
               >
                 ${x.l}
               </button>`
@@ -73,7 +74,7 @@ export default {
       // Any tile with the right letter fits (a word may contain the same letter twice).
       if (tile.l !== t.letters[t.placed.length]) {
         st.wrongId = arg;
-        st.wrongSay = `That says /${tile.l}/. Listen: ${t.letters.join(' … ')}.`;
+        st.wrongSay = tr`That says /${tile.l}/. Listen: ${t.letters.join(' … ')}.`;
         return 'wrong';
       }
       t.placed.push(tile.k);
@@ -84,5 +85,5 @@ export default {
     return drop === 'slot' ? this.act.tile(t, st, drag) : undefined;
   },
   stepSay: t => t.letters[t.placed.length - 1],
-  praise: t => `${t.letters.join(' … ')}. ${t.target}! You built ${t.target}.`
+  praise: t => tr`${t.letters.join(' … ')}. ${t.target}! You built ${t.target}.`
 };

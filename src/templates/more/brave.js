@@ -7,6 +7,7 @@
 // such as Facing Your Fears (Reaven et al.); programmes with more exposure work had larger effects.
 // This game only models the idea: a real ladder is made with the child, at their pace, and never forced.
 // Ages 3–5 build three rungs, 5–8 four, 8–12 five.
+import { tr, localize } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { kept, keptTick } from '../../engine/keep.js';
 import { pickTarget } from '../../engine/session.js';
@@ -91,6 +92,7 @@ export const FEARS = {
     ]
   }
 };
+localize(FEARS, '*');
 /** Which steps a round uses: always the first and last, and evenly spread steps between them. */
 export function stepsFor(fear, n) {
   const all = FEARS[fear].steps;
@@ -132,22 +134,22 @@ export default {
     const f = FEARS[t.fear];
     const who = kid(t.friend).name;
     if (!t.climbing) {
-      if (t.held !== null) return 'Which rung does this step go on? Small steps at the bottom.';
-      return `${who} is scared of ${f.fear} and wants to ${f.goal}. Build a brave ladder: the smallest step at the bottom, the biggest at the top.`;
+      if (t.held !== null) return tr('Which rung does this step go on? Small steps at the bottom.');
+      return tr`${who} is scared of ${f.fear} and wants to ${f.goal}. Build a brave ladder: the smallest step at the bottom, the biggest at the top.`;
     }
-    if (t.on < 0) return `Ladder ready! Help ${who} climb onto the first rung.`;
+    if (t.on < 0) return tr`Ladder ready! Help ${who} climb onto the first rung.`;
     if (!t.calm)
-      return `${who} is on a brave step. Help ${who} stay and breathe until the worry gets smaller.`;
-    return t.on === t.order.length - 1 ? '' : `The worry went down. Help ${who} up to the next rung.`;
+      return tr`${who} is on a brave step. Help ${who} stay and breathe until the worry gets smaller.`;
+    return t.on === t.order.length - 1 ? '' : tr`The worry went down. Help ${who} up to the next rung.`;
   },
   model(t) {
     if (!t.climbing) {
       const i = t.rungs.findIndex((c, j) => c !== t.order[j]);
       if (i < 0) return '';
-      return `Rung ${i + 1} from the bottom: “${FEARS[t.fear].steps[t.order[i]][1]}”.`;
+      return tr`Rung ${i + 1} from the bottom: “${FEARS[t.fear].steps[t.order[i]][1]}”.`;
     }
-    if (t.on >= 0 && !t.calm) return 'Tap “Stay and breathe”.';
-    return `Move ${kid(t.friend).name} up one rung.`;
+    if (t.on >= 0 && !t.calm) return tr('Tap “Stay and breathe”.');
+    return tr`Move ${kid(t.friend).name} up one rung.`;
   },
   cue(t) {
     if (!t.climbing) {
@@ -169,15 +171,15 @@ export default {
     const level = t.on < 0 ? 0 : t.calm ? 1 : Math.min(5, 2 + t.on);
     return html`<div class="brave">
       <div class="brave-left">
-        <div class="brave-goal" role="img" aria-label="${who} wants to ${f.goal}">
-          ${raw(tile(f.pic, 'sm'))}<span>Goal: ${f.goal}</span>
+        <div class="brave-goal" role="img" aria-label="${tr`${who} wants to ${f.goal}`}">
+          ${raw(tile(f.pic, 'sm'))}<span>${tr`Goal: ${f.goal}`}</span>
         </div>
         <div
           class="brave-meter"
           role="img"
-          aria-label="Worry meter: ${['none', 'tiny', 'small', 'medium', 'big', 'very big'][level]}"
+          aria-label="${tr`Worry meter: ${['none', 'tiny', 'small', 'medium', 'big', 'very big'][level]}`}"
         >
-          <span class="brave-fill" style="--lv:${level}"></span><b>Worry</b>
+          <span class="brave-fill" style="--lv:${level}"></span><b>${tr`Worry`}</b>
         </div>
         ${t.climbing
           ? html`<button
@@ -185,11 +187,11 @@ export default {
               data-act="breathe"
               ${t.on < 0 || t.calm ? 'disabled' : ''}
             >
-              ${raw(tile('🌬️', 'sm'))}Stay and breathe
+              ${tr`${raw(tile('🌬️', 'sm'))}Stay and breathe`}
             </button>`
           : ''}
       </div>
-      <div class="brave-ladder" role="group" aria-label="The brave ladder, bottom rung first">
+      <div class="brave-ladder" role="group" aria-label="${tr`The brave ladder, bottom rung first`}">
         ${t.rungs
           .map((c, i) => ({ c, i }))
           .reverse()
@@ -203,14 +205,14 @@ export default {
                   data-act="rung"
                   data-arg="${i}"
                   data-drop="r${i}"
-                  aria-label="Rung ${i + 1}${c !== null ? ': ' + f.steps[c][1] : ': empty'}${t.on === i
-                    ? `. ${who} is here.`
-                    : ''}"
+                  aria-label="${tr`Rung ${i + 1}${c !== null ? ': ' + f.steps[c][1] : tr(': empty')}${
+                    t.on === i ? tr`. ${who} is here.` : ''
+                  }`}"
                   ${t.climbing ? 'disabled' : ''}
                 >
                   ${c !== null
                     ? raw(`${tile(f.steps[c][0], 'sm')}<span>${f.steps[c][1]}</span>`)
-                    : html`<small>rung ${i + 1}</small>`}
+                    : html`<small>${tr`rung ${i + 1}`}</small>`}
                 </button>
                 ${t.on === i
                   ? raw(
@@ -228,7 +230,7 @@ export default {
           ${t.climbing && !top
             ? html`<button class="brave-climb" data-act="climb" ${t.on >= 0 && !t.calm ? 'disabled' : ''}>
                 ${raw(tile('ladder', 'sm'))}<span
-                  >${t.on < 0 ? `Help ${who} onto rung 1` : `Move ${who} up`}</span
+                  >${t.on < 0 ? tr`Help ${who} onto rung 1` : tr`Move ${who} up`}</span
                 >
               </button>`
             : ''}
@@ -236,7 +238,7 @@ export default {
       </div>
       ${t.climbing
         ? ''
-        : html`<div class="brave-cards" role="group" aria-label="Brave steps">
+        : html`<div class="brave-cards" role="group" aria-label="${tr`Brave steps`}">
             ${t.cards.map(
               c =>
                 html`<button
@@ -270,7 +272,7 @@ export default {
           t.rungs[i] = null;
           return 'step';
         }
-        st.sayNow = 'First pick a step card.';
+        st.sayNow = tr('First pick a step card.');
         return 'step';
       }
       const f = FEARS[t.fear];
@@ -284,8 +286,8 @@ export default {
         const pos = t.order.indexOf(t.held);
         st.wrongSay =
           pos > i
-            ? `“${f.steps[t.held][1]}” is a bigger step. It goes higher up the ladder.`
-            : `“${f.steps[t.held][1]}” is a smaller step. It goes lower down.`;
+            ? tr`“${f.steps[t.held][1]}” is a bigger step. It goes higher up the ladder.`
+            : tr`“${f.steps[t.held][1]}” is a smaller step. It goes lower down.`;
         t.held = null;
         return 'wrong';
       }
@@ -293,7 +295,7 @@ export default {
       t.held = null;
       if (t.rungs.every((c, j) => c === t.order[j])) {
         t.climbing = true;
-        st.sayNow = 'The brave ladder is ready!';
+        st.sayNow = tr('The brave ladder is ready!');
       }
       return 'step';
     },
@@ -301,7 +303,7 @@ export default {
       if (!t.climbing || (t.on >= 0 && !t.calm) || t.on >= t.order.length - 1) return;
       t.on++;
       t.calm = false;
-      st.sayNow = `${kid(t.friend).name}: “${FEARS[t.fear].steps[t.order[t.on]][1]}. I feel worried.”`;
+      st.sayNow = tr`${kid(t.friend).name}: “${FEARS[t.fear].steps[t.order[t.on]][1]}. I feel worried.”`;
       return 'step';
     },
     breathe(t, st) {
@@ -309,10 +311,10 @@ export default {
       t.calm = true;
       const last = t.on === t.order.length - 1;
       if (last) {
-        st.sayNow = `${kid(t.friend).name} did it: ${FEARS[t.fear].goal}! The worry went down by staying.`;
+        st.sayNow = tr`${kid(t.friend).name} did it: ${FEARS[t.fear].goal}! The worry went down by staying.`;
         return 'right';
       }
-      st.sayNow = 'Breathe in… and out. The worry is getting smaller.';
+      st.sayNow = tr('Breathe in… and out. The worry is getting smaller.');
       return 'step';
     }
   },
@@ -323,5 +325,5 @@ export default {
     return this.act.rung(t, st, drop.slice(1));
   },
   linger: () => 800,
-  praise: t => `Step by step, ${kid(t.friend).name} climbed the brave ladder.`
+  praise: t => tr`Step by step, ${kid(t.friend).name} climbed the brave ladder.`
 };

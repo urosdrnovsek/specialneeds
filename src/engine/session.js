@@ -1,5 +1,14 @@
 // Builds today's session from the child's goals and chooses each trial's target.
-import { GOALS, goalById, targetsFor, taughtCheck, waitingTargets, STARTER_GOALS } from '../data/goals.js';
+import {
+  GOALS,
+  goalById,
+  targetsFor,
+  taughtCheck,
+  waitingTargets,
+  STARTER_GOALS,
+  offered
+} from '../data/goals.js';
+import { N } from '../core/i18n.js';
 import { SOUND_WORDS, LETTERS } from '../data/words.js';
 import { rng } from '../core/util.js';
 import { bandOf } from '../core/age.js';
@@ -61,10 +70,12 @@ export function planGoals(state) {
   return list;
 }
 
-/** Why a game cannot be played now, in a grown-up's words, or null when it can. */
+/** Why a game cannot be played now, in a grown-up's words (English; shown with tr()), or null when it
+ * can. */
 export function blockedWhy(goal, entry, child) {
+  if (!offered(goal)) return N('is only in English for now');
   if (targetsFor(goal, entry, child).length) return null;
-  return taughtCheck(goal, child) ? 'needs more taught letters' : 'has nothing to practise yet';
+  return taughtCheck(goal, child) ? N('needs more taught letters') : N('has nothing to practise yet');
 }
 
 /** The games a grown-up planned that cannot be played now (so they are not in today's session). */
@@ -90,10 +101,11 @@ export function lettersNeeded(goal, word, child) {
  */
 export function availability(state, goalId) {
   const goal = goalById(goalId);
-  if (!goal) return { id: goalId, why: 'is not in this app' };
+  if (!goal) return { id: goalId, why: N('is not in this app') };
   const entry = state.goals.find(e => e.id === goalId);
   const why = blockedWhy(goal, entry, state.child);
   if (!why) return null;
+  if (!offered(goal)) return { id: goalId, why, own: [], library: [] };
   const own = waitingTargets(goal, entry, state.child).map(w => ({
     w,
     need: lettersNeeded(goal, w, state.child)

@@ -1,5 +1,6 @@
 // What comes next: put the picture cards of a real routine in order (first, next, last).
 // Drag a card to the next slot, or tap the card that comes next.
+import { tr, localize } from '../core/i18n.js';
 import { html } from '../core/html.js';
 import { kept, keptTick } from '../engine/keep.js';
 import { picture } from '../data/vocab.js';
@@ -8,7 +9,8 @@ import { rng } from '../core/util.js';
 import { ICONS } from '../art/scenes.js';
 
 const ORD = ['First', 'Next', 'Then', 'Last'];
-const slotWord = (i, n) => (i === 0 ? 'First' : i === n - 1 ? 'Last' : ORD[i] || 'Then');
+localize(ORD, '*');
+const slotWord = (i, n) => (i === 0 ? tr('First') : i === n - 1 ? tr('Last') : ORD[i] || tr('Then'));
 
 export default {
   id: 'sequence',
@@ -29,7 +31,7 @@ export default {
       placed: [] // indexes of steps already in their slot
     };
   },
-  say: t => `${t.name}. What comes first?`,
+  say: t => tr`${t.name}. What comes first?`,
   model: t => {
     const i = t.placed.length;
     return i < t.steps.length ? `${slotWord(i, t.steps.length)}: ${t.steps[i][1]}.` : '';
@@ -78,7 +80,7 @@ export default {
       const i = Number(arg);
       if (i !== t.placed.length) {
         st.wrongId = arg;
-        st.wrongSay = `${t.steps[i][1]} comes later. What comes ${t.placed.length ? 'next' : 'first'}?`;
+        st.wrongSay = tr`${t.steps[i][1]} comes later. What comes ${t.placed.length ? 'next' : 'first'}?`;
         return 'wrong';
       }
       t.placed.push(i);
@@ -90,5 +92,5 @@ export default {
   },
   stepSay: t => t.steps[t.placed.length - 1]?.[1],
   praise: t =>
-    `Yes! ${t.steps.map((s, i) => (i ? s[1].charAt(0).toLowerCase() + s[1].slice(1) : s[1])).join(', then ')}.`
+    tr`Yes! ${t.steps.map((s, i) => (i ? s[1].charAt(0).toLowerCase() + s[1].slice(1) : s[1])).join(', then ')}.`
 };

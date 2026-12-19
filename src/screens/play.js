@@ -4,6 +4,7 @@
 // keyboard, switch or dwell), and the help ladder steps in when needed. Every trial is saved with
 // the most help used and the number of tries that did not fit.
 import { html, raw } from '../core/html.js';
+import { tr, trn, lowerFirst } from '../core/i18n.js';
 import { getState, getMedia, update } from '../core/store.js';
 import { say, stop as stopVoice, voiceKey } from '../core/voice.js';
 import { sound } from '../core/sound.js';
@@ -47,7 +48,9 @@ const lookOf = g => (g?.band ? ` look look-${g.band === '5-8' ? 'explorer' : 'la
 
 /** "m, a and p" */
 const andList = list =>
-  list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`;
+  list.length < 2
+    ? list.join('')
+    : tr('{list} and {last}', { list: list.slice(0, -1).join(', '), last: list.at(-1) });
 
 /** The state with one game's own list left aside, so it uses the library's words that fit the
  * taught letters (chosen by a grown-up while their own words wait for letters). */
@@ -135,7 +138,10 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
     // A grown-up trying a game can switch its way to play without changing the child's settings.
     return session.mode ? { ...own, mode: session.mode } : own;
   };
-  const tryName = () => (getState().child.name ? `${getState().child.name}’s` : 'this child’s');
+  const tryName = () =>
+    getState().child.name
+      ? tr('{name}’s settings', { name: getState().child.name })
+      : tr('this child’s settings');
   /** The state a game is made from: the child's, or for a demonstration the game's example content. */
   const playState = () => {
     const s = getState(),
@@ -290,7 +296,7 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
       st.level = Math.min(3, st.level + 1);
       st.used = Math.max(st.used, st.level);
       render();
-      const again = st.wrongSay || 'Not that one.';
+      const again = st.wrongSay || tr('Not that one.');
       st.wrongSay = '';
       // The caption carries the hint; the instruction itself is always on the line above the game.
       // The hint and the shown answer can say the same thing ("You can do something about this one"):
@@ -318,7 +324,7 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
       rootEl?.querySelector('.stage')?.classList.add('cheer');
       await say(st.doneSay);
       // A grown-up's own recording of "well done" follows, when there is one.
-      if (getMedia()[voiceKey('well done')]) await speak('', 'well done');
+      if (getMedia()[voiceKey(tr('well done'))]) await speak('', tr('well done'));
       // Give a reader time to see the message and the finished scene before the next round.
       // With the voice off, a grown-up reads it aloud, so longer messages stay a little longer.
       // Reduced motion removes movement, not looking time: the still result stays just as long.
@@ -348,7 +354,7 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
     if (session.index < session.activities.length) {
       phase = 'between';
       render(true);
-      say(`Next: ${activityName(goal(), getState().child)}.`);
+      say(tr('Next: {game}.', { game: activityName(goal(), getState().child) }));
       pause(2200 + (getState().child.slow ? 2000 : 0)).then(
         () => alive && phase === 'between' && !paused && startActivity()
       );
@@ -363,7 +369,9 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
     render(true);
     sound.finish();
     say(
-      `All done! Now it’s time for ${REWARDS[session.reward].name.toLowerCase()}. ${REWARDS[session.reward].intro}`
+      tr('All done! Now it’s time for {treat}.', { treat: lowerFirst(REWARDS[session.reward].name) }) +
+        ' ' +
+        REWARDS[session.reward].intro
     );
   }
 
@@ -405,8 +413,9 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
     const name = getState().child.name;
     say(
       tryGoal
-        ? 'Finished.'
-        : `You did it${name ? ', ' + name : ''}! Well done!${friend ? ` Thank you for playing with ${friend.name}.` : ''}`
+        ? tr('Finished.')
+        : (name ? tr('You did it, {name}! Well done!', { name }) : tr('You did it! Well done!')) +
+            (friend ? ' ' + tr('Thank you for playing with {friend}.', { friend: friend.name }) : '')
     );
   }
 
@@ -449,9 +458,9 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
       return html`<li
         class="sched ${state}"
         aria-label="${activityName(g, getState().child)}${state === 'done'
-          ? ', done'
+          ? ', ' + 'done'
           : state === 'now'
-            ? ', now'
+            ? ', ' + 'now'
             : ''}"
       >
         <span class="sched-icon">${raw(state === 'done' ? ICONS.done : TEMPLATES[g.template].icon)}</span
@@ -462,13 +471,13 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
       items.push(
         html`<li
           class="sched reward-step ${phase === 'reward' ? 'now' : 'later'}"
-          aria-label="Then: ${REWARDS[session.reward].name}"
+          aria-label="${tr('Then: {treat}', { treat: REWARDS[session.reward].name })}"
         >
           <span class="sched-icon">${raw(REWARDS[session.reward].icon)}</span
           ><span class="sched-name">${REWARDS[session.reward].name}</span>
         </li>`
       );
-    return html`<ol class="schedule" aria-label="Today’s plan">
+    return html`<ol class="schedule" aria-label="${tr('Today’s plan')}">
       ${items}
     </ol>`;
   }
@@ -476,7 +485,11 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
   function tokens() {
     const a = activity();
     if (!a) return '';
-    return html`<div class="tokens" role="img" aria-label="${a.done} of ${a.trials} stars">
+    return html`<div
+      class="tokens"
+      role="img"
+      aria-label="${trn(a.trials, '{done} of {n} star', '{done} of {n} stars', { done: a.done })}"
+    >
       ${Array.from(
         { length: a.trials },
         (_, i) =>
@@ -492,37 +505,54 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
   function blockedItem(b, name) {
     const g = goalById(b.id),
       taught = getState().child.taught || [],
-      only = taught.length ? taught.join(', ') : 'the letters taught so far (none are marked)';
+      only = taught.length ? taught.join(', ') : tr('the letters taught so far (none are marked)');
     if (b.own?.length) {
       const shown = b.own.slice(0, 6),
         more = b.own.length - shown.length;
       return html`<div class="blocked-item">
-        <p><b>Your word list for ${g.activity} needs more taught letters.</b></p>
+        <p><b>${tr('Your word list for {game} needs more taught letters.', { game: g.activity })}</b></p>
         <ul class="blocked-words">
-          ${shown.map(o => html`<li><b>${o.w}</b> needs ${andList(o.need)}</li>`)}
-          ${more > 0 ? html`<li>and ${more} more</li>` : ''}
+          ${shown.map(
+            o =>
+              html`<li>
+                ${tr('{word} needs {letters}', { word: html`<b>${o.w}</b>`, letters: andList(o.need) })}
+              </li>`
+          )}
+          ${more > 0 ? html`<li>${tr('and {n} more', { n: more })}</li>` : ''}
         </ul>
         ${b.library.length
           ? html`<p>
-              ${name} can already practise
-              <b>${andList(b.library.slice(0, 4))}</b>${b.library.length > 4
-                ? ` and ${b.library.length - 4} more words`
-                : ''}
-              from the app’s own list, using the letters marked as taught (${only}).
+              ${tr(
+                '{name} can already practise {words} from the app’s own list, using the letters marked as taught ({letters}).',
+                {
+                  name,
+                  words: html`<b>${andList(b.library.slice(0, 4))}</b>${b.library.length > 4
+                      ? ' ' + trn(b.library.length - 4, 'and 1 more word', 'and {n} more words')
+                      : ''}`,
+                  letters: only
+                }
+              )}
             </p>`
-          : html`<p>No word in the app’s own list uses only ${only} yet either.</p>`}
-        <p class="small">Your words stay saved and come back by themselves once their letters are taught.</p>
+          : html`<p>
+              ${tr('No word in the app’s own list uses only {letters} yet either.', { letters: only })}
+            </p>`}
+        <p class="small">
+          ${tr('Your words stay saved and come back by themselves once their letters are taught.')}
+        </p>
       </div>`;
     }
     if (b.why === 'needs more taught letters')
       return html`<div class="blocked-item">
-        <p><b>${g.activity}</b> needs more taught letters.</p>
+        <p><b>${g.activity}</b> ${tr('needs more taught letters')}.</p>
         <p>
-          There are no words yet that use only ${only}. You can add taught letters or choose another activity.
+          ${tr(
+            'There are no words yet that use only {letters}. You can add taught letters or choose another activity.',
+            { letters: only }
+          )}
         </p>
       </div>`;
     return html`<div class="blocked-item">
-      <p><b>${g.activity}</b> ${b.why}. You can choose another activity.</p>
+      <p><b>${g.activity}</b> ${tr(b.why)}. ${tr('You can choose another activity.')}</p>
     </div>`;
   }
 
@@ -530,7 +560,7 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
    * happens instead; nothing else starts by itself. */
   function blockedScreen() {
     const state = getState(),
-      name = state.child.name || 'Your child',
+      name = state.child.name || tr('Your child'),
       letters = blocked.some(b => b.why === 'needs more taught letters'),
       own = blocked.find(b => b.own?.length),
       withWords = blocked.find(b => b.library?.length),
@@ -538,18 +568,17 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
       instead = tryGoal ? null : insteadOf(state, first.id);
     return html`<section class="play plan-blocked">
       <div class="card">
-        <h1 tabindex="-1">${tryGoal ? 'Before you try this' : 'A grown-up check before playing'}</h1>
+        <h1 tabindex="-1">${tryGoal ? tr('Before you try this') : tr('A grown-up check before playing')}</h1>
         ${tryGoal
           ? html`<p class="small">
-              Trying uses ${state.child.name ? `${state.child.name}’s` : 'this child’s'} settings, so you see
-              what they would see.
+              ${tr('Trying uses {whose}, so you see what they would see.', { whose: tryName() })}
             </p>`
           : ''}
         ${blocked.map(b => blockedItem(b, name))}
         <div class="plan-blocked-choices">
           ${withWords
             ? html`<button class="big-btn go" data-act="blockedLibrary" data-arg="${withWords.id}">
-                Practise the available words
+                ${tr('Practise the available words')}
               </button>`
             : ''}
           ${own
@@ -558,35 +587,35 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
                 data-act="blockedOwn"
                 data-arg="${own.id}"
               >
-                Edit my word list
+                ${tr('Edit my word list')}
               </button>`
             : ''}
           ${letters
             ? html`<button class="big-btn ${withWords || own ? '' : 'go'}" data-act="blockedLetters">
-                Review taught letters
+                ${tr('Review taught letters')}
               </button>`
             : ''}
           ${tryGoal
             ? html`<button class="big-btn" data-act="blockedDemo" data-arg="${tryGoal}">
-                  See a demonstration
+                  ${tr('See a demonstration')}
                 </button>
-                <button class="big-btn" data-act="library">Back to the library</button>`
-            : html`<button class="big-btn" data-act="blockedGoals">Choose another activity</button>`}
+                <button class="big-btn" data-act="library">${tr('Back to the library')}</button>`
+            : html`<button class="big-btn" data-act="blockedGoals">${tr('Choose another activity')}</button>`}
           ${instead
             ? html`<button class="big-btn" data-act="blockedInstead" data-arg="${instead.id}">
-                Play ${instead.activity} instead
+                ${tr('Play {game} instead', { game: instead.activity })}
               </button>`
             : ''}
         </div>
-        <button class="soft-btn home-btn" data-act="home">🏠 Home</button>
+        <button class="soft-btn home-btn" data-act="home">🏠 ${tr('Home')}</button>
       </div>
     </section>`;
   }
 
   function chooseScreen() {
     return html`<section class="play choose-reward scan-zone">
-      <h1 tabindex="-1">First we play</h1>
-      <ol class="choose-games" aria-label="The games">
+      <h1 tabindex="-1">${tr('First we play')}</h1>
+      <ol class="choose-games" aria-label="${tr('The games')}">
         ${session.activities.map(a => {
           const g = goalById(a.goalId);
           return html`<li>
@@ -595,7 +624,7 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
           </li>`;
         })}
       </ol>
-      <p class="lead">Then a treat. Which one?</p>
+      <p class="lead">${tr('Then a treat. Which one?')}</p>
       <div class="reward-choices small">
         ${rewards.map(
           id =>
@@ -604,7 +633,7 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
             </button>`
         )}
       </div>
-      <button class="soft-btn home-btn" data-act="home">🏠 Home</button>
+      <button class="soft-btn home-btn" data-act="home">🏠 ${tr('Home')}</button>
     </section>`;
   }
 
@@ -613,10 +642,10 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
     return html`<section class="play between scan-zone${lookOf(g)}">
       ${schedule()}
       <div class="between-card">
-        <p>Next</p>
+        <p>${tr('Next')}</p>
         <span class="between-icon">${raw(TEMPLATES[g.template].icon)}</span>
         <h1 tabindex="-1">${activityName(g, getState().child)}</h1>
-        <button class="big-btn go" data-act="startNext">Let’s go</button>
+        <button class="big-btn go" data-act="startNext">${tr('Let’s go')}</button>
       </div>
     </section>`;
   }
@@ -627,18 +656,20 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
     return html`<section class="play task scan-zone${lookOf(g)}" data-template="${t.id}">
       <header class="play-top">
         ${friend
-          ? html`<span class="buddy ${st.done ? 'cheer' : ''}" aria-label="Playing with ${friend.name}"
+          ? html`<span
+              class="buddy ${st.done ? 'cheer' : ''}"
+              aria-label="${tr('Playing with {friend}', { friend: friend.name })}"
               >${raw(kidSvg(friend, 'happy', '', bandOf(getState().child)))}<b>${friend.name}</b></span
             >`
           : ''}
         ${tryGoal
           ? html`<p class="trying ${demo ? 'is-demo' : ''}">
-              <span class="wide-only">${demo ? 'Demonstration' : 'Trying'}: </span
+              <span class="wide-only">${demo ? tr('Demonstration') : tr('Trying')}: </span
               ><b>${activityName(g, getState().child)}</b
               ><span class="wide-only"
                 >${demo
-                  ? ' (example content, not this child’s settings; not saved)'
-                  : ` (${tryName()} settings; not saved to progress)`}</span
+                  ? ' ' + tr('(example content, not this child’s settings; not saved)')
+                  : ' ' + tr('({whose}; not saved to progress)', { whose: tryName() })}</span
               >
             </p>`
           : schedule()}
@@ -648,15 +679,15 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
             data-act="voiceSwitch"
             aria-pressed="${voiceOn() ? 'true' : 'false'}"
             aria-label="${voiceOn()
-              ? 'Voice on. Turn it off so a grown-up can read aloud'
-              : 'Voice off: a grown-up reads. Turn the voice on'}"
+              ? tr('Voice on. Turn it off so a grown-up can read aloud')
+              : tr('Voice off: a grown-up reads. Turn the voice on')}"
           >
             ${voiceOn()
-              ? html`<span aria-hidden="true">🔊</span><span class="wide-only"> Voice on</span>`
-              : html`<span aria-hidden="true">🔇</span><span class="wide-only"> Voice off</span>`}
+              ? html`<span aria-hidden="true">🔊</span><span class="wide-only"> ${tr('Voice on')}</span>`
+              : html`<span aria-hidden="true">🔇</span><span class="wide-only"> ${tr('Voice off')}</span>`}
           </button>
-          <button class="top-tool why-btn" data-act="why" aria-label="Grown-up notes and controls">
-            <span aria-hidden="true">📖</span><span class="wide-only"> Grown-up</span>
+          <button class="top-tool why-btn" data-act="why" aria-label="${tr('Grown-up notes and controls')}">
+            <span aria-hidden="true">📖</span><span class="wide-only"> ${tr('Grown-up')}</span>
           </button>
         </span>
         ${tokens()}
@@ -681,17 +712,21 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
         <button
           class="tool"
           data-act="again"
-          aria-label="${voiceOn() ? 'Again: say the instruction again' : 'Again: show the instruction again'}"
+          aria-label="${voiceOn()
+            ? tr('Again: say the instruction again')
+            : tr('Again: show the instruction again')}"
         >
           ${actionLabel('again')}
         </button>
         <button class="tool" data-act="pause">${actionLabel('break')}</button>
-        <button class="tool stop" data-act="stop" aria-label="Finished: stop playing for now">
+        <button class="tool stop" data-act="stop" aria-label="${tr('Finished: stop playing for now')}">
           ${actionLabel('finished')}
         </button>
         ${t.undo || t.other ? choiceTools(t) : ''}
         ${st.level
-          ? html`<span class="help-level" aria-live="polite">Help: ${HELP_STEPS[st.level]}</span>`
+          ? html`<span class="help-level" aria-live="polite"
+              >${tr('Help: {step}', { step: HELP_STEPS[st.level] })}</span
+            >`
           : ''}
       </footer>
       ${paused ? (rehearsalOpen() ? rehearsalOverlay() : whyOpen ? whyOverlay() : breakOverlay()) : ''}
@@ -724,24 +759,24 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
       sources = SOURCES[g.id] || [];
     return html`<div class="break why" role="dialog" aria-modal="true" aria-labelledby="why-title">
       <div class="break-card why-card">
-        <p class="why-for">For grown-ups</p>
-        <h2 id="why-title">Why “${activityName(g, getState().child)}”?</h2>
+        <p class="why-for">${tr('For grown-ups')}</p>
+        <h2 id="why-title">${tr('Why “{game}”?', { game: activityName(g, getState().child) })}</h2>
         <section>
-          <h3>How to help</h3>
+          <h3>${tr('How to help')}</h3>
           <p>${g.how}</p>
           ${rehearsalButton(g.id)}
         </section>
         ${controls()}
         <section>
-          <h3>What it practises</h3>
+          <h3>${tr('What it practises')}</h3>
           <p>${g.why}</p>
         </section>
         <section>
-          <h3>Away from the screen</h3>
+          <h3>${tr('Away from the screen')}</h3>
           <p>${g.away}</p>
         </section>
         <section>
-          <h3>What the research says</h3>
+          <h3>${tr('What the research says')}</h3>
           <p>${g.evidence}</p>
           ${sources.length
             ? html`<ul class="why-sources">
@@ -753,10 +788,11 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
             : ''}
         </section>
         <p class="why-limits">
-          The app only sees taps and drags. It cannot tell whether a child has learned a skill or whether a
-          game helps them; that is for you and the child’s teacher or therapist to judge.
+          ${tr(
+            'The app only sees taps and drags. It cannot tell whether a child has learned a skill or whether a game helps them; that is for you and the child’s teacher or therapist to judge.'
+          )}
         </p>
-        <button class="big-btn go" data-act="resume" autofocus>Back to play</button>
+        <button class="big-btn go" data-act="resume" autofocus>${tr('Back to play')}</button>
       </div>
     </div>`;
   }
@@ -765,7 +801,7 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
   function answerControls() {
     const c = getState().child;
     return html`<fieldset class="why-modes why-answer">
-      <legend>How does the child answer?</legend>
+      <legend>${tr('How does the child answer?')}</legend>
       ${ANSWER_WAYS.map(
         ([id, name]) =>
           html`<label class="why-mode ${c.access === id ? 'on' : ''}"
@@ -780,8 +816,8 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
           >`
       )}
       ${[
-        ['big', 'Large targets'],
-        ['slow', 'Extra time']
+        ['big', tr('Large targets')],
+        ['slow', tr('Extra time')]
       ].map(
         ([key, name]) =>
           html`<label class="why-mode ${c[key] ? 'on' : ''}"
@@ -790,7 +826,7 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
             ></label
           >`
       )}
-      <small>Your child keeps the same turn and the same level.</small>
+      <small>${tr('Your child keeps the same turn and the same level.')}</small>
     </fieldset>`;
   }
 
@@ -800,11 +836,11 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
       a = activity(),
       mode = entry().mode || t.modes?.[0]?.[0];
     return html`<section class="why-controls">
-      <h3>Grown-up controls</h3>
+      <h3>${tr('Grown-up controls')}</h3>
       ${answerControls()}
       ${t.modes
         ? html`<fieldset class="why-modes">
-            <legend>How to play</legend>
+            <legend>${tr('How to play')}</legend>
             ${t.modes.map(
               ([id, name, about]) =>
                 html`<label class="why-mode ${mode === id ? 'on' : ''}"
@@ -815,34 +851,38 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
                     data-act="mode"
                     data-arg="${id}"
                     ${mode === id ? 'checked' : ''}
-                  /><b>${name}</b><small>${about}</small></label
+                  /><b>${tr(name)}</b><small>${tr(about)}</small></label
                 >`
             )}
           </fieldset>`
         : ''}
       <p class="why-level">
         <button class="soft-btn" data-act="hold" aria-pressed="${String(a.hold != null)}">
-          <span aria-hidden="true">${a.hold != null ? '✓' : '⏸'}</span> Keep this difficulty
+          <span aria-hidden="true">${a.hold != null ? '✓' : '⏸'}</span> ${tr('Keep this difficulty')}
         </button>
         <button class="soft-btn" data-act="addTurn">
-          <span aria-hidden="true">➕</span> Add one more turn
+          <span aria-hidden="true">➕</span> ${tr('Add one more turn')}
         </button>
       </p>
       <p class="why-hold-note small">
         ${a.hold != null
-          ? 'Difficulty held: the remaining turns stay like this one, each with a new object.'
-          : 'Keep this difficulty: the remaining turns stay like this one, with new objects (the number of turns does not change).'}
-        Add one more turn: one extra turn in this game (now ${a.trials} in all).
+          ? tr('Difficulty held: the remaining turns stay like this one, each with a new object.')
+          : tr(
+              'Keep this difficulty: the remaining turns stay like this one, with new objects (the number of turns does not change).'
+            )}
+        ${tr('Add one more turn: one extra turn in this game (now {n} in all).', { n: a.trials })}
       </p>
       <p class="why-level">
         <button class="soft-btn" data-act="together" aria-pressed="${String(!!session.together)}">
-          <span aria-hidden="true">${session.together ? '✓' : '🤝'}</span> We are doing this together
+          <span aria-hidden="true">${session.together ? '✓' : '🤝'}</span> ${tr('We are doing this together')}
         </button>
       </p>
       <p class="why-hold-note small">
         ${session.together
-          ? 'On: the turns from now on are saved as “together with a grown-up”, not as done on their own.'
-          : 'Switch this on when you guide the turns yourself (hand over hand, pointing together). It stays on for this session.'}
+          ? tr('On: the turns from now on are saved as “together with a grown-up”, not as done on their own.')
+          : tr(
+              'Switch this on when you guide the turns yourself (hand over hand, pointing together). It stays on for this session.'
+            )}
       </p>
       ${lastTurn
         ? html`<p class="why-level">
@@ -851,33 +891,33 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
                 data-act="lastTogether"
                 aria-pressed="${String(lastTurn.kind === 'together')}"
               >
-                <span aria-hidden="true">${lastTurn.kind === 'together' ? '✓' : '🤝'}</span> The last turn was
-                done together
+                <span aria-hidden="true">${lastTurn.kind === 'together' ? '✓' : '🤝'}</span> ${tr(
+                  'The last turn was done together'
+                )}
               </button>
             </p>
             <p class="why-hold-note small">
-              Only the turn finished last
-              changes${lastTurn.kind === 'together'
-                ? ': it is saved as “together with a grown-up”.'
-                : ', for example when you helped with that one.'}
+              ${lastTurn.kind === 'together'
+                ? tr('Only the turn finished last changes: it is saved as “together with a grown-up”.')
+                : tr('Only the turn finished last changes, for example when you helped with that one.')}
             </p>`
         : ''}
     </section>`;
   }
 
   function breakOverlay() {
-    return html`<div class="break" role="dialog" aria-modal="true" aria-label="Break">
+    return html`<div class="break" role="dialog" aria-modal="true" aria-label="${tr('Break')}">
       <div class="break-card">
         <div class="break-cloud" aria-hidden="true">${actionPic('break')}</div>
-        <h2>Break</h2>
-        <p>Rest for as long as you need.</p>
-        <button class="big-btn go" data-act="resume" autofocus>Back to play</button>
+        <h2>${tr('Break')}</h2>
+        <p>${tr('Rest for as long as you need.')}</p>
+        <button class="big-btn go" data-act="resume" autofocus>${tr('Back to play')}</button>
         ${phase === 'task' && st && !st.done
           ? html`<button class="soft-btn decline-btn" data-act="decline">
-              <span aria-hidden="true">⏭</span> Not this one
+              <span aria-hidden="true">⏭</span> ${tr('Not this one')}
             </button>`
           : ''}
-        <button class="soft-btn" data-act="stop">Stop for today</button>
+        <button class="soft-btn" data-act="stop">${tr('Stop for today')}</button>
       </div>
     </div>`;
   }
@@ -898,9 +938,14 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
     if (!rec) return '';
     return html`<details class="took-part" ${rec.part || getState().child.access === 'adult' ? 'open' : ''}>
       <summary>
-        For the grown-up: how did ${name || 'your child'} take part today? <small>(optional)</small>
+        ${tr('For the grown-up: how did {name} take part today?', { name: name || tr('your child') })}
+        <small>${tr('(optional)')}</small>
       </summary>
-      <div class="took-part-choices" role="group" aria-label="How ${name || 'your child'} took part">
+      <div
+        class="took-part-choices"
+        role="group"
+        aria-label="${tr('How {name} took part', { name: name || tr('your child') })}"
+      >
         ${TOOK_PART.map(
           ([id, words]) =>
             html`<button
@@ -915,8 +960,10 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
       </div>
       <p class="small">
         ${rec.part
-          ? 'Saved with this session in Progress. Press it again to take it back.'
-          : 'It helps tell apart help with reaching the screen and help with the thinking. It does not change the turns.'}
+          ? tr('Saved with this session in Progress. Press it again to take it back.')
+          : tr(
+              'It helps tell apart help with reaching the screen and help with the thinking. It does not change the turns.'
+            )}
       </p>
     </details>`;
   }
@@ -929,16 +976,21 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
         ${KIDS.map((k, i) => html`<span class="end-kid" style="--i:${i}">${raw(kidSvg(k))}</span>`)}
       </div>
       <h1 tabindex="-1">
-        ${actionPic('finished')} ${tryGoal ? 'Finished' : `Finished! You did it${name ? ', ' + name : ''}!`}
+        ${actionPic('finished')}
+        ${tryGoal
+          ? tr('Finished')
+          : name
+            ? tr('Finished! You did it, {name}!', { name })
+            : tr('Finished! You did it!')}
       </h1>
-      <p class="end-stars" role="img" aria-label="${done} stars">
+      <p class="end-stars" role="img" aria-label="${trn(done, '{n} star', '{n} stars')}">
         ${Array.from({ length: Math.min(done, 12) }, () => raw(star(true)))}
       </p>
       <div class="end-actions">
         ${tryGoal
-          ? html`<button class="big-btn go" data-act="library">Back to the library</button>`
-          : html`<button class="big-btn go" data-act="home">🏠 Home</button
-              ><button class="soft-btn" data-act="again-session">Play again</button>`}
+          ? html`<button class="big-btn go" data-act="library">${tr('Back to the library')}</button>`
+          : html`<button class="big-btn go" data-act="home">🏠 ${tr('Home')}</button
+              ><button class="soft-btn" data-act="again-session">${tr('Play again')}</button>`}
       </div>
       ${tryGoal || !savedAt ? '' : tookPart()} ${homeId ? homeOffer(homeId, homeOpen) : ''}
       ${rehearsalOverlay()}
@@ -947,7 +999,7 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
 
   return {
     get title() {
-      return phase === 'task' ? activityName(goal(), getState().child) : 'Play';
+      return phase === 'task' ? activityName(goal(), getState().child) : tr('Play');
     },
     render() {
       if (phase === 'blocked') return blockedScreen();
@@ -987,7 +1039,7 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
         reward(id) {
           session.reward = id;
           sound.tap();
-          say(`${REWARDS[id].name} at the end. Let’s play!`);
+          say(tr('{treat} at the end. Let’s play!', { treat: REWARDS[id].name }));
           startActivity();
         },
         startNext() {
@@ -1017,7 +1069,7 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
           stopVoice();
           render();
           if (on) instruct();
-          else if (task) caption('Voice off. A grown-up can read the words aloud.', true);
+          else if (task) caption(tr('Voice off. A grown-up can read the words aloud.'), true);
         },
         pause() {
           // Asking for a break during a game is counted for the grown-up (it is communication).
@@ -1120,7 +1172,7 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
           whyOpen = false;
           stopVoice();
           next();
-          if (phase === 'task' && task) caption('Not this one. Here is another.', true);
+          if (phase === 'task' && task) caption(tr('Not this one. Here is another.'), true);
         },
         // One more turn in this game; the difficulty follows its usual course unless it is held.
         addTurn() {
@@ -1182,7 +1234,7 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
             if (rec && !rec.part) delete rec.part;
           });
           render();
-          announce(getState().sessions.find(x => x.t === savedAt)?.part ? 'Saved.' : 'Taken back.');
+          announce(getState().sessions.find(x => x.t === savedAt)?.part ? tr('Saved.') : tr('Taken back.'));
         },
         blockedOwn(id) {
           go('#/grown/goals/' + id);

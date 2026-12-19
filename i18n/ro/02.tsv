@@ -1,0 +1,221 @@
+# src/screens/grown.js
+42ddcbdb	Indiciu prin arătare
+d328d8d4	a folosit indiciul prin arătare
+5c137ded	{"one":"Fișierul de exersare a fost restaurat, cu 1 fotografie sau înregistrare.","few":"Fișierul de exersare a fost restaurat, cu {n} fotografii și înregistrări.","other":"Fișierul de exersare a fost restaurat, cu {n} de fotografii și înregistrări."}
+954319de	Fișierul de exersare a fost restaurat.
+0c327cf1	Exersează „{goal}”
+0541692f	Se exersează
+3ed9f194	Tipărește sau salvează ca PDF
+cf01481f	Confidențialitate
+ec7c829b	Notă de confidențialitate
+1b90271d	Progres
+3a63bf67	Sesiuni recente
+1c54132b	Înregistrează
+3a32b23f	Înregistrează din nou
+1c5e81d1	Înregistrați-le cu vocea dvs.; vor fi folosite în locul vocii computerului. Cuvintele pentru fiecare țintă se pot înregistra în Obiective.
+3be15b61	Înregistrat: „{text}”.
+efc38724	Se înregistrează… vorbiți acum
+f059d5f0	Scoate din listă
+c8f5eda8	Șterge fotografia
+1ebdc276	Repetă această activitate
+ba7c2578	Restaurează o copie
+98cc5e59	Revezi literele predate
+9432c523	Rânduri (alături)
+180ab684	A spus „gata”
+8aacb53f	{"one":"a spus „nu pe acesta” o dată","few":"a spus „nu pe acesta” de {n} ori","other":"a spus „nu pe acesta” de {n} de ori"}
+8dcbcddf	{"one":"a spus „nu pe acesta” la 1 rundă","few":"a spus „nu pe acesta” la {n} runde","other":"a spus „nu pe acesta” la {n} de runde"}
+9056f96b	Salvează o copie
+bce06414	Caută
+7007855c	Vezi o demonstrație: {game}
+ad506cd7	Vezi progresul →
+4e7efc9d	Vezi cartonașele pentru acasă
+95427182	Văzut în viața reală
+9e2c6320	Sesiunea și recompensele
+a5041fda	Configurează
+63eb9865	Configurați pentru copilul dvs.
+449f8877	Cartonașe scurte pentru a încerca ideea unui joc departe de ecran, cu lucruri reale. Citiți unul, lăsați dispozitivul jos și încercați când vă convine amândurora.
+16206218	Întâi arată, apoi retrage
+72c621e7	Arată biblioteca completă
+65f3f0f1	Stați lângă copil. Spuneți fiecare instrucțiune o dată, apoi așteptați. Butonul Ajutor oferă mai mult ajutor pas cu pas.
+99dd0ade	Până acum
+fa498519	Sunete blânde
+e1d35505	Rezolvat
+a0c9a117	Unele dintre cuvintele dvs. au nevoie de litere încă nepredate, așa că așteaptă:
+44b801d7	O parte din exersarea salvată nu a putut fi citită și a fost pusă deoparte în siguranță. Exersarea nouă se salvează normal.
+e7918985	Rostește instrucțiunile și cuvintele
+8096976b	Rostește instrucțiunile cu voce tare
+cfa1db7f	Viteza vorbirii
+2e1b074b	Linguri
+ee54ba0c	Începe sesiunea
+bae7d5be	Stare
+cdde4f20	Pași
+12e46e68	{"one":"s-a oprit o dată înainte de final","few":"s-a oprit de {n} ori înainte de final","other":"s-a oprit de {n} de ori înainte de final"}
+24fc464a	oprit în runda {n}
+adb14a77	Scoate
+61ad50a9	Țintă
+d35260a0	Ținte
+708f19db	Fișierul nu a putut fi citit.
+e8b24686	Biblioteca clasică
+c786a376	Biblioteca clasică este deocamdată doar în engleză.
+8ab18d3e	Butonul de ajutor
+2687f7fb	{"one":"Ultima rundă:","few":"Ultimele {n} runde:","other":"Ultimele {n} de runde:"}
+92088a6c	Ultimele două săptămâni
+e441aab2	Jocurile cu litere și sunete, construirea cuvintelor, rime și sensul cuvintelor, precum și teatrul de păpuși (ordinea în propoziție), sunt oferite deocamdată doar în engleză: sunt construite pe ortografia, sunetele și gramatica limbii engleze, iar versiunile adevărate au nevoie de conținut făcut pentru fiecare limbă.
+0f951916	Microfonul nu este disponibil. Verificați permisiunea browserului pentru această pagină.
+a3591491	Traducerile sunt noi și sunt încă verificate de vorbitori nativi.
+54e77f37	Recompensa
+b139cd55	Acestea schimbă comenzile, nu jocul: copilul păstrează aceeași activitate pentru vârsta lui și același nivel. Vorbirea, semnele, arătatul, privirea și un dispozitiv de comunicare contează toate ca răspunsuri.
+405813cd	Acestea schimbă învățarea: ce jocuri, cât de grele sunt și cum se oferă ajutorul. Abilitățile însele le alegeți în {goals}.
+dfe57b26	Aceste cifre arată ce s-a întâmplat pe ecran. Doar dvs. puteți spune dacă copilul folosește un cuvânt sau o abilitate în viața de zi cu zi, așa că „învățat” este mereu decizia dvs.
+06ef18f6	Rămân salvate și revin singure când acele litere sunt marcate ca predate (Setările copilului).
+29153b73	Acest browser nu are voce integrată. Înregistrările dvs. se aud în continuare.
+7758a243	Acest browser nu salvează acum (mod privat sau stocare blocată). Exersarea funcționează, dar va fi uitată când se închide pagina. Folosiți Copil → Salvează o copie ca s-o păstrați.
+af65ef2a	Acest browser nu arată nicio voce pentru {language} care să ruleze pe acest dispozitiv, așa că aplicația rămâne tăcută, iar cuvintele rămân pe ecran. (Vocile online nu sunt folosite: ar trimite cuvintele furnizorului de voce.) Înregistrările dvs. se aud în continuare.
+25aae190	Acest browser nu a lăsat aplicația să șteargă tot. Ca să fiți sigur, ștergeți datele acestui site din setările browserului.
+2f279221	setările acestui copil
+978a87bc	Asta ajută aplicația să vorbească cu copilul. Se salvează doar în acest browser, pe acest dispozitiv, și nu se trimite nicăieri. Ajunge un prenume sau o poreclă; la școală, folosiți o poreclă.
+5ed8851b	Asta s-a întâmplat pe ecran; nu este un test de citire. Ascultați copilul citind cuvintele ca să-i apreciați citirea.
+4f22d910	Asta șterge tot ce a salvat această aplicație în acest browser: profilul, obiectivele, exersarea, fotografiile și înregistrările, precum și notele, progresul și setările bibliotecii clasice. Copiile descărcate nu sunt afectate.
+24345a14	Azi
+1623f1fc	Sesiunea de azi
+ff78fc62	Turnuri (deasupra)
+b0201262	Recompense din care se alege la final
+72677028	Încearcă
+b18ddbc0	Încearcă {game} cu {whose}
+758bd36c	încearcă din nou
+349f4466	Întâi încercare, apoi ajutor
+0fd29c2d	Încercați acasă
+cbfc770f	Încearcă vocea
+3037e104	Runde
+d152e53e	Până atunci, acest joc nu este oferit într-o sesiune.
+6f6a2858	folosește valorile implicite
+4c396dc5	Folosește literele predate până acum (Setările copilului): {letters}.
+3091c844	Voce
+33aee5d1	Voce și sunet
+ea604e02	Așteaptă litere:
+40edf8e3	Udat: lipsește stropitoarea
+b782f855	Mod de răspuns
+c0facdd1	Moduri de joc
+ab399058	bravo
+4231fc9c	A mers bine de 3 ori la rând pe ecran. Știe copilul asta și în viața reală?
+51f61423	Ce exersăm?
+053a3b41	Ce spune cercetarea:
+dcc72b89	Ce este această aplicație și ce nu este
+f78c2b8e	Ce se exersează
+8f7f59ed	Ce ai vrea să exersezi azi?
+c473e0c9	{"one":"Când Ursulețul n-a fost clar (la 1 rundă):","few":"Când Ursulețul n-a fost clar (la {n} runde):","other":"Când Ursulețul n-a fost clar (la {n} de runde):"}
+81e01292	La care te-ai gândit? (lung sau scurt)
+00b15aa9	cu {name}
+d8b8033a	Cu {try}, o încercare care nu se potrivește adaugă un pas. Cu {show}, ajutorul începe mare și scade pe măsură ce copilul reușește. La fiecare rundă se salvează cel mai mare ajutor folosit, așa că progresul arată ce runde au avut nevoie de un indiciu în joc. „Fără indiciu în joc” descrie doar jocul: poate că totuși un adult a atins sau a arătat pentru copil.
+d203eead	Fără vârstă: 3–5
+a929df0d	Merită văzut
+5cb0c569	Da, șterge tot
+fde1df28	Nota dvs.: {answer}.
+03329105	Copilul alege o recompensă, vede sus planul în imagini și face câteva activități scurte. Fiecare rundă aduce o steluță. La final vine recompensa. Nu există cronometru nicăieri: luați-vă cât timp aveți nevoie și folosiți {break} oricând ajută.
+4fbc88aa	Numele sau porecla copilului (opțional)
+48cd18da	Datele dvs.
+efb97557	Propria dvs. voce
+fec44ccb	Fotografiile și vocea dvs.
+# src/screens/homecard.js
+f0e4eab4	(opțional, pentru un adult)
+fe44e5e3	Gata pentru azi
+67bf7d38	Merge cu jocul {game}.
+0e4b8279	Dacă nu se întâmplă încă nimic
+c4dc6039	Marcat ca făcut pentru azi.
+5b221e9c	Tipărește
+efc007a3	Salvează
+c0ae8f6e	Salvat
+eca2766a	Salvat pe acest dispozitiv.
+9a5bff18	Salvat. Îl găsiți din nou în Pentru adulți → Azi.
+849383a2	Arată-mi o rundă
+a21e81cb	Răspunsul poate fi
+fc101c68	Cuvinte de folosit
+67f10b12	Aveți nevoie de
+# src/screens/play.js
+7b7a874f	({whose}; nu se salvează în progres)
+2eca5ad9	(conținut de exemplu, nu setările acestui copil; nu se salvează)
+b16c7ac6	(opțional)
+e386c59d	{"one":"{done} din {n} steluță","few":"{done} din {n} steluțe","other":"{done} din {n} de steluțe"}
+ef0c57d2	{list} și {last}
+33e44603	{"one":"{n} steluță","few":"{n} steluțe","other":"{n} de steluțe"}
+cf48d320	{name} poate exersa deja {words} din lista aplicației, cu literele marcate ca predate ({letters}).
+076fef6d	La final: {treat}. Hai să ne jucăm!
+c83b7071	{word} are nevoie de {letters}
+6cf3a671	O verificare pentru adult înainte de joc
+3bf7e4db	Mai adaugă o rundă
+279661ac	Mai adaugă o rundă: o rundă în plus în acest joc (acum {n} în total).
+910a8a8d	Din nou: spune iar instrucțiunea
+c9750a17	Din nou: arată iar instrucțiunea
+5acf853b	Gata tot! Acum e timpul pentru: {treat}.
+6963af2d	și încă {n}
+885cd2a5	{"one":"și încă 1 cuvânt","few":"și încă {n} cuvinte","other":"și încă {n} de cuvinte"}
+fd30317f	Departe de ecran
+d9342847	Înapoi la joc
+3af45b33	Înapoi la bibliotecă
+27698c42	Înainte să încercați
+76332803	Alege altă activitate
+722360c4	Demonstrație
+8eb8e6a4	Dificultate păstrată: rundele rămase rămân ca aceasta, fiecare cu un obiect nou.
+d5958ec2	Editează lista mea de cuvinte
+418096bc	Timp în plus
+2a32ac86	Gata: oprește jocul deocamdată
+dca6fcde	Gata! Ai reușit, {name}!
+4777c33a	Gata! Ai reușit!
+8d7a954d	Gata.
+37ec6ece	Întâi ne jucăm
+a995a990	Pentru adulți
+9b88cee5	Pentru adult: cum a participat azi {name}?
+be50abf5	Adult
+c1f58767	Comenzi pentru adult
+df91bb5f	Note și comenzi pentru adult
+de7d16f6	Ajutor: {step}
+5e0bf17c	Cum a participat {name}
+ac40e1ae	Cum să ajutați
+092bca2c	Ajută la deosebirea ajutorului pentru a ajunge la ecran de ajutorul pentru gândire. Nu schimbă rundele.
+19c94755	Păstrează această dificultate
+01d106bf	Păstrează această dificultate: rundele rămase rămân ca aceasta, cu obiecte noi (numărul de runde nu se schimbă).
+b442f546	Butoane mari
+8edd453d	Să mergem
+a910125a	Urmează: {game}.
+4be07aed	Nici în lista aplicației nu există încă vreun cuvânt care să folosească doar {letters}.
+296314db	Nu acela.
+febeb00d	Nu pe acesta
+ffa2aec0	Nu pe acesta. Iată altul.
+b23679bd	Pornit: rundele de acum înainte se salvează ca „împreună cu un adult”, nu ca făcute singur.
+ed397c8f	Se schimbă doar ultima rundă terminată, de exemplu când ați ajutat la ea.
+5573762f	Se schimbă doar ultima rundă terminată: se salvează ca „împreună cu un adult”.
+b044a91c	Joacă {game} în schimb
+576766d3	Joacă din nou
+a7ef5cb0	Te joci cu {friend}
+a75665fc	Exersează cuvintele disponibile
+29166beb	Odihnește-te cât ai nevoie.
+76fb8296	Salvat cu această sesiune în Progres. Apăsați din nou ca să anulați.
+9d4af690	Salvat.
+b4c2a1b3	Vezi o demonstrație
+a6e2d9d0	Ajunge pentru azi
+29344dd2	Porniți asta când ghidați dvs. rundele (mână peste mână, arătând împreună). Rămâne pornit pentru această sesiune.
+fe8dd634	Anulat.
+d6873fd0	Mulțumesc că te-ai jucat cu {friend}.
+c4c1507e	Aplicația vede doar atingeri și trageri. Nu poate ști dacă un copil a învățat o abilitate sau dacă un joc îl ajută; asta apreciați dvs. împreună cu profesorul sau terapeutul copilului.
+4350b4d0	Jocurile
+80beec0e	Ultima rundă a fost făcută împreună
+ba43eb57	literele predate până acum (niciuna nu e marcată)
+aa6f4fc9	Apoi o recompensă. Care?
+377a7502	Apoi: {treat}
+1e808d6d	Încă nu există cuvinte care să folosească doar {letters}. Puteți adăuga litere predate sau alege altă activitate.
+c166402d	Planul de azi
+773fd0d1	Încercare
+57f3d853	Încercarea folosește {whose}, ca să vedeți ce ar vedea copilul.
+c83c7d0c	Voce oprită. Un adult poate citi cuvintele cu voce tare.
+20b8580a	Facem asta împreună
+ec6479b1	Ce exersează
+afb378f2	Ce spune cercetarea
+53503c58	De ce „{game}”?
+2720e90d	Poți alege altă activitate.
+b3439cfa	Ai reușit, {name}! Bravo!
+7d9a8160	Ai reușit! Bravo!
+f7339bb0	copilul dvs.
+6983150e	Copilul dvs.
+0e8ae2fb	Copilul păstrează aceeași rundă și același nivel.
+10aa1be9	Lista dvs. de cuvinte pentru {game} are nevoie de mai multe litere predate.
+4859fdec	Cuvintele dvs. rămân salvate și revin singure după ce literele lor sunt predate.

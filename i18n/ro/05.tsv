@@ -1,0 +1,253 @@
+# src/templates/changeplan.js
+1a23bcc9	 (schimbat)
+182dba65	 (la fel)
+56001a5b	 (de schimbat)
+9e141d1c	 Restul e la fel. Acum schimbă-ți planul.
+c6493241	 Are loc {0}.
+97dcd822	, nu azi
+5c257f2a	{0} și {1} și-au schimbat locurile.
+2b821b76	{0} în loc de: {1}.
+413cf076	{0}: azi {1}, nu {2}.
+1dc78fff	{0}: azi {1}.
+dc5c874d	{0}: {1}.
+d84ea56f	{0} e acum pe locul {1}.
+393f4ae4	{0} e azi pe locul {1}.
+72116c15	{0} e ca de obicei: {1}.
+f34760b3	{0} e ca de obicei.
+40ab0c06	{0} Mută cartonașul.
+ab19e627	{0} rămâne {1}, ca de obicei.
+4bed14eb	{0}: {1}. Tot avem {2}, doar că în alt loc.
+be743310	{0}: nu azi.
+e5a6de2f	{0}: unde merge azi?
+9d914bfc	Construcții
+d731c626	Ocupată azi
+51623b69	Schimbă-ți planul ca să se potrivească cu ziua de azi. Mută fiecare cartonaș care s-a schimbat.
+cb5424f6	Schimbat
+0c78a07f	Alegem o carte
+2db6ca7d	Alege altceva
+6aa18165	Azi nu avem: {0}. Alege altceva de făcut.
+958c43ff	Clasa
+57130ea5	Închisă azi
+0e3c56af	Sala de mese
+9de36050	Desen
+bce82ad1	Găsește ce s-a mai schimbat: încă {0}.
+9da0107b	Alege mai întâi un cartonaș din planul tău.
+a3b092bb	Sala mare
+2cd977a9	Sala mare pregătită pentru un spectacol
+a61d7e71	salutul de dimineață
+769669a6	Salutul de dimineață
+fb5030b0	Am nevoie de un minut
+4c8e38cd	În loc de: {0}
+f49f1d5a	În loc de: {0}. Alege
+9bedd770	Plouă, așa că ne jucăm în sala mare.
+56f25346	E soare: prânzul e un picnic pe terenul de joacă.
+1f9e3f5c	Biblioteca închisă
+8310fd0b	Uită-te la rândul {0}. În planul tău scrie: {1}, {2}; pe tabla învățătoarei e altfel.
+b30e78dc	Uită-te pe tabla învățătoarei: unde merge azi „{0}”?
+585ecb76	Prânz
+131260cb	Muzică
+7a15e7e3	Planul meu
+004c6e12	Planul meu (obișnuit)
+4301ccc0	Planul meu, {0}: {1}, {2}{3}
+7196ab4b	Azi nu avem: {0}. Merge la „Nu azi”.
+51f4f1d8	Azi nu avem: {0}. Merge la „Nu azi”.
+1ed6717c	Azi nu avem: {0}. Ce ai vrea să faci în schimb?
+e12e52c5	Azi nu e muzică
+80beddf3	Nu azi
+c1e0123e	Nu azi{0}
+f880552c	joaca afară
+d69cc39c	Pictură
+3ddbb551	Sport
+9c5e0de2	Sportul și gustarea fac schimb
+f8febd51	Azi sportul și gustarea își schimbă locurile.
+b31924d4	Prânz la picnic afară
+0cd35974	Locuri
+b129e24d	Joacă afară
+a68eb230	Terenul de joacă
+9a10b95a	Puzzle
+c6ffa871	Zi ploioasă
+b76aee97	La fel
+c90361a3	Spune
+071a0788	Gustare
+b355b3d0	Azi ceva e altfel. Uită-te la planul tău și pe tabla învățătoarei. Atinge ce s-a schimbat.
+93590400	în clasă
+485e60d8	în sala de mese
+e5cc0c77	în sala mare
+e2a232f2	Sala mare e pregătită pentru serbarea școlii, așa că sportul e pe terenul de joacă.
+64f7b5ea	la bibliotecă
+68f33cd5	Biblioteca e închisă azi.
+8cda0d66	Profesoara de muzică lipsește, așa că azi nu e muzică.
+4a75e506	pe terenul de joacă
+ca5eedd4	alegerea unei cărți
+d63702c6	Azi (tabla învățătoarei)
+3ab4c5d9	Azi, {0}: {1}{2}
+c53fa502	Prea ud azi
+eff8640b	Azi tot avem: {0}.{1}
+f9f44248	Ce s-a schimbat?
+f793ca32	Ce e altfel azi
+9c532a48	Ce ai vrea să faci în schimb? Alege una.
+fc1df85f	Unde merg?
+9d756449	Ai ales: {0}. În loc de: {1}.
+fa0a78b0	Planul tău e gata!
+8ea46da5	Planul tău se potrivește cu ziua de azi. {0} Restul e la fel.
+# src/templates/clarify.js
+c4e044c6	 Am nevoie de varianta mare.
+9fb8643f	 Am nevoie de varianta mică.
+2d7a2f56	{thing}, varianta mare
+fee12100	{thing}, varianta mică
+583584a7	Bună întrebare! {thing}, varianta mare, te rog.
+d7feaaad	Bună întrebare! {thing}, varianta mică, te rog.
+24c5ac8f	{thing}: e prea mare pentru castronul meu.
+9b570a11	{thing}: e prea mic pentru castronul meu.
+c564d9d7	{thing}, varianta mare, te rog.
+df4ca348	{thing}, varianta mică, te rog.
+05cbb46a	Varianta mare, cum am spus.
+637ecaaa	Varianta mică, cum am spus.
+2dccf9ec	 Ce crezi, la care m-am gândit?
+0d030df5	{0}? Hm, nu asta am spus. Am mormăit: poți să-mi ceri să repet.
+00f2eb28	o cutie cu găuri ascuțite
+8999c075	o cană adâncă pe o coadă lungă
+cae84456	o paletă plată cu coadă
+46e4ccdd	un castronel cu coadă
+90191a4f	un sul lung și rotund
+5e12e132	un castronel din plasă cu găuri mici
+baf08994	Sucitorul face aluatul plat. E un sul lung și rotund.
+6e373835	o salată
+7bc641a0	Telul e pentru amestecat. Are bucle de sârmă pe o coadă.
+df869245	M-ai auzit? Poți să-mi ceri să repet.
+637480cd	mm-mm
+534ab2d6	Acum: „{0}”
+c0ae8d5f	Sigur: „{0}”
+0d5bac9f	Dă-mi, te rog: {0}.
+babc7910	Dă-mi, te rog, mm-mm.
+96604139	dinți pe o coadă
+0102daff	Mai spune o dată
+46e6e246	Scuze, am mormăit! Am spus: „Dă-mi, te rog: {0}.”
+4405e644	Ta-da! Ursulețul amestecă salata cu cleștele. Salată pentru toți!
+9dcc7e87	Ta-da! Aluatul e amestecat și iată clătitele.
+6a4cbce8	Ta-da! Aluatul e întins și iată biscuiții.
+6befb71f	Atinge „{0}”.
+ab8f7499	Ursulețul spune: „{0}”
+d9a280e1	Mâncarea lui Ursulețul e gata!
+d7b37218	Bucătăria lui Ursulețul. În castron: {0}.
+e7cef4a1	Mulțumesc! Hop înăuntru. {0}
+7f910ff5	Asta nu e: {0}. Dacă nu știi cuvântul, mă poți întreba ce e.
+004411d8	Asta e: {0}. Eu am cerut: {1}.
+6a581afb	E doar unul: {0}. {1}
+e5b15bc2	Lucruri pe blat
+cb1fd3f2	Cleștele ridică mâncarea. Are două brațe care ciupesc, ca un cioc.
+6bcd1b60	două brațe care ciupesc
+d8baec73	Ce e asta?
+a6386c4c	Ce e ce? A, nu m-ai auzit. Cere-mi să repet.
+0ba0840d	Când ceva nu e clar, îl poți întreba pe Ursulețul.
+f9b0a114	Care?
+db7fe1ef	bucle de sârmă pe o coadă
+a9d1abe2	Da, acela, bine ghicit! Data viitoare poți întreba „{0}”.
+f11c76f2	Ai întrebat când n-ai înțeles.
+9c8e2a07	Știi ce e asta: {0}! E chiar acolo, pe blat.
+8f366484	Ai observat că n-ai înțeles și ai întrebat!
+# src/templates/count.js
+c6ac3db8	{0} {1}: ia înapoi
+dcfe74b7	{0} plus {1} fac {2}
+b779a802	{0}: pune pe farfurie
+4ed7417f	{0}. Da! {1}. {2}
+c5124b0d	🔔 Gata
+a96a2448	O pungă cu {0} × {1}
+cd3ca8da	Crac, crac! Ursulețul sparge fiecare ou în castron și face clătite.
+01676c93	Nam, nam! Ursulețul mușcă din fiecare.
+177534ac	Încă unul. Numără cu mine: {0}.
+a8f9057f	Pune-l
+8bf611f0	Pune-le
+0bcd4758	Sună clopoțelul: farfuria e gata
+50008946	Pleosc! Rățuștele înoată în iaz. Mac-mac!
+c9da1f59	Ursulețul sare cu mingile!
+f9bc5d6e	Ursulețul construiește un turn!
+558d65e5	Ursulețul are {0} și vrea {1}. Numără mai departe de la {2}, apoi sună clopoțelul.
+716497ac	Ursulețul are {0} și vrea {1}. Câte mai trebuie? Pune-le, apoi sună.
+c6b85a74	Ursulețul vrea {0}. {1} pe farfurie, apoi sună clopoțelul.
+06cc01e9	Farfuria lui Ursulețul: {0}
+b03932c6	Sunt {0}. Sună clopoțelul.
+69aa5128	Sunt {0}. Ursulețul vrea {1}.
+088c774f	Lucruri de numărat
+# src/templates/explorer/bridge.js src/templates/explorer/stall.js
+2209549e	Un gol
+# src/templates/explorer/coins.js
+6b041a3a	moneda de {0}
+98564d89	Moneda de {0} din tavă: atinge ca s-o iei înapoi
+831d1b9f	{0} nu ajunge. Costă {2}: {1}.
+0587d2ef	{0} e prea mult, iar azi nu avem rest. Ia o monedă înapoi.
+0d8e6a98	{0}, exact cât trebuie. E al tău: {1}!
+c5bcd268	✓ Al tău!
+3a44003f	În casă: {0}
+dc9d4584	Plătit
+7797220f	Plătit: e al tău
+80c37573	Plătește
+8239ee01	Preț {0}
+801ad0d7	Portofel
+e5e1aa6e	Exact cât trebuie. Atinge casa ca să plătești.
+fc6c80f0	E prea mult. Scoate o monedă din tavă.
+0cb20f33	Costă {1}: {0}. Pune monede în tavă până faci {2}, apoi atinge casa.
+8bc6275b	Monedele au intrat în casă.
+94f7413c	Casa: atinge ca să plătești {0}
+7f1cf11b	În tavă sunt {0}. Costă {2}: {1}.
+bc77f9e9	Tava: {0}
+e816496b	Tava: {0}
+522e378c	Ai {0}. Adaugă o monedă de {1} ca să faci {2}.
+3ee8972e	Ai plătit exact {0}.
+# src/templates/explorer/comic.js
+75485aa7	 Încearcă alt balon.
+23bb6acf	(îi ia foaia)
+5e4fb442	(începe să citească o carte)
+798372f3	(se întoarce cu spatele)
+5578838b	(pleacă)
+a4aec627	(se îndepărtează)
+8c9895c0	{0} spune: „{1}” Ajută-l pe Leo să răspundă. Ce balon ține conversația?
+8503741d	{0} spune: „{1}” Ce ar putea spune Leo mai departe?
+f7ce7de8	Biscuit! Îmi roade șosetele.
+5f56f1a4	Brrr! Ai găsit scoici?
+61805134	Pot să-l văd?
+df633984	Super! Ai înotat în mare?
+92bc3c34	Îți plac trenurile?
+c452cfb8	Dragonii nu există, deci e urât.
+960e1ce9	Bleah, scârbos!
+b12cbc87	Fotbalul e o prostie.
+6c59ed87	Ha! Pot să-l cunosc și eu cândva?
+ae2b1e3e	Uite-l! Scuipă foc.
+214d9bb4	Hei, unde pleci?
+342699e7	Am desenat un dragon!
+f4241326	Am un cățeluș nou!
+412f1452	Am o pisică.
+1a404162	Îmi place pizza.
+b48d23a7	Îmi plac leagănele.
+e38ade8f	Am dat un gol!
+49fc8f06	Mi-e foame.
+5aa024d4	E grozav! Desenăm unul împreună?
+e216c285	E marți.
+ea511a19	Balonul gol al lui Leo
+64d679a3	Uită-te la pantofii mei.
+168fe518	Tata are o mașină.
+83c25101	dragonul meu
+19f8b502	Creionul meu e albastru.
+76bcb24f	cățelușul meu
+4f56c9cc	dintele meu
+94eb19a9	meciul nostru de fotbal
+2ca41af2	Mi-a căzut un dinte!
+4a94a9d8	Nu, se clătina de mult.
+00477f7b	Oh. Asta mă întristează.
+71dd08b9	Cățelușii sunt plictisitori.
+50c9a123	Baloane pentru Leo
+720db612	Benzile desenate
+8ae08f57	marea
+562c58eb	Marea e o prostie.
+9c61c5c3	Acesta rămâne la subiect: „{0}”
+31011bca	Ăăă… vorbeam despre asta: {0}.
+7690042b	Am fost la mare!
+18ed0b07	Am câștigat meciul de fotbal!
+d0507444	Bravo! Ai dat gol?
+4782651f	Ce mâncăm la prânz?
+8dc1051b	Uau! A durut?
+68b67df5	Îl pui sub pernă?
+ef824da1	Uau! Pot să mă joc cu voi în pauză?
+24eef354	Uau! Cum îl cheamă?
+d723fbfc	Da! Apa era atât de rece!
+0f78d7aa	Ai ținut conversația. Prietenului tău i-a plăcut să vorbească!

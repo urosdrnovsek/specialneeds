@@ -4,13 +4,16 @@
 // trail: if a rock is in the way it stops with a bump, if it stops in the wrong place the game says how
 // far the plant still is. When it ends on the plant, the plant flowers. Ages 3–5 plan a straight line;
 // 5–8 turn a corner; 8–12 go round rocks. Planning a sequence of steps before acting.
-import { html, raw } from '../../core/html.js';
+import { term } from '../../data/terms.js';
+import { tr, localize, trn } from '../../core/i18n.js';
+import { html, raw, esc } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { bandStep } from '../../core/age.js';
 import { reducedMotion } from '../../core/util.js';
 
 const O = '#2e3a3f';
 const MOVES = { U: [0, -1, 'up'], D: [0, 1, 'down'], L: [-1, 0, 'left'], R: [1, 0, 'right'] };
+localize(MOVES, '*');
 // Gardens for each age group: size, robot, plant and rocks ([col, row]).
 export const GARDENS = {
   a: { cols: 4, rows: 1, start: [0, 0], plant: [3, 0], rocks: [] },
@@ -132,19 +135,23 @@ export default {
     return { target, step, garden: id, plan: [], ran: null, watered: false, max: MAX[step] || 8 };
   },
   say(t) {
-    if (!t.plan.length) return 'Plan the robot’s way to the plant with the arrows. Then press Go.';
-    return `Your plan has ${t.plan.length} ${t.plan.length === 1 ? 'arrow' : 'arrows'}. Press Go to try it.`;
+    if (!t.plan.length) return tr('Plan the robot’s way to the plant with the arrows. Then press Go.');
+    return trn(
+      t.plan.length,
+      'Your plan has {n} arrow. Press Go to try it.',
+      'Your plan has {n} arrows. Press Go to try it.'
+    );
   },
   model(t) {
     const g = GARDENS[t.garden];
     const r = run(g, t.plan);
     if (r.bump >= 0)
-      return `Arrow ${r.bump + 1} goes into ${r.why === 'rock' ? 'a rock' : 'the fence'}. Take it out.`;
+      return tr`Arrow ${r.bump + 1} goes into ${r.why === 'rock' ? tr('a rock') : tr('the fence')}. Take it out.`;
     const end = r.path.at(-1);
-    if (key(end) === key(g.plant)) return 'The plan reaches the plant. Press Go!';
+    if (key(end) === key(g.plant)) return tr('The plan reaches the plant. Press Go!');
     const way = route(g, end);
-    if (!way || t.plan.length + way.length > t.max) return 'Take the last arrow out and try another way.';
-    return `Next, the robot goes ${MOVES[way[0]][2]}. Add that arrow.`;
+    if (!way || t.plan.length + way.length > t.max) return tr('Take the last arrow out and try another way.');
+    return tr`Next, the robot goes ${term(MOVES[way[0]][2])}. Add that arrow.`;
   },
   cue(t) {
     if (t.watered) return '';
@@ -176,7 +183,7 @@ export default {
     return html`<div class="bot-game">
       <div class="bot-board" style="--cols:${g.cols};--rows:${g.rows}">
         ${raw(
-          `<svg viewBox="-.05 -.05 ${g.cols + 0.1} ${g.rows + 0.1}" role="img" aria-label="The garden: ${g.cols} by ${g.rows} squares. The robot is at column ${g.start[0] + 1}, row ${g.start[1] + 1}; the plant at column ${g.plant[0] + 1}, row ${g.plant[1] + 1}${g.rocks.length ? `; ${g.rocks.length} rocks` : ''}.">${Array.from(
+          `<svg viewBox="-.05 -.05 ${g.cols + 0.1} ${g.rows + 0.1}" role="img" aria-label="${esc(tr`The garden: ${g.cols} by ${g.rows} squares. The robot is at column ${g.start[0] + 1}, row ${g.start[1] + 1}; the plant at column ${g.plant[0] + 1}, row ${g.plant[1] + 1}`)}${g.rocks.length ? esc(tr`; ${g.rocks.length} rocks`) : ''}.">${Array.from(
             { length: g.cols * g.rows },
             (_, i) =>
               `<rect x="${i % g.cols}" y="${Math.floor(i / g.cols)}" width="1" height="1" fill="${((i % g.cols) + Math.floor(i / g.cols)) % 2 ? '#bfe3a8' : '#b2da98'}" stroke="#8cc276" stroke-width=".03"/>`
@@ -188,7 +195,11 @@ export default {
         )}
       </div>
       <div class="bot-side">
-        <div class="bot-plan ${st.wrongId === 'go' ? 'nope' : ''}" data-drop="plan" aria-label="The plan">
+        <div
+          class="bot-plan ${st.wrongId === 'go' ? 'nope' : ''}"
+          data-drop="plan"
+          aria-label="${tr`The plan`}"
+        >
           ${t.plan.length
             ? t.plan.map(
                 (m, i) =>
@@ -196,14 +207,14 @@ export default {
                     class="bot-card in ${t.ran?.bump === i ? 'bumped' : ''}"
                     data-act="unplan"
                     data-arg="${i}"
-                    aria-label="Arrow ${i + 1}: ${MOVES[m][2]}. Tap to take it out."
+                    aria-label="${tr`Arrow ${i + 1}: ${MOVES[m][2]}. Tap to take it out.`}"
                   >
                     ${raw(arrow(m))}
                   </button>`
               )
-            : html`<i class="bot-empty">Plan: put arrows here</i>`}
+            : html`<i class="bot-empty">${tr`Plan: put arrows here`}</i>`}
         </div>
-        <div class="bot-cards" role="group" aria-label="Arrows">
+        <div class="bot-cards" role="group" aria-label="${tr`Arrows`}">
           ${usable.map(
             m =>
               html`<button
@@ -211,14 +222,14 @@ export default {
                 data-act="add"
                 data-arg="${m}"
                 data-drag="${m}"
-                aria-label="${MOVES[m][2]}"
+                aria-label="${term(MOVES[m][2])}"
                 ${t.watered || t.plan.length >= t.max ? 'disabled' : ''}
               >
-                ${raw(arrow(m))}<span>${MOVES[m][2]}</span>
+                ${raw(arrow(m))}<span>${term(MOVES[m][2])}</span>
               </button>`
           )}
         </div>
-        <button class="big-btn go bot-go" data-act="go" ${t.watered ? 'disabled' : ''}>▶ Go</button>
+        <button class="big-btn go bot-go" data-act="go" ${t.watered ? 'disabled' : ''}>${tr`▶ Go`}</button>
       </div>
     </div>`;
   },
@@ -239,25 +250,29 @@ export default {
       if (t.watered) return;
       const g = GARDENS[t.garden];
       if (!t.plan.length) {
-        st.sayNow = 'Put some arrows in the plan first.';
+        st.sayNow = tr('Put some arrows in the plan first.');
         return 'step';
       }
       const r = run(g, t.plan);
       t.ran = r;
       if (r.bump >= 0) {
         st.wrongId = 'go';
-        st.wrongSay = `Bump! Arrow ${r.bump + 1} goes into ${r.why === 'rock' ? 'a rock' : 'the fence'}.`;
+        st.wrongSay = tr`Bump! Arrow ${r.bump + 1} goes into ${r.why === 'rock' ? tr('a rock') : tr('the fence')}.`;
         return 'wrong';
       }
       const end = r.path.at(-1);
       if (key(end) !== key(g.plant)) {
         const far = Math.abs(end[0] - g.plant[0]) + Math.abs(end[1] - g.plant[1]);
         st.wrongId = 'go';
-        st.wrongSay = `The robot stopped ${far} ${far === 1 ? 'square' : 'squares'} away from the plant. Change the plan.`;
+        st.wrongSay = trn(
+          far,
+          'The robot stopped {n} square away from the plant. Change the plan.',
+          'The robot stopped {n} squares away from the plant. Change the plan.'
+        );
         return 'wrong';
       }
       t.watered = true;
-      st.sayNow = 'Splash! The plant flowers.';
+      st.sayNow = tr('Splash! The plant flowers.');
       return 'right';
     }
   },
@@ -265,5 +280,5 @@ export default {
     if (drop === 'plan') return this.act.add(t, st, drag);
   },
   linger: t => Math.round(Math.max(0.4, ((t.ran?.path.length || 1) - 1) * 0.35) * 1000) + 300,
-  praise: t => `The robot followed your plan of ${t.plan.length} arrows to the plant.`
+  praise: t => tr`The robot followed your plan of ${t.plan.length} arrows to the plant.`
 };

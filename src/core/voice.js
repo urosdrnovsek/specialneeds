@@ -2,15 +2,26 @@
 // when one exists for the phrase; otherwise one of the browser's voices that run on this device
 // (never an online voice, which would send the words to its provider). Nothing is sent anywhere.
 import { getMedia, getState } from './store.js';
+import { lang, langInfo, onLangChange } from './i18n.js';
 
 let current = null;
 let ticket = 0; // a newer say() or stop() cancels speech that is still waiting for the voice list
+// A recording is found by its words. English keys keep their original form (so recordings made before
+// other languages arrived still play); other languages keep their own letters and carry the language.
 const key = text =>
-  'voice:' +
-  String(text)
-    .toLowerCase()
-    .replace(/[^a-z0-9 ]/g, '')
-    .trim();
+  lang() === 'en'
+    ? 'voice:' +
+      String(text)
+        .toLowerCase()
+        .replace(/[^a-z0-9 ]/g, '')
+        .trim()
+    : 'voice:' +
+      lang() +
+      ':' +
+      String(text)
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N} ]/gu, '')
+        .trim();
 export const voiceKey = key;
 
 export function stop() {
@@ -71,7 +82,7 @@ export function say(text, { force = false } = {}) {
 
 /** Resolves when the browser's voice list is there, or after 1.5 s if it never comes. */
 function voicesReady() {
-  if (englishVoices().length) return Promise.resolve();
+  if (localVoices().length) return Promise.resolve();
   return new Promise(resolve => {
     const done = () => {
       clearTimeout(timer);
@@ -86,7 +97,7 @@ function voicesReady() {
 }
 
 // ---------- choosing a calm, natural woman's voice ----------
-// Only the device's own voices are used (see englishVoices). The natural ("neural", "enhanced", "premium") women's voices
+// Only the device's own voices are used (see localVoices). The natural ("neural", "enhanced", "premium") women's voices
 // sound far less robotic than the defaults, so they are chosen first. A grown-up can pick another
 // voice in Child settings (child.voiceName).
 const WOMEN =
@@ -98,15 +109,16 @@ const NOVELTY =
   /bad news|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|organ|superstar|trinoids|whisper|zarvox|bahh|wobble/i;
 
 /**
- * English voices that run on this device. Only voices the browser marks as local (`localService`) are
- * used: some browsers also offer online voices (for example Google's in Chrome, or Microsoft's
- * "Online (Natural)" ones in Edge) that send the spoken text to the voice provider. Those are never
- * chosen, listed or used as a fallback.
+ * Voices for the app's language that run on this device. Only voices the browser marks as local
+ * (`localService`) are used: some browsers also offer online voices (for example Google's in Chrome, or
+ * Microsoft's "Online (Natural)" ones in Edge) that send the spoken text to the voice provider. Those
+ * are never chosen, listed or used as a fallback. With no voice for the language, the app is silent.
  */
-export function englishVoices() {
+export function localVoices() {
+  const prefix = new RegExp('^' + lang() + '([-_]|$)', 'i');
   try {
     return (globalThis.speechSynthesis?.getVoices() || []).filter(
-      v => v.localService === true && /^en([-_]|$)/i.test(v.lang) && !NOVELTY.test(v.name)
+      v => v.localService === true && prefix.test(v.lang) && !NOVELTY.test(v.name)
     );
   } catch {
     return [];
@@ -118,7 +130,8 @@ function score(v) {
   if (WOMEN.test(v.name)) n += 40;
   if (MEN.test(v.name)) n -= 100;
   if (NATURAL.test(v.name)) n += 30;
-  if (/^en[-_]gb/i.test(v.lang)) n += 8;
+  // The language's own country first (en-GB, sl-SI, de-DE…), then the nearest English ones.
+  if (v.lang.replace('_', '-').toLowerCase() === langInfo().voice.toLowerCase()) n += 8;
   else if (/^en[-_](us|au|ie|ca|nz)/i.test(v.lang)) n += 4;
   if (/google/i.test(v.name)) n += 6;
   if (/compact|espeak/i.test(v.name)) n -= 20;
@@ -127,7 +140,7 @@ function score(v) {
 
 let cached = null;
 function chooseVoice(wanted = getState().child.voiceName) {
-  const voices = englishVoices();
+  const voices = localVoices();
   if (!voices.length) return null;
   if (wanted) {
     const own = voices.find(v => v.name === wanted);
@@ -142,6 +155,7 @@ export const bestVoiceName = () => chooseVoice('')?.name || '';
 try {
   globalThis.speechSynthesis?.addEventListener?.('voiceschanged', () => (cached = null));
 } catch {}
+onLangChange(() => (cached = null));
 
 export const canSpeak = () => typeof SpeechSynthesisUtterance === 'function' && !!globalThis.speechSynthesis;
 

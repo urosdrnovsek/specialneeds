@@ -5,6 +5,7 @@
 // Ages 3–5 race on 1–10 with a spinner of 1 or 2; 5–8 on 1–20 with 1, 2 or 3. Ages 8–12 race along an
 // empty number line to 100: a card says how far (+34), and the child makes jumps of ten and steps of
 // one, then stops where the snail should land (the jump strategy, Klein, Beishuizen & Treffers, 1998).
+import { tr, trn } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
@@ -69,22 +70,32 @@ export default {
   },
   say(t) {
     if (t.mode === 'line') {
-      return `The card says +${t.cards[t.card]}. From ${t.from ?? t.start}, jump by tens and step by ones, then stop where the snail lands.`;
+      return tr`The card says +${t.cards[t.card]}. From ${t.from ?? t.start}, jump by tens and step by ones, then stop where the snail lands.`;
     }
-    if (!t.left) return t.pos ? 'Spin again!' : 'Spin the spinner to see how far the snail goes.';
-    return `You spun ${t.spun}. Move the snail ${t.spun === 1 ? 'one square' : t.spun + ' squares'}: count as you go.`;
+    if (!t.left) return t.pos ? tr('Spin again!') : tr('Spin the spinner to see how far the snail goes.');
+    return trn(
+      t.spun,
+      'You spun {n}. Move the snail {n} square: count as you go.',
+      'You spun {n}. Move the snail {n} squares: count as you go.'
+    );
   },
   model(t) {
     if (t.mode === 'line') {
       const from = t.from ?? t.start;
       const to = from + t.cards[t.card];
       const tens = Math.floor(t.cards[t.card] / 10);
-      return `${from} + ${t.cards[t.card]}: ${tens} ${tens === 1 ? 'jump' : 'jumps'} of ten, then ${t.cards[t.card] % 10} steps of one. The snail lands on ${to}.`;
+      return tr('{from} + {add}: {tens} × 10, then {ones} × 1. The snail lands on {to}.', {
+        from,
+        add: t.cards[t.card],
+        tens,
+        ones: t.cards[t.card] % 10,
+        to
+      });
     }
-    if (!t.left) return 'Tap the spinner.';
+    if (!t.left) return tr('Tap the spinner.');
     const land = Math.min(t.end, t.pos + t.left);
     const count = Array.from({ length: land - t.pos }, (_, i) => t.pos + i + 1).join(', ');
-    return `The snail is on ${t.pos || 'the start'}. Count on: ${count}. It lands on ${land}.`;
+    return tr`The snail is on ${t.pos || tr('the start')}. Count on: ${count}. It lands on ${land}.`;
   },
   cue(t) {
     if (t.mode === 'line') {
@@ -103,11 +114,12 @@ export default {
         <div
           class="snail-card ${st.wrongId === 'land' ? 'nope' : ''}"
           role="img"
-          aria-label="Card: plus ${t.cards[t.card]}"
+          aria-label="${tr`Card: plus ${t.cards[t.card]}`}"
         >
-          <span aria-hidden="true">🃏</span><b>+${t.cards[t.card]}</b><small>card ${t.card + 1} of 2</small>
+          <span aria-hidden="true">🃏</span><b>+${t.cards[t.card]}</b
+          ><small>${tr`card ${t.card + 1} of 2`}</small>
         </div>
-        <div class="nl" role="img" aria-label="Number line from 0 to 100. The snail is on ${t.pos}.">
+        <div class="nl" role="img" aria-label="${tr`Number line from 0 to 100. The snail is on ${t.pos}.`}">
           <span class="nl-bar" aria-hidden="true"></span>
           ${Array.from({ length: 11 }, (_, i) =>
             raw(`<span class="nl-tick" style="left:${i * 10}%"><i></i><b>${i * 10}</b></span>`)
@@ -123,26 +135,26 @@ export default {
           <span class="nl-snail" style="left:${t.pos}%">${raw(SNAIL)}<b>${t.pos}</b></span>
           <span class="nl-food" aria-hidden="true">${LETTUCE}</span>
         </div>
-        <p class="nl-sum" aria-live="polite">${from} → ${t.pos}: you went +${t.pos - from}</p>
+        <p class="nl-sum" aria-live="polite">${tr`${from} → ${t.pos}: you went +${t.pos - from}`}</p>
         <div class="nl-tools">
           <button class="nl-btn" data-act="hop" data-arg="10" ${t.pos + 10 > 100 ? 'disabled' : ''}>
             <span class="tok" aria-hidden="true"><span class="tok-emoji">⤼</span></span
-            >Jump +10
+            >${tr`Jump +10`}
           </button>
           <button class="nl-btn" data-act="hop" data-arg="1" ${t.pos >= 100 ? 'disabled' : ''}>
             <span class="tok" aria-hidden="true"><span class="tok-emoji">↷</span></span
-            >Step +1
+            >${tr`Step +1`}
           </button>
           <button class="nl-btn back" data-act="hop" data-arg="-1" ${t.pos <= from ? 'disabled' : ''}>
             <span class="tok" aria-hidden="true"><span class="tok-emoji">↶</span></span
-            >Back −1
+            >${tr`Back −1`}
           </button>
           <button
             class="big-btn go nl-land"
             data-act="land"
-            aria-label="Stop here: the snail lands on ${t.pos}"
+            aria-label="${tr`Stop here: the snail lands on ${t.pos}`}"
           >
-            ${raw(tile('🛑', 'sm'))}Stop here
+            ${tr`${raw(tile('🛑', 'sm'))}Stop here`}
           </button>
         </div>
       </div>`;
@@ -155,9 +167,9 @@ export default {
     const snailHere = n =>
       t.pos === n ? raw(`<span class="snail-me" data-drag="snail">${SNAIL}</span>`) : '';
     return html`<div class="snail board">
-      <div class="snail-track" role="group" aria-label="Number track from 1 to ${t.end}">
+      <div class="snail-track" role="group" aria-label="${tr`Number track from 1 to ${t.end}`}">
         <span class="snail-start" data-drop="s0">
-          Start ${t.pos === 0 ? raw(`<span class="snail-me" data-drag="snail">${SNAIL}</span>`) : ''}
+          ${tr`Start ${t.pos === 0 ? raw(`<span class="snail-me" data-drag="snail">${SNAIL}</span>`) : ''}`}
         </span>
         ${rows.map(
           row =>
@@ -172,10 +184,10 @@ export default {
                     data-act="square"
                     data-arg="${n}"
                     data-drop="s${n}"
-                    aria-label="${n}${t.pos === n ? ': the snail is here' : ''}${n === t.end
+                    aria-label="${n}${t.pos === n ? tr(': the snail is here') : ''}${n === t.end
                       ? done
-                        ? ', eating the lettuce'
-                        : ': the lettuce'
+                        ? tr(', eating the lettuce')
+                        : tr(': the lettuce')
                       : ''}"
                     ${t.left ? '' : 'disabled'}
                   >
@@ -192,11 +204,11 @@ export default {
         : html`<button
             class="snail-spinner ${t.left ? 'used' : ''}"
             data-act="spin"
-            aria-label="${t.left ? `The spinner shows ${t.spun}` : 'Spin the spinner'}"
+            aria-label="${t.left ? tr`The spinner shows ${t.spun}` : tr('Spin the spinner')}"
             ${t.left ? 'disabled' : ''}
           >
             <span class="spin-face" aria-hidden="true">${raw(DOTS(t.spun || 0))}<b>${t.spun || '?'}</b></span>
-            <span>${t.left ? `Move ${t.left}` : 'Spin'}</span>
+            <span>${t.left ? tr`Move ${t.left}` : tr('Spin')}</span>
           </button>`}
     </div>`;
   },
@@ -218,7 +230,7 @@ export default {
         t.left -= moved;
         if (t.pos >= t.end) {
           t.left = 0;
-          st.sayNow = `${n}! The snail reached the lettuce. Munch!`;
+          st.sayNow = tr`${n}! The snail reached the lettuce. Munch!`;
           return 'right';
         }
         if (t.left > 0) {
@@ -232,8 +244,8 @@ export default {
       st.wrongId = n;
       st.wrongSay =
         n <= t.pos
-          ? 'The snail only goes forward.'
-          : `The snail is on ${t.pos || 'the start'} and moves ${t.left}: count on to ${land}, not ${n}.`;
+          ? tr('The snail only goes forward.')
+          : tr`The snail is on ${t.pos || tr('the start')} and moves ${t.left}: count on to ${land}, not ${n}.`;
       return 'wrong';
     },
     hop(t, st, d) {
@@ -255,8 +267,8 @@ export default {
         st.wrongId = 'land';
         st.wrongSay =
           t.pos < goal
-            ? `You went +${t.pos - from}. The card says +${t.cards[t.card]}: keep going.`
-            : `You went +${t.pos - from}. That is too far: the card says +${t.cards[t.card]}.`;
+            ? tr`You went +${t.pos - from}. The card says +${t.cards[t.card]}: keep going.`
+            : tr`You went +${t.pos - from}. That is too far: the card says +${t.cards[t.card]}.`;
         return 'wrong';
       }
       if (t.card === 0) {
@@ -277,6 +289,6 @@ export default {
   linger: () => 600,
   praise: t =>
     t.mode === 'line'
-      ? 'Two cards, and the snail landed exactly on 100. Tens first, then ones!'
-      : `The snail counted all the way to ${t.end}.`
+      ? tr('Two cards, and the snail landed exactly on 100. Tens first, then ones!')
+      : tr`The snail counted all the way to ${t.end}.`
 };

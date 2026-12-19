@@ -1,0 +1,229 @@
+# src/templates/barrier.js
+e68bc614	Klotz: {0}
+f73943ca	{0} Fertig gebaut? Zeig es dem Erwachsenen
+d2415f6d	{0} Vergleichen
+9b04852a	{0} Verstecken
+5f30ef16	{0} Noch nicht
+3568db2d	Linker Platz
+76e8d942	Mittlerer Platz
+b661fec2	Rechter Platz
+14d0b195	{0}: leer.
+913024f3	{0} Stell den Klotz hierhin: {1}.
+1d6c385e	{0} Bereit
+f25ca34b	{0} Gleich
+f99a0a1d	{0} Nimm den Klotz weg: {1}.
+7382b0b3	Alle deine Klötze liegen auf dem Tisch
+719ea396	Leeren
+4296766a	Wörter löschen
+a0710da0	Finde den Klotz: {0}.
+fa1d950e	Erwachsene: Bauen Sie es und tippen Sie dann auf Verstecken.
+4ba50a9c	Erwachsene: Bauen Sie das mit Ihren Klötzen hinter der Abdeckung nach und verstecken Sie dann das Bild.
+f54c2b0b	Erwachsene: Bauen Sie das mit Ihren Klötzen hinter der Abdeckung nach.
+bb9dffd2	Erwachsene: Schauen Sie auf Ihre Klötze und erklären Sie. Lassen Sie sie hinter der Abdeckung.
+e82895f5	Erwachsene: Stellen Sie Ihr Bauwerk neben das Bild.
+a4e119e2	Erwachsene: Setzen Sie sich mit denselben Klötzen hinter ein Buch oder einen Schachteldeckel.
+92232b7b	Erwachsene: Der nächste Bildschirm ist für Sie.
+c6591558	Klötze des Erwachsenen
+b7eda37d	Ist es gleich?
+810796bc	Hör zu und bau. Tippe auf einen Klotz, dann dorthin, wo er hinkommt. Dann vergleiche.
+a3f653d4	Schau dir beides an. Wenn es passt, tippe auf Gleich. Wenn nicht, tippe auf Noch nicht und sprecht darüber.
+5b308555	Schau bis zur nächsten Karte weg
+8c5e9e6b	Ich baue
+777ad687	Ich erkläre dir
+52094cb0	Ich erkläre dir. Schau weg, während der Erwachsene das Bild ansieht.
+3f304d52	Noch nicht gleich. Sprecht darüber, was anders ist, dann ändere es.
+12a33b7b	Tippe jetzt dorthin, wo er hinkommt.
+9bae6da7	auf
+f91c3ee7	Gleich! Du hast zugehört und es gebaut.
+2c3b6345	Gleich! Du hast es mir erklärt, ich habe gebaut. Ich habe es dir erklärt, du hast gebaut.
+2bb04d4b	Fang mit dem untersten Klotz an: „{0}“. Dann sag, was oben drauf oder daneben kommt.
+05c64edc	Sprechtafel
+4c0c57c4	Tippe erst auf einen Klotz, dann hierhin.
+98ace8f5	Tippe auf Vergleichen.
+23693e92	Tippe auf den obersten Klotz, um ihn wegzunehmen.
+333fe5f4	Erklär deinem Erwachsenen, wie er es bauen soll: zeigen, gebärden, sagen oder die Tafel benutzen.
+74a6a733	Dieser Turm ist hoch genug. Versuch einen anderen Platz.
+e4f0b588	Das Bild
+f3c71f8e	Dreh das Telefon um. Ist das Bauwerk des Erwachsenen gleich wie das Bild?
+e21a2e8f	Was ist anders? Sag mir, was ich ändern soll.
+29e4df98	Was du gesagt hast
+b272f0ae	Wenn ihr beide bereit seid, tippe auf Bereit.
+9639c21f	Deine Klötze
+7c5277c9	Dein Bauwerk
+3cb2e977	Du baust
+a0ea38ed	Du baust! Hör deinem Erwachsenen zu und bau es hier.
+3e206be2	Du erklärst mir
+63a681e6	Du erklärst mir! Du siehst gleich ein paar Klötze. Erklär deinem Erwachsenen, wie er sie bauen soll.
+f5d74c3b	Deine Wörter erscheinen hier
+# src/templates/barrierwhich.js
+b9170aed	„Der lange oder der kurze?“
+4b3321cf	Noch nicht gleich. Welchen meintest du? Nimm mit „ändern“ einen Klotz weg und sag es Teddy noch einmal.
+a09e93c7	noch nichts
+76aa5614	Gleich! Teddy hat verstanden, welchen du meintest.
+7e9cff37	Sag „{0}“: {1}.
+72750092	Sag „{0}“.
+97601641	{size}, {colour}
+c47b240b	Teddy sieht deine Klötze nicht. Sag ihm, wie er sie bauen soll, von unten nach oben.
+84066b85	Teddy hat noch keine Klötze auf seinem Turm.
+9a483364	Teddy hat zwei Klötze in dieser Farbe: {0}. „Der lange oder der kurze?“
+d6cab11c	Teddy hat zwei Klötze in dieser Farbe: {0}. Sag „{1}“ und „{2}“.
+daeabe3b	Teddy hört zu.
+58fd30a6	Teddy stellt den Klotz unten hin: {block}.
+420d826a	Teddy setzt den Klotz oben drauf: {block}.
+4aa8990d	Teddy nimmt den Klotz weg: {0}.
+c1e25ab6	Teddy: „Ein Klotz: {0}. Welche Farbe?“
+4ee0e42a	Teddy: „Ich habe keinen Klotz in dieser Farbe: {0}.“
+352fc80d	Teddy: „Den Klotz in dieser Farbe habe ich schon benutzt: {0}.“
+8aea9015	Teddy: „Die Klötze in dieser Farbe habe ich schon benutzt: {0}.“
+ceee2ac6	Teddy: „Der lange oder der kurze?“
+1ab0773b	Teddys Turm
+2bfb6657	Teddys Turm ist so hoch wie deiner. Nimm mit „ändern“ einen Klotz weg.
+3bf25f6b	Teddys Turm: {0}
+663e996b	Der lange oder der kurze?
+264abd77	Der oberste Klotz ist nicht gleich. Tippe auf „ändern“, um ihn wegzunehmen.
+a00fdb9c	Dieser: der Klotz {0}
+e4242d60	Was kommt oben drauf? Sag es Teddy.
+2fd7a601	Deine Klötze: {0}
+# src/templates/breakcard.js
+7668d0b4	„Pause, bitte!“ Ja, Teddy darf Pause machen. Bring ihn in die ruhige Ecke.
+22b6b5c8	{0} Eine Pause, dann geht es weiter!
+7557bcd8	{0} Es ist zu viel für Teddy. Was kann Teddy sagen?
+73e75b27	{0} Jetzt atme langsam mit ihm.
+aecd5373	ein Glas Wasser
+f5631c09	ein ruhiges Buch
+03b7c05c	ein weicher Knautschball
+80fc3c43	eine weiche Decke
+7268efa6	Fertig
+7c365dfe	Fertig? Teddy möchte noch: {0}. Er braucht nur erst eine kurze Pause.
+2a13a47d	Zurück: {0}
+7506619a	Bum! Ein leiser Schlag. Teddy hat getrommelt.
+6e7bbd1f	Pause, bitte
+0e53d0e0	Einatmen … und ausatmen. Teddy ist ein bisschen ruhiger.
+078348dd	Atme langsam mit Teddy: Tippe bei jedem Atemzug auf Teddy.
+ce500528	Atme mit Teddy ({0} von {1})
+1fb0fffe	Klick! Das letzte Teil ist drin. Teddy hat das Puzzle fertig.
+55e16bde	Fertig! Teddy hat das letzte Wort geschrieben.
+6d279005	sein Mittagessen essen
+52788b5d	fertig schreiben
+afb67319	das Puzzle fertig machen
+10337c10	fertig einkaufen
+5c24b81a	Gib Teddy sein Brot.
+dd7b74db	Gib Teddy die Karte „Pause, bitte“.
+c062672a	Gib Teddy das Brot
+bc58f4df	Hilf Teddy, das letzte Wort zu schreiben.
+25b36b4b	Hilfe? Teddy kann es. Es ist gerade nur zu viel.
+b750ced7	Rein damit! Teddy hat fertig eingekauft.
+3abe85bb	Ein … und aus. Fast ruhig.
+4bab2d8f	Mehr
+617777f4	Mehr? Teddy will nicht mehr Lärm und Trubel. Es ist schon zu viel.
+ab3626ff	Mampf! Teddy isst sein Brot.
+74f204c7	Musikstunde
+6b01158b	Die Musikstunde ist heute sehr laut.
+534dde64	Spiel einen leisen Schlag auf der Trommel.
+8406d3b7	trommeln
+9130946f	Trommeln
+7af50764	Das letzte Teil einsetzen
+2c143443	Leg den Apfel in den Einkaufswagen
+b5c2d87c	Leg den Apfel in den Einkaufswagen.
+ce95d920	Setz das letzte Teil ins Puzzle.
+a5c23b21	Ruhige Ecke
+6a537957	Bring Teddy in die ruhige Ecke.
+4826db0c	Teddy ist ruhig. Pause vorbei: Hol Teddy zurück.
+018b77b8	Teddy ist ruhig. Pause vorbei! Hol Teddy zurück.
+5e84015d	Teddy trinkt langsam einen Schluck Wasser.
+7be9a205	Teddy hält die weiche Decke.
+a287d9fd	Teddy ist zurück. {0}
+a1d7784e	Teddy ist in der ruhigen Ecke. Was hilft ihm beim Ausruhen?
+c1728089	Teddy schaut sich ein ruhiges Buch an.
+1f60d0fd	Teddy drückt den weichen Ball.
+5b523d92	Das große Puzzle
+54d1f998	Der volle Laden
+65cab76e	Der Speisesaal
+ae57d505	Im Speisesaal ist es laut und voll.
+c25a7f78	Das Puzzle ist lang und schwierig.
+b35e70b0	Die ruhige Ecke
+aa044aa8	Der Laden ist voll und hell.
+66f8141c	Das Schreiben wird schwer.
+8e632dcc	Was Teddy beim Ausruhen hilft
+fe174f42	Was hilft Teddy beim Ausruhen? Gib ihm etwas.
+d3d6466d	Das letzte Wort schreiben
+5366e2ea	Schreibzeit
+1155c561	Du hast um eine Pause gebeten, dich ausgeruht und bist zurückgekommen!
+# src/templates/build.js
+d36f1d45	{0} beginnt mit {1}{2}. Finde den Buchstaben {3}.
+716e6fed	{0}. {1}! Du hast {2} gebaut.
+bed178bc	Bauen wir {0}. Welcher Laut kommt zuerst?
+13d29cd9	Buchstabe {0}
+b247866a	Nächster Laut in {0}?
+9cc96e11	Das klingt /{0}/. Hör zu: {1}.
+# src/templates/calm.js
+3055759c	{0} Jetzt atmet zusammen langsam.
+d428cabb	{0} von {1} Atemzügen
+1ed93935	{0} Teddys Gefühle sind groß. Was würde Teddy helfen?
+f4e20b0c	Groß
+45461202	Pusten
+56e96956	Die Kerze auspusten
+f537647f	Puste die Kerze aus.
+8f3ff0e7	Einatmen … riech an der Blume.
+63786709	Ausatmen … fffff.
+48ecdb45	Atme langsam mit Teddy: Tippe auf die Atemblase.
+7930bf9f	Ruhig
+91783685	Wähl irgendeins. Was hilft dir?
+a0687165	Gib Teddy das hier: {0}.
+8eca92cb	Ein … und aus. Etwas ruhiger.
+73ec287c	Ein … und aus. Fast ruhig.
+35ada09e	Ein … und aus. Tippe bei jedem langsamen Atemzug auf die Blase.
+8e310679	Im Klassenzimmer ist es sehr laut.
+976d1157	Bring das hier zu Teddy: {0}.
+4cd5f8d4	Tippe jetzt auf die Kerze und puste sie aus. Atme langsam aus.
+74261b3c	Langsamer Atemzug
+c74fd971	Klein
+30219022	Kleiner
+1f2ab546	Riechen
+3b9d096c	An der Blume riechen
+f2a8d7f1	Riech an der Blume.
+9a79a0e3	Tippe auf die Blume und riech daran. Atme langsam ein.
+e6ff972e	Teddy muss lange, lange warten.
+2fde9ebc	Teddy drückt den Teddybären fest an sich.
+d0bfa4b3	Teddy ist wieder ruhig. Geholfen haben: {0} und langsames Atmen. Zeig deinem Erwachsenen, was dir hilft.
+3552aa22	Teddy schaut sich sein Lieblingsbuch an.
+570ae33e	Teddy hat das Spiel verloren.
+60f140b0	Teddy setzt die Kopfhörer auf. Der Lärm ist jetzt leiser.
+bc39d7a3	Teddy drückt das weiche Kissen.
+6aaa5403	Teddy kuschelt sich in die Decke. Gemütlich und warm.
+0169e3e0	Teddys Gefühle: {0} von 3
+72f275e3	{0}. Jetzt gib es Teddy.
+acc914aa	Das Puzzle ist zu schwer.
+52462209	Drei langsame Atemzüge. Gut gemacht.
+# src/templates/catch.js
+af9887a7	{0} hat ihn gefangen! {1}
+07cf8df5	{0} hat ihn.
+6280235e	{0} hat den Ball
+7e98a95f	{0} hat jetzt den Ball. {1}
+26fb6862	{0} hat den Ball!
+3c6a3062	{0} von {1} gefangen
+ff0e9dc7	{0}Wirf zu:
+1b913bf1	{0}Wirf dem Kind zu, das
+dd3abc51	Avas Brille hilft Ava, klar zu sehen.
+6ea0cc22	Bens weißer Stock hilft Ben, den Weg zu finden.
+7e68c806	Hier ist {0}, das Kind, das {1}.
+2ad91dbe	Hier ist {0}.
+2220d3b8	Leos Rollstuhl bringt Leo überallhin.
+727605a6	Lilys Fidget-Spinner hilft Lily, ruhig und bereit zu bleiben.
+37efd0eb	Mias Tablet spricht die Wörter, die Mia wählt.
+7aee303c	Noahs Hörgeräte helfen Noah beim Hören.
+20d21555	Sams Gehörschutz macht laute Orte leise.
+6661b437	Das ist {0}. Finde das Kind, das {1}.
+4739d263	Das ist {0}. Wo ist {1}?
+9c45fdf7	Der Ball: Tippe auf ein Kind, um ihn zu werfen
+49a895bc	Wirf den Ball zu {0}.
+2cc91b99	Wirf den Ball dem Kind zu, das {0}.
+0895f72f	einen Fidget-Spinner hat
+a1828503	mit einem Tablet spricht
+24d5dc2c	einen Rollstuhl benutzt
+d2ff05f7	einen weißen Stock benutzt
+61135573	mit einer Gehhilfe geht
+509dd101	einen Gehörschutz trägt
+5aceb768	Hörgeräte trägt
+f47e2612	eine lila Brille trägt
+e261276a	Zaras Gehhilfe hilft Zara, sicher zu gehen.

@@ -1,6 +1,7 @@
 // Word pictures: the 1,136-picture library (dist/vocabulary-data.js) plus the grown-up's own photos.
 import { html } from '../core/html.js';
 import { getMedia } from '../core/store.js';
+import { word } from '../core/i18n.js';
 
 // vocabulary-data.js declares a top-level const, which lives in the global scope but not on window.
 // eslint-disable-next-line no-undef
@@ -13,7 +14,8 @@ let byId = null;
 const index = () => (byId ||= new Map(data().objects.map(o => [o.id, o])));
 
 export const exists = id => index().has(id);
-export const label = id => (index().get(id)?.label || String(id)).replace(/-/g, ' ');
+/** A word picture's name, in the app's language. */
+export const label = id => word(id, (index().get(id)?.label || String(id)).replace(/-/g, ' '));
 export const photoKey = id => 'photo:' + id;
 export const hasPhoto = id => !!getMedia()[photoKey(id)];
 
@@ -50,7 +52,10 @@ export function search(query, limit = 40) {
   if (!q) return [];
   return data()
     .objects.filter(
-      o => o.label.toLowerCase().includes(q) || o.aliases?.some(a => a.toLowerCase().includes(q))
+      o =>
+        o.label.toLowerCase().includes(q) ||
+        label(o.id).toLowerCase().includes(q) ||
+        o.aliases?.some(a => a.toLowerCase().includes(q))
     )
     .slice(0, limit)
     .map(o => o.id);

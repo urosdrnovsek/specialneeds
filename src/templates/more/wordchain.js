@@ -5,6 +5,7 @@
 // of Word Building, which focused poor readers' attention on every letter of a word (McCandliss, Beck,
 // Sandak & Perfetti, 2003). Ages 3–5 change the first sound; 5–8 any sound, with sh and ch; 8–12 add and
 // take away a magic e and change vowel spellings.
+import { tr } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
@@ -109,18 +110,18 @@ export default {
   },
   say(t) {
     const next = word(t.chain[t.at + 1] || []);
-    if (!next) return 'The spell is finished!';
-    if (t.held) return t.held === '✕' ? 'Which letter goes away?' : `Where does “${t.held}” go?`;
-    return `The wizard wants to make: ${next}. Which sound changes? Put the new letter in its place.`;
+    if (!next) return tr('The spell is finished!');
+    if (t.held) return t.held === '✕' ? tr('Which letter goes away?') : tr`Where does “${t.held}” go?`;
+    return tr`The wizard wants to make: ${next}. Which sound changes? Put the new letter in its place.`;
   },
   model(t) {
     const a = t.chain[t.at],
       b = t.chain[t.at + 1];
     if (!b) return '';
     const i = change(a, b);
-    if (!a[i]) return `${word(a)} becomes ${word(b)}: add “${b[i]}” at the end.`;
-    if (!b[i]) return `${word(a)} becomes ${word(b)}: take away the “${a[i]}”.`;
-    return `${word(a)} becomes ${word(b)}: change “${a[i]}” to “${b[i]}”.`;
+    if (!a[i]) return tr`${word(a)} becomes ${word(b)}: add “${b[i]}” at the end.`;
+    if (!b[i]) return tr`${word(a)} becomes ${word(b)}: take away the “${a[i]}”.`;
+    return tr`${word(a)} becomes ${word(b)}: change “${a[i]}” to “${b[i]}”.`;
   },
   cue(t) {
     const a = t.chain[t.at],
@@ -135,17 +136,17 @@ export default {
     const done = !next;
     return html`<div class="chain">
       <div class="chain-stage">
-        <div class="chain-now" role="img" aria-label="Now: ${word(t.now)}">
+        <div class="chain-now" role="img" aria-label="${tr`Now: ${word(t.now)}`}">
           <span class="chain-pic ${t.poof ? 'poof' : ''}">${raw(tile(PICS[word(t.now)], 'chain-big'))}</span>
           <span class="chain-wizard" aria-hidden="true">🧙</span>
         </div>
         ${done
           ? ''
-          : html`<div class="chain-next" role="img" aria-label="Make: ${word(next)}">
-              <small>Make</small>${raw(tile(PICS[word(next)], 'lg'))}
+          : html`<div class="chain-next" role="img" aria-label="${tr`Make: ${word(next)}`}">
+              <small>${tr`Make`}</small>${raw(tile(PICS[word(next)], 'lg'))}
             </div>`}
       </div>
-      <div class="chain-word" role="group" aria-label="The word: ${word(t.now)}">
+      <div class="chain-word" role="group" aria-label="${tr`The word: ${word(t.now)}`}">
         ${t.now.map(
           (c, i) =>
             html`<button
@@ -155,17 +156,17 @@ export default {
               data-act="slot"
               data-arg="${i}"
               data-drop="slot${i}"
-              aria-label="${c ? `Letter ${c}` : 'Empty place at the end'}"
+              aria-label="${c ? tr`Letter ${c}` : tr('Empty place at the end')}"
               ${done ? 'disabled' : ''}
             >
               ${c || '+'}
             </button>`
         )}
       </div>
-      <div class="chain-trail" aria-label="Words so far">
+      <div class="chain-trail" aria-label="${tr`Words so far`}">
         ${t.chain.slice(0, t.at + 1).map(w => html`<span>${raw(tile(PICS[word(w)], 'sm'))}${word(w)}</span>`)}
       </div>
-      <div class="chain-tiles" role="group" aria-label="Letter tiles">
+      <div class="chain-tiles" role="group" aria-label="${tr`Letter tiles`}">
         ${t.tiles.map(
           c =>
             html`<button
@@ -174,7 +175,7 @@ export default {
               data-arg="${c}"
               data-drag="${c}"
               aria-pressed="${t.held === c ? 'true' : 'false'}"
-              aria-label="${c === '✕' ? 'Rub out a letter' : 'Letter ' + c}"
+              aria-label="${c === '✕' ? tr('Rub out a letter') : tr('Letter ') + c}"
               ${done ? 'disabled' : ''}
             >
               ${c === '✕' ? '🧽' : c}
@@ -196,7 +197,7 @@ export default {
         b = t.chain[t.at + 1];
       if (!b || t.now[i] === undefined) return;
       if (!t.held) {
-        st.sayNow = 'First pick a letter tile.';
+        st.sayNow = tr('First pick a letter tile.');
         return 'step';
       }
       const put = t.held === '✕' ? '' : t.held;
@@ -207,19 +208,19 @@ export default {
         const read = tryWord.filter(Boolean).join('-');
         st.wrongSay =
           word(tryWord) === word(a)
-            ? 'That is the same word. Which sound is different?'
-            : `That makes “${read}”. The picture is ${word(b)}: say it slowly.`;
+            ? tr('That is the same word. Which sound is different?')
+            : tr`That makes “${read}”. The picture is ${word(b)}: say it slowly.`;
         return 'wrong';
       }
       t.at++;
       t.now = [...b];
       t.poof = true;
       if (!t.chain[t.at + 1]) {
-        st.sayNow = `Poof! ${word(b)}!`;
+        st.sayNow = tr`Poof! ${word(b)}!`;
         return 'right';
       }
       t.tiles = tilesFor(t.chain, t.at, rng(t.r + t.at * 7), false);
-      st.sayNow = `Poof! ${word(b)}!`;
+      st.sayNow = tr`Poof! ${word(b)}!`;
       return 'step';
     }
   },
@@ -229,7 +230,7 @@ export default {
     return this.act.slot(t, st, drop.slice(4));
   },
   linger: () => 600,
-  praise: t => `The spell worked: ${t.chain.map(word).join(' → ')}.`
+  praise: t => tr`The spell worked: ${t.chain.map(word).join(' → ')}.`
 };
 
 /** Tiles for one change: the new letter (or the rubber), and letters that would not make the word. */

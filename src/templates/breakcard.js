@@ -4,6 +4,7 @@
 // breathes with him until he is calm. Then the break is over: the child brings Teddy back and they
 // finish what he was doing together. Asking for a break instead of getting upset, and then coming back,
 // is functional communication training. Other talking-board words get a natural answer, not a "wrong".
+import { tr, localize } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { picture } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
@@ -60,6 +61,7 @@ export const BUSY = {
     act: 'Put the apple in the trolley'
   }
 };
+localize(BUSY, '*');
 /** What helps Teddy rest in the quiet corner. Every one is a good choice. */
 export const RESTS = {
   'water-cup': ['a drink of water', 'Teddy has a slow drink of water.'],
@@ -67,12 +69,14 @@ export const RESTS = {
   'plush-ball': ['a soft ball to squeeze', 'Teddy squeezes the soft ball.'],
   blanket: ['a soft blanket', 'Teddy holds the soft blanket.']
 };
+localize(RESTS, '*');
 const WORDS = {
   break: ['🛑', 'Break please'],
   more: ['➕', 'More'],
   done: ['🏁', 'All done'],
   help: ['✋', 'Help']
 };
+localize(WORDS, '*');
 const BREATHS = 3;
 
 /** Teddy, upset or calm, with lines round his head for "too much" (fewer as he calms), holding what
@@ -122,7 +126,7 @@ function taskArt(t) {
     >`;
   if (t.target === 'music')
     return html`<span class="brk-thing done"
-      >${picture(b.thing)}<b class="brk-boom" aria-hidden="true">Boom!</b></span
+      >${picture(b.thing)}<b class="brk-boom" aria-hidden="true">${tr`Boom!`}</b></span
     >`;
   return html`<span class="brk-thing done bitten">${picture(b.thing)}</span>`;
 }
@@ -144,17 +148,17 @@ export default {
     return { target, b, words, rests, phase: 'busy', where: 'task', rest: null, breaths: 0, finished: false };
   },
   say(t) {
-    if (t.phase === 'busy') return `${t.b.busy} It is too much for Teddy. What can Teddy say?`;
+    if (t.phase === 'busy') return tr`${t.b.busy} It is too much for Teddy. What can Teddy say?`;
     if (t.phase === 'choose')
       return t.where === 'corner'
-        ? 'What helps Teddy rest? Give him one.'
-        : 'Take Teddy to the quiet corner.';
-    if (t.phase === 'rest') return 'Breathe slowly with Teddy: tap Teddy for each breath.';
+        ? tr('What helps Teddy rest? Give him one.')
+        : tr('Take Teddy to the quiet corner.');
+    if (t.phase === 'rest') return tr('Breathe slowly with Teddy: tap Teddy for each breath.');
     if (t.phase === 'back')
-      return t.where === 'corner' ? `Teddy feels calm. Break over: bring Teddy back.` : t.b.finish;
+      return t.where === 'corner' ? tr`Teddy feels calm. Break over: bring Teddy back.` : t.b.finish;
     return t.b.finished;
   },
-  model: t => (t.phase === 'busy' ? 'Give Teddy the “Break please” card.' : null),
+  model: t => (t.phase === 'busy' ? tr('Give Teddy the “Break please” card.') : null),
   cue(t) {
     if (t.phase === 'busy') return '[data-act="word"][data-arg="break"]';
     if (t.phase === 'choose') return t.where === 'corner' ? '[data-act="rest"]' : '[data-act="corner"]';
@@ -169,9 +173,9 @@ export default {
       class="brk-teddy actor-wrap ${t.phase === 'rest' ? 'breathing' : ''}"
       ${canMove ? html`data-drag="teddy"` : ''}
       ${t.phase === 'rest'
-        ? html`data-act="breathe" role="button" tabindex="0" aria-label="Breathe with Teddy (${t.breaths} of
-          ${BREATHS})"`
-        : html`role="img" aria-label="Teddy"`}
+        ? html`data-act="breathe" role="button" tabindex="0"
+          aria-label="${tr`Breathe with Teddy (${t.breaths} of ${BREATHS})`}"`
+        : html`role="img" aria-label="${tr`Teddy`}"`}
       ${t.phase === 'busy' ? html`data-drop="teddy"` : ''}
       ${t.phase === 'choose' && inCorner ? html`data-drop="teddy"` : ''}
     >
@@ -189,8 +193,8 @@ export default {
         <div
           class="brk-place brk-task ${finishing ? 'ready' : ''}"
           ${t.phase === 'back' && inCorner
-            ? html`data-drop="task" data-act="back" role="button" tabindex="0" aria-label="Back to
-              ${t.b.name.toLowerCase()}"`
+            ? html`data-drop="task" data-act="back" role="button" tabindex="0"
+              aria-label="${tr`Back to ${t.b.name.toLowerCase()}`}"`
             : ''}
           ${finishing ? html`data-drop="finish"` : ''}
         >
@@ -201,17 +205,17 @@ export default {
         <div
           class="brk-place brk-corner ${inCorner ? 'here' : ''}"
           ${t.phase === 'choose' && !inCorner
-            ? html`data-drop="corner" data-act="corner" role="button" tabindex="0" aria-label="The quiet
-              corner"`
+            ? html`data-drop="corner" data-act="corner" role="button" tabindex="0"
+              aria-label="${tr`The quiet corner`}"`
             : ''}
         >
-          <b class="brk-name">Quiet corner</b>
+          <b class="brk-name">${tr`Quiet corner`}</b>
           <span class="brk-rug" aria-hidden="true"></span>
           ${inCorner ? html`${teddyEl}${breathDots}` : ''}
         </div>
       </div>
       ${t.phase === 'busy'
-        ? html`<div class="brk-board" role="group" aria-label="Talking board">
+        ? html`<div class="brk-board" role="group" aria-label="${tr`Talking board`}">
             ${t.words.map(
               w =>
                 html`<button
@@ -225,7 +229,7 @@ export default {
             )}
           </div>`
         : t.phase === 'choose' && inCorner
-          ? html`<div class="brk-rests" role="group" aria-label="What helps Teddy rest">
+          ? html`<div class="brk-rests" role="group" aria-label="${tr`What helps Teddy rest`}">
               ${t.rests.map(
                 id =>
                   html`<button class="brk-rest" data-act="rest" data-arg="${id}" data-drag="rest:${id}">
@@ -254,20 +258,20 @@ export default {
         st.wrongId = w;
         st.sayNow =
           w === 'more'
-            ? 'More? Teddy does not want more noise and fuss. It is already too much.'
+            ? tr('More? Teddy does not want more noise and fuss. It is already too much.')
             : w === 'done'
-              ? `All done? Teddy still wants to ${t.b.goal}. He only needs a short rest first.`
-              : `Help? Teddy can do it. It is just too much right now.`;
+              ? tr`All done? Teddy still wants to ${t.b.goal}. He only needs a short rest first.`
+              : tr`Help? Teddy can do it. It is just too much right now.`;
         return 'miss';
       }
       t.phase = 'choose';
-      st.sayNow = '“Break please!” Yes, Teddy can have a break. Take him to the quiet corner.';
+      st.sayNow = tr('“Break please!” Yes, Teddy can have a break. Take him to the quiet corner.');
       return 'step';
     },
     corner(t, st) {
       if (t.phase !== 'choose' || t.where === 'corner') return;
       t.where = 'corner';
-      st.sayNow = 'Teddy is in the quiet corner. What helps him rest?';
+      st.sayNow = tr('Teddy is in the quiet corner. What helps him rest?');
       return 'step';
     },
     rest(t, st, id) {
@@ -275,7 +279,7 @@ export default {
       if (!RESTS[id]) id = t.rests[0];
       t.rest = id;
       t.phase = 'rest';
-      st.sayNow = `${RESTS[id][1]} Now breathe slowly with him.`;
+      st.sayNow = tr`${RESTS[id][1]} Now breathe slowly with him.`;
       return 'step';
     },
     breathe(t, st) {
@@ -283,17 +287,19 @@ export default {
       t.breaths++;
       if (t.breaths < BREATHS) {
         st.sayNow =
-          t.breaths === 1 ? 'Breathe in… and out. Teddy feels a little calmer.' : 'In… and out. Nearly calm.';
+          t.breaths === 1
+            ? tr('Breathe in… and out. Teddy feels a little calmer.')
+            : tr('In… and out. Nearly calm.');
         return 'step';
       }
       t.phase = 'back';
-      st.sayNow = 'Teddy feels calm. Break over! Bring Teddy back.';
+      st.sayNow = tr('Teddy feels calm. Break over! Bring Teddy back.');
       return 'step';
     },
     back(t, st) {
       if (t.phase !== 'back' || t.where !== 'corner') return;
       t.where = 'task';
-      st.sayNow = `Teddy is back. ${t.b.finish}`;
+      st.sayNow = tr`Teddy is back. ${t.b.finish}`;
       return 'step';
     },
     finish(t, st) {
@@ -310,6 +316,6 @@ export default {
     if (drop === 'task' && drag === 'teddy') return this.act.back(t, st);
     if (drop === 'finish' && drag === 'piece') return this.act.finish(t, st);
   },
-  doneSay: t => `${t.b.finished} A break, then back to it!`,
-  praise: () => 'You asked for a break, rested, and came back!'
+  doneSay: t => tr`${t.b.finished} A break, then back to it!`,
+  praise: () => tr('You asked for a break, rested, and came back!')
 };

@@ -2,6 +2,7 @@
 // box for each sound while saying it ("s … u … n"); then put the letters in the boxes in the same
 // order. Hearing the separate sounds in words, taught together with letters, supports early reading
 // and spelling (National Reading Panel, 2000). The app cannot hear the child: the grown-up listens.
+import { tr } from '../core/i18n.js';
 import { html } from '../core/html.js';
 import { picture, label } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
@@ -27,13 +28,13 @@ export default {
     const word = label(t.target);
     if (t.phase === 'push')
       return t.filled
-        ? `Next sound. Push a counter into the next box. (${slow(t.sounds)})`
-        : `${word[0].toUpperCase()}${word.slice(1)}. How many sounds? Say each sound as you push a counter into a box: ${slow(t.sounds)}.`;
-    return `Now the letters. Which letter makes the ${t.used.length === 0 ? 'first' : t.used.length === t.sounds.length - 1 ? 'last' : 'next'} sound in “${word}”?`;
+        ? tr`Next sound. Push a counter into the next box. (${slow(t.sounds)})`
+        : tr`${word[0].toUpperCase()}${word.slice(1)}. How many sounds? Say each sound as you push a counter into a box: ${slow(t.sounds)}.`;
+    return tr`Now the letters. Which letter makes the ${t.used.length === 0 ? 'first' : t.used.length === t.sounds.length - 1 ? 'last' : 'next'} sound in “${word}”?`;
   },
   model(t) {
-    if (t.phase === 'push') return `Say it slowly: ${slow(t.sounds)}. One counter for each sound.`;
-    return `The next sound is /${t.sounds[t.used.length]}/.`;
+    if (t.phase === 'push') return tr`Say it slowly: ${slow(t.sounds)}. One counter for each sound.`;
+    return tr`The next sound is /${t.sounds[t.used.length]}/.`;
   },
   cue(t) {
     if (t.phase === 'push') return '[data-act="push"]';
@@ -48,7 +49,7 @@ export default {
         <span class="sb-pic">${picture(t.target)}</span>
         <b>${label(t.target)}</b>
       </div>
-      <div class="sb-boxes" data-drop="boxes" role="group" aria-label="${n} sound boxes">
+      <div class="sb-boxes" data-drop="boxes" role="group" aria-label="${tr`${n} sound boxes`}">
         ${t.sounds.map(
           (s, i) =>
             html`<span
@@ -59,7 +60,7 @@ export default {
             >
               ${t.phase === 'push'
                 ? i < t.filled
-                  ? html`<span class="sb-counter" aria-label="counter"></span>`
+                  ? html`<span class="sb-counter" aria-label="${tr`counter`}"></span>`
                   : ''
                 : i < t.used.length
                   ? html`<b class="sb-letter">${s}</b>`
@@ -68,7 +69,7 @@ export default {
         )}
       </div>
       ${t.phase === 'push'
-        ? html`<button class="sb-pot" data-act="push" data-drag="counter" aria-label="Push a counter">
+        ? html`<button class="sb-pot" data-act="push" data-drag="counter" aria-label="${tr`Push a counter`}">
             ${Array.from({ length: n - t.filled }, () => html`<span class="sb-counter"></span>`)}
           </button>`
         : html`<div class="sb-tiles">
@@ -94,7 +95,7 @@ export default {
       t.filled++;
       if (t.filled === t.sounds.length) {
         t.phase = 'letters';
-        st.sayNow = `/${s}/. ${t.sounds.length} sounds in “${label(t.target)}”! Now the letters.`;
+        st.sayNow = tr`/${s}/. ${t.sounds.length} sounds in “${label(t.target)}”! Now the letters.`;
       } else st.sayNow = `/${s}/`;
       return 'step';
     },
@@ -105,7 +106,7 @@ export default {
       if (s === undefined || t.used.includes(i)) return;
       if (s !== t.sounds[t.used.length]) {
         st.wrongId = arg;
-        st.wrongSay = `That says /${s}/. Listen: ${slow(t.sounds)}.`;
+        st.wrongSay = tr`That says /${s}/. Listen: ${slow(t.sounds)}.`;
         return 'wrong';
       }
       t.used.push(i);
@@ -122,7 +123,7 @@ export default {
     const word = label(t.target);
     const pairs = t.sounds.filter(s => s.length > 1).map(s => `“${s}”`);
     const note = pairs.length
-      ? ` ${t.sounds.length} sounds, ${word.length} letters: ${pairs.join(' and ')} ${pairs.length > 1 ? 'are one sound each' : 'is one sound'}.`
+      ? tr` ${t.sounds.length} sounds, ${word.length} letters: ${pairs.join(' and ')} ${pairs.length > 1 ? tr('are one sound each') : tr('is one sound')}.`
       : '';
     return `${t.sounds.join(' – ')}: ${word}!${note}`;
   }

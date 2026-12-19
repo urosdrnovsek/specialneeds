@@ -4,10 +4,12 @@
 // that do not match the card are marked so the child can look again. When the window matches the
 // card, coloured light falls on the floor. Each colour also has its own shape, so colour is never the
 // only clue. Ages 3–5 copy 2 × 2 squares, 5–8 3 × 3, 8–12 4 × 4. Careful looking and checking.
+import { tr, trn } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
 import { bandStep } from '../../core/age.js';
+import { term } from '../../data/terms.js';
 
 const O = '#2e3a3f';
 export const GLASS = {
@@ -74,15 +76,15 @@ export default {
     };
   },
   say(t) {
-    if (t.held) return `Paint the squares that are ${t.held} on the card.`;
+    if (t.held) return tr`Paint the squares that are ${t.held} on the card.`;
     return t.glass.some(Boolean)
-      ? 'Copy the card. When the window matches, let the sun in.'
-      : 'Copy the card into the window: pick a paint, then tap a square. Then let the sun in.';
+      ? tr('Copy the card. When the window matches, let the sun in.')
+      : tr('Copy the card into the window: pick a paint, then tap a square. Then let the sun in.');
   },
   model(t) {
     const i = t.want.findIndex((c, j) => t.glass[j] !== c);
-    if (i < 0) return 'The window matches the card. Let the sun in!';
-    return `Row ${Math.floor(i / t.n) + 1}, square ${(i % t.n) + 1} is ${t.want[i]} on the card.`;
+    if (i < 0) return tr('The window matches the card. Let the sun in!');
+    return tr`Row ${Math.floor(i / t.n) + 1}, square ${(i % t.n) + 1} is ${t.want[i]} on the card.`;
   },
   cue(t) {
     if (t.lit) return '';
@@ -94,8 +96,8 @@ export default {
   },
   view(t, st) {
     return html`<div class="mos ${t.lit ? 'lit' : ''}">
-      <div class="mos-card" role="img" aria-label="The card: ${t.want.join(', ')}">
-        <b>Copy this</b>
+      <div class="mos-card" role="img" aria-label="${tr`The card: ${t.want.join(', ')}`}">
+        <b>${tr`Copy this`}</b>
         <span class="mos-grid small" style="--n:${t.n}">${t.want.map(c => raw(glassSvg(c)))}</span>
       </div>
       <div class="mos-window">
@@ -107,7 +109,7 @@ export default {
                 data-act="paint"
                 data-arg="${i}"
                 data-drop="w${i}"
-                aria-label="Row ${Math.floor(i / t.n) + 1}, square ${(i % t.n) + 1}: ${c || 'clear'}"
+                aria-label="${tr`Row ${Math.floor(i / t.n) + 1}, square ${(i % t.n) + 1}: ${c || 'clear'}`}"
                 ${t.lit ? 'disabled' : ''}
               >
                 ${raw(glassSvg(c))}
@@ -119,7 +121,7 @@ export default {
         </span>
       </div>
       <div class="mos-tools">
-        <div class="mos-pots" role="group" aria-label="Paint pots">
+        <div class="mos-pots" role="group" aria-label="${tr`Paint pots`}">
           ${t.pots.map(
             c =>
               html`<button
@@ -128,15 +130,15 @@ export default {
                 data-arg="${c}"
                 data-drag="${c}"
                 aria-pressed="${t.held === c ? 'true' : 'false'}"
-                aria-label="${c} paint"
+                aria-label="${tr`${c} paint`}"
                 ${t.lit ? 'disabled' : ''}
               >
-                <span class="tok" aria-hidden="true">${raw(glassSvg(c))}</span><span>${c}</span>
+                <span class="tok" aria-hidden="true">${raw(glassSvg(c))}</span><span>${term(c)}</span>
               </button>`
           )}
         </div>
         <button class="big-btn go mos-sun" data-act="sun" ${t.lit ? 'disabled' : ''}>
-          ☀️ Let the sun in
+          ${tr`☀️ Let the sun in`}
         </button>
       </div>
     </div>`;
@@ -150,7 +152,7 @@ export default {
     paint(t, st, i) {
       if (t.lit || t.glass[+i] === undefined) return;
       if (!t.held) {
-        st.sayNow = 'First pick a paint pot.';
+        st.sayNow = tr('First pick a paint pot.');
         return 'step';
       }
       t.glass[+i] = t.held;
@@ -164,13 +166,17 @@ export default {
       if (empty || t.bad.length) {
         st.wrongId = 'sun';
         st.wrongSay = t.bad.length
-          ? `${t.bad.length} ${t.bad.length === 1 ? 'square is' : 'squares are'} not like the card. Look again.`
-          : `${empty} ${empty === 1 ? 'square is' : 'squares are'} still clear.`;
+          ? trn(
+              t.bad.length,
+              '{n} square is not like the card. Look again.',
+              '{n} squares are not like the card. Look again.'
+            )
+          : trn(empty, '{n} square is still clear.', '{n} squares are still clear.');
         return 'wrong';
       }
       t.lit = true;
       t.held = null;
-      st.sayNow = 'The sun shines through your window!';
+      st.sayNow = tr('The sun shines through your window!');
       return 'right';
     }
   },
@@ -180,5 +186,5 @@ export default {
     return this.act.paint(t, st, drop.slice(1));
   },
   linger: () => 700,
-  praise: () => 'Your window matches the card, square by square.'
+  praise: () => tr('Your window matches the card, square by square.')
 };

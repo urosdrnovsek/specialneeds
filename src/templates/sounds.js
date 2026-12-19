@@ -2,6 +2,7 @@
 // others that start like sun"). Phonemic awareness taught together with letters helps early reading. Every word
 // here starts with the plain sound of its letter (no "sh", "ch" or silent letters), and the pictures are
 // named aloud so the child knows which word each one is. Drag the picture to the letter, or tap it.
+import { tr } from '../core/i18n.js';
 import { html } from '../core/html.js';
 import { kept, keptTick } from '../engine/keep.js';
 import { picture, label } from '../data/vocab.js';
@@ -38,11 +39,11 @@ export default {
   },
   say: t =>
     t.found.length
-      ? `${t.answers.length - t.found.length} more!`
-      : `${t.target}, like ${label(t.anchor)}. Find ${t.answers.length} more that start with ${t.target}.`,
+      ? tr`${t.answers.length - t.found.length} more!`
+      : tr`${t.target}, like ${label(t.anchor)}. Find ${t.answers.length} more that start with ${t.target}.`,
   model: t => {
     const next = t.answers.find(a => !t.found.includes(a));
-    return `${cap(label(t.anchor))}, ${label(next)}. They both start with ${t.target}.`;
+    return tr`${cap(label(t.anchor))}, ${label(next)}. They both start with ${t.target}.`;
   },
   cue: t => `[data-act="pick"][data-arg="${t.answers.find(a => !t.found.includes(a))}"]`,
   view(t, st) {
@@ -51,8 +52,9 @@ export default {
         class="sound-home"
         data-drop="letter"
         role="group"
-        aria-label="Letter ${t.target}, like ${label(t.anchor)}. ${t.found.length} of ${t.answers
-          .length} found."
+        aria-label="${tr`Letter ${t.target}, like ${label(t.anchor)}. ${t.found.length} of ${
+          t.answers.length
+        } found.`}"
       >
         <b class="sound-letter">${t.target}</b>
         <span class="sound-pics">
@@ -86,7 +88,7 @@ export default {
       if (t.found.length === t.answers.length || t.found.includes(id)) return;
       if (!t.answers.includes(id)) {
         st.wrongId = id;
-        st.wrongSay = `${cap(label(id))} starts with ${id[0]}.`;
+        st.wrongSay = tr`${cap(label(id))} starts with ${id[0]}.`;
         return 'wrong';
       }
       t.found.push(id);
@@ -99,5 +101,5 @@ export default {
     return drop === 'letter' ? this.act.pick(t, st, drag) : undefined;
   },
   praise: t =>
-    `You found them all! ${[t.anchor, ...t.answers].map(label).join(', ')}: they all start with ${t.target}.`
+    tr`You found them all! ${[t.anchor, ...t.answers].map(label).join(', ')}: they all start with ${t.target}.`
 };

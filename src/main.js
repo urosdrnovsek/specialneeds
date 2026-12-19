@@ -23,6 +23,7 @@ import { playView } from './screens/play.js';
 import { grownView, setupView } from './screens/grown.js';
 import { parentGate } from './screens/gate.js';
 import { gamesView } from './screens/games.js';
+import { setLang, startLang, onLangChange } from './core/i18n.js';
 
 function legacyRedirect() {
   const { search, hash } = location;
@@ -102,7 +103,12 @@ addEventListener(
 document.documentElement.dataset.access = getState().child.access;
 start(document.getElementById('root'));
 addEventListener('hashchange', route);
-route();
+// The language's texts are loaded before the first screen (the page shows nothing for that moment
+// rather than a flash of English). A change of language redraws the screen that is open.
+setLang(startLang(getState().child.lang)).then(() => {
+  route();
+  onLangChange(() => route());
+});
 
 // Offline support. Automated test browsers skip it unless the page is opened with ?sw=on.
 if (

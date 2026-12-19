@@ -5,6 +5,7 @@
 // it cooks that, and the friend says what they really wanted. Ages 3–5 use “I want” + a food;
 // 5–8 add how many; 8–12 order two things joined with “and”. Built on core-word requesting as in
 // aided language (AAC) practice.
+import { tr, localize } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
@@ -25,10 +26,12 @@ export const FOODS = {
   strawberry: { pic: 'strawberry', one: 'strawberry', many: 'strawberries' },
   cheese: { pic: 'cheese', one: 'cheese', many: 'cheeses' }
 };
+localize(FOODS, ['one', 'many']);
 const WORDS = {
   want: { text: 'I want', pic: '🙋' },
   and: { text: 'and', pic: '➕' }
 };
+localize(WORDS, '*');
 const kid = id => KIDS.find(k => k.id === id);
 const face = (id, mood) => kidSvg(kid(id), mood).replace('viewBox="0 0 140 200"', 'viewBox="32 18 76 76"');
 const cardText = c => WORDS[c]?.text || (/^\d$/.test(c) ? c : FOODS[c]?.one || c);
@@ -89,16 +92,16 @@ export default {
   },
   say(t) {
     if (!t.msg.length)
-      return `${kid(t.guest).name} is hungry. Look at the order. Tell Robo-Chef: make the message, then press Talk.`;
-    return `Your message: “${spoken(t.msg)}”. Press Talk when it says the order.`;
+      return tr`${kid(t.guest).name} is hungry. Look at the order. Tell Robo-Chef: make the message, then press Talk.`;
+    return tr`Your message: “${spoken(t.msg)}”. Press Talk when it says the order.`;
   },
   model(t) {
-    if (same(hear(t.msg) || [], t.order)) return 'The message says the order. Press Talk.';
+    if (same(hear(t.msg) || [], t.order)) return tr('The message says the order. Press Talk.');
     const want = ideal(t.order, t.step);
     const bad = t.msg.findIndex((c, i) => c !== want[i]);
-    if (bad >= 0) return `Take out “${cardText(t.msg[bad])}”. Tap it in the message.`;
-    if (t.msg.length < want.length) return `Add “${cardText(want[t.msg.length])}”.`;
-    return 'The message says the order. Press Talk.';
+    if (bad >= 0) return tr`Take out “${cardText(t.msg[bad])}”. Tap it in the message.`;
+    if (t.msg.length < want.length) return tr`Add “${cardText(want[t.msg.length])}”.`;
+    return tr('The message says the order. Press Talk.');
   },
   cue(t) {
     if (t.served) return '';
@@ -116,7 +119,7 @@ export default {
         <div
           class="chef-guest ${t.served ? 'served' : ''}"
           role="img"
-          aria-label="${k.name}’s order: ${t.order.map(named).join(' and ')}"
+          aria-label="${tr`${k.name}’s order: ${t.order.map(named).join(' and ')}`}"
         >
           <span class="chef-face" aria-hidden="true"
             >${raw(face(t.guest, t.served ? 'happy' : st.wrongId === 'talk' ? 'surprised' : 'happy'))}</span
@@ -138,8 +141,8 @@ export default {
             : ''}"
           role="img"
           aria-label="${t.made
-            ? 'Robo-Chef made ' + (t.made.length ? t.made.map(named).join(' and ') : 'nothing')
-            : 'An empty plate'}"
+            ? tr('Robo-Chef made ') + (t.made.length ? t.made.map(named).join(' and ') : 'nothing')
+            : tr('An empty plate')}"
         >
           ${t.made?.map(o => Array.from({ length: o.n }, () => raw(tile(FOODS[o.food].pic))))}
         </div>
@@ -147,13 +150,13 @@ export default {
           class="chef-talk ${st.wrongId === 'talk' ? 'nope' : ''}"
           data-act="talk"
           data-drop="robot"
-          aria-label="Robo-Chef. Talk: say the message"
+          aria-label="${tr`Robo-Chef. Talk: say the message`}"
           ${t.served ? 'disabled' : ''}
         >
-          ${raw(ROBOT)}<span class="chef-talk-btn">🔊 Talk</span>
+          ${raw(ROBOT)}<span class="chef-talk-btn">${tr`🔊 Talk`}</span>
         </button>
       </div>
-      <div class="chef-msg" data-drop="msg" aria-label="The message">
+      <div class="chef-msg" data-drop="msg" aria-label="${tr`The message`}">
         ${t.msg.length
           ? t.msg.map(
               (c, i) =>
@@ -161,14 +164,14 @@ export default {
                   class="chef-card in"
                   data-act="unsay"
                   data-arg="${i}"
-                  aria-label="${cardText(c)}: tap to take it out"
+                  aria-label="${tr`${cardText(c)}: tap to take it out`}"
                 >
                   ${raw(cardPic(c, 'sm'))}<span>${cardText(c)}</span>
                 </button>`
             )
-          : html`<i class="chef-empty">Message: put word cards here</i>`}
+          : html`<i class="chef-empty">${tr`Message: put word cards here`}</i>`}
       </div>
-      <div class="chef-cards" role="group" aria-label="Word cards">
+      <div class="chef-cards" role="group" aria-label="${tr`Word cards`}">
         ${t.cards.map(
           c =>
             html`<button
@@ -206,20 +209,20 @@ export default {
         t.made = null;
         st.wrongId = 'talk';
         st.wrongSay = t.msg.length
-          ? 'Beep? Robo-Chef waits for “I want” at the start.'
-          : 'Beep? The message is empty. Add word cards.';
+          ? tr('Beep? Robo-Chef waits for “I want” at the start.')
+          : tr('Beep? The message is empty. Add word cards.');
         return 'wrong';
       }
       t.made = heard;
       if (!same(heard, t.order)) {
         st.wrongId = 'talk';
         st.wrongSay = heard.length
-          ? `Robo-Chef made ${heard.map(named).join(' and ')}. ${name} says: “I wanted ${t.order.map(named).join(' and ')}.”`
-          : 'Beep? Want what? Add a food card.';
+          ? tr`Robo-Chef made ${heard.map(named).join(' and ')}. ${name} says: “I wanted ${t.order.map(named).join(' and ')}.”`
+          : tr('Beep? Want what? Add a food card.');
         return 'wrong';
       }
       t.served = true;
-      st.sayNow = `Robo-Chef made ${t.order.map(named).join(' and ')}. ${name} says: “Thank you!”`;
+      st.sayNow = tr`Robo-Chef made ${t.order.map(named).join(' and ')}. ${name} says: “Thank you!”`;
       return 'right';
     }
   },
@@ -227,5 +230,5 @@ export default {
     if (drop === 'msg' || drop === 'robot') return this.act.card(t, st, drag);
   },
   linger: () => 900,
-  praise: () => 'Robo-Chef did what your message said. Clear message, happy friend!'
+  praise: () => tr('Robo-Chef did what your message said. Clear message, happy friend!')
 };

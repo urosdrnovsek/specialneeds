@@ -1,6 +1,7 @@
 // "Show me one turn": the grown-up's rehearsal, shown over the Grown-up panel during play, over the end
 // screen and over Grown-ups → Today. One rehearsal is open at a time; it closes when the page changes.
 import { html, raw } from '../core/html.js';
+import { tr } from '../core/i18n.js';
 import { render } from '../core/app.js';
 import { picture } from '../data/vocab.js';
 import { KIDS, kidSvg } from '../art/children.js';
@@ -38,8 +39,13 @@ function waitStatus() {
   const r = REHEARSALS[open.id],
     kid = kidOf(r);
   if (open.t >= r.answerAt)
-    return `${kid.name} pointed after ${r.answerAt} seconds. Stop counting and answer the point.`;
-  return open.t ? `${open.t}… ${kid.name} is looking at the snacks.` : 'Start counting now.';
+    return tr('{name} pointed after {n} seconds. Stop counting and answer the point.', {
+      name: kid.name,
+      n: r.answerAt
+    });
+  return open.t
+    ? tr('{n}… {name} is looking at the snacks.', { n: open.t, name: kid.name })
+    : tr('Start counting now.');
 }
 
 function sceneView() {
@@ -62,11 +68,13 @@ function sceneView() {
         >
           ${picture(id)}
           ${answered && i === r.chosen
-            ? html`<span class="rh-tag"><span aria-hidden="true">👉</span> ${kid.name} points</span>`
+            ? html`<span class="rh-tag"
+                ><span aria-hidden="true">👉</span> ${tr('{name} points', { name: kid.name })}</span
+              >`
             : ''}
         </div>`
     )}
-    ${step.you ? html`<p class="rh-you"><small>You:</small> “${step.you}”</p>` : ''}
+    ${step.you ? html`<p class="rh-you"><small>${tr('You:')}</small> “${step.you}”</p>` : ''}
     ${s === 'wait'
       ? html`<div class="rh-clock ${open.t >= r.answerAt ? 'stopped' : ''}" style="--p:${open.t / r.wait}">
           <b>${open.t}</b><small>of ${r.wait} s</small>
@@ -87,23 +95,23 @@ export function rehearsalOverlay() {
     last = open.step === r.steps.length - 1;
   return html`<div class="break rh" role="dialog" aria-modal="true" aria-labelledby="rh-title">
     <div class="break-card rh-card">
-      <p class="why-for">For grown-ups · about a minute</p>
-      <h2 id="rh-title" tabindex="-1">Show me one turn</h2>
+      <p class="why-for">${tr('For grown-ups · about a minute')}</p>
+      <h2 id="rh-title" tabindex="-1">${tr('Show me one turn')}</h2>
       <p class="rh-sub">${r.title}</p>
       <div class="rh-scene" aria-hidden="true">${sceneView()}</div>
-      <p class="rh-step-n">Step ${open.step + 1} of ${r.steps.length}</p>
+      <p class="rh-step-n">${tr('Step {n} of {all}', { n: open.step + 1, all: r.steps.length })}</p>
       <p class="rh-caption" aria-live="polite">${step.caption}</p>
       ${step.scene === 'wait' ? html`<p class="rh-status" role="status">${waitStatus()}</p>` : ''}
       <div class="rh-nav">
-        <button class="soft-btn" data-act="rhBack" ${open.step ? '' : 'disabled'}>← Back</button>
+        <button class="soft-btn" data-act="rhBack" ${open.step ? '' : 'disabled'}>← ${tr('Back')}</button>
         ${step.scene === 'wait'
-          ? html`<button class="soft-btn" data-act="rhWait">↻ Watch the wait again</button>`
+          ? html`<button class="soft-btn" data-act="rhWait">↻ ${tr('Watch the wait again')}</button>`
           : ''}
         ${last
-          ? html`<button class="big-btn go" data-act="rhClose">✓ Done</button>`
-          : html`<button class="big-btn go" data-act="rhNext">Next →</button>`}
+          ? html`<button class="big-btn go" data-act="rhClose">✓ ${tr('Done')}</button>`
+          : html`<button class="big-btn go" data-act="rhNext">${tr('Next')} →</button>`}
       </div>
-      ${last ? '' : html`<button class="soft-btn rh-close" data-act="rhClose">Close</button>`}
+      ${last ? '' : html`<button class="soft-btn rh-close" data-act="rhClose">${tr('Close')}</button>`}
     </div>
   </div>`;
 }
@@ -174,12 +182,13 @@ export function rehearsalButton(id, note = true) {
   if (!REHEARSALS[id]) return '';
   return html`<p class="rh-open">
     <button class="soft-btn" data-act="rehearse" data-arg="${id}">
-      <span aria-hidden="true">▶</span> Show me one turn
+      <span aria-hidden="true">▶</span> ${tr('Show me one turn')}
     </button>
     ${note
       ? html`<span class="small">
-          A one-minute example: what to say, how long to wait, and what to do when your child points instead
-          of speaking.</span
+          ${tr(
+            'A one-minute example: what to say, how long to wait, and what to do when your child points instead of speaking.'
+          )}</span
         >`
       : ''}
   </p>`;

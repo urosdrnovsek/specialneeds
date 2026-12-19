@@ -1,0 +1,229 @@
+# src/templates/barrier.js
+e68bc614	kocka: {0}
+f73943ca	{0} Postavené? Ukáž to dospelému
+d2415f6d	{0} Porovnať
+9b04852a	{0} Skryť
+5f30ef16	{0} Ešte nie
+3568db2d	Ľavé miesto
+76e8d942	Stredné miesto
+b661fec2	Pravé miesto
+14d0b195	{0}: prázdne.
+913024f3	{0} Polož sem kocku: {1}.
+1d6c385e	{0} Pripravení
+f25ca34b	{0} Rovnaké
+f99a0a1d	{0} Zober kocku: {1}.
+7382b0b3	Všetky tvoje kocky sú na stole
+719ea396	Vyprázdniť
+4296766a	Vymazať slová
+a0710da0	Nájdi kocku: {0}.
+fa1d950e	Dospelý: postavte to a potom ťuknite na Skryť.
+4ba50a9c	Dospelý: postavte to zo svojich kociek za zástenou a potom skryte obrázok.
+f54c2b0b	Dospelý: postavte to zo svojich kociek za zástenou.
+bb9dffd2	Dospelý: pozrite sa na svoje kocky a vysvetľujte. Nechajte ich za zástenou.
+e82895f5	Dospelý: položte svoju stavbu vedľa obrázka.
+a4e119e2	Dospelý: sadnite si za knihu alebo veko škatule s rovnakými kockami.
+92232b7b	Dospelý: ďalšia obrazovka je pre vás.
+c6591558	Kocky dospelého
+b7eda37d	Je to rovnaké?
+810796bc	Počúvaj a stavaj. Ťukni na kocku a potom tam, kam patrí. Potom porovnaj.
+a3f653d4	Pozri sa na obe. Ak sú rovnaké, ťukni na Rovnaké. Ak nie, ťukni na Ešte nie a porozprávajte sa o tom.
+5b308555	Nepozeraj sa až do ďalšej karty
+8c5e9e6b	Ja stavám
+777ad687	Ja ti vysvetľujem
+52094cb0	Ja ti vysvetľujem. Nepozeraj sa, kým sa dospelý pozerá na obrázok.
+3f304d52	Ešte to nie je rovnaké. Porozprávajte sa, čo je iné, a potom to zmeň.
+12a33b7b	Teraz ťukni tam, kam patrí.
+9bae6da7	na
+f91c3ee7	Rovnaké! Počúval si a postavil si to.
+2c3b6345	Rovnaké! Ty si mi vysvetlil, ja som postavil. Ja som ti vysvetlil, ty si postavil.
+2bb04d4b	Začni spodnou kockou: „{0}“. Potom povedz, čo ide navrch alebo vedľa.
+05c64edc	Tabuľa na rozprávanie
+4c0c57c4	Najprv ťukni na kocku a potom sem.
+98ace8f5	Ťukni na Porovnať.
+23693e92	Ťukni na hornú kocku a zober ju.
+333fe5f4	Vysvetli dospelému, ako to postaviť: ukáž, posunkuj, povedz alebo použi tabuľu.
+74a6a733	Táto veža je dosť vysoká. Skús iné miesto.
+e4f0b588	Obrázok
+f3c71f8e	Otoč telefón. Je stavba dospelého rovnaká ako obrázok?
+e21a2e8f	Čo je iné? Povedz mi, čo mám zmeniť.
+29e4df98	Čo si povedal
+b272f0ae	Keď ste obaja pripravení, ťukni na Pripravení.
+9639c21f	Tvoje kocky
+7c5277c9	Tvoja stavba
+3cb2e977	Ty staváš
+a0ea38ed	Ty staváš! Počúvaj dospelého a postav to tu.
+3e206be2	Ty mi vysvetľuješ
+63a681e6	Ty mi vysvetľuješ! Uvidíš niekoľko kociek. Vysvetli dospelému, ako ich postaviť.
+f5d74c3b	Tvoje slová sa zobrazia tu
+# src/templates/barrierwhich.js
+b9170aed	„Tú dlhú, alebo tú krátku?“
+4b3321cf	Ešte to nie je rovnaké. Ktorú si myslel? Kockou „zmeň to“ zober kocku a povedz to Mackovi znova.
+a09e93c7	zatiaľ nič
+76aa5614	Rovnaké! Macko pochopil, ktorú si myslel.
+7e9cff37	Povedz „{0}“: {1}.
+72750092	Povedz „{0}“.
+97601641	{size} {colour}
+c47b240b	Macko nevidí tvoje kocky. Povedz mu, ako ich postaviť, zdola nahor.
+84066b85	Macko ešte nemá na veži žiadne kocky.
+9a483364	Macko má dve kocky tejto farby: {0}. „Tú dlhú, alebo tú krátku?“
+d6cab11c	Macko má dve kocky tejto farby: {0}. Povedz „{1}“ a „{2}“.
+daeabe3b	Macko počúva.
+58fd30a6	Macko kladie dole kocku: {block}.
+420d826a	Macko kladie navrch kocku: {block}.
+4aa8990d	Macko berie kocku: {0}.
+c1e25ab6	Macko: „Kocka – {0}. Akej farby?“
+4ee0e42a	Macko: „Nemám kocku tejto farby: {0}.“
+352fc80d	Macko: „Kocku tejto farby som už použil: {0}.“
+8aea9015	Macko: „Kocky tejto farby som už použil: {0}.“
+ceee2ac6	Macko: „Tú dlhú, alebo tú krátku?“
+1ab0773b	Mackova veža
+2bfb6657	Mackova veža je taká vysoká ako tvoja. Kockou „zmeň to“ zober kocku.
+3bf25f6b	Mackova veža: {0}
+663e996b	Tú dlhú, alebo tú krátku?
+264abd77	Horná kocka nie je rovnaká. Ťukni na „zmeň to“ a zober ju.
+a00fdb9c	Táto: kocka {0}
+e4242d60	Čo ide navrch? Povedz to Mackovi.
+2fd7a601	Tvoje kocky: {0}
+# src/templates/breakcard.js
+7668d0b4	„Prestávku, prosím!“ Áno, Macko si môže oddýchnuť. Zober ho do tichého kútika.
+22b6b5c8	{0} Prestávka a potom pokračujeme!
+7557bcd8	{0} Pre Macka je to priveľa. Čo môže Macko povedať?
+73e75b27	{0} Teraz s ním pomaly dýchaj.
+aecd5373	pohár vody
+f5631c09	pokojná knižka
+03b7c05c	mäkká loptička na stláčanie
+80fc3c43	mäkká deka
+7268efa6	Hotovo
+7c365dfe	Hotovo? Macko ešte chce {0}. Len potrebuje najprv krátku prestávku.
+2a13a47d	Späť: {0}
+7506619a	Bum! Jemný úder. Macko zabubnoval.
+6e7bbd1f	Prestávku, prosím
+0e53d0e0	Nádych… a výdych. Macko je trochu pokojnejší.
+078348dd	Pomaly dýchaj s Mackom: pri každom nádychu ťukni na Macka.
+ce500528	Dýchaj s Mackom ({0} z {1})
+1fb0fffe	Klik! Posledný dielik je na mieste. Macko dokončil skladačku.
+55e16bde	Hotovo! Macko napísal posledné slovo.
+6d279005	zjesť obed
+52788b5d	dopísať
+afb67319	dokončiť skladačku
+10337c10	dokončiť nákup
+5c24b81a	Daj Mackovi jeho sendvič.
+dd7b74db	Daj Mackovi kartu „Prestávku, prosím“.
+c062672a	Daj Mackovi sendvič
+bc58f4df	Pomôž Mackovi napísať posledné slovo.
+25b36b4b	Pomoc? Macko to vie. Len je to teraz priveľa.
+b750ced7	Dnu! Macko dokončil nákup.
+3abe85bb	Nádych… a výdych. Skoro pokojný.
+4bab2d8f	Ešte
+617777f4	Ešte? Macko nechce viac hluku a zhonu. Už je to priveľa.
+ab3626ff	Ham! Macko je sendvič.
+74f204c7	Hodina hudobnej
+6b01158b	Na hodine hudobnej je dnes veľmi hlučno.
+534dde64	Jemne udri raz na bubon.
+8406d3b7	bubnovať
+9130946f	Bubnovať
+7af50764	Vložiť posledný dielik
+2c143443	Daj jablko do vozíka
+b5c2d87c	Daj jablko do vozíka.
+ce95d920	Vlož posledný dielik do skladačky.
+a5c23b21	Tichý kútik
+6a537957	Zober Macka do tichého kútika.
+4826db0c	Macko je pokojný. Prestávka sa skončila: priveď Macka späť.
+018b77b8	Macko je pokojný. Prestávka sa skončila! Priveď Macka späť.
+5e84015d	Macko si pomaly odpije vodu.
+7be9a205	Macko drží mäkkú deku.
+a287d9fd	Macko je späť. {0}
+a1d7784e	Macko je v tichom kútiku. Čo mu pomôže oddýchnuť si?
+c1728089	Macko si prezerá pokojnú knižku.
+1f60d0fd	Macko stláča mäkkú loptičku.
+5b523d92	Veľká skladačka
+54d1f998	Plný obchod
+65cab76e	Jedáleň
+ae57d505	V jedálni je hlučno a plno.
+c25a7f78	Skladačka je dlhá a ťažká.
+b35e70b0	Tichý kútik
+aa044aa8	V obchode je plno a veľa svetla.
+66f8141c	Písanie je čoraz ťažšie.
+8e632dcc	Čo pomáha Mackovi oddýchnuť si
+fe174f42	Čo pomôže Mackovi oddýchnuť si? Daj mu jednu vec.
+d3d6466d	Napísať posledné slovo
+5366e2ea	Čas na písanie
+1155c561	Požiadal si o prestávku, oddýchol si si a vrátil si sa!
+# src/templates/build.js
+d36f1d45	{0} sa začína na {1}{2}. Nájdi písmeno {3}.
+716e6fed	{0}. {1}! Postavil si slovo {2}.
+bed178bc	Postavme slovo {0}. Ktorá hláska je prvá?
+13d29cd9	Písmeno {0}
+b247866a	Ďalšia hláska v slove {0}?
+9cc96e11	To znie /{0}/. Počúvaj: {1}.
+# src/templates/calm.js
+3055759c	{0} Teraz spolu pomaly dýchajte.
+d428cabb	{0} z {1} nádychov
+1ed93935	{0} Mackove pocity sú veľké. Čo by Mackovi pomohlo?
+f4e20b0c	Veľké
+45461202	Sfúknuť
+56e96956	Sfúknuť sviečku
+f537647f	Sfúkni sviečku.
+8f3ff0e7	Nádych… privoňaj ku kvetu.
+63786709	Výdych… fffff.
+48ecdb45	Pomaly dýchaj s Mackom: ťukni na bublinu dychu.
+7930bf9f	Pokojné
+91783685	Vyber hocičo. Čo pomáha tebe?
+a0687165	Daj Mackovi toto: {0}.
+8eca92cb	Nádych… a výdych. O trochu pokojnejší.
+73ec287c	Nádych… a výdych. Skoro pokojný.
+35ada09e	Nádych… a výdych. Pri každom pomalom nádychu ťukni na bublinu.
+8e310679	V triede je veľmi hlučno.
+976d1157	Prines Mackovi toto: {0}.
+4cd5f8d4	Teraz ťukni na sviečku a sfúkni ju. Pomaly vydýchni.
+74261b3c	Pomalý nádych
+c74fd971	Malé
+30219022	Menšie
+1f2ab546	Privoňať
+3b9d096c	Privoňať ku kvetu
+f2a8d7f1	Privoňaj ku kvetu.
+9a79a0e3	Ťukni na kvet a privoňaj. Pomaly sa nadýchni.
+e6ff972e	Macko musí čakať dlho, dlho.
+2fde9ebc	Macko pevne objíma svojho plyšového macka.
+d0bfa4b3	Macko je znova pokojný. Pomohlo: {0} a pomalé dýchanie. Ukáž dospelému, čo pomáha tebe.
+3552aa22	Macko si prezerá svoju obľúbenú knižku.
+570ae33e	Macko prehral hru.
+60f140b0	Macko si nasadí slúchadlá. Hluk je teraz tichší.
+bc39d7a3	Macko stláča mäkký vankúš.
+6aaa5403	Macko sa zabalí do deky. Útulne a teplo.
+0169e3e0	Mackove pocity: {0} z 3
+72f275e3	{0}. Teraz to daj Mackovi.
+acc914aa	Skladačka je príliš ťažká.
+52462209	Tri pomalé nádychy. Výborne.
+# src/templates/catch.js
+af9887a7	{0} – chytené! {1}
+07cf8df5	Loptu má {0}.
+6280235e	Loptu má {0}
+7e98a95f	Teraz má loptu {0}. {1}
+26fb6862	Loptu má {0}!
+3c6a3062	Chytené: {0} z {1}
+ff0e9dc7	{0}Hoď:
+1b913bf1	{0}Hoď kamarátovi, ktorý
+dd3abc51	Avine okuliare pomáhajú Ave dobre vidieť.
+6ea0cc22	Benova biela palica pomáha Benovi nájsť cestu.
+7e68c806	Toto je {0}, kamarát, ktorý {1}.
+2ad91dbe	Toto je {0}.
+2220d3b8	Leov invalidný vozík vezie Lea všade.
+727605a6	Lilyina točiaca hračka pomáha Lily zostať pokojná a pripravená.
+37efd0eb	Miin tablet hovorí slová, ktoré Mia vyberie.
+7aee303c	Noahove načúvacie prístroje pomáhajú Noahovi počuť.
+20d21555	Samove chrániče sluchu stíšia hlučné miesta.
+6661b437	To je {0}. Nájdi kamaráta, ktorý {1}.
+4739d263	To je {0}. Kde je {1}?
+9c45fdf7	Lopta: ťukni na kamaráta a hoď mu ju
+49a895bc	Hoď loptu: {0}.
+2cc91b99	Hoď loptu kamarátovi, ktorý {0}.
+0895f72f	má točiacu hračku
+a1828503	hovorí pomocou tabletu
+24d5dc2c	používa invalidný vozík
+d2ff05f7	používa bielu palicu
+61135573	chodí s chodítkom
+509dd101	nosí chrániče sluchu
+5aceb768	nosí načúvacie prístroje
+f47e2612	nosí fialové okuliare
+e261276a	Zarino chodítko pomáha Zare bezpečne chodiť.

@@ -1,5 +1,7 @@
 // Bead patterns: a string of beads repeats a pattern; the child adds the next beads. Every bead has
 // its own colour and shape and a name, so colour is never the only clue.
+import { term } from '../data/terms.js';
+import { tr } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { pickTarget } from '../engine/session.js';
 import { rng } from '../core/util.js';
@@ -40,12 +42,12 @@ export default {
     const options = r.shuffle(state.child.calm ? used : [...used, colours.find(c => !used.includes(c))]);
     return { target, beads, shown: length - 2, options };
   },
-  say: t => `${t.beads.slice(0, t.shown).join(', ')}. What comes next?`,
-  model: t => `Next comes ${t.beads[t.shown]}.`,
+  say: t => tr`${t.beads.slice(0, t.shown).join(', ')}. What comes next?`,
+  model: t => tr`Next comes ${t.beads[t.shown]}.`,
   cue: t => `[data-act="bead"][data-arg="${t.beads[t.shown]}"]`,
   view(t, st) {
     return html`<div class="pattern">
-      <div class="string" role="list" aria-label="The bead string">
+      <div class="string" role="list" aria-label="${tr`The bead string`}">
         <span class="string-line" aria-hidden="true"></span>
         ${t.beads.map(
           (name, i) =>
@@ -56,7 +58,7 @@ export default {
                 : ''}"
               role="listitem"
               ${i === t.shown ? html`data-drop="string"` : ''}
-              aria-label="${i < t.shown ? name : 'empty'}"
+              aria-label="${i < t.shown ? term(name) : term('empty')}"
             >
               ${i < t.shown ? raw(bead(name)) : '?'}
             </span>`
@@ -71,7 +73,7 @@ export default {
               data-arg="${name}"
               data-drag="${name}"
             >
-              ${raw(bead(name))}<b>${name}</b>
+              ${raw(bead(name))}<b>${term(name)}</b>
             </button>`
         )}
       </div>
@@ -81,7 +83,7 @@ export default {
     bead(t, st, name) {
       if (name !== t.beads[t.shown]) {
         st.wrongId = name;
-        st.wrongSay = `Not ${name}. Say the pattern: ${t.beads.slice(0, t.shown).join(', ')}, …`;
+        st.wrongSay = tr`Not ${term(name)}. Say the pattern: ${t.beads.slice(0, t.shown).map(term).join(', ')}, …`;
         return 'wrong';
       }
       t.shown++;
@@ -93,5 +95,5 @@ export default {
     return drop === 'string' ? this.act.bead(t, st, drag) : undefined;
   },
   stepSay: t => t.beads[t.shown - 1],
-  praise: t => `${t.beads.join(', ')}. You finished the pattern!`
+  praise: t => tr`${t.beads.join(', ')}. You finished the pattern!`
 };

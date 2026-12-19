@@ -1,0 +1,241 @@
+# src/screens/rehearsal.js
+785581c6	{n}… {name} sa pozerá na desiatu.
+d22a26ef	{name} ukázal po {n} sekundách. Prestaňte počítať a odpovedzte na ukázanie.
+dabd39d7	{name} ukazuje
+0c4e8132	Minútová ukážka: čo povedať, ako dlho čakať a čo robiť, keď dieťa namiesto reči ukáže.
+bbfa773e	Zavrieť
+e9b450d1	Hotovo
+cc4e0827	Pre dospelých · asi minúta
+5e337f99	Teraz začnite počítať.
+abd98bf9	Krok {n} z {all}
+a0f08d90	Pozrieť čakanie znova
+b42307fc	Vy:
+# src/art/actions.js
+fcd76105	Znova
+7c9d6bf3	Prestávka
+3b0f049a	Zmeniť odpoveď
+355bcc57	Hotovo
+c47ae153	Pomoc
+48f88ac3	Niečo iné
+# src/art/children.js
+39c9f980	Pýtam sa tabletom
+038264bf	Pokojné telo
+77343daa	Hry na sústredenie
+cfb3cde7	Ahoj! Vidím ťa!
+ca4fa61a	Ahoj! Rozprávam sa pomocou tabletu.
+7ca0107d	Ahoj! Krok, krok, krok!
+6905f34d	Ahoj! Pozri, ako sa točí môj vĺčik!
+c1f848ee	Ahoj! Počujem ťa so svojimi načúvacími prístrojmi.
+7889e3a5	Ahoj! Ja som Leo. Vrrrm, vrrrm!
+2567b15b	Ahoj! Moje chrániče sluchu mi dávajú ticho.
+1dcbb3ef	Ahoj! Ťuk, ťuk, robí moja palica.
+d9f4fba4	Neviem, ako sa pridať k hre cez prestávku, tak sa často hrám sám.
+afb63bf8	Na hodine sa stále obzerám. Neviem sa sústrediť na úlohu, ktorú mi dá pani učiteľka.
+59d6604e	Pridať sa
+166de5d4	Písmená a hlásky sú pre mňa ťažké, keď sa učíme čítať.
+db954c3a	Moje telo nerobí, čo plánujem. Chytanie, rovnováha a zapínanie bundy sú ťažké.
+f82f5766	Kamaráti mi nie vždy rozumejú, čo chcem povedať.
+c7fc2c90	Hry s číslami
+085e9b82	Pri matematike sa mi čísla v hlave pomiešajú.
+b09d133e	Plánuj a hýb sa
+d63139c2	Cvič prosiť o to, čo chceš, a o pomoc
+e1b0d48d	Cvič sústredenie: pozri, počúvaj a skontroluj
+108723a9	Cvič počuť hlásky a priradiť ich k písmenám
+5e570cfe	Cvič pridať sa a striedať sa
+8d513795	Cvič nové slová, príbehy a pokyny
+b1f1c0ca	Cvič všimnúť si veľké pocity a upokojiť sa
+d8fcf9c0	Cvič plánovať pohyby, krok za krokom
+5589b14c	Cvič vidieť čísla a počítať ďalej
+3be0810e	Hlásky a písmená
+fe1b92ff	Pani učiteľka hovorí veľa slov, ktoré nepoznám, a potom neviem, čo mám robiť.
+621d936b	Tieto hry mi pomáhajú prosiť o to, čo chcem, a prosiť o pomoc, keď sa zaseknem.
+fa76f2a0	Tieto hry mi pomáhajú počuť každú hlásku v slove, priradiť ju k písmenám a slovo prečítať a použiť.
+acab8ef9	Tieto hry mi pomáhajú učiť sa slová, tešiť sa z príbehov, prerozprávať ich a riadiť sa pokynmi.
+0f162a15	Tieto hry mi pomáhajú pozorne sa pozerať, počúvať a kontrolovať svoju prácu.
+09bb7043	Tieto hry mi pomáhajú všimnúť si, aké veľké sú moje pocity, upokojiť telo, pripraviť sa, keď sa plán zmení, a povedať, ako sa cítim.
+6ee06845	Tieto hry mi pomáhajú naplánovať pohyb, robiť bežné úlohy krok za krokom a skontrolovať ich.
+e89863e0	Tieto hry mi pomáhajú cvičiť, čo povedať kamarátom a ako sa striedať.
+44393109	Tieto hry mi pomáhajú vidieť čísla, urobiť 10 a počítať ďalej.
+95148038	Keď je v triede hlučno, moje telo cíti priveľa a neviem sa upokojiť.
+398f4e17	Slová a príbehy
+# src/art/choices.js
+3792e942	A B C ✓
+d0a4fdc6	AAAAA!
+6de682ed	Ešte!
+6a28541c	aaah…
+64d3cf73	a pusti
+12fb7d38	Si v poriadku?
+746dfb95	Zlý nápad!
+c1e24b10	Môžem sa hrať?
+5cea2c6d	PODVODNÍK!
+3471b2b8	BUCH!
+f08bdc8d	Dobrá hra!
+0c4d5e8e	HA HA!
+d84d06de	Pomoc, prosím!
+7d03c0de	Som rozrušený.
+47d3b078	Páči sa mi to!
+3ceb26e2	nádych… výdych…
+10e93828	Pozri na toto.
+cc30b53d	Pozri!
+815e677a	Som na rade?
+2ac9f978	Aj môj!
+647e0003	MOJE!
+e3bf9c60	MOJA HRA!
+c468e797	Ďalšia hra?
+ed250f9c	Ja nie!
+bfe02031	BUM!
+1cb9c15e	pst…
+4007c406	CRRR!
+aee389d4	Sadneš si k nám?
+22959ede	Prepáč!
+34b8c795	plesk!
+422ef418	Skús oboje!
+ca82b526	Škaredé!
+3764ad93	Kde?
+da76d000	Najprv ty!
+4ae636cc	z z z
+# src/core/age.js
+e64f3924	Objaviteľské hry s vlastným vzhľadom a ťažšie verzie ostatných
+268dac46	Hry laboratória misií s vlastným vzhľadom a ťažšie verzie ostatných
+76c69c0e	Krátke, jednoduché hry s množstvom obrázkov
+# src/core/store.js
+f4289668	Táto záloha zariadenia neobsahuje cvičenie z hernej aplikácie. Obnovte ju v klasickej knižnici: My practice → Keep your practice safe.
+0633fb53	Tento súbor nie je súbor cvičenia Spot & Match.
+51c82f1c	Tento súbor cvičenia sa nedal prečítať.
+# src/engine/help.js
+d5545dea	Svetlo
+dad0d047	Bez nápovedy v hre
+f79a2842	Ukázanie
+d97d1ee3	Predvedenie
+# src/engine/progress.js
+49415724	„{0}“ teraz potrebuje veľa pomoci. Skúste menej cieľových položiek, štýl pomoci bez chýb alebo najprv cvičte so skutočnými predmetmi.
+24ff22b9	{"one":"{n} cieľová položka v „{goal}“ sa na obrazovke podarila 3-krát za sebou. Overte ju v skutočnom živote, skôr než ju označíte ako naučenú.","few":"{n} cieľové položky v „{goal}“ sa na obrazovke podarili 3-krát za sebou. Overte ich v skutočnom živote, skôr než ich označíte ako naučené.","other":"{n} cieľových položiek v „{goal}“ sa na obrazovke podarilo 3-krát za sebou. Overte ich v skutočnom živote, skôr než ich označíte ako naučené."}
+cda66cbd	Po nápovede v hre
+d4e14379	Potom, čo hra ukázala odpoveď
+cd01befa	Samostatne
+0c5d0c82	Samostatne po ďalšom pokuse
+81e353a1	Spolu s dospelým
+# src/engine/session.js
+19e289ef	zatiaľ nemá čo cvičiť
+b16861a7	nie je v tejto aplikácii
+1d62a788	je zatiaľ len v angličtine
+5586cbd5	potrebuje viac naučených písmen
+# src/rewards/index.js
+7766e534	Prasknuté: {count}
+8e76e32d	{name} hrá: {instrument}
+06d3b146	kvet
+64110922	semienko
+f83fdeda	výhonok
+4a2dbff5	Znova: vypočuť pieseň ešte raz
+9ccab1a6	bendžo
+48b104cb	zvončeky
+c763b213	Bublina
+58356fb4	Bubliny
+93ef455d	Bubliny na prasknutie
+9d941e7c	Zopakuj pieseň
+1804bfc9	bubon
+91213d3c	Kvetinová záhrada
+22942b7c	gitara
+4ec00394	Ako sa hrá
+968143af	Rastie! Znova ho polej.
+78cd2ebb	Počúvaj a pozeraj…
+22b3bc77	Hudobný kruh
+f29be6e4	Ups! Počúvaj znova.
+5c07d1e4	klavír
+de0b4e42	Najprv zasaď semienko.
+d987e0cb	Zasaď semienka a polej ich!
+99928bd9	Zasadené! Zasaď ďalšie alebo ho polej.
+bbcfa8c1	Hrajme spolu
+bee515f4	Prasknite bubliny!
+72543b04	Kvetináč {n}: {state}
+c2c36709	saxofón
+505d6a6a	Semienka
+1dabdb84	Zvuky sú vypnuté. Dospelý ich môže zapnúť v nastaveniach.
+af6d5cbe	Vezmi semienka a do každého kvetináča zasaď jedno.
+5f786778	Najprv vezmi semienka.
+10484be6	Vezmi krhlu.
+b5fc1baa	Ťukni na kamarátov a hraj hudbu!
+c1761162	Ten už kvitne!
+e0c0a4ac	V tomto kvetináči je semienko. Potrebuje vodu.
+562540cd	trúbka
+06384a70	husle
+de9b1be4	Voda
+59b3490d	Polievaj ich, kým všetky nezakvitnú.
+aec89426	Zopakoval si pieseň!
+531ae551	Tvoja záhrada je plná kvetov!
+b13be081	Si na rade: {done} z {n}
+5ca73644	{"one":"Si na rade! Zahraj pieseň: 1 tón.","few":"Si na rade! Zahraj pieseň: {n} tóny.","other":"Si na rade! Zahraj pieseň: {n} tónov."}
+# src/templates/ask.js
+e8df0579	{0}… Povedz aj „Chcem“.
+293c381c	{0}… Čo chceš?
+0ef13eb6	{0} {1}! Macko sa znova zastavil.
+477fdfe8	{0} Nech sa páči!
+576ae46b	{0} Pozri sa na svoju herňu!
+7388d667	{0} z {1}
+5bc21f44	{0} Macko ti dá… toto: {1}?
+370d8f0a	{0}: zdvihni a potom ťukni na: {1}
+fefe2393	posteľ
+1f7a75f5	Bum, bum, bum! Macko tancuje.
+96e93030	Bum!
+a3f39d35	Vymazať vetu
+9fdffc92	oblaky
+9614f6ed	BUCH! Veža spadne.
+08ad4a56	Pošli šarkana až k oblakom!
+97735c44	Daj balón Mackovi.
+6b85469f	Daj košík Mackovi
+34d53385	obruč
+6c34821c	Chcem
+c5575583	Chcem… {0}.
+0c574be2	Ak si nechcel toto: {0}, ťukni na „Nie“.
+38eacc1c	V obruči! Aký hod!
+9cd2c835	Zhoď vežu
+7c45227d	Nech Macko vzlietne
+ddc45ce7	Postavme vežu takú vysokú ako Macko! Popros o viac kociek.
+de2a1743	Naplňme Mackov košík jablkami. Popros o viac jabĺk!
+e7c95b4c	viac
+1bc12a2c	Viac. Chcem viac.
+9b7525b7	Presuň: {0} → {1}.
+49242e1a	Dobrú noc, macko. Pst!
+29db8bd5	Nie, chcem: {0}
+076eb912	Nie, chcem: {0}. Ups! Prepáč, tu je: {1}.
+4b405683	Teraz ťukni na: {0}.
+f1423624	z {0}
+9012c45d	tanier
+f8d7253f	Zahraj na bubon: ťukni naň 3-krát!
+0eb196d6	Herňa
+597e95c6	Daj jablko na Mackov tanier.
+2af3a123	Postav auto na vrch rampy!
+4f84d9e2	Daj macka do postele.
+05ba9423	rampa
+80637186	Ukáž bábku Mackovi.
+40933c40	Niečo iné? Macko prinesie iné hračky.
+bbbdd5fc	Vyslov vetu
+68c7f956	Ťukni na: {0}.
+48f60d9c	Ťukaj na karty a poskladaj vetu
+fd0ef5db	Ťukni na bubon
+78ede2e9	Macko
+07c9c050	Macko ti dal: {0}
+3d4ea816	Macko ti dal: {0}. Ty si prosil: {1}.
+9f130179	Macko ti dal: {0}. Je to to, čo si chcel?
+048e3b8f	Macko má veľa balónov! Ťukni na Macka, aby vzlietol.
+ec9b060a	Macko drží balón. Macko je taký šťastný!
+2dfe905d	Macko hovorí: „Ďakujem! Jablká pre všetkých!“
+d87c366c	Macko sa zastavil. Popros o viac: {0}!
+d0348514	Macko chce veľa balónov. Popros o viac balónov!
+db2d03b1	Mackova polica: {0}
+cdffda60	{0} patrí sem: {1}.
+9d59f5d5	Jablko je na Mackovom tanieri. Macko hovorí: „Ďakujem! Mňam!“
+45250ecb	Košík je plný! Daj košík Mackovi.
+8750b4c3	Bábka pozdraví. Macko sa smeje!
+050ea142	Veža je taká vysoká ako Macko! Zhoď ju!
+da20c00f	Hoď loptu do obruče!
+fe83b728	Hore, hore, hore! Šarkan letí po oblohe.
+11952d67	Hurá! Auto sa rúti dolu rampou.
+26f50c3c	S ktorou hračkou sa chceš hrať? Spýtaj sa Macka pomocou tabule.
+40d79410	Fíí! Macko vzlietne s balónmi.
+cd468ccf	Áno, to je v poriadku
+24be6e07	Áno, aj toto je v poriadku: {0}. Nech sa páči!
+abb7438c	O viac si prosil {0}-krát. Viac, viac, viac!
+4926e184	Prosil si o: {0} a hral si sa s tým.
+b1ff9c9b	Povedal si Mackovi „Nie“ a poprosil znova. Tak sa to napravilo!
+3a434d83	Tvoja veta

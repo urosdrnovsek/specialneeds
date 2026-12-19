@@ -3,6 +3,8 @@
 // classroom working-memory task; doing the actions helps children remember them. The words are only
 // shown as a help (with pictures), and "Say again" always repeats them. Pick a thing up by tapping it
 // (then tap where it goes) or drag it there.
+import { term } from '../data/terms.js';
+import { tr, localize } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { picture, label } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
@@ -16,7 +18,8 @@ const PLACES = {
   basket: { words: 'in the basket', verb: 'Put' },
   teddy: { words: 'to Teddy', verb: 'Give' }
 };
-const stepWords = s => `${PLACES[s.place].verb} the ${label(s.thing)} ${PLACES[s.place].words}`;
+localize(PLACES, '*');
+const stepWords = s => tr`${PLACES[s.place].verb} the ${label(s.thing)} ${PLACES[s.place].words}`;
 
 // “Put the apple in the box, then give the hat to Teddy”: one sentence, so later steps start small.
 const chain = parts => parts.map((p, i) => (i ? p.charAt(0).toLowerCase() + p.slice(1) : p)).join(', then ');
@@ -46,11 +49,11 @@ export default {
   },
   say: t =>
     t.done
-      ? `Teddy said: ${chain(t.steps.map(stepWords))}. What’s next?`
-      : `Listen. Teddy says: ${chain(t.steps.map(stepWords))}.`,
+      ? tr`Teddy said: ${chain(t.steps.map(stepWords))}. What’s next?`
+      : tr`Listen. Teddy says: ${chain(t.steps.map(stepWords))}.`,
   model: t => {
     const s = t.steps[t.done];
-    return s ? `${stepWords(s)}. Like this.` : '';
+    return s ? tr`${stepWords(s)}. Like this.` : '';
   },
   cue(t) {
     const s = t.steps[t.done];
@@ -73,7 +76,7 @@ export default {
                   </li>`
               )}
             </ol>`
-          : html`<b>Teddy says… do it in order.</b>`}
+          : html`<b>${tr`Teddy says… do it in order.`}</b>`}
       </div>
       <div class="follow-places">
         ${Object.entries(PLACES).map(
@@ -83,8 +86,9 @@ export default {
               data-act="place"
               data-arg="${p}"
               data-drop="${p}"
-              aria-label="${p === 'teddy' ? 'Teddy' : 'the ' + p}${t.at[p].length
-                ? ', has ' + t.at[p].map(label).join(' and ')
+              aria-label="${p === 'teddy' ? tr('Teddy') : tr('the {place}', { place: term(p) })}${t.at[p]
+                .length
+                ? tr(', has {things}', { things: t.at[p].map(label).join(' ' + tr('and') + ' ') })
                 : ''}"
             >
               ${p === 'teddy'
@@ -96,11 +100,11 @@ export default {
                       p === 'box' ? boxArt('#7cc4a4') : basketArt
                     )}</span
                   >`}
-              <b>${p === 'teddy' ? 'Teddy' : p}</b>
+              <b>${p === 'teddy' ? tr('Teddy') : term(p)}</b>
             </button>`
         )}
       </div>
-      <div class="follow-mat" role="group" aria-label="Things on the mat">
+      <div class="follow-mat" role="group" aria-label="${tr`Things on the mat`}">
         ${t.mat
           .filter(id => !Object.values(t.at).flat().includes(id))
           .map(
@@ -128,7 +132,7 @@ export default {
     place(t, st, p) {
       const s = t.steps[t.done];
       if (!t.held) {
-        st.sayNow = 'First pick up a thing.';
+        st.sayNow = tr('First pick up a thing.');
         return 'step';
       }
       if (!s) return;
@@ -137,10 +141,10 @@ export default {
         const later = t.steps.findIndex(x => x.thing === t.held);
         st.wrongSay =
           later > t.done
-            ? `Nearly! The ${label(t.held)} comes later.`
+            ? tr`Nearly! The ${label(t.held)} comes later.`
             : later === t.done
-              ? `The ${label(t.held)} goes somewhere else.`
-              : 'Listen again.';
+              ? tr`The ${label(t.held)} goes somewhere else.`
+              : tr('Listen again.');
         t.held = null;
         return 'wrong';
       }
@@ -157,5 +161,5 @@ export default {
     return this.act.place(t, st, drop);
   },
   stepSay: t => t.said,
-  praise: t => `You did it all, in order: ${chain(t.steps.map(stepWords))}.`
+  praise: t => tr`You did it all, in order: ${chain(t.steps.map(stepWords))}.`
 };

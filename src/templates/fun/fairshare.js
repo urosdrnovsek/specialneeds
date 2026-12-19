@@ -5,6 +5,7 @@
 // between two friends, 5–8 between up to three, and 8–12 also meet leftovers: what cannot be shared
 // fairly goes to the birds. Early division by dealing out, as in Building Blocks-style maths play.
 // Ages 8–12 share at a table in the school café instead of on a picnic blanket.
+import { tr, localize } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
@@ -21,6 +22,7 @@ const TREATS = [
   ['🧁', 'cupcake', 'cupcakes'],
   ['banana', 'banana', 'bananas']
 ];
+localize(TREATS, ['#1', '#2']);
 // Ages 8–12 share at a table in the school café: snacks come on a tray, and what cannot be shared
 // fairly goes in the save-for-later box instead of to the birds.
 const CAFE_TREATS = [
@@ -30,6 +32,7 @@ const CAFE_TREATS = [
   ['apple', 'apple', 'apples'],
   ['banana', 'banana', 'bananas']
 ];
+localize(CAFE_TREATS, ['#1', '#2']);
 const PLACE = {
   picnic: {
     from: 'basket',
@@ -50,6 +53,7 @@ const PLACE = {
     put: 'Put them in the save-for-later box.'
   }
 };
+localize(PLACE, '*');
 const at = t => PLACE[t.place || 'picnic'];
 const kid = id => KIDS.find(k => k.id === id);
 const face = (id, mood, older) =>
@@ -102,18 +106,18 @@ export default {
     const many = t.treat[2];
     if (!sum(t.plates))
       return t.step === 2
-        ? `Share the ${t.total} ${many} fairly: tap a friend to give them one. Any left over go to ${at(t).spare}. Then ring the bell.`
-        : `Share the ${t.total} ${many} fairly: tap a friend to give them one. Then ring the bell.`;
-    return `${basket} left ${at(t).in}. Then ring the bell to eat.`;
+        ? tr`Share the ${t.total} ${many} fairly: tap a friend to give them one. Any left over go to ${at(t).spare}. Then ring the bell.`
+        : tr`Share the ${t.total} ${many} fairly: tap a friend to give them one. Then ring the bell.`;
+    return tr`${basket} left ${at(t).in}. Then ring the bell to eat.`;
   },
   model(t) {
     const basket = t.total - sum(t.plates) - t.birds;
     const big = t.plates.findIndex(n => n > t.each);
-    if (big >= 0) return `${kid(t.who[big]).name} has too many. Put one back.`;
+    if (big >= 0) return tr`${kid(t.who[big]).name} has too many. Put one back.`;
     const low = t.plates.findIndex(n => n < t.each);
-    if (low >= 0 && basket > 0) return `Give ${kid(t.who[low]).name} one more.`;
-    if (basket > 0) return `Everyone has ${t.each}. The ${basket} left over go to ${at(t).spare}.`;
-    return `Everyone has ${t.each}. Ring the bell!`;
+    if (low >= 0 && basket > 0) return tr`Give ${kid(t.who[low]).name} one more.`;
+    if (basket > 0) return tr`Everyone has ${t.each}. The ${basket} left over go to ${at(t).spare}.`;
+    return tr`Everyone has ${t.each}. Ring the bell!`;
   },
   cue(t) {
     if (t.eaten) return '';
@@ -151,7 +155,7 @@ export default {
               <button
                 class="share-feed"
                 data-act="bird"
-                aria-label="${at(t).Spare}: ${t.birds}. Tap to put one left over there."
+                aria-label="${tr`${at(t).Spare}: ${t.birds}. Tap to put one left over there.`}"
                 ${t.eaten ? 'disabled' : ''}
               >
                 ${raw(tile(at(t).spareTile, 'sm'))}<b>${at(t).Spare}: ${t.birds}</b>
@@ -163,7 +167,7 @@ export default {
                     html`<button
                       class="share-on"
                       data-act="unbird"
-                      aria-label="Take one back from ${at(t).spare}"
+                      aria-label="${tr`Take one back from ${at(t).spare}`}"
                     >
                       ${raw(tile(pic, 'sm'))}
                     </button>`
@@ -174,10 +178,10 @@ export default {
         <button
           class="share-bell ${st.wrongId === 'bell' ? 'nope' : ''}"
           data-act="bell"
-          aria-label="Ring the bell to eat"
+          aria-label="${tr`Ring the bell to eat`}"
           ${t.eaten ? 'disabled' : ''}
         >
-          <span aria-hidden="true">🔔</span><b>Eat!</b>
+          <span aria-hidden="true">🔔</span><b>${tr`Eat!`}</b>
         </button>
       </div>
       <div class="share-blanket">
@@ -188,7 +192,7 @@ export default {
                 class="share-who"
                 data-act="give"
                 data-arg="${i}"
-                aria-label="Give ${kid(id).name} one more. ${kid(id).name} has ${t.plates[i]}."
+                aria-label="${tr`Give ${kid(id).name} one more. ${kid(id).name} has ${t.plates[i]}.`}"
                 ${t.eaten ? 'disabled' : ''}
               >
                 <span class="share-face" aria-hidden="true"
@@ -215,7 +219,7 @@ export default {
                         class="share-on"
                         data-act="back"
                         data-arg="${i}"
-                        aria-label="Put one of ${kid(id).name}’s ${many} back ${at(t).in}"
+                        aria-label="${tr`Put one of ${kid(id).name}’s ${many} back ${at(t).in}`}"
                       >
                         ${raw(tile(pic, 'sm'))}
                       </button>`
@@ -231,7 +235,7 @@ export default {
     give(t, st, i) {
       if (t.eaten || t.plates[+i] === undefined) return;
       if (t.total - sum(t.plates) - t.birds <= 0) {
-        st.sayNow = `The ${at(t).from} is empty.`;
+        st.sayNow = tr`The ${at(t).from} is empty.`;
         return 'step';
       }
       t.plates[+i]++;
@@ -245,7 +249,7 @@ export default {
     bird(t, st) {
       if (t.eaten || t.step !== 2) return;
       if (t.total - sum(t.plates) - t.birds <= 0) {
-        st.sayNow = `The ${at(t).from} is empty.`;
+        st.sayNow = tr`The ${at(t).from} is empty.`;
         return 'step';
       }
       t.birds++;
@@ -264,29 +268,29 @@ export default {
       if (lo !== hi) {
         const i = t.plates.indexOf(lo);
         st.wrongId = i;
-        st.wrongSay = `${kid(t.who[i]).name} says: “I only have ${lo}. That is not fair!”`;
+        st.wrongSay = tr`${kid(t.who[i]).name} says: “I only have ${lo}. That is not fair!”`;
         return 'wrong';
       }
       if (basket >= t.people) {
         st.wrongId = 'bell';
-        st.wrongSay = `There are still ${basket} ${at(t).in}. Everyone can have more.`;
+        st.wrongSay = tr`There are still ${basket} ${at(t).in}. Everyone can have more.`;
         return 'wrong';
       }
       if (basket > 0) {
         st.wrongId = 'bell';
         st.wrongSay =
           t.step === 2
-            ? `${basket} left ${at(t).in}. That is not enough for one more each. ${at(t).put}`
-            : `${basket} left ${at(t).in}.`;
+            ? tr`${basket} left ${at(t).in}. That is not enough for one more each. ${at(t).put}`
+            : tr`${basket} left ${at(t).in}.`;
         return 'wrong';
       }
       if (t.birds >= t.people) {
         st.wrongId = 'birds';
-        st.wrongSay = `${at(t).Spare}: ${t.birds}. That is enough for one more each. Share them with the friends.`;
+        st.wrongSay = tr`${at(t).Spare}: ${t.birds}. That is enough for one more each. Share them with the friends.`;
         return 'wrong';
       }
       t.eaten = true;
-      st.sayNow = `${t.each} each${t.birds ? `, and ${t.birds} ${t.place === 'cafe' ? 'saved for later' : 'for the birds'}` : ''}. Fair! Yum!`;
+      st.sayNow = tr`${t.each} each${t.birds ? tr`, and ${t.birds} ${t.place === 'cafe' ? tr('saved for later') : tr('for the birds')}` : ''}. Fair! Yum!`;
       return 'right';
     }
   },
@@ -296,5 +300,5 @@ export default {
     if (drop === 'birds') return this.act.bird(t, st);
   },
   praise: t =>
-    `${t.total} ${t.treat[2]} shared by ${t.people}: ${t.each} each${t.left ? `, ${t.left} ${t.place === 'cafe' ? 'saved for later' : 'for the birds'}` : ''}.`
+    tr`${t.total} ${t.treat[2]} shared by ${t.people}: ${t.each} each${t.left ? `, ${t.left} ${t.place === 'cafe' ? tr('saved for later') : tr('for the birds')}` : ''}.`
 };

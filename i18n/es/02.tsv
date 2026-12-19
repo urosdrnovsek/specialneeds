@@ -1,0 +1,221 @@
+# src/screens/grown.js
+42ddcbdb	Pista señalando
+d328d8d4	usó la pista señalando
+5c137ded	{"one":"Archivo de práctica restaurado, con 1 foto o grabación.","other":"Archivo de práctica restaurado, con {n} fotos y grabaciones."}
+954319de	Archivo de práctica restaurado.
+0c327cf1	Practicar «{goal}»
+0541692f	Practicando
+3ed9f194	Imprimir o guardar como PDF
+cf01481f	Privacidad
+ec7c829b	Aviso de privacidad
+1b90271d	Progreso
+3a63bf67	Sesiones recientes
+1c54132b	Grabar
+3a32b23f	Grabar de nuevo
+1c5e81d1	Grábalas con tu voz; se usan en lugar de la voz del ordenador. Las palabras de cada contenido se pueden grabar en Objetivos.
+3be15b61	Grabado: «{text}».
+efc38724	Grabando… habla ahora
+f059d5f0	Quitar de la lista
+c8f5eda8	Quitar la foto
+1ebdc276	Repetir esta actividad
+ba7c2578	Restaurar una copia
+98cc5e59	Revisar las letras enseñadas
+9432c523	Filas (al lado)
+180ab684	Dijo «terminado»
+8aacb53f	{"one":"dijo «este no» una vez","other":"dijo «este no» {n} veces"}
+8dcbcddf	{"one":"dijo «este no» en 1 turno","other":"dijo «este no» en {n} turnos"}
+9056f96b	Guardar una copia
+bce06414	Buscar
+7007855c	Ver una demostración de {game}
+ad506cd7	Ver el progreso →
+4e7efc9d	Ver las tarjetas para casa
+95427182	Visto en la vida real
+9e2c6320	Sesión y premios
+a5041fda	Configurar
+63eb9865	Configurar para tu hijo o hija
+449f8877	Tarjetas cortas para probar la idea de un juego lejos de la pantalla, con cosas reales. Lee una, deja el dispositivo y pruébala cuando os venga bien a los dos.
+16206218	Primero mostrar, luego retirar
+72c621e7	Mostrar la biblioteca completa
+65f3f0f1	Siéntate con tu hijo o hija. Di cada instrucción una vez y espera. El botón Ayuda da más ayuda paso a paso.
+99dd0ade	Hasta ahora
+fa498519	Sonidos suaves
+e1d35505	Resuelto
+a0c9a117	Algunas de tus palabras necesitan letras que aún no se han enseñado, así que esperan:
+44b801d7	Parte de la práctica guardada no se pudo leer y se ha apartado de forma segura. La práctica nueva se guarda con normalidad.
+e7918985	Decir las instrucciones y las palabras
+8096976b	Decir las instrucciones en voz alta
+cfa1db7f	Velocidad de la voz
+2e1b074b	Cucharas
+ee54ba0c	Empezar la sesión
+bae7d5be	Estado
+cdde4f20	Pasos
+12e46e68	{"one":"paró una vez antes del final","other":"paró {n} veces antes del final"}
+24fc464a	paró durante el turno {n}
+adb14a77	Sacar
+61ad50a9	Contenido
+d35260a0	Contenidos
+708f19db	No se ha podido leer ese archivo.
+e8b24686	La biblioteca clásica
+c786a376	La biblioteca clásica está solo en inglés por ahora.
+8ab18d3e	El botón de ayuda
+2687f7fb	{"one":"El último turno:","other":"Los últimos {n} turnos:"}
+92088a6c	Las dos últimas semanas
+e441aab2	Los juegos de letras y sonidos, de formar palabras, de rimas y de significado de las palabras, y el teatro de marionetas (orden de la frase), solo se ofrecen en inglés por ahora: se basan en la ortografía, los sonidos y la gramática del inglés, y unas versiones de verdad necesitan contenido creado para cada idioma.
+0f951916	El micrófono no está disponible. Revisa el permiso del navegador para esta página.
+a3591491	Las traducciones son nuevas y todavía las están revisando hablantes nativos.
+54e77f37	El premio
+b139cd55	Esto cambia los controles, no el juego: tu hijo o hija mantiene la misma actividad para su edad y el mismo nivel. Hablar, signar, señalar, mirar y un comunicador cuentan como respuestas.
+405813cd	Esto cambia el aprendizaje: qué juegos, qué dificultad y cómo se da la ayuda. Las habilidades en sí se eligen en {goals}.
+dfe57b26	Estos números muestran lo que pasó en la pantalla. Solo tú puedes saber si tu hijo o hija usa una palabra o habilidad en el día a día, así que «aprendido» siempre lo decides tú.
+06ef18f6	Siguen guardadas y vuelven solas cuando esas letras se marcan como enseñadas (Ajustes del niño).
+29153b73	Este navegador no tiene voz integrada. Tus grabaciones se siguen reproduciendo.
+7758a243	Este navegador no está guardando ahora mismo (modo privado o almacenamiento bloqueado). La práctica funciona, pero se olvidará al cerrar la página. Usa Niño → Guardar una copia para conservarla.
+af65ef2a	Este navegador no muestra ninguna voz en {language} que funcione en este dispositivo, así que la aplicación se queda en silencio y las palabras se quedan en la pantalla. (No se usan voces en línea: enviarían las palabras al proveedor de la voz.) Tus grabaciones se siguen reproduciendo.
+25aae190	Este navegador no ha dejado que la aplicación lo borre todo. Para asegurarte, borra los datos de este sitio en los ajustes del navegador.
+2f279221	los ajustes de este niño o niña
+978a87bc	Esto ayuda a la aplicación a hablar con tu hijo o hija. Se guarda solo en este navegador de este dispositivo y no se envía a ningún sitio. Basta con un nombre o un apodo; en el colegio, usa un apodo.
+5ed8851b	Esto es lo que pasó en la pantalla, no una prueba de lectura. Escucha a tu hijo o hija leer las palabras para valorar su lectura.
+4f22d910	Esto borra todo lo que esta aplicación ha guardado en este navegador: el perfil, los objetivos, la práctica, las fotos y grabaciones, y las notas, el progreso y los ajustes de la biblioteca clásica. Las copias descargadas no se ven afectadas.
+24345a14	Hoy
+1623f1fc	La sesión de hoy
+ff78fc62	Torres (encima)
+b0201262	Premios para elegir al final
+72677028	Probar
+b18ddbc0	Probar {game} con {whose}
+758bd36c	inténtalo otra vez
+349f4466	Primero intentar, luego ayudar
+0fd29c2d	Pruébalo en casa
+cbfc770f	Probar la voz
+3037e104	Turnos
+d152e53e	Hasta entonces, este juego no se ofrece en ninguna sesión.
+6f6a2858	usar los valores predeterminados
+4c396dc5	Usa las letras enseñadas hasta ahora (Ajustes del niño): {letters}.
+3091c844	Voz
+33aee5d1	Voz y sonido
+ea604e02	Esperando letras:
+40edf8e3	Regar: falta la regadera
+b782f855	Forma de responder
+c0facdd1	Formas de jugar
+ab399058	muy bien
+4231fc9c	Salió bien 3 veces seguidas en la pantalla. ¿Tu hijo o hija lo sabe también en la vida real?
+51f61423	¿Qué practicamos?
+053a3b41	Lo que dice la investigación:
+dcc72b89	Qué es esta aplicación, y qué no es
+f78c2b8e	Qué practicar
+8f7f59ed	¿Qué te gustaría practicar hoy?
+c473e0c9	{"one":"Cuando Osito no fue claro (en 1 turno):","other":"Cuando Osito no fue claro (en {n} turnos):"}
+81e01292	¿Cuál querías decir? (largo o corto)
+00b15aa9	con {name}
+d8b8033a	Con {try}, un intento que no encaja añade un paso. Con {show}, la ayuda empieza alta y se retira a medida que tu hijo o hija acierta. En cada turno se guarda la mayor ayuda usada, así que el progreso muestra qué turnos necesitaron una pista en el juego. «Sin pista en el juego» describe solo el juego: puede que un adulto tocara o señalara por el niño.
+d203eead	Sin edad: 3–5
+a929df0d	Vale la pena verlo
+5cb0c569	Sí, borrar todo
+fde1df28	Tu nota: {answer}.
+03329105	Tu hijo o hija elige un premio, ve arriba el plan con imágenes y hace unas cuantas actividades cortas. Cada turno gana una estrella. Al final llega el premio. No hay temporizador en ningún sitio: tomaos el tiempo que necesitéis y usad {break} siempre que ayude.
+4fbc88aa	Nombre o apodo de tu hijo o hija (opcional)
+48cd18da	Tus datos
+efb97557	Tu propia voz
+fec44ccb	Tus fotos y tu voz
+# src/screens/homecard.js
+f0e4eab4	(opcional, para un adulto)
+fe44e5e3	Hecho por hoy
+67bf7d38	Va con el juego {game}.
+0e4b8279	Si todavía no pasa nada
+c4dc6039	Marcado como hecho por hoy.
+5b221e9c	Imprimir
+efc007a3	Guardar
+c0ae8f6e	Guardada
+eca2766a	Guardada en este dispositivo.
+9a5bff18	Guardada. La encontrarás de nuevo en Para adultos → Hoy.
+849383a2	Enséñame un turno
+a21e81cb	Su respuesta puede ser
+fc101c68	Palabras para usar
+67f10b12	Necesitas
+# src/screens/play.js
+7b7a874f	({whose}; no se guarda en el progreso)
+2eca5ad9	(contenido de ejemplo, no los ajustes de este niño o niña; no se guarda)
+b16c7ac6	(opcional)
+e386c59d	{"one":"{done} de {n} estrella","other":"{done} de {n} estrellas"}
+ef0c57d2	{list} y {last}
+33e44603	{"one":"{n} estrella","other":"{n} estrellas"}
+cf48d320	{name} ya puede practicar {words} de la lista de la aplicación, con las letras marcadas como enseñadas ({letters}).
+076fef6d	Al final: {treat}. ¡A jugar!
+c83b7071	{word} necesita {letters}
+6cf3a671	Una comprobación de adulto antes de jugar
+3bf7e4db	Añadir un turno más
+279661ac	Añadir un turno más: un turno extra en este juego (ahora {n} en total).
+910a8a8d	Otra vez: repetir la instrucción
+c9750a17	Otra vez: volver a mostrar la instrucción
+5acf853b	¡Todo hecho! Ahora toca: {treat}.
+6963af2d	y {n} más
+885cd2a5	{"one":"y 1 palabra más","other":"y {n} palabras más"}
+fd30317f	Lejos de la pantalla
+d9342847	Volver a jugar
+3af45b33	Volver a la biblioteca
+27698c42	Antes de probarlo
+76332803	Elegir otra actividad
+722360c4	Demostración
+8eb8e6a4	Dificultad mantenida: los turnos que quedan siguen como este, cada uno con un objeto nuevo.
+d5958ec2	Editar mi lista de palabras
+418096bc	Más tiempo
+2a32ac86	Terminado: dejar de jugar por ahora
+dca6fcde	¡Terminado! ¡Lo has conseguido, {name}!
+4777c33a	¡Terminado! ¡Lo has conseguido!
+8d7a954d	Terminado.
+37ec6ece	Primero jugamos
+a995a990	Para adultos
+9b88cee5	Para el adulto: ¿cómo ha participado hoy {name}?
+be50abf5	Adulto
+c1f58767	Controles del adulto
+df91bb5f	Notas y controles del adulto
+de7d16f6	Ayuda: {step}
+5e0bf17c	Cómo ha participado {name}
+ac40e1ae	Cómo ayudar
+092bca2c	Ayuda a distinguir la ayuda para llegar a la pantalla de la ayuda para pensar. No cambia los turnos.
+19c94755	Mantener esta dificultad
+01d106bf	Mantener esta dificultad: los turnos que quedan siguen como este, con objetos nuevos (el número de turnos no cambia).
+b442f546	Botones grandes
+8edd453d	¡Vamos!
+a910125a	Después: {game}.
+4be07aed	Tampoco hay todavía ninguna palabra de la lista de la aplicación que use solo {letters}.
+296314db	Ese no.
+febeb00d	Este no
+ffa2aec0	Este no. Aquí tienes otro.
+b23679bd	Activado: los turnos a partir de ahora se guardan como «con un adulto», no como hechos sin ayuda.
+ed397c8f	Solo cambia el último turno terminado, por ejemplo cuando ayudaste en ese.
+5573762f	Solo cambia el último turno terminado: se guarda como «con un adulto».
+b044a91c	Jugar a {game} en su lugar
+576766d3	Jugar otra vez
+a7ef5cb0	Juegas con {friend}
+a75665fc	Practicar las palabras disponibles
+29166beb	Descansa todo el tiempo que necesites.
+76fb8296	Guardado con esta sesión en Progreso. Pulsa otra vez para deshacerlo.
+9d4af690	Guardado.
+b4c2a1b3	Ver una demostración
+a6e2d9d0	Parar por hoy
+29344dd2	Actívalo cuando guíes tú los turnos (mano sobre mano, señalando juntos). Se queda activado para esta sesión.
+fe8dd634	Deshecho.
+d6873fd0	Gracias por jugar con {friend}.
+c4c1507e	La aplicación solo ve toques y arrastres. No puede saber si un niño ha aprendido una habilidad ni si un juego le ayuda; eso lo valoras tú con el profesorado o el terapeuta del niño.
+4350b4d0	Los juegos
+80beec0e	El último turno se hizo juntos
+ba43eb57	las letras enseñadas hasta ahora (no hay ninguna marcada)
+aa6f4fc9	Luego un premio. ¿Cuál?
+377a7502	Luego: {treat}
+1e808d6d	Todavía no hay palabras que usen solo {letters}. Puedes añadir letras enseñadas o elegir otra actividad.
+c166402d	El plan de hoy
+773fd0d1	Probando
+57f3d853	Al probar se usan {whose}, para que veas lo que vería tu hijo o hija.
+c83c7d0c	Voz desactivada. Un adulto puede leer las palabras en voz alta.
+20b8580a	Lo hacemos juntos
+ec6479b1	Qué practica
+afb378f2	Lo que dice la investigación
+53503c58	¿Por qué «{game}»?
+2720e90d	Puedes elegir otra actividad.
+b3439cfa	¡Lo has conseguido, {name}! ¡Muy bien!
+7d9a8160	¡Lo has conseguido! ¡Muy bien!
+f7339bb0	tu hijo o hija
+6983150e	Tu hijo o hija
+0e8ae2fb	Tu hijo o hija mantiene el mismo turno y el mismo nivel.
+10aa1be9	Tu lista de palabras para {game} necesita más letras enseñadas.
+4859fdec	Tus palabras siguen guardadas y vuelven solas cuando se enseñen sus letras.

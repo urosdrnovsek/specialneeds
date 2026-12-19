@@ -1,0 +1,198 @@
+# src/screens/entrance.js
+46c3f4d9	Jocurile cu {name}:
+c51ba180	Jocurile cu {name}: atinge unul ca să-l joci acum
+31ac1df6	Vârste
+7764671e	{band} ani
+f0ae1a18	Toate jocurile
+e32cbc4a	La școală:
+e9609789	Cercul prietenilor
+71448cd8	Toată lumea e aici! Suntem toți diferiți și ne jucăm toți împreună!
+f043c43c	Jocuri de explorator
+7bdca099	Prietenii din cerc
+6f410c58	Jocuri pentru vârste între {from} și {to} ani.
+738c5ae3	Pentru adulți
+68bb95b0	Câți ani are copilul care se joacă? Jocurile cu {name} se schimbă
+63008cf5	Laboratorul misiunilor
+5d12bd53	Joacă
+9faed9e7	Joacă {game} cu {name}
+326db921	Joacă tot cu {name}
+22fd94b0	Spune salut: {name}.
+eafa3ec6	configurează
+3498da51	Unele jocuri cu {name} sunt deocamdată doar în engleză.
+9fa58580	Atinge un prieten: prinde mingea și îți arată jocurile lui. Sau apasă Joacă!
+1fadbed2	Atinge un joc ca să joci doar acel joc.
+32fb3eb3	Voce oprită
+b4e3009d	Voce oprită: citește un adult. Pornește vocea
+30b686da	Voce pornită
+5038752a	Voce pornită.
+b011c4b5	Voce pornită. Oprește-o ca să poată citi cu voce tare un adult
+1ce19980	Suntem toți diferiți – și ne jucăm toți împreună.
+ca4f9dcf	Bun venit
+267e8afb	Cu {name}:
+# src/screens/games.js
+6fa9f393	Alege un joc
+8bc7c89e	Alege un joc.
+1670a0fe	Indicii
+546f23de	Jocuri de explorator · 5–8 ani
+398ed329	Jocuri
+f5401330	Jocuri pentru toți
+70f8bb9a	Acasă
+da29732e	Laboratorul misiunilor · 8–12 ani
+2b7c08c3	Nume
+61e4adf4	Lucruri de acasă
+086054a7	Până la 10
+baa64d1c	Până la 5
+# src/screens/gate.js
+77dfd213	Anulează
+6b3c4d9d	Pentru adulți: cât face {a} + {b}?
+# src/screens/grown.js
+519aee6b	„Singur” și indiciile descriu doar jocul; poate că totuși a ajutat un adult. „Împreună cu un adult” este ce ați marcat în Comenzi pentru adult; „Nota dvs.” este răspunsul dvs. de la finalul unei sesiuni. Pauzele și oprirea mai devreme sunt felul copilului de a vă spune ceva, nu eșecuri.
+03b4e70b	Runde „La care te-ai gândit?” terminate: {n}. A spus care înainte să întrebe Ursulețul: {ahead} · a adăugat când a întrebat Ursulețul: {asked}.
+9e33d373	(implicit)
+bd4bf5bf	(necesită {letters})
+ff8a8a14	(oprit mai devreme)
+5d9a9274	{a} și {b} fac 10
+5c6eb528	{classic} are jocurile mai vechi și notele de cercetare pe care se bazează.
+cd2fe091	{done} din {n}
+8784c29e	{"one":"{done} din {n} joc terminat","few":"{done} din {n} jocuri terminate","other":"{done} din {n} de jocuri terminate"}
+7b8525a7	{letter} (ca în {word})
+c05b591d	{"one":"{n} pereche","few":"{n} perechi","other":"{n} de perechi"}
+e66f0fcf	{"one":"{n} imagine","few":"{n} imagini","other":"{n} de imagini"}
+75c56891	{"one":"{n} activitate scurtă, apoi {treats}.","few":"{n} activități scurte, apoi {treats}.","other":"{n} de activități scurte, apoi {treats}."}
+51a5da2a	{"one":"{n} pas","few":"{n} pași","other":"{n} de pași"}
+33040328	{"one":"{n} lucru","few":"{n} lucruri","other":"{n} de lucruri"}
+7d85c632	{"one":"{n} rundă","few":"{n} runde","other":"{n} de runde"}
+5e17a067	{"one":"{n} rundă în ultimele două săptămâni; {own} fără indiciu în joc.","few":"{n} runde în ultimele două săptămâni; {own} fără indiciu în joc.","other":"{n} de runde în ultimele două săptămâni; {own} fără indiciu în joc."}
+63871b9b	{"one":"{n} rundă în două săptămâni, {own} fără indiciu în joc","few":"{n} runde în două săptămâni, {own} fără indiciu în joc","other":"{n} de runde în două săptămâni, {own} fără indiciu în joc"}
+7c7907f6	{"one":"{n} rundă azi.","few":"{n} runde azi.","other":"{n} de runde azi."}
+c7f9a022	{"one":"{n} rundă.","few":"{n} runde.","other":"{n} de runde."}
+c8835f38	setările copilului – {name}
+555fd32c	model {pattern}
+a4b171f5	{try} folosește {whose} (litere învățate, cuvinte proprii, vârstă și acces), ca să vedeți ce ar vedea copilul. {demo} arată în schimb conținutul de exemplu al jocului.
+a2252945	O copie păstrează profilul, obiectivele, înregistrările exersării, fotografiile și înregistrările audio. Restaurarea unei copii înlocuiește exersarea de pe acest dispozitiv și adaugă fotografiile și înregistrările ei. Copia de siguranță a bibliotecii clasice (My practice → Keep your practice safe) păstrează și această exersare, împreună cu notele cursurilor clasice, și poate fi restaurată aici sau acolo.
+10e80a31	O copie a exersării, cu fotografiile și înregistrările ei, a fost salvată în descărcările dvs.
+6fc02b45	A ghici nu e o greșeală; tocmai întrebarea este ce exersează acest joc. Asta s-a întâmplat pe ecran; observați dacă, într-o conversație reală, copilul întreabă când n-a înțeles.
+86ab73f8	Aproximativ {min}–{max} minute.
+03f29f2f	Despre copilul dvs.
+44ae5dce	Activități înainte de recompensă
+87537999	Adaugă un joc doar pentru azi
+67b2f988	Adaugă o fotografie
+5bd76edd	Adaugă din 1.100 de imagini
+c08bc0ff	Adaugă ținte
+8ce82b2f	Adaugă în plan
+db15804a	adăugat pentru azi
+ff9f1ff3	Vârstă
+5741e56a	Vârstă (opțional)
+4572b799	toate obiectivele
+6d47bb90	Toate jocurile mai vechi, cursurile, aventurile de citire și notele de cercetare sunt încă aici, neschimbate.
+badbe6e1	Răspuns arătat
+e501423c	răspuns arătat de joc
+7f1d0dda	În „Întreabă Ursulețul” orice cerere e corectă, așa că aici vedeți ce a ales copilul să ceară.
+ed694748	Pune o întrebare pentru adulți (un calcul simplu) înainte de a deschide această zonă
+a5b57ce2	{"one":"a întrebat primul o dată","few":"a întrebat primul de {n} ori","other":"a întrebat primul de {n} de ori"}
+813d4bcb	{"one":"a cerut o pauză","few":"a cerut {n} pauze","other":"a cerut {n} de pauze"}
+76b2d492	A cerut ajutor
+d4588d92	A cerut-o
+6e7263ae	Acasă:
+bccda735	La finalul fiecărei sesiuni, copilul alege o recompensă. Alegeți-le pe cele oferite.
+b52b36b7	Înapoi
+8dfc9bee	Înapoi la cerc
+17ce4bb6	Ambele (deasupra și alături)
+4af98794	Ambele sunt bune: a doua este reparația pe care o exersează runda. Asta s-a întâmplat pe ecran; dacă o face și într-o conversație reală, observați dvs.
+4a13c6a0	Construiește: {thing}
+1c4fef04	A construit cuvântul fără literă greșită și fără ajutor: {done} din {n}
+3c8c5019	Voce calmă de femeie (automat: {name})
+7aea1a84	Voce calmă de femeie (automat)
+e75d8241	Duceți-l în viața de zi cu zi
+9db2060d	Verificați în viața reală
+6842c74c	Copil
+41af93ff	Copiii își înțeleg adesea propria cană mai bine decât desenul unei căni. În Obiective, atingeți o țintă ca să adăugați o fotografie; magazinul va arăta apoi fotografia dvs. o rundă da, una nu. Înregistrați un cuvânt cu propria voce și va fi folosit în locul vocii computerului.
+883d7b7b	Alegeți ce se exersează. Fiecare sesiune ia obiectivele exersate cel mai demult. Atingeți o țintă ca să vedeți cifrele, să adăugați o fotografie sau să înregistrați cuvântul.
+38905cd0	A ales sensul din prima, fără ajutor: {done} din {n}
+ba09a6e9	Ales
+8e7a7755	Șterge tot…
+72cbe41b	Căni
+07dacc4c	Șterge înregistrarea: {phrase}
+e52c854d	Demonstrație
+97f286b5	de ex. cană, câine, tobogan
+8a1cb797	Fiecare activitate folosește același buton de ajutor, aceleași steluțe și aceeași recompensă la final. Încercați una cu copilul (încercarea nu schimbă progresul) sau adăugați-o în plan.
+6c2a43ff	Totul se salvează doar în acest browser, pe acest dispozitiv. Aplicația nu are conturi și nu trimite nicăieri datele copilului; vorbirea folosește doar voci care rulează pe acest dispozitiv.
+d1cfe99c	Totul a fost șters din acest browser: această aplicație și biblioteca clasică. Copiile descărcate nu sunt afectate; ștergeți singur acele fișiere.
+0dd8e60d	Totul merge prin atingere. Ce se poate trage se poate și atinge: atingeți obiectul, apoi locul unde merge (sau doar locul). Tastatura merge cu Tab și Enter, iar săgețile trec la următorul element din joc în acea direcție. Pentru un singur comutator, alegeți {switch} în Setările copilului; opțiunile se aprind pe rând, iar comutatorul (Spațiu sau Enter) alege. {look} se potrivește pentru urmărirea privirii și indicatoarele de cap.
+76e2f43a	Tot, inclusiv reacțiile la răspuns
+b74bdee9	Gata
+68a4fd27	După vârstă
+42e88806	A găsit altă cale
+9fdd7c37	Jocuri pentru vârsta
+8b14d735	Jocuri pentru: {area}
+f90e72ff	Indiciu luminos
+33483d2c	a folosit indiciul luminos
+48d8c627	Obiective
+c555d53a	Blocare pentru adulți
+3ffed489	Secțiuni pentru adulți
+5d9a0b7a	{"one":"a ghicit o dată","few":"a ghicit de {n} ori","other":"a ghicit de {n} de ori"}
+022cb064	Bună. Ne jucăm împreună? Găsești cana?
+25c80b95	Ajutorul vine peste tot în aceiași pași:
+f08d585d	Ajutorul apare imediat și scade pe măsură ce copilul reușește. Bun pentru abilități noi și pentru copiii pe care greșelile îi supără.
+6f471270	Ajutor data trecută
+790b614e	Ascunde biblioteca completă
+23118fc4	Cum decurge o sesiune
+7628e479	Cum răspunde copilul?
+2e871c62	Cum se oferă ajutorul
+abae5f9d	Cât spune vocea
+492f80d5	Cum răspunde
+4bf92644	Cum se predă
+ffe1b3cf	Cum a rezolvat copilul:
+736b0dbe	În ultimele două săptămâni:
+75009b4d	În plan
+d98a2c44	În plan: {games}. Puteți schimba oricând în Obiective.
+211ea987	Este un instrument de exersare pe care un adult și un copil îl folosesc împreună, construit în jurul cuvintelor de zi cu zi, rutinelor, cererilor, literelor și calmului. Nu pune diagnostice, iar cifrele nu dovedesc că o abilitate e învățată sau că exersarea ajută. Discutați obiectivele cu logopedul, profesorul sau alți specialiști ai copilului; ei pot stabili țintele aici.
+a3fd8aaa	Notele ei de curs se restaurează separat, în biblioteca clasică: My practice → Keep your practice safe.
+79a3488f	Fotografiile și înregistrările ei erau prea mari pentru acest browser și au fost lăsate deoparte.
+89b86ab0	Limbă
+db07be18	Limbi
+f123721a	Ultima alegere pentru calmare: {choice} ({date}). Oferiți-o în realitate când emoțiile sunt mari.
+16f3b7a0	Ultima sesiune: {date}, {done} din {n} activități (oprită mai devreme, ceea ce e în regulă).
+6a5ea768	Ultima sesiune: {date}, {done} din {n} activități.
+3a552046	Data trecută: {way}. Orice cale e bună.
+1cf6d898	Învățat
+cd970655	Învățat (atingeți pentru anulare)
+d76e786f	Hai să ne jucăm
+69c35c50	hai să ne jucăm
+ac0d49ea	Jocurile cu litere și cuvinte folosesc doar aceste litere. Adăugați o literă când a fost predată în afara ecranului.
+1e61f257	Litere predate până acum
+b8100f5b	Bibliotecă
+d525a6da	Răspuns mai ușor
+c1e3c905	Marchează ca învățat
+46f78eb4	Mai multe cartonașe pentru acasă
+b1b83d87	Nume sau poreclă (afișat în cerc)
+6403f2b7	Nou
+382a5a13	Fotografie nouă
+bc981983	Înainte
+5dd544e0	Fără cont și fără urmărire. Profilul, exersarea, fotografiile și înregistrările rămân doar în acest browser. Folosiți {save} în Setările copilului ca să păstrați o copie de siguranță sau să treceți pe alt dispozitiv.
+70f5833b	Încă nu ați ales obiective, așa că acestea sunt jocuri pentru vârsta copilului. Alegeți obiective în {goals} și ele vor conduce fiecare sesiune.
+af74352e	La început, fără ajutor. Fiecare încercare care nu se potrivește, sau o apăsare pe Ajutor, adaugă puțin mai mult.
+e2a84d55	Fără indiciu în joc în {own} din ultimele {of}. Ultima: {date}.
+72e06609	fără indiciu în joc
+21f9bd69	Nu s-au găsit imagini pentru „{query}”.
+31e12aeb	Încă nicio exersare. Începeți o sesiune din {today}.
+644b345a	Încă niciun cartonaș salvat.
+7f789a9e	Încă nicio rundă în ultimele două săptămâni.
+f3083fb0	Încă nicio rundă azi.
+d573af1c	Încă nu se poate folosi niciun cuvânt.
+0bafbecd	Niciunul dintre jocurile planificate nu poate fi jucat acum.
+bbba5e25	Nu sunt în sesiunea de azi:
+2f7ae906	Încă neexersat.
+8de95fd5	Încă nu
+5ae105df	încă nimic (alegeți unul sau două jocuri)
+7e1505dd	Acum: {band}
+e218bb4f	Copiii mai mari primesc versiuni mai grele ale acelorași jocuri (mai multe de găsit și de ținut minte, numărat în continuare și adunat) și propriile povești (pierderea unui joc, un elev nou la prânz, un test mâine). Copilul poate alege și pe ecranul de bun venit.
+4183da1f	{"one":"Pe ecran, la {n} cuvânt ({words}):","few":"Pe ecran, la {n} cuvinte ({words}):","other":"Pe ecran, la {n} de cuvinte ({words}):"}
+083f2fab	Singur (ultimele 5)
+2d69afc9	Doar instrucțiuni și cuvinte scurte (recomandat)
+0ab8d10f	Sunt afișate și folosite doar vocile care rulează pe acest dispozitiv. Vocile online oferite de unele browsere (de exemplu vocile Google din Chrome sau vocile „Online (Natural)” din Edge) trimit cuvintele furnizorului de voce, așa că aplicația nu le folosește. Vocile mai bune se numesc adesea „Îmbunătățită” (Enhanced) sau „Premium”; pe iPhone și iPad se pot descărca mai multe din Configurări → Accesibilitate → Conținut vorbit → Voci. Pentru cel mai cald sunet, înregistrați-vă propria voce mai jos.
+f44e7a34	Deschide biblioteca clasică →
+4e520d93	Pictură: lipsește pensula
+678c00db	Fotografie salvată pe acest dispozitiv.
+490edfe5	Farfurii
+3eb204ca	Jocul va întreba ce să facă în schimb.

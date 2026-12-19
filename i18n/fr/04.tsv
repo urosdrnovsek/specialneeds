@@ -1,0 +1,229 @@
+# src/templates/barrier.js
+e68bc614	cube {0}
+f73943ca	{0} Construit ? Montre à l’adulte
+d2415f6d	{0} Comparer
+9b04852a	{0} Cacher
+5f30ef16	{0} Pas encore
+3568db2d	Place de gauche
+76e8d942	Place du milieu
+b661fec2	Place de droite
+14d0b195	{0} : vide.
+913024f3	{0} Mets le cube {1} ici.
+1d6c385e	{0} Prêts
+f25ca34b	{0} Pareil
+f99a0a1d	{0} Enlève le cube {1}.
+7382b0b3	Tous tes cubes sont sur la table
+719ea396	Vider
+4296766a	Effacer les mots
+a0710da0	Trouve le cube {0}.
+fa1d950e	Adulte : construisez, puis touchez Cacher.
+4ba50a9c	Adulte : construisez ceci avec vos cubes derrière l’écran, puis cachez l’image.
+f54c2b0b	Adulte : construisez ceci avec vos cubes, derrière l’écran.
+bb9dffd2	Adulte : regardez vos cubes et expliquez. Gardez-les derrière l’écran.
+e82895f5	Adulte : posez votre construction à côté de l’image.
+a4e119e2	Adulte : asseyez-vous derrière un livre ou un couvercle de boîte avec les mêmes cubes.
+92232b7b	Adulte : l’écran suivant est pour vous.
+c6591558	Les cubes de l’adulte
+b7eda37d	C’est pareil ?
+810796bc	Écoute et construis. Touche un cube, puis l’endroit où il va. Ensuite, compare.
+a3f653d4	Regarde les deux. S’ils sont pareils, touche Pareil. Sinon, touche Pas encore et parlez-en.
+5b308555	Ne regarde pas jusqu’à la carte suivante
+8c5e9e6b	À moi de construire
+777ad687	À moi de t’expliquer
+52094cb0	À moi de t’expliquer. Ne regarde pas pendant que l’adulte regarde l’image.
+3f304d52	Pas encore pareil. Parlez de ce qui est différent, puis change-le.
+12a33b7b	Maintenant touche l’endroit où il va.
+9bae6da7	sur
+f91c3ee7	Pareil ! Tu as écouté et tu as construit.
+2c3b6345	Pareil ! Tu m’as expliqué, j’ai construit. Je t’ai expliqué, tu as construit.
+2bb04d4b	Commence par le cube du bas : « {0} ». Puis dis ce qui va dessus ou à côté.
+05c64edc	Tableau de mots
+4c0c57c4	Touche d’abord un cube, puis touche ici.
+98ace8f5	Touche Comparer.
+23693e92	Touche le cube du haut pour l’enlever.
+333fe5f4	Explique à ton adulte comment construire : montre, signe, dis-le ou utilise le tableau.
+74a6a733	Cette tour est assez haute. Essaie une autre place.
+e4f0b588	L’image
+f3c71f8e	Retourne le téléphone. La construction de l’adulte est-elle pareille que l’image ?
+e21a2e8f	Qu’est-ce qui est différent ? Dis-moi quoi changer.
+29e4df98	Ce que tu as dit
+b272f0ae	Quand vous êtes prêts tous les deux, touche Prêts.
+9639c21f	Tes cubes
+7c5277c9	Ta construction
+3cb2e977	À toi de construire
+a0ea38ed	À toi de construire ! Écoute ton adulte et construis ici.
+3e206be2	À toi de m’expliquer
+63a681e6	À toi de m’expliquer ! Tu vas voir des cubes. Explique à ton adulte comment les construire.
+f5d74c3b	Tes mots s’affichent ici
+# src/templates/barrierwhich.js
+b9170aed	« Le long ou le court ? »
+4b3321cf	Pas encore pareil. Lequel voulais-tu dire ? Utilise « change-le » pour enlever un cube, puis redis-le à Nounours.
+a09e93c7	rien pour l’instant
+76aa5614	Pareil ! Nounours a compris lequel tu voulais dire.
+7e9cff37	Dis « {0} » : le {1}.
+72750092	Dis « {0} ».
+97601641	{colour} {size}
+c47b240b	Nounours ne voit pas tes cubes. Dis-lui comment les construire, de bas en haut.
+84066b85	Nounours n’a encore aucun cube sur sa tour.
+9a483364	Nounours a deux cubes {0}. « Le long ou le court ? »
+d6cab11c	Nounours a deux cubes {0}. Dis « {1} » et « {2} ».
+daeabe3b	Nounours écoute.
+58fd30a6	Nounours pose le cube {block} en bas.
+420d826a	Nounours pose le cube {block} dessus.
+4aa8990d	Nounours enlève le cube {0}.
+c1e25ab6	Nounours : « Un {0}. De quelle couleur ? »
+4ee0e42a	Nounours : « Je n’ai pas de cube {0}. »
+352fc80d	Nounours : « J’ai déjà utilisé mon cube de cette couleur : {0}. »
+8aea9015	Nounours : « J’ai déjà utilisé mes cubes de cette couleur : {0}. »
+ceee2ac6	Nounours : « Le long ou le court ? »
+1ab0773b	La tour de Nounours
+2bfb6657	La tour de Nounours est aussi haute que la tienne. Utilise « change-le » pour enlever un cube.
+3bf25f6b	La tour de Nounours : {0}
+663e996b	Le long ou le court ?
+264abd77	Le cube du haut n’est pas pareil. Touche « change-le » pour l’enlever.
+a00fdb9c	Celui-ci : le cube {0}
+e4242d60	Qu’est-ce qui va dessus ? Dis-le à Nounours.
+2fd7a601	Tes cubes : {0}
+# src/templates/breakcard.js
+7668d0b4	« Une pause, s’il te plaît ! » Oui, Nounours peut faire une pause. Emmène-le dans le coin calme.
+22b6b5c8	{0} Une pause, puis on reprend !
+7557bcd8	{0} C’est trop pour Nounours. Que peut dire Nounours ?
+73e75b27	{0} Maintenant respire lentement avec lui.
+aecd5373	un verre d’eau
+f5631c09	un livre calme
+03b7c05c	une balle douce à presser
+80fc3c43	une couverture douce
+7268efa6	J’ai fini
+7c365dfe	Fini ? Nounours veut encore {0}. Il a juste besoin d’un petit repos avant.
+2a13a47d	Retour : {0}
+7506619a	Boum ! Un petit coup doux. Nounours a joué du tambour.
+6e7bbd1f	Une pause, s’il te plaît
+0e53d0e0	Inspire… et expire. Nounours est un peu plus calme.
+078348dd	Respire lentement avec Nounours : touche Nounours à chaque respiration.
+ce500528	Respire avec Nounours ({0} sur {1})
+1fb0fffe	Clic ! La dernière pièce est en place. Nounours a fini le puzzle.
+55e16bde	Fini ! Nounours a écrit le dernier mot.
+6d279005	manger son déjeuner
+52788b5d	finir d’écrire
+afb67319	finir le puzzle
+10337c10	finir les courses
+5c24b81a	Donne son sandwich à Nounours.
+dd7b74db	Donne à Nounours la carte « Une pause, s’il te plaît ».
+c062672a	Donne le sandwich à Nounours
+bc58f4df	Aide Nounours à écrire le dernier mot.
+25b36b4b	De l’aide ? Nounours sait le faire. C’est juste trop en ce moment.
+b750ced7	Dedans ! Nounours a fini les courses.
+3abe85bb	Inspire… et expire. Presque calme.
+4bab2d8f	Encore
+617777f4	Encore ? Nounours ne veut pas plus de bruit et d’agitation. C’est déjà trop.
+ab3626ff	Miam ! Nounours mange son sandwich.
+74f204c7	Cours de musique
+6b01158b	Le cours de musique est très bruyant aujourd’hui.
+534dde64	Joue un petit coup doux sur le tambour.
+8406d3b7	jouer du tambour
+9130946f	Jouer du tambour
+7af50764	Mettre la dernière pièce
+2c143443	Mets la pomme dans le chariot
+b5c2d87c	Mets la pomme dans le chariot.
+ce95d920	Mets la dernière pièce du puzzle.
+a5c23b21	Coin calme
+6a537957	Emmène Nounours dans le coin calme.
+4826db0c	Nounours est calme. La pause est finie : ramène Nounours.
+018b77b8	Nounours est calme. La pause est finie ! Ramène Nounours.
+5e84015d	Nounours boit lentement un peu d’eau.
+7be9a205	Nounours tient la couverture douce.
+a287d9fd	Nounours est revenu. {0}
+a1d7784e	Nounours est dans le coin calme. Qu’est-ce qui l’aide à se reposer ?
+c1728089	Nounours regarde un livre calme.
+1f60d0fd	Nounours presse la balle douce.
+5b523d92	Le grand puzzle
+54d1f998	Le magasin plein de monde
+65cab76e	La cantine
+ae57d505	La cantine est bruyante et pleine de monde.
+c25a7f78	Le puzzle est long et difficile.
+b35e70b0	Le coin calme
+aa044aa8	Le magasin est plein de monde et très lumineux.
+66f8141c	L’écriture devient difficile.
+8e632dcc	Ce qui aide Nounours à se reposer
+fe174f42	Qu’est-ce qui aide Nounours à se reposer ? Donne-lui une chose.
+d3d6466d	Écrire le dernier mot
+5366e2ea	Moment d’écriture
+1155c561	Tu as demandé une pause, tu t’es reposé et tu es revenu !
+# src/templates/build.js
+d36f1d45	{0} commence par {1}{2}. Trouve la lettre {3}.
+716e6fed	{0}. {1} ! Tu as construit {2}.
+bed178bc	Construisons {0}. Quel son vient en premier ?
+13d29cd9	Lettre {0}
+b247866a	Son suivant dans {0} ?
+9cc96e11	Ça fait /{0}/. Écoute : {1}.
+# src/templates/calm.js
+3055759c	{0} Maintenant respirez lentement ensemble.
+d428cabb	{0} respirations sur {1}
+1ed93935	{0} Les émotions de Nounours sont fortes. Qu’est-ce qui aiderait Nounours ?
+f4e20b0c	Fort
+45461202	Souffler
+56e96956	Souffler la bougie
+f537647f	Souffle la bougie.
+8f3ff0e7	Inspire… sens la fleur.
+63786709	Expire… fffff.
+48ecdb45	Respire lentement avec Nounours : touche la bulle de respiration.
+7930bf9f	Calme
+91783685	Choisis n’importe lequel. Qu’est-ce qui t’aide ?
+a0687165	Donne ceci à Nounours : {0}.
+8eca92cb	Inspire… et expire. Un peu plus calme.
+73ec287c	Inspire… et expire. Presque calme.
+35ada09e	Inspire… et expire. Touche la bulle à chaque respiration lente.
+8e310679	Il y a beaucoup de bruit dans la classe.
+976d1157	Apporte ceci à Nounours : {0}.
+4cd5f8d4	Maintenant touche la bougie et souffle-la. Expire lentement.
+74261b3c	Respiration lente
+c74fd971	Petit
+30219022	Plus petit
+1f2ab546	Sentir
+3b9d096c	Sentir la fleur
+f2a8d7f1	Sens la fleur.
+9a79a0e3	Touche la fleur et sens-la. Inspire lentement.
+e6ff972e	Nounours doit attendre très, très longtemps.
+2fde9ebc	Nounours serre fort son nounours.
+d0bfa4b3	Nounours est de nouveau calme. Ce qui a aidé : {0} et les respirations lentes. Montre à ton adulte ce qui t’aide.
+3552aa22	Nounours regarde son livre préféré.
+570ae33e	Nounours a perdu la partie.
+60f140b0	Nounours met le casque. Le bruit est moins fort maintenant.
+bc39d7a3	Nounours serre le coussin doux.
+6aaa5403	Nounours s’enroule dans la couverture. Bien au chaud.
+0169e3e0	Émotions de Nounours : {0} sur 3
+72f275e3	{0}. Maintenant donne-le à Nounours.
+acc914aa	Le puzzle est trop difficile.
+52462209	Trois respirations lentes. Bravo.
+# src/templates/catch.js
+af9887a7	{0} l’a attrapé ! {1}
+07cf8df5	{0} l’a.
+6280235e	{0} a le ballon
+7e98a95f	{0} a le ballon maintenant. {1}
+26fb6862	{0} a le ballon !
+3c6a3062	{0} attrapés sur {1}
+ff0e9dc7	{0}Lance à
+1b913bf1	{0}Lance à l’ami qui
+dd3abc51	Les lunettes d’Ava aident Ava à voir clair.
+6ea0cc22	La canne blanche de Ben aide Ben à trouver son chemin.
+7e68c806	Voici {0}, l’ami qui {1}.
+2ad91dbe	Voici {0}.
+2220d3b8	Le fauteuil roulant de Leo emmène Leo partout.
+727605a6	La toupie de Lily aide Lily à rester calme et prête.
+37efd0eb	La tablette de Mia dit les mots que Mia choisit.
+7aee303c	Les appareils auditifs de Noah aident Noah à entendre.
+20d21555	Le casque anti-bruit de Sam rend les endroits bruyants calmes.
+6661b437	C’est {0}. Trouve l’ami qui {1}.
+4739d263	C’est {0}. Où est {1} ?
+9c45fdf7	Le ballon : touche un ami pour le lancer
+49a895bc	Lance le ballon à {0}.
+2cc91b99	Lance le ballon à l’ami qui {0}.
+0895f72f	a une toupie
+a1828503	parle avec une tablette
+24d5dc2c	se déplace en fauteuil roulant
+d2ff05f7	utilise une canne blanche
+61135573	marche avec un déambulateur
+509dd101	porte un casque anti-bruit
+5aceb768	porte des appareils auditifs
+f47e2612	porte des lunettes violettes
+e261276a	Le déambulateur de Zara aide Zara à marcher sans tomber.

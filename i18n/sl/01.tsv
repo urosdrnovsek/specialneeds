@@ -1,0 +1,198 @@
+# src/screens/entrance.js
+46c3f4d9	{name} – igre:
+c51ba180	{name} – igre: tapni eno in jo igraj takoj
+31ac1df6	Starost
+7764671e	starost {band}
+f0ae1a18	Vse igre
+e32cbc4a	V šoli:
+e9609789	Krog prijateljev
+71448cd8	Vsi so tukaj! Vsi smo različni in vsi se igramo skupaj!
+f043c43c	Raziskovalne igre
+7bdca099	Prijatelji v krogu
+6f410c58	Igre za starost od {from} do {to} let.
+738c5ae3	Za odrasle
+68bb95b0	Koliko je star igralec? Igre se spremenijo – {name}
+63008cf5	Laboratorij misij
+5d12bd53	Igraj
+9faed9e7	Igraj {game} – {name}
+326db921	Igraj vse – {name}
+22fd94b0	Pozdravi: {name}.
+eafa3ec6	nastavi
+3498da51	Nekatere igre ({name}) so zaenkrat samo v angleščini.
+9fa58580	Tapni prijatelja: ujame žogo in ti pokaže svoje igre. Ali pa pritisni Igraj!
+1fadbed2	Tapni igro, da igraš samo to.
+32fb3eb3	Glas izklopljen
+b4e3009d	Glas izklopljen: bere odrasli. Vklopi glas
+30b686da	Glas vklopljen
+5038752a	Glas vklopljen.
+b011c4b5	Glas vklopljen. Izklopi ga, da lahko odrasli bere na glas
+1ce19980	Vsi smo različni – in vsi se igramo skupaj.
+ca4f9dcf	Dobrodošli
+267e8afb	Skupaj z: {name}
+# src/screens/games.js
+6fa9f393	Izberi igro
+8bc7c89e	Izberi igro.
+1670a0fe	Namigi
+546f23de	Raziskovalne igre · 5–8 let
+398ed329	Igre
+f5401330	Igre za vse
+70f8bb9a	Domov
+da29732e	Laboratorij misij · 8–12 let
+2b7c08c3	Imena
+61e4adf4	Stvari doma
+086054a7	Do 10
+baa64d1c	Do 5
+# src/screens/gate.js
+77dfd213	Prekliči
+6b3c4d9d	Za odrasle: koliko je {a} + {b}?
+# src/screens/grown.js
+519aee6b	»Samostojno« in namigi opisujejo samo igro; odrasli je morda vseeno pomagal. »Skupaj z odraslim« je tisto, kar ste označili v Upravljanju za odrasle; »Vaša opomba« je vaš odgovor ob koncu vadbe. Odmori in predčasni konec so otrokovo sporočilo, ne neuspeh.
+03b4e70b	Končani krogi »Katerega si mislil?«: {n}. Povedal, katerega, preden je Medo vprašal: {ahead} · dodal, ko je Medo vprašal: {asked}.
+9e33d373	(privzeto)
+bd4bf5bf	(potrebuje {letters})
+ff8a8a14	(končano predčasno)
+5d9a9274	{a} in {b} je 10
+5c6eb528	{classic} ima starejše igre in raziskovalne zapiske, na katerih temeljijo.
+cd2fe091	{done} od {n}
+8784c29e	{"one":"{done} od {n} igre končanih","two":"{done} od {n} iger končanih","few":"{done} od {n} iger končanih","other":"{done} od {n} iger končanih"}
+7b8525a7	{letter} (kot {word})
+c05b591d	{"one":"{n} par","two":"{n} para","few":"{n} pari","other":"{n} parov"}
+e66f0fcf	{"one":"{n} slika","two":"{n} sliki","few":"{n} slike","other":"{n} slik"}
+75c56891	{"one":"{n} kratka dejavnost, nato {treats}.","two":"{n} kratki dejavnosti, nato {treats}.","few":"{n} kratke dejavnosti, nato {treats}.","other":"{n} kratkih dejavnosti, nato {treats}."}
+51a5da2a	{"one":"{n} korak","two":"{n} koraka","few":"{n} koraki","other":"{n} korakov"}
+33040328	{"one":"{n} stvar","two":"{n} stvari","few":"{n} stvari","other":"{n} stvari"}
+7d85c632	{"one":"{n} krog","two":"{n} kroga","few":"{n} krogi","other":"{n} krogov"}
+5e17a067	{"one":"{n} krog v zadnjih dveh tednih; {own} brez namiga v igri.","two":"{n} kroga v zadnjih dveh tednih; {own} brez namiga v igri.","few":"{n} krogi v zadnjih dveh tednih; {own} brez namiga v igri.","other":"{n} krogov v zadnjih dveh tednih; {own} brez namiga v igri."}
+63871b9b	{"one":"{n} krog v dveh tednih, {own} brez namiga v igri","two":"{n} kroga v dveh tednih, {own} brez namiga v igri","few":"{n} krogi v dveh tednih, {own} brez namiga v igri","other":"{n} krogov v dveh tednih, {own} brez namiga v igri"}
+7c7907f6	{"one":"Danes {n} krog.","two":"Danes {n} kroga.","few":"Danes {n} krogi.","other":"Danes {n} krogov."}
+c7f9a022	{"one":"{n} krog.","two":"{n} kroga.","few":"{n} krogi.","other":"{n} krogov."}
+c8835f38	otrokove nastavitve – {name}
+555fd32c	vzorec: {pattern}
+a4b171f5	{try} uporablja {whose} (naučene črke, lastne besede, starost in dostopnost), zato vidite, kar bi videl otrok. {demo} namesto tega pokaže primer vsebine igre.
+a2252945	Kopija vsebuje profil, cilje, zapise vadbe, fotografije in posnetke. Obnovitev kopije zamenja vadbo na tej napravi in doda njene fotografije in posnetke. Varnostna kopija klasične knjižnice (My practice → Keep your practice safe) vsebuje tudi to vadbo, skupaj z zapiski klasičnih tečajev, in jo lahko obnovite tukaj ali tam.
+10e80a31	Kopija vadbe s fotografijami in posnetki je shranjena med vaše prenose.
+6fc02b45	Ugibanje ni napaka; ta igra vadi prav spraševanje. To se je zgodilo na zaslonu; opazujte, ali otrok v resničnem pogovoru vpraša, ko česa ne razume.
+86ab73f8	Približno {min}–{max} minut.
+03f29f2f	O vašem otroku
+44ae5dce	Dejavnosti pred nagrado
+87537999	Dodaj igro samo za danes
+67b2f988	Dodaj fotografijo
+5bd76edd	Dodaj iz 1.100 slik
+c08bc0ff	Dodaj ciljne vsebine
+8ce82b2f	Dodaj v načrt
+db15804a	dodano za danes
+ff9f1ff3	Starost
+5741e56a	Starost (neobvezno)
+4572b799	vsi cilji
+6d47bb90	Vse starejše igre, tečaji, bralne pustolovščine in raziskovalni zapiski so še vedno tukaj, nespremenjeni.
+badbe6e1	Odgovor prikazan
+e501423c	odgovor je pokazala igra
+7f1d0dda	V igri Vprašaj Meda je vsaka prošnja pravilna, zato to kaže, kaj je otrok izbral, da prosi.
+ed694748	Pred odprtjem tega dela vprašaj odraslega (preprost račun)
+a5b57ce2	{"one":"prvi vprašal {n}-krat","two":"prvi vprašal {n}-krat","few":"prvi vprašal {n}-krat","other":"prvi vprašal {n}-krat"}
+813d4bcb	{"one":"prosil za odmor","two":"prosil za {n} odmora","few":"prosil za {n} odmore","other":"prosil za {n} odmorov"}
+76b2d492	Prosil za pomoč
+d4588d92	Prosil zanj
+6e7263ae	Doma:
+bccda735	Ob koncu vsake vadbe si otrok izbere nagrado. Izberite, katere naj bodo na voljo.
+b52b36b7	Nazaj
+8dfc9bee	Nazaj v krog
+17ce4bb6	Oboje (na vrhu in poleg)
+4af98794	Oboje je dobro: drugo je popravek, ki ga ta krog vadi. To se je zgodilo na zaslonu; ali otrok to naredi v resničnem pogovoru, opazujete vi.
+4a13c6a0	Sestavi: {thing}
+1c4fef04	Besedo sestavil brez napačne črke in brez pomoči: {done} od {n}
+3c8c5019	Miren ženski glas (samodejno: {name})
+7aea1a84	Miren ženski glas (samodejno)
+e75d8241	Prenesite v vsakdan
+9db2060d	Preverite v resničnem življenju
+6842c74c	Otrok
+41af93ff	Otroci svojo skodelico pogosto razumejo bolje kot risbo skodelice. V Ciljih tapnite ciljno vsebino in dodajte fotografijo; trgovina nato vsak drugi krog pokaže vašo fotografijo. Posnemite besedo s svojim glasom in uporabljena bo namesto računalniškega glasu.
+883d7b7b	Izberite, kaj naj otrok vadi. Vsaka vadba izbere cilje, ki so bili najdlje nevadeni. Tapnite ciljno vsebino, da vidite številke, dodate fotografijo ali posnamete besedo.
+38905cd0	Pomen izbral v prvem poskusu, brez pomoči: {done} od {n}
+ba09a6e9	Izbrano
+8e7a7755	Izbriši vse …
+72cbe41b	Skodelice
+07dacc4c	Izbriši posnetek: {phrase}
+e52c854d	Predstavitev
+97f286b5	npr. skodelica, pes, tobogan
+8a1cb797	Vsaka dejavnost uporablja isti gumb za pomoč, iste zvezdice in isto nagrado na koncu. Preizkusite jo z otrokom (preizkus ne spremeni napredka) ali jo dodajte v načrt.
+6c2a43ff	Vse je shranjeno samo v tem brskalniku na tej napravi. Aplikacija nima računov in otrokovih podatkov ne pošilja nikamor; govor uporablja samo glasove, ki delujejo na tej napravi.
+d1cfe99c	Iz tega brskalnika je bilo izbrisano vse: ta aplikacija in klasična knjižnica. Prenesene kopije niso prizadete; te datoteke izbrišite sami.
+0dd8e60d	Vse deluje s tapom. Kar se da povleči, se da tudi tapniti: tapnite stvar, nato tapnite, kam gre (ali samo tapnite, kam gre). Tipkovnica deluje s tipkama Tab in Enter, puščice pa premaknejo na naslednjo stvar v igri v tisti smeri. Za eno stikalo v Nastavitvah za otroka izberite {switch}; izbire se zaporedno osvetljujejo, stikalo (preslednica ali Enter) pa izbere. {look} je primeren za sledenje pogledu in naglavne kazalnike.
+76e2f43a	Vse, tudi povratne informacije
+b74bdee9	Končaj
+68a4fd27	Glede na starost
+42e88806	Našel drug način
+9fdd7c37	Igre za starost
+8b14d735	Igre za: {area}
+f90e72ff	Svetleči namig
+33483d2c	uporabljen svetleči namig
+48d8c627	Cilji
+c555d53a	Zaklep za odrasle
+3ffed489	Deli za odrasle
+5d9a0b7a	{"one":"ugibal {n}-krat","two":"ugibal {n}-krat","few":"ugibal {n}-krat","other":"ugibal {n}-krat"}
+022cb064	Živijo. Se greva skupaj igrat? Ali najdeš skodelico?
+25c80b95	Pomoč pride povsod v enakih korakih:
+f08d585d	Pomoč je prikazana takoj in se zmanjšuje, ko je otrok uspešen. Primerno za nove spretnosti in za otroke, ki jih napake vznemirijo.
+6f471270	Pomoč zadnjič
+790b614e	Skrij celotno knjižnico
+23118fc4	Kako poteka vadba
+7628e479	Kako otrok odgovarja?
+2e871c62	Kako je pomoč podana
+abae5f9d	Koliko pove glas
+492f80d5	Kako odgovarja
+4bf92644	Kako to učiti
+ffe1b3cf	Kako je otrok rešil:
+736b0dbe	V zadnjih dveh tednih:
+75009b4d	V načrtu
+d98a2c44	V načrtu: {games}. To lahko kadar koli spremenite v Ciljih.
+211ea987	To je pripomoček za vadbo, ki ga odrasli in otrok uporabljata skupaj, zgrajen okoli vsakdanjih besed, rutin, spraševanja, črk in umirjanja. Ne postavlja diagnoz in številke ne dokazujejo, da je spretnost osvojena ali da vadba pomaga. O ciljih se pogovorite z otrokovim logopedom, učiteljem ali drugimi strokovnjaki; ciljne vsebine lahko nastavijo tukaj.
+a3fd8aaa	Njeni zapiski tečajev se obnovijo posebej, v klasični knjižnici: My practice → Keep your practice safe.
+79a3488f	Njene fotografije in posnetki so bili za ta brskalnik preveliki in so bili izpuščeni.
+89b86ab0	Jezik
+db07be18	Jeziki
+f123721a	Zadnja umirjajoča izbira: {choice} ({date}). Ponudite jo v resnici, ko so občutki močni.
+16f3b7a0	Zadnja vadba: {date}, {done} od {n} dejavnosti (končano predčasno, kar je v redu).
+6a5ea768	Zadnja vadba: {date}, {done} od {n} dejavnosti.
+3a552046	Zadnjič: {way}. Vsak način je dober.
+1cf6d898	Osvojeno
+cd970655	Osvojeno (tapnite za razveljavitev)
+d76e786f	Igrajmo se
+69c35c50	igrajmo se
+ac0d49ea	Igre s črkami in besedami uporabljajo samo te črke. Črko dodajte, ko je bila naučena zunaj zaslona.
+1e61f257	Doslej naučene črke
+b8100f5b	Knjižnica
+d525a6da	Olajšaj odgovarjanje
+c1e3c905	Označi kot osvojeno
+46f78eb4	Več kartic za dom
+b1b83d87	Ime ali vzdevek (prikazano v krogu)
+6403f2b7	Novo
+382a5a13	Nova fotografija
+bc981983	Naprej
+5dd544e0	Brez računa in brez sledenja. Profil, vadba, fotografije in posnetki so shranjeni samo v tem brskalniku. Uporabite {save} v Nastavitvah za otroka, da shranite varnostno kopijo ali se preselite na drugo napravo.
+70f5833b	Ciljev še niste izbrali, zato so to igre za otrokovo starost. Izberite cilje v {goals} in vodili bodo vsako vadbo.
+af74352e	Na začetku brez pomoči. Vsak poskus, ki ne ustreza, ali pritisk na Pomoč doda malo več.
+e2a84d55	Brez namiga v igri v {own} od zadnjih {of}. Zadnjič: {date}.
+72e06609	brez namiga v igri
+21f9bd69	Za »{query}« ni najdenih slik.
+31e12aeb	Vadbe še ni. Začnite vadbo v {today}.
+644b345a	Shranjenih kartic še ni.
+7f789a9e	V zadnjih dveh tednih še ni krogov.
+f3083fb0	Danes še ni krogov.
+d573af1c	Nobene besede še ni mogoče uporabiti.
+0bafbecd	Nobene od načrtovanih iger zdaj ni mogoče igrati.
+bbba5e25	Ni v današnji vadbi:
+2f7ae906	Še ni vadeno.
+8de95fd5	Še ne
+5ae105df	še nič (izberite eno ali dve igri)
+7e1505dd	Zdaj: {band}
+e218bb4f	Starejši otroci dobijo težje različice istih iger (več za iskanje in pomnjenje, štetje naprej in seštevanje) in svoje zgodbe (poraz v igri, nov sošolec pri kosilu, test jutri). Otrok lahko izbira tudi na pozdravnem zaslonu.
+4183da1f	{"one":"Na zaslonu, pri {n} besedi ({words}):","two":"Na zaslonu, pri {n} besedah ({words}):","few":"Na zaslonu, pri {n} besedah ({words}):","other":"Na zaslonu, pri {n} besedah ({words}):"}
+083f2fab	Samostojno (zadnjih 5)
+2d69afc9	Samo navodila in kratke besede (priporočeno)
+0ab8d10f	Navedeni in uporabljeni so samo glasovi, ki delujejo na tej napravi. Spletni glasovi, ki jih ponujajo nekateri brskalniki (na primer Googlovi glasovi v Chromu ali glasovi »Online (Natural)« v Edgeu), pošiljajo besede ponudniku glasu, zato jih aplikacija ne uporablja. Boljši glasovi se pogosto imenujejo »Izboljšani« (Enhanced) ali »Premium«; na iPhonu in iPadu jih lahko več prenesete v Nastavitve → Dostopnost → Izgovorjena vsebina → Glasovi. Za najtoplejši zvok spodaj posnemite svoj glas.
+f44e7a34	Odpri klasično knjižnico →
+4e520d93	Slikanje: manjka čopič
+678c00db	Fotografija je shranjena na tej napravi.
+490edfe5	Krožniki
+3eb204ca	Igra bo vprašala, kaj naj naredi namesto tega.

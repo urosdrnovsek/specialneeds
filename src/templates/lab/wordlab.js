@@ -3,23 +3,24 @@
 // then runs the machine. The machine shows the word they built and what it means, so “hopeful” comes
 // out as “full of hope”, not the order. Prefixes and suffixes change meaning in regular ways:
 // morphology, which helps older children read and spell longer words.
+import { tr } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { tile } from '../../art/tokens.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
 
 export const PREFIX = {
-  un: w => `not ${w}`,
-  re: w => `${w} again`,
-  pre: w => `${w} before`,
-  mis: w => `${w} wrongly`,
-  dis: w => `not ${w}`
+  un: w => tr`not ${w}`,
+  re: w => tr`${w} again`,
+  pre: w => tr`${w} before`,
+  mis: w => tr`${w} wrongly`,
+  dis: w => tr`not ${w}`
 };
 export const SUFFIX = {
-  ful: w => `full of ${w}`,
-  less: w => `without ${w}`,
-  ness: w => `being ${w}`,
-  er: w => `someone who ${w}s`
+  ful: w => tr`full of ${w}`,
+  less: w => tr`without ${w}`,
+  ness: w => tr`being ${w}`,
+  er: w => tr`someone who ${w}s`
 };
 export const ROOTS = [
   'happy',
@@ -128,13 +129,13 @@ export default {
   },
   say: t =>
     t.out
-      ? 'Not the order yet. Change a part and run the machine again.'
-      : `Order: a word that means “${t.ask}”. Build it, then run the machine.`,
+      ? tr('Not the order yet. Change a part and run the machine again.')
+      : tr`Order: a word that means “${t.ask}”. Build it, then run the machine.`,
   model(t) {
     const k = ['r', 'p', 's'].find(x => t.slot[x] !== t.want[x]);
-    if (!k) return 'All parts are right. Run the machine.';
-    if (!t.want[k]) return `Take the ${k === 'p' ? 'prefix' : 'suffix'} out: this word does not need one.`;
-    return `Use “${k === 'p' ? t.want.p + '-' : k === 's' ? '-' + t.want.s : t.want.r}”.`;
+    if (!k) return tr('All parts are right. Run the machine.');
+    if (!t.want[k]) return tr`Take the ${k === 'p' ? 'prefix' : 'suffix'} out: this word does not need one.`;
+    return tr`Use “${k === 'p' ? t.want.p + '-' : k === 's' ? '-' + t.want.s : t.want.r}”.`;
   },
   cue(t) {
     const k = ['r', 'p', 's'].find(x => t.slot[x] !== t.want[x]);
@@ -150,7 +151,7 @@ export default {
             data-act="unslot"
             data-arg="${k}"
             data-drop="slot-${k}"
-            aria-label="${title}: ${t.slot[k]}, tap to take it out"
+            aria-label="${tr`${title}: ${t.slot[k]}, tap to take it out`}"
           >
             ${raw(tile(PART_PIC[k][t.slot[k]], 'sm'))}${k === 'p'
               ? t.slot[k] + '-'
@@ -158,12 +159,13 @@ export default {
                 ? '-' + t.slot[k]
                 : t.slot[k]}
           </button>`
-        : html`<span class="lab-slot k-${k}" data-drop="slot-${k}" aria-label="Empty ${title} slot"
+        : html`<span class="lab-slot k-${k}" data-drop="slot-${k}" aria-label="${tr`Empty ${title} slot`}"
             >${title}</span
           >`;
     return html`<div class="wordlab">
       <div class="lab-brief">
-        <span class="lab-chip">Order</span>${raw(tile(PART_PIC.r[t.want.r]))} A word meaning <b>“${t.ask}”</b>
+        <span class="lab-chip">${tr`Order`}</span>${tr`${raw(tile(PART_PIC.r[t.want.r]))} A word meaning`}
+        <b>“${t.ask}”</b>
       </div>
       <div class="lab-machine">
         <div class="lab-slots">
@@ -177,15 +179,15 @@ export default {
           data-act="run"
           ${st.done ? 'disabled' : ''}
         >
-          Run machine
+          ${tr`Run machine`}
         </button>
         <div class="lab-out ${t.out ? (t.out.ok ? 'ok' : 'bad') : ''}" role="status">
           ${t.out
-            ? html`<b>${t.out.word}</b><span>${t.out.real ? `= ${t.out.mean}` : 'not a real word'}</span>`
-            : html`<span>Output appears here</span>`}
+            ? html`<b>${t.out.word}</b><span>${t.out.real ? `= ${t.out.mean}` : tr('not a real word')}</span>`
+            : html`<span>${tr`Output appears here`}</span>`}
         </div>
       </div>
-      <div class="lab-tiles" role="group" aria-label="Word parts">
+      <div class="lab-tiles" role="group" aria-label="${tr`Word parts`}">
         ${t.tiles
           .filter(x => t.slot[x.k] !== x.v)
           .map(
@@ -224,7 +226,7 @@ export default {
       const { p, r, s } = t.slot;
       if (!r) {
         st.wrongId = 'run';
-        st.wrongSay = 'The machine needs a root word in the middle.';
+        st.wrongSay = tr('The machine needs a root word in the middle.');
         return 'wrong';
       }
       const word = join(p, r, s);
@@ -233,8 +235,8 @@ export default {
       if (!ok) {
         st.wrongId = 'run';
         st.wrongSay = t.out.real
-          ? `“${word}” means ${t.out.mean}. The order is “${t.ask}”.`
-          : `“${word}” is not a real word. The order is “${t.ask}”.`;
+          ? tr`“${word}” means ${t.out.mean}. The order is “${t.ask}”.`
+          : tr`“${word}” is not a real word. The order is “${t.ask}”.`;
         return 'wrong';
       }
       st.sayNow = `${word}: ${t.ask}.`;
@@ -247,12 +249,12 @@ export default {
     if (drop !== 'slot-' + k) {
       st.sayNow =
         k === 'p'
-          ? 'A prefix goes at the start.'
+          ? tr('A prefix goes at the start.')
           : k === 's'
-            ? 'A suffix goes at the end.'
-            : 'The root goes in the middle.';
+            ? tr('A suffix goes at the end.')
+            : tr('The root goes in the middle.');
     }
     return this.act.slot(t, st, drag);
   },
-  praise: t => `Order complete: “${t.target}”. You built it from its parts.`
+  praise: t => tr`Order complete: “${t.target}”. You built it from its parts.`
 };

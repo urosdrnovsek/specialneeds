@@ -8,6 +8,8 @@
 // they compare. Not the same? “Change it” takes a block off, and the child tells again. The turn ends
 // when the towers match: the two of them understood each other.
 // The app never judges a word as wrong: Teddy just builds what he was told.
+import { term } from '../data/terms.js';
+import { tr, localize } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { bandOf } from '../core/age.js';
 import { rng } from '../core/util.js';
@@ -69,9 +71,14 @@ export function towerSvg(list, cls = 'bw-tower-pic') {
 const blockPic = b =>
   `<svg viewBox="0 0 100 44" class="bw-block-pic" aria-hidden="true">${sblock(b.c, b.long, 50, 40)}</svg>`;
 const sizeWord = b => (b.long ? 'long' : 'short');
-const name = b => `${sizeWord(b)} ${b.c}`;
+const name = b => tr('{size} {colour}', { size: term(sizeWord(b)), colour: term(b.c) });
 export const describeTower = list =>
-  list.length ? [...list].reverse().map(name).join(' on top of ') : 'nothing yet';
+  list.length
+    ? [...list]
+        .reverse()
+        .map(name)
+        .join(' ' + tr('on top of') + ' ')
+    : tr('nothing yet');
 
 // Board pictures for the two size words and for “change it”.
 const pic = body => `<svg viewBox="0 0 64 64" class="bb-pic" aria-hidden="true">${body}</svg>`;
@@ -88,7 +95,7 @@ const WORD_PICS = {
 };
 const colourPic = c =>
   `<svg viewBox="0 0 64 64" class="bb-pic" aria-hidden="true">${sblock(c, false, 32, 52)}</svg>`;
-const wordPic = w => (PAINT[w] ? colourPic(w) : WORD_PICS[w]);
+const wordPic = w => (PAINT[w] ? colourPic(w) : WORD_PICS[w] || '');
 
 /** Makes the turn: the child's tower, and Teddy's blocks (both sizes of each colour that needs a detail). */
 export function makeWhich({ state, round, seed }) {
@@ -152,41 +159,47 @@ function place(t, st, id) {
   t.ask = null;
   t.size = null;
   t.checked = false;
-  st.sayNow = `Teddy puts the ${name(b)} block ${t.built.length > 1 ? 'on top' : 'down'}.`;
+  st.sayNow =
+    t.built.length > 1
+      ? tr('Teddy puts the {block} block on top.', { block: name(b) })
+      : tr('Teddy puts the {block} block down.', { block: name(b) });
   if (t.built.length < t.model.length) return 'step';
   // As tall as the child's tower: compare.
   if (good(t) === t.model.length) return 'right';
   t.checked = true;
   st.wrongId = 'tower';
-  st.wrongSay =
-    'Not the same yet. Which one did you mean? Use “change it” to take a block off, then tell Teddy again.';
+  st.wrongSay = tr(
+    'Not the same yet. Which one did you mean? Use “change it” to take a block off, then tell Teddy again.'
+  );
   return 'wrong';
 }
 
 export const WHICH = {
   say(t) {
-    if (t.ask) return `Teddy has two ${t.ask} blocks. “The long one or the short one?”`;
+    if (t.ask) return tr`Teddy has two ${term(t.ask)} blocks. “The long one or the short one?”`;
     if (t.checked)
-      return 'Not the same yet. Which one did you mean? Use “change it” to take a block off, then tell Teddy again.';
+      return tr(
+        'Not the same yet. Which one did you mean? Use “change it” to take a block off, then tell Teddy again.'
+      );
     return t.built.length
-      ? 'What goes on top? Tell Teddy.'
-      : 'Teddy can’t see your blocks. Tell him how to build them, from the bottom up.';
+      ? tr('What goes on top? Tell Teddy.')
+      : tr('Teddy can’t see your blocks. Tell him how to build them, from the bottom up.');
   },
-  doneSay: () => 'Same! Teddy understood which one you meant.',
+  doneSay: () => tr('Same! Teddy understood which one you meant.'),
   donePic: t => towerSvg(t.model, 'bb-done-pic'),
   model(t) {
     const ok = good(t);
-    if (ok < t.built.length) return 'The top block is not the same. Tap “change it” to take it off.';
+    if (ok < t.built.length) return tr('The top block is not the same. Tap “change it” to take it off.');
     const b = t.model[ok];
     if (!b) return '';
-    if (!t.unclear.includes(b.c)) return `Say “${b.c}”.`;
-    if (t.ask === b.c) return `Say “${sizeWord(b)}”: the ${name(b)} one.`;
-    return `Teddy has two ${b.c} blocks. Say “${sizeWord(b)}” and “${b.c}”.`;
+    if (!t.unclear.includes(b.c)) return tr`Say “${term(b.c)}”.`;
+    if (t.ask === b.c) return tr`Say “${term(sizeWord(b))}”: the ${name(b)} one.`;
+    return tr`Teddy has two ${term(b.c)} blocks. Say “${term(sizeWord(b))}” and “${term(b.c)}”.`;
   },
   cue(t) {
     const ok = good(t),
       w = a => `[data-act="bwSay"][data-arg="${a}"]`;
-    if (ok < t.built.length) return w('change it');
+    if (ok < t.built.length) return w(tr('change it'));
     const b = t.model[ok];
     if (!b) return null;
     if (t.ask && t.ask !== b.c) return w(b.c);
@@ -200,17 +213,17 @@ export const WHICH = {
   undo(t, st) {
     if (st.done) return null;
     if (t.ask || t.size) return ['bwCancel', ''];
-    return t.built.length ? ['bwSay', 'change it'] : null;
+    return t.built.length ? ['bwSay', tr('change it')] : null;
   },
   how: t => (t.asked ? 'asked' : 'ahead'),
   view(t, st) {
     const asking = t.ask ? free(t, t.ask) : [];
-    const words = [...t.words, 'change it'];
+    const words = [...t.words, tr('change it')];
     return html`<div class="bb bw ${t.checked ? 'checked' : ''}">
       <div class="bw-sides">
-        <figure class="bw-mine" role="img" aria-label="Your blocks: ${describeTower(t.model)}">
+        <figure class="bw-mine" role="img" aria-label="${tr`Your blocks: ${describeTower(t.model)}`}">
           ${raw(towerSvg(t.model))}
-          <figcaption>Your blocks</figcaption>
+          <figcaption>${tr`Your blocks`}</figcaption>
         </figure>
         <div class="bw-wall" aria-hidden="true"></div>
         <div class="bw-his">
@@ -219,16 +232,16 @@ export const WHICH = {
             class="bw-tower ${st.wrongId === 'tower' ? 'nope' : ''}"
             data-drop="wtower"
             role="img"
-            aria-label="Teddy’s tower: ${describeTower(tower(t))}"
+            aria-label="${tr`Teddy’s tower: ${describeTower(tower(t))}`}"
           >
             ${raw(towerSvg(tower(t)))}
-            <span class="bw-cap">Teddy’s tower</span>
+            <span class="bw-cap">${tr`Teddy’s tower`}</span>
           </div>
         </div>
       </div>
       ${t.ask
-        ? html`<div class="bw-ask" role="group" aria-label="The long one or the short one?">
-            <p>“The long one or the short one?”</p>
+        ? html`<div class="bw-ask" role="group" aria-label="${tr`The long one or the short one?`}">
+            <p>${tr`“The long one or the short one?”`}</p>
             <div class="bw-opts">
               ${asking.map(
                 b =>
@@ -237,15 +250,15 @@ export const WHICH = {
                     data-act="bwBlock"
                     data-arg="${b.id}"
                     data-drag="wb:${b.id}"
-                    aria-label="This one: the ${name(b)} block"
+                    aria-label="${tr`This one: the ${name(b)} block`}"
                   >
                     ${raw(blockPic(b))}
                   </button>`
               )}
             </div>
           </div>`
-        : html`<div class="bw-ask bw-listen"><p>Teddy is listening.</p></div>`}
-      <div class="bb-board bw-board" role="group" aria-label="Talking board">
+        : html`<div class="bw-ask bw-listen"><p>${tr`Teddy is listening.`}</p></div>`}
+      <div class="bb-board bw-board" role="group" aria-label="${tr`Talking board`}">
         ${words.map(
           w =>
             html`<button
@@ -253,14 +266,14 @@ export const WHICH = {
               data-act="bwSay"
               data-arg="${w}"
             >
-              ${raw(wordPic(w))}<span>${w}</span>
+              ${raw(wordPic(w))}<span>${term(w)}</span>
             </button>`
         )}
       </div>
-      <div class="bb-strip" role="group" aria-label="What you said">
+      <div class="bb-strip" role="group" aria-label="${tr`What you said`}">
         ${t.said.length
-          ? t.said.map(w => html`<span class="bb-said">${raw(wordPic(w))}<span>${w}</span></span>`)
-          : html`<span class="bb-strip-empty">Your words show here</span>`}
+          ? t.said.map(w => html`<span class="bb-said">${raw(wordPic(w))}<span>${term(w)}</span></span>`)
+          : html`<span class="bb-strip-empty">${tr`Your words show here`}</span>`}
       </div>
     </div>`;
   },
@@ -274,17 +287,17 @@ export const WHICH = {
         t.size = null;
         const top = t.built.pop();
         if (!top) {
-          st.sayNow = 'Teddy has no blocks on his tower yet.';
+          st.sayNow = tr('Teddy has no blocks on his tower yet.');
           return 'step';
         }
         t.checked = false;
-        st.sayNow = `Teddy takes the ${name(byId(t, top))} block off.`;
+        st.sayNow = tr`Teddy takes the ${name(byId(t, top))} block off.`;
         return 'step';
       }
       if (!t.words.includes(w)) return;
       t.said = [...t.said, w].slice(-6);
       if (t.built.length >= t.model.length) {
-        st.sayNow = 'Teddy’s tower is as tall as yours. Use “change it” to take a block off.';
+        st.sayNow = tr('Teddy’s tower is as tall as yours. Use “change it” to take a block off.');
         return 'step';
       }
       if (w === 'long' || w === 'short') {
@@ -293,18 +306,20 @@ export const WHICH = {
           if (b) return place(t, st, b.id);
         }
         t.size = w;
-        st.sayNow = `Teddy: “A ${w} one. Which colour?”`;
+        st.sayNow = tr`Teddy: “A ${term(w)} one. Which colour?”`;
         return 'step';
       }
       // A colour.
       const left = free(t, w);
       if (!t.have.some(b => b.c === w)) {
-        st.sayNow = `Teddy: “I don’t have a ${w} block.”`;
+        st.sayNow = tr`Teddy: “I don’t have a ${term(w)} block.”`;
         t.size = null;
         return 'miss';
       }
       if (!left.length) {
-        st.sayNow = `Teddy: “I have used my ${w} ${t.unclear.includes(w) ? 'blocks' : 'block'}.”`;
+        st.sayNow = t.unclear.includes(w)
+          ? tr`Teddy: “I have used my ${term(w)} blocks.”`
+          : tr`Teddy: “I have used my ${term(w)} block.”`;
         t.size = null;
         return 'step';
       }
@@ -317,7 +332,7 @@ export const WHICH = {
       }
       t.ask = w;
       t.asked++;
-      st.sayNow = `Teddy: “The long one or the short one?”`;
+      st.sayNow = tr`Teddy: “The long one or the short one?”`;
       return 'step';
     },
     // Pointing at one of the two blocks Teddy holds up.
@@ -339,3 +354,4 @@ export const WHICH = {
     if (drag.startsWith('wb:') && drop === 'wtower') return WHICH.act.bwBlock(t, st, drag.slice(3));
   }
 };
+localize(WHICH, '*');

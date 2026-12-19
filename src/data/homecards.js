@@ -1,3 +1,4 @@
+import { localize } from '../core/i18n.js';
 // Try it at home: one short card per game, for a parent to read once and then try with the child away
 // from the screen. Each card says what to have ready, the words to use, how to recognise the child's
 // answer (whatever way they communicate) and what to do if nothing happens yet. A card never claims
@@ -114,3 +115,5 @@ export const HOME_CARDS = {
 };
 
 export const homeCardFor = goalId => HOME_CARDS[goalId] || null;
+
+localize(HOME_CARDS, ['when', 'aim', 'need', 'steps', 'say', 'answer', 'stuck']);

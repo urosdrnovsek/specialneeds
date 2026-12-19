@@ -3,6 +3,8 @@
 // signal that fits (tap to tag, tap again to untag), then runs the check. The check shows misses and
 // wrong tags, and the child fixes them. Holding a rule in mind while scanning, ignoring near misses,
 // and checking one’s own work: selective attention and self-monitoring.
+import { term } from '../../data/terms.js';
+import { tr, localize, trn } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
@@ -18,7 +20,9 @@ export const RULES = {
   'amber-square': ['amber', 'square', ''],
   'pink-triangle-up': ['pink', 'triangle', 'up']
 };
-const ruleWords = ([c, s, d]) => `${c} ${s}s${d ? ` pointing ${d}` : ''}`;
+localize(RULES, '*');
+const ruleWords = ([c, s, d]) =>
+  `${term(c)} ${term(s + 's')}${d ? ' ' + tr('pointing {d}', { d: term(d) }) : ''}`;
 
 export const icon = `<svg viewBox="0 0 64 64" aria-hidden="true" class="act-icon"><rect x="4" y="8" width="56" height="44" rx="6" fill="#0f2238" stroke="#2ec4b6" stroke-width="3"/><path d="M16 38L22 26L28 38Z" fill="#ffb347"/><circle cx="40" cy="32" r="6" fill="#2ec4b6"/><circle cx="22" cy="33" r="11" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="22" y="54" width="20" height="5" rx="2" fill="#2ec4b6"/></svg>`;
 
@@ -67,14 +71,14 @@ export default {
   },
   say: t =>
     t.checked
-      ? 'Check failed. Fix the flashing signals, then run the check again.'
-      : `Mission: tag every ${t.words}. Then run the check.`,
+      ? tr('Check failed. Fix the flashing signals, then run the check again.')
+      : tr`Mission: tag every ${t.words}. Then run the check.`,
   model(t) {
     const miss = t.list.find(x => x.yes && !t.tags.includes(x.i));
     const extra = t.list.find(x => !x.yes && t.tags.includes(x.i));
-    if (extra) return 'That glowing tag does not fit the rule. Tap it to remove the tag.';
-    if (miss) return `This one is a ${t.words.replace(/s( |$)/, '$1')}. Tag it.`;
-    return 'All tagged. Run the check.';
+    if (extra) return tr('That glowing tag does not fit the rule. Tap it to remove the tag.');
+    if (miss) return tr`This one is a ${t.words.replace(/s( |$)/, '$1')}. Tag it.`;
+    return tr('All tagged. Run the check.');
   },
   cue(t) {
     const extra = t.list.find(x => !x.yes && t.tags.includes(x.i));
@@ -84,8 +88,10 @@ export default {
   },
   view(t, st) {
     return html`<div class="scanner">
-      <div class="lab-brief"><span class="lab-chip">Rule</span> Tag every <b>${t.words}</b></div>
-      <div class="scan-grid" role="group" aria-label="Signals">
+      <div class="lab-brief">
+        <span class="lab-chip">${tr`Rule`}</span> ${tr`Tag every ${html`<b>${t.words}</b>`}`}
+      </div>
+      <div class="scan-grid" role="group" aria-label="${tr`Signals`}">
         ${t.list.map(x => {
           const tagged = t.tags.includes(x.i);
           const flag = t.checked && ((x.yes && !tagged) || (!x.yes && tagged));
@@ -94,20 +100,22 @@ export default {
             data-act="tag"
             data-arg="${x.i}"
             aria-pressed="${tagged ? 'true' : 'false'}"
-            aria-label="${x.c} ${x.s}${x.s === 'triangle' ? ' pointing ' + x.d : ''}"
+            aria-label="${term(x.c)} ${term(x.s)}${x.s === 'triangle'
+              ? ' ' + tr('pointing {d}', { d: term(x.d) })
+              : ''}"
           >
             ${raw(shapeSvg(x.s, x.c, x.d))}
           </button>`;
         })}
       </div>
       <div class="lab-bar">
-        <span class="lab-count">Tagged: ${t.tags.length}</span>
+        <span class="lab-count">${tr`Tagged: ${t.tags.length}`}</span>
         <button
           class="lab-btn ${st.wrongId === 'check' ? 'nope' : ''}"
           data-act="check"
           ${st.done ? 'disabled' : ''}
         >
-          Run check
+          ${tr`Run check`}
         </button>
       </div>
     </div>`;
@@ -127,15 +135,15 @@ export default {
         t.checked = true;
         st.wrongId = 'check';
         st.wrongSay =
-          [miss ? `${miss} missed` : '', extra ? `${extra} wrong tag${extra > 1 ? 's' : ''}` : '']
+          [miss ? tr`${miss} missed` : '', extra ? trn(extra, '{n} wrong tag', '{n} wrong tags') : '']
             .filter(Boolean)
             .join(', ') + '.';
         return 'wrong';
       }
-      st.sayNow = `Scan complete: all ${t.tags.length} found.`;
+      st.sayNow = tr`Scan complete: all ${t.tags.length} found.`;
       return 'right';
     }
   },
   drop() {},
-  praise: () => 'Clean scan. You kept the rule in mind and checked your work.'
+  praise: () => tr('Clean scan. You kept the rule in mind and checked your work.')
 };

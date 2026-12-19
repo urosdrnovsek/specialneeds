@@ -1,0 +1,198 @@
+# src/screens/entrance.js
+46c3f4d9	{name} – hry:
+c51ba180	{name} – hry: ťukni na jednu a hneď ju hraj
+31ac1df6	Vek
+7764671e	vek {band}
+f0ae1a18	Všetky hry
+e32cbc4a	V škole:
+e9609789	Kruh priateľov
+71448cd8	Všetci sú tu! Všetci sme rôzni a všetci sa hráme spolu!
+f043c43c	Objaviteľské hry
+7bdca099	Priatelia v kruhu
+6f410c58	Hry pre vek od {from} do {to} rokov.
+738c5ae3	Pre dospelých
+68bb95b0	Koľko rokov má hráč? Hry sa menia – {name}
+63008cf5	Laboratórium misií
+5d12bd53	Hrať
+9faed9e7	Hrať {game} – {name}
+326db921	Hrať všetko – {name}
+22fd94b0	Pozdrav: {name}.
+eafa3ec6	nastaviť
+3498da51	Niektoré hry ({name}) sú zatiaľ len v angličtine.
+9fa58580	Ťukni na kamaráta: chytí loptu a ukáže ti svoje hry. Alebo stlač Hrať!
+1fadbed2	Ťukni na hru a hraj len tú.
+32fb3eb3	Hlas vypnutý
+b4e3009d	Hlas vypnutý: číta dospelý. Zapnúť hlas
+30b686da	Hlas zapnutý
+5038752a	Hlas zapnutý.
+b011c4b5	Hlas zapnutý. Vypni ho, aby mohol dospelý čítať nahlas
+1ce19980	Všetci sme rôzni – a všetci sa hráme spolu.
+ca4f9dcf	Vitajte
+267e8afb	Spolu s: {name}
+# src/screens/games.js
+6fa9f393	Vyber hru
+8bc7c89e	Vyber hru.
+1670a0fe	Indície
+546f23de	Objaviteľské hry · 5–8 rokov
+398ed329	Hry
+f5401330	Hry pre všetkých
+70f8bb9a	Domov
+da29732e	Laboratórium misií · 8–12 rokov
+2b7c08c3	Mená
+61e4adf4	Veci doma
+086054a7	Do 10
+baa64d1c	Do 5
+# src/screens/gate.js
+77dfd213	Zrušiť
+6b3c4d9d	Pre dospelých: koľko je {a} + {b}?
+# src/screens/grown.js
+519aee6b	„Samostatne“ a nápovedy opisujú len hru; dospelý mohol aj tak pomôcť. „Spolu s dospelým“ je to, čo ste označili v Ovládaní pre dospelých; „Vaša poznámka“ je vaša odpoveď na konci cvičenia. Prestávky a skoršie ukončenie sú odkazom vášho dieťaťa, nie neúspechom.
+03b4e70b	Dokončené kolá „Ktorý si myslel?“: {n}. Povedal ktorý, skôr než sa Macko spýtal: {ahead} · doplnil, keď sa Macko spýtal: {asked}.
+9e33d373	(predvolené)
+bd4bf5bf	(potrebuje {letters})
+ff8a8a14	(ukončené skôr)
+5d9a9274	{a} a {b} je 10
+5c6eb528	{classic} obsahuje staršie hry a výskumné poznámky, na ktorých stoja.
+cd2fe091	{done} z {n}
+8784c29e	{"one":"{done} z {n} hry dokončené","few":"{done} z {n} hier dokončené","other":"{done} z {n} hier dokončené"}
+7b8525a7	{letter} (ako {word})
+c05b591d	{"one":"{n} pár","few":"{n} páry","other":"{n} párov"}
+e66f0fcf	{"one":"{n} obrázok","few":"{n} obrázky","other":"{n} obrázkov"}
+75c56891	{"one":"{n} krátka aktivita, potom {treats}.","few":"{n} krátke aktivity, potom {treats}.","other":"{n} krátkych aktivít, potom {treats}."}
+51a5da2a	{"one":"{n} krok","few":"{n} kroky","other":"{n} krokov"}
+33040328	{"one":"{n} vec","few":"{n} veci","other":"{n} vecí"}
+7d85c632	{"one":"{n} kolo","few":"{n} kolá","other":"{n} kôl"}
+5e17a067	{"one":"{n} kolo za posledné dva týždne; {own} bez nápovedy v hre.","few":"{n} kolá za posledné dva týždne; {own} bez nápovedy v hre.","other":"{n} kôl za posledné dva týždne; {own} bez nápovedy v hre."}
+63871b9b	{"one":"{n} kolo za dva týždne, {own} bez nápovedy v hre","few":"{n} kolá za dva týždne, {own} bez nápovedy v hre","other":"{n} kôl za dva týždne, {own} bez nápovedy v hre"}
+7c7907f6	{"one":"Dnes {n} kolo.","few":"Dnes {n} kolá.","other":"Dnes {n} kôl."}
+c7f9a022	{"one":"{n} kolo.","few":"{n} kolá.","other":"{n} kôl."}
+c8835f38	nastavenia dieťaťa – {name}
+555fd32c	vzor: {pattern}
+a4b171f5	{try} používa {whose} (naučené písmená, vlastné slová, vek a prístupnosť), takže vidíte, čo by videlo dieťa. {demo} namiesto toho ukáže ukážkový obsah hry.
+a2252945	Kópia obsahuje profil, ciele, záznamy cvičenia, fotografie a nahrávky. Obnovenie kópie nahradí cvičenie na tomto zariadení a pridá jej fotografie a nahrávky. Záloha klasickej knižnice (My practice → Keep your practice safe) obsahuje aj toto cvičenie spolu s poznámkami klasických kurzov a dá sa obnoviť tu aj tam.
+10e80a31	Kópia cvičenia s fotografiami a nahrávkami sa uložila do vašich stiahnutých súborov.
+6fc02b45	Hádanie nie je chyba; táto hra cvičí práve pýtanie sa. Takto to prebehlo na obrazovke; všímajte si, či sa dieťa v skutočnom rozhovore spýta, keď niečomu nerozumie.
+86ab73f8	Približne {min}–{max} minút.
+03f29f2f	O vašom dieťati
+44ae5dce	Aktivity pred odmenou
+87537999	Pridať hru len na dnes
+67b2f988	Pridať fotografiu
+5bd76edd	Pridať z 1 100 obrázkov
+c08bc0ff	Pridať cieľové položky
+8ce82b2f	Pridať do plánu
+db15804a	pridané na dnes
+ff9f1ff3	Vek
+5741e56a	Vek (nepovinné)
+4572b799	všetky ciele
+6d47bb90	Všetky staršie hry, kurzy, čitateľské dobrodružstvá a výskumné poznámky sú stále tu, nezmenené.
+badbe6e1	Odpoveď ukázaná
+e501423c	odpoveď ukázala hra
+7f1d0dda	V hre Spýtaj sa Macka je každá prosba správna, takže tu vidíte, o čo sa dieťa rozhodlo poprosiť.
+ed694748	Pred otvorením tejto časti položiť otázku pre dospelých (jednoduchý príklad)
+a5b57ce2	{"one":"spýtal sa prvý raz","few":"spýtal sa prvý {n}-krát","other":"spýtal sa prvý {n}-krát"}
+813d4bcb	{"one":"poprosil o prestávku","few":"poprosil o {n} prestávky","other":"poprosil o {n} prestávok"}
+76b2d492	Poprosil o pomoc
+d4588d92	Poprosil o to
+6e7263ae	Doma:
+bccda735	Na konci každého cvičenia si dieťa vyberie odmenu. Vyberte, ktoré ponúknuť.
+b52b36b7	Späť
+8dfc9bee	Späť do kruhu
+17ce4bb6	Oboje (navrchu aj vedľa)
+4af98794	Oboje je dobré: druhé je oprava, ktorú toto kolo cvičí. Takto to prebehlo na obrazovke; či to dieťa urobí v skutočnom rozhovore, uvidíte vy.
+4a13c6a0	Postav: {thing}
+1c4fef04	Slovo postavené bez nesprávneho písmena a bez pomoci: {done} z {n}
+3c8c5019	Pokojný ženský hlas (automaticky: {name})
+7aea1a84	Pokojný ženský hlas (automaticky)
+e75d8241	Preneste to do bežného dňa
+9db2060d	Overte v skutočnom živote
+6842c74c	Dieťa
+41af93ff	Deti často rozumejú vlastnému hrnčeku lepšie než kresbe hrnčeka. V Cieľoch ťuknite na cieľovú položku a pridajte fotografiu; obchod potom každé druhé kolo ukáže vašu fotografiu. Nahrajte slovo vlastným hlasom a použije sa namiesto počítačového hlasu.
+883d7b7b	Vyberte, čo sa má cvičiť. Každé cvičenie vyberie ciele, ktoré sa necvičili najdlhšie. Ťuknite na cieľovú položku, aby ste videli jej čísla, pridali fotografiu alebo nahrali slovo.
+38905cd0	Význam vybral na prvý raz, bez pomoci: {done} z {n}
+ba09a6e9	Vybrané
+8e7a7755	Vymazať všetko…
+72cbe41b	Hrnčeky
+07dacc4c	Vymazať nahrávku: {phrase}
+e52c854d	Ukážka
+97f286b5	napr. hrnček, pes, šmykľavka
+8a1cb797	Každá aktivita používa to isté tlačidlo pomoci, tie isté hviezdičky a tú istú odmenu na konci. Vyskúšajte ju s dieťaťom (skúšanie nemení pokrok) alebo ju pridajte do plánu.
+6c2a43ff	Všetko sa ukladá len v tomto prehliadači na tomto zariadení. Aplikácia nemá účty a údaje vášho dieťaťa nikam neposiela; reč používa len hlasy, ktoré bežia na tomto zariadení.
+d1cfe99c	Z tohto prehliadača sa vymazalo všetko: táto aplikácia aj klasická knižnica. Stiahnuté kópie to neovplyvní; tieto súbory vymažte sami.
+0dd8e60d	Všetko funguje ťuknutím. Čo sa dá ťahať, dá sa aj ťuknúť: ťuknite na vec a potom na miesto, kam patrí (alebo len na miesto). Klávesnica funguje s Tab a Enter a šípky prejdú na ďalšiu vec v hre v danom smere. Pre jeden spínač vyberte {switch} v Nastaveniach dieťaťa; možnosti sa postupne rozsvecujú a spínač (medzerník alebo Enter) vyberá. {look} je vhodný pre ovládanie pohľadom a hlavové ukazovadlá.
+76e2f43a	Všetko vrátane spätnej väzby
+b74bdee9	Dokončiť
+68a4fd27	Podľa veku
+42e88806	Našiel iný spôsob
+9fdd7c37	Hry pre vek
+8b14d735	Hry pre: {area}
+f90e72ff	Svetelná nápoveda
+33483d2c	použitá svetelná nápoveda
+48d8c627	Ciele
+c555d53a	Zámok pre dospelých
+3ffed489	Časti pre dospelých
+5d9a0b7a	{"one":"hádal raz","few":"hádal {n}-krát","other":"hádal {n}-krát"}
+022cb064	Ahoj. Zahráme sa spolu? Nájdeš hrnček?
+25c80b95	Pomoc prichádza všade v rovnakých krokoch:
+f08d585d	Pomoc sa ukáže hneď a ubúda, keď sa dieťaťu darí. Dobré pre nové zručnosti a pre deti, ktoré chyby rozrušia.
+6f471270	Pomoc naposledy
+790b614e	Skryť celú knižnicu
+23118fc4	Ako prebieha cvičenie
+7628e479	Ako dieťa odpovedá?
+2e871c62	Ako sa poskytuje pomoc
+abae5f9d	Koľko hovorí hlas
+492f80d5	Ako odpovedá
+4bf92644	Ako to učiť
+ffe1b3cf	Ako to dieťa vyriešilo:
+736b0dbe	Za posledné dva týždne:
+75009b4d	V pláne
+d98a2c44	V pláne: {games}. Môžete to kedykoľvek zmeniť v Cieľoch.
+211ea987	Je to nástroj na cvičenie, ktorý dospelý a dieťa používajú spolu, postavený na každodenných slovách, rutinách, pýtaní, písmenách a upokojení. Nestanovuje diagnózu a čísla nedokazujú, že sa zručnosť naučila ani že cvičenie pomáha. O cieľoch sa porozprávajte s logopédom, učiteľom alebo inými odborníkmi vášho dieťaťa; môžu tu nastaviť cieľové položky.
+a3fd8aaa	Jej poznámky ku kurzom sa obnovujú samostatne, v klasickej knižnici: My practice → Keep your practice safe.
+79a3488f	Jej fotografie a nahrávky boli pre tento prehliadač príliš veľké a boli vynechané.
+89b86ab0	Jazyk
+db07be18	Jazyky
+f123721a	Posledná upokojujúca voľba: {choice} ({date}). Ponúknite ju naozaj, keď sú pocity veľké.
+16f3b7a0	Posledné cvičenie: {date}, {done} z {n} aktivít (ukončené skôr, čo je v poriadku).
+6a5ea768	Posledné cvičenie: {date}, {done} z {n} aktivít.
+3a552046	Naposledy: {way}. Každý spôsob je dobrý.
+1cf6d898	Naučené
+cd970655	Naučené (ťuknutím zrušíte)
+d76e786f	Poďme sa hrať
+69c35c50	poďme sa hrať
+ac0d49ea	Hry s písmenami a slovami používajú len tieto písmená. Písmeno pridajte, keď sa naučilo mimo obrazovky.
+1e61f257	Doteraz naučené písmená
+b8100f5b	Knižnica
+d525a6da	Uľahčiť odpovedanie
+c1e3c905	Označiť ako naučené
+46f78eb4	Viac kariet na doma
+b1b83d87	Meno alebo prezývka (zobrazí sa v kruhu)
+6403f2b7	Nové
+382a5a13	Nová fotografia
+bc981983	Ďalej
+5dd544e0	Bez účtu a bez sledovania. Profil, cvičenie, fotografie a nahrávky zostávajú len v tomto prehliadači. Použite {save} v Nastaveniach dieťaťa na zálohu alebo presun na iné zariadenie.
+70f5833b	Zatiaľ nie sú vybrané žiadne ciele, preto sú to hry pre vek vášho dieťaťa. Vyberte ciele v {goals} a budú viesť každé cvičenie.
+af74352e	Na začiatku bez pomoci. Každý pokus, ktorý nesedí, alebo stlačenie Pomoci pridá trochu viac.
+e2a84d55	Bez nápovedy v hre v {own} z posledných {of}. Naposledy: {date}.
+72e06609	bez nápovedy v hre
+21f9bd69	Pre „{query}“ sa nenašli žiadne obrázky.
+31e12aeb	Zatiaľ žiadne cvičenie. Začnite cvičenie v {today}.
+644b345a	Zatiaľ žiadne uložené karty.
+7f789a9e	Za posledné dva týždne zatiaľ žiadne kolá.
+f3083fb0	Dnes zatiaľ žiadne kolá.
+d573af1c	Zatiaľ sa nedá použiť žiadne slovo.
+0bafbecd	Žiadnu z plánovaných hier sa teraz nedá hrať.
+bbba5e25	Nie je v dnešnom cvičení:
+2f7ae906	Zatiaľ necvičené.
+8de95fd5	Ešte nie
+5ae105df	zatiaľ nič (vyberte jednu alebo dve hry)
+7e1505dd	Teraz: {band}
+e218bb4f	Staršie deti dostanú ťažšie verzie tých istých hier (viac hľadania a pamätania, počítanie ďalej a sčítanie) a vlastné príbehy (prehra v hre, nový spolužiak na obede, zajtra písomka). Dieťa si môže vybrať aj na uvítacej obrazovke.
+4183da1f	{"one":"Na obrazovke, pri {n} slove ({words}):","few":"Na obrazovke, pri {n} slovách ({words}):","other":"Na obrazovke, pri {n} slovách ({words}):"}
+083f2fab	Samostatne (posledných 5)
+2d69afc9	Len pokyny a krátke slová (odporúčané)
+0ab8d10f	Zobrazujú a používajú sa len hlasy, ktoré bežia na tomto zariadení. Online hlasy, ktoré ponúkajú niektoré prehliadače (napríklad hlasy Google v Chrome alebo hlasy „Online (Natural)“ v Edge), posielajú slová poskytovateľovi hlasu, preto ich aplikácia nepoužíva. Lepšie hlasy sa často volajú „Vylepšený“ (Enhanced) alebo „Premium“; na iPhone a iPade si ďalšie stiahnete v Nastavenia → Prístupnosť → Predčítaný obsah → Hlasy. Pre najteplejší zvuk nahrajte nižšie vlastný hlas.
+f44e7a34	Otvoriť klasickú knižnicu →
+4e520d93	Maľovanie: chýba štetec
+678c00db	Fotografia je uložená v tomto zariadení.
+490edfe5	Taniere
+3eb204ca	Hra sa spýta, čo urobiť namiesto toho.

@@ -4,7 +4,8 @@
 // Help style "least": no help at first; each try that does not fit, or a press of Help, adds a step.
 // Help style "errorless": starts with help shown, and fades it as the child succeeds on that target.
 // Step 0 means no in-game hint was used; a grown-up may still have tapped for the child.
-export const HELP_STEPS = ['No in-game hint', 'Glow', 'Point', 'Show'];
+import { localize } from '../core/i18n.js';
+export const HELP_STEPS = localize(['No in-game hint', 'Glow', 'Point', 'Show'], ['']);
 
 export function startingLevel(state, goalId, target) {
   if (state.child.help !== 'errorless') return 0;

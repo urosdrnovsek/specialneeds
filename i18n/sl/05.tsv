@@ -1,0 +1,253 @@
+# src/templates/changeplan.js
+1a23bcc9	 (spremenjeno)
+182dba65	 (enako)
+56001a5b	 (za spremembo)
+9e141d1c	 Vse drugo je enako. Zdaj spremeni svoj načrt.
+c6493241	 Poteka {0}.
+97dcd822	, danes ne
+5c257f2a	{0} in {1} sta zamenjala mesti.
+2b821b76	{0} namesto dejavnosti »{1}«.
+413cf076	{0} je danes {1}, ne {2}.
+1dc78fff	{0} je danes {1}.
+dc5c874d	{0} je {1}.
+d84ea56f	{0} je zdaj na {1}. mestu.
+393f4ae4	{0} je danes na {1}. mestu.
+72116c15	{0} je enako kot običajno: {1}.
+f34760b3	{0} je enako kot običajno.
+40ab0c06	{0} Premakni kartico.
+ab19e627	{0} ostane {1}, kot običajno.
+4bed14eb	{0}: {1}. Še vedno imamo: {2}, samo drugje.
+be743310	{0}: danes ne.
+e5a6de2f	{0}: kam gre danes?
+9d914bfc	Gradnja s kockami
+d731c626	Danes zasedeno
+51623b69	Spremeni svoj načrt, da bo enak današnjemu. Premakni vsako kartico, ki se je spremenila.
+cb5424f6	Spremenjeno
+0c78a07f	Izbira knjige
+2db6ca7d	Izberi drugo
+6aa18165	Danes odpade: {0}. Izberi, kaj boš delal namesto tega.
+958c43ff	Učilnica
+57130ea5	Danes zaprto
+0e3c56af	Jedilnica
+9de36050	Risanje
+bce82ad1	Poišči, kaj se je še spremenilo. Še: {0}.
+9da0107b	Najprej izberi kartico na svojem načrtu.
+a3b092bb	Dvorana
+2cd977a9	Dvorana pripravljena za prireditev
+a61d7e71	pozdravni krog
+769669a6	Pozdravni krog
+fb5030b0	Potrebujem minutko
+4c8e38cd	Namesto: {0}
+f49f1d5a	Namesto: {0}. Izberi
+9bedd770	Dežuje, zato se igramo v dvorani.
+56f25346	Sončno je: kosilo bo piknik na igrišču.
+1f9e3f5c	Knjižnica zaprta
+8310fd0b	Poglej vrstico {0}. Na tvojem načrtu je {1} {2}, na učiteljevi tabli pa je drugače.
+b30e78dc	Poglej učiteljevo tablo: kam gre danes »{0}«?
+585ecb76	Kosilo
+131260cb	Glasba
+7a15e7e3	Moj načrt
+004c6e12	Moj načrt (običajni)
+4301ccc0	Moj načrt, {0}: {1}, {2}{3}
+7196ab4b	Danes odpade: {0}. Gre pod »Danes ne«.
+51f4f1d8	Danes odpade: {0}. Gre pod »Danes ne«.
+1ed6717c	Danes odpade: {0}. Kaj bi rad delal namesto tega?
+e12e52c5	Danes ni glasbe
+80beddf3	Danes ne
+c1e0123e	Danes ne{0}
+f880552c	igra zunaj
+d69cc39c	Slikanje
+3ddbb551	Telovadba
+9c5e0de2	Telovadba in malica zamenjata mesti
+f8febd51	Telovadba in malica danes zamenjata mesti.
+b31924d4	Kosilo kot piknik zunaj
+0cd35974	Prostori
+b129e24d	Igra zunaj
+a68eb230	Igrišče
+9a10b95a	Sestavljanke
+c6ffa871	Deževen dan
+b76aee97	Enako
+c90361a3	Povej
+071a0788	Malica
+b355b3d0	Danes je nekaj drugače. Poglej svoj načrt in učiteljevo tablo. Tapni, kaj se je spremenilo.
+93590400	v učilnici
+485e60d8	v jedilnici
+e5cc0c77	v dvorani
+e2a232f2	Dvorana je pripravljena za šolsko prireditev, zato je telovadba na igrišču.
+64f7b5ea	v knjižnici
+68f33cd5	Knjižnica je danes zaprta.
+8cda0d66	Učitelja glasbe danes ni, zato danes ni glasbe.
+4a75e506	na igrišču
+ca5eedd4	izbira knjige
+d63702c6	Danes (učiteljeva tabla)
+3ab4c5d9	Danes, {0}: {1}{2}
+c53fa502	Danes premokro
+eff8640b	Danes še vedno imamo: {0}.{1}
+f9f44248	Kaj se je spremenilo?
+f793ca32	Kaj je danes drugače
+9c532a48	Kaj bi rad delal namesto tega? Izberi eno.
+fc1df85f	Kam grem?
+9d756449	Namesto dejavnosti »{1}« si izbral: {0}.
+fa0a78b0	Tvoj načrt je pripravljen!
+8ea46da5	Tvoj načrt se ujema z današnjim. {0} Vse drugo je enako.
+# src/templates/clarify.js
+c4e044c6	 Potrebujem tisto veliko.
+9fb8643f	 Potrebujem tisto majhno.
+2d7a2f56	{thing}, velika različica
+fee12100	{thing}, majhna različica
+583584a7	Dobro vprašanje! Prosim: {thing}, tisto veliko.
+d7feaaad	Dobro vprašanje! Prosim: {thing}, tisto majhno.
+24c5ac8f	{thing}: to je preveliko za mojo skledo.
+9b570a11	{thing}: to je premajhno za mojo skledo.
+c564d9d7	Prosim: {thing}, tisto veliko.
+df4ca348	Prosim: {thing}, tisto majhno.
+05cbb46a	Tisto veliko, kot sem rekel.
+637ecaaa	Tisto majhno, kot sem rekel.
+2dccf9ec	 Kaj misliš, kaj sem mislil?
+0d030df5	{0}? Hm, tega nisem rekel. Mrmral sem: lahko me prosiš, naj ponovim.
+00f2eb28	škatla z ostrimi luknjicami
+8999c075	globoka skodelica na dolgem ročaju
+cae84456	ploščata lopatka na ročaju
+46e4ccdd	majhna skledica na ročaju
+90191a4f	dolg okrogel valj
+5e12e132	mrežasta skledica z drobnimi luknjicami
+baf08994	Valjar splošči testo. To je dolg okrogel valj.
+6e373835	solata
+7bc641a0	Metlica je za mešanje. Ima žičnate zanke na ročaju.
+df869245	Si me slišal? Lahko me prosiš, naj ponovim.
+637480cd	mm-mm
+534ab2d6	Zdaj: »{0}«
+c0ae8d5f	Seveda: »{0}«
+0d5bac9f	Podaj mi, prosim: {0}.
+babc7910	Podaj mi, prosim: mm-mm.
+96604139	konice na ročaju
+0102daff	Ponovi
+46e6e246	Oprosti, mrmral sem! Rekel sem: »Podaj mi, prosim: {0}.«
+4405e644	Ta-da! Medo s prijemalko premeša solato. Solata za vse!
+9dcc7e87	Ta-da! Testo je zmešano in tu so palačinke.
+6a4cbce8	Ta-da! Testo je razvaljano in tu so piškoti.
+6befb71f	Tapni »{0}«.
+ab8f7499	Medo pravi: »{0}«
+d9a280e1	Medova hrana je pripravljena!
+d7b37218	Medova kuhinja. V skledi: {0}.
+e7cef4a1	Hvala! Noter gre. {0}
+7f910ff5	To ni {0}. Če ne poznaš besede, me lahko vprašaš, kaj je to.
+004411d8	To je {0}. Prosil sem za: {1}.
+6a581afb	Tu je samo en tak predmet: {0}. {1}
+e5b15bc2	Stvari na pultu
+cb1fd3f2	S prijemalko pobiramo hrano. Ima dva kraka, ki stisneta, kot kljun.
+6bcd1b60	dva kraka, ki stisneta
+d8baec73	Kaj je to?
+a6386c4c	Kaj je kaj? Aha, nisi me slišal. Prosi me, naj ponovim.
+0ba0840d	Ko nekaj ni jasno, lahko vprašaš Meda.
+f9b0a114	Kateri?
+db7fe1ef	žičnate zanke na ročaju
+a9d1abe2	Ja, to je pravi, dobro uganjeno! Naslednjič lahko vprašaš »{0}«.
+f11c76f2	Vprašal si, ko nisi razumel.
+9c8e2a07	To poznaš: {0}! Tam na pultu je.
+8f366484	Opazil si, da ne razumeš, in vprašal!
+# src/templates/count.js
+c6ac3db8	{0} {1}: vzemi nazaj
+dcfe74b7	{0} plus {1} je {2}
+b779a802	{0}: daj na krožnik
+4ed7417f	{0}. Ja! {1}. {2}
+c5124b0d	🔔 Pripravljeno
+a96a2448	Vrečka: {0} × {1}
+cd3ca8da	Krek, krek! Medo razbije vsako jajce v skledo in speče palačinke.
+01676c93	Njam, njam! Medo od vsakega malo odgrizne.
+177534ac	Še eno. Štej z mano: {0}.
+a8f9057f	Daj
+8bf611f0	Daj
+0bcd4758	Pozvoni: krožnik je pripravljen
+50008946	Čof! Račke plavajo v ribniku. Ga-ga!
+c9da1f59	Medo odbija žoge!
+f9bc5d6e	Medo gradi stolp!
+558d65e5	Medo ima {0} in jih želi {1}. Štej naprej od {2}, potem pozvoni.
+716497ac	Medo ima {0} in jih želi {1}. Koliko še? Daj jih na krožnik, potem pozvoni.
+c6b85a74	Medo želi: {0}. {1} na krožnik, potem pozvoni.
+06cc01e9	Medov krožnik: {0}
+b03932c6	To je {0}. Pozvoni.
+69aa5128	To je {0}. Medo jih želi {1}.
+088c774f	Stvari za štetje
+# src/templates/explorer/bridge.js src/templates/explorer/stall.js
+2209549e	Prazna vrzel
+# src/templates/explorer/coins.js
+6b041a3a	kovanec za {0}
+98564d89	Kovanec za {0} na pladnju: tapni, da ga vzameš nazaj
+831d1b9f	{0} ni dovolj. To stane {2}: {1}.
+0587d2ef	{0} je preveč, danes pa ni drobiža za vračilo. Vzemi kovanec nazaj.
+0d8e6a98	{0}, ravno prav. Tvoje je: {1}!
+c5bcd268	✓ Tvoje!
+3a44003f	V blagajni: {0}
+dc9d4584	Plačano
+7797220f	Plačano: tvoje je
+80c37573	Plačaj
+8239ee01	Cena {0}
+801ad0d7	Denarnica
+e5e1aa6e	Ravno prav. Tapni blagajno, da plačaš.
+fc6c80f0	To je preveč. Vzemi kovanec s pladnja.
+0cb20f33	To stane {1}: {0}. Na pladenj daj kovance, da bo skupaj {2}, potem tapni blagajno.
+8bc6275b	Kovanci so šli v blagajno.
+94f7413c	Blagajna: tapni, da plačaš {0}
+7f1cf11b	Na pladnju je {0}. To stane {2}: {1}.
+bc77f9e9	Pladenj: {0}
+e816496b	Pladenj: {0}
+522e378c	Imaš {0}. Dodaj kovanec za {1}, da bo {2}.
+3ee8972e	Plačal si točno {0}.
+# src/templates/explorer/comic.js
+75485aa7	 Poskusi z drugim oblačkom.
+23bb6acf	(zgrabi list)
+5e4fb442	(začne brati knjigo)
+798372f3	(se obrne stran)
+5578838b	(odide)
+a4aec627	(odkoraka)
+8c9895c0	{0} pravi: »{1}« Pomagaj Leu odgovoriti. Kateri oblaček ohrani pogovor?
+8503741d	{0} pravi: »{1}« Kaj bi lahko Leo rekel zdaj?
+f7ce7de8	Piškotek! Gloda moje nogavice.
+5f56f1a4	Brrr! Si našel kakšno školjko?
+61805134	Lahko vidim?
+df633984	Super! Si plaval v morju?
+92bc3c34	Imaš rad vlakce?
+c452cfb8	Zmaji niso resnični, zato je slabo.
+960e1ce9	Fuj, gnusno!
+b12cbc87	Nogomet je neumen.
+6c59ed87	Ha! Ga lahko kdaj spoznam?
+ae2b1e3e	Tukaj je! Bruha ogenj.
+214d9bb4	Hej, kam greš?
+342699e7	Narisal sem zmaja!
+f4241326	Dobil sem novega kužka!
+412f1452	Imam mačko.
+1a404162	Rad imam pico.
+b48d23a7	Rad se gugam.
+e38ade8f	Zabil sem en gol!
+49fc8f06	Lačen sem.
+5aa024d4	Super je! Bi skupaj narisala še enega?
+e216c285	Danes je torek.
+ea511a19	Leov prazen oblaček
+64d679a3	Poglej moje čevlje.
+168fe518	Moj oči ima avto.
+83c25101	moj zmaj
+19f8b502	Moj svinčnik je moder.
+76bcb24f	moj kuža
+4f56c9cc	moj zob
+94eb19a9	naša nogometna tekma
+2ca41af2	Izpadel mi je zob!
+4a94a9d8	Ne, že dolgo se je majal.
+00477f7b	Oh. To me žalosti.
+71dd08b9	Kužki so dolgočasni.
+50c9a123	Oblački za Lea
+720db612	Strip
+8ae08f57	morje
+562c58eb	Morje je neumno.
+9c61c5c3	Ta ostane pri temi: »{0}«
+31011bca	Hm … govoril sem o tem: {0}.
+7690042b	Bili smo na morju!
+18ed0b07	Zmagali smo na nogometni tekmi!
+d0507444	Bravo! Si zabil gol?
+4782651f	Kaj je za kosilo?
+8dc1051b	Joj! Je bolelo?
+68b67df5	Ga boš dal pod blazino?
+ef824da1	Vau! Se lahko med odmorom igram z vami?
+24eef354	Vau! Kako mu je ime?
+d723fbfc	Ja! Voda je bila tako mrzla!
+0f78d7aa	Ohranil si pogovor. Prijatelj se je rad pogovarjal s tabo!

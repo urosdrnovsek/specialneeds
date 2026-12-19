@@ -3,6 +3,8 @@
 // of the same kind swaps with the first), watches the running total, and pays at the till. Over the
 // budget, or something missing, and the till says so; a plan that works sets up the party table.
 // Adding prices, comparing with a limit and trading off choices: applied number skills and planning.
+import { term } from '../../data/terms.js';
+import { tr, localize } from '../../core/i18n.js';
 import { html } from '../../core/html.js';
 import { picture } from '../../data/vocab.js';
 import { pickTarget } from '../../engine/session.js';
@@ -33,6 +35,7 @@ export const SHOP = {
     ['bingo-card', 'Bingo', 3]
   ]
 };
+localize(SHOP, '*');
 export const LIMITS = {
   12: ['food', 'drink', 'decoration'],
   10: ['food', 'drink', 'decoration'],
@@ -57,18 +60,18 @@ export default {
   say(t) {
     const total = sum(t);
     return Object.keys(t.basket).length
-      ? `Total ${total}. Budget ${t.limit}.`
-      : `Party plan! Get one ${t.need.join(', one ')}. Spend ${t.limit} or less.`;
+      ? tr`Total ${total}. Budget ${t.limit}.`
+      : tr`Party plan! Get one ${t.need.join(', one ')}. Spend ${t.limit} or less.`;
   },
   model(t) {
     const total = sum(t);
     if (total > t.limit) {
       const big = Object.values(t.basket).sort((a, b) => b.price - a.price)[0];
-      return `Over budget. Swap the ${big.name.toLowerCase()} for something cheaper.`;
+      return tr`Over budget. Swap the ${big.name.toLowerCase()} for something cheaper.`;
     }
     const cat = t.need.find(c => !t.basket[c]);
-    if (cat) return `You still need a ${cat}. Try a cheap one.`;
-    return 'Everything is in and it fits the budget. Pay at the till.';
+    if (cat) return tr`You still need a ${term(cat)}. Try a cheap one.`;
+    return tr('Everything is in and it fits the budget. Pay at the till.');
   },
   cue(t) {
     const total = sum(t);
@@ -86,15 +89,15 @@ export default {
       over = total > t.limit;
     return html`<div class="budget ${t.paid ? 'paid' : ''}">
       <div class="budget-list">
-        <span class="lab-chip">Budget ${t.limit}</span>
+        <span class="lab-chip">${tr`Budget ${t.limit}`}</span>
         ${t.need.map(
           c =>
             html`<span class="budget-need ${t.basket[c] ? 'got' : ''}"
-              >${t.basket[c] ? '✔' : '○'} ${c}</span
+              >${t.basket[c] ? '✔' : '○'} ${term(c)}</span
             >`
         )}
       </div>
-      <div class="budget-shelf" role="group" aria-label="The party shop">
+      <div class="budget-shelf" role="group" aria-label="${tr`The party shop`}">
         ${t.shelf.map(
           x =>
             html`<button
@@ -102,22 +105,22 @@ export default {
               data-act="buy"
               data-arg="${x.id}"
               data-drag="${x.id}"
-              aria-label="${x.name}, ${x.cat}, ${x.price}"
+              aria-label="${x.name}, ${term(x.cat)}, ${x.price}"
               ${t.paid ? 'disabled' : ''}
             >
               ${picture(x.id)}<b>${x.name}</b><span class="budget-price">${x.price}</span>
             </button>`
         )}
       </div>
-      <div class="budget-basket" data-drop="basket" aria-label="Basket">
-        <b>Basket</b>
+      <div class="budget-basket" data-drop="basket" aria-label="${tr`Basket`}">
+        <b>${tr`Basket`}</b>
         ${Object.values(t.basket).map(
           x =>
             html`<button
               class="budget-in"
               data-act="putback"
               data-arg="${x.cat}"
-              aria-label="${x.name}: tap to put it back"
+              aria-label="${tr`${x.name}: tap to put it back`}"
             >
               ${picture(x.id)}<span>${x.price}</span>
             </button>`
@@ -129,9 +132,9 @@ export default {
         ${t.paid ? 'disabled' : ''}
       >
         <span class="till-screen"
-          >${t.paid ? 'PAID ✔' : over ? `OVER BY ${total - t.limit}` : `${total} / ${t.limit}`}</span
+          >${t.paid ? tr('PAID ✔') : over ? tr`OVER BY ${total - t.limit}` : `${total} / ${t.limit}`}</span
         >
-        <b>Pay</b>
+        <b>${tr`Pay`}</b>
       </button>
     </div>`;
   },
@@ -156,12 +159,12 @@ export default {
       if (missing || total > t.limit) {
         st.wrongId = 'pay';
         st.wrongSay = missing
-          ? `The plan still needs a ${missing}.`
-          : `That’s ${total}: ${total - t.limit} over the budget. Swap something for a cheaper one.`;
+          ? tr`The plan still needs a ${missing}.`
+          : tr`That’s ${total}: ${total - t.limit} over the budget. Swap something for a cheaper one.`;
         return 'wrong';
       }
       t.paid = true;
-      st.sayNow = `${total} spent, ${t.limit - total} left over. Party time!`;
+      st.sayNow = tr`${total} spent, ${t.limit - total} left over. Party time!`;
       return 'right';
     }
   },
@@ -172,5 +175,5 @@ export default {
       return this.act.buy(t, st, drag);
     }
   },
-  praise: () => 'A party that fits the budget. Smart shopping!'
+  praise: () => tr('A party that fits the budget. Smart shopping!')
 };

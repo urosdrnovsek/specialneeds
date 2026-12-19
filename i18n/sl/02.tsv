@@ -1,0 +1,221 @@
+# src/screens/grown.js
+42ddcbdb	Namig s kazanjem
+d328d8d4	uporabljen namig s kazanjem
+5c137ded	{"one":"Datoteka vadbe je obnovljena, z {n} fotografijo ali posnetkom.","two":"Datoteka vadbe je obnovljena, z {n} fotografijama in posnetki.","few":"Datoteka vadbe je obnovljena, s {n} fotografijami in posnetki.","other":"Datoteka vadbe je obnovljena, s {n} fotografijami in posnetki."}
+954319de	Datoteka vadbe je obnovljena.
+0c327cf1	Vadi »{goal}«
+0541692f	Vadi
+3ed9f194	Natisni ali shrani kot PDF
+cf01481f	Zasebnost
+ec7c829b	Obvestilo o zasebnosti
+1b90271d	Napredek
+3a63bf67	Nedavne vadbe
+1c54132b	Posnemi
+3a32b23f	Posnemi znova
+1c5e81d1	Posnemite jih s svojim glasom; uporabljeni bodo namesto računalniškega glasu. Besede za vsako ciljno vsebino lahko posnamete v Ciljih.
+3be15b61	Posneto: »{text}«.
+efc38724	Snemanje … govorite zdaj
+f059d5f0	Odstrani s seznama
+c8f5eda8	Odstrani fotografijo
+1ebdc276	Ponovi to dejavnost
+ba7c2578	Obnovi kopijo
+98cc5e59	Preglej naučene črke
+9432c523	Vrste (poleg)
+180ab684	Rekel »končano«
+8aacb53f	{"one":"rekel »ne tega« {n}-krat","two":"rekel »ne tega« {n}-krat","few":"rekel »ne tega« {n}-krat","other":"rekel »ne tega« {n}-krat"}
+8dcbcddf	{"one":"rekel »ne tega« pri {n} krogu","two":"rekel »ne tega« pri {n} krogih","few":"rekel »ne tega« pri {n} krogih","other":"rekel »ne tega« pri {n} krogih"}
+9056f96b	Shrani kopijo
+bce06414	Iskanje
+7007855c	Oglejte si predstavitev: {game}
+ad506cd7	Poglej napredek →
+4e7efc9d	Poglej kartice za dom
+95427182	Opaženo v resničnem življenju
+9e2c6320	Vadba in nagrade
+a5041fda	Nastavi
+63eb9865	Nastavite za svojega otroka
+449f8877	Kratke kartice za preizkus zamisli iz igre zunaj zaslona, z resničnimi stvarmi. Preberite eno, odložite napravo in jo preizkusite, ko bo obema prav.
+16206218	Najprej pokaži, nato zmanjšuj
+72c621e7	Pokaži celotno knjižnico
+65f3f0f1	Sedite z otrokom. Vsako navodilo povejte enkrat, nato počakajte. Gumb Pomoč daje več pomoči korak za korakom.
+99dd0ade	Doslej
+fa498519	Mehki zvoki
+e1d35505	Rešeno
+a0c9a117	Nekatere vaše besede potrebujejo črke, ki še niso naučene, zato čakajo:
+44b801d7	Nekaterih shranjenih podatkov vadbe ni bilo mogoče prebrati in so bili varno shranjeni ob strani. Nova vadba se shranjuje normalno.
+e7918985	Izgovarjaj navodila in besede
+8096976b	Navodila izgovarjaj na glas
+cfa1db7f	Hitrost govora
+2e1b074b	Žlice
+ee54ba0c	Začni vadbo
+bae7d5be	Stanje
+cdde4f20	Koraki
+12e46e68	{"one":"končal pred koncem {n}-krat","two":"končal pred koncem {n}-krat","few":"končal pred koncem {n}-krat","other":"končal pred koncem {n}-krat"}
+24fc464a	končal med {n}. krogom
+adb14a77	Odstrani
+61ad50a9	Ciljna vsebina
+d35260a0	Ciljne vsebine
+708f19db	Te datoteke ni bilo mogoče prebrati.
+e8b24686	Klasična knjižnica
+c786a376	Klasična knjižnica je zaenkrat samo v angleščini.
+8ab18d3e	Gumb za pomoč
+2687f7fb	{"one":"Zadnji krog:","two":"Zadnja {n} kroga:","few":"Zadnji {n} krogi:","other":"Zadnjih {n} krogov:"}
+92088a6c	Zadnja dva tedna
+e441aab2	Igre s črkami in glasovi, sestavljanjem besed, rimami in pomeni besed ter lutkovna predstava (vrstni red v povedi) so zaenkrat na voljo samo v angleščini: zgrajene so na angleškem črkovanju, glasovih in slovnici, prave različice pa potrebujejo vsebino, narejeno za vsak jezik posebej.
+0f951916	Mikrofon ni na voljo. Preverite dovoljenje brskalnika za to stran.
+a3591491	Prevodi so novi in jih materni govorci še preverjajo.
+54e77f37	Nagrada
+b139cd55	Te nastavitve spremenijo upravljanje, ne igre: otrok ohrani isto dejavnost za svojo starost in isto raven. Govor, znakovanje, kazanje, pogled in komunikacijski pripomoček štejejo kot odgovori.
+405813cd	Te nastavitve spremenijo učenje: katere igre, kako težke so in kako je pomoč podana. Same spretnosti izberite v {goals}.
+dfe57b26	Te številke kažejo, kaj se je zgodilo na zaslonu. Samo vi lahko presodite, ali otrok besedo ali spretnost uporablja v vsakdanjem življenju, zato je »osvojeno« vedno vaša odločitev.
+06ef18f6	Ostanejo shranjene in se vrnejo same, ko so te črke označene kot naučene (Nastavitve za otroka).
+29153b73	Ta brskalnik nima vgrajenega glasu. Vaši posnetki se še vedno predvajajo.
+7758a243	Ta brskalnik trenutno ne shranjuje (zasebni način ali blokirana shramba). Vadba deluje, a bo pozabljena, ko se stran zapre. Uporabite Otrok → Shrani kopijo, da jo obdržite.
+af65ef2a	Ta brskalnik ne kaže glasu za jezik {language}, ki bi deloval na tej napravi, zato aplikacija ostane tiho, besede pa ostanejo na zaslonu. (Spletni glasovi se ne uporabljajo: besede bi pošiljali ponudniku glasu.) Vaši posnetki se še vedno predvajajo.
+25aae190	Ta brskalnik aplikaciji ni dovolil, da izbriše vse. Za vsak primer izbrišite podatke te strani v nastavitvah brskalnika.
+2f279221	nastavitve tega otroka
+978a87bc	To pomaga aplikaciji govoriti z vašim otrokom. Shranjeno je samo v tem brskalniku na tej napravi in se nikamor ne pošlje. Dovolj je ime ali vzdevek; v šoli uporabite vzdevek.
+5ed8851b	To se je zgodilo na zaslonu, ni pa test branja. Poslušajte otroka, ko bere besede, da presodite njegovo branje.
+4f22d910	S tem izbrišete vse, kar je ta aplikacija shranila v tem brskalniku: profil, cilje, vadbo, fotografije in posnetke ter zapiske, napredek in nastavitve klasične knjižnice. Prenesene kopije niso prizadete.
+24345a14	Danes
+1623f1fc	Današnja vadba
+ff78fc62	Stolpi (na vrhu)
+b0201262	Nagrade, med katerimi se izbira na koncu
+72677028	Preizkusi
+b18ddbc0	Preizkusi {game} – {whose}
+758bd36c	poskusi znova
+349f4466	Najprej poskus, nato pomoč
+0fd29c2d	Preizkusite doma
+cbfc770f	Preizkusi glas
+3037e104	Krogi
+d152e53e	Do takrat ta igra ni ponujena v vadbi.
+6f6a2858	uporabi privzeto
+4c396dc5	Uporablja doslej naučene črke (Nastavitve za otroka): {letters}.
+3091c844	Glas
+33aee5d1	Glas in zvok
+ea604e02	Čaka na črke:
+40edf8e3	Zalivanje: manjka zalivalka
+b782f855	Način odgovarjanja
+c0facdd1	Načini igre
+ab399058	odlično
+4231fc9c	Na zaslonu je šlo dobro 3-krat zapored. Ali otrok to zna tudi v resničnem življenju?
+51f61423	Kaj vadimo?
+053a3b41	Kaj pravi raziskava:
+dcc72b89	Kaj ta aplikacija je in kaj ni
+f78c2b8e	Kaj vaditi
+8f7f59ed	Kaj bi rad danes vadil?
+c473e0c9	{"one":"Ko Medo ni bil jasen (pri {n} krogu):","two":"Ko Medo ni bil jasen (pri {n} krogih):","few":"Ko Medo ni bil jasen (pri {n} krogih):","other":"Ko Medo ni bil jasen (pri {n} krogih):"}
+81e01292	Katerega si mislil? (dolgega ali kratkega)
+00b15aa9	z: {name}
+d8b8033a	Pri {try} poskus, ki ne ustreza, doda korak. Pri {show} je pomoč na začetku velika in se zmanjšuje, ko je otrok uspešen. Pri vsakem krogu se shrani največja uporabljena pomoč, zato napredek pokaže, kateri krogi so potrebovali namig v igri. »Brez namiga v igri« opisuje samo igro: odrasli je morda vseeno tapnil ali pokazal namesto otroka.
+d203eead	Brez starosti: 3–5
+a929df0d	Vredno ogleda
+5cb0c569	Da, izbriši vse
+fde1df28	Vaša opomba: {answer}.
+03329105	Otrok izbere nagrado, na vrhu vidi slikovni načrt in opravi nekaj kratkih dejavnosti. Vsak krog prinese zvezdico. Na koncu pride nagrada. Nikjer ni časomera: vzemite si, kolikor časa potrebujete, in uporabite {break}, kadar koli pomaga.
+4fbc88aa	Ime ali vzdevek otroka (neobvezno)
+48cd18da	Vaši podatki
+efb97557	Vaš glas
+fec44ccb	Vaše fotografije in vaš glas
+# src/screens/homecard.js
+f0e4eab4	(neobvezno, za odraslega)
+fe44e5e3	Za danes opravljeno
+67bf7d38	Spada k igri {game}.
+0e4b8279	Če se še nič ne zgodi
+c4dc6039	Označeno kot opravljeno za danes.
+5b221e9c	Natisni
+efc007a3	Shrani
+c0ae8f6e	Shranjeno
+eca2766a	Shranjeno na tej napravi.
+9a5bff18	Shranjeno. Znova jo najdete v Za odrasle → Danes.
+849383a2	Pokaži mi en krog
+a21e81cb	Odgovor je lahko
+fc101c68	Besede za uporabo
+67f10b12	Potrebujete
+# src/screens/play.js
+7b7a874f	({whose}; ne shrani se v napredek)
+2eca5ad9	(primer vsebine, ne nastavitve tega otroka; ne shrani se)
+b16c7ac6	(neobvezno)
+e386c59d	{"one":"{done} od {n} zvezdice","two":"{done} od {n} zvezdic","few":"{done} od {n} zvezdic","other":"{done} od {n} zvezdic"}
+ef0c57d2	{list} in {last}
+33e44603	{"one":"{n} zvezdica","two":"{n} zvezdici","few":"{n} zvezdice","other":"{n} zvezdic"}
+cf48d320	{name} lahko že vadi {words} s seznama aplikacije, s črkami, označenimi kot naučene ({letters}).
+076fef6d	Na koncu: {treat}. Igrajmo se!
+c83b7071	{word} potrebuje {letters}
+6cf3a671	Preverjanje odraslega pred igro
+3bf7e4db	Dodaj še en krog
+279661ac	Dodaj še en krog: en dodaten krog v tej igri (zdaj skupaj {n}).
+910a8a8d	Še enkrat: ponovi navodilo
+c9750a17	Še enkrat: znova pokaži navodilo
+5acf853b	Vse končano! Zdaj je čas za: {treat}.
+6963af2d	in še {n}
+885cd2a5	{"one":"in še {n} beseda","two":"in še {n} besedi","few":"in še {n} besede","other":"in še {n} besed"}
+fd30317f	Zunaj zaslona
+d9342847	Nazaj k igri
+3af45b33	Nazaj v knjižnico
+27698c42	Preden to preizkusite
+76332803	Izberi drugo dejavnost
+722360c4	Predstavitev
+8eb8e6a4	Težavnost zadržana: preostali krogi ostanejo kot ta, vsak z novim predmetom.
+d5958ec2	Uredi moj seznam besed
+418096bc	Dodaten čas
+2a32ac86	Končano: za zdaj nehaj z igro
+dca6fcde	Končano! Uspelo ti je, {name}!
+4777c33a	Končano! Uspelo ti je!
+8d7a954d	Končano.
+37ec6ece	Najprej se igramo
+a995a990	Za odrasle
+9b88cee5	Za odrasle: kako je danes potekalo sodelovanje ({name})?
+be50abf5	Odrasli
+c1f58767	Upravljanje za odrasle
+df91bb5f	Opombe in upravljanje za odrasle
+de7d16f6	Pomoč: {step}
+5e0bf17c	Kako je sodeloval: {name}
+ac40e1ae	Kako pomagati
+092bca2c	Pomaga razlikovati pomoč pri dosegu zaslona od pomoči pri razmišljanju. Krogov ne spremeni.
+19c94755	Ohrani to težavnost
+01d106bf	Ohrani to težavnost: preostali krogi ostanejo kot ta, z novimi predmeti (število krogov se ne spremeni).
+b442f546	Veliki gumbi
+8edd453d	Gremo
+a910125a	Naslednja: {game}.
+4be07aed	Tudi na seznamu aplikacije še ni besede, ki bi uporabljala samo {letters}.
+296314db	Ne ta.
+febeb00d	Ne tega
+ffa2aec0	Ne tega. Tukaj je drug.
+b23679bd	Vklopljeno: krogi od zdaj naprej se shranijo kot »skupaj z odraslim«, ne kot samostojni.
+ed397c8f	Spremeni se samo zadnji končani krog, na primer ko ste pri njem pomagali.
+5573762f	Spremeni se samo zadnji končani krog: shrani se kot »skupaj z odraslim«.
+b044a91c	Namesto tega igraj {game}
+576766d3	Igraj znova
+a7ef5cb0	Igraš z: {friend}
+a75665fc	Vadi besede, ki so na voljo
+29166beb	Počivaj, kolikor dolgo potrebuješ.
+76fb8296	Shranjeno s to vadbo v Napredku. Pritisnite znova, da prekličete.
+9d4af690	Shranjeno.
+b4c2a1b3	Oglejte si predstavitev
+a6e2d9d0	Za danes dovolj
+29344dd2	Vklopite, ko kroge vodite sami (z roko na roki, skupno kazanje). Ostane vklopljeno za to vadbo.
+fe8dd634	Preklicano.
+d6873fd0	Hvala, ker si se igral z: {friend}.
+c4c1507e	Aplikacija vidi samo tape in vlečenja. Ne more ugotoviti, ali se je otrok spretnosti naučil ali ali mu igra pomaga; to presodite vi in otrokov učitelj ali terapevt.
+4350b4d0	Igre
+80beec0e	Zadnji krog je bil opravljen skupaj
+ba43eb57	doslej naučene črke (nobena ni označena)
+aa6f4fc9	Nato nagrada. Katera?
+377a7502	Nato: {treat}
+1e808d6d	Še ni besed, ki bi uporabljale samo {letters}. Lahko dodate naučene črke ali izberete drugo dejavnost.
+c166402d	Današnji načrt
+773fd0d1	Preizkus
+57f3d853	Preizkus uporablja {whose}, zato vidite, kar bi videl otrok.
+c83c7d0c	Glas izklopljen. Odrasli lahko besede prebere na glas.
+20b8580a	To delamo skupaj
+ec6479b1	Kaj vadi
+afb378f2	Kaj pravi raziskava
+53503c58	Zakaj »{game}«?
+2720e90d	Lahko izbereš drugo dejavnost.
+b3439cfa	Uspelo ti je, {name}! Odlično!
+7d9a8160	Uspelo ti je! Odlično!
+f7339bb0	vaš otrok
+6983150e	Vaš otrok
+0e8ae2fb	Otrok ohrani isti krog in isto raven.
+10aa1be9	Vaš seznam besed za {game} potrebuje več naučenih črk.
+4859fdec	Vaše besede ostanejo shranjene in se vrnejo same, ko bodo njihove črke naučene.

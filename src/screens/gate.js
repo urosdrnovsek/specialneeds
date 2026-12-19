@@ -1,6 +1,7 @@
 // A light grown-up check before the grown-ups area (only when the lock is on in Child settings):
 // a sum with three answers. It keeps small hands out; it is not security.
 import { html } from '../core/html.js';
+import { tr } from '../core/i18n.js';
 import { rng } from '../core/util.js';
 
 export function parentGate(onPass) {
@@ -13,11 +14,11 @@ export function parentGate(onPass) {
   box.className = 'gate';
   box.innerHTML = String(
     html`<div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gate-q">
-      <h2 id="gate-q">For grown-ups: what is ${a} + ${b}?</h2>
+      <h2 id="gate-q">${tr('For grown-ups: what is {a} + {b}?', { a, b })}</h2>
       <div class="gate-answers">
         ${answers.map(n => html`<button class="gate-answer" data-n="${n}">${n}</button>`)}
       </div>
-      <button class="soft-btn gate-cancel">Cancel</button>
+      <button class="soft-btn gate-cancel">${tr('Cancel')}</button>
     </div>`
   );
   const back = document.activeElement;

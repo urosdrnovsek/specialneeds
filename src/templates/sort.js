@@ -1,4 +1,5 @@
 // Tidy up: one thing at a time goes into the right home (food in the basket, toys in the toy box…).
+import { tr, localize } from '../core/i18n.js';
 import { html } from '../core/html.js';
 import { picture, label } from '../data/vocab.js';
 import { targetsFor } from '../data/goals.js';
@@ -13,6 +14,7 @@ const SAID = {
   bathroom: 'bath things',
   kitchen: 'kitchen things'
 };
+localize(SAID, '*');
 const said = (goal, gid) => SAID[gid] || goal?.groups[gid]?.name.toLowerCase() || 'others';
 
 export default {
@@ -35,8 +37,8 @@ export default {
       target: activity.pair
     };
   },
-  say: t => `Where does the ${label(t.item)} go?`,
-  model: t => `The ${label(t.item)} goes with the ${t.answerName}.`,
+  say: t => tr`Where does the ${label(t.item)} go?`,
+  model: t => tr`The ${label(t.item)} goes with the ${t.answerName}.`,
   cue: t => `[data-act="bin"][data-arg="${t.answer}"]`,
   view(t, st, activity, goal) {
     return html`<div class="sort">
@@ -46,7 +48,7 @@ export default {
           ${st.done ? 'disabled' : ''}
           data-drag="item"
           data-act="hear"
-          aria-label="${label(t.item)}: tap a home for it"
+          aria-label="${tr`${label(t.item)}: tap a home for it`}"
         >
           ${picture(t.item)}
         </button>
@@ -60,7 +62,7 @@ export default {
             data-act="bin"
             data-arg="${gid}"
             data-drop="${gid}"
-            aria-label="Put it with ${g.name}"
+            aria-label="${tr`Put it with ${g.name}`}"
           >
             <span class="home-pic">${picture(g.home)}</span><b>${g.name}</b>
             <span class="home-items"
@@ -82,7 +84,7 @@ export default {
     bin(t, st, gid, activity, goal) {
       if (gid !== t.answer) {
         st.wrongId = gid;
-        st.wrongSay = `The ${label(t.item)} does not go with the ${said(goal, gid)}. Where does it go?`;
+        st.wrongSay = tr`The ${label(t.item)} does not go with the ${said(goal, gid)}. Where does it go?`;
         return 'wrong';
       }
       activity.bins[gid].push(t.item);
@@ -93,5 +95,5 @@ export default {
   drop(t, st, drag, drop, activity, goal) {
     return this.act.bin(t, st, drop, activity, goal);
   },
-  praise: t => `Yes! The ${label(t.item)} goes with the ${t.answerName}.`
+  praise: t => tr`Yes! The ${label(t.item)} goes with the ${t.answerName}.`
 };

@@ -1,0 +1,229 @@
+# src/templates/barrier.js
+e68bc614	kocka: {0}
+f73943ca	{0} Sagrađeno? Pokaži odrasloj osobi
+d2415f6d	{0} Usporedi
+9b04852a	{0} Sakrij
+5f30ef16	{0} Još ne
+3568db2d	Lijevo mjesto
+76e8d942	Srednje mjesto
+b661fec2	Desno mjesto
+14d0b195	{0}: prazno.
+913024f3	{0} Stavi kocku ovdje: {1}.
+1d6c385e	{0} Spremni
+f25ca34b	{0} Isto
+f99a0a1d	{0} Makni kocku: {1}.
+7382b0b3	Sve tvoje kocke su na stolu
+719ea396	Isprazni
+4296766a	Obriši riječi
+a0710da0	Pronađi kocku: {0}.
+fa1d950e	Odrasla osoba: sagradite i zatim dodirnite Sakrij.
+4ba50a9c	Odrasla osoba: sagradite ovo svojim kockama iza zaslona, a zatim sakrijte sliku.
+f54c2b0b	Odrasla osoba: sagradite ovo svojim kockama, iza zaslona.
+bb9dffd2	Odrasla osoba: gledajte svoje kocke i objašnjavajte. Ostavite ih iza zaslona.
+e82895f5	Odrasla osoba: stavite svoju građevinu pokraj slike.
+a4e119e2	Odrasla osoba: sjednite iza knjige ili poklopca kutije s istim kockama.
+92232b7b	Odrasla osoba: sljedeći zaslon je za vas.
+c6591558	Kocke odrasle osobe
+b7eda37d	Je li isto?
+810796bc	Slušaj i gradi. Dodirni kocku, a zatim mjesto gdje ide. Onda usporedi.
+a3f653d4	Pogledaj oboje. Ako je isto, dodirni Isto. Ako nije, dodirni Još ne i razgovarajte o tome.
+5b308555	Ne gledaj do sljedeće kartice
+8c5e9e6b	Ja gradim
+777ad687	Ja tebi objašnjavam
+52094cb0	Ja tebi objašnjavam. Ne gledaj dok odrasla osoba gleda sliku.
+3f304d52	Još nije isto. Razgovarajte o tome što je drukčije, a zatim promijeni.
+12a33b7b	Sad dodirni mjesto gdje ide.
+9bae6da7	na
+f91c3ee7	Isto! Slušao si i sagradio.
+2c3b6345	Isto! Ti si meni objasnio, ja sam sagradio. Ja sam tebi objasnio, ti si sagradio.
+2bb04d4b	Počni od donje kocke: „{0}”. Zatim reci što ide na nju ili pokraj nje.
+05c64edc	Ploča za razgovor
+4c0c57c4	Prvo dodirni kocku, a zatim ovdje.
+98ace8f5	Dodirni Usporedi.
+23693e92	Dodirni gornju kocku da je makneš.
+333fe5f4	Objasni odrasloj osobi kako da sagradi: pokaži, znakuj, reci ili upotrijebi ploču.
+74a6a733	Taj je toranj dovoljno visok. Pokušaj drugo mjesto.
+e4f0b588	Slika
+f3c71f8e	Okreni telefon. Je li građevina odrasle osobe ista kao slika?
+e21a2e8f	Što je drukčije? Reci mi što da promijenim.
+29e4df98	Što si rekao
+b272f0ae	Kad ste oboje spremni, dodirni Spremni.
+9639c21f	Tvoje kocke
+7c5277c9	Tvoja građevina
+3cb2e977	Ti gradiš
+a0ea38ed	Ti gradiš! Slušaj odraslu osobu i sagradi ovdje.
+3e206be2	Ti meni objašnjavaš
+63a681e6	Ti meni objašnjavaš! Vidjet ćeš nekoliko kocaka. Objasni odrasloj osobi kako da ih sagradi.
+f5d74c3b	Tvoje riječi pojavljuju se ovdje
+# src/templates/barrierwhich.js
+b9170aed	„Duga ili kratka?”
+4b3321cf	Još nije isto. Koju si mislio? Tipkom „promijeni” makni kocku pa reci Medi ponovno.
+a09e93c7	još ništa
+76aa5614	Isto! Medo je shvatio koju si mislio.
+7e9cff37	Reci „{0}”: {1}.
+72750092	Reci „{0}”.
+97601641	{size} {colour}
+c47b240b	Medo ne vidi tvoje kocke. Reci mu kako da ih sagradi, odozdo prema gore.
+84066b85	Medo još nema kocaka na tornju.
+9a483364	Medo ima dvije kocke ove boje: {0}. „Duga ili kratka?”
+d6cab11c	Medo ima dvije kocke ove boje: {0}. Reci „{1}” i „{2}”.
+daeabe3b	Medo sluša.
+58fd30a6	Medo stavlja kocku dolje: {block}.
+420d826a	Medo stavlja kocku na vrh: {block}.
+4aa8990d	Medo miče kocku: {0}.
+c1e25ab6	Medo: „Kocka – {0}. Koje boje?”
+4ee0e42a	Medo: „Nemam kocku ove boje: {0}.”
+352fc80d	Medo: „Kocku ove boje već sam iskoristio: {0}.”
+8aea9015	Medo: „Kocke ove boje već sam iskoristio: {0}.”
+ceee2ac6	Medo: „Duga ili kratka?”
+1ab0773b	Medin toranj
+2bfb6657	Medin toranj visok je kao tvoj. Tipkom „promijeni” makni kocku.
+3bf25f6b	Medin toranj: {0}
+663e996b	Duga ili kratka?
+264abd77	Gornja kocka nije ista. Dodirni „promijeni” da je makneš.
+a00fdb9c	Ova: kocka {0}
+e4242d60	Što ide na vrh? Reci Medi.
+2fd7a601	Tvoje kocke: {0}
+# src/templates/breakcard.js
+7668d0b4	„Pauzu, molim!” Da, Medo smije odmoriti. Odvedi ga u mirni kutak.
+22b6b5c8	{0} Pauza, a onda nastavljamo!
+7557bcd8	{0} Medi je ovo previše. Što Medo može reći?
+73e75b27	{0} Sad polako diši s njim.
+aecd5373	čaša vode
+f5631c09	mirna knjiga
+03b7c05c	mekana loptica za stiskanje
+80fc3c43	mekana deka
+7268efa6	Gotovo
+7c365dfe	Gotovo? Medo i dalje želi {0}. Samo mu prvo treba kratak odmor.
+2a13a47d	Natrag: {0}
+7506619a	Bum! Tihi udarac. Medo je bubnjao.
+6e7bbd1f	Pauzu, molim
+0e53d0e0	Udahni… i izdahni. Medo je malo mirniji.
+078348dd	Polako diši s Medom: dodirni Medu pri svakom udahu.
+ce500528	Diši s Medom ({0} od {1})
+1fb0fffe	Klik! Zadnji komadić je na mjestu. Medo je složio slagalicu.
+55e16bde	Gotovo! Medo je napisao zadnju riječ.
+6d279005	pojesti ručak
+52788b5d	dovršiti pisanje
+afb67319	složiti slagalicu
+10337c10	dovršiti kupovinu
+5c24b81a	Daj Medi njegov sendvič.
+dd7b74db	Daj Medi karticu „Pauzu, molim”.
+c062672a	Daj Medi sendvič
+bc58f4df	Pomozi Medi napisati zadnju riječ.
+25b36b4b	Pomoć? Medo to zna. Samo mu je sad previše.
+b750ced7	Unutra! Medo je dovršio kupovinu.
+3abe85bb	Udahni… i izdahni. Gotovo miran.
+4bab2d8f	Još
+617777f4	Još? Medo ne želi još buke i gužve. Već je previše.
+ab3626ff	Njam! Medo jede sendvič.
+74f204c7	Sat glazbenog
+6b01158b	Na satu glazbenog danas je jako bučno.
+534dde64	Lagano udari jednom po bubnju.
+8406d3b7	bubnjati
+9130946f	Bubnjaj
+7af50764	Stavi zadnji komadić
+2c143443	Stavi jabuku u kolica
+b5c2d87c	Stavi jabuku u kolica.
+ce95d920	Stavi zadnji komadić u slagalicu.
+a5c23b21	Mirni kutak
+6a537957	Odvedi Medu u mirni kutak.
+4826db0c	Medo je miran. Pauza je gotova: vrati Medu.
+018b77b8	Medo je miran. Pauza je gotova! Vrati Medu.
+5e84015d	Medo polako pije malo vode.
+7be9a205	Medo drži mekanu deku.
+a287d9fd	Medo se vratio. {0}
+a1d7784e	Medo je u mirnom kutku. Što mu pomaže da se odmori?
+c1728089	Medo gleda mirnu knjigu.
+1f60d0fd	Medo stišće mekanu lopticu.
+5b523d92	Velika slagalica
+54d1f998	Puna trgovina
+65cab76e	Blagovaonica
+ae57d505	U blagovaonici je bučno i gužva.
+c25a7f78	Slagalica je duga i teška.
+b35e70b0	Mirni kutak
+aa044aa8	U trgovini je gužva i jako svijetlo.
+66f8141c	Pisanje postaje teško.
+8e632dcc	Što pomaže Medi da se odmori
+fe174f42	Što pomaže Medi da se odmori? Daj mu jednu stvar.
+d3d6466d	Napiši zadnju riječ
+5366e2ea	Vrijeme za pisanje
+1155c561	Zatražio si pauzu, odmorio se i vratio!
+# src/templates/build.js
+d36f1d45	{0} počinje s {1}{2}. Pronađi slovo {3}.
+716e6fed	{0}. {1}! Sagradio si riječ {2}.
+bed178bc	Sagradimo riječ {0}. Koji glas je prvi?
+13d29cd9	Slovo {0}
+b247866a	Sljedeći glas u riječi {0}?
+9cc96e11	To zvuči /{0}/. Slušaj: {1}.
+# src/templates/calm.js
+3055759c	{0} Sad zajedno polako dišite.
+d428cabb	{0} od {1} udaha
+1ed93935	{0} Medini osjećaji su veliki. Što bi pomoglo Medi?
+f4e20b0c	Veliko
+45461202	Puhni
+56e96956	Puhni svijeću
+f537647f	Puhni svijeću.
+8f3ff0e7	Udahni… pomiriši cvijet.
+63786709	Izdahni… fffff.
+48ecdb45	Polako diši s Medom: dodirni mjehurić daha.
+7930bf9f	Mirno
+91783685	Izaberi bilo što. Što tebi pomaže?
+a0687165	Daj Medi ovo: {0}.
+8eca92cb	Udahni… i izdahni. Malo mirniji.
+73ec287c	Udahni… i izdahni. Gotovo miran.
+35ada09e	Udahni… i izdahni. Dodirni mjehurić pri svakom polaganom udahu.
+8e310679	U razredu je jako bučno.
+976d1157	Odnesi Medi ovo: {0}.
+4cd5f8d4	Sad dodirni svijeću i puhni je. Polako izdahni.
+74261b3c	Polagani udah
+c74fd971	Malo
+30219022	Manje
+1f2ab546	Pomiriši
+3b9d096c	Pomiriši cvijet
+f2a8d7f1	Pomiriši cvijet.
+9a79a0e3	Dodirni cvijet i pomiriši ga. Polako udahni.
+e6ff972e	Medo mora čekati dugo, dugo.
+2fde9ebc	Medo čvrsto grli svog plišanog medvjedića.
+d0bfa4b3	Medo je opet miran. Pomoglo je: {0} i polagano disanje. Pokaži odrasloj osobi što tebi pomaže.
+3552aa22	Medo gleda svoju najdražu knjigu.
+570ae33e	Medo je izgubio igru.
+60f140b0	Medo stavlja slušalice. Buka je sad tiša.
+bc39d7a3	Medo stišće mekani jastuk.
+6aaa5403	Medo se umata u deku. Toplo i ugodno.
+0169e3e0	Medini osjećaji: {0} od 3
+72f275e3	{0}. Sad to daj Medi.
+acc914aa	Slagalica je preteška.
+52462209	Tri polagana udaha. Bravo.
+# src/templates/catch.js
+af9887a7	{0} – uhvaćeno! {1}
+07cf8df5	Loptu ima {0}.
+6280235e	Loptu ima {0}
+7e98a95f	Sad loptu ima {0}. {1}
+26fb6862	Loptu ima {0}!
+3c6a3062	Uhvaćeno: {0} od {1}
+ff0e9dc7	{0}Baci:
+1b913bf1	{0}Baci prijatelju koji
+dd3abc51	Avine naočale pomažu Avi da jasno vidi.
+6ea0cc22	Benov bijeli štap pomaže Benu da pronađe put.
+7e68c806	Ovo je {0}, prijatelj koji {1}.
+2ad91dbe	Ovo je {0}.
+2220d3b8	Leova invalidska kolica vode Lea svugdje.
+727605a6	Lilyna vrtilica pomaže Lily da ostane mirna i spremna.
+37efd0eb	Mijin tablet izgovara riječi koje Mia odabere.
+7aee303c	Noahova slušna pomagala pomažu Noahu da čuje.
+20d21555	Samove zaštitne slušalice utišaju bučna mjesta.
+6661b437	To je {0}. Pronađi prijatelja koji {1}.
+4739d263	To je {0}. Gdje je {1}?
+9c45fdf7	Lopta: dodirni prijatelja da mu je baciš
+49a895bc	Baci loptu: {0}.
+2cc91b99	Baci loptu prijatelju koji {0}.
+0895f72f	ima vrtilicu
+a1828503	govori pomoću tableta
+24d5dc2c	koristi invalidska kolica
+d2ff05f7	koristi bijeli štap
+61135573	hoda s hodalicom
+509dd101	nosi zaštitne slušalice
+5aceb768	nosi slušna pomagala
+f47e2612	nosi ljubičaste naočale
+e261276a	Zarina hodalica pomaže Zari da sigurno hoda.

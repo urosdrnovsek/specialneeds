@@ -38,6 +38,14 @@ const extra = [
   'icon-512.png',
   'apple-touch-icon.png'
 ].filter(n => fs.existsSync(path.join(dist, n)));
+// The translations, under the same stamp the bundle asks for (see scripts/build-next.cjs).
+const localeDir = path.join(dist, 'locales');
+if (fs.existsSync(localeDir))
+  for (const f of fs
+    .readdirSync(localeDir)
+    .filter(n => n.endsWith('.json'))
+    .sort())
+    extra.push(`locales/${f}?v=${hash(fs.readFileSync(path.join(localeDir, f)))}`);
 const swFile = path.join(dist, 'sw.js');
 let swChanged = false,
   swOut = null;

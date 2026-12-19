@@ -2,6 +2,8 @@
 // names the feeling, then chooses how to be a good friend: give the friend a kind action card (drag or
 // tap). A kind action changes the friend's face; an unkind one is explained, and the child tries again.
 // Every feeling is fine to have.
+import { term } from '../data/terms.js';
+import { tr, localize } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { picture } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
@@ -34,6 +36,7 @@ const STORIES = {
     ['party-hat', 'Everyone jumped out and shouted “Hello, {n}!”']
   ]
 };
+localize(STORIES, '*');
 // For each feeling: a kind thing to do, and an unkind one with what it would cause. {n} is the friend.
 export const HELPS = {
   happy: {
@@ -57,6 +60,7 @@ export const HELPS = {
     bad: ['🙈', 'Look away and say nothing', 'Then {n} has nobody to share the surprise with.']
   }
 };
+localize(HELPS, '*');
 const fill = (words, t) => words.replaceAll('{n}', t.friend.name);
 
 /** A simple round face for each feeling, for the answer cards. */
@@ -103,12 +107,12 @@ export default {
   },
   say: t =>
     t.answered
-      ? `${t.friend.name} feels ${t.target}. What could you do? Give ${t.friend.name} a kind card.`
-      : `${t.story} How does ${t.friend.name} feel?`,
+      ? tr`${t.friend.name} feels ${t.target}. What could you do? Give ${t.friend.name} a kind card.`
+      : tr`${t.story} How does ${t.friend.name} feel?`,
   model: t =>
     t.answered
-      ? `Kind: ${fill(HELPS[t.target].good[1], t).toLowerCase()}.`
-      : `${t.friend.name} feels ${t.target}. Look at the face.`,
+      ? tr`Kind: ${fill(HELPS[t.target].good[1], t).toLowerCase()}.`
+      : tr`${t.friend.name} feels ${t.target}. Look at the face.`,
   cue: t =>
     t.answered ? '[data-act="kind"][data-arg="good"]' : `[data-act="feeling"][data-arg="${t.target}"]`,
   view(t, st) {
@@ -122,10 +126,10 @@ export default {
       </div>
       ${t.answered
         ? html`<p class="feel-question">
-              <span class="feel-named">${raw(feelFace(t.target))}</span> ${t.friend.name} feels
-              <b>${t.target}</b>. What could you do?
+              <span class="feel-named">${raw(feelFace(t.target))}</span> ${tr`${t.friend.name} feels`}
+              ${tr`${html`<b>${t.target}</b>`} . What could you do?`}
             </p>
-            <div class="feel-kinds" role="group" aria-label="What could you do?">
+            <div class="feel-kinds" role="group" aria-label="${tr`What could you do?`}">
               ${t.kind.map(k => {
                 const [sign, words] = HELPS[t.target][k];
                 return html`<button
@@ -140,7 +144,7 @@ export default {
                 </button>`;
               })}
             </div>`
-        : html`<p class="feel-question">How does <b>${t.friend.name}</b> feel?</p>
+        : html`<p class="feel-question">${tr`How does ${html`<b>${t.friend.name}</b>`} feel?`}</p>
             <div class="feel-choices">
               ${t.choices.map(
                 f =>
@@ -150,7 +154,7 @@ export default {
                     data-arg="${f}"
                     data-drag="${f}"
                   >
-                    ${raw(feelFace(f))}<b>${f}</b>
+                    ${raw(feelFace(f))}<b>${term(f)}</b>
                   </button>`
               )}
             </div>`}
@@ -162,19 +166,19 @@ export default {
       if (t.answered) return;
       if (f !== t.target) {
         st.wrongId = f;
-        st.wrongSay = `Look at ${t.friend.name}’s face again.`;
+        st.wrongSay = tr`Look at ${t.friend.name}’s face again.`;
         return 'wrong';
       }
       t.answered = true;
       st.wrongId = null;
-      st.sayNow = `Yes, ${t.friend.name} feels ${t.target}.`;
+      st.sayNow = tr`Yes, ${t.friend.name} feels ${term(t.target)}.`;
       return 'step';
     },
     kind(t, st, k) {
       if (!t.answered || t.helped || !HELPS[t.target][k]) return;
       if (k === 'bad') {
         st.wrongId = k;
-        st.wrongSay = `${fill(HELPS[t.target].bad[2], t)} What would be kind?`;
+        st.wrongSay = tr`${fill(HELPS[t.target].bad[2], t)} What would be kind?`;
         return 'wrong';
       }
       t.helped = true;
@@ -185,5 +189,5 @@ export default {
     if (drop !== 'kid') return;
     return t.answered ? this.act.kind(t, st, drag) : this.act.feeling(t, st, drag);
   },
-  praise: t => `${fill(HELPS[t.target].good[2], t)} You were a good friend.`
+  praise: t => tr`${fill(HELPS[t.target].good[2], t)} You were a good friend.`
 };

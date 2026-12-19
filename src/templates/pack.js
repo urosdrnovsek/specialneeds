@@ -2,6 +2,7 @@
 // (drag it, or tap it), leave out what is not needed, then check the list and close the bag. The list
 // ticks itself as things go in, so the child learns to use a checklist, a common classroom support for
 // planning and organising. Closing the bag too soon starts a check of the list, item by item.
+import { tr, localize } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { kept, keptTick } from '../engine/keep.js';
 import { picture, label } from '../data/vocab.js';
@@ -18,6 +19,7 @@ export const TRIPS = {
   snow: { name: 'Snowy day', for: 'a snowy day', need: ['coat', 'scarf', 'mitten'] },
   art: { name: 'Art club', for: 'art club', need: ['crayon', 'scissors', 'glue', 'paintbrush'] }
 };
+localize(TRIPS, '*');
 const EXTRAS = ['ball', 'teddy-bear', 'drum', 'kite', 'toy-car', 'sun-hat', 'sunglasses'];
 
 const bagBack = `<svg viewBox="0 0 200 170" aria-hidden="true" class="bag-back"><path d="M70 40Q70 12 100 12Q130 12 130 40" fill="none" stroke="#2e3a3f" stroke-width="7" stroke-linecap="round"/><rect x="20" y="36" width="160" height="128" rx="26" fill="#3f6fb5" stroke="#2e3a3f" stroke-width="4"/></svg>`;
@@ -52,13 +54,13 @@ export default {
   },
   say: t =>
     t.packed.length
-      ? `Look at your list. What else do we need for ${t.for}?`
-      : `${t.name}! Look at the list and pack the bag. Then close the bag.`,
+      ? tr`Look at your list. What else do we need for ${t.for}?`
+      : tr`${t.name}! Look at the list and pack the bag. Then close the bag.`,
   model: t => {
     const left = t.need.find(id => !t.packed.includes(id));
     return left
-      ? `The list says ${label(left)}. Put the ${label(left)} in the bag.`
-      : 'Everything is in. Close the bag.';
+      ? tr`The list says ${label(left)}. Put the ${label(left)} in the bag.`
+      : tr('Everything is in. Close the bag.');
   },
   cue(t) {
     const left = t.need.find(id => !t.packed.includes(id));
@@ -66,20 +68,20 @@ export default {
   },
   view(t, st) {
     return html`<div class="pack">
-      <div class="pack-list" role="list" aria-label="My list for ${t.name}">
+      <div class="pack-list" role="list" aria-label="${tr`My list for ${t.name}`}">
         <b class="pack-title">${t.name}</b>
         ${t.need.map(
           id =>
             html`<span
               role="listitem"
               class="pack-need ${t.packed.includes(id) ? 'ticked' : ''} ${t.check === id ? 'checking' : ''}"
-              aria-label="${label(id)}${t.packed.includes(id) ? ', packed' : ''}"
+              aria-label="${label(id)}${t.packed.includes(id) ? tr(', packed') : ''}"
               >${picture(id)}<i aria-hidden="true">${t.packed.includes(id) ? '✔' : ''}</i></span
             >`
         )}
       </div>
       <div class="pack-room">
-        <div class="pack-shelf" role="group" aria-label="Things to pack">
+        <div class="pack-shelf" role="group" aria-label="${tr`Things to pack`}">
           ${t.shelf.map(
             id =>
               html`<button
@@ -98,7 +100,7 @@ export default {
           class="pack-bag ${t.closed ? 'closed' : ''}"
           data-drop="bag"
           role="img"
-          aria-label="The bag${t.packed.length ? ', with ' + t.packed.map(label).join(', ') : ', empty'}"
+          aria-label="${tr`The bag${t.packed.length ? tr(', with ') + t.packed.map(label).join(', ') : tr(', empty')}`}"
         >
           ${raw(bagBack)}
           <span class="bag-items"
@@ -109,7 +111,7 @@ export default {
       </div>
       ${t.closed
         ? ''
-        : html`<button class="big-btn go pack-close" data-act="close">🎒 Close the bag</button>`}
+        : html`<button class="big-btn go pack-close" data-act="close">${tr`🎒 Close the bag`}</button>`}
     </div>`;
   },
   act: {
@@ -117,12 +119,12 @@ export default {
       if (t.closed || t.packed.includes(id)) return;
       if (!t.need.includes(id)) {
         st.wrongId = id;
-        st.wrongSay = `The ${label(id)} is not on the list.`;
+        st.wrongSay = tr`The ${label(id)} is not on the list.`;
         return 'wrong';
       }
       t.packed.push(id);
       if (t.check) t.check = t.need.find(x => !t.packed.includes(x)) || null;
-      st.sayNow = `The ${label(id)}: tick!`;
+      st.sayNow = tr`The ${label(id)}: tick!`;
       return 'step';
     },
     close(t, st) {
@@ -136,12 +138,12 @@ export default {
       t.check = left;
       st.level = Math.max(st.level, 1);
       st.used = Math.max(st.used, st.level);
-      st.sayNow = `Let’s check the list. Is the ${label(left)} in the bag?`;
+      st.sayNow = tr`Let’s check the list. Is the ${label(left)} in the bag?`;
       return 'step';
     }
   },
   drop(t, st, drag, drop) {
     return drop === 'bag' ? this.act.pack(t, st, drag) : undefined;
   },
-  praise: t => `The bag is ready for ${t.for}. You checked your list!`
+  praise: t => tr`The bag is ready for ${t.for}. You checked your list!`
 };

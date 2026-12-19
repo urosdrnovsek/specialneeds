@@ -3,6 +3,7 @@
 // (tap a stone to put it in the next gap, or drag it into a gap). A stone that does not fit that sound
 // splashes into the river and comes back. With the bridge whole, the explorer walks across. Words have
 // two-letter sounds (sh, ch, ck, ng, ll) and two-consonant blends: segmenting and spelling (phonics).
+import { tr } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { kept, keptTick } from '../../engine/keep.js';
 import { picture } from '../../data/vocab.js';
@@ -46,12 +47,12 @@ export default {
   say(t) {
     const n = t.put.findIndex(p => p === null);
     return n <= 0
-      ? `Build the word “${t.target}”. Say it slowly. Which sound comes first?`
-      : `“${t.target}”: which sound comes next?`;
+      ? tr`Build the word “${t.target}”. Say it slowly. Which sound comes first?`
+      : tr`“${t.target}”: which sound comes next?`;
   },
   model(t) {
     const n = t.put.findIndex(p => p === null);
-    return `“${t.target}”: ${t.sounds.join(' … ')}. Next the letters “${t.sounds[n]}”.`;
+    return tr`“${t.target}”: ${t.sounds.join(' … ')}. Next the letters “${t.sounds[n]}”.`;
   },
   cue(t) {
     const n = t.put.findIndex(p => p === null);
@@ -61,22 +62,24 @@ export default {
   view(t, st) {
     const done = t.put.every(p => p !== null);
     return html`<div class="bridge">
-      <button class="bridge-word" data-act="hear" aria-label="Hear the word ${t.target}">
+      <button class="bridge-word" data-act="hear" aria-label="${tr`Hear the word ${t.target}`}">
         ${picture(t.target)}<b>🔊</b>
       </button>
       <div class="bridge-river ${done ? 'crossed' : ''}">
         <span class="bridge-bank l"></span>
-        <div class="bridge-gaps" role="group" aria-label="The bridge">
+        <div class="bridge-gaps" role="group" aria-label="${tr`The bridge`}">
           ${t.sounds.map((s, i) =>
             t.put[i] !== null
               ? html`<span class="bridge-plank full" aria-label="${s}">${s}</span>`
-              : html`<span class="bridge-plank" data-drop="gap-${i}" aria-label="An empty gap">?</span>`
+              : html`<span class="bridge-plank" data-drop="gap-${i}" aria-label="${tr`An empty gap`}"
+                  >?</span
+                >`
           )}
         </div>
         <span class="bridge-bank r"></span>
         <span class="bridge-walker" aria-hidden="true">${raw(explorer)}</span>
       </div>
-      <div class="bridge-stones" role="group" aria-label="Letter stones">
+      <div class="bridge-stones" role="group" aria-label="${tr`Letter stones`}">
         ${t.stones.map(
           x =>
             html`<button
@@ -85,7 +88,7 @@ export default {
               data-act="stone"
               data-arg="${x.i}"
               data-drag="st${x.i}"
-              aria-label="Letters ${x.s.split('').join(' ')}"
+              aria-label="${tr`Letters ${x.s.split('').join(' ')}`}"
             >
               ${x.s} ${keptTick(t.put.includes(x.i))}
             </button>`
@@ -102,7 +105,7 @@ export default {
       if (n < 0 || t.put[n] !== null) return;
       if (t.sounds[n] !== x.s) {
         st.wrongId = 'st' + x.i;
-        st.wrongSay = `Splash! “${x.s}” does not fit there. Say “${t.target}” slowly.`;
+        st.wrongSay = tr`Splash! “${x.s}” does not fit there. Say “${t.target}” slowly.`;
         return 'wrong';
       }
       t.put[n] = x.i;
@@ -117,6 +120,6 @@ export default {
     if (drag.startsWith('st') && drop.startsWith('gap-'))
       return this.act.stone(t, st, drag.slice(2), activity, goal, +drop.slice(4));
   },
-  praise: t => `The bridge is whole: ${t.target}. Across we go!`,
+  praise: t => tr`The bridge is whole: ${t.target}. Across we go!`,
   linger: () => 1500
 };

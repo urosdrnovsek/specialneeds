@@ -1,5 +1,6 @@
 // Hide the toy: move a toy to where Teddy asks — in the basket, on the table, under the table,
 // next to the basket. The toy moves there, so the child sees what the word means.
+import { tr, localize } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { picture, label } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
@@ -17,6 +18,7 @@ const SPOTS = {
   in: { words: 'in the basket', box: [69, 44, 26, 49], toy: [81.7, 78, 15] },
   next: { words: 'next to the basket', box: [50, 55, 18, 39], toy: [60, 92.5, 13] }
 };
+localize(SPOTS, '*');
 const basketFront = `<svg viewBox="0 0 600 320" class="place-front" aria-hidden="true"><path d="M420 214H560L546 296H434Z" fill="#d79a55" stroke="#2e3a3f" stroke-width="3" stroke-linejoin="round"/><path d="M426 240H554M430 266H550M466 214L470 296M524 214L520 296" stroke="#b37a3e" stroke-width="3"/></svg>`;
 const TOYS = ['ball', 'teddy-bear', 'toy-car', 'duck', 'doll', 'toy-train', 'toy-boat'];
 
@@ -31,8 +33,8 @@ export default {
     activity.toys ||= r.shuffle(TOYS);
     return { target, spots, toy: activity.toys[round % activity.toys.length], at: null };
   },
-  say: t => `Put the ${label(t.toy)} ${SPOTS[t.target].words}.`,
-  model: t => `${SPOTS[t.target].words}. Here.`,
+  say: t => tr`Put the ${label(t.toy)} ${SPOTS[t.target].words}.`,
+  model: t => tr`${SPOTS[t.target].words}. Here.`,
   cue: t => `[data-act="spot"][data-arg="${t.target}"]`,
   view(t, st) {
     const toy = html`<span class="toy-pic">${picture(t.toy)}</span>`;
@@ -67,7 +69,7 @@ export default {
               class="thing big"
               data-drag="toy"
               data-act="hear"
-              aria-label="${label(t.toy)}: tap where it goes"
+              aria-label="${tr`${label(t.toy)}: tap where it goes`}"
             >
               ${toy}
             </button>
@@ -79,7 +81,7 @@ export default {
       if (t.at) return;
       if (p !== t.target) {
         st.wrongId = p;
-        st.wrongSay = `That is ${SPOTS[p].words}. Put the ${label(t.toy)} ${SPOTS[t.target].words}.`;
+        st.wrongSay = tr`That is ${SPOTS[p].words}. Put the ${label(t.toy)} ${SPOTS[t.target].words}.`;
         return 'wrong';
       }
       t.at = p;
@@ -90,5 +92,5 @@ export default {
   drop(t, st, drag, drop) {
     return this.act.spot(t, st, drop);
   },
-  praise: t => `Yes! The ${label(t.toy)} is ${SPOTS[t.target].words}.`
+  praise: t => tr`Yes! The ${label(t.toy)} is ${SPOTS[t.target].words}.`
 };

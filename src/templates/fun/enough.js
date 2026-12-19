@@ -9,6 +9,7 @@
 // Ages 3–5 start with two people, 5–8 with three and 8–12 with four. Ages 8–12 count first and
 // take that many from the cupboard, so they may need to fetch one more or put one back.
 // Teaching follows explicit modelling, small steps and concrete objects (see the goal's evidence).
+import { tr, localize, trn } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
@@ -38,6 +39,7 @@ export const THINGS = {
     art: `<path d="M-15 -1.5H4" stroke="#9aa3ad" stroke-width="3" stroke-linecap="round"/><ellipse cx="10" cy="-2" rx="6" ry="2.6" fill="#c3cad1" stroke="${O}" stroke-width="1.5"/>`
   }
 };
+localize(THINGS, ['one', 'many']);
 const thingSvg = (name, cls = 'ec-thing-pic') =>
   `<svg viewBox="-20 -24 40 28" class="${cls}" aria-hidden="true"><g>${THINGS[name].art}</g></svg>`;
 
@@ -68,7 +70,7 @@ function seatSvg(person, thing) {
 
 export const icon = `<svg viewBox="0 0 64 64" aria-hidden="true" class="act-icon"><rect x="4" y="38" width="56" height="8" fill="#e9c58f" stroke="${O}" stroke-width="2.5"/><rect x="8" y="46" width="6" height="14" fill="#d2a46a" stroke="${O}" stroke-width="2"/><rect x="50" y="46" width="6" height="14" fill="#d2a46a" stroke="${O}" stroke-width="2"/><g transform="translate(16 40) scale(.7)">${THINGS.cup.art}</g><g transform="translate(32 40) scale(.7)">${THINGS.cup.art}</g><g transform="translate(48 40) scale(.7)">${THINGS.cup.art}</g><circle cx="16" cy="18" r="7" fill="#f2c9a0" stroke="${O}" stroke-width="2"/><circle cx="32" cy="18" r="7" fill="#8d5a3b" stroke="${O}" stroke-width="2"/><circle cx="48" cy="18" r="7" fill="#f2c9a0" stroke="${O}" stroke-width="2"/></svg>`;
 
-const name = (t, i) => kid(t.seats[i])?.name || 'Someone';
+const name = (t, i) => kid(t.seats[i])?.name || tr('Someone');
 const sitting = t => t.seats.map((p, i) => (p ? i : -1)).filter(i => i >= 0);
 const needs = t => sitting(t).filter(i => !t.given[i]);
 const inStack = t => t.stack;
@@ -111,27 +113,28 @@ export default {
     const th = THINGS[t.thing];
     if (t.phase === 'watch')
       return t.demo.given.every(Boolean)
-        ? `Everyone at Teddy’s table has one ${th.one}. Now you set the next table.`
-        : `Watch Teddy: one ${th.one} for each person.`;
-    if (t.phase === 'count') return `How many ${th.many} do we need? Count the people, then take that many.`;
+        ? tr`Everyone at Teddy’s table has one ${th.one}. Now you set the next table.`
+        : tr`Watch Teddy: one ${th.one} for each person.`;
+    if (t.phase === 'count')
+      return tr`How many ${th.many} do we need? Count the people, then take that many.`;
     if (t.joined && !t.given[t.seats.length - 1])
-      return `${name(t, t.seats.length - 1)} sat down. Does everyone still have one?`;
-    return `Give each person one ${th.one}. Then check: does everyone have one?`;
+      return tr`${name(t, t.seats.length - 1)} sat down. Does everyone still have one?`;
+    return tr`Give each person one ${th.one}. Then check: does everyone have one?`;
   },
   doneSay(t) {
     const n = sitting(t).length,
       th = THINGS[t.thing];
-    return `Everyone has one ${th.one}: ${n} people, ${n} ${th.many}.`;
+    return tr`Everyone has one ${th.one}: ${n} people, ${n} ${th.many}.`;
   },
   donePic: t => thingSvg(t.thing, 'ec-done-pic'),
   model(t) {
     const th = THINGS[t.thing];
-    if (t.phase === 'watch') return 'Tap “Show me” and watch Teddy.';
+    if (t.phase === 'watch') return tr('Tap “Show me” and watch Teddy.');
     if (t.phase === 'count')
-      return `Count the people: ${sitting(t).length}. Take ${sitting(t).length} ${th.many}.`;
+      return tr`Count the people: ${sitting(t).length}. Take ${sitting(t).length} ${th.many}.`;
     const left = needs(t);
-    if (left.length) return `${name(t, left[0])} still needs one ${th.one}.`;
-    return 'Everyone has one. Tap “Does everyone have one?”.';
+    if (left.length) return tr`${name(t, left[0])} still needs one ${th.one}.`;
+    return tr('Everyone has one. Tap “Does everyone have one?”.');
   },
   cue(t) {
     if (t.phase === 'watch')
@@ -161,13 +164,13 @@ export default {
       return html`<div class="ec ec-watch">
         <div class="ec-row">
           <div class="ec-teddy" aria-hidden="true">${raw(teddy({ mood: 'happy' }))}</div>
-          <div class="ec-table ec-demo" role="group" aria-label="Teddy’s table">
+          <div class="ec-table ec-demo" role="group" aria-label="${tr`Teddy’s table`}">
             ${t.demo.seats.map(
               (p, i) =>
                 html`<div
                   class="ec-seat"
                   role="img"
-                  aria-label="${kid(p).name}${t.demo.given[i] ? `: has a ${th.one}` : ''}"
+                  aria-label="${kid(p).name}${t.demo.given[i] ? tr`: has a ${th.one}` : ''}"
                 >
                   ${raw(seatSvg(p, t.demo.given[i] ? t.thing : null))}<b>${kid(p).name}</b>
                 </div>`
@@ -175,17 +178,17 @@ export default {
           </div>
         </div>
         ${all
-          ? html`<button class="big-btn go ec-next" data-act="ecNext">Now my table</button>`
-          : html`<button class="big-btn ec-show" data-act="ecWatch">▶ Show me</button>`}
+          ? html`<button class="big-btn go ec-next" data-act="ecNext">${tr`Now my table`}</button>`
+          : html`<button class="big-btn ec-show" data-act="ecWatch">${tr`▶ Show me`}</button>`}
       </div>`;
     }
     const last = t.seats.length - 1;
-    const seats = html`<div class="ec-table" role="group" aria-label="The snack table">
+    const seats = html`<div class="ec-table" role="group" aria-label="${tr`The snack table`}">
       ${t.seats.map((p, i) => {
         const has = t.given[i],
           label = p
-            ? `${kid(p).name}: ${has ? `has a ${th.one}` : `no ${th.one} yet`}`
-            : 'Empty chair: nobody is sitting here yet';
+            ? `${kid(p).name}: ${has ? tr`has a ${th.one}` : tr`no ${th.one} yet`}`
+            : tr('Empty chair: nobody is sitting here yet');
         return html`<button
           class="ec-seat ${p ? '' : 'empty'} ${has ? 'has' : ''} ${i === last && t.joined
             ? 'joined'
@@ -196,14 +199,14 @@ export default {
           aria-label="${label}"
           ${t.phase === 'count' ? html`disabled` : ''}
         >
-          ${raw(seatSvg(p, has ? t.thing : null))}<b>${p ? kid(p).name : 'Empty chair'}</b>
+          ${raw(seatSvg(p, has ? t.thing : null))}<b>${p ? kid(p).name : tr('Empty chair')}</b>
         </button>`;
       })}
     </div>`;
     if (t.phase === 'count')
       return html`<div class="ec ec-count">
         ${seats}
-        <div class="ec-numbers" role="group" aria-label="How many ${th.many} to take?">
+        <div class="ec-numbers" role="group" aria-label="${tr`How many ${th.many} to take?`}">
           ${[2, 3, 4, 5, 6, 7].map(
             n =>
               html`<button class="ec-number" data-act="ecCount" data-arg="${n}">
@@ -220,24 +223,26 @@ export default {
           data-act="ecPick"
           data-drag="thing"
           aria-pressed="${t.held}"
-          aria-label="${th.many} in the tray: ${t.stack}"
+          aria-label="${tr`${th.many} in the tray: ${t.stack}`}"
           ${kept(!t.stack, 'card')}
         >
           ${raw(stackSvg(t.thing, t.stack))}<span
             >${st.done
-              ? `${t.stack} left in the tray`
+              ? tr`${t.stack} left in the tray`
               : `${t.stack} ${t.stack === 1 ? th.one : th.many}`}</span
           >
         </button>
         ${t.step >= 2 && !st.done
-          ? html`<button class="soft-btn ec-more" data-act="ecMore">＋ Get one more</button>
+          ? html`<button class="soft-btn ec-more" data-act="ecMore">${tr`＋ Get one more`}</button>
               <button class="soft-btn ec-back" data-act="ecBack" ${t.stack ? '' : html`disabled`}>
-                − Put one back
+                ${tr`− Put one back`}
               </button>`
           : ''}
         ${st.done
           ? ''
-          : html`<button class="big-btn go ec-check" data-act="ecCheck">✓ Does everyone have one?</button>`}
+          : html`<button class="big-btn go ec-check" data-act="ecCheck">
+              ${tr`✓ Does everyone have one?`}
+            </button>`}
       </div>
     </div>`;
   },
@@ -248,7 +253,7 @@ export default {
       const i = t.demo.given.indexOf(false);
       if (i < 0) return;
       t.demo.given[i] = true;
-      st.sayNow = `Teddy: “One ${THINGS[t.thing].one} for ${kid(t.demo.seats[i]).name}.”`;
+      st.sayNow = tr`Teddy: “One ${THINGS[t.thing].one} for ${kid(t.demo.seats[i]).name}.”`;
       return 'step';
     },
     ecNext(t, st) {
@@ -262,7 +267,7 @@ export default {
       t.stack = +n;
       t.taken = +n;
       t.phase = 'set';
-      st.sayNow = `You took ${n} ${THINGS[t.thing].many}.`;
+      st.sayNow = tr`You took ${n} ${THINGS[t.thing].many}.`;
       return 'step';
     },
     ecPick(t, st) {
@@ -278,22 +283,22 @@ export default {
       if (!(i in t.seats)) return;
       t.held = false;
       if (!t.seats[i]) {
-        st.sayNow = `Nobody is sitting there yet. A ${th.one} is for a person.`;
+        st.sayNow = tr`Nobody is sitting there yet. A ${th.one} is for a person.`;
         return 'miss';
       }
       if (t.given[i]) {
-        st.sayNow = `${name(t, i)} already has a ${th.one}.`;
+        st.sayNow = tr`${name(t, i)} already has a ${th.one}.`;
         return 'miss';
       }
       if (!t.stack) {
-        st.sayNow = `The tray is empty.${t.step >= 2 ? ' Get one more from the cupboard.' : ''}`;
+        st.sayNow = tr`The tray is empty.${t.step >= 2 ? tr(' Get one more from the cupboard.') : ''}`;
         return 'step';
       }
       t.stack--;
       t.given[i] = true;
       t.moves.push(i);
       t.checked = false;
-      st.sayNow = `One ${th.one} for ${name(t, i)}.`;
+      st.sayNow = tr`One ${th.one} for ${name(t, i)}.`;
       return 'step';
     },
     // Change my answer: the last one given goes back to the tray.
@@ -304,20 +309,20 @@ export default {
       t.given[i] = false;
       t.stack++;
       t.moves = t.moves.filter(x => x !== i);
-      st.sayNow = `The ${THINGS[t.thing].one} goes back to the tray.`;
+      st.sayNow = tr`The ${THINGS[t.thing].one} goes back to the tray.`;
       return 'step';
     },
     ecMore(t, st) {
       if (st.done || t.phase !== 'set') return;
       t.stack++;
-      st.sayNow = `One more ${THINGS[t.thing].one} from the cupboard.`;
+      st.sayNow = tr`One more ${THINGS[t.thing].one} from the cupboard.`;
       return 'step';
     },
     ecBack(t, st) {
       if (st.done || t.phase !== 'set' || !t.stack) return;
       t.stack--;
       t.held = false;
-      st.sayNow = `One ${THINGS[t.thing].one} goes back in the cupboard.`;
+      st.sayNow = tr`One ${THINGS[t.thing].one} goes back in the cupboard.`;
       return 'step';
     },
     // The check: someone without one says so; when everyone has one, the next person joins. Once
@@ -328,18 +333,23 @@ export default {
         left = needs(t);
       if (left.length) {
         st.wrongId = String(left[0]);
-        st.wrongSay = `${name(t, left[0])}: “I still need a ${th.one}!”`;
+        st.wrongSay = tr`${name(t, left[0])}: “I still need a ${th.one}!”`;
         return 'wrong';
       }
       if (!t.joined) {
         const last = t.seats.length - 1;
         t.joined = true;
         t.seats[last] = t.joiner;
-        st.sayNow = `Everyone has one. Look: ${name(t, last)} is coming to sit down!`;
+        st.sayNow = tr`Everyone has one. Look: ${name(t, last)} is coming to sit down!`;
         return 'step';
       }
       if (t.step >= 2 && t.stack) {
-        st.sayNow = `Everyone has one, and ${t.stack} ${t.stack === 1 ? th.one : th.many} ${t.stack === 1 ? 'is' : 'are'} left in the tray. Put ${t.stack === 1 ? 'it' : 'them'} back in the cupboard.`;
+        st.sayNow = trn(
+          t.stack,
+          'Everyone has one, and {n} {thing} is left in the tray. Put it back in the cupboard.',
+          'Everyone has one, and {n} {thing} are left in the tray. Put them back in the cupboard.',
+          { thing: t.stack === 1 ? th.one : th.many }
+        );
         return 'step';
       }
       return 'right';
@@ -349,5 +359,5 @@ export default {
     if (drag !== 'thing' || !drop.startsWith('seat:') || t.phase !== 'set') return;
     return this.act.ecGive(t, st, drop.slice(5));
   },
-  praise: () => 'Enough for everyone!'
+  praise: () => tr('Enough for everyone!')
 };

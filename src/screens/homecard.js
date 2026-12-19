@@ -2,6 +2,7 @@
 // Save keeps the card for later, Print prints only the card, Done for today puts it away until tomorrow.
 // Nothing here records how the child did: a card being done says only that a grown-up marked it done.
 import { html } from '../core/html.js';
+import { tr, lowerFirst } from '../core/i18n.js';
 import { getState, update } from '../core/store.js';
 import { render } from '../core/app.js';
 import { goalById } from '../data/goals.js';
@@ -27,46 +28,46 @@ export function homeCard(id, place) {
     <p class="home-steps">${c.steps}</p>
     <dl class="home-facts">
       <div>
-        <dt>You need</dt>
+        <dt>${tr('You need')}</dt>
         <dd>${c.need}</dd>
       </div>
       <div>
-        <dt>Words to use</dt>
+        <dt>${tr('Words to use')}</dt>
         <dd>${c.say}</dd>
       </div>
       <div>
-        <dt>Their answer can be</dt>
+        <dt>${tr('Their answer can be')}</dt>
         <dd>${c.answer}</dd>
       </div>
       <div>
-        <dt>If nothing happens yet</dt>
+        <dt>${tr('If nothing happens yet')}</dt>
         <dd>${c.stuck}</dd>
       </div>
     </dl>
-    <p class="home-game small">Goes with the game ${goalById(id)?.activity || ''}.</p>
+    <p class="home-game small">${tr('Goes with the game {game}.', { game: goalById(id)?.activity || '' })}</p>
     <div class="home-actions">
       ${hasRehearsal(id)
         ? html`<button class="soft-btn" data-act="rehearse" data-arg="${id}">
-            <span aria-hidden="true">▶</span> Show me one turn
+            <span aria-hidden="true">▶</span> ${tr('Show me one turn')}
           </button>`
         : ''}
       <button class="soft-btn" data-act="homeSave" data-arg="${id}" aria-pressed="${saved}">
-        <span aria-hidden="true">${saved ? '✓' : '💾'}</span> ${saved ? 'Saved' : 'Save'}
+        <span aria-hidden="true">${saved ? '✓' : '💾'}</span> ${saved ? tr('Saved') : tr('Save')}
       </button>
       <button class="soft-btn" data-act="homePrint" data-arg="${id}">
-        <span aria-hidden="true">🖨</span> Print
+        <span aria-hidden="true">🖨</span> ${tr('Print')}
       </button>
       <button class="soft-btn" data-act="homeDone" data-arg="${id}" aria-pressed="${done}">
-        <span aria-hidden="true">✓</span> Done for today
+        <span aria-hidden="true">✓</span> ${tr('Done for today')}
       </button>
     </div>
     <p class="home-status small" role="status">
       ${done
-        ? 'Marked done for today.'
+        ? tr('Marked done for today.')
         : saved
           ? place === 'offer'
-            ? 'Saved. You can find it again in Grown-ups → Today.'
-            : 'Saved on this device.'
+            ? tr('Saved. You can find it again in Grown-ups → Today.')
+            : tr('Saved on this device.')
           : ''}
     </p>
   </article>`;
@@ -79,7 +80,7 @@ export const offerFor = goalIds => goalIds.find(g => HOME_CARDS[g] && !doneToday
 export function homeOffer(id, open) {
   if (!HOME_CARDS[id]) return '';
   const c = HOME_CARDS[id];
-  return html`<section class="home-offer" aria-label="Try it at home">
+  return html`<section class="home-offer" aria-label="${tr('Try it at home')}">
     <button
       class="home-offer-btn"
       data-act="homeOpen"
@@ -88,8 +89,8 @@ export function homeOffer(id, open) {
     >
       <span aria-hidden="true">🏡</span>
       <span
-        ><b>Try it at home</b> <span class="small">(optional, for a grown-up)</span><br />${c.when} ·
-        ${c.aim.toLowerCase()}</span
+        ><b>${tr('Try it at home')}</b> <span class="small">${tr('(optional, for a grown-up)')}</span
+        ><br />${c.when} · ${lowerFirst(c.aim)}</span
       >
     </button>
     <div id="home-offer-card" ${open ? '' : 'hidden'}>${open ? homeCard(id, 'offer') : ''}</div>

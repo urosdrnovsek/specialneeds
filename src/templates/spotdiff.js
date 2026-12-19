@@ -2,6 +2,7 @@
 // changed in a few places; the child finds each one by tapping it (in either picture). The strategy
 // taught is careful, place-by-place comparison: look at one place on the left, then the same place on
 // the right. Help lights up the shelf to check. There is no timer.
+import { tr } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { picture, label } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
@@ -49,7 +50,7 @@ const THINGS = [
   'trumpet',
   'basket'
 ];
-const where = i => `${i < 4 ? 'top' : 'bottom'} shelf`;
+const where = i => tr`${i < 4 ? 'top' : 'bottom'} shelf`;
 
 export default {
   id: 'spot',
@@ -70,11 +71,11 @@ export default {
   },
   say: t =>
     t.found.length
-      ? `${t.diffs.length - t.found.length} more!`
-      : `Find ${t.diffs.length} things that are different.`,
+      ? tr`${t.diffs.length - t.found.length} more!`
+      : tr`Find ${t.diffs.length} things that are different.`,
   model: t => {
     const i = t.diffs.find(d => !t.found.includes(d));
-    return `Look at the ${where(i)}. Check one place at a time: left, then right.`;
+    return tr`Look at the ${where(i)}. Check one place at a time: left, then right.`;
   },
   cue: t => `.spot-right [data-arg="${t.diffs.find(d => !t.found.includes(d))}"]`,
   view(t, st) {
@@ -82,7 +83,7 @@ export default {
       html`<div
         class="spot-pic spot-${side}"
         role="group"
-        aria-label="${side === 'left' ? 'First picture' : 'Second picture'}"
+        aria-label="${side === 'left' ? tr('First picture') : tr('Second picture')}"
       >
         ${raw(SHELVES)}
         ${SPOTS.map(({ x, y }, i) => {
@@ -94,7 +95,7 @@ export default {
             style="left:${((x - 44) / 400) * 100}%;top:${((y - 80) / 250) * 100}%"
             data-act="look"
             data-arg="${i}"
-            aria-label="${where(i)}, place ${(i % 4) + 1}: ${id ? label(id) : 'nothing'}"
+            aria-label="${tr`${where(i)}, place ${(i % 4) + 1}: ${id ? label(id) : 'nothing'}`}"
           >
             ${id ? picture(id) : ''}
           </button>`;
@@ -105,7 +106,7 @@ export default {
         ${t.diffs.map(
           (_, i) => html`<span class="spot-dot ${i < t.found.length ? 'on' : ''}" aria-hidden="true"></span>`
         )}
-        <b>${t.found.length} of ${t.diffs.length} found</b>
+        <b>${tr`${t.found.length} of ${t.diffs.length} found`}</b>
       </p>
       <div
         class="spot-pair ${st.level >= 2
@@ -122,14 +123,14 @@ export default {
       if (t.found.includes(i) || t.found.length === t.diffs.length) return;
       if (!t.diffs.includes(i)) {
         st.wrongId = String(i);
-        st.wrongSay = 'Those look the same. Look again.';
+        st.wrongSay = tr('Those look the same. Look again.');
         return 'wrong';
       }
       t.found.push(i);
       if (t.found.length === t.diffs.length) return 'right';
-      st.sayNow = `Yes! ${t.diffs.length - t.found.length} more.`;
+      st.sayNow = tr`Yes! ${t.diffs.length - t.found.length} more.`;
       return 'step';
     }
   },
-  praise: t => `You found all ${t.diffs.length}! Careful looking.`
+  praise: t => tr`You found all ${t.diffs.length}! Careful looking.`
 };

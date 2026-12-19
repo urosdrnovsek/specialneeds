@@ -1,0 +1,241 @@
+# src/screens/rehearsal.js
+785581c6	{n} … {name} schaut auf die Snacks.
+d22a26ef	{name} hat nach {n} Sekunden gezeigt. Hören Sie auf zu zählen und reagieren Sie auf das Zeigen.
+dabd39d7	{name} zeigt
+0c4e8132	Ein Beispiel von einer Minute: was Sie sagen, wie lange Sie warten und was Sie tun, wenn Ihr Kind zeigt statt zu sprechen.
+bbfa773e	Schließen
+e9b450d1	Fertig
+cc4e0827	Für Erwachsene · etwa eine Minute
+5e337f99	Jetzt zu zählen beginnen.
+abd98bf9	Schritt {n} von {all}
+a0f08d90	Das Warten noch einmal ansehen
+b42307fc	Sie:
+# src/art/actions.js
+fcd76105	Nochmal
+7c9d6bf3	Pause
+3b0f049a	Antwort ändern
+355bcc57	Fertig
+c47ae153	Hilfe
+48f88ac3	Etwas anderes
+# src/art/children.js
+39c9f980	Mit meinem Tablet fragen
+038264bf	Ruhiger Körper
+77343daa	Konzentrationsspiele
+cfb3cde7	Hallo! Ich sehe dich!
+ca4fa61a	Hallo! Ich spreche mit meinem Tablet.
+7ca0107d	Hallo! Schritt, Schritt, Schritt!
+6905f34d	Hallo! Schau, wie mein Kreisel sich dreht!
+c1f848ee	Hallo! Ich höre dich mit meinen Hörgeräten.
+7889e3a5	Hallo! Ich bin Leo. Brumm, brumm!
+2567b15b	Hallo! Mein Gehörschutz hält es leise.
+1dcbb3ef	Hallo! Tipp, tipp macht mein Stock.
+d9f4fba4	Ich weiß nicht, wie ich in der Pause mitspielen kann, deshalb spiele ich oft allein.
+afb63bf8	Im Unterricht schaue ich ständig herum. Ich kann nicht bei der Aufgabe bleiben, die mir die Lehrerin gibt.
+59d6604e	Mitmachen
+166de5d4	Buchstaben und Laute sind schwer für mich, wenn wir lesen lernen.
+db954c3a	Mein Körper macht nicht, was ich plane. Fangen, Balancieren und den Reißverschluss meiner Jacke zumachen sind schwer.
+f82f5766	Meine Freunde verstehen nicht immer, was ich sagen will.
+c7fc2c90	Zahlenspiele
+085e9b82	Beim Rechnen geraten mir die Zahlen im Kopf durcheinander.
+b09d133e	Planen und bewegen
+d63139c2	Üben, um das zu bitten, was du willst, und um Hilfe
+e1b0d48d	Konzentration üben: schauen, hören und prüfen
+108723a9	Üben, Laute zu hören und Buchstaben zuzuordnen
+5e570cfe	Mitmachen und Abwechseln üben
+8d513795	Neue Wörter, Geschichten und Anweisungen üben
+b1f1c0ca	Üben, große Gefühle zu bemerken und ruhig zu werden
+d8fcf9c0	Bewegungen planen üben, Schritt für Schritt
+5589b14c	Zahlen sehen und Weiterzählen üben
+3be0810e	Laute und Buchstaben
+fe1b92ff	Die Lehrerin sagt viele Wörter, die ich nicht kenne, und dann weiß ich nicht, was ich tun soll.
+621d936b	Diese Spiele helfen mir, um das zu bitten, was ich will, und um Hilfe zu bitten, wenn ich nicht weiterkomme.
+fa76f2a0	Diese Spiele helfen mir, jeden Laut in einem Wort zu hören, ihn Buchstaben zuzuordnen und das Wort zu lesen und zu verwenden.
+acab8ef9	Diese Spiele helfen mir, Wörter zu lernen, Geschichten zu genießen, sie nachzuerzählen und Anweisungen zu folgen.
+0f162a15	Diese Spiele helfen mir, genau hinzuschauen, zuzuhören und meine Arbeit zu prüfen.
+09bb7043	Diese Spiele helfen mir zu merken, wie groß meine Gefühle sind, meinen Körper zu beruhigen, mich vorzubereiten, wenn sich ein Plan ändert, und zu sagen, wie ich mich fühle.
+6ee06845	Diese Spiele helfen mir, eine Bewegung zu planen, Alltagsaufgaben Schritt für Schritt zu erledigen und sie zu prüfen.
+e89863e0	Diese Spiele helfen mir zu üben, was ich Freunden sage und wie man sich abwechselt.
+44393109	Diese Spiele helfen mir, Zahlen zu sehen, 10 zu bilden und weiterzuzählen.
+95148038	Wenn es in der Klasse laut wird, spürt mein Körper zu viel und ich kann mich nicht beruhigen.
+398f4e17	Wörter und Geschichten
+# src/art/choices.js
+3792e942	A B C ✓
+d0a4fdc6	AAARGH!
+6de682ed	Nochmal!
+6a28541c	ahh …
+64d3cf73	und loslassen
+12fb7d38	Alles okay?
+746dfb95	Schlechte Idee!
+c1e24b10	Darf ich mitspielen?
+5cea2c6d	SCHUMMLER!
+3471b2b8	KRACH!
+f08bdc8d	Gutes Spiel!
+0c4d5e8e	HA HA!
+d84d06de	Hilfe, bitte!
+7d03c0de	Ich bin aufgeregt.
+47d3b078	Gefällt mir!
+3ceb26e2	ein … aus …
+10e93828	Schau mal.
+cc30b53d	Schau!
+815e677a	Bin ich dran?
+2ac9f978	Meins auch!
+647e0003	MEINS!
+e3bf9c60	MEIN SPIEL!
+c468e797	Nächstes Spiel?
+ed250f9c	Ich nicht!
+bfe02031	PENG!
+1cb9c15e	pssst …
+4007c406	KLINGEL!
+aee389d4	Setzt du dich zu uns?
+22959ede	Entschuldigung!
+34b8c795	matsch!
+422ef418	Probier beides!
+ca82b526	Hässlich!
+3764ad93	Wo?
+da76d000	Du zuerst!
+4ae636cc	z z z
+# src/core/age.js
+e64f3924	Entdeckerspiele mit eigenem Aussehen, dazu schwerere Versionen der anderen
+268dac46	Missionslabor-Spiele mit eigenem Aussehen, dazu schwerere Versionen der anderen
+76c69c0e	Kurze, einfache Spiele mit vielen Bildern
+# src/core/store.js
+f4289668	Diese Gerätesicherung enthält keine Übung aus der Spiele-App. Stellen Sie sie in der klassischen Bibliothek wieder her: My practice → Keep your practice safe.
+0633fb53	Diese Datei ist keine Übungsdatei von Spot & Match.
+51c82f1c	Diese Übungsdatei konnte nicht gelesen werden.
+# src/engine/help.js
+d5545dea	Leuchten
+dad0d047	Ohne Hinweis im Spiel
+f79a2842	Zeigen
+d97d1ee3	Vormachen
+# src/engine/progress.js
+49415724	„{0}“ braucht im Moment viel Hilfe. Versuchen Sie weniger Übungsinhalte, den fehlerfreien Hilfestil oder üben Sie zuerst mit echten Gegenständen.
+24ff22b9	{"one":"{n} Übungsinhalt in „{goal}“ hat auf dem Bildschirm 3-mal hintereinander geklappt. Prüfen Sie ihn im echten Leben, bevor Sie ihn als gelernt markieren.","other":"{n} Übungsinhalte in „{goal}“ haben auf dem Bildschirm 3-mal hintereinander geklappt. Prüfen Sie sie im echten Leben, bevor Sie sie als gelernt markieren."}
+cda66cbd	Nach einem Hinweis im Spiel
+d4e14379	Nachdem das Spiel die Antwort gezeigt hat
+cd01befa	Allein
+0c5d0c82	Allein nach einem weiteren Versuch
+81e353a1	Zusammen mit einem Erwachsenen
+# src/engine/session.js
+19e289ef	hat noch nichts zum Üben
+b16861a7	ist nicht in dieser App
+1d62a788	gibt es vorerst nur auf Englisch
+5586cbd5	braucht mehr gelernte Buchstaben
+# src/rewards/index.js
+7766e534	{count} geplatzt
+8e76e32d	{name} spielt: {instrument}
+06d3b146	eine Blume
+64110922	ein Samen
+f83fdeda	ein Trieb
+4a2dbff5	Nochmal: das Lied noch einmal hören
+9ccab1a6	Banjo
+48b104cb	Glocken
+c763b213	Blase
+58356fb4	Seifenblasen
+93ef455d	Seifenblasen zum Platzenlassen
+9d941e7c	Lied nachspielen
+1804bfc9	Trommel
+91213d3c	Blumengarten
+22942b7c	Gitarre
+4ec00394	So wird gespielt
+968143af	Es wächst! Gieß es nochmal.
+78cd2ebb	Hör zu und schau …
+22b3bc77	Musikkreis
+f29be6e4	Hoppla! Hör nochmal zu.
+5c07d1e4	Klavier
+de0b4e42	Pflanz zuerst einen Samen.
+d987e0cb	Pflanz die Samen und gieß sie!
+99928bd9	Gepflanzt! Pflanz den nächsten oder gieß ihn.
+bbcfa8c1	Zusammen spielen
+bee515f4	Lass die Seifenblasen platzen!
+72543b04	Topf {n}: {state}
+c2c36709	Saxofon
+505d6a6a	Samen
+1dabdb84	Die Töne sind aus. Ein Erwachsener kann sie in den Einstellungen einschalten.
+af6d5cbe	Nimm die Samen und pflanz einen in jeden Topf.
+5f786778	Nimm zuerst die Samen.
+10484be6	Nimm die Gießkanne.
+b5fc1baa	Tippe auf deine Freunde und mach Musik!
+c1761162	Der blüht schon!
+e0c0a4ac	In diesem Topf ist ein Samen. Er braucht Wasser.
+562540cd	Trompete
+06384a70	Geige
+de9b1be4	Wasser
+59b3490d	Gieß sie, bis alle blühen.
+aec89426	Du hast das Lied nachgespielt!
+531ae551	Dein Garten ist voller Blumen!
+b13be081	Du bist dran: {done} von {n}
+5ca73644	{"one":"Du bist dran! Spiel das Lied: 1 Ton.","other":"Du bist dran! Spiel das Lied: {n} Töne."}
+# src/templates/ask.js
+e8df0579	{0} … Sag auch „Ich möchte“.
+293c381c	{0} … Was möchtest du?
+0ef13eb6	{0} {1}! Teddy hat wieder angehalten.
+477fdfe8	{0} Bitte schön!
+576ae46b	{0} Schau dir dein Spielzimmer an!
+7388d667	{0} von {1}
+5bc21f44	{0} Teddy gibt dir … das hier: {1}?
+370d8f0a	{0}: aufheben, dann tippen auf: {1}
+fefe2393	Bett
+1f7a75f5	Bum, bum, bum! Teddy tanzt.
+96e93030	Bum!
+a3f39d35	Satz löschen
+9fdffc92	Wolken
+9614f6ed	KRACH! Der Turm fällt um.
+08ad4a56	Lass den Drachen zu den Wolken steigen!
+97735c44	Gib Teddy den Ballon.
+6b85469f	Gib Teddy den Korb
+34d53385	Reifen
+6c34821c	Ich möchte
+c5575583	Ich möchte … {0}.
+0c574be2	Wenn du nicht das hier wolltest: {0}, tippe auf „Nein“.
+38eacc1c	Im Reifen! Was für ein Wurf!
+9cd2c835	Turm umwerfen
+7c45227d	Teddy hochschweben lassen
+ddc45ce7	Bauen wir einen Turm, so groß wie Teddy! Bitte um mehr Klötze.
+de2a1743	Füllen wir Teddys Korb mit Äpfeln. Bitte um mehr Äpfel!
+e7c95b4c	mehr
+1bc12a2c	Mehr. Ich möchte mehr.
+9b7525b7	Bring es dorthin: {0} → {1}.
+49242e1a	Gute Nacht, Teddybär. Pssst!
+29db8bd5	Nein, ich möchte: {0}
+076eb912	Nein, ich möchte: {0}. Hoppla! Entschuldigung, hier ist: {1}.
+4b405683	Tippe jetzt auf: {0}.
+f1423624	von {0}
+9012c45d	Teller
+f8d7253f	Spiel die Trommel: tippe 3-mal darauf!
+0eb196d6	Spielzimmer
+597e95c6	Leg den Apfel auf Teddys Teller.
+2af3a123	Stell das Auto oben auf die Rampe!
+4f84d9e2	Leg den Teddybären ins Bett.
+05ba9423	Rampe
+80637186	Zeig Teddy die Puppe.
+40933c40	Etwas anderes? Teddy bringt andere Spielsachen.
+bbbdd5fc	Satz sprechen
+68c7f956	Tippe auf: {0}.
+48f60d9c	Tippe auf die Karten, um einen Satz zu bauen
+fd0ef5db	Tippe auf die Trommel
+78ede2e9	Teddy
+07c9c050	Teddy hat dir das gegeben: {0}
+3d4ea816	Teddy hat dir das gegeben: {0}. Du wolltest: {1}.
+9f130179	Teddy hat dir das gegeben: {0}. Wolltest du das?
+048e3b8f	Teddy hat viele Ballons! Tippe auf Teddy, damit er hochschwebt.
+ec9b060a	Teddy hält den Ballon. Teddy ist so froh!
+2dfe905d	Teddy sagt: „Danke! Äpfel für alle!“
+d87c366c	Teddy hat angehalten. Bitte um mehr: {0}!
+d0348514	Teddy möchte viele Ballons. Bitte um mehr Ballons!
+db2d03b1	Teddys Regal: {0}
+cdffda60	{0} kommt hierhin: {1}.
+9d59f5d5	Der Apfel liegt auf Teddys Teller. Teddy sagt: „Danke! Lecker!“
+45250ecb	Der Korb ist voll! Gib Teddy den Korb.
+8750b4c3	Die Puppe sagt Hallo. Teddy lacht!
+050ea142	Der Turm ist so groß wie Teddy! Wirf ihn um!
+da20c00f	Wirf den Ball in den Reifen!
+fe83b728	Hoch, hoch, hoch! Der Drache fliegt am Himmel.
+11952d67	Juhu! Das Auto saust die Rampe hinunter.
+26f50c3c	Mit welchem Spielzeug möchtest du spielen? Frag Teddy mit der Tafel.
+40d79410	Huiii! Teddy schwebt mit den Ballons hoch.
+cd468ccf	Ja, das ist auch gut
+24be6e07	Ja, das ist auch gut: {0}. Bitte schön!
+abb7438c	Du hast {0}-mal um mehr gebeten. Mehr, mehr, mehr!
+4926e184	Du hast darum gebeten: {0}, und du hast damit gespielt.
+b1ff9c9b	Du hast Teddy „Nein“ gesagt und nochmal gefragt. So hat es geklappt!
+3a434d83	Dein Satz

@@ -11,6 +11,7 @@
 // Ages 8–12 play in the art club's studio, and a friend (the one whose course it is) helps instead
 // of Teddy.
 // Every answer is a good one. The grown-up can see which way the child chose (it is kept with the turn).
+import { tr, localize } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { pickTarget } from '../engine/session.js';
 import { bandOf } from '../core/age.js';
@@ -79,6 +80,7 @@ export const SCENES = {
     }
   }
 };
+localize(SCENES, '*');
 // Where the missing thing might be (looking together after asking for help).
 const SPOTS = {
   table: {
@@ -94,6 +96,7 @@ const SPOTS = {
     pic: `<path d="M8 6H56" stroke="${O}" stroke-width="3" stroke-linecap="round"/><path d="M10 6Q14 32 8 58H30Q26 32 30 6Z" fill="#7a5fb0" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/><path d="M34 6Q38 32 34 58H56Q50 32 54 6Z" fill="#7a5fb0" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/>`
   }
 };
+localize(SPOTS, '*');
 
 // ---------- the parts of the picture: before, and after the tool was used ----------
 // Each part is drawn in a 100 × 100 box. Brush strokes and sponge prints stay inside the shape.
@@ -215,7 +218,7 @@ function roomArt(t) {
 
 const tray = t => t.tool;
 /** Who helps: Teddy, or (ages 8–12) the friend in the art studio. */
-const helper = t => (t.helper && KIDS.find(k => k.id === t.helper)?.name) || 'Teddy';
+const helper = t => (t.helper && KIDS.find(k => k.id === t.helper)?.name) || tr('Teddy');
 export default {
   id: 'missing',
   icon: `<svg viewBox="0 0 64 64" aria-hidden="true" class="act-icon"><rect x="6" y="8" width="40" height="32" fill="#fff" stroke="${O}" stroke-width="3"/><circle cx="20" cy="22" r="7" fill="#f4c430" stroke="${O}" stroke-width="2"/><path d="M30 40L44 26" stroke="${O}" stroke-width="2" stroke-dasharray="3 3"/><circle cx="48" cy="46" r="13" fill="#4f7fd1" stroke="${O}" stroke-width="3"/><path d="M44 42Q44 37 48 37Q53 37 52 42Q51 45 48 46V49M48 53V54" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,
@@ -242,14 +245,15 @@ export default {
   },
   say(t) {
     const s = SCENES[t.scene];
-    if (t.phase === 'choose') return `${s.problem} What will you do?`;
-    if (t.phase === 'look') return `${helper(t)}: “Let’s look together. Where could it be?”`;
-    const verb = s.doing === 'paint' ? 'Paint the picture' : 'Water the plants',
+    if (t.phase === 'choose') return tr`${s.problem} What will you do?`;
+    if (t.phase === 'look') return tr`${helper(t)}: “Let’s look together. Where could it be?”`;
+    const verb = s.doing === 'paint' ? tr('Paint the picture') : tr('Water the plants'),
       toolName = t.tool === 'can' ? 'watering can' : t.tool,
       part = s.doing === 'paint' ? 'part' : 'plant';
-    if (t.done.length || t.held) return `${verb}: tap the next ${part}, or drag the ${toolName} there.`;
-    const start = t.how === 'ask' ? `${helper(t)}: “Here you are!” ` : t.how === 'help' ? 'Found it! ' : '';
-    return `${start}${verb} with the ${toolName}: tap it, then tap a ${part}.`;
+    if (t.done.length || t.held) return tr`${verb}: tap the next ${part}, or drag the ${toolName} there.`;
+    const start =
+      t.how === 'ask' ? tr`${helper(t)}: “Here you are!” ` : t.how === 'help' ? tr('Found it! ') : '';
+    return tr`${start}${verb} with the ${toolName}: tap it, then tap a ${part}.`;
   },
   doneSay: t => SCENES[t.scene].done[t.how].replace('HELPER', helper(t)),
   donePic: t => (t.how === 'finish' ? actionPic('finished') : toolPic(t.tool, 'ms-done-pic')),
@@ -258,11 +262,11 @@ export default {
   model(t) {
     const s = SCENES[t.scene];
     if (t.phase === 'choose')
-      return `Any of these works: “${s.ask}”, ${s.use.toLowerCase()}, ask for help, or say you are finished.`;
-    if (t.phase === 'look') return `Look ${SPOTS[t.hidden].word.toLowerCase()}.`;
-    if (!t.held) return `Tap the ${t.tool === 'can' ? 'watering can' : t.tool} to pick it up.`;
+      return tr`Any of these works: “${s.ask}”, ${s.use.toLowerCase()}, ask for help, or say you are finished.`;
+    if (t.phase === 'look') return tr`Look ${SPOTS[t.hidden].word.toLowerCase()}.`;
+    if (!t.held) return tr`Tap the ${t.tool === 'can' ? 'watering can' : t.tool} to pick it up.`;
     const next = s.parts.find(p => t.parts.includes(p.id) && !t.done.includes(p.id));
-    return next ? `Now tap ${next.word}.` : '';
+    return next ? tr`Now tap ${next.word}.` : '';
   },
   // All three answers are good. The help glow shows asking for it (the most direct way) only when a
   // grown-up asks the game for help.
@@ -284,18 +288,20 @@ export default {
     const s = SCENES[t.scene];
     const room = html`<div class="ms-room-box">
       <p class="visually-hidden">
-        ${s.problem}
-        ${t.scene === 'paint'
-          ? 'On the table: paint pots, an empty brush jar and a sponge. A blank sheet of paper is on the wall.'
-          : 'On the table: three plants in pots and a cup. The hook for the watering can is empty.'}
-        ${helper(t)} is standing by a box on the floor and a window with curtains.
+        ${tr`${s.problem} ${
+          t.scene === 'paint'
+            ? tr(
+                'On the table: paint pots, an empty brush jar and a sponge. A blank sheet of paper is on the wall.'
+              )
+            : tr('On the table: three plants in pots and a cup. The hook for the watering can is empty.')
+        } ${helper(t)} is standing by a box on the floor and a window with curtains.`}
       </p>
       ${raw(roomArt(t))}
     </div>`;
     if (t.phase === 'choose')
       return html`<div class="ms ms-choose">
         ${room}
-        <div class="ms-choices" role="group" aria-label="What will you do?">
+        <div class="ms-choices" role="group" aria-label="${tr`What will you do?`}">
           <button class="ms-choice ms-ask" data-act="msAsk">
             <span class="ms-bubble">${raw(toolPic(s.missing))}</span><span>${s.ask}</span>
           </button>
@@ -303,17 +309,17 @@ export default {
             ${raw(toolPic(s.other))}<span>${s.use}</span>
           </button>
           <button class="ms-choice ms-help" data-act="msHelp">
-            ${actionPic('help')}<span>Help, please</span>
+            ${actionPic('help')}<span>${tr`Help, please`}</span>
           </button>
           <button class="ms-choice ms-finish" data-act="msFinish">
-            ${actionPic('finished')}<span>I’m finished</span>
+            ${actionPic('finished')}<span>${tr`I’m finished`}</span>
           </button>
         </div>
       </div>`;
     if (t.phase === 'look')
       return html`<div class="ms ms-look">
         ${room}
-        <div class="ms-spots" role="group" aria-label="Where could it be?">
+        <div class="ms-spots" role="group" aria-label="${tr`Where could it be?`}">
           ${Object.entries(SPOTS).map(([id, sp]) => {
             const seen = t.looked.includes(id);
             return html`<button
@@ -322,7 +328,9 @@ export default {
               data-arg="${id}"
               ${seen ? html`disabled` : ''}
             >
-              ${raw(svg(SPOTS[id].pic))}<span>${sp.word}</span>${seen ? html`<small>Not here</small>` : ''}
+              ${raw(svg(SPOTS[id].pic))}<span>${sp.word}</span>${seen
+                ? html`<small>${tr`Not here`}</small>`
+                : ''}
             </button>`;
           })}
         </div>
@@ -330,23 +338,27 @@ export default {
     // Using the tool on the picture (or the plants).
     const toolName = t.tool === 'can' ? 'watering can' : t.tool;
     return html`<div class="ms ms-use ms-${t.scene}">
-      <div class="ms-tray" role="group" aria-label="Your ${toolName}">
+      <div class="ms-tray" role="group" aria-label="${tr`Your ${toolName}`}">
         <button
           class="ms-tool ${t.held ? 'on' : ''}"
           data-act="msTool"
           data-drag="tool"
           aria-pressed="${t.held}"
-          aria-label="The ${toolName}"
+          aria-label="${tr`The ${toolName}`}"
         >
           ${raw(toolPic(t.tool))}
         </button>
         ${t.how === 'help'
           ? html`<p class="ms-note">
-              Found ${SPOTS[t.hidden].word.toLowerCase()}, together with ${helper(t)}.
+              ${tr`Found ${SPOTS[t.hidden].word.toLowerCase()}, together with ${helper(t)}.`}
             </p>`
           : ''}
       </div>
-      <div class="ms-paper" role="group" aria-label="${s.doing === 'paint' ? 'The picture' : 'The plants'}">
+      <div
+        class="ms-paper"
+        role="group"
+        aria-label="${s.doing === 'paint' ? tr('The picture') : tr('The plants')}"
+      >
         ${s.parts
           .filter(p => t.parts.includes(p.id))
           .map(p => {
@@ -358,8 +370,8 @@ export default {
               data-drop="p:${p.id}"
               aria-label="${p.word}${done
                 ? s.doing === 'paint'
-                  ? `: painted with the ${t.tool}`
-                  : ': watered, it has a flower'
+                  ? tr`: painted with the ${t.tool}`
+                  : tr(': watered, it has a flower')
                 : ''}"
             >
               ${raw(partArt(t.scene, p, done ? t.tool : null))}
@@ -404,7 +416,7 @@ export default {
       if (st.done || t.phase !== 'look' || !SPOTS[spot] || t.looked.includes(spot)) return;
       if (spot !== t.hidden) {
         t.looked.push(spot);
-        st.sayNow = `Not ${SPOTS[spot].word.toLowerCase()}.`;
+        st.sayNow = tr`Not ${SPOTS[spot].word.toLowerCase()}.`;
         return 'step';
       }
       t.tool = SCENES[t.scene].missing;
@@ -419,7 +431,7 @@ export default {
     msUse(t, st, part) {
       if (st.done || t.phase !== 'use' || !t.parts.includes(part)) return;
       if (!t.held) {
-        st.sayNow = `Pick up the ${t.tool === 'can' ? 'watering can' : t.tool} first.`;
+        st.sayNow = tr`Pick up the ${t.tool === 'can' ? 'watering can' : t.tool} first.`;
         return 'step';
       }
       if (!t.done.includes(part)) t.done.push(part);
@@ -431,5 +443,5 @@ export default {
     t.held = true;
     return this.act.msUse(t, st, drop.slice(2));
   },
-  praise: () => 'You solved it!'
+  praise: () => tr('You solved it!')
 };

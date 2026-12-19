@@ -14,6 +14,8 @@
 //     building. Not the same yet? They talk about what is different and change it.
 // A large turn card marks each handoff, and either person can tap Ready. Nothing is timed, and the app
 // never judges what the child said: only the grown-up knows that.
+import { term } from '../data/terms.js';
+import { tr } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { kept } from '../engine/keep.js';
 import { pickTarget } from '../engine/session.js';
@@ -76,8 +78,15 @@ export function modelSvg(cols, cls = 'bb-model') {
 /** Words for a building, for screen readers and the grown-up's notes: “red on blue, next to yellow”. */
 export function describe(cols) {
   return shape(cols)
-    .map(c => (c.length === 1 ? c[0] : [...c].reverse().join(' on top of ')))
-    .join(', next to ');
+    .map(c =>
+      c.length === 1
+        ? term(c[0])
+        : [...c]
+            .reverse()
+            .map(term)
+            .join(' ' + tr('on top of') + ' ')
+    )
+    .join(', ' + tr('next to') + ' ');
 }
 
 /** A model of n blocks: one tower, a row next to each other, or a mix of both. */
@@ -264,26 +273,26 @@ export default {
     if (t.which) return WHICH.say(t, st);
     switch (t.phase) {
       case 'card1':
-        return 'Your turn to tell me! You will see some blocks. Tell your grown-up how to build them.';
+        return tr('Your turn to tell me! You will see some blocks. Tell your grown-up how to build them.');
       case 'tell':
         return t.retell
-          ? 'What is different? Tell me what to change.'
-          : 'Tell your grown-up how to build it: point, sign, say it or use the board.';
+          ? tr('What is different? Tell me what to change.')
+          : tr('Tell your grown-up how to build it: point, sign, say it or use the board.');
       case 'compare':
-        return 'Turn the phone round. Is the grown-up’s building the same as the picture?';
+        return tr('Turn the phone round. Is the grown-up’s building the same as the picture?');
       case 'card2':
-        return 'My turn to tell you. Look away while the grown-up looks at the picture.';
+        return tr('My turn to tell you. Look away while the grown-up looks at the picture.');
       case 'look':
-        return 'Grown-up: build this with your blocks behind the barrier, then hide the picture.';
+        return tr('Grown-up: build this with your blocks behind the barrier, then hide the picture.');
       case 'card3':
-        return 'Your turn to build! Listen to your grown-up and build it here.';
+        return tr('Your turn to build! Listen to your grown-up and build it here.');
       default:
         return t.checked
-          ? 'Not the same yet. Talk about what is different, then change it.'
-          : 'Listen and build. Tap a block, then tap where it goes. Then compare.';
+          ? tr('Not the same yet. Talk about what is different, then change it.')
+          : tr('Listen and build. Tap a block, then tap where it goes. Then compare.');
     }
   },
-  doneSay: t => (t.which ? WHICH.doneSay(t) : 'Same! You told me, I built it. I told you, you built it.'),
+  doneSay: t => (t.which ? WHICH.doneSay(t) : tr('Same! You told me, I built it. I told you, you built it.')),
   donePic: t => (t.which ? WHICH.donePic(t) : modelSvg(t.second, 'bb-done-pic')),
   // The which-one turn keeps whether the child said which one before Teddy asked, or when he asked.
   how: t => (t.which ? WHICH.how(t) : null),
@@ -293,21 +302,21 @@ export default {
       case 'card1':
       case 'card2':
       case 'card3':
-        return 'When you are both ready, tap Ready.';
+        return tr('When you are both ready, tap Ready.');
       case 'tell': {
         const first = shape(t.first)[0];
-        return `Start with the bottom block: “${first[0]}”. Then say what goes on top or next to it.`;
+        return tr`Start with the bottom block: “${first[0]}”. Then say what goes on top or next to it.`;
       }
       case 'compare':
-        return 'Look at both. If they match, tap Same. If not, tap Not yet and talk about it.';
+        return tr('Look at both. If they match, tap Same. If not, tap Not yet and talk about it.');
       case 'look':
-        return 'Grown-up: build it, then tap Hide it.';
+        return tr('Grown-up: build it, then tap Hide it.');
       default: {
         const m = nextMove(t);
-        if (!m) return 'Tap Compare.';
-        if (m.take !== undefined) return 'Tap the top block to take it off.';
-        if (m.pick) return `Find the ${m.pick} block.`;
-        return 'Now tap where it goes.';
+        if (!m) return tr('Tap Compare.');
+        if (m.take !== undefined) return tr('Tap the top block to take it off.');
+        if (m.pick) return tr`Find the ${term(m.pick)} block.`;
+        return tr('Now tap where it goes.');
       }
     }
   },
@@ -344,7 +353,7 @@ export default {
   },
   view(t, st) {
     if (t.which) return WHICH.view(t, st);
-    const ready = html`<button class="bb-ready" data-act="bbReady">${raw(READY)} Ready</button>`;
+    const ready = html`<button class="bb-ready" data-act="bbReady">${tr`${raw(READY)} Ready`}</button>`;
     // A large card at each handoff: who does what now. Either person taps Ready.
     const card = (title, pic, who, whoPic, note) =>
       html`<div class="bb bb-card-wrap">
@@ -357,27 +366,27 @@ export default {
       </div>`;
     if (t.phase === 'card1')
       return card(
-        'Your turn to tell me',
+        tr('Your turn to tell me'),
         barrierPic(t.first),
-        'My turn to build',
+        tr('My turn to build'),
         HANDS,
-        'Grown-up: sit behind a book or box lid with the same blocks.'
+        tr('Grown-up: sit behind a book or box lid with the same blocks.')
       );
     if (t.phase === 'card2')
       return card(
-        'My turn to tell you',
+        tr('My turn to tell you'),
         LOOK_AWAY,
-        'Look away until the next card',
+        tr('Look away until the next card'),
         '',
-        'Grown-up: the next screen is for you.'
+        tr('Grown-up: the next screen is for you.')
       );
     if (t.phase === 'card3')
       return card(
-        'Your turn to build',
+        tr('Your turn to build'),
         HANDS,
-        'My turn to tell you',
+        tr('My turn to tell you'),
         TELLING,
-        'Grown-up: look at your blocks and tell. Keep them behind the barrier.'
+        tr('Grown-up: look at your blocks and tell. Keep them behind the barrier.')
       );
     const model = (cols, label) =>
       html`<div class="bb-model-box" role="img" aria-label="${label}: ${describe(cols)}">
@@ -391,42 +400,42 @@ export default {
     if (t.phase === 'tell') {
       const cells = [...t.colours, 'on top', 'next to', 'yes', 'change it'];
       return html`<div class="bb bb-tell" style="${scale(t.first)}">
-        ${model(t.first, 'Your blocks')}
-        <div class="bb-board" role="group" aria-label="Talking board">
+        ${model(t.first, tr('Your blocks'))}
+        <div class="bb-board" role="group" aria-label="${tr`Talking board`}">
           ${cells.map(
             w =>
               html`<button class="bb-word ${PAINT[w] ? 'is-colour' : ''}" data-act="bbSay" data-arg="${w}">
-                ${raw(wordPic(w))}<span>${w}</span>
+                ${raw(wordPic(w))}<span>${term(w)}</span>
               </button>`
           )}
         </div>
-        <div class="bb-strip" role="group" aria-label="What you said">
+        <div class="bb-strip" role="group" aria-label="${tr`What you said`}">
           ${t.said.length
-            ? t.said.map(w => html`<span class="bb-said">${raw(wordPic(w))}<span>${w}</span></span>`)
-            : html`<span class="bb-strip-empty">Your words show here</span>`}
+            ? t.said.map(w => html`<span class="bb-said">${raw(wordPic(w))}<span>${term(w)}</span></span>`)
+            : html`<span class="bb-strip-empty">${tr`Your words show here`}</span>`}
           ${t.said.length
-            ? html`<button class="bb-clear" data-act="bbClear" aria-label="Clear the words">
-                ${raw(CLEAR)}<span>Clear</span>
+            ? html`<button class="bb-clear" data-act="bbClear" aria-label="${tr`Clear the words`}">
+                ${raw(CLEAR)}<span>${tr`Clear`}</span>
               </button>`
             : ''}
         </div>
-        <button class="bb-go" data-act="bbReveal">${raw(SHOW)} Built it? Show the grown-up</button>
+        <button class="bb-go" data-act="bbReveal">${tr`${raw(SHOW)} Built it? Show the grown-up`}</button>
       </div>`;
     }
     if (t.phase === 'compare')
       return html`<div class="bb bb-compare" style="${scale(t.first)}">
-        ${model(t.first, 'The picture')}
-        <p class="bb-note">Grown-up: put your building next to the picture.</p>
-        <div class="bb-pair" role="group" aria-label="Is it the same?">
-          <button class="bb-same" data-act="bbSame">${raw(SAME)} Same</button>
-          <button class="bb-diff" data-act="bbDiff">${raw(CHANGE)} Not yet</button>
+        ${model(t.first, tr('The picture'))}
+        <p class="bb-note">${tr`Grown-up: put your building next to the picture.`}</p>
+        <div class="bb-pair" role="group" aria-label="${tr`Is it the same?`}">
+          <button class="bb-same" data-act="bbSame">${tr`${raw(SAME)} Same`}</button>
+          <button class="bb-diff" data-act="bbDiff">${tr`${raw(CHANGE)} Not yet`}</button>
         </div>
       </div>`;
     if (t.phase === 'look')
       return html`<div class="bb bb-look" style="${scale(t.second)}">
-        ${model(t.second, 'Grown-up’s blocks')}
-        <p class="bb-note">Grown-up: build this with your blocks, behind the barrier.</p>
-        <button class="bb-go" data-act="bbHide">${raw(HIDE)} Hide it</button>
+        ${model(t.second, tr('Grown-up’s blocks'))}
+        <p class="bb-note">${tr`Grown-up: build this with your blocks, behind the barrier.`}</p>
+        <button class="bb-go" data-act="bbHide">${tr`${raw(HIDE)} Hide it`}</button>
       </div>`;
     // Build: the blocks to use, three places on the table, and Compare.
     const left = tray(t);
@@ -435,18 +444,21 @@ export default {
     const theirs = Math.max(130, modelSize(t.second)[0]);
     const colLabel = i => {
       const c = t.built[i],
-        where = ['Left', 'Middle', 'Right'][i];
+        where = [tr('Left place'), tr('Middle place'), tr('Right place')][i];
       const has = c.length
-        ? `${where} place: ${[...c].reverse().join(' on top of ')}.`
-        : `${where} place: empty.`;
-      if (t.picked) return `${has} Put the ${t.picked} block here.`;
-      return c.length ? `${has} Take the ${c[c.length - 1]} block off.` : has;
+        ? tr`${where}: ${[...c]
+            .reverse()
+            .map(term)
+            .join(' ' + tr('on top of') + ' ')}.`
+        : tr`${where}: empty.`;
+      if (t.picked) return tr`${has} Put the ${term(t.picked)} block here.`;
+      return c.length ? tr`${has} Take the ${term(c[c.length - 1])} block off.` : has;
     };
     return html`<div
       class="bb bb-build ${t.checked ? 'checked' : ''}"
       style="--uw:${TABLE_W + 24 + theirs + 12};--uh:${AREA_H + PLANK + 12};--tw:${theirs}"
     >
-      <div class="bb-tray" data-drop="tray" role="group" aria-label="Your blocks">
+      <div class="bb-tray" data-drop="tray" role="group" aria-label="${tr`Your blocks`}">
         ${(left.length ? t.colours : []).map(
           c =>
             html`<button
@@ -456,19 +468,19 @@ export default {
               data-arg="${c}"
               data-drag="b:${c}"
               aria-pressed="${t.picked === c}"
-              aria-label="${c} block"
+              aria-label="${tr`${term(c)} block`}"
             >
               ${raw(colourPic(c))}
             </button>`
         )}
-        ${left.length ? '' : html`<span class="bb-tray-empty">All your blocks are on the table</span>`}
+        ${left.length ? '' : html`<span class="bb-tray-empty">${tr`All your blocks are on the table`}</span>`}
       </div>
       <!-- Both buildings stand on the same table line, at the same scale, side by side. Until the
         child compares, the grown-up's side is a closed barrier of the same size. -->
       <div class="bb-table-row">
         <div class="bb-side">
-          <b>Your building</b>
-          <div class="bb-table" role="group" aria-label="Your building">
+          <b>${tr`Your building`}</b>
+          <div class="bb-table" role="group" aria-label="${tr`Your building`}">
             ${t.built.map(
               (c, i) =>
                 html`<button
@@ -487,13 +499,13 @@ export default {
           </div>
         </div>
         <div class="bb-side bb-theirs">
-          <b>Grown-up’s blocks</b>
+          <b>${tr`Grown-up’s blocks`}</b>
           ${t.checked
-            ? html`<div class="bb-reveal">${model(t.second, 'Grown-up’s blocks')}</div>`
+            ? html`<div class="bb-reveal">${model(t.second, tr('Grown-up’s blocks'))}</div>`
             : html`<div class="bb-hidden" aria-hidden="true">${raw(BOOK)}</div>`}
         </div>
       </div>
-      ${st.done ? '' : html`<button class="bb-go" data-act="bbCheck">${raw(COMPARE)} Compare</button>`}
+      ${st.done ? '' : html`<button class="bb-go" data-act="bbCheck">${tr`${raw(COMPARE)} Compare`}</button>`}
     </div>`;
   },
   // Toolbar: Change my answer puts a picked block back, or takes the last placed block off the table.
@@ -558,7 +570,7 @@ export default {
       if (!col) return;
       if (t.picked) {
         if (col.length >= TALL) {
-          st.sayNow = 'That tower is tall enough. Try another place.';
+          st.sayNow = tr('That tower is tall enough. Try another place.');
           return 'step';
         }
         col.push(t.picked);
@@ -572,7 +584,7 @@ export default {
         if (at >= 0) t.moves.splice(at, 1);
         return 'step';
       }
-      st.sayNow = 'Tap a block first, then tap here.';
+      st.sayNow = tr('Tap a block first, then tap here.');
       return 'step';
     },
     bbCheck(t, st) {
@@ -606,5 +618,5 @@ export default {
       }
     }
   },
-  praise: () => 'Same! You listened and built it.'
+  praise: () => tr('Same! You listened and built it.')
 };

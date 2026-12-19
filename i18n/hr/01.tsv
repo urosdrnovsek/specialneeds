@@ -1,0 +1,198 @@
+# src/screens/entrance.js
+46c3f4d9	{name} – igre:
+c51ba180	{name} – igre: dodirni jednu i odmah je igraj
+31ac1df6	Dob
+7764671e	dob {band}
+f0ae1a18	Sve igre
+e32cbc4a	U školi:
+e9609789	Krug prijatelja
+71448cd8	Svi su tu! Svi smo različiti i svi se igramo zajedno!
+f043c43c	Istraživačke igre
+7bdca099	Prijatelji u krugu
+6f410c58	Igre za dob od {from} do {to} godina.
+738c5ae3	Za odrasle
+68bb95b0	Koliko godina ima igrač? Igre se mijenjaju – {name}
+63008cf5	Laboratorij misija
+5d12bd53	Igraj
+9faed9e7	Igraj {game} – {name}
+326db921	Igraj sve – {name}
+22fd94b0	Pozdravi: {name}.
+eafa3ec6	postavi
+3498da51	Neke igre ({name}) zasad su samo na engleskom.
+9fa58580	Dodirni prijatelja: uhvatit će loptu i pokazati ti svoje igre. Ili pritisni Igraj!
+1fadbed2	Dodirni igru da igraš samo nju.
+32fb3eb3	Glas isključen
+b4e3009d	Glas isključen: čita odrasla osoba. Uključi glas
+30b686da	Glas uključen
+5038752a	Glas uključen.
+b011c4b5	Glas uključen. Isključi ga da odrasla osoba može čitati naglas
+1ce19980	Svi smo različiti – i svi se igramo zajedno.
+ca4f9dcf	Dobro došli
+267e8afb	Zajedno s: {name}
+# src/screens/games.js
+6fa9f393	Odaberi igru
+8bc7c89e	Odaberi igru.
+1670a0fe	Tragovi
+546f23de	Istraživačke igre · 5–8 godina
+398ed329	Igre
+f5401330	Igre za sve
+70f8bb9a	Početna
+da29732e	Laboratorij misija · 8–12 godina
+2b7c08c3	Imena
+61e4adf4	Stvari kod kuće
+086054a7	Do 10
+baa64d1c	Do 5
+# src/screens/gate.js
+77dfd213	Odustani
+6b3c4d9d	Za odrasle: koliko je {a} + {b}?
+# src/screens/grown.js
+519aee6b	„Samostalno” i nagovještaji opisuju samo igru; odrasla osoba je možda ipak pomogla. „Zajedno s odraslom osobom” je ono što ste označili u Kontrolama za odrasle; „Vaša bilješka” je vaš odgovor na kraju vježbe. Stanke i ranije zaustavljanje poruka su vašeg djeteta, a ne neuspjesi.
+03b4e70b	Završeni krugovi „Koji si mislio?”: {n}. Rekao koji prije nego što je Medo pitao: {ahead} · dodao kad je Medo pitao: {asked}.
+9e33d373	(zadano)
+bd4bf5bf	(treba {letters})
+ff8a8a14	(zaustavljeno ranije)
+5d9a9274	{a} i {b} čine 10
+5c6eb528	{classic} sadrži ranije igre i istraživačke bilješke na kojima se temelje.
+cd2fe091	{done} od {n}
+8784c29e	{"one":"{done} od {n} igre završeno","few":"{done} od {n} igre završeno","other":"{done} od {n} igara završeno"}
+7b8525a7	{letter} (kao {word})
+c05b591d	{"one":"{n} par","few":"{n} para","other":"{n} parova"}
+e66f0fcf	{"one":"{n} slika","few":"{n} slike","other":"{n} slika"}
+75c56891	{"one":"{n} kratka aktivnost, zatim {treats}.","few":"{n} kratke aktivnosti, zatim {treats}.","other":"{n} kratkih aktivnosti, zatim {treats}."}
+51a5da2a	{"one":"{n} korak","few":"{n} koraka","other":"{n} koraka"}
+33040328	{"one":"{n} stvar","few":"{n} stvari","other":"{n} stvari"}
+7d85c632	{"one":"{n} krug","few":"{n} kruga","other":"{n} krugova"}
+5e17a067	{"one":"{n} krug u posljednja dva tjedna; {own} bez nagovještaja u igri.","few":"{n} kruga u posljednja dva tjedna; {own} bez nagovještaja u igri.","other":"{n} krugova u posljednja dva tjedna; {own} bez nagovještaja u igri."}
+63871b9b	{"one":"{n} krug u dva tjedna, {own} bez nagovještaja u igri","few":"{n} kruga u dva tjedna, {own} bez nagovještaja u igri","other":"{n} krugova u dva tjedna, {own} bez nagovještaja u igri"}
+7c7907f6	{"one":"Danas {n} krug.","few":"Danas {n} kruga.","other":"Danas {n} krugova."}
+c7f9a022	{"one":"{n} krug.","few":"{n} kruga.","other":"{n} krugova."}
+c8835f38	postavke djeteta – {name}
+555fd32c	uzorak: {pattern}
+a4b171f5	{try} koristi {whose} (naučena slova, vlastite riječi, dob i pristupačnost), pa vidite ono što bi vidjelo dijete. {demo} umjesto toga prikazuje primjer sadržaja igre.
+a2252945	Kopija sadrži profil, ciljeve, zapise vježbanja, fotografije i snimke. Vraćanje kopije zamjenjuje vježbanje na ovom uređaju i dodaje njezine fotografije i snimke. Sigurnosna kopija klasične knjižnice (My practice → Keep your practice safe) također sadrži ovo vježbanje, zajedno s bilješkama klasičnih tečajeva, i može se vratiti ovdje ili tamo.
+10e80a31	Kopija vježbanja s fotografijama i snimkama spremljena je u vaša preuzimanja.
+6fc02b45	Pogađanje nije pogreška; ova igra vježba upravo pitanje. Ovo se dogodilo na zaslonu; pratite pita li dijete u stvarnom razgovoru kad nešto ne razumije.
+86ab73f8	Otprilike {min}–{max} minuta.
+03f29f2f	O vašem djetetu
+44ae5dce	Aktivnosti prije nagrade
+87537999	Dodaj igru samo za danas
+67b2f988	Dodaj fotografiju
+5bd76edd	Dodaj iz 1100 slika
+c08bc0ff	Dodaj ciljne stavke
+8ce82b2f	Dodaj u plan
+db15804a	dodano za danas
+ff9f1ff3	Dob
+5741e56a	Dob (neobavezno)
+4572b799	svi ciljevi
+6d47bb90	Sve ranije igre, tečajevi, čitalačke pustolovine i istraživačke bilješke i dalje su tu, nepromijenjeni.
+badbe6e1	Odgovor prikazan
+e501423c	odgovor je prikazala igra
+7f1d0dda	U igri Pitaj Medu svaka je molba točna, pa ovo pokazuje što je dijete odlučilo zatražiti.
+ed694748	Prije otvaranja ovog dijela postavi pitanje za odrasle (mali zadatak)
+a5b57ce2	{"one":"prvi pitao {n} put","few":"prvi pitao {n} puta","other":"prvi pitao {n} puta"}
+813d4bcb	{"one":"zatražio stanku","few":"zatražio {n} stanke","other":"zatražio {n} stanki"}
+76b2d492	Zatražio pomoć
+d4588d92	Zatražio to
+6e7263ae	Kod kuće:
+bccda735	Na kraju svake vježbe dijete bira nagradu. Odaberite koje će se nuditi.
+b52b36b7	Natrag
+8dfc9bee	Natrag u krug
+17ce4bb6	Oboje (na vrhu i pokraj)
+4af98794	Oboje je dobro: drugo je popravak koji ovaj krug vježba. Ovo se dogodilo na zaslonu; radi li to dijete u stvarnom razgovoru, primijetit ćete vi.
+4a13c6a0	Sagradi: {thing}
+1c4fef04	Riječ složio bez pogrešnog slova i bez pomoći: {done} od {n}
+3c8c5019	Miran ženski glas (automatski: {name})
+7aea1a84	Miran ženski glas (automatski)
+e75d8241	Prenesite u svakodnevicu
+9db2060d	Provjerite u stvarnom životu
+6842c74c	Dijete
+41af93ff	Djeca često bolje razumiju svoju šalicu nego crtež šalice. U Ciljevima dodirnite ciljnu stavku da dodate fotografiju; trgovina će zatim svaki drugi krug pokazati vašu fotografiju. Snimite riječ vlastitim glasom i koristit će se umjesto računalnog glasa.
+883d7b7b	Odaberite što će se vježbati. Svaka vježba bira ciljeve koji su najdulje bili nevježbani. Dodirnite ciljnu stavku da vidite njezine brojke, dodate fotografiju ili snimite riječ.
+38905cd0	Značenje odabrao iz prve, bez pomoći: {done} od {n}
+ba09a6e9	Odabrano
+8e7a7755	Izbriši sve…
+72cbe41b	Šalice
+07dacc4c	Izbriši snimku: {phrase}
+e52c854d	Prikaz
+97f286b5	npr. šalica, pas, tobogan
+8a1cb797	Svaka aktivnost koristi isti gumb za pomoć, iste zvjezdice i istu nagradu na kraju. Isprobajte je s djetetom (isprobavanje ne mijenja napredak) ili je dodajte u plan.
+6c2a43ff	Sve se sprema samo u ovom pregledniku na ovom uređaju. Aplikacija nema račune i nikamo ne šalje podatke vašeg djeteta; govor koristi samo glasove koji rade na ovom uređaju.
+d1cfe99c	Iz ovog preglednika izbrisano je sve: ova aplikacija i klasična knjižnica. Preuzete kopije nisu zahvaćene; te datoteke izbrišite sami.
+0dd8e60d	Sve radi dodirom. Što se može povući, može se i dodirnuti: dodirnite stvar, zatim mjesto kamo ide (ili samo mjesto). Tipkovnica radi s tipkama Tab i Enter, a strelice prelaze na sljedeću stvar u igri u tom smjeru. Za jednu sklopku odaberite {switch} u Postavkama djeteta; izbori svijetle redom, a sklopka (razmaknica ili Enter) bira. {look} odgovara praćenju pogleda i pokazivačima na glavi.
+76e2f43a	Sve, uključujući povratne informacije
+b74bdee9	Završi
+68a4fd27	Prema dobi
+42e88806	Našao drugi način
+9fdd7c37	Igre za dob
+8b14d735	Igre za: {area}
+f90e72ff	Svjetleći nagovještaj
+33483d2c	korišten svjetleći nagovještaj
+48d8c627	Ciljevi
+c555d53a	Zaključavanje za odrasle
+3ffed489	Dijelovi za odrasle
+5d9a0b7a	{"one":"pogađao {n} put","few":"pogađao {n} puta","other":"pogađao {n} puta"}
+022cb064	Bok. Hoćemo li se igrati zajedno? Možeš li pronaći šalicu?
+25c80b95	Pomoć posvuda dolazi u istim koracima:
+f08d585d	Pomoć se prikazuje odmah i smanjuje se kako dijete uspijeva. Dobro za nove vještine i za djecu koju pogreške uznemiruju.
+6f471270	Pomoć prošli put
+790b614e	Sakrij cijelu knjižnicu
+23118fc4	Kako teče vježba
+7628e479	Kako dijete odgovara?
+2e871c62	Kako se pruža pomoć
+abae5f9d	Koliko glas govori
+492f80d5	Kako odgovara
+4bf92644	Kako to poučavati
+ffe1b3cf	Kako je dijete riješilo:
+736b0dbe	U posljednja dva tjedna:
+75009b4d	U planu
+d98a2c44	U planu: {games}. To možete promijeniti bilo kada u Ciljevima.
+211ea987	To je alat za vježbanje koji odrasla osoba i dijete koriste zajedno, izgrađen oko svakodnevnih riječi, rutina, traženja, slova i smirivanja. Ne postavlja dijagnoze, a brojke ne dokazuju da je vještina naučena ni da vježbanje pomaže. O ciljevima razgovarajte s djetetovim logopedom, učiteljem ili drugim stručnjacima; oni ovdje mogu postaviti ciljne stavke.
+a3fd8aaa	Njezine bilješke tečajeva vraćaju se zasebno, u klasičnoj knjižnici: My practice → Keep your practice safe.
+79a3488f	Njezine fotografije i snimke bile su prevelike za ovaj preglednik pa su izostavljene.
+89b86ab0	Jezik
+db07be18	Jezici
+f123721a	Posljednji izbor za smirivanje: {choice} ({date}). Ponudite ga u stvarnosti kad su osjećaji jaki.
+16f3b7a0	Posljednja vježba: {date}, {done} od {n} aktivnosti (zaustavljeno ranije, što je u redu).
+6a5ea768	Posljednja vježba: {date}, {done} od {n} aktivnosti.
+3a552046	Prošli put: {way}. Svaki je način dobar.
+1cf6d898	Naučeno
+cd970655	Naučeno (dodirnite za poništavanje)
+d76e786f	Igrajmo se
+69c35c50	igrajmo se
+ac0d49ea	Igre sa slovima i riječima koriste samo ova slova. Dodajte slovo kad je naučeno izvan zaslona.
+1e61f257	Dosad naučena slova
+b8100f5b	Knjižnica
+d525a6da	Olakšaj odgovaranje
+c1e3c905	Označi kao naučeno
+46f78eb4	Više kartica za kod kuće
+b1b83d87	Ime ili nadimak (prikazano u krugu)
+6403f2b7	Novo
+382a5a13	Nova fotografija
+bc981983	Dalje
+5dd544e0	Bez računa i bez praćenja. Profil, vježbanje, fotografije i snimke čuvaju se samo u ovom pregledniku. Upotrijebite {save} u Postavkama djeteta da spremite sigurnosnu kopiju ili prijeđete na drugi uređaj.
+70f5833b	Ciljevi još nisu odabrani, pa su ovo igre za dob vašeg djeteta. Odaberite ciljeve u {goals} i oni će voditi svaku vježbu.
+af74352e	Na početku bez pomoći. Svaki pokušaj koji ne odgovara, ili pritisak na Pomoć, dodaje malo više.
+e2a84d55	Bez nagovještaja u igri u {own} od posljednjih {of}. Posljednji: {date}.
+72e06609	bez nagovještaja u igri
+21f9bd69	Nema slika za „{query}”.
+31e12aeb	Još nema vježbanja. Započnite vježbu u {today}.
+644b345a	Još nema spremljenih kartica.
+7f789a9e	Još nema krugova u posljednja dva tjedna.
+f3083fb0	Danas još nema krugova.
+d573af1c	Još se ne može koristiti nijedna riječ.
+0bafbecd	Nijedna od planiranih igara trenutačno se ne može igrati.
+bbba5e25	Nije u današnjoj vježbi:
+2f7ae906	Još nije vježbano.
+8de95fd5	Još ne
+5ae105df	još ništa (odaberite jednu ili dvije igre)
+7e1505dd	Sada: {band}
+e218bb4f	Starija djeca dobivaju teže inačice istih igara (više traženja i pamćenja, brojenje dalje i zbrajanje) i vlastite priče (poraz u igri, novi učenik za ručkom, sutra ispit). Dijete može birati i na zaslonu dobrodošlice.
+4183da1f	{"one":"Na zaslonu, kod {n} riječi ({words}):","few":"Na zaslonu, kod {n} riječi ({words}):","other":"Na zaslonu, kod {n} riječi ({words}):"}
+083f2fab	Samostalno (posljednjih 5)
+2d69afc9	Samo upute i kratke riječi (preporučeno)
+0ab8d10f	Prikazuju se i koriste samo glasovi koji rade na ovom uređaju. Mrežni glasovi koje nude neki preglednici (na primjer Googleovi glasovi u Chromeu ili glasovi „Online (Natural)” u Edgeu) šalju riječi pružatelju glasa, pa ih aplikacija ne koristi. Bolji glasovi često se zovu „Poboljšani” (Enhanced) ili „Premium”; na iPhoneu i iPadu više ih možete preuzeti u Postavke → Pristupačnost → Izgovoreni sadržaj → Glasovi. Za najtopliji zvuk snimite svoj glas ispod.
+f44e7a34	Otvori klasičnu knjižnicu →
+4e520d93	Slikanje: nedostaje kist
+678c00db	Fotografija je spremljena na ovom uređaju.
+490edfe5	Tanjuri
+3eb204ca	Igra će pitati što učiniti umjesto toga.

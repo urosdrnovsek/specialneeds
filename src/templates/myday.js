@@ -8,6 +8,7 @@
 //  4. A friend who was not there asks one follow-up question. The child answers with a card, or in
 //     their own way (speech, sign, pointing or a communication aid) and a grown-up taps “Answered”.
 // Every story is the child's own, so no answer is wrong. The app keeps which event was told.
+import { tr, localize } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { pickTarget } from '../engine/session.js';
 import { rng } from '../core/util.js';
@@ -109,6 +110,7 @@ export const EVENTS = {
     best: 'What did you find?'
   }
 };
+localize(EVENTS, '*');
 const PEOPLE = [
   ['👩', 'Mum'],
   ['👨', 'Dad'],
@@ -119,6 +121,7 @@ const PEOPLE = [
   ['👧', 'my sister'],
   ['👦', 'my brother']
 ];
+localize(PEOPLE, '*');
 const ENDS = [
   ['😊', 'it was fun'],
   ['🥱', 'I was tired'],
@@ -127,8 +130,10 @@ const ENDS = [
   ['🏠', 'we went home'],
   ['🤗', 'we had a hug']
 ];
+localize(ENDS, '*');
 const PARTS = ['who', 'what', 'end'];
 const PART_NAME = { who: 'Who was there?', what: 'What happened?', end: 'How did it end?' };
+localize(PART_NAME, '*');
 
 const cap = s => s[0].toUpperCase() + s.slice(1);
 const card = (spec, words, cls = '') =>
@@ -138,20 +143,20 @@ const eventPic = id => (hasPhoto(id) ? picture(id, { photo: true, cls: 'md-photo
 /** The sentence for one part of the story. */
 function line(t, part) {
   const e = EVENTS[t.event];
-  if (part === 'who') return `I was ${e.at} with ${t.who[1]}.`;
+  if (part === 'who') return tr`I was ${e.at} with ${t.who[1]}.`;
   if (part === 'what') return `I ${t.what[1]}.`;
-  return `In the end, ${t.end[1]}.`;
+  return tr`In the end, ${t.end[1]}.`;
 }
 /** The listener's question: open for older children, yes / no for the youngest. */
 function question(t) {
   const e = EVENTS[t.event];
   if (t.step === 0)
     return {
-      text: 'Was it fun?',
+      text: tr('Was it fun?'),
       answers: [
         ['👍', 'yes'],
         ['👎', 'no'],
-        ['🤷', 'a bit']
+        ['🤷', tr('a bit')]
       ]
     };
   if (t.step === 1)
@@ -160,11 +165,11 @@ function question(t) {
       answers: e.what.map(([spec, words]) => [spec, words])
     };
   return {
-    text: 'Would you do it again?',
+    text: tr('Would you do it again?'),
     answers: [
-      ['👍', 'yes, again'],
-      ['👎', 'no thanks'],
-      ['🤔', 'maybe, with a change']
+      ['👍', tr('yes, again')],
+      ['👎', tr('no thanks')],
+      ['🤔', tr('maybe, with a change')]
     ]
   };
 }
@@ -204,29 +209,29 @@ export default {
     };
   },
   say(t) {
-    if (t.phase === 'event') return 'Tell me about your day! What happened? Choose something real.';
-    if (PARTS.includes(t.phase)) return `${PART_NAME[t.phase]} Choose a picture.`;
+    if (t.phase === 'event') return tr('Tell me about your day! What happened? Choose something real.');
+    if (PARTS.includes(t.phase)) return tr`${PART_NAME[t.phase]} Choose a picture.`;
     if (t.phase === 'tell')
       return t.told
-        ? 'Tell the next part: point to the next picture.'
-        : 'Now tell the whole story. Point to each picture as you tell it.';
+        ? tr('Tell the next part: point to the next picture.')
+        : tr('Now tell the whole story. Point to each picture as you tell it.');
     const k = KIDS.find(x => x.id === t.listener);
-    return `${k.name} was not there. ${k.name} asks: “${question(t).text}”`;
+    return tr`${k.name} was not there. ${k.name} asks: “${question(t).text}”`;
   },
   doneSay(t) {
     const k = KIDS.find(x => x.id === t.listener),
       heard = t.answer && t.answer !== 'own' ? `${cap(t.answer)}! ` : '';
-    return `${k.name}: “${heard}Thank you for telling me about your day.”`;
+    return tr`${k.name}: “${heard}Thank you for telling me about your day.”`;
   },
   donePic: () => icon,
   model(t) {
-    if (t.phase === 'event') return 'Choose what happened today, like the playground or lunch.';
-    if (t.phase === 'who') return `Who was there? For example: “${t.people[0][1]}”.`;
-    if (t.phase === 'what') return 'What happened? Choose one picture.';
-    if (t.phase === 'end') return 'How did it end? Choose one picture.';
+    if (t.phase === 'event') return tr('Choose what happened today, like the playground or lunch.');
+    if (t.phase === 'who') return tr`Who was there? For example: “${t.people[0][1]}”.`;
+    if (t.phase === 'what') return tr('What happened? Choose one picture.');
+    if (t.phase === 'end') return tr('How did it end? Choose one picture.');
     if (t.phase === 'tell')
-      return `Point to picture ${t.told + 1} and tell it: “${line(t, t.parts[t.told])}”`;
-    return 'Answer with a picture, or in your own way.';
+      return tr`Point to picture ${t.told + 1} and tell it: “${line(t, t.parts[t.told])}”`;
+    return tr('Answer with a picture, or in your own way.');
   },
   cue(t) {
     if (t.phase === 'event') return '[data-act="mdEvent"]';
@@ -252,7 +257,7 @@ export default {
   view(t, st) {
     if (t.phase === 'event')
       return html`<div class="md md-event">
-        <div class="md-cards" role="group" aria-label="What happened today?">
+        <div class="md-cards" role="group" aria-label="${tr`What happened today?`}">
           ${t.events.map(
             id =>
               html`<button class="md-card md-event-card" data-act="mdEvent" data-arg="${id}">
@@ -262,13 +267,13 @@ export default {
         </div>
       </div>`;
     const e = EVENTS[t.event];
-    const strip = html`<ol class="md-strip" aria-label="Your story: ${e.name}">
+    const strip = html`<ol class="md-strip" aria-label="${tr`Your story: ${e.name}`}">
       ${t.parts.map((p, i) => {
         const c = t[p],
           now = t.phase === p,
           tellNow = t.phase === 'tell';
         const inner = c
-          ? card(c[0], p === 'who' ? `with ${c[1]}` : c[1])
+          ? card(c[0], p === 'who' ? tr`with ${c[1]}` : c[1])
           : html`<span class="md-ask">${PART_NAME[p]}</span>`;
         return html`<li
           class="md-slot ${c ? 'full' : ''} ${now ? 'now' : ''} ${tellNow && i < t.told ? 'told' : ''}"
@@ -279,7 +284,7 @@ export default {
                 class="md-tell ${st.wrongId === String(i) ? 'nope' : ''}"
                 data-act="mdTell"
                 data-arg="${i}"
-                aria-label="Part ${i + 1}: ${line(t, p)}${i < t.told ? ' (told)' : ''}"
+                aria-label="${tr`Part ${i + 1}: ${line(t, p)}${i < t.told ? tr(' (told)') : ''}`}"
               >
                 ${inner}${keptTick(i < t.told)}
               </button>`
@@ -327,9 +332,9 @@ export default {
       <div class="md-top">${strip}</div>
       <div class="md-listener">
         <span class="md-face" aria-hidden="true">${raw(kidSvg(k, 'surprised'))}</span>
-        <p class="md-bubble"><b>${k.name}</b> wasn’t there. “${q.text}”</p>
+        <p class="md-bubble"><b>${k.name}</b> ${tr`wasn’t there. “${q.text}”`}</p>
       </div>
-      <div class="md-cards md-answers" role="group" aria-label="Your answer">
+      <div class="md-cards md-answers" role="group" aria-label="${tr`Your answer`}">
         ${q.answers.map(
           ([spec, words]) =>
             html`<button class="md-card" data-act="mdAnswer" data-arg="${words}">
@@ -337,7 +342,7 @@ export default {
             </button>`
         )}
         <button class="md-card md-own" data-act="mdAnswer" data-arg="own">
-          ${raw(tile('💬', 'lg'))}<span class="md-words">Answered in my own way</span>
+          ${raw(tile('💬', 'lg'))}<span class="md-words">${tr`Answered in my own way`}</span>
         </button>
       </div>
     </div>`;
@@ -382,7 +387,7 @@ export default {
       }
       if (i !== t.told) {
         st.wrongId = String(i);
-        st.sayNow = t.told ? 'Tell the next part first.' : 'Start with picture 1.';
+        st.sayNow = t.told ? tr('Tell the next part first.') : tr('Start with picture 1.');
         return 'miss';
       }
       st.sayNow = line(t, t.parts[i]);
@@ -397,5 +402,5 @@ export default {
       return 'right';
     }
   },
-  praise: () => 'Thank you for telling me!'
+  praise: () => tr('Thank you for telling me!')
 };

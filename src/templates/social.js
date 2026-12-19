@@ -5,6 +5,7 @@
 // (social narratives) are a recognised support; practising the same words in real play matters most.
 // After the kind words, the child acts the story out: builds the tower together, pushes the swing,
 // brings the first aid box, hangs up the drawing, wipes up the spilled juice.
+import { tr, localize } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { picture } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
@@ -108,6 +109,7 @@ export const SCENES = {
     ]
   }
 };
+localize(SCENES, '*');
 // What the child then does in the story: the tool to give (or none: tap the swing), how many times.
 export const DO = {
   join: {
@@ -165,6 +167,7 @@ export const DO = {
     done: 'Both ideas are on the list. Now choose together!'
   }
 };
+localize(DO, '*');
 const fill = (s, t) => s.replace(/\{a\}/g, t.a.name).replace(/\{b\}/g, t.b.name);
 
 export default {
@@ -179,9 +182,9 @@ export default {
     const choices = r.shuffle(scene.choices.map((c, i) => ({ i, words: c[0], mood: c[1], then: c[2] })));
     return { target, a, b, scene, choices, chosen: null, good: false, did: 0, task: DO[target] || DO.join };
   },
-  say: t => (t.good ? fill(t.task.say, t) : `${fill(t.scene.story, t)} What could ${t.a.name} say or do?`),
+  say: t => (t.good ? fill(t.task.say, t) : tr`${fill(t.scene.story, t)} What could ${t.a.name} say or do?`),
   model: t =>
-    t.good ? fill(t.task.say, t) : `${t.a.name} could say: ${t.scene.choices[0][0].replace(/[“”]/g, '')}`,
+    t.good ? fill(t.task.say, t) : tr`${t.a.name} could say: ${t.scene.choices[0][0].replace(/[“”]/g, '')}`,
   cue: t =>
     t.good
       ? t.task.tool
@@ -202,7 +205,7 @@ export default {
         <div
           class="social-kid them"
           role="img"
-          aria-label="${t.b.name}${picked ? ', feels ' + picked.mood : ''}"
+          aria-label="${t.b.name}${picked ? tr(', feels ') + picked.mood : ''}"
         >
           ${picked
             ? html`<span class="social-then ${t.good ? 'good' : ''}">${fill(picked.then, t)}</span>`
@@ -215,7 +218,7 @@ export default {
             <b>${t.a.name}:</b> ${fill(picked.words, t)} → ${fill(picked.then, t)}
           </p>`
         : ''}
-      <p class="social-q">What could <b>${t.a.name}</b> say or do?</p>
+      <p class="social-q">${tr`What could ${html`<b>${t.a.name}</b>`} say or do?`}</p>
       <div class="social-choices">
         ${t.choices.map(
           c =>
@@ -243,7 +246,7 @@ export default {
       t.chosen = i;
       if (i !== 0) {
         st.wrongId = arg;
-        st.wrongSay = `${fill(c.then, t).replace(/[“”]/g, '')} Let’s try something else.`;
+        st.wrongSay = tr`${fill(c.then, t).replace(/[“”]/g, '')} Let’s try something else.`;
         return 'wrong';
       }
       t.good = true;
@@ -265,7 +268,7 @@ export default {
     if (drop === 'say') return this.act.choose(t, st, drag);
     if (drop === 'do' && drag === 'tool') return this.act.doit(t, st);
   },
-  praise: t => `Kind words, kind help. ${t.a.name} and ${t.b.name} are happy.`
+  praise: t => tr`Kind words, kind help. ${t.a.name} and ${t.b.name} are happy.`
 };
 
 // The story acted out: what is in the middle of the scene, and what the child gives or taps.
@@ -286,7 +289,7 @@ function doView(t) {
       data-drop="do"
       data-act="doit"
       role="img"
-      aria-label="Tower, ${blocks.length} blocks"
+      aria-label="${tr`Tower, ${blocks.length} blocks`}"
     >
       ${blocks.map(
         i =>
@@ -308,7 +311,7 @@ function doView(t) {
       data-act="doit"
       role="button"
       tabindex="0"
-      aria-label="Hang the picture here"
+      aria-label="${tr`Hang the picture here`}"
     >
       ${over ? picture('picture') : html`<span class="social-pin" aria-hidden="true"></span>`}
     </div>`;
@@ -320,7 +323,7 @@ function doView(t) {
       data-act="doit"
       role="button"
       tabindex="0"
-      aria-label="Spilled juice"
+      aria-label="${tr`Spilled juice`}"
     >
       <span class="social-cup">${picture('cup')}</span>
       <svg viewBox="0 0 120 50" aria-hidden="true">
@@ -339,7 +342,7 @@ function doView(t) {
   } else if (!middle) {
     // The older stories: give the thing to the prop (roll the dice on the board, set the timer, bring
     // the chair, write on the list); every go shows on it.
-    const marks = { lose: ['⚀', '⚃', '⚅'], group: ['Idea 1', 'Idea 2'] }[k] || [];
+    const marks = { lose: ['⚀', '⚃', '⚅'], group: [tr('Idea 1'), tr('Idea 2')] }[k] || [];
     middle = html`<div
       class="social-generic ${over ? 'done' : ''}"
       data-drop="do"
@@ -365,7 +368,7 @@ function doView(t) {
         ? html`<div class="social-kid them" role="img" aria-label="${t.b.name}">
               ${raw(kidSvg(t.b, 'happy'))}<b>${t.b.name}</b>
             </div>
-            <div class="social-swing push1" role="img" aria-label="${t.a.name} on the swing">
+            <div class="social-swing push1" role="img" aria-label="${tr`${t.a.name} on the swing`}">
               ${raw(kidOnSwing(t.a, 'happy'))}${nm}
             </div>`
         : html`<div class="social-kid me" role="img" aria-label="${t.a.name}">
@@ -375,7 +378,7 @@ function doView(t) {
         ? html`<button
             class="social-swing ${did ? 'push' + (did % 2) : ''}"
             data-act="doit"
-            aria-label="Push ${t.b.name} on the swing"
+            aria-label="${tr`Push ${t.b.name} on the swing`}"
           >
             ${raw(kidOnSwing(t.b, 'happy'))}<b>${t.b.name}</b>
           </button>`

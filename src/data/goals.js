@@ -2,6 +2,7 @@
 // default targets (words, letters, routines…) and plain-language guidance. Professionals can change the
 // targets for each child.
 import { bandOf } from '../core/age.js';
+import { english, localize } from '../core/i18n.js';
 import { BAND_GOALS } from './bandgoals.js';
 import { FIRST_SOUNDS, DECODABLE, LETTERS, ROUTINES, GROUPS, CLUES, PLACES, SOUND_WORDS } from './words.js';
 
@@ -1013,6 +1014,23 @@ GOALS.push(
 // The Explorer games (5–8) and Mission lab games (8–12), each with its own look.
 GOALS.push(...BAND_GOALS);
 
+/**
+ * Whether a goal (or an area) is offered in the app's language. The letter-sound, word-building,
+ * rhyme and word-meaning games are built on English spelling and sounds, so they are offered in English
+ * only for now; proper versions need reading content made for each language.
+ */
+// Games built on English words and grammar, offered in English only for now: the reading games, the
+// word files (word parts) and the puppet show (English sentence order and the passive).
+const ENGLISH_ONLY = ['word-files', 'puppet-show'];
+export const englishOnly = x => x?.id === 'read' || x?.area === 'read' || ENGLISH_ONLY.includes(x?.id);
+export const offered = x => english() || !englishOnly(x);
+
+// The grown-ups' names and notes in the app's language (the English-only games keep their English).
+localize(AREAS, ['name']);
+localize(GOALS, ['title', 'activity', 'older', 'why', 'how', 'away', 'evidence'], {
+  skip: x => x.template && englishOnly(x)
+});
+
 export const goalById = id => GOALS.find(goal => goal.id === id);
 /** A game's name as the child sees it: ages 8–12 see the name of their older setting where a game has
  * one (the club workshop, the club room, the school café). Grown-ups' lists keep the usual name. */
@@ -1040,6 +1058,7 @@ export function waitingTargets(goal, entry, child) {
 
 /** The targets for a child's goal: their own list, or the defaults (letters and words follow what is taught). */
 export function targetsFor(goal, entry, child) {
+  if (!offered(goal)) return [];
   // A grown-up's own list still follows what is taught: words with untaught letters wait.
   if (entry?.targets?.length) {
     const fits = taughtCheck(goal, child);

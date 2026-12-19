@@ -8,6 +8,8 @@
 // (Diamond & Lee, 2011), though gains in a game may not carry over to other tasks. Ages 3–5 switch
 // once; 5–8 switch twice; 8–12 use the border rule: parcels with a gold border go by shape, others by
 // colour, mixed together.
+import { term } from '../../data/terms.js';
+import { tr } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
@@ -76,16 +78,16 @@ export default {
     if (t.at >= t.parcels.length) return '';
     const rule = t.rule[t.at];
     if (rule === 'border')
-      return 'Gold border: sort by SHAPE. No gold border: sort by COLOUR. Post the first parcel.';
+      return tr('Gold border: sort by SHAPE. No gold border: sort by COLOUR. Post the first parcel.');
     const change = t.at > 0 && t.rule[t.at - 1] !== rule;
-    return `${change ? 'Ding! The sign changed. ' : ''}Sort by ${rule.toUpperCase()}. Post the first parcel in the right bag.`;
+    return tr`${change ? tr('Ding! The sign changed. ') : ''}Sort by ${term(rule).toUpperCase()}. Post the first parcel in the right bag.`;
   },
   model(t) {
     const p = t.parcels[t.at];
     if (!p) return '';
     const rule = t.rule[t.at] === 'border' ? (p.gold ? 'shape' : 'colour') : t.rule[t.at];
     const b = BAGS[bagFor(p, t.rule[t.at])];
-    return `${t.rule[t.at] === 'border' ? (p.gold ? 'It has a gold border, so shape. ' : 'No gold border, so colour. ') : ''}This parcel is ${rule === 'colour' ? p.colour : 'a ' + p.shape}: the ${b.colour} ${b.shape} bag.`;
+    return tr`${t.rule[t.at] === 'border' ? (p.gold ? tr('It has a gold border, so shape. ') : tr('No gold border, so colour. ')) : ''}${rule === 'colour' ? tr('This parcel is {colour}', { colour: term(p.colour) }) : tr('This parcel is a {shape}', { shape: term(p.shape) })}: ${tr('the {colour} {shape} bag.', { colour: term(b.colour), shape: term(b.shape) })}`;
   },
   cue(t) {
     const p = t.parcels[t.at];
@@ -100,19 +102,19 @@ export default {
       <div
         class="post-sign ${t.flash ? 'flash' : ''}"
         role="status"
-        aria-label="The sign: ${rule === 'border'
-          ? 'gold border by shape, others by colour'
-          : 'sort by ' + rule}"
+        aria-label="${tr`The sign: ${
+          rule === 'border' ? tr('gold border by shape, others by colour') : tr('sort by ') + rule
+        }`}"
       >
         ${rule === 'border'
           ? raw(
               `<span class="post-rule"><i class="gold-chip"></i>➜ 🔷 shape</span><span class="post-rule"><i class="plain-chip"></i>➜ 🎨 colour</span>`
             )
           : rule === 'colour'
-            ? raw(`<span class="post-rule big">🎨 Sort by COLOUR</span>`)
-            : raw(`<span class="post-rule big">🔷 Sort by SHAPE</span>`)}
+            ? html`<span class="post-rule big">${tr('🎨 Sort by COLOUR')}</span>`
+            : html`<span class="post-rule big">${tr('🔷 Sort by SHAPE')}</span>`}
       </div>
-      <div class="post-belt" aria-label="${t.parcels.length - t.at} parcels to post">
+      <div class="post-belt" aria-label="${tr`${t.parcels.length - t.at} parcels to post`}">
         ${t.parcels
           .slice(t.at, t.at + 4)
           .map((q, i) =>
@@ -122,13 +124,13 @@ export default {
                   data-act="parcel"
                   data-drag="parcel"
                   aria-pressed="${t.held ? 'true' : 'false'}"
-                  aria-label="Parcel: ${q.colour} ${q.shape}${q.gold ? ', gold border' : ''}"
+                  aria-label="${tr`Parcel: ${term(q.colour)} ${term(q.shape)}${q.gold ? tr(', gold border') : ''}`}"
                 >
-                  ${raw(parcelSvg(q, 64))}<span>${q.colour} ${q.shape}</span>
+                  ${raw(parcelSvg(q, 64))}<span>${term(q.colour)} ${term(q.shape)}</span>
                 </button>`
               : raw(`<span class="post-parcel wait" aria-hidden="true">${parcelSvg(q, 34)}</span>`)
           )}
-        <span class="post-left">${t.parcels.length - t.at} left</span>
+        <span class="post-left">${tr`${t.parcels.length - t.at} left`}</span>
       </div>
       <div class="post-bags">
         ${BAGS.map(
@@ -138,7 +140,7 @@ export default {
               data-act="bag"
               data-arg="${i}"
               data-drop="bag${i}"
-              aria-label="The ${b.colour} ${b.shape} bag: ${t.bags[i].length} parcels"
+              aria-label="${tr`The ${term(b.colour)} ${term(b.shape)} bag: ${t.bags[i].length} parcels`}"
             >
               <svg viewBox="0 0 80 70" aria-hidden="true" class="post-bag-svg">
                 <path d="M10 14H70L64 66H16Z" fill="${b.fill}" stroke="${O}" stroke-width="3" />
@@ -153,7 +155,7 @@ export default {
               <span class="post-in" aria-hidden="true"
                 >${t.bags[i].slice(-4).map(q => raw(parcelSvg(q, 22)))}</span
               >
-              <b>${b.colour} · ${b.shape}</b>
+              <b>${term(b.colour)} · ${term(b.shape)}</b>
             </button>`
         )}
       </div>
@@ -172,7 +174,7 @@ export default {
       const p = t.parcels[t.at];
       if (!p || !BAGS[i]) return;
       if (!t.held) {
-        st.sayNow = 'First pick up the parcel.';
+        st.sayNow = tr('First pick up the parcel.');
         return 'step';
       }
       const rule = t.rule[t.at];
@@ -183,19 +185,19 @@ export default {
         const use = rule === 'border' ? (p.gold ? 'shape' : 'colour') : rule;
         st.wrongSay =
           rule === 'border'
-            ? `${p.gold ? 'This parcel has a gold border: sort by shape. It has a ' + p.shape : 'No gold border: sort by colour. It is ' + p.colour}.`
-            : `The sign says ${use}. This parcel ${use === 'colour' ? 'is ' + p.colour : 'has a ' + p.shape}.`;
+            ? `${p.gold ? tr('This parcel has a gold border: sort by shape. It has a ') + p.shape : tr('No gold border: sort by colour. It is ') + p.colour}.`
+            : tr`The sign says ${use}. This parcel ${use === 'colour' ? tr('is ') + p.colour : tr('has a ') + p.shape}.`;
         return 'wrong';
       }
       t.bags[i].push(p);
       t.at++;
       if (t.at >= t.parcels.length) {
-        st.sayNow = 'All posted! Off goes the van.';
+        st.sayNow = tr('All posted! Off goes the van.');
         return 'right';
       }
       t.flash = t.rule[t.at] !== rule;
       if (t.flash) {
-        st.sayNow = `Ding! New sign: sort by ${t.rule[t.at].toUpperCase()}.`;
+        st.sayNow = tr`Ding! New sign: sort by ${t.rule[t.at].toUpperCase()}.`;
         return 'step';
       }
       return 'step';
@@ -209,6 +211,6 @@ export default {
   linger: () => 900,
   praise: t =>
     t.step === 2
-      ? 'You kept both rules in mind and switched every time.'
-      : 'You switched when the sign changed. Flexible thinking!'
+      ? tr('You kept both rules in mind and switched every time.')
+      : tr('You switched when the sign changed. Flexible thinking!')
 };

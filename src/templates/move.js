@@ -4,6 +4,7 @@
 // the movement for real away from the screen, step by step, saying each step. Then they check: did
 // it work? If it was tricky they change the plan (stand closer, hold a chair) and try again.
 // The app cannot see the movement: "I did it" is the child's own check, never a measurement.
+import { tr, localize } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { kept, keptTick } from '../engine/keep.js';
 import { pickTarget } from '../engine/session.js';
@@ -84,6 +85,7 @@ export const MOVES = {
     ]
   }
 };
+localize(MOVES, '*');
 
 // Teddy shows each step of the move. Scene units: Teddy stands at 0-140, the floor is at y 196.
 const look = (x, y) =>
@@ -192,16 +194,16 @@ export default {
   },
   say(t) {
     if (t.phase === 'plan')
-      return t.plan.length ? 'What comes next in the plan?' : `${t.m.goal} What do we do first?`;
-    if (t.phase === 'do') return `Your turn: ${stepList(t)[t.doing]}.`;
-    if (t.phase === 'check') return 'Did it work?';
-    return 'What could make it easier?';
+      return t.plan.length ? tr('What comes next in the plan?') : tr`${t.m.goal} What do we do first?`;
+    if (t.phase === 'do') return tr`Your turn: ${stepList(t)[t.doing]}.`;
+    if (t.phase === 'check') return tr('Did it work?');
+    return tr('What could make it easier?');
   },
   model(t) {
-    if (t.phase === 'plan') return `First: ${t.m.steps[t.plan.length]?.[1] || ''}.`;
-    if (t.phase === 'do') return `${stepList(t)[t.doing]}. Then tap Done.`;
-    if (t.phase === 'check') return 'Tap how it went.';
-    return `Try this: ${t.m.tips.find(x => !t.tips.includes(x[1]))?.[1] || ''}.`;
+    if (t.phase === 'plan') return tr`First: ${t.m.steps[t.plan.length]?.[1] || ''}.`;
+    if (t.phase === 'do') return tr`${stepList(t)[t.doing]}. Then tap Done.`;
+    if (t.phase === 'check') return tr('Tap how it went.');
+    return tr`Try this: ${t.m.tips.find(x => !t.tips.includes(x[1]))?.[1] || ''}.`;
   },
   cue(t) {
     if (t.phase === 'plan') return `[data-act="card"][data-arg="${t.plan.length}"]`;
@@ -217,12 +219,12 @@ export default {
         <span class="move-teddy actor-wrap" data-step="${t.phase}-${shownStep(t)}-${t.tries}"
           >${raw(moveActor(t.target, shownStep(t)))}</span
         >
-        <p><b>Goal:</b> ${t.m.goal}</p>
-        ${t.reached ? html`<span class="move-stamp">✓ I did it!</span>` : ''}
+        <p><b>${tr`Goal:`}</b> ${t.m.goal}</p>
+        ${t.reached ? html`<span class="move-stamp">${tr`✓ I did it!`}</span>` : ''}
       </div>
       <div class="move-steps">
-        <span class="move-phases" aria-label="Goal, plan, do, check">
-          ${['Goal', 'Plan', 'Do', 'Check'].map(
+        <span class="move-phases" aria-label="${tr`Goal, plan, do, check`}">
+          ${[tr('Goal'), tr('Plan'), tr('Do'), tr('Check')].map(
             (p, i) =>
               html`<b
                 class="${!t.reached && i === { plan: 1, do: 2, check: 3, tip: 3 }[t.phase]
@@ -232,7 +234,7 @@ export default {
               >`
           )}
         </span>
-        <ol class="move-plan" ${t.phase === 'tip' ? html`data-drop="plan"` : ''} aria-label="My plan">
+        <ol class="move-plan" ${t.phase === 'tip' ? html`data-drop="plan"` : ''} aria-label="${tr`My plan`}">
           ${t.phase === 'plan'
             ? t.m.steps.map(
                 ([icon, words], i) =>
@@ -278,22 +280,22 @@ export default {
             )
           : t.phase === 'do'
             ? html`<p class="move-now">
-                  Get up and do step ${t.doing + 1}:
+                  ${tr`Get up and do step ${t.doing + 1}:`}
                   <b>${steps[t.doing][1]}</b>
                 </p>
-                <button class="big-btn go" data-act="did">✔ Done</button>`
+                <button class="big-btn go" data-act="did">${tr`✔ Done`}</button>`
             : t.phase === 'check'
-              ? html`<p class="move-now">Did you reach the goal?</p>
+              ? html`<p class="move-now">${tr`Did you reach the goal?`}</p>
                   <button
                     class="big-btn go ${t.reached ? 'chosen' : ''}"
                     data-act="worked"
                     aria-pressed="${t.reached ? 'true' : 'false'}"
                     ${t.reached ? 'disabled' : ''}
                   >
-                    😀 Yes, I did it!
+                    ${tr`😀 Yes, I did it!`}
                   </button>
                   <button class="soft-btn move-tricky" data-act="tricky" ${t.reached ? 'disabled' : ''}>
-                    🤔 Not yet, it was tricky
+                    ${tr`🤔 Not yet, it was tricky`}
                   </button>`
               : t.m.tips
                   .map((tip, i) => [tip, i])
@@ -313,7 +315,7 @@ export default {
       const i = Number(arg);
       if (i !== t.plan.length) {
         st.wrongId = arg;
-        st.wrongSay = `Not yet. First: ${t.m.steps[t.plan.length][1]}.`;
+        st.wrongSay = tr`Not yet. First: ${t.m.steps[t.plan.length][1]}.`;
         return 'wrong';
       }
       t.plan.push(i);
@@ -321,7 +323,7 @@ export default {
       if (t.plan.length === t.m.steps.length) {
         t.phase = 'do';
         t.doing = 0;
-        st.sayNow = `Your turn: ${stepList(t)[0]}.`;
+        st.sayNow = tr`Your turn: ${stepList(t)[0]}.`;
       }
       return 'step';
     },
@@ -335,7 +337,7 @@ export default {
       }
       t.phase = 'check';
       t.tries++;
-      st.sayNow = 'Did it work?';
+      st.sayNow = tr('Did it work?');
       return 'step';
     },
     worked(t) {
@@ -348,12 +350,12 @@ export default {
       if (t.phase !== 'check') return;
       // Every tip is already in the plan: that is fine. Practising is how it gets easier.
       if (t.tips.length >= t.m.tips.length) {
-        st.sayNow = 'Good trying. Practise this plan again another day.';
+        st.sayNow = tr('Good trying. Practise this plan again another day.');
         t.gaveUp = true;
         return 'right';
       }
       t.phase = 'tip';
-      st.sayNow = 'That’s OK. What could make it easier?';
+      st.sayNow = tr('That’s OK. What could make it easier?');
       return 'step';
     },
     tip(t, st, arg) {
@@ -363,7 +365,7 @@ export default {
       t.tips.push(tip[1]);
       t.phase = 'do';
       t.doing = 0;
-      st.sayNow = `New plan: ${tip[1]}.`;
+      st.sayNow = tr`New plan: ${tip[1]}.`;
       return 'step';
     }
   },
@@ -373,8 +375,8 @@ export default {
   },
   praise: t =>
     t.gaveUp
-      ? 'You made a plan, tried it and checked it. That is how moves get easier.'
-      : `Goal, plan, do, check: you did it! ${t.m.name}!`
+      ? tr('You made a plan, tried it and checked it. That is how moves get easier.')
+      : tr`Goal, plan, do, check: you did it! ${t.m.name}!`
 };
 
 /** The step Teddy shows: the last one put in the plan, the one being done, or the whole move done. */

@@ -3,6 +3,7 @@
 // a helpful plan (one of two cards); a worry they cannot change gets a balloon, and two slow breaths
 // out float it away. The worry meter goes down as the child acts. Telling apart problems we can solve
 // from worries we let go of is part of CBT programmes for children's anxiety.
+import { tr, localize } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { picture } from '../../data/vocab.js';
 import { pickTarget } from '../../engine/session.js';
@@ -77,6 +78,7 @@ export const WORRIES = {
     ]
   }
 };
+localize(WORRIES, '*');
 
 export const icon = `<svg viewBox="0 0 64 64" aria-hidden="true" class="act-icon"><path d="M14 22H50V54Q50 60 44 60H20Q14 60 14 54Z" fill="#cfeaf5" stroke="${O}" stroke-width="3"/><rect x="12" y="14" width="40" height="9" rx="3" fill="#e08a3c" stroke="${O}" stroke-width="3"/><path d="M24 44Q26 34 32 38Q38 32 40 44Q34 50 24 44Z" fill="#9b7fd1" stroke="${O}" stroke-width="2.5"/><circle cx="29" cy="41" r="1.8" fill="${O}"/><circle cx="35" cy="41" r="1.8" fill="${O}"/></svg>`;
 
@@ -107,14 +109,15 @@ export default {
     return { target, ...w, plans: w.plans ? r.shuffle(w.plans) : null, phase: 'sort', puffs: 0, size: 3 };
   },
   say(t) {
-    if (t.phase === 'plan') return 'What could you do? Choose the plan that helps.';
-    if (t.phase === 'float') return 'Let it float away: tap the balloon and breathe out slowly.';
-    return `“${t.text}” Can you do something about it, or let it float away?`;
+    if (t.phase === 'plan') return tr('What could you do? Choose the plan that helps.');
+    if (t.phase === 'float') return tr('Let it float away: tap the balloon and breathe out slowly.');
+    return tr`“${t.text}” Can you do something about it, or let it float away?`;
   },
   model(t) {
-    if (t.phase === 'plan') return `This plan helps: ${t.plans.find(p => p.ok).text}.`;
-    if (t.phase === 'float') return 'Tap the balloon. Breathe out slowly, like blowing it up into the sky.';
-    return t.kind === 'do' ? 'You can do something about this one.' : `${t.why} Let it float away.`;
+    if (t.phase === 'plan') return tr`This plan helps: ${t.plans.find(p => p.ok).text}.`;
+    if (t.phase === 'float')
+      return tr('Tap the balloon. Breathe out slowly, like blowing it up into the sky.');
+    return t.kind === 'do' ? tr('You can do something about this one.') : tr`${t.why} Let it float away.`;
   },
   cue(t) {
     if (t.phase === 'plan') return `[data-act="plan"][data-arg="${t.plans.findIndex(p => p.ok)}"]`;
@@ -129,8 +132,8 @@ export default {
       ${picture(t.pic)}<span>${t.text}</span>
     </div>`;
     return html`<div class="worries phase-${t.phase}">
-      <div class="worry-meter" role="img" aria-label="Worry size: ${t.size} of 3">
-        <b>Worry size</b>
+      <div class="worry-meter" role="img" aria-label="${tr`Worry size: ${t.size} of 3`}">
+        <b>${tr`Worry size`}</b>
         <span class="worry-bars"
           >${[3, 2, 1].map(i => html`<i class="${t.size >= i ? 'on' : ''}"></i>`)}</span
         >
@@ -144,7 +147,7 @@ export default {
               class="worry-balloon"
               data-act="puff"
               data-drag="balloon"
-              aria-label="The balloon: tap and breathe out slowly"
+              aria-label="${tr`The balloon: tap and breathe out slowly`}"
             >
               ${raw(balloonArt)}
             </button>`
@@ -152,7 +155,7 @@ export default {
         ${card}
       </div>
       ${t.phase === 'plan'
-        ? html`<div class="worry-plans" role="group" aria-label="Plans">
+        ? html`<div class="worry-plans" role="group" aria-label="${tr`Plans`}">
             ${t.plans.map(
               (p, i) =>
                 html`<button
@@ -178,7 +181,7 @@ export default {
                   ${t.phase !== 'sort' ? 'disabled' : ''}
                 >
                   ${raw(jarArt(k, activity.jars[k]))}<b
-                    >${k === 'do' ? 'I can do something' : 'I can’t change it: let it float away'}</b
+                    >${k === 'do' ? tr('I can do something') : tr('I can’t change it: let it float away')}</b
                   >
                 </button>`
             )}
@@ -191,7 +194,9 @@ export default {
       if (k !== t.kind) {
         st.wrongId = k;
         st.wrongSay =
-          t.kind === 'do' ? 'Hmm, you can do something about this one.' : `${t.why} This one can float away.`;
+          t.kind === 'do'
+            ? tr('Hmm, you can do something about this one.')
+            : tr`${t.why} This one can float away.`;
         return 'wrong';
       }
       activity.jars[k]++;
@@ -199,8 +204,8 @@ export default {
       t.phase = t.kind === 'do' ? 'plan' : 'float';
       st.sayNow =
         t.kind === 'do'
-          ? 'Yes, you can do something. What could you do?'
-          : 'Yes. Tap the balloon and breathe out slowly.';
+          ? tr('Yes, you can do something. What could you do?')
+          : tr('Yes. Tap the balloon and breathe out slowly.');
       return 'step';
     },
     plan(t, st, i) {
@@ -213,7 +218,7 @@ export default {
         return 'wrong';
       }
       t.size = 0;
-      st.sayNow = `Good plan: ${p.text}.`;
+      st.sayNow = tr`Good plan: ${p.text}.`;
       return 'right';
     },
     puff(t, st) {
@@ -221,10 +226,10 @@ export default {
       t.puffs++;
       t.size = Math.max(0, 2 - t.puffs);
       if (t.puffs >= 2) {
-        st.sayNow = 'Whoosh. Bye-bye, worry.';
+        st.sayNow = tr('Whoosh. Bye-bye, worry.');
         return 'right';
       }
-      st.sayNow = 'Breathe out slowly… once more.';
+      st.sayNow = tr('Breathe out slowly… once more.');
       return 'step';
     }
   },
@@ -234,6 +239,6 @@ export default {
     if (drag === 'balloon' && drop === 'sky') return this.act.puff(t, st);
   },
   praise: t =>
-    t.kind === 'do' ? 'You made a plan. The worry got smaller.' : 'You let the worry float away.',
+    t.kind === 'do' ? tr('You made a plan. The worry got smaller.') : tr('You let the worry float away.'),
   linger: () => 900
 };

@@ -6,6 +6,8 @@
 //  - Match the order: a friend’s bubble shows what they want, and the child asks for exactly that.
 //    Accurate description.
 // A missing word brings a question back (“Big or small?”). Requesting with describing words.
+import { term } from '../../data/terms.js';
+import { tr, localize } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
@@ -29,6 +31,8 @@ const PAINT = {
   orange: '#f08a2c'
 };
 const NUM = ['', 'one', 'two', 'three'];
+localize(NUM, ['']);
+localize(GOODS, ['one', 'many']);
 const KINDS = ['n', 'size', 'colour'];
 /** The picture that goes with a word tile: dots for a number, the stall's own thing (big or small, in
  * grey, on a ground line: the same drawing as on the shelf) for a size, a colour blob for a colour. */
@@ -182,8 +186,9 @@ export const MODES = [
   ['choice', 'My choice', 'The child asks for the one they want; Teddy brings it and they check.'],
   ['match', 'Match the order', 'A friend’s bubble shows what they want; the child asks for exactly that.']
 ];
+localize(MODES, '*');
 const said = (t, x) =>
-  `${NUM[x.n]} ${x.size} ${x.colour} ${x.n > 1 ? GOODS[t.thing].many : GOODS[t.thing].one}`;
+  `${NUM[x.n]} ${term(x.size)} ${term(x.colour)} ${x.n > 1 ? GOODS[t.thing].many : GOODS[t.thing].one}`;
 const ready = t => t.kinds.every(k => t.put[k] !== undefined);
 /** Who wants something in Match the order: the friend the child is playing with, otherwise Mia. */
 const customer = t => KIDS.find(k => k.id === t.kid) || KIDS.find(k => k.id === 'mia');
@@ -231,19 +236,20 @@ export default {
   },
   say(t) {
     if (t.mode === 'choice') {
-      if (t.given) return `Teddy brought ${said(t, t.given)}. Is that the one you wanted?`;
-      if (ready(t)) return t.changes ? 'Change a word if you like, then ask Teddy.' : 'Now ask Teddy.';
+      if (t.given) return tr`Teddy brought ${said(t, t.given)}. Is that the one you wanted?`;
+      if (ready(t))
+        return t.changes ? tr('Change a word if you like, then ask Teddy.') : tr('Now ask Teddy.');
       return t.changes
-        ? 'Change the words, then ask Teddy again.'
-        : 'What would you like from Teddy’s stall? Choose the words, then ask Teddy.';
+        ? tr('Change the words, then ask Teddy again.')
+        : tr('What would you like from Teddy’s stall? Choose the words, then ask Teddy.');
     }
-    if (t.given) return `Is that what ${who(t)} wanted? Change a word and ask again.`;
-    return `${who(t)} wants this one. Can you ask Teddy?`;
+    if (t.given) return tr`Is that what ${who(t)} wanted? Change a word and ask again.`;
+    return tr`${who(t)} wants this one. Can you ask Teddy?`;
   },
   doneSay: t =>
     t.mode === 'choice'
-      ? `Teddy brought the ${said(t, t.given).replace(/^one /, '')} you asked for.`
-      : `Teddy brought ${who(t)}’s ${said(t, t.given).replace(/^one /, '')}.`,
+      ? tr`Teddy brought the ${said(t, t.given).replace(/^one /, '')} you asked for.`
+      : tr`Teddy brought ${who(t)}’s ${said(t, t.given).replace(/^one /, '')}.`,
   donePic(t) {
     const g = t.given,
       w = g.n * wide(t.thing, 'big') + (g.n - 1) * 8 + 8;
@@ -270,18 +276,18 @@ export default {
   },
   model(t) {
     if (t.mode === 'choice') {
-      if (t.given) return 'Is it the one you wanted? Tap “Yes, that one” or “Change my words”.';
+      if (t.given) return tr('Is it the one you wanted? Tap “Yes, that one” or “Change my words”.');
       const missing = t.kinds.find(k => t.put[k] === undefined);
-      if (!missing) return 'Now ask Teddy: tap “Ask Teddy”.';
+      if (!missing) return tr('Now ask Teddy: tap “Ask Teddy”.');
       return missing === 'n'
-        ? 'Choose how many.'
+        ? tr('Choose how many.')
         : missing === 'size'
-          ? 'Choose big or small.'
-          : 'Choose a colour.';
+          ? tr('Choose big or small.')
+          : tr('Choose a colour.');
     }
     const missing = t.kinds.find(k => t.put[k] !== t.want[k]);
-    if (!missing) return 'Now ask Teddy: tap “Ask Teddy”.';
-    return `Put “${missing === 'n' ? NUM[t.want.n] : t.want[missing]}” in the gap.`;
+    if (!missing) return tr('Now ask Teddy: tap “Ask Teddy”.');
+    return tr`Put “${missing === 'n' ? NUM[t.want.n] : t.want[missing]}” in the gap.`;
   },
   cue(t) {
     if (t.mode === 'choice') {
@@ -303,16 +309,16 @@ export default {
             data-act="clear"
             data-arg="${k}"
             data-drop="slot-${k}"
-            aria-label="${k === 'n' ? NUM[t.put[k]] : t.put[k]}: tap to take it out"
+            aria-label="${tr`${k === 'n' ? NUM[t.put[k]] : t.put[k]}: tap to take it out`}"
           >
             ${raw(wordPic(t, k, t.put[k], 'sm'))}${k === 'n' ? NUM[t.put[k]] : t.put[k]}
           </button>`
-        : html`<span class="stall-slot" data-drop="slot-${k}" aria-label="An empty gap">?</span>`;
+        : html`<span class="stall-slot" data-drop="slot-${k}" aria-label="${tr`An empty gap`}">?</span>`;
     // Three places to look, each with one job: the shelf shows what there is; the friend's bubble (Match
     // the order only) shows what they want; Teddy's tray shows what he brought.
     const want =
       t.mode === 'match'
-        ? html`<div class="stall-want" role="img" aria-label="${who(t)} wants ${said(t, t.want)}">
+        ? html`<div class="stall-want" role="img" aria-label="${tr`${who(t)} wants ${said(t, t.want)}`}">
             ${raw(wantArt(t, customer(t), t.age))}
           </div>`
         : '';
@@ -321,25 +327,26 @@ export default {
         ${want}
         <div class="stall-scene ${st.wrongId === 'ask' ? 'nope' : ''}">
           <p class="visually-hidden">
-            Teddy’s shelf has big and small ${g.many}: ${g.colours.join(' and ')}.
-            ${t.given ? `Teddy holds out ${said(t, t.given)}.` : ''}
+            ${tr`Teddy’s shelf has big and small ${g.many}: ${g.colours.join(' and ')}. ${t.given ? tr`Teddy holds out ${said(t, t.given)}.` : ''}`}
           </p>
           <div class="stall-tap" data-act="ask" aria-hidden="true">${raw(stallArt(t, t.given))}</div>
           ${ready(t) && !t.given
-            ? html`<button class="stall-ask" data-act="ask">${raw(ASK_PIC)} Ask Teddy</button>`
+            ? html`<button class="stall-ask" data-act="ask">${tr`${raw(ASK_PIC)} Ask Teddy`}</button>`
             : ''}
         </div>
       </div>
       ${t.mode === 'choice' && t.given && !st.done
-        ? html`<div class="stall-check" role="group" aria-label="Is that the one you wanted?">
-            <button class="stall-yes" data-act="keep">${raw(YES_PIC)} Yes, that one</button>
-            <button class="stall-change" data-act="change">${raw(CHANGE_PIC)} Change my words</button>
+        ? html`<div class="stall-check" role="group" aria-label="${tr`Is that the one you wanted?`}">
+            <button class="stall-yes" data-act="keep">${tr`${raw(YES_PIC)} Yes, that one`}</button>
+            <button class="stall-change" data-act="change">${tr`${raw(CHANGE_PIC)} Change my words`}</button>
           </div>`
         : ''}
-      <p class="stall-sentence">Can I have ${t.kinds.map(k => slot(k))} ${n > 1 ? g.many : g.one}, please?</p>
+      <p class="stall-sentence">
+        ${tr`Can I have ${t.kinds.map(k => slot(k))} ${n > 1 ? g.many : g.one}, please?`}
+      </p>
       ${t.mode === 'choice' && t.given
         ? ''
-        : html`<div class="stall-tiles" role="group" aria-label="Word tiles">
+        : html`<div class="stall-tiles" role="group" aria-label="${tr`Word tiles`}">
             ${t.tiles.map(x => {
               const on = t.put[x.kind] === x.v;
               return html`<button
@@ -349,7 +356,7 @@ export default {
                 data-drag="${x.kind}:${x.v}"
                 aria-pressed="${on}"
               >
-                ${raw(wordPic(t, x.kind, x.v))}<span>${x.w}</span>
+                ${raw(wordPic(t, x.kind, x.v))}<span>${term(x.w)}</span>
                 ${on ? html`<i class="stall-tick" aria-hidden="true">✓</i>` : ''}
               </button>`;
             })}
@@ -400,7 +407,7 @@ export default {
       t.put = {};
       t.order = [];
       t.given = null;
-      st.sayNow = `Something else? Teddy has ${GOODS[t.thing].many} too.`;
+      st.sayNow = tr`Something else? Teddy has ${GOODS[t.thing].many} too.`;
       return 'step';
     },
     ask(t, st) {
@@ -410,10 +417,10 @@ export default {
         t.puzzled = true;
         const question =
           missing === 'n'
-            ? 'Teddy asks: “How many?”'
+            ? tr('Teddy asks: “How many?”')
             : missing === 'size'
-              ? 'Teddy asks: “Big or small?”'
-              : 'Teddy asks: “Which colour?”';
+              ? tr('Teddy asks: “Big or small?”')
+              : tr('Teddy asks: “Which colour?”');
         // In My choice nothing is wrong: Teddy just needs another word.
         if (t.mode === 'choice') {
           st.sayNow = question;
@@ -429,7 +436,7 @@ export default {
       if (t.mode === 'choice') return 'say';
       if (!t.kinds.every(k => t.put[k] === t.want[k])) {
         st.wrongId = 'ask';
-        st.wrongSay = `Teddy gives you ${said(t, t.given)}. Is that what ${who(t)} wanted?`;
+        st.wrongSay = tr`Teddy gives you ${said(t, t.given)}. Is that what ${who(t)} wanted?`;
         return 'wrong';
       }
       return 'right';
@@ -455,16 +462,16 @@ export default {
         st.wrongId = null;
         st.sayNow =
           k === 'n'
-            ? 'That is a number word. It goes in the number gap.'
+            ? tr('That is a number word. It goes in the number gap.')
             : k === 'size'
-              ? 'That word tells the size.'
-              : 'That word tells the colour.';
+              ? tr('That word tells the size.')
+              : tr('That word tells the colour.');
       }
       return this.act.tile(t, st, drag);
     }
   },
   praise: t =>
     t.mode === 'choice'
-      ? 'You asked for the one you wanted, and Teddy brought it.'
-      : 'You asked clearly, so Teddy brought just what your friend wanted!'
+      ? tr('You asked for the one you wanted, and Teddy brought it.')
+      : tr('You asked clearly, so Teddy brought just what your friend wanted!')
 };

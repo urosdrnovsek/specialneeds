@@ -1,0 +1,198 @@
+# src/screens/entrance.js
+46c3f4d9	Los juegos de {name}:
+c51ba180	Los juegos de {name}: toca uno para jugar ahora
+31ac1df6	Edades
+7764671e	{band} años
+f0ae1a18	Todos los juegos
+e32cbc4a	En el cole:
+e9609789	El círculo de amigos
+71448cd8	¡Ya estamos todos! Todos somos diferentes, ¡y todos jugamos juntos!
+f043c43c	Juegos de exploración
+7bdca099	Amigos del círculo
+6f410c58	Juegos para niños de {from} a {to} años.
+738c5ae3	Para adultos
+68bb95b0	¿Cuántos años tiene quien juega? Los juegos de {name} cambian
+63008cf5	Laboratorio de misiones
+5d12bd53	Jugar
+9faed9e7	Jugar a {game} con {name}
+326db921	Jugar a todo con {name}
+22fd94b0	Saluda a {name}.
+eafa3ec6	configurar
+3498da51	Algunos juegos de {name} están solo en inglés por ahora.
+9fa58580	Toca a un amigo: atrapa la pelota y te enseña sus juegos. ¡O pulsa Jugar!
+1fadbed2	Toca un juego para jugar solo a ese.
+32fb3eb3	Voz desactivada
+b4e3009d	Voz desactivada: lee un adulto. Activar la voz
+30b686da	Voz activada
+5038752a	Voz activada.
+b011c4b5	Voz activada. Desactívala para que un adulto lea en voz alta
+1ce19980	Todos somos diferentes, y todos jugamos juntos.
+ca4f9dcf	Bienvenida
+267e8afb	Con {name}:
+# src/screens/games.js
+6fa9f393	Elige un juego
+8bc7c89e	Elige un juego.
+1670a0fe	Pistas
+546f23de	Juegos de exploración · 5–8 años
+398ed329	Juegos
+f5401330	Juegos para todos
+70f8bb9a	Inicio
+da29732e	Laboratorio de misiones · 8–12 años
+2b7c08c3	Nombres
+61e4adf4	Cosas de casa
+086054a7	Hasta 10
+baa64d1c	Hasta 5
+# src/screens/gate.js
+77dfd213	Cancelar
+6b3c4d9d	Para adultos: ¿cuánto es {a} + {b}?
+# src/screens/grown.js
+519aee6b	«Sin ayuda» y las pistas describen solo el juego; puede que un adulto ayudara igualmente. «Con un adulto» es lo que marcaste en Controles del adulto; «Tu nota» es tu respuesta al final de una sesión. Los descansos y parar antes son tu hijo o hija diciéndote algo, no fracasos.
+03b4e70b	Turnos de «¿Cuál querías decir?» terminados: {n}. Dijo cuál antes de que Osito preguntara: {ahead} · lo añadió cuando Osito preguntó: {asked}.
+9e33d373	(predeterminado)
+bd4bf5bf	(necesita {letters})
+ff8a8a14	(terminó antes)
+5d9a9274	{a} y {b} suman 10
+5c6eb528	{classic} tiene los juegos anteriores y las notas de investigación en las que se basan.
+cd2fe091	{done} de {n}
+8784c29e	{"one":"{done} de {n} juego terminado","other":"{done} de {n} juegos terminados"}
+7b8525a7	{letter} (como {word})
+c05b591d	{"one":"{n} pareja","other":"{n} parejas"}
+e66f0fcf	{"one":"{n} imagen","other":"{n} imágenes"}
+75c56891	{"one":"{n} actividad corta y luego {treats}.","other":"{n} actividades cortas y luego {treats}."}
+51a5da2a	{"one":"{n} paso","other":"{n} pasos"}
+33040328	{"one":"{n} cosa","other":"{n} cosas"}
+7d85c632	{"one":"{n} turno","other":"{n} turnos"}
+5e17a067	{"one":"{n} turno en las dos últimas semanas; {own} sin pista en el juego.","other":"{n} turnos en las dos últimas semanas; {own} sin pista en el juego."}
+63871b9b	{"one":"{n} turno en dos semanas, {own} sin pista en el juego","other":"{n} turnos en dos semanas, {own} sin pista en el juego"}
+7c7907f6	{"one":"{n} turno hoy.","other":"{n} turnos hoy."}
+c7f9a022	{"one":"{n} turno.","other":"{n} turnos."}
+c8835f38	los ajustes de {name}
+555fd32c	patrón {pattern}
+a4b171f5	{try} usa {whose} (letras enseñadas, palabras propias, edad y acceso), para que veas lo que vería tu hijo o hija. {demo} muestra en su lugar el contenido de ejemplo del juego.
+a2252945	Una copia guarda el perfil, los objetivos, los registros de práctica, las fotos y las grabaciones. Restaurar una copia sustituye la práctica de este dispositivo y añade sus fotos y grabaciones. La copia de seguridad de la biblioteca clásica (My practice → Keep your practice safe) también guarda esta práctica, junto con las notas de los cursos clásicos, y se puede restaurar aquí o allí.
+10e80a31	Se ha guardado en tus descargas una copia de la práctica con sus fotos y grabaciones.
+6fc02b45	Adivinar no es un error; preguntar es justo lo que practica este juego. Esto es lo que pasó en la pantalla; fíjate en si tu hijo o hija pregunta cuando no ha entendido en una conversación real.
+86ab73f8	Unos {min}–{max} minutos.
+03f29f2f	Sobre tu hijo o hija
+44ae5dce	Actividades antes del premio
+87537999	Añadir un juego solo para hoy
+67b2f988	Añadir una foto
+5bd76edd	Añadir de entre 1.100 imágenes
+c08bc0ff	Añadir contenidos
+8ce82b2f	Añadir al plan
+db15804a	añadido para hoy
+ff9f1ff3	Edad
+5741e56a	Edad (opcional)
+4572b799	todos los objetivos
+6d47bb90	Todos los juegos anteriores, cursos, aventuras de lectura y notas de investigación siguen aquí, sin cambios.
+badbe6e1	Respuesta mostrada
+e501423c	respuesta mostrada por el juego
+7f1d0dda	En «Pregúntale a Osito» cualquier petición es correcta, así que esto muestra lo que tu hijo o hija eligió pedir.
+ed694748	Hacer una pregunta de adulto (una suma sencilla) antes de abrir esta zona
+a5b57ce2	{"one":"preguntó primero una vez","other":"preguntó primero {n} veces"}
+813d4bcb	{"one":"pidió un descanso","other":"pidió {n} descansos"}
+76b2d492	Pidió ayuda
+d4588d92	Lo pidió
+6e7263ae	En casa:
+bccda735	Al final de cada sesión, tu hijo o hija elige un premio. Elige cuáles ofrecer.
+b52b36b7	Atrás
+8dfc9bee	Volver al círculo
+17ce4bb6	Las dos cosas (encima y al lado)
+4af98794	Las dos están bien: la segunda es la reparación que practica este turno. Esto es lo que pasó en la pantalla; si tu hijo o hija lo hace en una conversación real, lo verás tú.
+4a13c6a0	Construye: {thing}
+1c4fef04	Construyó la palabra sin letras equivocadas y sin ayuda: {done} de {n}
+3c8c5019	Voz de mujer tranquila (automática: {name})
+7aea1a84	Voz de mujer tranquila (automática)
+e75d8241	Llevarlo al día a día
+9db2060d	Comprobar en la vida real
+6842c74c	Niño o niña
+41af93ff	Los niños suelen entender mejor su propia taza que el dibujo de una taza. En Objetivos, toca un contenido para añadir una foto; la tienda mostrará tu foto un turno sí y otro no. Graba una palabra con tu propia voz y se usará en lugar de la voz del ordenador.
+883d7b7b	Elige qué practicar. Cada sesión escoge los objetivos practicados hace más tiempo. Toca un contenido para ver sus números, añadir una foto o grabar la palabra.
+38905cd0	Eligió el significado a la primera, sin ayuda: {done} de {n}
+ba09a6e9	Elegido
+8e7a7755	Borrar todo…
+72cbe41b	Tazas
+07dacc4c	Borrar la grabación: {phrase}
+e52c854d	Demostración
+97f286b5	p. ej., taza, perro, tobogán
+8a1cb797	Todas las actividades usan el mismo botón de ayuda, las mismas estrellas y el mismo premio al final. Prueba una con tu hijo o hija (probar no cambia el progreso) o añádela al plan.
+6c2a43ff	Todo se guarda solo en este navegador de este dispositivo. La aplicación no tiene cuentas y no envía los datos de tu hijo o hija a ningún sitio; la voz usa solo voces que funcionan en este dispositivo.
+d1cfe99c	Se ha borrado todo de este navegador: esta aplicación y la biblioteca clásica. Las copias que descargaste no se ven afectadas; borra esos archivos tú mismo.
+0dd8e60d	Todo funciona tocando. Lo que se puede arrastrar también se puede tocar: toca la cosa y luego toca dónde va (o toca solo dónde va). El teclado funciona con Tab e Intro, y las flechas pasan a lo siguiente del juego en esa dirección. Para un solo pulsador, elige {switch} en Ajustes del niño; las opciones se iluminan por turnos y el pulsador (Espacio o Intro) elige. {look} va bien con control ocular y punteros de cabeza.
+76e2f43a	Todo, también las respuestas a lo que hace
+b74bdee9	Terminar
+68a4fd27	Según la edad
+42e88806	Encontró otra forma
+9fdd7c37	Juegos para la edad
+8b14d735	Juegos para: {area}
+f90e72ff	Pista luminosa
+33483d2c	usó la pista luminosa
+48d8c627	Objetivos
+c555d53a	Bloqueo para adultos
+3ffed489	Secciones para adultos
+5d9a0b7a	{"one":"adivinó una vez","other":"adivinó {n} veces"}
+022cb064	Hola. ¿Jugamos juntos? ¿Encuentras la taza?
+25c80b95	La ayuda llega en los mismos pasos en todas partes:
+f08d585d	La ayuda se muestra enseguida y se va retirando a medida que tu hijo o hija acierta. Bueno para habilidades nuevas y para niños a los que los errores les afectan.
+6f471270	Ayuda la última vez
+790b614e	Ocultar la biblioteca completa
+23118fc4	Cómo funciona una sesión
+7628e479	¿Cómo responde el niño o la niña?
+2e871c62	Cómo se da la ayuda
+abae5f9d	Cuánto dice la voz
+492f80d5	Cómo responde
+4bf92644	Cómo enseñarlo
+ffe1b3cf	Cómo lo resolvió:
+736b0dbe	En las dos últimas semanas:
+75009b4d	En el plan
+d98a2c44	En el plan: {games}. Puedes cambiarlo cuando quieras en Objetivos.
+211ea987	Es una herramienta de práctica para que un adulto y un niño la usen juntos, centrada en palabras cotidianas, rutinas, pedir, letras y calma. No diagnostica, y los números no demuestran que una habilidad esté aprendida ni que la práctica ayude. Habla de los objetivos con el logopeda, el profesorado u otros profesionales de tu hijo o hija; pueden fijar aquí los contenidos.
+a3fd8aaa	Sus notas de los cursos se restauran aparte, en la biblioteca clásica: My practice → Keep your practice safe.
+79a3488f	Sus fotos y grabaciones eran demasiado grandes para este navegador y se han dejado fuera.
+89b86ab0	Idioma
+db07be18	Idiomas
+f123721a	Última elección para calmarse: {choice} ({date}). Ofrécela de verdad cuando las emociones sean intensas.
+16f3b7a0	Última sesión: {date}, {done} de {n} actividades (terminó antes, y no pasa nada).
+6a5ea768	Última sesión: {date}, {done} de {n} actividades.
+3a552046	La última vez: {way}. Todas las formas son buenas.
+1cf6d898	Aprendido
+cd970655	Aprendido (toca para deshacer)
+d76e786f	¡A jugar!
+69c35c50	a jugar
+ac0d49ea	Los juegos de letras y palabras solo usan estas letras. Añade una letra cuando se haya enseñado fuera de la pantalla.
+1e61f257	Letras enseñadas hasta ahora
+b8100f5b	Biblioteca
+d525a6da	Facilitar la respuesta
+c1e3c905	Marcar como aprendido
+46f78eb4	Más tarjetas para casa
+b1b83d87	Nombre o apodo (se muestra en el círculo)
+6403f2b7	Nuevo
+382a5a13	Nueva foto
+bc981983	Siguiente
+5dd544e0	Sin cuenta y sin rastreo. El perfil, la práctica, las fotos y las grabaciones se guardan solo en este navegador. Usa {save} en Ajustes del niño para guardar una copia o pasar a otro dispositivo.
+70f5833b	Aún no hay objetivos elegidos, así que estos son juegos para la edad de tu hijo o hija. Elige objetivos en {goals} y guiarán cada sesión.
+af74352e	Al principio, sin ayuda. Cada intento que no encaja, o pulsar Ayuda, añade un poco más.
+e2a84d55	Sin pista en el juego en {own} de los últimos {of}. Último: {date}.
+72e06609	sin pista en el juego
+21f9bd69	No se han encontrado imágenes para «{query}».
+31e12aeb	Aún no hay práctica. Empieza una sesión desde {today}.
+644b345a	Aún no hay tarjetas guardadas.
+7f789a9e	Aún no hay turnos en las dos últimas semanas.
+f3083fb0	Aún no hay turnos hoy.
+d573af1c	Todavía no se puede usar ninguna palabra.
+0bafbecd	Ahora no se puede jugar a ninguno de los juegos planificados.
+bbba5e25	No está en la sesión de hoy:
+2f7ae906	Aún sin practicar.
+8de95fd5	Todavía no
+5ae105df	nada todavía (elige uno o dos juegos)
+7e1505dd	Ahora: {band}
+e218bb4f	Los mayores tienen versiones más difíciles de los mismos juegos (más cosas que encontrar y recordar, contar hacia delante y sumar) y sus propias historias (perder una partida, un alumno nuevo en el comedor, un examen mañana). El niño también puede elegir en la pantalla de bienvenida.
+4183da1f	{"one":"En la pantalla, en {n} palabra ({words}):","other":"En la pantalla, en {n} palabras ({words}):"}
+083f2fab	Sin ayuda (últimos 5)
+2d69afc9	Solo instrucciones y palabras cortas (recomendado)
+0ab8d10f	Solo se muestran y usan voces que funcionan en este dispositivo. Las voces en línea que ofrecen algunos navegadores (por ejemplo, las voces de Google en Chrome o las voces «Online (Natural)» en Edge) envían las palabras al proveedor de la voz, así que la aplicación no las usa. Las mejores voces suelen llamarse «Mejorada» (Enhanced) o «Premium»; en iPhone y iPad se pueden descargar más en Ajustes → Accesibilidad → Contenido leído → Voces. Para el sonido más cálido, graba tu propia voz abajo.
+f44e7a34	Abrir la biblioteca clásica →
+4e520d93	Pintar: falta el pincel
+678c00db	Foto guardada en este dispositivo.
+490edfe5	Platos
+3eb204ca	El juego preguntará qué hacer en su lugar.

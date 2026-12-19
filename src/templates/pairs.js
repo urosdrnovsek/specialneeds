@@ -1,5 +1,6 @@
 // Memory pairs: cards lie face down; turn two at a time to find the pictures that match. Cards that do
 // not match stay open until the next tap (no timer), so there is always time to look.
+import { tr } from '../core/i18n.js';
 import { html } from '../core/html.js';
 import { picture, label } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
@@ -18,9 +19,11 @@ export default {
     return { target, cards: r.shuffle([...pics, ...pics]), open: [], matched: [] };
   },
   say: t =>
-    t.matched.length ? 'Find another pair.' : 'Turn over two cards. Can you find a pair that matches?',
+    t.matched.length
+      ? tr('Find another pair.')
+      : tr('Turn over two cards. Can you find a pair that matches?'),
   model: t =>
-    t.open.length === 1 ? `Where is the other ${label(t.cards[t.open[0]])}? Here.` : 'Try this card.',
+    t.open.length === 1 ? tr`Where is the other ${label(t.cards[t.open[0]])}? Here.` : tr('Try this card.'),
   cue(t) {
     const open = t.open.length === 1 ? t.open[0] : null;
     const pick =
@@ -41,7 +44,7 @@ export default {
           class="pair-card ${up ? 'up' : ''} ${t.matched.includes(i) ? 'matched' : ''}"
           data-act="flip"
           data-arg="${i}"
-          aria-label="${up ? label(id) : 'Card ' + (i + 1) + ', face down'}"
+          aria-label="${up ? label(id) : tr('Card ') + (i + 1) + tr(', face down')}"
           ${t.matched.includes(i) ? 'aria-disabled="true"' : ''}
         >
           <span class="pair-back" aria-hidden="true"></span>
@@ -66,12 +69,12 @@ export default {
         t.matched.push(a, b);
         t.open = [];
         if (t.matched.length === t.cards.length) return 'right';
-        st.sayNow = `${label(id)}. A pair!`;
+        st.sayNow = tr`${label(id)}. A pair!`;
         return 'step';
       }
-      st.sayNow = `${label(id)}. Not the same. Look again.`;
+      st.sayNow = tr`${label(id)}. Not the same. Look again.`;
       return 'miss';
     }
   },
-  praise: t => `You found all ${t.cards.length / 2} pairs!`
+  praise: t => tr`You found all ${t.cards.length / 2} pairs!`
 };

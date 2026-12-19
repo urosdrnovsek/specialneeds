@@ -4,6 +4,7 @@
 // thing: the cookie goes on a plate, the juice is poured, the ball is thrown to Teddy. Asking for help or a break instead of getting upset is
 // functional communication training, one of the best-supported practices. Other talking-board words
 // get a natural answer, not a "wrong": Teddy just does not know that help is needed.
+import { tr, localize } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { picture, label } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
@@ -72,12 +73,14 @@ export const STUCK = {
     use: ['paper', 'Paint on the paper!', 'What a lovely painting!']
   }
 };
+localize(STUCK, '*');
 const WORDS = {
   help: ['✋', 'Help please', ''],
   more: ['➕', 'More', 'More? Teddy does not know what you need. {stuck}'],
   done: ['🏁', 'All done', 'All done? Teddy puts the {t} away… but you still want it!'],
   look: ['👀', 'Look', 'Teddy looks. “Yes, I see it.” {stuck}']
 };
+localize(WORDS, '*');
 
 // Teddy helping: the stuck thing held in both paws and twisted, or a paw up at the high shelf.
 // When `done`, Teddy holds what the child gave him (the ball or the book).
@@ -102,7 +105,7 @@ function teddyScene(t) {
     arms: arm('l', 59, { motion: 'rub' }) + arm('r', 59, { motion: 'rub' }),
     holding:
       pic(thing, 46, 96, 48) +
-      `<text class="help-pop" x="96" y="92" font-size="16" font-weight="800" fill="#e2675b">${t.s.pop || 'Pop!'}</text>`,
+      `<text class="help-pop" x="96" y="92" font-size="16" font-weight="800" fill="#e2675b">${t.s.pop || tr('Pop!')}</text>`,
     box: '-10 -14 160 214'
   });
 }
@@ -146,8 +149,12 @@ export default {
     return { target, s, words: r.shuffle(words), tried: false, helped: false };
   },
   say: t =>
-    t.helped ? t.s.use[1] : t.tried ? `${t.s.stuck} What can you say to Teddy?` : `${t.s.want} ${t.s.tryIt}.`,
-  model: t => (t.helped ? t.s.use[1] : 'Give Teddy the “Help please” card.'),
+    t.helped
+      ? t.s.use[1]
+      : t.tried
+        ? tr`${t.s.stuck} What can you say to Teddy?`
+        : `${t.s.want} ${t.s.tryIt}.`,
+  model: t => (t.helped ? t.s.use[1] : tr('Give Teddy the “Help please” card.')),
   cue: t =>
     t.helped
       ? t.s.use[0] === 'teddy'
@@ -166,7 +173,7 @@ export default {
             class="help-teddy actor-wrap"
             ${toTeddy && !t.used
               ? html`data-drop="use" data-act="give" role="button" tabindex="0" aria-label="${t.s.use[1]}"`
-              : html`role="img" aria-label="Teddy"`}
+              : html`role="img" aria-label="${tr`Teddy`}"`}
           >
             ${raw(teddyScene(t))}
           </div>
@@ -180,7 +187,7 @@ export default {
               data-drag="prize"
               aria-label="${t.s.use[1]}"
             >
-              ${picture(t.s.prize)}<b>Your ${label(t.s.prize)}</b>
+              ${picture(t.s.prize)}<b>${tr`Your ${label(t.s.prize)}`}</b>
             </button>`}
       </div>`;
     }
@@ -188,7 +195,8 @@ export default {
       ${t.helped
         ? ''
         : html`<p class="help-want">
-            <span class="help-want-pic">${picture(t.s.prize)}</span>You want: <b>the ${label(t.s.prize)}</b>
+            <span class="help-want-pic">${picture(t.s.prize)}</span
+            >${tr`You want: ${html`<b>${tr`the ${label(t.s.prize)}`}</b>`}`}
           </p>`}
       <div class="help-scene">
         <button
@@ -200,9 +208,9 @@ export default {
         >
           ${picture(t.s.thing)} ${t.tried && !t.helped ? html`<b class="help-stuck">${t.s.stuck}</b>` : ''}
         </button>
-        <div class="help-teddy" data-drop="teddy" role="img" aria-label="Teddy">${raw(teddy())}</div>
+        <div class="help-teddy" data-drop="teddy" role="img" aria-label="${tr`Teddy`}">${raw(teddy())}</div>
       </div>
-      <div class="help-board" role="group" aria-label="Talking board">
+      <div class="help-board" role="group" aria-label="${tr`Talking board`}">
         ${t.words.map(
           w =>
             html`<button
@@ -231,14 +239,14 @@ export default {
       if (w !== 'help') {
         st.wrongId = w;
         st.sayNow = !t.tried
-          ? `${WORDS[w][1]}? First try it yourself: ${t.s.tryIt.toLowerCase()}.`
+          ? tr`${WORDS[w][1]}? First try it yourself: ${t.s.tryIt.toLowerCase()}.`
           : WORDS[w][2].replace('{t}', label(t.s.thing)).replace('{stuck}', t.s.stuck);
         return 'miss';
       }
       t.tried = true;
       t.helped = true;
       t.phase = 'helping';
-      st.sayNow = `“Help please!” ${t.s.fixed}`;
+      st.sayNow = tr`“Help please!” ${t.s.fixed}`;
       return 'step';
     },
     use(t, st) {
@@ -257,5 +265,5 @@ export default {
     if (drop === 'teddy') return this.act.word(t, st, drag);
     if (drop === 'use' && drag === 'prize') return this.act.use(t, st);
   },
-  praise: () => 'You asked for help, and it worked!'
+  praise: () => tr('You asked for help, and it worked!')
 };

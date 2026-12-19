@@ -2,6 +2,8 @@
 // same (blue stars, yellow moons). It is a visual-search game for attention. When the child thinks
 // they have found them all they say so; if one is missing, the game teaches the self-check strategy:
 // look again, row by row, with the row to check lit up. Found pictures go into the jar (tap or drag).
+import { term } from '../data/terms.js';
+import { tr, english } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { pickTarget } from '../engine/session.js';
 import { rng } from '../core/util.js';
@@ -32,7 +34,7 @@ const LOOK_FOR = [
 
 const shapeSvg = (shape, colour) =>
   `<svg viewBox="0 0 100 100" aria-hidden="true" class="hunt-shape"><path d="${SHAPES[shape]}" fill="${COLOURS[colour][0]}" stroke="${COLOURS[colour][1]}" stroke-width="5" stroke-linejoin="round"/></svg>`;
-const words = (colour, shape) => `${colour} ${shape === 'circle' ? 'ball' : shape}`;
+const words = (colour, shape) => `${term(colour)} ${term(shape === 'circle' ? 'ball' : shape)}`;
 
 export default {
   id: 'hunt',
@@ -65,13 +67,13 @@ export default {
   },
   say: t =>
     t.check !== null
-      ? 'Let’s check this row, one picture at a time.'
-      : `Find every ${words(t.colour, t.shape)}. When you have looked everywhere, tap “I’ve looked everywhere”.`,
+      ? tr('Let’s check this row, one picture at a time.')
+      : tr`Find every ${words(t.colour, t.shape)}. When you have looked everywhere, tap “I’ve looked everywhere”.`,
   model: t => {
     const left = t.items.find(x => x.hit && !x.found);
     return left
-      ? `Here is a ${words(t.colour, t.shape)}.`
-      : 'You found them all. Tap “I’ve looked everywhere”.';
+      ? tr`Here is a ${words(t.colour, t.shape)}.`
+      : tr('You found them all. Tap “I’ve looked everywhere”.');
   },
   cue(t) {
     const left = t.items.find(x => x.hit && !x.found);
@@ -82,7 +84,7 @@ export default {
     return html`<div class="hunt">
       <div class="hunt-card">
         <span class="hunt-look" aria-hidden="true">${raw(shapeSvg(t.shape, t.colour))}</span>
-        <span>Find every <b>${words(t.colour, t.shape)}</b></span>
+        <span>${tr`Find every ${html`<b>${words(t.colour, t.shape)}</b>`}`}</span>
       </div>
       <div class="hunt-grid" style="--cols:${t.cols}">
         ${t.items.map((x, n) => {
@@ -94,14 +96,14 @@ export default {
             data-act="pick"
             data-arg="${x.i}"
             ${x.found ? '' : html`data-drag="${x.i}"`}
-            aria-label="${words(x.colour, x.shape)}${x.found ? ', found' : ''}"
+            aria-label="${words(x.colour, x.shape)}${x.found ? tr(', found') : ''}"
           >
             ${raw(shapeSvg(x.shape, x.colour))}
           </button>`;
         })}
       </div>
       <div class="hunt-side">
-        <div class="hunt-jar" data-drop="jar" role="img" aria-label="${found} found">
+        <div class="hunt-jar" data-drop="jar" role="img" aria-label="${tr`${found} found`}">
           <span class="jar-items"
             >${t.items
               .filter(x => x.found)
@@ -109,7 +111,7 @@ export default {
           >
           <b class="jar-count">${found}</b>
         </div>
-        <button class="big-btn go hunt-done" data-act="done">✔ I’ve looked everywhere</button>
+        <button class="big-btn go hunt-done" data-act="done">${tr`✔ I’ve looked everywhere`}</button>
       </div>
     </div>`;
   },
@@ -119,7 +121,8 @@ export default {
       if (!x || x.found) return;
       if (!x.hit) {
         st.wrongId = arg;
-        st.wrongSay = `That is a ${words(x.colour, x.shape)}. We are looking for ${words(t.colour, t.shape)}s.`;
+        // English names the plural ("red balls"); other languages have no plural for the inserted words.
+        st.wrongSay = tr`That is a ${words(x.colour, x.shape)}. We are looking for ${words(t.colour, t.shape) + (english() ? 's' : '')}.`;
         return 'wrong';
       }
       x.found = true;
@@ -137,7 +140,7 @@ export default {
       t.check = Math.floor(n / t.cols);
       st.level = Math.max(st.level, 1);
       st.used = Math.max(st.used, st.level);
-      st.sayNow = 'One is still hiding. Let’s check, row by row. Look at this row.';
+      st.sayNow = tr('One is still hiding. Let’s check, row by row. Look at this row.');
       return 'step';
     }
   },
@@ -145,5 +148,6 @@ export default {
     return drop === 'jar' ? this.act.pick(t, st, drag) : undefined;
   },
   stepSay: t => `${t.items.filter(x => x.found).length}.`,
-  praise: t => `You found all ${t.want} ${words(t.colour, t.shape)}s, and you checked. Great looking!`
+  praise: t =>
+    tr`You found all of them (${t.want}: ${words(t.colour, t.shape)}), and you checked. Great looking!`
 };

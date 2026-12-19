@@ -3,6 +3,7 @@
 // happens next (any guess is fine; the next page shows), or a talk prompt about the child's own life
 // (the grown-up taps "We talked about it"). After a right answer the book says a little more ("Yes!
 // An umbrella keeps the rain off"), which is how the grown-up expands what the child says.
+import { tr, localize } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { picture, label } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
@@ -184,6 +185,7 @@ export const BOOKS = {
     ]
   }
 };
+localize(BOOKS, '*');
 
 // A picture on the page. Some show where a thing is: up in the air, caught in a tree's leaves, or
 // tucked under a blanket with only the top showing (the words on the page say the same).
@@ -222,17 +224,17 @@ export default {
     const p = t.book.pages[t.page];
     const last = t.page === t.book.pages.length - 1;
     if (t.answered) {
-      if (last) return 'That is the end of the story. Tap “The end”.';
-      return p.prompt[0] === 'guess' ? p.more : `${p.more} Turn the page.`;
+      if (last) return tr('That is the end of the story. Tap “The end”.');
+      return p.prompt[0] === 'guess' ? p.more : tr`${p.more} Turn the page.`;
     }
     return `${p.text} ${p.prompt[1]}`;
   },
   model(t) {
     const p = t.book.pages[t.page];
-    if (t.answered) return t.page === t.book.pages.length - 1 ? 'Tap “The end”.' : 'Turn the page.';
-    if (p.prompt[0] === 'pick') return `It is the ${label(p.prompt[3])}.`;
-    if (p.prompt[0] === 'guess') return 'Any guess is fine. Choose one.';
-    return 'Talk about it together, then tap “We talked about it”.';
+    if (t.answered) return t.page === t.book.pages.length - 1 ? tr('Tap “The end”.') : tr('Turn the page.');
+    if (p.prompt[0] === 'pick') return tr`It is the ${label(p.prompt[3])}.`;
+    if (p.prompt[0] === 'guess') return tr('Any guess is fine. Choose one.');
+    return tr('Talk about it together, then tap “We talked about it”.');
   },
   cue(t) {
     const p = t.book.pages[t.page];
@@ -248,7 +250,9 @@ export default {
     return html`<div class="story">
       <div class="story-book">
         <div class="story-page" data-drop="page">
-          <p class="story-head"><b>${t.book.title}</b> · page ${t.page + 1} of ${t.book.pages.length}</p>
+          <p class="story-head">
+            <b>${t.book.title}</b> ${tr`· page ${t.page + 1} of ${t.book.pages.length}`}
+          </p>
           <div class="story-pic">
             <span class="story-kid">${raw(kidSvg(t.kid, p.mood))}</span>
             ${p.show.map(thing)}
@@ -261,10 +265,10 @@ export default {
         <p class="story-q"><b>${question}</b></p>
         ${t.answered
           ? html`<button class="big-btn go" data-act="turn">
-              ${last ? '✔ The end' : '▶ Turn the page'}
+              ${last ? tr('✔ The end') : tr('▶ Turn the page')}
             </button>`
           : kind === 'talk'
-            ? html`<button class="big-btn go" data-act="talked">💬 We talked about it</button>`
+            ? html`<button class="big-btn go" data-act="talked">${tr`💬 We talked about it`}</button>`
             : html`<div class="story-choices">
                 ${t.order[t.page].map(
                   id =>
@@ -288,11 +292,11 @@ export default {
       if (t.answered || p.prompt[0] === 'talk') return;
       if (p.prompt[0] === 'pick' && id !== p.prompt[3]) {
         st.wrongId = id;
-        st.wrongSay = `That is the ${label(id)}. Look at the picture again.`;
+        st.wrongSay = tr`That is the ${label(id)}. Look at the picture again.`;
         return 'wrong';
       }
       t.answered = true;
-      st.sayNow = p.prompt[0] === 'guess' ? `The ${label(id)}? ${p.more}` : p.more;
+      st.sayNow = p.prompt[0] === 'guess' ? tr`The ${label(id)}? ${p.more}` : p.more;
       return 'step';
     },
     talked(t, st) {
@@ -311,5 +315,5 @@ export default {
   drop(t, st, drag, drop) {
     return drop === 'page' ? this.act.answer(t, st, drag) : undefined;
   },
-  praise: t => `The end of “${t.book.title}”. Thank you for reading together!`
+  praise: t => tr`The end of “${t.book.title}”. Thank you for reading together!`
 };

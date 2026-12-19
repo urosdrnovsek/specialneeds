@@ -1,0 +1,241 @@
+# src/screens/rehearsal.js
+785581c6	{n}… {name} está mirando la merienda.
+d22a26ef	{name} señaló a los {n} segundos. Deja de contar y responde al gesto.
+dabd39d7	{name} señala
+0c4e8132	Un ejemplo de un minuto: qué decir, cuánto esperar y qué hacer cuando tu hijo o hija señala en vez de hablar.
+bbfa773e	Cerrar
+e9b450d1	Hecho
+cc4e0827	Para adultos · un minuto aprox.
+5e337f99	Empieza a contar ahora.
+abd98bf9	Paso {n} de {all}
+a0f08d90	Volver a ver la espera
+b42307fc	Tú:
+# src/art/actions.js
+fcd76105	Otra vez
+7c9d6bf3	Descanso
+3b0f049a	Cambiar mi respuesta
+355bcc57	Terminado
+c47ae153	Ayuda
+48f88ac3	Otra cosa
+# src/art/children.js
+39c9f980	Pido con mi tableta
+038264bf	Cuerpo en calma
+77343daa	Juegos de atención
+cfb3cde7	¡Hola! ¡Te veo!
+ca4fa61a	¡Hola! Hablo con mi tableta.
+7ca0107d	¡Hola! ¡Paso, paso, paso!
+6905f34d	¡Hola! ¡Mira cómo gira mi peonza!
+c1f848ee	¡Hola! Te oigo con mis audífonos.
+7889e3a5	¡Hola! Soy Leo. ¡Brum, brum!
+2567b15b	¡Hola! Mis cascos antirruido me dan silencio.
+1dcbb3ef	¡Hola! Toc, toc, hace mi bastón.
+d9f4fba4	No sé cómo unirme al juego en el recreo, así que muchas veces juego solo.
+afb63bf8	En clase no paro de mirar a mi alrededor. No consigo centrarme en el trabajo que me pone la profe.
+59d6604e	Jugar con los demás
+166de5d4	Las letras y los sonidos me cuestan cuando aprendemos a leer.
+db954c3a	Mi cuerpo no hace lo que planeo. Atrapar, mantener el equilibrio y subirme la cremallera del abrigo me cuestan.
+f82f5766	Mis amigos no siempre entienden lo que quiero decir.
+c7fc2c90	Juegos de números
+085e9b82	Los números se me lían en la cabeza cuando hacemos mates.
+b09d133e	Planear y moverse
+d63139c2	Practica pedir lo que quieres y pedir ayuda
+e1b0d48d	Practica la atención: mira, escucha y comprueba
+108723a9	Practica oír los sonidos y unirlos con las letras
+5e570cfe	Practica unirte al juego y esperar tu turno
+8d513795	Practica palabras nuevas, cuentos e instrucciones
+b1f1c0ca	Practica notar las emociones fuertes y calmarte
+d8fcf9c0	Practica planear movimientos, paso a paso
+5589b14c	Practica ver los números y contar hacia delante
+3be0810e	Sonidos y letras
+fe1b92ff	La profe dice muchas palabras que no conozco, y luego no sé qué hacer.
+621d936b	Estos juegos me ayudan a pedir lo que quiero, y a pedir ayuda cuando me atasco.
+fa76f2a0	Estos juegos me ayudan a oír cada sonido de una palabra, unirlo con letras y leer y usar la palabra.
+acab8ef9	Estos juegos me ayudan a aprender palabras, disfrutar de los cuentos, volver a contarlos y seguir instrucciones.
+0f162a15	Estos juegos me ayudan a mirar con cuidado, escuchar y comprobar mi trabajo.
+09bb7043	Estos juegos me ayudan a notar lo fuertes que son mis emociones, calmar mi cuerpo, prepararme cuando cambia un plan y decir cómo me siento.
+6ee06845	Estos juegos me ayudan a planear un movimiento, hacer tareas diarias paso a paso y comprobarlas.
+e89863e0	Estos juegos me ayudan a practicar qué decir a mis amigos y cómo esperar mi turno.
+44393109	Estos juegos me ayudan a ver los números, hacer 10 y contar hacia delante.
+95148038	Cuando hay mucho ruido en clase, mi cuerpo siente demasiado y no consigo calmarme.
+398f4e17	Palabras y cuentos
+# src/art/choices.js
+3792e942	A B C ✓
+d0a4fdc6	¡AAARGH!
+6de682ed	¡Otra vez!
+6a28541c	ahh…
+64d3cf73	y suelta
+12fb7d38	¿Estás bien?
+746dfb95	¡Mala idea!
+c1e24b10	¿Puedo jugar?
+5cea2c6d	¡TRAMPOSO!
+3471b2b8	¡CATAPLÁN!
+f08bdc8d	¡Buen partido!
+0c4d5e8e	¡JA, JA!
+d84d06de	¡Ayuda, por favor!
+7d03c0de	Estoy disgustado.
+47d3b078	¡Me gusta!
+3ceb26e2	dentro… fuera…
+10e93828	Mira esto.
+cc30b53d	¡Mira!
+815e677a	¿Me toca?
+2ac9f978	¡El mío también!
+647e0003	¡MÍO!
+e3bf9c60	¡MI JUEGO!
+c468e797	¿Otra partida?
+ed250f9c	¡Yo no!
+bfe02031	¡PUM!
+1cb9c15e	psst…
+4007c406	¡RIIING!
+aee389d4	¿Te sientas con nosotros?
+22959ede	¡Perdón!
+34b8c795	¡chof!
+422ef418	¡Prueba los dos!
+ca82b526	¡Feo!
+3764ad93	¿Dónde?
+da76d000	¡Tú primero!
+4ae636cc	z z z
+# src/core/age.js
+e64f3924	Juegos de exploración con su propio aspecto, y versiones más difíciles de los demás
+268dac46	Juegos del laboratorio de misiones con su propio aspecto, y versiones más difíciles de los demás
+76c69c0e	Juegos cortos y sencillos con muchas imágenes
+# src/core/store.js
+f4289668	Esta copia de seguridad no tiene práctica de la aplicación de juegos. Restáurala en la biblioteca clásica: My practice → Keep your practice safe.
+0633fb53	Este archivo no es un archivo de práctica de Spot & Match.
+51c82f1c	No se ha podido leer este archivo de práctica.
+# src/engine/help.js
+d5545dea	Brillo
+dad0d047	Sin pista en el juego
+f79a2842	Señalar
+d97d1ee3	Mostrar
+# src/engine/progress.js
+49415724	«{0}» necesita mucha ayuda ahora mismo. Prueba con menos contenidos, el estilo de ayuda sin errores, o practica primero con objetos reales.
+24ff22b9	{"one":"{n} contenido de «{goal}» salió bien en la pantalla 3 veces seguidas. Compruébalo en la vida real antes de marcarlo como aprendido.","other":"{n} contenidos de «{goal}» salieron bien en la pantalla 3 veces seguidas. Compruébalos en la vida real antes de marcarlos como aprendidos."}
+cda66cbd	Después de una pista en el juego
+d4e14379	Después de que el juego mostrara la respuesta
+cd01befa	Sin ayuda
+0c5d0c82	Sin ayuda tras otro intento
+81e353a1	Con un adulto
+# src/engine/session.js
+19e289ef	todavía no tiene nada que practicar
+b16861a7	no está en esta aplicación
+1d62a788	solo está en inglés por ahora
+5586cbd5	necesita más letras enseñadas
+# src/rewards/index.js
+7766e534	{count} explotadas
+8e76e32d	{name} toca: {instrument}
+06d3b146	una flor
+64110922	una semilla
+f83fdeda	un brote
+4a2dbff5	Otra vez: oír otra vez la canción
+9ccab1a6	banjo
+48b104cb	campanas
+c763b213	Burbuja
+58356fb4	Burbujas
+93ef455d	Burbujas para explotar
+9d941e7c	Copia la canción
+1804bfc9	tambor
+91213d3c	Jardín de flores
+22942b7c	guitarra
+4ec00394	Cómo se juega
+968143af	¡Está creciendo! Riégala otra vez.
+78cd2ebb	Escucha y mira…
+22b3bc77	Círculo musical
+f29be6e4	¡Uy! Escucha otra vez.
+5c07d1e4	piano
+de0b4e42	Primero planta una semilla.
+d987e0cb	¡Planta las semillas y riégalas!
+99928bd9	¡Plantada! Planta la siguiente o riégala.
+bbcfa8c1	Tocar juntos
+bee515f4	¡Explota las burbujas!
+72543b04	Maceta {n}: {state}
+c2c36709	saxofón
+505d6a6a	Semillas
+1dabdb84	Los sonidos están desactivados. Un adulto puede activarlos en Ajustes.
+af6d5cbe	Coge las semillas y planta una en cada maceta.
+5f786778	Primero coge las semillas.
+10484be6	Coge la regadera.
+b5fc1baa	¡Toca a tus amigos para hacer música!
+c1761162	¡Esa ya tiene flor!
+e0c0a4ac	Esta maceta tiene una semilla. Necesita agua.
+562540cd	trompeta
+06384a70	violín
+de9b1be4	Agua
+59b3490d	Riégalas hasta que todas florezcan.
+aec89426	¡Has copiado la canción!
+531ae551	¡Tu jardín está lleno de flores!
+b13be081	Te toca: {done} de {n}
+5ca73644	{"one":"¡Te toca! Toca la canción: 1 nota.","other":"¡Te toca! Toca la canción: {n} notas."}
+# src/templates/ask.js
+e8df0579	{0}… Di también «Quiero».
+293c381c	{0}… ¿Qué quieres?
+0ef13eb6	¡{0} {1}! Osito se ha vuelto a parar.
+477fdfe8	{0} ¡Aquí tienes!
+576ae46b	{0} ¡Mira tu cuarto de juegos!
+7388d667	{0} de {1}
+5bc21f44	{0} Osito te da… esto: ¿{1}?
+370d8f0a	{0}: cógelo y luego toca: {1}
+fefe2393	cama
+1f7a75f5	¡Bum, bum, bum! Osito baila.
+96e93030	¡Bum!
+a3f39d35	Borrar la frase
+9fdffc92	nubes
+9614f6ed	¡CATAPLÁN! La torre se cae.
+08ad4a56	¡Sube la cometa hasta las nubes!
+97735c44	Dale el globo a Osito.
+6b85469f	Dale la cesta a Osito
+34d53385	aro
+6c34821c	Quiero
+c5575583	Quiero… {0}.
+0c574be2	Si no querías esto: {0}, toca «No».
+38eacc1c	¡Dentro del aro! ¡Qué tiro!
+9cd2c835	Tirar la torre
+7c45227d	Que Osito suba volando
+ddc45ce7	¡Construyamos una torre tan alta como Osito! Pide más bloques.
+de2a1743	Llenemos la cesta de Osito de manzanas. ¡Pide más manzanas!
+e7c95b4c	más
+1bc12a2c	Más. Quiero más.
+9b7525b7	Lleva: {0} → {1}.
+49242e1a	Buenas noches, osito. ¡Chis!
+29db8bd5	No, quiero: {0}
+076eb912	No, quiero: {0}. ¡Uy! Perdona, aquí tienes: {1}.
+4b405683	Ahora toca: {0}.
+f1423624	de {0}
+9012c45d	plato
+f8d7253f	Toca el tambor: ¡dale 3 veces!
+0eb196d6	Cuarto de juegos
+597e95c6	Pon la manzana en el plato de Osito.
+2af3a123	¡Pon el coche arriba de la rampa!
+4f84d9e2	Mete el osito en la cama.
+05ba9423	rampa
+80637186	Enséñale la marioneta a Osito.
+40933c40	¿Otra cosa? Osito trae otros juguetes.
+bbbdd5fc	Decir la frase
+68c7f956	Toca: {0}.
+48f60d9c	Toca las tarjetas para formar una frase
+fd0ef5db	Toca el tambor
+78ede2e9	Osito
+07c9c050	Osito te ha dado: {0}
+3d4ea816	Osito te ha dado: {0}. Tú pediste: {1}.
+9f130179	Osito te ha dado: {0}. ¿Es lo que querías?
+048e3b8f	¡Osito tiene muchos globos! Toca a Osito para que suba volando.
+ec9b060a	Osito sujeta el globo. ¡Osito está tan contento!
+2dfe905d	Osito dice: «¡Gracias! ¡Manzanas para todos!»
+d87c366c	Osito se ha parado. ¡Pide más: {0}!
+d0348514	Osito quiere muchos globos. ¡Pide más globos!
+db2d03b1	La estantería de Osito: {0}
+cdffda60	{0} va aquí: {1}.
+9d59f5d5	La manzana está en el plato de Osito. Osito dice: «¡Gracias! ¡Ñam!»
+45250ecb	¡La cesta está llena! Dale la cesta a Osito.
+8750b4c3	La marioneta saluda. ¡Osito se ríe!
+050ea142	¡La torre es tan alta como Osito! ¡Tírala!
+da20c00f	¡Lanza la pelota al aro!
+fe83b728	¡Arriba, arriba, arriba! La cometa vuela en el cielo.
+11952d67	¡Yuju! El coche baja a toda velocidad por la rampa.
+26f50c3c	¿Con qué juguete quieres jugar? Pregúntale a Osito con el tablero.
+40d79410	¡Fiuuu! Osito sube volando con los globos.
+cd468ccf	Sí, también está bien
+24be6e07	Sí, esto también está bien: {0}. ¡Aquí tienes!
+abb7438c	Pediste más {0} veces. ¡Más, más, más!
+4926e184	Pediste: {0}, y jugaste con ello.
+b1ff9c9b	Le dijiste «No» a Osito y volviste a pedir. ¡Así se arregló!
+3a434d83	Tu frase

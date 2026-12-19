@@ -3,6 +3,8 @@
 // report (tap a word to put it in its gap, or drag it) and rings the desk bell to hand it in. The desk
 // brings back what the report describes: if it fits more than one thing, the wrong one may come back,
 // so every detail matters. Describing precisely for a listener: expressive language and requesting.
+import { term } from '../../data/terms.js';
+import { tr } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
@@ -57,7 +59,7 @@ const wordPic = (k, v, cls = '') =>
     : k === 'colour'
       ? colourTile(PAINTS[v], cls)
       : markTile(v, cls);
-const name = x => `${x.colour} ${x.type} with ${x.mark}`;
+const name = x => tr`${term(x.colour)} ${term(x.type)} with ${term(x.mark)}`;
 const same = (a, b) => KINDS.every(k => a[k] === b[k]);
 
 export default {
@@ -84,13 +86,17 @@ export default {
   },
   say: t =>
     t.back
-      ? 'That’s not yours. Change the report so it fits only your thing, then ring again.'
-      : 'You lost the thing in the picture. Fill in the report, then ring the bell.',
+      ? tr('That’s not yours. Change the report so it fits only your thing, then ring again.')
+      : tr('You lost the thing in the picture. Fill in the report, then ring the bell.'),
   model(t) {
     const k = KINDS.find(x => t.form[x] !== t.mine[x]);
     return k
-      ? `Your ${k === 'type' ? 'thing is a' : k + ' is'} ${t.mine[k]}. Put “${t.mine[k]}” in the report.`
-      : 'The report fits only your thing. Ring the bell.';
+      ? k === 'type'
+        ? tr('Your thing is a {v}. Put “{v}” in the report.', { v: term(t.mine[k]) })
+        : k === 'colour'
+          ? tr('Your colour is {v}. Put “{v}” in the report.', { v: term(t.mine[k]) })
+          : tr('Your pattern is {v}. Put “{v}” in the report.', { v: term(t.mine[k]) })
+      : tr('The report fits only your thing. Ring the bell.');
   },
   cue(t) {
     const k = KINDS.find(x => t.form[x] !== t.mine[x]);
@@ -104,20 +110,22 @@ export default {
             data-act="unfill"
             data-arg="${k}"
             data-drop="gap-${k}"
-            aria-label="${t.form[k]}: tap to take it out"
+            aria-label="${tr`${t.form[k]}: tap to take it out`}"
           >
             ${raw(wordPic(k, t.form[k], 'sm'))}${t.form[k]}
           </button>`
-        : html`<span class="form-gap" data-drop="gap-${k}" aria-label="Empty gap for the ${k}">${k}</span>`;
+        : html`<span class="form-gap" data-drop="gap-${k}" aria-label="${tr`Empty gap for the ${k}`}"
+            >${k}</span
+          >`;
     return html`<div class="lostdesk">
       <div
         class="lost-mine ${st.done ? 'found' : ''}"
         role="img"
-        aria-label="${st.done ? 'Found' : 'What you lost'}: a ${name(t.mine)}"
+        aria-label="${st.done ? tr('Found') : tr('What you lost')}: a ${name(t.mine)}"
       >
-        <span class="lab-chip">${st.done ? 'Found' : 'Lost'}</span>${raw(lostSvg(t.mine))}
+        <span class="lab-chip">${st.done ? tr('Found') : tr('Lost')}</span>${raw(lostSvg(t.mine))}
       </div>
-      <div class="lost-shelf" role="img" aria-label="The lost property shelf">
+      <div class="lost-shelf" role="img" aria-label="${tr`The lost property shelf`}">
         ${t.shelf.map(
           x =>
             html`<span
@@ -130,21 +138,21 @@ export default {
       </div>
       <div class="lost-desk">
         <p class="lost-form">
-          I lost my ${gap('colour')} ${gap('type')} with ${gap('mark')}. Could you check, please?
+          ${tr`I lost my ${gap('colour')} ${gap('type')} with ${gap('mark')}. Could you check, please?`}
         </p>
         <button
           class="lost-bell ${st.wrongId === 'ring' ? 'nope' : ''}"
           data-act="ring"
-          aria-label="Ring the desk bell to hand in the report"
+          aria-label="${tr`Ring the desk bell to hand in the report`}"
         >
           <span class="lost-back" aria-hidden="true"
             >${t.back || st.done ? raw(lostSvg(st.done ? t.mine : t.back)) : '🛎️'}</span
           >
-          <b>${st.done ? 'Found!' : t.back ? 'Is this it?' : 'Ring'}</b>
+          <b>${st.done ? tr('Found!') : t.back ? tr('Is this it?') : tr('Ring')}</b>
         </button>
       </div>
       ${t.note ? html`<p class="lost-note" role="status">${t.note}</p>` : ''}
-      <div class="lost-chips" role="group" aria-label="Words for the report">
+      <div class="lost-chips" role="group" aria-label="${tr`Words for the report`}">
         ${t.chips
           .filter(c => t.form[c.k] !== c.v)
           .map(
@@ -155,7 +163,7 @@ export default {
                 data-arg="${c.k}:${c.v}"
                 data-drag="${c.k}:${c.v}"
               >
-                ${raw(wordPic(c.k, c.v))}<span>${c.v}</span>
+                ${raw(wordPic(c.k, c.v))}<span>${term(c.v)}</span>
               </button>`
           )}
       </div>
@@ -181,14 +189,14 @@ export default {
       const fits = t.shelf.filter(x => KINDS.every(k => !t.form[k] || t.form[k] === x[k]));
       const filled = KINDS.filter(k => t.form[k]).length;
       if (!filled) {
-        t.note = 'The desk says: “What did you lose?”';
+        t.note = tr('The desk says: “What did you lose?”');
         st.wrongId = 'ring';
         st.wrongSay = t.note;
         return 'wrong';
       }
       if (!fits.length) {
         t.back = null;
-        t.note = 'The desk says: “We have nothing like that.”';
+        t.note = tr('The desk says: “We have nothing like that.”');
         st.wrongId = 'ring';
         st.wrongSay = t.note;
         return 'wrong';
@@ -198,20 +206,20 @@ export default {
         t.back = wrong;
         t.note =
           fits.length > 1
-            ? `${fits.length} things fit that report. The desk brought a ${name(wrong)}.`
-            : `The desk brought a ${name(wrong)}.`;
+            ? tr`${fits.length} things fit that report. The desk brought a ${name(wrong)}.`
+            : tr`The desk brought a ${name(wrong)}.`;
         st.wrongId = 'ring';
-        st.wrongSay = t.note + ' Is that yours?';
+        st.wrongSay = t.note + tr(' Is that yours?');
         return 'wrong';
       }
       t.back = null;
       t.note = '';
-      st.sayNow = `Here is your ${name(t.mine)}!`;
+      st.sayNow = tr`Here is your ${name(t.mine)}!`;
       return 'right';
     }
   },
   drop(t, st, drag, drop) {
     if (drop.startsWith('gap-') && drag.includes(':')) return this.act.fill(t, st, drag);
   },
-  praise: () => 'Your report had every detail, so the desk found the right one.'
+  praise: () => tr('Your report had every detail, so the desk found the right one.')
 };

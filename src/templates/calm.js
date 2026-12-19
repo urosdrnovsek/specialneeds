@@ -6,6 +6,7 @@
 // blanket, a hug from the teddy). Then they take slow breaths together and Teddy's feeling meter goes
 // down, step by step, until Teddy is calm. At the end, the child's choice is shown as a card to tell
 // the grown-up: "The headphones help me."
+import { tr, localize } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { picture, label } from '../data/vocab.js';
 import { ICONS, teddy } from '../art/scenes.js';
@@ -19,12 +20,14 @@ export const CALM_THINGS = {
   book: { at: 'arms', use: 'Teddy looks at a favourite book.' },
   pillow: { at: 'arms', use: 'Teddy squeezes the soft pillow.' }
 };
+localize(CALM_THINGS, '*');
 const WORRIES = [
   ['drum', 'It is very noisy in the classroom.'],
   ['ball', 'Teddy lost the game.'],
   ['clock', 'Teddy has to wait a long, long time.'],
   ['puzzle', 'The puzzle is too hard.']
 ];
+localize(WORRIES, '*');
 const MOOD = ['happy', 'ok', 'upset', 'upset'];
 // The blanket is drawn into Teddy's picture: over both shoulders and arms, down to the knees.
 const BLANKET =
@@ -65,23 +68,23 @@ export default {
   say: t =>
     t.choose
       ? t.given
-        ? 'Breathe slowly with Teddy: tap the breath bubble.'
+        ? tr('Breathe slowly with Teddy: tap the breath bubble.')
         : t.picked
-          ? `Give the ${label(t.picked)} to Teddy.`
-          : `${t.worry} Teddy’s feelings are big. What would help Teddy?`
+          ? tr`Give the ${label(t.picked)} to Teddy.`
+          : tr`${t.worry} Teddy’s feelings are big. What would help Teddy?`
       : t.phase === 'in'
-        ? 'Tap the flower and smell it. Breathe in slowly.'
-        : 'Now tap the candle and blow it out. Breathe out slowly.',
+        ? tr('Tap the flower and smell it. Breathe in slowly.')
+        : tr('Now tap the candle and blow it out. Breathe out slowly.'),
   model: t =>
     t.choose
       ? t.given
-        ? 'In … and out. Tap the bubble for each slow breath.'
+        ? tr('In … and out. Tap the bubble for each slow breath.')
         : t.picked
-          ? `Move the ${label(t.picked)} to Teddy.`
-          : 'Choose any one. What helps you?'
+          ? tr`Move the ${label(t.picked)} to Teddy.`
+          : tr('Choose any one. What helps you?')
       : t.phase === 'in'
-        ? 'Smell the flower.'
-        : 'Blow out the candle.',
+        ? tr('Smell the flower.')
+        : tr('Blow out the candle.'),
   cue: t =>
     t.choose
       ? t.given
@@ -96,7 +99,7 @@ export default {
     if (t.choose) return chooseView(t, st);
     const open = t.phase === 'out';
     return html`<div class="breathe">
-      <div class="breath-dots" role="img" aria-label="${t.breath} of ${BREATHS} breaths">
+      <div class="breath-dots" role="img" aria-label="${tr`${t.breath} of ${BREATHS} breaths`}">
         ${Array.from(
           { length: BREATHS },
           (_, i) => html`<span class="dot ${i < t.breath ? 'on' : ''}"></span>`
@@ -106,18 +109,18 @@ export default {
         <button
           class="breathe-btn ${t.phase === 'in' ? 'now' : ''} ${st.busy ? 'slow' : ''}"
           data-act="smell"
-          aria-label="Smell the flower"
+          aria-label="${tr`Smell the flower`}"
           ${t.phase === 'in' ? '' : 'disabled'}
         >
-          ${raw(flower(open))}<b>Smell</b>
+          ${raw(flower(open))}<b>${tr`Smell`}</b>
         </button>
         <button
           class="breathe-btn ${t.phase === 'out' ? 'now' : ''}"
           data-act="blow"
-          aria-label="Blow out the candle"
+          aria-label="${tr`Blow out the candle`}"
           ${t.phase === 'out' ? '' : 'disabled'}
         >
-          ${raw(candle(t.phase === 'out'))}<b>Blow</b>
+          ${raw(candle(t.phase === 'out'))}<b>${tr`Blow`}</b>
         </button>
       </div>
     </div>`;
@@ -138,21 +141,21 @@ export default {
       if (!t.choose || t.given || !CALM_THINGS[id]) return;
       t.picked = id;
       t.held = true;
-      st.sayNow = `The ${label(id)}. Now give it to Teddy.`;
+      st.sayNow = tr`The ${label(id)}. Now give it to Teddy.`;
       return 'step';
     },
     give(t, st) {
       if (!t.picked || t.given) return;
       t.given = true;
       t.target = t.picked;
-      st.sayNow = `${CALM_THINGS[t.picked].use} Now breathe slowly together.`;
+      st.sayNow = tr`${CALM_THINGS[t.picked].use} Now breathe slowly together.`;
       return 'step';
     },
     breath(t, st) {
       if (!t.given || t.level <= 0) return;
       t.level--;
       if (!t.level) return 'right';
-      st.sayNow = t.level === 2 ? 'In … and out. A bit calmer.' : 'In … and out. Nearly calm.';
+      st.sayNow = t.level === 2 ? tr('In … and out. A bit calmer.') : tr('In … and out. Nearly calm.');
       return 'step';
     }
   },
@@ -164,18 +167,26 @@ export default {
     }
   },
   stepSay: t =>
-    t.choose ? null : t.phase === 'out' ? 'Breathe in… smell the flower.' : 'Breathe out… whoosh.',
+    t.choose ? null : t.phase === 'out' ? tr('Breathe in… smell the flower.') : tr('Breathe out… whoosh.'),
   praise: t =>
     t.choose
-      ? `Teddy is calm again. The ${label(t.picked)} and slow breaths helped. Show your grown-up what helps you.`
-      : 'Three slow breaths. Well done.'
+      ? tr`Teddy is calm again. The ${label(t.picked)} and slow breaths helped. Show your grown-up what helps you.`
+      : tr('Three slow breaths. Well done.')
 };
 
 function chooseView(t, st) {
   const use = t.given ? CALM_THINGS[t.picked] : null;
-  const meter = html`<div class="calm-meter" role="img" aria-label="Teddy’s feelings: ${t.level} of 3">
+  const meter = html`<div class="calm-meter" role="img" aria-label="${tr`Teddy’s feelings: ${t.level} of 3`}">
     ${[3, 2, 1].map(n => html`<span class="${n <= t.level ? `on l${n}` : ''}"></span>`)}
-    <b>${t.level >= 3 ? 'Big' : t.level === 2 ? 'Smaller' : t.level === 1 ? 'Small' : 'Calm'}</b>
+    <b
+      >${t.level >= 3
+        ? tr('Big')
+        : t.level === 2
+          ? tr('Smaller')
+          : t.level === 1
+            ? tr('Small')
+            : tr('Calm')}</b
+    >
   </div>`;
   const bear = html`<span class="calm-teddy ${use ? `uses at-${use.at}` : ''}">
     ${raw(teddy({ mood: MOOD[t.level], holding: use?.at === 'wrap' ? BLANKET : '' }))}
@@ -191,7 +202,7 @@ function chooseView(t, st) {
               class="calm-target ${t.picked ? 'ready' : ''}"
               data-act="give"
               data-drop="teddy"
-              aria-label="Teddy"
+              aria-label="${tr`Teddy`}"
               ${t.picked ? '' : 'disabled'}
             >
               ${bear}
@@ -202,7 +213,7 @@ function chooseView(t, st) {
     ${t.given
       ? html`<div class="calm-breaths">
           <button class="breath-bubble ${t.level < 3 ? `b${t.level % 2}` : ''}" data-act="breath">
-            <span aria-hidden="true">🫧</span><b>Slow breath</b>
+            <span aria-hidden="true">🫧</span><b>${tr`Slow breath`}</b>
           </button>
           <p>${use.use}</p>
         </div>`

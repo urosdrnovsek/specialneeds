@@ -4,6 +4,8 @@
 // order and says what does not match yet; when everything matches it dances. Parts the order does
 // not mention are free to choose. Ages 3–5 follow one describing word, 5–8 two, 8–12 three, with
 // “no” (no horns, no hat). Understanding describing words, numbers and “no”.
+import { term } from '../../data/terms.js';
+import { tr, localize, lowerFirst } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
@@ -13,15 +15,17 @@ import { svgTile, colourTile, countTile } from '../../art/tokens.js';
 const O = '#2e3a3f';
 const PAINT = { red: '#e2675b', blue: '#5b8fd9', green: '#6cbf6a', purple: '#9b6bd1', grey: '#b9c2c8' };
 const NUM = ['', 'one', 'two', 'three'];
+localize(NUM, ['']);
 // Each feature: its values and how the order says them.
 export const PARTS = {
-  colour: { values: ['red', 'blue', 'green', 'purple'], say: v => `a ${v} body` },
-  eyes: { values: ['1', '2', '3'], say: v => (v === '1' ? 'one eye' : `${NUM[v]} eyes`) },
-  legs: { values: ['short', 'long'], say: v => `${v} legs` },
-  horns: { values: ['none', 'horns'], say: v => (v === 'none' ? 'no horns' : 'horns') },
-  mouth: { values: ['smile', 'teeth'], say: v => (v === 'smile' ? 'a big smile' : 'sharp teeth') },
-  hat: { values: ['none', 'hat'], say: v => (v === 'none' ? 'no hat' : 'a hat') }
+  colour: { values: ['red', 'blue', 'green', 'purple'], say: v => tr`a ${term(v)} body` },
+  eyes: { values: ['1', '2', '3'], say: v => (v === '1' ? tr('one eye') : tr`${NUM[v]} eyes`) },
+  legs: { values: ['short', 'long'], say: v => tr`${term(v)} legs` },
+  horns: { values: ['none', 'horns'], say: v => (v === 'none' ? tr('no horns') : tr('horns')) },
+  mouth: { values: ['smile', 'teeth'], say: v => (v === 'smile' ? tr('a big smile') : tr('sharp teeth')) },
+  hat: { values: ['none', 'hat'], say: v => (v === 'none' ? tr('no hat') : tr('a hat')) }
 };
+localize(PARTS, '*');
 const PART_NAME = {
   colour: 'Colour',
   eyes: 'Eyes',
@@ -30,11 +34,12 @@ const PART_NAME = {
   mouth: 'Mouth',
   hat: 'Hat'
 };
+localize(PART_NAME, '*');
 const valueName = (f, v) =>
-  f === 'colour' ? v : f === 'eyes' ? NUM[v] : v === 'none' ? `no ${f}` : f === 'hat' ? 'hat' : v;
+  f === 'colour' ? term(v) : f === 'eyes' ? NUM[v] : v === 'none' ? tr`no ${term(f)}` : term(v);
 
 /** What the half-awake monster says when a part does not match the order. */
-export const complaintFor = (order, f) => `Yawn… The order says ${PARTS[f].say(order[f])}.`;
+export const complaintFor = (order, f) => tr`Yawn… The order says ${PARTS[f].say(order[f])}.`;
 
 /** The order as a sentence: “Make a green monster with three eyes and no horns.” */
 export function orderText(order) {
@@ -42,8 +47,8 @@ export function orderText(order) {
   const rest = Object.entries(order)
     .filter(([f]) => f !== 'colour')
     .map(([f, v]) => PARTS[f].say(v));
-  const list = rest.length > 1 ? `${rest.slice(0, -1).join(', ')} and ${rest.at(-1)}` : rest[0];
-  return `Make a ${colour ? colour + ' ' : ''}monster${list ? ' with ' + list : ''}.`;
+  const list = rest.length > 1 ? tr`${rest.slice(0, -1).join(', ')} and ${rest.at(-1)}` : rest[0];
+  return tr`Make a ${colour ? term(colour) + ' ' : ''}monster${list ? tr(' with ') + list : ''}.`;
 }
 
 /** The monster, standing on the ground line (y = 190): its feet always touch the ground. Its state is
@@ -172,12 +177,12 @@ export default {
       complaint: ''
     };
   },
-  say: t => `${orderText(t.order)} Then wake it up.`,
+  say: t => tr`${orderText(t.order)} Then wake it up.`,
   model(t) {
     const f = Object.keys(t.order).find(x => t.monster[x] !== t.order[x]);
     return f
-      ? `The order says ${PARTS[f].say(t.order[f])}. Change the ${PART_NAME[f].toLowerCase()}.`
-      : 'It matches the order. Wake it up!';
+      ? tr`The order says ${PARTS[f].say(t.order[f])}. Change the ${lowerFirst(PART_NAME[f])}.`
+      : tr('It matches the order. Wake it up!');
   },
   cue(t) {
     if (t.awake) return '';
@@ -195,10 +200,10 @@ export default {
           ${raw(monsterSvg(t.monster, t.awake ? 'dance' : t.complaint ? 'drowsy' : 'asleep'))}
           ${t.complaint ? html`<p class="mon-says" role="status">${t.complaint}</p>` : ''}
           <button class="big-btn go mon-wake" data-act="wake" ${t.awake ? 'disabled' : ''}>
-            ⚡ Wake up!
+            ${tr`⚡ Wake up!`}
           </button>
         </div>
-        <div class="mon-parts" role="group" aria-label="Monster parts">
+        <div class="mon-parts" role="group" aria-label="${tr`Monster parts`}">
           ${t.groups.map(
             f =>
               html`<div class="mon-group">
@@ -239,12 +244,12 @@ export default {
         // The bubble says what the order wants (short, so it fits above the monster); the caption also
         // says what it has instead.
         t.complaint = complaintFor(t.order, f);
-        st.wrongSay = `${t.complaint} I have ${PARTS[f].say(t.monster[f])}.`;
+        st.wrongSay = tr`${t.complaint} I have ${PARTS[f].say(t.monster[f])}.`;
         return 'wrong';
       }
       t.awake = true;
-      t.complaint = 'ROAR! Just like the order!';
-      st.sayNow = 'ROAR! Just like the order!';
+      t.complaint = tr('ROAR! Just like the order!');
+      st.sayNow = tr('ROAR! Just like the order!');
       return 'right';
     }
   },
@@ -252,5 +257,5 @@ export default {
     if (drop === 'monster') return this.act.part(t, st, drag);
   },
   linger: () => 800,
-  praise: () => 'Your monster matches every word of the order.'
+  praise: () => tr('Your monster matches every word of the order.')
 };

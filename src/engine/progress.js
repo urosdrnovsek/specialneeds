@@ -1,6 +1,7 @@
 // Turns the saved trials into plain numbers for grown-ups. These describe what happened on the
 // screen only: they never claim that a child has learned a skill. A grown-up decides that.
 import { goalById, targetsFor } from '../data/goals.js';
+import { localize, lowerFirst, trn } from '../core/i18n.js';
 import { today } from '../core/util.js';
 
 // A turn a grown-up marked as done together never counts as done on the child's own.
@@ -15,13 +16,16 @@ export function kindOf(t) {
   if (t.w) return 'retry';
   return 'own';
 }
-export const KINDS = [
-  ['own', 'On their own'],
-  ['retry', 'On their own after another try'],
-  ['hint', 'After an in-game hint'],
-  ['shown', 'After the game showed the answer'],
-  ['together', 'Together with a grown-up']
-];
+export const KINDS = localize(
+  [
+    ['own', 'On their own'],
+    ['retry', 'On their own after another try'],
+    ['hint', 'After an in-game hint'],
+    ['shown', 'After the game showed the answer'],
+    ['together', 'Together with a grown-up']
+  ],
+  ['#1']
+);
 /** Counts of each kind for a list of turns, e.g. { own: 3, hint: 1 } (kinds with none are left out). */
 export function kindCounts(trials) {
   const out = {};
@@ -31,7 +35,7 @@ export function kindCounts(trials) {
 /** "3 on their own, 1 after an in-game hint": the kinds in a fixed order, in plain words. */
 export function kindWords(counts) {
   return KINDS.filter(([k]) => counts?.[k])
-    .map(([k, name]) => `${counts[k]} ${name.charAt(0).toLowerCase() + name.slice(1)}`)
+    .map(([k, name]) => `${counts[k]} ${lowerFirst(name)}`)
     .join(', ');
 }
 /** Breaks asked for, turns the child said "not this one" to, and games stopped before the end, for one game over the last `days` days, from
@@ -113,14 +117,19 @@ export function suggestions(state) {
       tips.push({
         goal,
         kind: 'ready',
-        text: `${ready.length} ${ready.length === 1 ? 'target' : 'targets'} in “${goal.title}” went well on the screen 3 times in a row. Check them in real life before you mark them as learned.`
+        text: trn(
+          ready.length,
+          '{n} target in “{goal}” went well on the screen 3 times in a row. Check it in real life before you mark it as learned.',
+          '{n} targets in “{goal}” went well on the screen 3 times in a row. Check them in real life before you mark them as learned.',
+          { goal: goal.title }
+        )
       });
     const recent = state.trials.filter(t => t.g === entry.id).slice(-9);
     if (recent.length >= 9 && recent.filter(t => t.p >= 2).length >= 6)
       tips.push({
         goal,
         kind: 'hard',
-        text: `“${goal.title}” needs a lot of help at the moment. Try fewer targets, the errorless help style, or practise with real objects first.`
+        text: tr`“${goal.title}” needs a lot of help at the moment. Try fewer targets, the errorless help style, or practise with real objects first.`
       });
   }
   return tips;

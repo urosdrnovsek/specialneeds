@@ -3,6 +3,7 @@
 // puts each step card in the "Done" row after doing it, in the order Teddy showed. Video modelling is
 // an established practice for autistic children; this is a picture-by-picture model, not a video.
 // The app cannot see the child do the steps: the grown-up watches.
+import { tr, localize } from '../core/i18n.js';
 import { actionLabel } from '../art/actions.js';
 import { kept, keptTick } from '../engine/keep.js';
 import { html, raw } from '../core/html.js';
@@ -51,6 +52,7 @@ export const SHOWS = {
     ]
   }
 };
+localize(SHOWS, '*');
 
 // How Teddy acts out each step, in Teddy's own 140 x 200 drawing. Each arm turns at its shoulder
 // (right 100,104; left 40,104) and is 34 long, so the paw rests at 106,138 / 34,138. Whatever a paw
@@ -172,26 +174,26 @@ export default {
     const steps = t.show.steps;
     if (t.phase === 'watch') return `${t.seen ? '' : t.show.name + '. '}${steps[t.seen][1]}.`;
     return t.done.length
-      ? 'What did you do next? Do it, then put the card in the Done row.'
-      : `Now you do it for real! Do the first step, then put its card in the Done row.`;
+      ? tr('What did you do next? Do it, then put the card in the Done row.')
+      : tr`Now you do it for real! Do the first step, then put its card in the Done row.`;
   },
   model: t =>
     t.phase === 'watch'
-      ? 'Tap “Next step” to watch the next one.'
-      : `Next: ${t.show.steps[t.done.length]?.[1] || ''}.`,
+      ? tr('Tap “Next step” to watch the next one.')
+      : tr`Next: ${t.show.steps[t.done.length]?.[1] || ''}.`,
   cue: t => (t.phase === 'watch' ? '[data-act="next"]' : `[data-act="did"][data-arg="${t.done.length}"]`),
   view(t, st) {
     const steps = t.show.steps;
     if (t.phase === 'watch') {
       const [id, words] = steps[t.seen];
       return html`<div class="model">
-        <p class="model-title"><b>${t.show.name}</b> · Teddy shows you</p>
+        <p class="model-title">${tr`${html`<b>${t.show.name}</b>`} · Teddy shows you`}</p>
         <div class="model-stage">
           <span class="model-teddy actor-wrap" data-step="${t.seen}-${t.replays || 0}"
             >${raw(actor(t.target, t.seen))}</span
           >
           <div class="model-step">
-            <span class="model-num">Step ${t.seen + 1} of ${steps.length}</span>
+            <span class="model-num">${tr`Step ${t.seen + 1} of ${steps.length}`}</span>
             <span class="model-pic">${picture(id)}</span>
             <b>${words}</b>
           </div>
@@ -200,18 +202,18 @@ export default {
           ${steps.map((_, i) => html`<span class="${i <= t.seen ? 'on' : ''}"></span>`)}
         </div>
         <div class="model-buttons">
-          <button class="soft-btn" data-act="replay" aria-label="Again: watch Teddy again">
+          <button class="soft-btn" data-act="replay" aria-label="${tr`Again: watch Teddy again`}">
             ${actionLabel('again')}
           </button>
           <button class="big-btn go" data-act="next">
-            ${t.seen < steps.length - 1 ? '▶ Next step' : '✔ Now my turn'}
+            ${t.seen < steps.length - 1 ? tr('▶ Next step') : tr('✔ Now my turn')}
           </button>
         </div>
       </div>`;
     }
     return html`<div class="model">
-      <p class="model-title"><b>${t.show.name}</b> · Your turn: do it for real</p>
-      <ol class="model-done" data-drop="done" aria-label="Done">
+      <p class="model-title">${tr`${html`<b>${t.show.name}</b>`} · Your turn: do it for real`}</p>
+      <ol class="model-done" data-drop="done" aria-label="${tr`Done`}">
         ${steps.map(
           ([id, words], i) =>
             html`<li class="${i < t.done.length ? 'filled' : ''} ${i === t.done.length ? 'next' : ''}">
@@ -258,17 +260,17 @@ export default {
       const i = Number(arg);
       if (i !== t.done.length) {
         st.wrongId = arg;
-        st.wrongSay = `Teddy did “${t.show.steps[t.done.length][1]}” first.`;
+        st.wrongSay = tr`Teddy did “${t.show.steps[t.done.length][1]}” first.`;
         return 'wrong';
       }
       t.done.push(i);
       if (t.done.length === t.show.steps.length) return 'right';
-      st.sayNow = `Done: ${t.show.steps[i][1]}.`;
+      st.sayNow = tr`Done: ${t.show.steps[i][1]}.`;
       return 'step';
     }
   },
   drop(t, st, drag, drop) {
     return drop === 'done' ? this.act.did(t, st, drag) : undefined;
   },
-  praise: t => `You did it, just like Teddy: ${t.show.name.toLowerCase()}!`
+  praise: t => tr`You did it, just like Teddy: ${t.show.name.toLowerCase()}!`
 };

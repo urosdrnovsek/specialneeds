@@ -6,6 +6,7 @@
 // use sentence structures, including passives (Ebbels, 2007, 2014; Balthazar, Ebbels & Zwitserlood,
 // 2020). Ages 3–5 build “who + doing”; 5–8 “who + doing + who”; 8–12 also build passives (“The cat is
 // chased by the dog”), where the first word is not the one doing it.
+import { tr } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { kept, keptTick } from '../../engine/keep.js';
 import { pickTarget } from '../../engine/session.js';
@@ -42,10 +43,10 @@ export const frame = (solo, passive) =>
   solo ? ['doer', 'verb'] : passive ? ['getter', 'is', 'verb', 'by', 'doer'] : ['doer', 'verb', 'getter'];
 /** A sentence as words. */
 export function sentence(s, passive) {
-  if (!s.getter) return `The ${s.doer} ${s.verb}.`;
+  if (!s.getter) return tr`The ${s.doer} ${s.verb}.`;
   return passive
-    ? `The ${s.getter} is ${VERBS[s.verb].past} by the ${s.doer}.`
-    : `The ${s.doer} ${s.verb} the ${s.getter}.`;
+    ? tr`The ${s.getter} is ${VERBS[s.verb].past} by the ${s.doer}.`
+    : tr`The ${s.doer} ${s.verb} the ${s.getter}.`;
 }
 /** What a filled-in frame means: who does what to whom (or null if a card is in the wrong kind of place). */
 export function meaning(slots, places) {
@@ -96,13 +97,15 @@ export default {
     };
   },
   say(t) {
-    if (t.held) return `Where does “${word(t, t.held)}” go?`;
+    if (t.held) return tr`Where does “${word(t, t.held)}” go?`;
     if (t.passive)
-      return `Make the sentence for the picture. It starts with the ${t.want.getter}, the one it happens to. Then press Show.`;
-    return 'Put the word cards in the places to tell what is in the picture. Then press Show: the puppets do what your sentence says.';
+      return tr`Make the sentence for the picture. It starts with the ${t.want.getter}, the one it happens to. Then press Show.`;
+    return tr(
+      'Put the word cards in the places to tell what is in the picture. Then press Show: the puppets do what your sentence says.'
+    );
   },
   model(t) {
-    return `The sentence is: “${sentence(t.want, t.passive)}”`;
+    return tr`The sentence is: “${sentence(t.want, t.passive)}”`;
   },
   cue(t) {
     const right = t.places.map(p => (p === 'is' || p === 'by' ? null : t.want[p]));
@@ -131,8 +134,8 @@ export default {
     const onStage = p && p.ok !== undefined ? [p.doer, p.getter].filter(Boolean) : [];
     return html`<div class="pup">
       <div class="pup-top">
-        <div class="pup-picture" role="img" aria-label="The picture: ${sentence(t.want, false)}">
-          <small>Picture</small>
+        <div class="pup-picture" role="img" aria-label="${tr`The picture: ${sentence(t.want, false)}`}">
+          <small>${tr`Picture`}</small>
           <span class="pup-scene"
             ><i>${ANIMALS[t.want.doer]}</i><b>${VERBS[t.want.verb].pic}</b>${t.want.getter
               ? raw(`<span class="pup-arrow">→</span><i>${ANIMALS[t.want.getter]}</i>`)
@@ -142,18 +145,18 @@ export default {
         <div
           class="pup-theatre ${p?.ok ? 'bravo' : ''}"
           role="img"
-          aria-label="${p ? 'The puppets show: ' + p.text : 'The puppet theatre'}"
+          aria-label="${p ? tr('The puppets show: ') + p.text : tr('The puppet theatre')}"
         >
           <span class="pup-curtain" aria-hidden="true"></span>
           <span class="pup-floor"
             >${onStage.length
               ? onStage.map(id => pup(id))
-              : html`<em>Build a sentence, then press Show</em>`}</span
+              : html`<em>${tr`Build a sentence, then press Show`}</em>`}</span
           >
           ${p ? html`<span class="pup-says">“${p.text}”</span>` : ''}
         </div>
       </div>
-      <div class="pup-sentence" role="group" aria-label="The sentence">
+      <div class="pup-sentence" role="group" aria-label="${tr`The sentence`}">
         ${t.places.map((place, i) =>
           place === 'is' || place === 'by'
             ? html`<span class="pup-fixed">${place}</span>`
@@ -165,20 +168,24 @@ export default {
                 data-arg="${i}"
                 data-drop="w${i}"
                 aria-label="${place === 'verb'
-                  ? 'Doing word'
+                  ? tr('Doing word')
                   : place === 'doer'
-                    ? 'Who does it'
-                    : 'Who it happens to'}${t.slots[i] ? ': ' + word(t, t.slots[i]) : ''}"
+                    ? tr('Who does it')
+                    : tr('Who it happens to')}${t.slots[i] ? ': ' + word(t, t.slots[i]) : ''}"
               >
                 ${t.slots[i]
                   ? cardFace(t, t.slots[i])
                   : html`<small
-                      >${place === 'verb' ? 'doing' : place === 'doer' ? 'who does it' : 'who gets it'}</small
+                      >${place === 'verb'
+                        ? 'doing'
+                        : place === 'doer'
+                          ? tr('who does it')
+                          : tr('who gets it')}</small
                     >`}
               </button>`
         )}
       </div>
-      <div class="pup-cards" role="group" aria-label="Word cards">
+      <div class="pup-cards" role="group" aria-label="${tr`Word cards`}">
         ${t.cards.map(
           c =>
             html`<button
@@ -192,7 +199,7 @@ export default {
               ${cardFace(t, c)} ${keptTick(t.slots.includes(c))}
             </button>`
         )}
-        <button class="big-btn go pup-show" data-act="show">▶ Show</button>
+        <button class="big-btn go pup-show" data-act="show">${tr`▶ Show`}</button>
       </div>
     </div>`;
   },
@@ -214,7 +221,7 @@ export default {
       t.played = null;
       if (!t.held) {
         if (!t.slots[i]) {
-          st.sayNow = 'First pick a word card.';
+          st.sayNow = tr('First pick a word card.');
           return 'step';
         }
         t.slots[i] = null;
@@ -229,14 +236,14 @@ export default {
     show(t, st) {
       const m = meaning(t.slots, t.places);
       if (!m) {
-        st.sayNow = 'Fill every place first.';
+        st.sayNow = tr('Fill every place first.');
         return 'step';
       }
       if (m.bad !== undefined) {
         st.wrongId = m.bad;
         st.wrongSay = ANIMALS[t.slots[m.bad]]
-          ? `“${word(t, t.slots[m.bad])}” is a who card. The green place needs a doing word.`
-          : `“${word(t, t.slots[m.bad])}” is a doing word: it goes in the green place.`;
+          ? tr`“${word(t, t.slots[m.bad])}” is a who card. The green place needs a doing word.`
+          : tr`“${word(t, t.slots[m.bad])}” is a doing word: it goes in the green place.`;
         return 'wrong';
       }
       const text = sentence(m, t.passive);
@@ -249,8 +256,8 @@ export default {
       st.wrongId = 'show';
       st.wrongSay =
         m.verb !== t.want.verb
-          ? `The puppets did it: ${text} In the picture the ${t.want.doer} ${t.want.verb}.`
-          : `The puppets did it: ${text} In the picture the ${t.want.doer} is the one who ${t.want.verb}.`;
+          ? tr`The puppets did it: ${text} In the picture the ${t.want.doer} ${t.want.verb}.`
+          : tr`The puppets did it: ${text} In the picture the ${t.want.doer} is the one who ${t.want.verb}.`;
       return 'wrong';
     }
   },
@@ -261,7 +268,7 @@ export default {
     return this.act.place(t, st, drop.slice(1));
   },
   linger: () => 1200,
-  praise: t => `The puppets did just what your sentence said: ${sentence(t.want, t.passive)}`
+  praise: t => tr`The puppets did just what your sentence said: ${sentence(t.want, t.passive)}`
 };
 
 function word(t, c) {

@@ -1,0 +1,198 @@
+# src/screens/entrance.js
+46c3f4d9	{name}s Spiele:
+c51ba180	{name}s Spiele: Tippe auf eins, um es gleich zu spielen
+31ac1df6	Alter
+7764671e	Alter {band}
+f0ae1a18	Alle Spiele
+e32cbc4a	In der Schule:
+e9609789	Freundeskreis
+71448cd8	Alle sind da! Wir sind alle verschieden, und wir spielen alle zusammen!
+f043c43c	Entdeckerspiele
+7bdca099	Freunde im Kreis
+6f410c58	Spiele für {from} bis {to} Jahre.
+738c5ae3	Für Erwachsene
+68bb95b0	Wie alt ist das Kind, das spielt? {name}s Spiele passen sich an
+63008cf5	Missionslabor
+5d12bd53	Spielen
+9faed9e7	{game} mit {name} spielen
+326db921	Alle mit {name} spielen
+22fd94b0	Sag {name} Hallo.
+eafa3ec6	einrichten
+3498da51	Einige von {name}s Spielen gibt es vorerst nur auf Englisch.
+9fa58580	Tippe auf ein Kind: Es fängt den Ball und zeigt dir seine Spiele. Oder drück auf Spielen!
+1fadbed2	Tippe auf ein Spiel, um nur dieses zu spielen.
+32fb3eb3	Stimme aus
+b4e3009d	Stimme aus: Ein Erwachsener liest vor. Stimme einschalten
+30b686da	Stimme an
+5038752a	Stimme an.
+b011c4b5	Stimme an. Ausschalten, damit ein Erwachsener vorlesen kann
+1ce19980	Wir sind alle verschieden – und wir spielen alle zusammen.
+ca4f9dcf	Willkommen
+267e8afb	Mit {name}:
+# src/screens/games.js
+6fa9f393	Wähle ein Spiel
+8bc7c89e	Wähle ein Spiel.
+1670a0fe	Hinweise
+546f23de	Entdeckerspiele · 5–8 Jahre
+398ed329	Spiele
+f5401330	Spiele für alle
+70f8bb9a	Start
+da29732e	Missionslabor · 8–12 Jahre
+2b7c08c3	Namen
+61e4adf4	Dinge zu Hause
+086054a7	Bis 10
+baa64d1c	Bis 5
+# src/screens/gate.js
+77dfd213	Abbrechen
+6b3c4d9d	Für Erwachsene: Was ist {a} + {b}?
+# src/screens/grown.js
+519aee6b	„Allein“ und die Hinweise beschreiben nur das Spiel; vielleicht hat trotzdem ein Erwachsener geholfen. „Zusammen mit einem Erwachsenen“ haben Sie in der Steuerung für Erwachsene markiert; „Ihre Notiz“ ist Ihre Antwort am Ende einer Übungseinheit. Pausen und früheres Aufhören sind eine Botschaft Ihres Kindes, kein Scheitern.
+03b4e70b	Fertige Runden „Welches meintest du?“: {n}. Hat gesagt, welches, bevor Teddy fragte: {ahead} · hat es ergänzt, als Teddy fragte: {asked}.
+9e33d373	(Standard)
+bd4bf5bf	(braucht {letters})
+ff8a8a14	(früher beendet)
+5d9a9274	{a} und {b} ergeben 10
+5c6eb528	{classic} enthält die früheren Spiele und die Forschungsnotizen dazu.
+cd2fe091	{done} von {n}
+8784c29e	{"one":"{done} von {n} Spiel fertig","other":"{done} von {n} Spielen fertig"}
+7b8525a7	{letter} (wie {word})
+c05b591d	{"one":"{n} Paar","other":"{n} Paare"}
+e66f0fcf	{"one":"{n} Bild","other":"{n} Bilder"}
+75c56891	{"one":"{n} kurze Aktivität, dann {treats}.","other":"{n} kurze Aktivitäten, dann {treats}."}
+51a5da2a	{"one":"{n} Schritt","other":"{n} Schritte"}
+33040328	{"one":"{n} Ding","other":"{n} Dinge"}
+7d85c632	{"one":"{n} Runde","other":"{n} Runden"}
+5e17a067	{"one":"{n} Runde in den letzten zwei Wochen; {own} ohne Hinweis im Spiel.","other":"{n} Runden in den letzten zwei Wochen; {own} ohne Hinweis im Spiel."}
+63871b9b	{"one":"{n} Runde in zwei Wochen, {own} ohne Hinweis im Spiel","other":"{n} Runden in zwei Wochen, {own} ohne Hinweis im Spiel"}
+7c7907f6	{"one":"Heute {n} Runde.","other":"Heute {n} Runden."}
+c7f9a022	{"one":"{n} Runde.","other":"{n} Runden."}
+c8835f38	{name}s Einstellungen
+555fd32c	Muster: {pattern}
+a4b171f5	{try} verwendet {whose} (gelernte Buchstaben, eigene Wörter, Alter und Bedienung), damit Sie sehen, was Ihr Kind sehen würde. {demo} zeigt stattdessen die Beispielinhalte des Spiels.
+a2252945	Eine Kopie enthält das Profil, die Ziele, die Übungsaufzeichnungen, Fotos und Aufnahmen. Beim Wiederherstellen einer Kopie wird die Übung auf diesem Gerät ersetzt und ihre Fotos und Aufnahmen werden hinzugefügt. Die Gerätesicherung der klassischen Bibliothek (My practice → Keep your practice safe) enthält diese Übung ebenfalls, zusammen mit den Kursnotizen, und kann hier oder dort wiederhergestellt werden.
+10e80a31	Eine Kopie der Übung mit Fotos und Aufnahmen wurde in Ihren Downloads gespeichert.
+6fc02b45	Raten ist kein Fehler; genau das Nachfragen übt dieses Spiel. So lief es auf dem Bildschirm; achten Sie darauf, ob Ihr Kind im echten Gespräch nachfragt, wenn es etwas nicht verstanden hat.
+86ab73f8	Etwa {min}–{max} Minuten.
+03f29f2f	Über Ihr Kind
+44ae5dce	Aktivitäten vor der Belohnung
+87537999	Ein Spiel nur für heute hinzufügen
+67b2f988	Foto hinzufügen
+5bd76edd	Aus 1.100 Bildern hinzufügen
+c08bc0ff	Übungsinhalte hinzufügen
+8ce82b2f	Zum Plan hinzufügen
+db15804a	für heute hinzugefügt
+ff9f1ff3	Alter
+5741e56a	Alter (optional)
+4572b799	alle Ziele
+6d47bb90	Alle früheren Spiele, Kurse, Lese-Abenteuer und die Forschungsnotizen sind unverändert noch da.
+badbe6e1	Antwort gezeigt
+e501423c	Antwort vom Spiel gezeigt
+7f1d0dda	In „Frag Teddy“ ist jede Bitte richtig; hier sehen Sie also, worum Ihr Kind bitten wollte.
+ed694748	Vor dem Öffnen dieses Bereichs eine Erwachsenenfrage stellen (eine kleine Rechenaufgabe)
+a5b57ce2	{"one":"einmal zuerst gefragt","other":"{n}-mal zuerst gefragt"}
+813d4bcb	{"one":"um eine Pause gebeten","other":"um {n} Pausen gebeten"}
+76b2d492	Um Hilfe gebeten
+d4588d92	Darum gebeten
+6e7263ae	Zu Hause:
+bccda735	Am Ende jeder Übungseinheit wählt Ihr Kind eine Belohnung. Wählen Sie aus, welche angeboten werden.
+b52b36b7	Zurück
+8dfc9bee	Zurück zum Kreis
+17ce4bb6	Beides (oben drauf und daneben)
+4af98794	Beides ist gut: Das Zweite ist die Reparatur, die diese Runde übt. So lief es auf dem Bildschirm; ob Ihr Kind es im echten Gespräch tut, beobachten Sie selbst.
+4a13c6a0	Baue: {thing}
+1c4fef04	Wort ohne falschen Buchstaben und ohne Hilfe gebaut: {done} von {n}
+3c8c5019	Ruhige Frauenstimme (automatisch: {name})
+7aea1a84	Ruhige Frauenstimme (automatisch)
+e75d8241	In den Alltag mitnehmen
+9db2060d	Im echten Leben prüfen
+6842c74c	Kind
+41af93ff	Kinder verstehen ihre eigene Tasse oft besser als die Zeichnung einer Tasse. Tippen Sie unter Ziele auf einen Übungsinhalt, um ein Foto hinzuzufügen; der Laden zeigt Ihr Foto dann jede zweite Runde. Nehmen Sie ein Wort mit Ihrer eigenen Stimme auf, dann wird es statt der Computerstimme verwendet.
+883d7b7b	Wählen Sie, was geübt wird. Jede Übungseinheit nimmt die Ziele, die am längsten nicht geübt wurden. Tippen Sie auf einen Übungsinhalt, um seine Zahlen zu sehen, ein Foto hinzuzufügen oder das Wort aufzunehmen.
+38905cd0	Bedeutung beim ersten Versuch ohne Hilfe gewählt: {done} von {n}
+ba09a6e9	Gewählt
+8e7a7755	Alles löschen …
+72cbe41b	Tassen
+07dacc4c	Aufnahme löschen: {phrase}
+e52c854d	Vorführung
+97f286b5	z. B. Tasse, Hund, Rutsche
+8a1cb797	Jede Aktivität nutzt denselben Hilfe-Knopf, dieselben Sterne und dieselbe Belohnung am Ende. Probieren Sie eine mit Ihrem Kind aus (Ausprobieren ändert den Fortschritt nicht) oder fügen Sie sie zum Plan hinzu.
+6c2a43ff	Alles wird nur in diesem Browser auf diesem Gerät gespeichert. Die App hat keine Konten und sendet die Daten Ihres Kindes nirgendwohin; Sprache nutzt nur Stimmen, die auf diesem Gerät laufen.
+d1cfe99c	Alles wurde aus diesem Browser gelöscht: diese App und die klassische Bibliothek. Heruntergeladene Kopien sind nicht betroffen; löschen Sie diese Dateien selbst.
+0dd8e60d	Alles funktioniert mit Tippen. Was man ziehen kann, kann man auch antippen: erst das Ding antippen, dann das Ziel (oder nur das Ziel). Tastaturen funktionieren mit Tab und Enter, und die Pfeiltasten springen im Spiel zum nächsten Ding in dieser Richtung. Für einen einzelnen Taster wählen Sie {switch} in den Kindeinstellungen; die Auswahlmöglichkeiten leuchten nacheinander auf, und der Taster (Leertaste oder Enter) wählt. {look} eignet sich für Augensteuerung und Kopfmaus.
+76e2f43a	Alles, auch Rückmeldungen
+b74bdee9	Fertig
+68a4fd27	Nach dem Alter
+42e88806	Anderen Weg gefunden
+9fdd7c37	Spiele für das Alter
+8b14d735	Spiele für: {area}
+f90e72ff	Leucht-Hinweis
+33483d2c	Leucht-Hinweis genutzt
+48d8c627	Ziele
+c555d53a	Sperre für Erwachsene
+3ffed489	Bereiche für Erwachsene
+5d9a0b7a	{"one":"einmal geraten","other":"{n}-mal geraten"}
+022cb064	Hallo. Wollen wir zusammen spielen? Findest du die Tasse?
+25c80b95	Hilfe kommt überall in denselben Schritten:
+f08d585d	Hilfe wird sofort gezeigt und nimmt ab, je erfolgreicher Ihr Kind ist. Gut für neue Fähigkeiten und für Kinder, die Fehler belasten.
+6f471270	Hilfe beim letzten Mal
+790b614e	Ganze Bibliothek ausblenden
+23118fc4	So läuft eine Übungseinheit
+7628e479	Wie antwortet das Kind?
+2e871c62	Wie Hilfe gegeben wird
+abae5f9d	Wie viel die Stimme sagt
+492f80d5	Wie es antwortet
+4bf92644	So üben Sie es
+ffe1b3cf	So hat Ihr Kind es gelöst:
+736b0dbe	In den letzten zwei Wochen:
+75009b4d	Im Plan
+d98a2c44	Im Plan: {games}. Sie können das jederzeit unter Ziele ändern.
+211ea987	Es ist ein Übungswerkzeug für Erwachsene und Kinder zum gemeinsamen Gebrauch, rund um Alltagswörter, Abläufe, Fragen, Buchstaben und Ruhe. Es stellt keine Diagnosen, und die Zahlen beweisen nicht, dass eine Fähigkeit gelernt ist oder dass das Üben hilft. Sprechen Sie über Ziele mit der Logopädin oder dem Logopäden, der Lehrkraft oder anderen Fachleuten Ihres Kindes; sie können die Übungsinhalte hier festlegen.
+a3fd8aaa	Ihre Kursnotizen werden separat in der klassischen Bibliothek wiederhergestellt: My practice → Keep your practice safe.
+79a3488f	Ihre Fotos und Aufnahmen waren für diesen Browser zu groß und wurden weggelassen.
+89b86ab0	Sprache
+db07be18	Sprachen
+f123721a	Letzte Beruhigungs-Wahl: {choice} ({date}). Bieten Sie sie wirklich an, wenn die Gefühle groß sind.
+16f3b7a0	Letzte Übungseinheit: {date}, {done} von {n} Aktivitäten (früher beendet, was in Ordnung ist).
+6a5ea768	Letzte Übungseinheit: {date}, {done} von {n} Aktivitäten.
+3a552046	Letztes Mal: {way}. Jeder Weg ist ein guter.
+1cf6d898	Gelernt
+cd970655	Gelernt (zum Rückgängigmachen tippen)
+d76e786f	Lass uns spielen
+69c35c50	lass uns spielen
+ac0d49ea	Buchstaben- und Wortspiele verwenden nur diese Buchstaben. Fügen Sie einen Buchstaben hinzu, wenn er abseits des Bildschirms gelernt wurde.
+1e61f257	Bisher gelernte Buchstaben
+b8100f5b	Bibliothek
+d525a6da	Antworten erleichtern
+c1e3c905	Als gelernt markieren
+46f78eb4	Mehr Karten für zu Hause
+b1b83d87	Name oder Spitzname (im Kreis angezeigt)
+6403f2b7	Neu
+382a5a13	Neues Foto
+bc981983	Weiter
+5dd544e0	Kein Konto und kein Tracking. Profil, Übung, Fotos und Aufnahmen bleiben nur in diesem Browser. Nutzen Sie {save} in den Kindeinstellungen, um eine Sicherung zu behalten oder auf ein anderes Gerät umzuziehen.
+70f5833b	Noch keine Ziele gewählt, daher sind das Spiele für das Alter Ihres Kindes. Wählen Sie Ziele unter {goals}, dann bestimmen sie jede Übungseinheit.
+af74352e	Zunächst keine Hilfe. Jeder unpassende Versuch oder ein Druck auf Hilfe gibt etwas mehr dazu.
+e2a84d55	Ohne Hinweis im Spiel in {own} der letzten {of}. Zuletzt: {date}.
+72e06609	ohne Hinweis im Spiel
+21f9bd69	Keine Bilder für „{query}“ gefunden.
+31e12aeb	Noch keine Übung. Starten Sie eine Übungseinheit unter {today}.
+644b345a	Noch keine gespeicherten Karten.
+7f789a9e	Noch keine Runden in den letzten zwei Wochen.
+f3083fb0	Heute noch keine Runden.
+d573af1c	Noch können keine Wörter verwendet werden.
+0bafbecd	Keines der geplanten Spiele kann jetzt gespielt werden.
+bbba5e25	Nicht in der heutigen Übungseinheit:
+2f7ae906	Noch nicht geübt.
+8de95fd5	Noch nicht
+5ae105df	noch nichts (wählen Sie ein oder zwei Spiele)
+7e1505dd	Jetzt: {band}
+e218bb4f	Ältere Kinder bekommen schwierigere Versionen derselben Spiele (mehr zu finden und zu merken, Weiterzählen und Addieren) und eigene Geschichten (ein Spiel verlieren, ein neues Kind beim Mittagessen, morgen eine Klassenarbeit). Das Kind kann auch auf dem Startbildschirm wählen.
+4183da1f	{"one":"Auf dem Bildschirm, bei {n} Wort ({words}):","other":"Auf dem Bildschirm, bei {n} Wörtern ({words}):"}
+083f2fab	Allein (letzte 5)
+2d69afc9	Nur Anweisungen und kurze Wörter (empfohlen)
+0ab8d10f	Es werden nur Stimmen angezeigt und verwendet, die auf diesem Gerät laufen. Online-Stimmen, die manche Browser anbieten (zum Beispiel Google-Stimmen in Chrome oder „Online (Natural)“-Stimmen in Edge), senden die Wörter an den Anbieter, daher nutzt die App sie nicht. Bessere Stimmen heißen oft „Erweitert“ (Enhanced) oder „Premium“; auf iPhone und iPad lassen sich weitere unter Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen laden. Für den wärmsten Klang nehmen Sie unten Ihre eigene Stimme auf.
+f44e7a34	Klassische Bibliothek öffnen →
+4e520d93	Malen: Der Pinsel fehlt
+678c00db	Foto auf diesem Gerät gespeichert.
+490edfe5	Teller
+3eb204ca	Das Spiel fragt, was stattdessen getan werden soll.

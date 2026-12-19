@@ -1,0 +1,253 @@
+# src/templates/changeplan.js
+1a23bcc9	 (zmenené)
+182dba65	 (rovnaké)
+56001a5b	 (treba zmeniť)
+9e141d1c	 Všetko ostatné je rovnaké. Teraz zmeň svoj plán.
+c6493241	 Je {0}.
+97dcd822	, dnes nie
+5c257f2a	{0} a {1} si vymenili miesta.
+2b821b76	{0} namiesto činnosti „{1}“.
+413cf076	{0} je dnes {1}, nie {2}.
+1dc78fff	{0} je dnes {1}.
+dc5c874d	{0} je {1}.
+d84ea56f	{0} je teraz na {1}. mieste.
+393f4ae4	{0} je dnes na {1}. mieste.
+72116c15	{0} je ako zvyčajne: {1}.
+f34760b3	{0} je ako zvyčajne.
+40ab0c06	{0} Presuň kartu.
+ab19e627	{0} zostáva {1}, ako zvyčajne.
+4bed14eb	{0}: {1}. Stále máme: {2}, len inde.
+be743310	{0}: dnes nie.
+e5a6de2f	{0}: kam to dnes patrí?
+9d914bfc	Stavanie
+d731c626	Dnes obsadené
+51623b69	Zmeň svoj plán podľa dnešného dňa. Presuň každú kartu, ktorá sa zmenila.
+cb5424f6	Zmenené
+0c78a07f	Výber knihy
+2db6ca7d	Vybrať niečo iné
+6aa18165	Dnes odpadá: {0}. Vyber si, čo budeš robiť namiesto toho.
+958c43ff	Trieda
+57130ea5	Dnes zatvorené
+0e3c56af	Jedáleň
+9de36050	Kreslenie
+bce82ad1	Nájdi, čo sa ešte zmenilo. Ešte: {0}.
+9da0107b	Najprv vyber kartu vo svojom pláne.
+a3b092bb	Sála
+2cd977a9	Sála pripravená na vystúpenie
+a61d7e71	ranný kruh
+769669a6	Ranný kruh
+fb5030b0	Potrebujem chvíľku
+4c8e38cd	Namiesto: {0}
+f49f1d5a	Namiesto: {0}. Vyber
+9bedd770	Prší, preto sa hráme v sále.
+56f25346	Je slnečno: obed bude piknik na ihrisku.
+1f9e3f5c	Knižnica zatvorená
+8310fd0b	Pozri sa na riadok {0}. V tvojom pláne je {1} {2}, ale na tabuli učiteľky je to inak.
+b30e78dc	Pozri sa na tabuľu učiteľky: kam dnes patrí „{0}“?
+585ecb76	Obed
+131260cb	Hudobná
+7a15e7e3	Môj plán
+004c6e12	Môj plán (zvyčajný)
+4301ccc0	Môj plán, {0}: {1}, {2}{3}
+7196ab4b	Dnes odpadá: {0}. Patrí to do „Dnes nie“.
+51f4f1d8	Dnes odpadá: {0}. Patrí to do „Dnes nie“.
+1ed6717c	Dnes odpadá: {0}. Čo by si chcel robiť namiesto toho?
+e12e52c5	Dnes nie je hudobná
+80beddf3	Dnes nie
+c1e0123e	Dnes nie{0}
+f880552c	hra vonku
+d69cc39c	Maľovanie
+3ddbb551	Telesná
+9c5e0de2	Telesná a desiata sa vymenia
+f8febd51	Telesná a desiata si dnes vymenia miesta.
+b31924d4	Obed ako piknik vonku
+0cd35974	Miesta
+b129e24d	Hra vonku
+a68eb230	Ihrisko
+9a10b95a	Skladačky
+c6ffa871	Daždivý deň
+b76aee97	Rovnaké
+c90361a3	Povedz
+071a0788	Desiata
+b355b3d0	Dnes je niečo inak. Pozri sa na svoj plán a na tabuľu učiteľky. Ťukni na to, čo sa zmenilo.
+93590400	v triede
+485e60d8	v jedálni
+e5cc0c77	v sále
+e2a232f2	Sála je pripravená na školské vystúpenie, preto je telesná na ihrisku.
+64f7b5ea	v knižnici
+68f33cd5	Knižnica je dnes zatvorená.
+8cda0d66	Učiteľka hudobnej dnes chýba, preto dnes hudobná nie je.
+4a75e506	na ihrisku
+ca5eedd4	výber knihy
+d63702c6	Dnes (tabuľa učiteľky)
+3ab4c5d9	Dnes, {0}: {1}{2}
+c53fa502	Dnes príliš mokro
+eff8640b	Dnes stále máme: {0}.{1}
+f9f44248	Čo sa zmenilo?
+f793ca32	Čo je dnes inak
+9c532a48	Čo by si chcel robiť namiesto toho? Vyber jednu vec.
+fc1df85f	Kam idem?
+9d756449	Namiesto činnosti „{1}“ si vybral: {0}.
+fa0a78b0	Tvoj plán je hotový!
+8ea46da5	Tvoj plán sa zhoduje s dnešným dňom. {0} Všetko ostatné je rovnaké.
+# src/templates/clarify.js
+c4e044c6	 Potrebujem veľkú verziu.
+9fb8643f	 Potrebujem malú verziu.
+2d7a2f56	{thing}, veľká verzia
+fee12100	{thing}, malá verzia
+583584a7	Dobrá otázka! Prosím: {thing}, veľká verzia.
+d7feaaad	Dobrá otázka! Prosím: {thing}, malá verzia.
+24c5ac8f	{thing}: to je príliš veľké na moju misku.
+9b570a11	{thing}: to je príliš malé na moju misku.
+c564d9d7	Prosím: {thing}, veľká verzia.
+df4ca348	Prosím: {thing}, malá verzia.
+05cbb46a	Veľkú verziu, ako som povedal.
+637ecaaa	Malú verziu, ako som povedal.
+2dccf9ec	 Čo myslíš, ktorú som myslel?
+0d030df5	{0}? Hm, to som nepovedal. Zamrmlal som: môžeš ma poprosiť, aby som to zopakoval.
+00f2eb28	škatuľa s ostrými dierkami
+8999c075	hlboký hrnček na dlhej rúčke
+cae84456	plochá lopatka na rúčke
+46e4ccdd	malá miska na rúčke
+90191a4f	dlhý okrúhly valec
+5e12e132	sieťová miska s drobnými dierkami
+baf08994	Valček robí cesto ploché. Je to dlhý okrúhly valec.
+6e373835	šalát
+7bc641a0	Metlička je na miešanie. Má drôtené slučky na rúčke.
+df869245	Počul si ma? Môžeš ma poprosiť, aby som to zopakoval.
+637480cd	mm-mm
+534ab2d6	Teraz: „{0}“
+c0ae8d5f	Jasné: „{0}“
+0d5bac9f	Podaj mi, prosím: {0}.
+babc7910	Podaj mi, prosím: mm-mm.
+96604139	hroty na rúčke
+0102daff	Zopakuj to
+46e6e246	Prepáč, zamrmlal som! Povedal som: „Podaj mi, prosím: {0}.“
+4405e644	Ta-da! Macko premieša šalát klieštikmi. Šalát pre všetkých!
+9dcc7e87	Ta-da! Cesto je vymiešané a tu sú palacinky.
+6a4cbce8	Ta-da! Cesto je vyvaľkané a tu sú sušienky.
+6befb71f	Ťukni na „{0}“.
+ab8f7499	Macko hovorí: „{0}“
+d9a280e1	Mackovo jedlo je hotové!
+d7b37218	Mackova kuchyňa. V miske: {0}.
+e7cef4a1	Ďakujem! A dnu. {0}
+7f910ff5	Toto nie je {0}. Ak to slovo nepoznáš, môžeš sa ma spýtať, čo to je.
+004411d8	Toto je {0}. Ja som chcel: {1}.
+6a581afb	Je tu len jedna taká vec: {0}. {1}
+e5b15bc2	Veci na linke
+cb1fd3f2	Klieštiky dvíhajú jedlo. Majú dve ramená, ktoré štipnú, ako zobák.
+6bcd1b60	dve ramená, ktoré štipnú
+d8baec73	Čo je to?
+a6386c4c	Čo je čo? Aha, nepočul si ma. Popros ma, aby som to zopakoval.
+0ba0840d	Keď niečo nie je jasné, môžeš sa spýtať Macka.
+f9b0a114	Ktorý?
+db7fe1ef	drôtené slučky na rúčke
+a9d1abe2	Áno, ten, dobre uhádnuté! Nabudúce sa môžeš spýtať „{0}“.
+f11c76f2	Spýtal si sa, keď si nerozumel.
+9c8e2a07	Toto poznáš: {0}! Je to tam na linke.
+8f366484	Všimol si si, že nerozumieš, a spýtal si sa!
+# src/templates/count.js
+c6ac3db8	{0} {1}: vrátiť späť
+dcfe74b7	{0} plus {1} je {2}
+b779a802	{0}: polož na tanier
+4ed7417f	{0}. Áno! {1}. {2}
+c5124b0d	🔔 Hotovo
+a96a2448	Vrecko: {0} × {1}
+cd3ca8da	Krach, krach! Macko rozbije každé vajce do misky a urobí palacinky.
+01676c93	Ham, ham! Macko si z každého odhryzne.
+177534ac	Ešte jeden. Počítaj so mnou: {0}.
+a8f9057f	Polož
+8bf611f0	Polož
+0bcd4758	Zazvoň: tanier je hotový
+50008946	Čľup! Kačky plávajú v jazierku. Kva-kva!
+c9da1f59	Macko odráža loptičky!
+f9bc5d6e	Macko stavia vežu!
+558d65e5	Macko má {0} a chce {1}. Počítaj ďalej od {2} a potom zazvoň.
+716497ac	Macko má {0} a chce {1}. Koľko ešte? Polož ich a potom zazvoň.
+c6b85a74	Macko chce: {0}. {1} na tanier a potom zazvoň.
+06cc01e9	Mackov tanier: {0}
+b03932c6	To je {0}. Zazvoň.
+69aa5128	To je {0}. Macko chce {1}.
+088c774f	Veci na počítanie
+# src/templates/explorer/bridge.js src/templates/explorer/stall.js
+2209549e	Prázdna medzera
+# src/templates/explorer/coins.js
+6b041a3a	minca {0}
+98564d89	Minca {0} na tácke: ťukni a vezmi ju späť
+831d1b9f	{0} nestačí. Toto stojí {2}: {1}.
+0587d2ef	{0} je priveľa a dnes nemáme výdavok. Vezmi mincu späť.
+0d8e6a98	{0}, presne tak. Je to tvoje: {1}!
+c5bcd268	✓ Tvoje!
+3a44003f	V pokladnici: {0}
+dc9d4584	Zaplatené
+7797220f	Zaplatené: je to tvoje
+80c37573	Zaplatiť
+8239ee01	Cena {0}
+801ad0d7	Peňaženka
+e5e1aa6e	Presne tak. Ťukni na pokladnicu a zaplať.
+fc6c80f0	To je priveľa. Vezmi mincu z tácky.
+0cb20f33	Toto stojí {1}: {0}. Daj mince na tácku, aby bolo spolu {2}, a potom ťukni na pokladnicu.
+8bc6275b	Mince išli do pokladnice.
+94f7413c	Pokladnica: ťukni a zaplať {0}
+7f1cf11b	Na tácke je {0}. Toto stojí {2}: {1}.
+bc77f9e9	Tácka: {0}
+e816496b	Tácka: {0}
+522e378c	Máš {0}. Pridaj mincu {1}, aby bolo {2}.
+3ee8972e	Zaplatil si presne {0}.
+# src/templates/explorer/comic.js
+75485aa7	 Skús inú bublinu.
+23bb6acf	(schmatne papier)
+5e4fb442	(začne čítať knihu)
+798372f3	(otočí sa)
+5578838b	(odíde)
+a4aec627	(odkráča)
+8c9895c0	{0} hovorí: „{1}“ Pomôž Leovi odpovedať. Ktorá bublina udrží rozhovor?
+8503741d	{0} hovorí: „{1}“ Čo by mohol Leo povedať ďalej?
+f7ce7de8	Keksík! Žuje mi ponožky.
+5f56f1a4	Brrr! Našiel si nejaké mušle?
+61805134	Môžem ho vidieť?
+df633984	Super! Plával si v mori?
+92bc3c34	Máš rád vlaky?
+c452cfb8	Draky neexistujú, takže je to zlé.
+960e1ce9	Fuj, nechutné!
+b12cbc87	Futbal je hlúposť.
+6c59ed87	Ha! Môžem ho niekedy spoznať?
+ae2b1e3e	Tu je! Chrlí oheň.
+214d9bb4	Hej, kam ideš?
+342699e7	Nakreslil som draka!
+f4241326	Mám nové šteniatko!
+412f1452	Mám mačku.
+1a404162	Mám rád pizzu.
+b48d23a7	Mám rád hojdačky.
+e38ade8f	Dal som jeden gól!
+49fc8f06	Som hladný.
+5aa024d4	Je úžasný! Nakreslíme spolu ďalšieho?
+e216c285	Je utorok.
+ea511a19	Leova prázdna bublina
+64d679a3	Pozri sa na moje topánky.
+168fe518	Môj ocko má auto.
+83c25101	môj drak
+19f8b502	Moja ceruzka je modrá.
+76bcb24f	moje šteniatko
+4f56c9cc	môj zub
+94eb19a9	náš futbalový zápas
+2ca41af2	Vypadol mi zub!
+4a94a9d8	Nie, kýval sa už dlho.
+00477f7b	Och. To ma mrzí.
+71dd08b9	Šteniatka sú nudné.
+50c9a123	Bubliny pre Lea
+720db612	Komiks
+8ae08f57	more
+562c58eb	More je hlúposť.
+9c61c5c3	Táto zostáva pri téme: „{0}“
+31011bca	Ehm… rozprával som o tomto: {0}.
+7690042b	Boli sme pri mori!
+18ed0b07	Vyhrali sme futbalový zápas!
+d0507444	Výborne! Dal si gól?
+4782651f	Čo je na obed?
+8dc1051b	Fíha! Bolelo to?
+68b67df5	Dáš si ho pod vankúš?
+ef824da1	Fíha! Môžem sa cez prestávku hrať s vami?
+24eef354	Fíha! Ako sa volá?
+d723fbfc	Áno! Voda bola taká studená!
+0f78d7aa	Udržal si rozhovor. Kamaráta rozprávanie s tebou bavilo!

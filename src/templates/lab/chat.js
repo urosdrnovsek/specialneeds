@@ -3,6 +3,7 @@
 // is sent and friends react. A mean or off-topic reply is held back by a “think first” check that
 // shows how the friend might feel, and the child picks again. The second turn always asks the child to
 // include or help someone. Kind, on-topic replies and including others online: social communication.
+import { tr, localize } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { tile, picOf } from '../../art/tokens.js';
 import { KIDS, kidSvg } from '../../art/children.js';
@@ -71,6 +72,7 @@ export const THREADS = {
     end: { from: 'sam', text: 'That’s so kind, thank you!' }
   }
 };
+localize(THREADS, '*');
 /** A friend's face for the chat (their drawing, cropped to the head). */
 const face = id => {
   const k = KIDS.find(x => x.id === id);
@@ -86,6 +88,7 @@ const NAMES = {
   sam: 'Sam',
   leo: 'Leo'
 };
+localize(NAMES, '*');
 const COLOURS = {
   ava: '#ffc77a',
   zara: '#ff9cc4',
@@ -107,9 +110,9 @@ const plain = s =>
 
 function check(kind, who) {
   const n = NAMES[who];
-  if (kind === 'hurt') return `Think first: ${n} might feel hurt by that. 😟`;
-  if (kind === 'left') return `Think first: ${n} would feel left out. 😔`;
-  return `Think first: that’s not about what ${n} said. They might feel ignored. 😕`;
+  if (kind === 'hurt') return tr`Think first: ${n} might feel hurt by that. 😟`;
+  if (kind === 'left') return tr`Think first: ${n} would feel left out. 😔`;
+  return tr`Think first: that’s not about what ${n} said. They might feel ignored. 😕`;
 }
 
 export default {
@@ -134,12 +137,12 @@ export default {
   },
   say(t) {
     const last = t.beat ? t.two : t.one;
-    if (t.draft !== null) return 'Check your message, then send it.';
-    return `${NAMES[last.from]}: “${plain(last.text)}” Choose a reply.`;
+    if (t.draft !== null) return tr('Check your message, then send it.');
+    return tr`${NAMES[last.from]}: “${plain(last.text)}” Choose a reply.`;
   },
   model(t) {
     const ok = (t.beat ? t.replies2 : t.replies1).find(x => x.kind === 'ok');
-    return `A kind reply on the topic: “${ok.text}”`;
+    return tr`A kind reply on the topic: “${ok.text}”`;
   },
   cue(t) {
     const ok = (t.beat ? t.replies2 : t.replies1).find(x => x.kind === 'ok');
@@ -150,8 +153,8 @@ export default {
     const draft = opts.find(x => x.i === t.draft);
     return html`<div class="chat">
       <div class="phone">
-        <div class="phone-top"><b>Class 5B</b><span>8 members</span></div>
-        <div class="phone-thread" data-drop="thread" role="log" aria-label="Messages">
+        <div class="phone-top"><b>${tr`Class 5B`}</b><span>${tr`8 members`}</span></div>
+        <div class="phone-thread" data-drop="thread" role="log" aria-label="${tr`Messages`}">
           ${t.log.map(m =>
             m.from === 'me'
               ? html`<p class="msg me"><span>${m.text}</span></p>`
@@ -164,19 +167,19 @@ export default {
         </div>
         <div class="phone-compose" data-drop="compose">
           <span class="phone-draft ${draft ? '' : 'empty'}"
-            >${draft ? raw(tile(picOf(draft.text), 'sm')) : ''}${draft ? draft.text : 'Message…'}</span
+            >${draft ? raw(tile(picOf(draft.text), 'sm')) : ''}${draft ? draft.text : tr('Message…')}</span
           >
           <button
             class="phone-send ${st.wrongId === 'send' ? 'nope' : ''}"
             data-act="send"
-            aria-label="Send"
+            aria-label="${tr`Send`}"
             ${draft && !st.done ? '' : 'disabled'}
           >
             ➤
           </button>
         </div>
       </div>
-      <div class="chat-replies" role="group" aria-label="Replies">
+      <div class="chat-replies" role="group" aria-label="${tr`Replies`}">
         ${st.done
           ? ''
           : opts.map(
@@ -210,7 +213,7 @@ export default {
         t.held = check(x.kind, who);
         t.draft = null;
         st.wrongId = 'send';
-        st.wrongSay = plain(t.held) + ' Choose another reply.';
+        st.wrongSay = plain(t.held) + tr(' Choose another reply.');
         return 'wrong';
       }
       t.held = null;
@@ -232,5 +235,5 @@ export default {
     this.act.draft(t, st, drag.slice(1));
     return drop === 'thread' ? this.act.send(t, st) : 'step';
   },
-  praise: () => 'Kind and on topic. Everyone in the chat felt included.'
+  praise: () => tr('Kind and on topic. Everyone in the chat felt included.')
 };

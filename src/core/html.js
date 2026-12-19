@@ -2,7 +2,7 @@
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ESC[c]);
 
-class Raw {
+export class Raw {
   constructor(text) {
     this.text = text;
   }
@@ -12,7 +12,7 @@ class Raw {
 }
 export const raw = text => new Raw(String(text));
 
-function flatten(value) {
+export function flatten(value) {
   if (value === null || value === undefined || value === false) return '';
   if (value instanceof Raw) return value.text;
   if (Array.isArray(value)) return value.map(flatten).join('');

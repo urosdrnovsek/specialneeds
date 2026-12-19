@@ -1,3 +1,4 @@
+import { localize } from '../core/i18n.js';
 // "Show me one turn": a short captioned rehearsal for the grown-up, seen from their side of the table.
 // It shows the parts written advice finds hardest to convey: asking once, how long to wait, and that a
 // point (or a look, sign or device) is a full answer. Steps move only when the grown-up taps Next; the
@@ -46,3 +47,5 @@ export const REHEARSALS = {
     ]
   }
 };
+
+localize(REHEARSALS, ['title', 'caption', 'you']);

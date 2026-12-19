@@ -1,0 +1,241 @@
+# src/screens/rehearsal.js
+785581c6	{n}… {name} regarde les goûters.
+d22a26ef	{name} a pointé au bout de {n} secondes. Arrêtez de compter et répondez au geste.
+dabd39d7	{name} pointe
+0c4e8132	Un exemple d’une minute : quoi dire, combien de temps attendre, et que faire quand votre enfant pointe au lieu de parler.
+bbfa773e	Fermer
+e9b450d1	Terminé
+cc4e0827	Pour les adultes · environ une minute
+5e337f99	Commencez à compter maintenant.
+abd98bf9	Étape {n} sur {all}
+a0f08d90	Revoir l’attente
+b42307fc	Vous :
+# src/art/actions.js
+fcd76105	Encore
+7c9d6bf3	Pause
+3b0f049a	Changer ma réponse
+355bcc57	Fini
+c47ae153	Aide
+48f88ac3	Autre chose
+# src/art/children.js
+39c9f980	Je demande avec ma tablette
+038264bf	Corps calme
+77343daa	Jeux d’attention
+cfb3cde7	Bonjour ! Je te vois !
+ca4fa61a	Bonjour ! Je parle avec ma tablette.
+7ca0107d	Bonjour ! Un pas, un pas, un pas !
+6905f34d	Bonjour ! Regarde ma toupie tourner !
+c1f848ee	Salut ! Je t’entends avec mes appareils auditifs.
+7889e3a5	Salut ! Je suis Leo. Vroum, vroum !
+2567b15b	Salut ! Mon casque anti-bruit garde le calme.
+1dcbb3ef	Salut ! Tap, tap fait ma canne.
+d9f4fba4	Je ne sais pas comment me joindre aux jeux à la récré, alors je joue souvent seul.
+afb63bf8	En classe, je regarde tout le temps autour de moi. Je n’arrive pas à rester concentré sur le travail que donne la maîtresse.
+59d6604e	Jouer avec les autres
+166de5d4	Les lettres et les sons sont difficiles pour moi quand on apprend à lire.
+db954c3a	Mon corps ne fait pas ce que je prévois. Attraper, garder l’équilibre et fermer mon manteau, c’est difficile.
+f82f5766	Mes amis ne comprennent pas toujours ce que je veux dire.
+c7fc2c90	Jeux de nombres
+085e9b82	Les nombres s’emmêlent dans ma tête quand on fait des maths.
+b09d133e	Planifier et bouger
+d63139c2	S’entraîner à demander ce qu’on veut et à demander de l’aide
+e1b0d48d	S’entraîner à l’attention : regarder, écouter et vérifier
+108723a9	S’entraîner à entendre les sons et à les relier aux lettres
+5e570cfe	S’entraîner à jouer avec les autres et à attendre son tour
+8d513795	S’entraîner aux nouveaux mots, aux histoires et aux consignes
+b1f1c0ca	S’entraîner à repérer les grandes émotions et à se calmer
+d8fcf9c0	S’entraîner à planifier ses gestes, étape par étape
+5589b14c	S’entraîner à voir les nombres et à compter à partir d’un nombre
+3be0810e	Sons et lettres
+fe1b92ff	La maîtresse dit plein de mots que je ne connais pas, et après je ne sais pas quoi faire.
+621d936b	Ces jeux m’aident à demander ce que je veux, et à demander de l’aide quand je suis bloqué.
+fa76f2a0	Ces jeux m’aident à entendre chaque son d’un mot, à le relier aux lettres, puis à lire et utiliser le mot.
+acab8ef9	Ces jeux m’aident à apprendre des mots, à aimer les histoires, à les raconter et à suivre des consignes.
+0f162a15	Ces jeux m’aident à bien regarder, à écouter et à vérifier mon travail.
+09bb7043	Ces jeux m’aident à remarquer la force de mes émotions, à calmer mon corps, à me préparer quand un plan change et à dire ce que je ressens.
+6ee06845	Ces jeux m’aident à planifier un geste, à faire les tâches de tous les jours étape par étape et à les vérifier.
+e89863e0	Ces jeux m’aident à m’entraîner à ce que je dis à mes amis et à attendre mon tour.
+44393109	Ces jeux m’aident à voir les nombres, à faire 10 et à compter à partir d’un nombre.
+95148038	Quand la classe devient bruyante, mon corps ressent trop de choses et je n’arrive pas à me calmer.
+398f4e17	Mots et histoires
+# src/art/choices.js
+3792e942	A B C ✓
+d0a4fdc6	AAARGH !
+6de682ed	Encore !
+6a28541c	ahh…
+64d3cf73	et lâche
+12fb7d38	Ça va ?
+746dfb95	Mauvaise idée !
+c1e24b10	Je peux jouer ?
+5cea2c6d	TRICHEUR !
+3471b2b8	BADABOUM !
+f08bdc8d	Bien joué !
+0c4d5e8e	HA HA !
+d84d06de	À l’aide, s’il te plaît !
+7d03c0de	Je suis contrarié.
+47d3b078	J’aime bien !
+3ceb26e2	inspire… expire…
+10e93828	Regarde ça.
+cc30b53d	Regarde !
+815e677a	C’est à moi ?
+2ac9f978	Moi aussi !
+647e0003	À MOI !
+e3bf9c60	MON JEU !
+c468e797	Partie suivante ?
+ed250f9c	Pas moi !
+bfe02031	PAF !
+1cb9c15e	psst…
+4007c406	DRING !
+aee389d4	Tu viens t’asseoir avec nous ?
+22959ede	Pardon !
+34b8c795	splotch !
+422ef418	Essaie les deux !
+ca82b526	Moche !
+3764ad93	Où ?
+da76d000	Toi d’abord !
+4ae636cc	z z z
+# src/core/age.js
+e64f3924	Jeux d’explorateur avec leur propre style, plus des versions plus difficiles des autres
+268dac46	Jeux du labo des missions avec leur propre style, plus des versions plus difficiles des autres
+76c69c0e	Des jeux courts et simples avec beaucoup d’images
+# src/core/store.js
+f4289668	Cette sauvegarde ne contient pas d’entraînement de l’application de jeu. Restaurez-la dans la bibliothèque classique : My practice → Keep your practice safe.
+0633fb53	Ce fichier n’est pas un fichier d’entraînement Spot & Match.
+51c82f1c	Ce fichier d’entraînement n’a pas pu être lu.
+# src/engine/help.js
+d5545dea	Lumière
+dad0d047	Sans indice dans le jeu
+f79a2842	Pointer
+d97d1ee3	Montrer
+# src/engine/progress.js
+49415724	« {0} » demande beaucoup d’aide en ce moment. Essayez moins de cibles, le style d’aide sans erreur, ou entraînez-vous d’abord avec de vrais objets.
+24ff22b9	{"one":"{n} cible de « {goal} » a été réussie 3 fois de suite à l’écran. Vérifiez-la dans la vraie vie avant de la marquer comme acquise.","other":"{n} cibles de « {goal} » ont été réussies 3 fois de suite à l’écran. Vérifiez-les dans la vraie vie avant de les marquer comme acquises."}
+cda66cbd	Après un indice dans le jeu
+d4e14379	Après que le jeu a montré la réponse
+cd01befa	Seul
+0c5d0c82	Seul après un nouvel essai
+81e353a1	Avec un adulte
+# src/engine/session.js
+19e289ef	n’a encore rien à travailler
+b16861a7	n’est pas dans cette application
+1d62a788	est pour l’instant en anglais seulement
+5586cbd5	demande plus de lettres apprises
+# src/rewards/index.js
+7766e534	{count} éclatées
+8e76e32d	{name} joue : {instrument}
+06d3b146	une fleur
+64110922	une graine
+f83fdeda	une pousse
+4a2dbff5	Encore : réécouter la chanson
+9ccab1a6	banjo
+48b104cb	clochettes
+c763b213	Bulle
+58356fb4	Bulles
+93ef455d	Des bulles à éclater
+9d941e7c	Rejouer la chanson
+1804bfc9	tambour
+91213d3c	Jardin de fleurs
+22942b7c	guitare
+4ec00394	Comment jouer
+968143af	Ça pousse ! Arrose-la encore.
+78cd2ebb	Écoute et regarde…
+22b3bc77	Le cercle musical
+f29be6e4	Oups ! Écoute encore.
+5c07d1e4	piano
+de0b4e42	Plante d’abord une graine.
+d987e0cb	Plante les graines et arrose-les !
+99928bd9	Plantée ! Plante la suivante, ou arrose-la.
+bbcfa8c1	Jouer ensemble
+bee515f4	Éclate les bulles !
+72543b04	Pot {n} : {state}
+c2c36709	saxophone
+505d6a6a	Graines
+1dabdb84	Les sons sont coupés. Un adulte peut les activer dans les réglages.
+af6d5cbe	Prends les graines et plantes-en une dans chaque pot.
+5f786778	Prends d’abord les graines.
+10484be6	Prends l’arrosoir.
+b5fc1baa	Touche tes amis pour faire de la musique !
+c1761162	Celle-là est en fleur !
+e0c0a4ac	Ce pot a une graine. Elle a besoin d’eau.
+562540cd	trompette
+06384a70	violon
+de9b1be4	Eau
+59b3490d	Arrose-les jusqu’à ce qu’elles fleurissent toutes.
+aec89426	Tu as rejoué la chanson !
+531ae551	Ton jardin est plein de fleurs !
+b13be081	À toi : {done} sur {n}
+5ca73644	{"one":"À toi ! Joue la chanson : 1 note.","other":"À toi ! Joue la chanson : {n} notes."}
+# src/templates/ask.js
+e8df0579	{0}… Dis aussi « Je veux ».
+293c381c	{0}… Qu’est-ce que tu veux ?
+0ef13eb6	{0} {1} ! Nounours s’est encore arrêté.
+477fdfe8	{0} Voilà !
+576ae46b	{0} Regarde ta salle de jeux !
+7388d667	{0} sur {1}
+5bc21f44	{0} Nounours te donne… ceci : {1} ?
+370d8f0a	{0} : prends-le, puis touche : {1}
+fefe2393	lit
+1f7a75f5	Boum, boum, boum ! Nounours danse.
+96e93030	Boum !
+a3f39d35	Effacer la phrase
+9fdffc92	nuages
+9614f6ed	BADABOUM ! La tour tombe.
+08ad4a56	Fais monter le cerf-volant jusqu’aux nuages !
+97735c44	Donne le ballon à Nounours.
+6b85469f	Donne le panier à Nounours
+34d53385	cerceau
+6c34821c	Je veux
+c5575583	Je veux… {0}.
+0c574be2	Si tu ne voulais pas ceci : {0}, touche « Non ».
+38eacc1c	Dans le cerceau ! Quel lancer !
+9cd2c835	Faire tomber la tour
+7c45227d	Faire s’envoler Nounours
+ddc45ce7	Construisons une tour aussi haute que Nounours ! Demande plus de cubes.
+de2a1743	Remplissons le panier de Nounours de pommes. Demande plus de pommes !
+e7c95b4c	encore
+1bc12a2c	Encore. J’en veux encore.
+9b7525b7	Déplace : {0} → {1}.
+49242e1a	Bonne nuit, nounours. Chut !
+29db8bd5	Non, je veux : {0}
+076eb912	Non, je veux : {0}. Oups ! Pardon, voici : {1}.
+4b405683	Maintenant touche : {0}.
+f1423624	sur {0}
+9012c45d	assiette
+f8d7253f	Joue du tambour : touche-le 3 fois !
+0eb196d6	Salle de jeux
+597e95c6	Mets la pomme dans l’assiette de Nounours.
+2af3a123	Mets la voiture en haut de la rampe !
+4f84d9e2	Mets le nounours dans le lit.
+05ba9423	rampe
+80637186	Montre la marionnette à Nounours.
+40933c40	Autre chose ? Nounours apporte d’autres jouets.
+bbbdd5fc	Dire la phrase
+68c7f956	Touche : {0}.
+48f60d9c	Touche les cartes pour faire une phrase
+fd0ef5db	Touche le tambour
+78ede2e9	Nounours
+07c9c050	Nounours t’a donné : {0}
+3d4ea816	Nounours t’a donné : {0}. Tu avais demandé : {1}.
+9f130179	Nounours t’a donné : {0}. C’est ce que tu voulais ?
+048e3b8f	Nounours a plein de ballons ! Touche Nounours pour qu’il s’envole.
+ec9b060a	Nounours tient le ballon. Nounours est si content !
+2dfe905d	Nounours dit : « Merci ! Des pommes pour tout le monde ! »
+d87c366c	Nounours s’est arrêté. Demande encore : {0} !
+d0348514	Nounours veut plein de ballons. Demande plus de ballons !
+db2d03b1	L’étagère de Nounours : {0}
+cdffda60	{0} va ici : {1}.
+9d59f5d5	La pomme est dans l’assiette de Nounours. Nounours dit : « Merci ! Miam ! »
+45250ecb	Le panier est plein ! Donne le panier à Nounours.
+8750b4c3	La marionnette dit bonjour. Nounours rit !
+050ea142	La tour est aussi haute que Nounours ! Fais-la tomber !
+da20c00f	Lance le ballon dans le cerceau !
+fe83b728	Haut, haut, haut ! Le cerf-volant vole dans le ciel.
+11952d67	Youpi ! La voiture dévale la rampe.
+26f50c3c	Avec quel jouet veux-tu jouer ? Demande à Nounours avec le tableau.
+40d79410	Fiou ! Nounours s’envole avec les ballons.
+cd468ccf	Oui, ça va
+24be6e07	Oui, ça va aussi : {0}. Voilà !
+abb7438c	Tu as demandé encore {0} fois. Encore, encore, encore !
+4926e184	Tu as demandé : {0}, et tu as joué avec.
+b1ff9c9b	Tu as dit « Non » à Nounours et redemandé. Ça a marché !
+3a434d83	Ta phrase

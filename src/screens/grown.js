@@ -1,7 +1,20 @@
 // The grown-ups area: Today · Child · Goals · Progress · Library · Help, and the first-time setup.
 // Plain words, big targets, everything saved on this device only.
+import { term } from '../data/terms.js';
 import { BANDS, bandOf } from '../core/age.js';
 import { html, raw } from '../core/html.js';
+import {
+  tr,
+  trn,
+  lang,
+  LANGS,
+  english,
+  localize,
+  privacyHref,
+  langInfo,
+  setLang,
+  lowerFirst
+} from '../core/i18n.js';
 import {
   getState,
   getMedia,
@@ -12,9 +25,9 @@ import {
   importData,
   resetAll
 } from '../core/store.js';
-import { say, record, voiceKey, canSpeak, englishVoices, bestVoiceName } from '../core/voice.js';
+import { say, record, voiceKey, canSpeak, localVoices, bestVoiceName } from '../core/voice.js';
 import { render } from '../core/app.js';
-import { AREAS, GOALS, goalById, targetsFor, waitingTargets } from '../data/goals.js';
+import { AREAS, GOALS, goalById, targetsFor, waitingTargets, offered } from '../data/goals.js';
 import { picture, label, search, photoKey, hasPhoto, exists } from '../data/vocab.js';
 import {
   LETTERS,
@@ -52,29 +65,30 @@ import { EVENTS as MYDAY } from '../templates/myday.js';
 import { CHANGES } from '../templates/changeplan.js';
 import { ACCESS, ANSWER_AIDS, TOOK_PART } from '../data/answer.js';
 
-const TABS = [
-  ['today', 'Today'],
-  ['child', 'Child'],
-  ['goals', 'Goals'],
-  ['progress', 'Progress'],
-  ['library', 'Library'],
-  ['help', 'Help']
+const TABS = () => [
+  ['today', tr('Today')],
+  ['child', tr('Child')],
+  ['goals', tr('Goals')],
+  ['progress', tr('Progress')],
+  ['library', tr('Library')],
+  ['help', tr('Help')]
 ];
 const LEVEL_COLOURS = ['#2f8f5b', '#8cc56e', '#f0b54a', '#d9765b'];
-const LEVEL_NAMES = ['No in-game hint', 'Glow hint', 'Pointing hint', 'Answer shown'];
-const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
-const HINT_USED = [
-  'no in-game hint used',
-  'glow hint used',
-  'pointing hint used',
-  'answer shown by the game'
+const LEVEL_NAMES = () => [tr('No in-game hint'), tr('Glow hint'), tr('Pointing hint'), tr('Answer shown')];
+const HINT_USED = () => [
+  tr('no in-game hint used'),
+  tr('glow hint used'),
+  tr('pointing hint used'),
+  tr('answer shown by the game')
 ];
 /** One plain line per game played in a session, e.g. "Market stall · 1 turn · glow hint used ·
  * stopped during round 2", with a button to play that game again. */
 function sessionLines(state, x) {
   if (!Array.isArray(x.a))
     return html`<li>
-      ${x.n} of ${x.of} ${x.of === 1 ? 'game' : 'games'} finished${x.stopped ? ' (stopped early)' : ''}
+      ${trn(x.of, '{done} of {n} game finished', '{done} of {n} games finished', { done: x.n })}${x.stopped
+        ? ' ' + tr('(stopped early)')
+        : ''}
     </li>`;
   return x.a
     .filter(p => goalById(p.g))
@@ -86,33 +100,34 @@ function sessionLines(state, x) {
       const how = p.k ? kindWords(p.k) : '';
       const parts = [
         g.activity,
-        plural(p.d | 0, 'turn') + (how ? `: ${how}` : ''),
-        how ? '' : HINT_USED[Math.max(0, Math.min(3, p.p | 0))],
-        p.b ? `asked for ${plural(p.b, 'break')}` : '',
-        p.dn ? `said “not this one” ${p.dn === 1 ? 'once' : `${p.dn} times`}` : '',
-        p.at ? `stopped during round ${p.at}` : p.d >= p.of ? 'finished' : ''
+        trn(p.d | 0, '{n} turn', '{n} turns') + (how ? `: ${how}` : ''),
+        how ? '' : HINT_USED()[Math.max(0, Math.min(3, p.p | 0))],
+        p.b ? trn(p.b, 'asked for {n} break', 'asked for {n} breaks') : '',
+        p.dn ? trn(p.dn, 'said “not this one” once', 'said “not this one” {n} times') : '',
+        p.at ? tr('stopped during round {n}', { n: p.at }) : p.d >= p.of ? 'finished' : ''
       ].filter(Boolean);
       return html`<li class="session-line">
         <span>${parts.join(' · ')}</span>
         <a class="soft-btn small-btn" href="${kid ? `#/with/${kid}/${g.id}` : `#/game/${g.id}`}"
-          ><span aria-hidden="true">🔁</span> Repeat this activity</a
+          ><span aria-hidden="true">🔁</span> ${tr('Repeat this activity')}</a
         >
       </li>`;
     });
 }
-const lowerFirst = w => w[0].toLowerCase() + w.slice(1);
+const langName = () => langInfo().name;
+
 function recentSessions(state) {
   const recent = state.sessions.slice(-5).reverse();
   if (!recent.length) return '';
   return html`<div class="card recent-sessions">
-    <h2>Recent sessions</h2>
+    <h2>${tr('Recent sessions')}</h2>
     <ul class="session-list">
       ${recent.map(
         x =>
           html`<li>
             <b
               >${fmtDate(x.t)}${x.k && KIDS.find(k => k.id === x.k)
-                ? ` · with ${KIDS.find(k => k.id === x.k).name}`
+                ? ' · ' + tr('with {name}', { name: KIDS.find(k => k.id === x.k).name })
                 : ''}</b
             >
             <ul>
@@ -120,21 +135,22 @@ function recentSessions(state) {
             </ul>
             ${TOOK_PART.some(([k]) => k === x.part)
               ? html`<p class="small took-part-note">
-                  You noted: ${lowerFirst(TOOK_PART.find(([k]) => k === x.part)[1])}.
+                  ${tr('You noted: {answer}.', {
+                    answer: lowerFirst(TOOK_PART.find(([k]) => k === x.part)[1])
+                  })}
                 </p>`
               : ''}
           </li>`
       )}
     </ul>
     <p class="small honest">
-      “On their own” and the hints describe the game only; a grown-up may still have helped. “Together with a
-      grown-up” is what you marked in Grown-up controls; “You noted” is your answer at the end of a session.
-      Breaks and stopping early are your child telling you something, not failures.
+      ${tr(
+        '“On their own” and the hints describe the game only; a grown-up may still have helped. “Together with a grown-up” is what you marked in Grown-up controls; “You noted” is your answer at the end of a session. Breaks and stopping early are your child telling you something, not failures.'
+      )}
     </p>
   </div>`;
 }
-const fmtDate = t =>
-  t ? new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '—';
+const fmtDate = t => (t ? new Date(t).toLocaleDateString(lang(), { day: 'numeric', month: 'short' }) : '—');
 const entryFor = (state, id) => state.goals.find(e => e.id === id);
 const areaOf = goal => AREAS.find(a => a.id === goal.area);
 
@@ -212,79 +228,91 @@ function optionsFor(goal) {
   }
 }
 // Barrier Builders: what kind of building the models are, so a grown-up can choose which words to practise.
-const BARRIER_KINDS = {
-  tower: 'Towers (on top)',
-  row: 'Rows (next to)',
-  mixed: 'Both (on top and next to)',
-  which: 'Which one did you mean? (long or short)'
-};
+const BARRIER_KINDS = localize(
+  {
+    tower: 'Towers (on top)',
+    row: 'Rows (next to)',
+    mixed: 'Both (on top and next to)',
+    which: 'Which one did you mean? (long or short)'
+  },
+  ['tower', 'row', 'mixed', 'which']
+);
 // Something's Missing: which problem the child solves.
-const MISSING_SCENES = { paint: 'Painting: the brush is missing', water: 'Watering: the can is missing' };
+const MISSING_SCENES = localize(
+  { paint: 'Painting: the brush is missing', water: 'Watering: the can is missing' },
+  ['paint', 'water']
+);
 // Make Enough for Everyone: what goes on the table.
-const ENOUGH_THINGS = { cup: 'Cups', plate: 'Plates', spoon: 'Spoons' };
+const ENOUGH_THINGS = localize({ cup: 'Cups', plate: 'Plates', spoon: 'Spoons' }, ['cup', 'plate', 'spoon']);
 function targetName(goal, x) {
   if (goal.template === 'sort')
     return x
       .split('|')
       .map(g => GROUPS[g]?.name || g)
       .join(' / ');
-  if (goal.template === 'place') return PLACES[x] || x;
-  if (goal.template === 'sequence') return ROUTINES[x]?.name || x;
-  if (goal.template === 'follow') return `${x} ${x === '1' ? 'step' : 'steps'}`;
-  if (goal.template === 'hunt') return `${x} pictures`;
+  if (goal.template === 'place') return PLACES[x] || term(x);
+  if (goal.template === 'sequence') return ROUTINES[x]?.name || term(x);
+  if (goal.template === 'follow') return trn(+x, '{n} step', '{n} steps');
+  if (goal.template === 'hunt') return trn(+x, '{n} picture', '{n} pictures');
   if (goal.template === 'track') return raceName(x);
-  if (goal.template === 'sounds') return `${x} (like ${FIRST_SOUNDS[x]?.[0] || ''})`;
-  if (goal.template === 'pack') return TRIPS[x]?.name || x;
-  if (goal.template === 'social') return SCENES[x]?.name || x;
-  if (goal.template === 'move') return MOVES[x]?.name || x;
-  if (goal.template === 'help') return STUCK[x]?.name || x;
-  if (goal.template === 'story') return BOOKS[x]?.title || x;
-  if (goal.template === 'model') return SHOWS[x]?.name || x;
-  if (goal.template === 'tenframe') return `${x} and ${10 - x} make 10`;
-  if (goal.template === 'retell') return TALES[x]?.title || x;
+  if (goal.template === 'sounds')
+    return tr('{letter} (like {word})', { letter: x, word: FIRST_SOUNDS[x]?.[0] || '' });
+  if (goal.template === 'pack') return TRIPS[x]?.name || term(x);
+  if (goal.template === 'social') return SCENES[x]?.name || term(x);
+  if (goal.template === 'move') return MOVES[x]?.name || term(x);
+  if (goal.template === 'help') return STUCK[x]?.name || term(x);
+  if (goal.template === 'story') return BOOKS[x]?.title || term(x);
+  if (goal.template === 'model') return SHOWS[x]?.name || term(x);
+  if (goal.template === 'tenframe') return tr('{a} and {b} make 10', { a: x, b: 10 - x });
+  if (goal.template === 'retell') return TALES[x]?.title || term(x);
   if (goal.template === 'soundbox') return `${x} (${(SOUND_WORDS[x] || []).join('-')})`;
-  if (goal.template === 'thermo') return WORRIES[x]?.text || x;
-  if (goal.template === 'turns') return `Build ${BUILDS[x]?.name || x}`;
-  if (goal.template === 'barrier') return BARRIER_KINDS[x] || x;
-  if (goal.template === 'missing') return MISSING_SCENES[x] || x;
-  if (goal.template === 'enough') return ENOUGH_THINGS[x] || x;
-  if (goal.template === 'myday') return MYDAY[x]?.name || x;
-  if (goal.template === 'changeplan') return CHANGES[x]?.name || x;
+  if (goal.template === 'thermo') return WORRIES[x]?.text || term(x);
+  if (goal.template === 'turns') return tr('Build: {thing}', { thing: BUILDS[x]?.name || x });
+  if (goal.template === 'barrier') return BARRIER_KINDS[x] || term(x);
+  if (goal.template === 'missing') return MISSING_SCENES[x] || term(x);
+  if (goal.template === 'enough') return ENOUGH_THINGS[x] || term(x);
+  if (goal.template === 'myday') return MYDAY[x]?.name || term(x);
+  if (goal.template === 'changeplan') return CHANGES[x]?.name || term(x);
   if (goal.template === 'worddetective') return x;
   if (goal.variant === 'letter') return `${x} (${LETTER_WORD[x]})`;
   if (goal.template === 'build') return x;
-  if (goal.template === 'count') return `${x} ${x === '1' ? 'thing' : 'things'}`;
-  if (goal.template === 'pairs') return `${x} pairs`;
-  if (goal.template === 'pattern') return `${x.split('').join('-')} pattern`;
-  if (goal.template === 'feel') return x;
+  if (goal.template === 'count') return trn(+x, '{n} thing', '{n} things');
+  if (goal.template === 'pairs') return trn(+x, '{n} pair', '{n} pairs');
+  if (goal.template === 'pattern') return tr('{pattern} pattern', { pattern: x.split('').join('-') });
+
+  if (goal.template === 'feel') return term(x);
   if (goal.template === 'catch') {
     const k = KIDS.find(k => k.id === x);
-    return goal.variant === 'clue' ? `${k?.name || x} (${KID_CLUES[x]})` : k?.name || x;
+    return goal.variant === 'clue' ? `${k?.name || x} (${KID_CLUES[x]})` : k?.name || term(x);
   }
-  return label(x);
+  return exists(x) ? label(x) : term(x);
 }
 const hasPicture = goal =>
   ['find', 'spy', 'ask', 'build', 'myday'].includes(goal.template) && goal.variant !== 'letter';
 
 // ---------- the area shell ----------
 export function grownView(tab = 'today', focusGoal = '') {
-  if (!TABS.some(([id]) => id === tab)) tab = 'today';
+  if (!TABS().some(([id]) => id === tab)) tab = 'today';
   const ui = { open: null, query: '', message: '', recording: null, confirmReset: false, progressGoal: null };
 
   const view = {
-    title: 'Grown-ups',
+    get title() {
+      return tr('Grown-ups');
+    },
     render() {
       const state = getState();
       return html`<section class="grown">
         <header class="grown-top">
-          <a class="back-play" href="#/"><span aria-hidden="true">←</span> Back to the circle</a>
-          <a class="privacy-link" href="privacy.html">Privacy</a>
+          <a class="back-play" href="#/"><span aria-hidden="true">←</span> ${tr('Back to the circle')}</a>
+          <a class="privacy-link" href="${privacyHref()}">${tr('Privacy')}</a>
           <h1 tabindex="-1">
-            Grown-ups${state.child.name ? html` · <span class="child-name">${state.child.name}</span>` : ''}
+            ${tr('Grown-ups')}${state.child.name
+              ? html` · <span class="child-name">${state.child.name}</span>`
+              : ''}
           </h1>
         </header>
-        <nav class="tabs" aria-label="Grown-ups sections">
-          ${TABS.map(
+        <nav class="tabs" aria-label="${tr('Grown-ups sections')}">
+          ${TABS().map(
             ([id, name]) =>
               html`<a
                 href="#/grown/${id}"
@@ -357,19 +385,24 @@ export function grownView(tab = 'today', focusGoal = '') {
           try {
             const r = importData(text);
             ui.message =
-              'Practice file restored' +
               (r.media
-                ? `, with ${r.media === 1 ? '1 photo or recording' : `${r.media} photos and recordings`}`
-                : '') +
-              '.' +
+                ? trn(
+                    r.media,
+                    'Practice file restored, with 1 photo or recording.',
+                    'Practice file restored, with {n} photos and recordings.'
+                  )
+                : tr('Practice file restored.')) +
               (r.mediaSkipped
-                ? ' Its photos and recordings were too large for this browser and were left out.'
+                ? ' ' + tr('Its photos and recordings were too large for this browser and were left out.')
                 : '') +
               (r.device
-                ? ' Its course notes are restored separately, in the classic library: My practice → Keep your practice safe.'
+                ? ' ' +
+                  tr(
+                    'Its course notes are restored separately, in the classic library: My practice → Keep your practice safe.'
+                  )
                 : '');
           } catch (e) {
-            ui.message = e.message || 'That file could not be read.';
+            ui.message = e.message || tr('That file could not be read.');
           }
           render();
         });
@@ -379,7 +412,7 @@ export function grownView(tab = 'today', focusGoal = '') {
         if (!file) return;
         shrinkPhoto(file).then(url => {
           setMedia(photoKey(el.dataset.target), url);
-          ui.message = 'Photo saved on this device.';
+          ui.message = tr('Photo saved on this device.');
           render();
         });
       }
@@ -393,8 +426,12 @@ function savingNotice() {
   if (s.persistent && !s.damaged?.length) return '';
   return html`<p class="notice warn" role="status">
     ${s.persistent
-      ? 'Some saved practice could not be read and was kept aside safely. New practice is saving normally.'
-      : 'This browser is not saving right now (private mode or blocked storage). Practice works, but it will be forgotten when the page closes. Use Child → Save a copy to keep it.'}
+      ? tr(
+          'Some saved practice could not be read and was kept aside safely. New practice is saving normally.'
+        )
+      : tr(
+          'This browser is not saving right now (private mode or blocked storage). Practice works, but it will be forgotten when the page closes. Use Child → Save a copy to keep it.'
+        )}
   </p>`;
 }
 
@@ -484,9 +521,9 @@ function actions(ui) {
       try {
         const url = await record(3);
         setMedia(voiceKey(text), url);
-        ui.message = `Recorded “${text}”.`;
+        ui.message = tr('Recorded “{text}”.', { text });
       } catch {
-        ui.message = 'The microphone is not available. Check the browser’s permission for this page.';
+        ui.message = tr('The microphone is not available. Check the browser’s permission for this page.');
       }
       ui.recording = null;
       render();
@@ -532,7 +569,7 @@ function actions(ui) {
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-      ui.message = 'A copy of the practice, with its photos and recordings, was saved to your downloads.';
+      ui.message = tr('A copy of the practice, with its photos and recordings, was saved to your downloads.');
       render();
     },
     askReset() {
@@ -544,15 +581,27 @@ function actions(ui) {
       ui.confirmReset = false;
       ui.warn = !ok;
       ui.message = ok
-        ? 'Everything was cleared from this browser: this app and the classic library. Copies you downloaded are not affected; delete those files yourself.'
-        : 'This browser would not let the app remove everything. To be sure, clear this site’s data in the browser’s settings.';
+        ? tr(
+            'Everything was cleared from this browser: this app and the classic library. Copies you downloaded are not affected; delete those files yourself.'
+          )
+        : tr(
+            'This browser would not let the app remove everything. To be sure, clear this site’s data in the browser’s settings.'
+          );
       render();
     },
     print() {
       window.print();
     },
+    // The app's language: saved with the child's settings, used at once.
+    setLanguage(code) {
+      if (!LANGS.some(l => l.code === code)) return;
+      update(s => {
+        s.child.lang = code;
+      });
+      setLang(code);
+    },
     tryVoice() {
-      say('Hello. Shall we play together? Can you find the cup?', { force: true });
+      say(tr('Hello. Shall we play together? Can you find the cup?'), { force: true });
     }
   };
 }
@@ -578,18 +627,21 @@ function homeSection(state) {
   const saved = (state.home?.saved || []).filter(id => HOME_CARDS[id]);
   const others = Object.keys(HOME_CARDS).filter(id => !saved.includes(id));
   return html`<div class="card home-section">
-    <h2>Try it at home</h2>
+    <h2>${tr('Try it at home')}</h2>
     <p class="small">
-      Short cards for trying a game’s idea away from the screen, with real things. Read one, put the device
-      down, and try it when it suits you both.
+      ${tr(
+        'Short cards for trying a game’s idea away from the screen, with real things. Read one, put the device down, and try it when it suits you both.'
+      )}
     </p>
-    ${saved.length ? saved.map(id => homeCard(id, 'today')) : html`<p>No saved cards yet.</p>`}
+    ${saved.length ? saved.map(id => homeCard(id, 'today')) : html`<p>${tr('No saved cards yet.')}</p>`}
     ${others.length
       ? html`<details
           class="home-more"
           ${others.some(id => state.home?.done?.[id] === new Date().toDateString()) ? 'open' : ''}
         >
-          <summary>${saved.length ? 'More home cards' : 'See the home cards'} (${others.length})</summary>
+          <summary>
+            ${saved.length ? tr('More home cards') : tr('See the home cards')} (${others.length})
+          </summary>
           ${others.map(id => homeCard(id, 'today'))}
         </details>`
       : ''}
@@ -619,14 +671,15 @@ const PAGES = {
       t => new Date(t.t).toDateString() === new Date().toDateString()
     ).length;
     return html` <div class="card hero-card">
-        <h2>Today’s session</h2>
+        <h2>${tr('Today’s session')}</h2>
         <p ${plan.length ? '' : 'hidden'}>
-          ${plan.length} short ${plan.length === 1 ? 'activity' : 'activities'}, then
-          ${state.child.rewards
-            .map(r => REWARDS[r]?.name.toLowerCase())
-            .filter(Boolean)
-            .join(' or ')}.
-          About ${plan.length * 2}–${plan.length * 3} minutes.
+          ${trn(plan.length, '{n} short activity, then {treats}.', '{n} short activities, then {treats}.', {
+            treats: state.child.rewards
+              .map(r => lowerFirst(REWARDS[r]?.name))
+              .filter(Boolean)
+              .join(' ' + 'or' + ' ')
+          })}
+          ${tr('About {min}–{max} minutes.', { min: plan.length * 2, max: plan.length * 3 })}
         </p>
         <ol class="plan-list">
           ${plan.map(e => {
@@ -634,10 +687,13 @@ const PAGES = {
               added = extras.includes(e.id);
             return html`<li>
               <span class="plan-icon">${raw(TEMPLATES[g.template].icon)}</span
-              ><span><b>${g.activity}</b><small>${g.title}${added ? ' · added for today' : ''}</small></span>
+              ><span
+                ><b>${g.activity}</b
+                ><small>${g.title}${added ? ' · ' + tr('added for today') : ''}</small></span
+              >
               ${added
                 ? html`<button class="soft-btn small-btn" data-act="todayAdd" data-arg="${g.id}">
-                    Take out
+                    ${tr('Take out')}
                   </button>`
                 : ''}
             </li>`;
@@ -648,24 +704,27 @@ const PAGES = {
           const blocked = blockedPlan(state);
           if (!blocked.length) return '';
           return html`<p class="notice warn plan-note" role="status">
-            ${planBlocked(state) ? html`<b>None of the planned games can be played now.</b> ` : ''}Not in
-            today’s session:
-            ${blocked.map((b, i) => html`${i ? '; ' : ''}<b>${goalById(b.id).activity}</b> ${b.why}`)}.
+            ${planBlocked(state)
+              ? html`<b>${tr('None of the planned games can be played now.')}</b> `
+              : ''}${tr('Not in today’s session:')}
+            ${blocked.map((b, i) => html`${i ? '; ' : ''}<b>${goalById(b.id).activity}</b> ${tr(b.why)}`)}.
             ${blocked.some(b => b.why === 'needs more taught letters')
-              ? html`<a href="#/grown/child">Review taught letters</a>`
+              ? html`<a href="#/grown/child">${tr('Review taught letters')}</a>`
               : ''}
-            ${planBlocked(state) ? 'Play will ask what to do instead.' : ''}
+            ${planBlocked(state) ? tr('Play will ask what to do instead.') : ''}
           </p>`;
         })()}
         ${chosen.length
           ? ''
           : html`<p class="small">
-              No goals chosen yet, so these are games for your child’s age. Choose goals in
-              <a href="#/grown/goals">Goals</a> and they will lead every session.
+              ${tr(
+                'No goals chosen yet, so these are games for your child’s age. Choose goals in {goals} and they will lead every session.',
+                { goals: html`<a href="#/grown/goals">${tr('Goals')}</a>` }
+              )}
             </p>`}
         ${offer.length
           ? html`<details class="today-add">
-              <summary>Add a game for today only</summary>
+              <summary>${tr('Add a game for today only')}</summary>
               <div class="today-add-list">
                 ${offer.map(
                   g =>
@@ -677,33 +736,45 @@ const PAGES = {
               </div>
             </details>`
           : ''}
-        <a class="big-btn go" href="#/play">▶ Start the session</a>
+        <a class="big-btn go" href="#/play">▶ ${tr('Start the session')}</a>
         <p class="small">
-          Sit with your child. Say each instruction once, then wait. The Help button gives more help step by
-          step.
+          ${tr(
+            'Sit with your child. Say each instruction once, then wait. The Help button gives more help step by step.'
+          )}
         </p>
       </div>
       <div class="grid2">
         <div class="card">
-          <h2>So far</h2>
+          <h2>${tr('So far')}</h2>
           <p>
-            ${todayCount ? `${todayCount} turns today.` : 'No turns yet today.'}
+            ${todayCount ? trn(todayCount, '{n} turn today.', '{n} turns today.') : tr('No turns yet today.')}
             ${last
-              ? `Last session: ${fmtDate(last.t)}, ${last.n} of ${last.of} activities${last.stopped ? ' (stopped early, which is fine)' : ''}.`
+              ? last.stopped
+                ? tr('Last session: {date}, {done} of {n} activities (stopped early, which is fine).', {
+                    date: fmtDate(last.t),
+                    done: last.n,
+                    n: last.of
+                  })
+                : tr('Last session: {date}, {done} of {n} activities.', {
+                    date: fmtDate(last.t),
+                    done: last.n,
+                    n: last.of
+                  })
               : ''}
           </p>
           ${calmChoice
             ? html`<p class="calm-note">
-                ${picture(calmChoice.x)} Last calm choice: <b>${label(calmChoice.x)}</b> (${fmtDate(
-                  calmChoice.t
-                )}).
-                Offer it for real when feelings are big.
+                ${picture(calmChoice.x)}
+                ${tr('Last calm choice: {choice} ({date}). Offer it for real when feelings are big.', {
+                  choice: html`<b>${label(calmChoice.x)}</b>`,
+                  date: fmtDate(calmChoice.t)
+                })}
               </p>`
             : ''}
-          <a href="#/grown/progress">See progress →</a>
+          <a href="#/grown/progress">${tr('See progress →')}</a>
         </div>
         <div class="card">
-          <h2>Carry it into the day</h2>
+          <h2>${tr('Carry it into the day')}</h2>
           <ul class="away">
             ${plan.map(e => html`<li><b>${goalById(e.id).activity}:</b> ${goalById(e.id).away}</li>`)}
           </ul>
@@ -712,7 +783,7 @@ const PAGES = {
       ${homeSection(state)}
       ${tips.length
         ? html`<div class="card">
-            <h2>Worth a look</h2>
+            <h2>${tr('Worth a look')}</h2>
             <ul class="tips">
               ${tips.map(t => html`<li class="tip-${t.kind}">${t.text}</li>`)}
             </ul>
@@ -723,12 +794,14 @@ const PAGES = {
   child(state, ui) {
     const c = state.child;
     const media = getMedia();
-    const phrases = ['well done', 'try again', 'lets play'];
-    return html` <div class="card">
-        <h2>About your child</h2>
+    const phrases = [tr('well done'), tr('try again'), tr('lets play')];
+    return html`${LANGS.length > 1 ? html`<div class="card">${langPicker()}</div>` : ''}
+      <div class="card">
+        <h2>${tr('About your child')}</h2>
+
         <div class="fields">
           <label class="field"
-            >Name or nickname (shown on the circle)<input
+            >${tr('Name or nickname (shown on the circle)')}<input
               id="f-name"
               data-change="field"
               data-key="name"
@@ -737,7 +810,7 @@ const PAGES = {
               autocomplete="off"
           /></label>
           <label class="field"
-            >Age<input
+            >${tr('Age')}<input
               id="f-age"
               data-change="field"
               data-key="age"
@@ -750,14 +823,15 @@ const PAGES = {
       </div>
       <section class="settings-group" aria-labelledby="g-answer">
         <h2 id="g-answer" class="group-title">
-          <span aria-hidden="true">✋</span> How does the child answer?
+          <span aria-hidden="true">✋</span> ${tr('How does the child answer?')}
         </h2>
         <p class="hint">
-          These change the controls, not the game: your child keeps the same activity for their age and the
-          same level. Speech, signing, pointing, looking and a communication aid all count as answers.
+          ${tr(
+            'These change the controls, not the game: your child keeps the same activity for their age and the same level. Speech, signing, pointing, looking and a communication aid all count as answers.'
+          )}
         </p>
         <div class="card">
-          <h3>Way to answer</h3>
+          <h3>${tr('Way to answer')}</h3>
           <div class="options">
             ${ACCESS.map(
               ([id, name, about]) =>
@@ -771,7 +845,8 @@ const PAGES = {
                 </button>`
             )}
           </div>
-          <h3>Make answering easier</h3>
+          <h3>${tr('Make answering easier')}</h3>
+
           ${ANSWER_AIDS.map(
             ([key, name]) =>
               html`<label class="check"
@@ -789,22 +864,28 @@ const PAGES = {
       </section>
       <section class="settings-group" aria-labelledby="g-practise">
         <h2 id="g-practise" class="group-title">
-          <span aria-hidden="true">🎯</span> What are we practising?
+          <span aria-hidden="true">🎯</span> ${tr('What are we practising?')}
         </h2>
         <p class="hint">
-          These change the learning: which games, how hard they are and how help is given. Choose the skills
-          themselves in <a href="#/grown/goals">Goals</a>.
+          ${tr(
+            'These change the learning: which games, how hard they are and how help is given. Choose the skills themselves in {goals}.',
+            { goals: html`<a href="#/grown/goals">${tr('Goals')}</a>` }
+          )}
         </p>
         <div class="card">
-          <h3>Games for ages</h3>
+          <h3>${tr('Games for ages')}</h3>
           <p class="hint">
-            Older children get harder versions of the same games (more to find and remember, counting on and
-            adding) and their own stories (losing a game, a new pupil at lunch, a test tomorrow). The child
-            can also choose on the welcome screen.
+            ${tr(
+              'Older children get harder versions of the same games (more to find and remember, counting on and adding) and their own stories (losing a game, a new pupil at lunch, a test tomorrow). The child can also choose on the welcome screen.'
+            )}
           </p>
           <div class="options">
             ${[
-              ['', 'Follow the age', c.age ? `Now: ${bandOf(c).replace('-', '–')}` : 'Without an age: 3–5'],
+              [
+                '',
+                tr('Follow the age'),
+                c.age ? tr('Now: {band}', { band: bandOf(c).replace('-', '–') }) : tr('Without an age: 3–5')
+              ],
               ...BANDS.map(b => [b.id, b.name, b.about])
             ].map(
               ([id, name, about]) =>
@@ -820,7 +901,7 @@ const PAGES = {
           </div>
         </div>
         <div class="card">
-          <h3>How help is given</h3>
+          <h3>${tr('How help is given')}</h3>
           <div class="options two">
             <button
               class="option ${c.help === 'least' ? 'on' : ''}"
@@ -828,9 +909,11 @@ const PAGES = {
               data-arg="least"
               aria-pressed="${String(!!(c.help === 'least'))}"
             >
-              <b>Try first, then help</b
+              <b>${tr('Try first, then help')}</b
               ><small
-                >No help at first. Each try that does not fit, or a press of Help, adds a little more.</small
+                >${tr(
+                  'No help at first. Each try that does not fit, or a press of Help, adds a little more.'
+                )}</small
               >
             </button>
             <button
@@ -839,20 +922,21 @@ const PAGES = {
               data-arg="errorless"
               aria-pressed="${String(!!(c.help === 'errorless'))}"
             >
-              <b>Show first, then fade</b
+              <b>${tr('Show first, then fade')}</b
               ><small
-                >Help is shown straight away, and fades as your child succeeds. Good for new skills and for
-                children who find mistakes upsetting.</small
+                >${tr(
+                  'Help is shown straight away, and fades as your child succeeds. Good for new skills and for children who find mistakes upsetting.'
+                )}</small
               >
             </button>
           </div>
         </div>
       </section>
       <div class="card">
-        <h2>Session and treats</h2>
+        <h2>${tr('Session and treats')}</h2>
         <div class="fields">
           <label class="field"
-            >Activities before the treat
+            >${tr('Activities before the treat')}
             <select id="f-acts" data-change="field" data-key="activities">
               ${[1, 2, 3, 4, 5].map(
                 n => html`<option value="${n}" ${c.activities === n ? 'selected' : ''}>${n}</option>`
@@ -860,7 +944,7 @@ const PAGES = {
             </select></label
           >
         </div>
-        <p class="label">Treats to choose from at the end</p>
+        <p class="label">${tr('Treats to choose from at the end')}</p>
         <div class="chips">
           ${Object.values(REWARDS).map(
             r =>
@@ -876,7 +960,7 @@ const PAGES = {
         </div>
       </div>
       <div class="card">
-        <h2>Voice and sound</h2>
+        <h2>${tr('Voice and sound')}</h2>
         <label class="check"
           ><input
             type="checkbox"
@@ -885,15 +969,17 @@ const PAGES = {
             data-key="voice"
             ${c.voice ? 'checked' : ''}
           />
-          Speak instructions and words</label
+          ${tr('Speak instructions and words')}</label
         >
         <label class="field"
-          >How much the voice says
+          >${tr('How much the voice says')}
           <select id="f-talk" data-change="field" data-key="talk">
             <option value="short" ${c.talk !== 'all' ? 'selected' : ''}>
-              Only instructions and short words (recommended)
+              ${tr('Only instructions and short words (recommended)')}
             </option>
-            <option value="all" ${c.talk === 'all' ? 'selected' : ''}>Everything, including feedback</option>
+            <option value="all" ${c.talk === 'all' ? 'selected' : ''}>
+              ${tr('Everything, including feedback')}
+            </option>
           </select></label
         >
         <label class="check"
@@ -904,10 +990,10 @@ const PAGES = {
             data-key="sounds"
             ${c.sounds ? 'checked' : ''}
           />
-          Soft sounds</label
+          ${tr('Soft sounds')}</label
         >
         <label class="field"
-          >Speaking speed
+          >${tr('Speaking speed')}
           <input
             id="f-rate"
             type="range"
@@ -919,54 +1005,61 @@ const PAGES = {
             data-key="rate"
         /></label>
         ${voicePicker(c)}
-        <button class="soft-btn" data-act="tryVoice">🔊 Try the voice</button>
+        <button class="soft-btn" data-act="tryVoice">🔊 ${tr('Try the voice')}</button>
         ${canSpeak()
           ? ''
-          : html`<p class="small">This browser has no built-in voice. Your own recordings still play.</p>`}
-        <h3>Your own voice</h3>
+          : html`<p class="small">
+              ${tr('This browser has no built-in voice. Your own recordings still play.')}
+            </p>`}
+        <h3>${tr('Your own voice')}</h3>
         <p class="small">
-          Record these in your voice; they are used instead of the computer voice. Words for each target can
-          be recorded in Goals.
+          ${tr(
+            'Record these in your voice; they are used instead of the computer voice. Words for each target can be recorded in Goals.'
+          )}
         </p>
         <ul class="rec-list">
           ${phrases.map(p => recRow(p, media, ui))}
         </ul>
       </div>
+      ${english()
+        ? html`<div class="card">
+            <h2>${tr('Letters taught so far')}</h2>
+            <p class="small">
+              ${tr(
+                'Letter and word games only use these letters. Add a letter when it has been taught away from the screen.'
+              )}
+            </p>
+            ${(() => {
+              const all = GOALS.map(g => ({ g, list: waiting(state, g, entryFor(state, g.id)) })).filter(
+                x => x.list.length
+              );
+              return all.length
+                ? html`<p class="notice warn wait-note" role="status">
+                    ${tr('Some of your own words need letters not taught yet, so they wait:')}
+                    ${all.map(
+                      ({ g, list }, i) =>
+                        html`${i ? '; ' : ''}${g.activity}: ${list.map(x => x.w).join(', ')}`
+                    )}.
+                  </p>`
+                : '';
+            })()}
+            <div class="chips letters">
+              ${LETTERS.map(
+                l =>
+                  html`<button
+                    class="chip letter ${c.taught.includes(l) ? 'on' : ''}"
+                    data-act="letter"
+                    data-arg="${l}"
+                    aria-pressed="${String(!!c.taught.includes(l))}"
+                  >
+                    ${l}
+                  </button>`
+              )}
+            </div>
+          </div>`
+        : ''}
       <div class="card">
-        <h2>Letters taught so far</h2>
-        <p class="small">
-          Letter and word games only use these letters. Add a letter when it has been taught away from the
-          screen.
-        </p>
-        ${(() => {
-          const all = GOALS.map(g => ({ g, list: waiting(state, g, entryFor(state, g.id)) })).filter(
-            x => x.list.length
-          );
-          return all.length
-            ? html`<p class="notice warn wait-note" role="status">
-                Some of your own words need letters not taught yet, so they wait:
-                ${all.map(
-                  ({ g, list }, i) => html`${i ? '; ' : ''}${g.activity}: ${list.map(x => x.w).join(', ')}`
-                )}.
-              </p>`
-            : '';
-        })()}
-        <div class="chips letters">
-          ${LETTERS.map(
-            l =>
-              html`<button
-                class="chip letter ${c.taught.includes(l) ? 'on' : ''}"
-                data-act="letter"
-                data-arg="${l}"
-                aria-pressed="${String(!!c.taught.includes(l))}"
-              >
-                ${l}
-              </button>`
-          )}
-        </div>
-      </div>
-      <div class="card">
-        <h2>Grown-ups lock</h2>
+        <h2>${tr('Grown-ups lock')}</h2>
         <label class="check"
           ><input
             type="checkbox"
@@ -975,39 +1068,39 @@ const PAGES = {
             data-key="lock"
             ${c.lock ? 'checked' : ''}
           />
-          Ask a grown-up question (a small sum) before opening this area</label
+          ${tr('Ask a grown-up question (a small sum) before opening this area')}</label
         >
       </div>
       <div class="card">
-        <h2>Your data</h2>
+        <h2>${tr('Your data')}</h2>
         <p class="small">
-          Everything is saved only in this browser on this device. The app has no accounts and does not send
-          your child’s data anywhere; speech uses only voices that run on this device.
-          <a href="privacy.html">Privacy notice</a>.
+          ${tr(
+            'Everything is saved only in this browser on this device. The app has no accounts and does not send your child’s data anywhere; speech uses only voices that run on this device.'
+          )}
+          <a href="${privacyHref()}">${tr('Privacy notice')}</a>.
         </p>
         <p class="small">
-          A copy holds the profile, goals, practice records, photos and recordings. Restoring a copy replaces
-          this device's practice and adds its photos and recordings. The classic library's device backup (My
-          practice → Keep your practice safe) holds this practice too, together with the classic course notes,
-          and can be restored here or there.
+          ${tr(
+            'A copy holds the profile, goals, practice records, photos and recordings. Restoring a copy replaces this device’s practice and adds its photos and recordings. The classic library’s device backup (My practice → Keep your practice safe) holds this practice too, together with the classic course notes, and can be restored here or there.'
+          )}
         </p>
         <div class="row">
-          <button class="soft-btn" data-act="exportFile">⬇ Save a copy</button>
+          <button class="soft-btn" data-act="exportFile">⬇ ${tr('Save a copy')}</button>
           <label class="soft-btn file-btn"
-            >⬆ Restore a copy<input
+            >⬆ ${tr('Restore a copy')}<input
               type="file"
               accept="application/json,.json"
               data-change="importFile"
               class="visually-hidden"
           /></label>
-          <button class="soft-btn danger" data-act="askReset">Clear everything…</button>
+          <button class="soft-btn danger" data-act="askReset">${tr('Clear everything…')}</button>
         </div>
         ${ui.confirmReset
           ? html`<p class="notice warn">
-              This removes everything this app saved in this browser: the profile, goals, practice, photos and
-              recordings, and the classic library’s notes, progress and settings. Downloaded copies are not
-              affected.
-              <button class="soft-btn danger" data-act="reset">Yes, clear everything</button>
+              ${tr(
+                'This removes everything this app saved in this browser: the profile, goals, practice, photos and recordings, and the classic library’s notes, progress and settings. Downloaded copies are not affected.'
+              )}
+              <button class="soft-btn danger" data-act="reset">${tr('Yes, clear everything')}</button>
             </p>`
           : ''}
       </div>`;
@@ -1015,11 +1108,14 @@ const PAGES = {
 
   goals(state, ui) {
     return html` <p class="intro">
-        Choose what to practise. Each session picks the goals practised least recently. Tap a target to see
-        its numbers, add a photo or record the word.
+        ${tr(
+          'Choose what to practise. Each session picks the goals practised least recently. Tap a target to see its numbers, add a photo or record the word.'
+        )}
       </p>
-      ${AREAS.map(area => {
-        const goals = GOALS.filter(g => g.area === area.id);
+      ${englishOnlyNote()}
+      ${AREAS.filter(area => offered(area)).map(area => {
+        const goals = GOALS.filter(g => g.area === area.id && offered(g));
+
         return html`<section class="area" style="--area:${area.colour}">
           <h2 class="area-name">${area.name}</h2>
           ${goals.map(g => goalCard(state, ui, g))}
@@ -1036,49 +1132,62 @@ const PAGES = {
       .map(id => entryFor(state, id) || { id, on: false, targets: null, learned: [] });
     return html`${recentSessions(state)}
       <div class="card">
-        <h2>The last two weeks</h2>
+        <h2>${tr('The last two weeks')}</h2>
         <label class="field inline"
-          >Show
+          >${tr('Show')}
           <select id="f-pg" data-change="progressGoal">
-            <option value="">all goals</option>
-            ${GOALS.map(
+            <option value="">${tr('all goals')}</option>
+            ${GOALS.filter(g => offered(g) || g.id === goalId).map(
               g => html`<option value="${g.id}" ${goalId === g.id ? 'selected' : ''}>${g.title}</option>`
             )}
           </select></label
         >
         ${chart(days)}
         <p class="legend">
-          ${LEVEL_NAMES.map((n, i) => html`<span><i style="background:${LEVEL_COLOURS[i]}"></i>${n}</span>`)}
+          ${LEVEL_NAMES().map(
+            (n, i) => html`<span><i style="background:${LEVEL_COLOURS[i]}"></i>${n}</span>`
+          )}
         </p>
         <p class="small honest">
-          These numbers show what happened on the screen. Only you can tell whether your child uses a word or
-          skill in everyday life, so “learned” is always your decision.
+          ${tr(
+            'These numbers show what happened on the screen. Only you can tell whether your child uses a word or skill in everyday life, so “learned” is always your decision.'
+          )}
         </p>
-        <button class="soft-btn" data-act="print">🖨 Print or save as PDF</button>
+        <button class="soft-btn" data-act="print">🖨 ${tr('Print or save as PDF')}</button>
       </div>
       ${entries.length
         ? entries.map(e => progressCard(state, e))
         : state.sessions.length
           ? ''
           : html`<div class="card">
-              <p>No practice yet. Start a session from <a href="#/grown/today">Today</a>.</p>
+              <p>
+                ${tr('No practice yet. Start a session from {today}.', {
+                  today: html`<a href="#/grown/today">${tr('Today')}</a>`
+                })}
+              </p>
             </div>`}`;
   },
 
   library(state) {
+    const whose = state.child.name
+      ? tr('{name}’s settings', { name: state.child.name })
+      : tr('this child’s settings');
     return html` <p class="intro">
-        Every activity uses the same help button, the same stars and the same treat at the end. Try one with
-        your child (trying does not change progress), or add it to the plan.
-        <b>Try</b> uses ${state.child.name ? `${state.child.name}’s` : 'this child’s'} settings (taught
-        letters, own words, age and access), so you see what they would see. <b>Demo</b> shows the game’s
-        example content instead.
+        ${tr(
+          'Every activity uses the same help button, the same stars and the same treat at the end. Try one with your child (trying does not change progress), or add it to the plan.'
+        )}
+        ${tr(
+          '{try} uses {whose} (taught letters, own words, age and access), so you see what they would see. {demo} shows the game’s example content instead.',
+          { try: html`<b>${tr('Try')}</b>`, whose, demo: html`<b>${tr('Demo')}</b>` }
+        )}
       </p>
-      ${AREAS.map(
+      ${englishOnlyNote()}
+      ${AREAS.filter(area => offered(area)).map(
         area =>
           html`<section class="area" style="--area:${area.colour}">
             <h2 class="area-name">${area.name}</h2>
             <div class="lib-grid">
-              ${GOALS.filter(g => g.area === area.id).map(g => {
+              ${GOALS.filter(g => g.area === area.id && offered(g)).map(g => {
                 const on = entryFor(state, g.id)?.on;
                 return html`<article class="lib-card">
                   <span class="lib-icon">${raw(TEMPLATES[g.template].icon)}</span>
@@ -1088,16 +1197,14 @@ const PAGES = {
                     <a
                       class="soft-btn"
                       href="#/try/${g.id}"
-                      aria-label="Try ${g.activity} with ${state.child.name
-                        ? `${state.child.name}’s`
-                        : 'this child’s'} settings"
-                      >▶ Try</a
+                      aria-label="${tr('Try {game} with {whose}', { game: g.activity, whose })}"
+                      >▶ ${tr('Try')}</a
                     >
                     <a
                       class="soft-btn"
                       href="#/try/${g.id}/demo"
-                      aria-label="See a demonstration of ${g.activity}"
-                      >👁 Demo</a
+                      aria-label="${tr('See a demonstration of {game}', { game: g.activity })}"
+                      >👁 ${tr('Demo')}</a
                     >
                     <button
                       class="soft-btn ${on ? 'on' : ''}"
@@ -1105,7 +1212,7 @@ const PAGES = {
                       data-arg="${g.id}"
                       aria-pressed="${String(!!!!on)}"
                     >
-                      ${on ? '✓ In the plan' : '+ Add to plan'}
+                      ${on ? '✓ ' + tr('In the plan') : '+ ' + tr('Add to plan')}
                     </button>
                   </div>
                 </article>`;
@@ -1114,82 +1221,104 @@ const PAGES = {
           </section>`
       )}
       <div class="card classic-card">
-        <h2>The classic library</h2>
+        <h2>${tr('The classic library')}</h2>
         <p>
-          All the earlier games, courses, reading adventures and the research notes are still here, unchanged.
+          ${tr(
+            'All the earlier games, courses, reading adventures and the research notes are still here, unchanged.'
+          )}
+          ${english() ? '' : tr('The classic library is in English only for now.')}
         </p>
-        <a class="soft-btn" href="classic.html">Open the classic library →</a>
+        <a class="soft-btn" href="classic.html">${tr('Open the classic library →')}</a>
       </div>`;
   },
 
   help() {
     return html`<div class="card prose">
-      <h2>How a session works</h2>
+      <h2>${tr('How a session works')}</h2>
       <p>
-        Your child chooses a treat, sees the picture plan at the top, and does a few short activities. Each
-        turn earns a star. At the end comes the treat. There is no timer anywhere: take as long as you need,
-        and use <b>Break</b> whenever it helps.
+        ${tr(
+          'Your child chooses a treat, sees the picture plan at the top, and does a few short activities. Each turn earns a star. At the end comes the treat. There is no timer anywhere: take as long as you need, and use {break} whenever it helps.',
+          { break: html`<b>${tr('Break')}</b>` }
+        )}
       </p>
-      <h2>The help button</h2>
+      <h2>${tr('The help button')}</h2>
       <p>
-        Help comes in the same steps everywhere:
-        ${HELP_STEPS.map((s, i) => html`<b>${i}. ${s}</b>${i < 3 ? ' → ' : ''}`)}. With
-        <b>Try first, then help</b>, a try that does not fit adds a step. With <b>Show first, then fade</b>,
-        help starts high and fades as your child succeeds. The most help used is saved with every turn, so
-        progress shows which turns needed an in-game hint. “No in-game hint” describes the game only: a
-        grown-up may still have tapped or pointed for the child.
+        ${tr('Help comes in the same steps everywhere:')}
+        ${HELP_STEPS.map((s, i) => html`<b>${i}. ${s}</b>${i < 3 ? ' → ' : ''}`)}.
+        ${tr(
+          'With {try}, a try that does not fit adds a step. With {show}, help starts high and fades as your child succeeds. The most help used is saved with every turn, so progress shows which turns needed an in-game hint. “No in-game hint” describes the game only: a grown-up may still have tapped or pointed for the child.',
+          {
+            try: html`<b>${tr('Try first, then help')}</b>`,
+            show: html`<b>${tr('Show first, then fade')}</b>`
+          }
+        )}
       </p>
-      <h2>Ways to play</h2>
+      <h2>${tr('Ways to play')}</h2>
       <p>
-        Everything works with a tap. Things that can be dragged can also be tapped: tap the thing, then tap
-        where it goes (or just tap where it goes). Keyboards work with Tab and Enter, and the arrow keys move
-        to the next thing in a game in that direction. For a single switch, choose <b>One switch</b> in Child
-        settings; choices light up in turn and the switch (Space or Enter) chooses.
-        <b>Look or rest to choose</b> suits eye-gaze and head pointers.
+        ${tr(
+          'Everything works with a tap. Things that can be dragged can also be tapped: tap the thing, then tap where it goes (or just tap where it goes). Keyboards work with Tab and Enter, and the arrow keys move to the next thing in a game in that direction. For a single switch, choose {switch} in Child settings; choices light up in turn and the switch (Space or Enter) chooses. {look} suits eye-gaze and head pointers.',
+          { switch: html`<b>${tr('One switch')}</b>`, look: html`<b>${tr('Look or rest to choose')}</b>` }
+        )}
       </p>
-      <h2>Your photos and your voice</h2>
+      <h2>${tr('Your photos and your voice')}</h2>
       <p>
-        Children often understand their own cup better than a drawing of a cup. In Goals, tap a target to add
-        a photo; the shop then shows your photo every other turn. Record a word in your own voice and it is
-        used instead of the computer voice.
+        ${tr(
+          'Children often understand their own cup better than a drawing of a cup. In Goals, tap a target to add a photo; the shop then shows your photo every other turn. Record a word in your own voice and it is used instead of the computer voice.'
+        )}
       </p>
-      <h2>What this app is, and what it is not</h2>
+      <h2>${tr('What this app is, and what it is not')}</h2>
       <p>
-        It is a practice tool for a grown-up and child to use together, built around everyday words, routines,
-        asking, letters and calm. It does not diagnose, and the numbers do not prove that a skill is learned
-        or that the practice helps. Talk to your child’s speech and language therapist, teacher or other
-        professionals about goals; they can set the targets here.
+        ${tr(
+          'It is a practice tool for a grown-up and child to use together, built around everyday words, routines, asking, letters and calm. It does not diagnose, and the numbers do not prove that a skill is learned or that the practice helps. Talk to your child’s speech and language therapist, teacher or other professionals about goals; they can set the targets here.'
+        )}
       </p>
-      <h2>Privacy</h2>
+      <h2>${tr('Privacy')}</h2>
       <p>
-        No account and no tracking. The profile, practice, photos and recordings are kept in this browser
-        only. Use <b>Save a copy</b> in Child settings to keep a backup or move to another device.
+        ${tr(
+          'No account and no tracking. The profile, practice, photos and recordings are kept in this browser only. Use {save} in Child settings to keep a backup or move to another device.',
+          { save: html`<b>${tr('Save a copy')}</b>` }
+        )}
       </p>
+      ${english()
+        ? ''
+        : html`<h2>${tr('Languages')}</h2>
+            <p>
+              ${tr('The translations are new and are still being checked by native speakers.')}
+              ${tr(
+                'The letter-sound, word-building, rhyme and word-meaning games, and the puppet show (sentence order), are offered in English only for now: they are built on English spelling, sounds and grammar, and proper versions need content made for each language.'
+              )}
+            </p>`}
       <p>
-        <a href="classic.html">The classic library</a> has the earlier games and the research notes behind
-        them.
+        ${tr('{classic} has the earlier games and the research notes behind them.', {
+          classic: html`<a href="classic.html">${tr('The classic library')}</a>`
+        })}
+        ${english() ? '' : tr('The classic library is in English only for now.')}
       </p>
     </div>`;
   }
 };
 
 function voicePicker(c) {
-  const voices = englishVoices();
+  const voices = localVoices();
   if (!voices.length)
     return canSpeak()
       ? html`<p class="small">
-          This browser shows no English voice that runs on this device, so the app stays silent and the words
-          stay on the screen. (Online voices are not used: they would send the words to the voice provider.)
-          Your own recordings still play.
+          ${tr(
+            'This browser shows no {language} voice that runs on this device, so the app stays silent and the words stay on the screen. (Online voices are not used: they would send the words to the voice provider.) Your own recordings still play.',
+            { language: langName() }
+          )}
         </p>`
       : '';
   const best = bestVoiceName();
   return html`<label class="field"
-      >Voice
+      >${tr('Voice')}
       <select id="f-voice-name" data-change="field" data-key="voiceName">
         <option value="" ${c.voiceName ? '' : 'selected'}>
-          Calm woman’s voice (automatic${best ? ': ' + best : ''})
+          ${best
+            ? tr('Calm woman’s voice (automatic: {name})', { name: best })
+            : tr('Calm woman’s voice (automatic)')}
         </option>
+
         ${voices.map(
           v =>
             html`<option value="${v.name}" ${c.voiceName === v.name ? 'selected' : ''}>
@@ -1199,11 +1328,9 @@ function voicePicker(c) {
       </select></label
     >
     <p class="small">
-      Only voices that run on this device are listed and used. Online voices that some browsers offer (for
-      example Google voices in Chrome or “Online (Natural)” voices in Edge) send the words to the voice
-      provider, so the app does not use them. Better voices are often called “Enhanced” or “Premium”; on
-      iPhone and iPad more can be downloaded in Settings → Accessibility → Spoken Content → Voices. For the
-      warmest sound, record your own voice below.
+      ${tr(
+        'Only voices that run on this device are listed and used. Online voices that some browsers offer (for example Google voices in Chrome or “Online (Natural)” voices in Edge) send the words to the voice provider, so the app does not use them. Better voices are often called “Enhanced” or “Premium”; on iPhone and iPad more can be downloaded in Settings → Accessibility → Spoken Content → Voices. For the warmest sound, record your own voice below.'
+      )}
     </p>`;
 }
 
@@ -1216,20 +1343,20 @@ try {
 
 function recRow(text, media, ui) {
   const has = !!media[voiceKey(text)];
-  const shown = text === 'lets play' ? 'Let’s play' : text[0].toUpperCase() + text.slice(1);
+  const shown = text === tr('lets play') ? tr('Let’s play') : text[0].toUpperCase() + text.slice(1);
   return html`<li class="rec-row">
     <span>“${shown}”</span> ${ui.recording === text
-      ? html`<span class="recording" role="status">● Recording… speak now</span>`
+      ? html`<span class="recording" role="status">● ${tr('Recording… speak now')}</span>`
       : html`<button class="soft-btn" data-act="rec" data-arg="${text}">
-          🎙 ${has ? 'Record again' : 'Record'}
+          🎙 ${has ? tr('Record again') : tr('Record')}
         </button>`}
     ${has
-      ? html`<button class="soft-btn" data-act="listen" data-arg="${text}">▶ Play</button
+      ? html`<button class="soft-btn" data-act="listen" data-arg="${text}">▶ ${tr('Play')}</button
           ><button
             class="soft-btn danger"
             data-act="unrecord"
             data-arg="${text}"
-            aria-label="Delete the recording of ${shown}"
+            aria-label="${tr('Delete the recording of {phrase}', { phrase: shown })}"
           >
             ✕
           </button>`
@@ -1258,31 +1385,35 @@ function goalCard(state, ui, goal) {
         aria-checked="${String(!!!!entry.on)}"
         data-act="goalOn"
         data-arg="${goal.id}"
-        aria-label="Practise “${goal.title}”"
+        aria-label="${tr('Practise “{goal}”', { goal: goal.title })}"
       >
         <span></span>
       </button>
     </header>
     <details class="goal-more">
-      <summary>How to teach it</summary>
+      <summary>${tr('How to teach it')}</summary>
       <p>${goal.how}</p>
-      <p><b>At home:</b> ${goal.away}</p>
-      ${goal.evidence ? html`<p class="evidence"><b>What the research says:</b> ${goal.evidence}</p>` : ''}
+      <p><b>${tr('At home:')}</b> ${goal.away}</p>
+      ${goal.evidence
+        ? html`<p class="evidence"><b>${tr('What the research says:')}</b> ${goal.evidence}</p>`
+        : ''}
     </details>
     ${goal.template === 'calm'
       ? ''
       : goal.variant === 'letter' && !custom
         ? html`<p class="small">
-            Uses the letters taught so far (Child settings): ${state.child.taught.join(' ')}.
+            ${tr('Uses the letters taught so far (Child settings): {letters}.', {
+              letters: state.child.taught.join(' ')
+            })}
           </p>`
         : html`<div class="targets">
             <p class="label">
-              Targets
+              ${tr('Targets')}
               ${custom
                 ? html`<button class="link" data-act="resetTargets" data-arg="${goal.id}">
-                    use the defaults
+                    ${tr('use the defaults')}
                   </button>`
-                : html`<span class="small">(defaults)</span>`}
+                : html`<span class="small">${tr('(defaults)')}</span>`}
             </p>
             <div class="chips">
               ${targets.map(x => {
@@ -1322,10 +1453,15 @@ function waitNote(state, goal, entry) {
   if (!list.length) return '';
   const none = !targetsFor(goal, entry, state.child).length;
   return html`<p class="notice warn wait-note" role="status">
-    ${none ? html`<b>No words can be used yet.</b> ` : ''}Waiting for letters:
-    ${list.map(({ w, need }, i) => html`${i ? ', ' : ''}<b>${w}</b> (needs ${need.join(', ')})`)}. They stay
-    saved and come back by themselves when those letters are marked as taught (Child settings).
-    ${none ? 'Until then this game is not offered in a session.' : ''}
+    ${none ? html`<b>${tr('No words can be used yet.')}</b> ` : ''}${tr('Waiting for letters:')}
+    ${list.map(
+      ({ w, need }, i) =>
+        html`${i ? ', ' : ''}<b>${w}</b> ${tr('(needs {letters})', { letters: need.join(', ') })}`
+    )}.
+    ${tr(
+      'They stay saved and come back by themselves when those letters are marked as taught (Child settings).'
+    )}
+    ${none ? tr('Until then this game is not offered in a session.') : ''}
   </p>`;
 }
 
@@ -1341,12 +1477,18 @@ function targetPanel(state, ui, goal, entry, x, s) {
       <h4>${targetName(goal, x)}</h4>
       <p class="small">
         ${s?.tries
-          ? `${plural(s.tries, 'turn')}. No in-game hint in ${s.ownOfLastFive} of the last ${s.lastFive}. Last: ${fmtDate(s.lastTime)}.`
-          : 'Not practised yet.'}
+          ? trn(s.tries, '{n} turn.', '{n} turns.') +
+            ' ' +
+            tr('No in-game hint in {own} of the last {of}. Last: {date}.', {
+              own: s.ownOfLastFive,
+              of: s.lastFive,
+              date: fmtDate(s.lastTime)
+            })
+          : tr('Not practised yet.')}
       </p>
       ${s?.status === 'ready'
         ? html`<p class="small ready-note">
-            Went well 3 times in a row on the screen. Does your child know it in real life too?
+            ${tr('Went well 3 times in a row on the screen. Does your child know it in real life too?')}
           </p>`
         : ''}
       <div class="row">
@@ -1356,11 +1498,11 @@ function targetPanel(state, ui, goal, entry, x, s) {
           data-arg="${key}"
           aria-pressed="${String(!!!!learned)}"
         >
-          ${learned ? '★ Learned (tap to undo)' : '☆ Mark as learned'}
+          ${learned ? '★ ' + tr('Learned (tap to undo)') : '☆ ' + tr('Mark as learned')}
         </button>
         ${hasPicture(goal) && exists(x)
           ? html`<label class="soft-btn file-btn"
-                >📷 ${hasPhoto(x) ? 'New photo' : 'Add a photo'}<input
+                >📷 ${hasPhoto(x) ? tr('New photo') : tr('Add a photo')}<input
                   type="file"
                   accept="image/*"
                   capture="environment"
@@ -1370,13 +1512,13 @@ function targetPanel(state, ui, goal, entry, x, s) {
               /></label>
               ${hasPhoto(x)
                 ? html`<button class="soft-btn danger" data-act="removePhoto" data-arg="${x}">
-                    Remove photo
+                    ${tr('Remove photo')}
                   </button>`
                 : ''}`
           : ''}
         ${hasPicture(goal) ? recRow(x, media, ui) : ''}
         <button class="soft-btn danger" data-act="removeTarget" data-arg="${key}">
-          Remove from the list
+          ${tr('Remove from the list')}
         </button>
       </div>
     </div>
@@ -1388,7 +1530,7 @@ function addTargets(ui, goal, targets, options) {
     const left = options.filter(x => !targets.includes(x));
     if (!left.length) return '';
     return html`<details class="add">
-      <summary>+ Add targets</summary>
+      <summary>+ ${tr('Add targets')}</summary>
       <div class="chips">
         ${left.map(
           x =>
@@ -1402,14 +1544,14 @@ function addTargets(ui, goal, targets, options) {
   const found =
     ui.query && ui.open === `search:${goal.id}` ? search(ui.query, 18).filter(x => !targets.includes(x)) : [];
   return html`<details class="add" ${ui.open === `search:${goal.id}` ? 'open' : ''}>
-    <summary data-act="openTarget" data-arg="search:${goal.id}">+ Add from 1,100 pictures</summary>
+    <summary data-act="openTarget" data-arg="search:${goal.id}">+ ${tr('Add from 1,100 pictures')}</summary>
     <label class="field"
-      >Search<input
+      >${tr('Search')}<input
         id="q-${goal.id}"
         type="search"
         data-change="query"
         value="${ui.open === `search:${goal.id}` ? ui.query : ''}"
-        placeholder="e.g. cup, dog, slide"
+        placeholder="${tr('e.g. cup, dog, slide')}"
         autocomplete="off"
     /></label>
     <div class="pick-grid">
@@ -1420,7 +1562,9 @@ function addTargets(ui, goal, targets, options) {
           </button>`
       )}
     </div>
-    ${ui.query && !found.length ? html`<p class="small">No pictures found for “${ui.query}”.</p>` : ''}
+    ${ui.query && !found.length
+      ? html`<p class="small">${tr('No pictures found for “{query}”.', { query: ui.query })}</p>`
+      : ''}
   </details>`;
 }
 
@@ -1439,7 +1583,7 @@ function chart(days) {
           if (!n) return '';
           const h = (n / max) * (H - pad * 2);
           y -= h;
-          return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw * 0.64).toFixed(1)}" height="${h.toFixed(1)}" fill="${LEVEL_COLOURS[lvl]}"><title>${d.date.toLocaleDateString()}: ${n} ${LEVEL_NAMES[lvl].toLowerCase()}</title></rect>`;
+          return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw * 0.64).toFixed(1)}" height="${h.toFixed(1)}" fill="${LEVEL_COLOURS[lvl]}"><title>${d.date.toLocaleDateString(lang())}: ${n} × ${lowerFirst(LEVEL_NAMES()[lvl])}</title></rect>`;
         })
         .join('');
       const lbl =
@@ -1455,7 +1599,12 @@ function chart(days) {
     <svg
       viewBox="0 0 ${W} ${H}"
       role="img"
-      aria-label="${plural(total, 'turn')} in two weeks, ${own} with no in-game hint"
+      aria-label="${trn(
+        total,
+        '{n} turn in two weeks, {own} with no in-game hint',
+        '{n} turns in two weeks, {own} with no in-game hint',
+        { own }
+      )}"
     >
       <path d="M${pad} ${H - pad}H${W - pad}" stroke="currentColor" opacity=".3" />
       <text x="${pad - 6}" y="${pad + 4}" text-anchor="end">${max}</text>
@@ -1463,8 +1612,13 @@ function chart(days) {
     </svg>
     <figcaption>
       ${total
-        ? `${plural(total, 'turn')} in the last two weeks; ${own} with no in-game hint.`
-        : 'No turns in the last two weeks yet.'}
+        ? trn(
+            total,
+            '{n} turn in the last two weeks; {own} with no in-game hint.',
+            '{n} turns in the last two weeks; {own} with no in-game hint.',
+            { own }
+          )
+        : tr('No turns in the last two weeks yet.')}
     </figcaption>
   </figure>`;
 }
@@ -1478,17 +1632,17 @@ function howItWent(state, id) {
   const counts = kindCounts(last);
   return html`<p class="how-went small">
     ${last.length
-      ? html`<b>${last.length === 1 ? 'The last turn' : `The last ${last.length} turns`}:</b> ${kindWords(
-            counts
-          )}.`
+      ? html`<b>${trn(last.length, 'The last turn:', 'The last {n} turns:')}</b> ${kindWords(counts)}.`
       : ''}
     ${breaks || stopped || declined
       ? html`<span
-          >In the last two weeks:
+          >${tr('In the last two weeks:')}
           ${[
-            breaks ? `asked for ${plural(breaks, 'break')}` : '',
-            declined ? `said “not this one” to ${plural(declined, 'turn')}` : '',
-            stopped ? `stopped ${stopped === 1 ? 'once' : `${stopped} times`} before the end` : ''
+            breaks ? trn(breaks, 'asked for {n} break', 'asked for {n} breaks') : '',
+            declined
+              ? trn(declined, 'said “not this one” to 1 turn', 'said “not this one” to {n} turns')
+              : '',
+            stopped ? trn(stopped, 'stopped once before the end', 'stopped {n} times before the end') : ''
           ]
             .filter(Boolean)
             .join(', ')}.</span
@@ -1499,19 +1653,24 @@ function howItWent(state, id) {
 function progressCard(state, entry) {
   const goal = goalById(entry.id);
   const rows = targetStats(state, entry).filter(s => s.tries);
-  const STATUS = { new: 'New', learning: 'Practising', ready: 'Check in real life', learned: '★ Learned' };
+  const STATUS = {
+    new: tr('New'),
+    learning: tr('Practising'),
+    ready: tr('Check in real life'),
+    learned: '★ ' + tr('Learned')
+  };
   return html`<div class="card progress-goal" style="--area:${areaOf(goal).colour}">
     <h2>${goal.title} <small>${goal.activity}</small></h2>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th scope="col">Target</th>
-            <th scope="col">Turns</th>
-            <th scope="col">On their own (last 5)</th>
-            <th scope="col">Help last time</th>
-            <th scope="col">Status</th>
-            <th scope="col">Seen in real life</th>
+            <th scope="col">${tr('Target')}</th>
+            <th scope="col">${tr('Turns')}</th>
+            <th scope="col">${tr('On their own (last 5)')}</th>
+            <th scope="col">${tr('Help last time')}</th>
+            <th scope="col">${tr('Status')}</th>
+            <th scope="col">${tr('Seen in real life')}</th>
           </tr>
         </thead>
         <tbody>
@@ -1524,14 +1683,14 @@ function progressCard(state, entry) {
                   <span class="meter" aria-hidden="true"
                     ><i style="width:${(s.ownOfLastFive / Math.max(1, s.lastFive)) * 100}%"></i
                   ></span>
-                  ${s.ownOfLastFive} of ${s.lastFive}
+                  ${tr('{done} of {n}', { done: s.ownOfLastFive, n: s.lastFive })}
                 </td>
                 <td>${s.lastHelp === null ? '—' : HELP_STEPS[s.lastHelp]}</td>
                 <td class="status-${s.status}">
                   ${goal.template === 'ask' || goal.template === 'calm'
-                    ? 'Chosen'
+                    ? tr('Chosen')
                     : goal.template === 'missing'
-                      ? 'Solved'
+                      ? tr('Solved')
                       : STATUS[s.status]}
                 </td>
                 <td>
@@ -1542,7 +1701,7 @@ function progressCard(state, entry) {
                       data-arg="${entry.id}|${s.target}"
                       ${s.real ? 'checked' : ''}
                     />
-                    ${s.real ? fmtDate(s.real) : 'Not yet'}</label
+                    ${s.real ? fmtDate(s.real) : tr('Not yet')}</label
                   >
                 </td>
               </tr>`
@@ -1553,7 +1712,7 @@ function progressCard(state, entry) {
     ${howItWent(state, entry.id)}
     ${goal.template === 'ask'
       ? html`<p class="small">
-          Any request is right in Ask Teddy, so this shows what your child chose to ask for.
+          ${tr('Any request is right in Ask Teddy, so this shows what your child chose to ask for.')}
         </p>`
       : ''}
     ${goal.template === 'missing' ? solvedWays(state, entry.id) : ''}
@@ -1564,23 +1723,26 @@ function progressCard(state, entry) {
 }
 
 /** Something's Missing: how the child solved the problem, turn by turn (every way is a good one). */
-const WAYS = {
-  ask: 'Asked for it',
-  other: 'Found another way',
-  help: 'Asked for help',
-  finish: 'Said “finished”'
-};
+const WAYS = localize(
+  {
+    ask: 'Asked for it',
+    other: 'Found another way',
+    help: 'Asked for help',
+    finish: 'Said “finished”'
+  },
+  ['ask', 'other', 'help', 'finish']
+);
 function solvedWays(state, id) {
   const ways = state.trials.filter(t => t.g === id && WAYS[t.how]).map(t => t.how);
   if (!ways.length) return '';
   const count = k => ways.filter(w => w === k).length;
   return html`<p class="small solved-ways">
-    How your child solved it:
+    ${tr('How your child solved it:')}
     ${Object.keys(WAYS)
       .filter(k => k !== 'finish' || count(k))
       .map(k => `${WAYS[k]}: ${count(k)}`)
       .join(' · ')}.
-    Last time: ${WAYS[ways[ways.length - 1]].toLowerCase()}. Every way is a good one.
+    ${tr('Last time: {way}. Every way is a good one.', { way: lowerFirst(WAYS[ways[ways.length - 1]]) })}
   </p>`;
 }
 
@@ -1590,10 +1752,13 @@ function whichOne(state, id) {
   if (!turns.length) return '';
   const n = k => turns.filter(t => t.how === k).length;
   return html`<p class="small which-one">
-    “Which one did you mean?” turns finished: ${turns.length}. Said which one before Teddy asked:
-    ${n('ahead')} · added it when Teddy asked: ${n('asked')}. Both are good: the second is the repair this
-    turn practises. This is what happened on the screen; whether your child does it in real talk is for you to
-    notice.
+    ${tr(
+      '“Which one did you mean?” turns finished: {n}. Said which one before Teddy asked: {ahead} · added it when Teddy asked: {asked}.',
+      { n: turns.length, ahead: n('ahead'), asked: n('asked') }
+    )}
+    ${tr(
+      'Both are good: the second is the repair this turn practises. This is what happened on the screen; whether your child does it in real talk is for you to notice.'
+    )}
   </p>`;
 }
 
@@ -1603,10 +1768,16 @@ function askedOrGuessed(state, id) {
   if (!turns.length) return '';
   const sum = k => turns.reduce((n, t) => n + (t[k] || 0), 0);
   return html`<p class="small asked-guessed">
-    When Teddy was not clear (over ${turns.length} ${turns.length === 1 ? 'turn' : 'turns'}): asked first
-    ${sum('ca')} ${sum('ca') === 1 ? 'time' : 'times'} · guessed ${sum('cg')}
-    ${sum('cg') === 1 ? 'time' : 'times'}. A guess is not a mistake; asking is what this game practises. This
-    is what happened on the screen; notice whether your child asks when they have not understood in real talk.
+    ${trn(
+      turns.length,
+      'When Teddy was not clear (over 1 turn):',
+      'When Teddy was not clear (over {n} turns):'
+    )}
+    ${trn(sum('ca'), 'asked first once', 'asked first {n} times')} ·
+    ${trn(sum('cg'), 'guessed once', 'guessed {n} times')}.
+    ${tr(
+      'A guess is not a mistake; asking is what this game practises. This is what happened on the screen; notice whether your child asks when they have not understood in real talk.'
+    )}
   </p>`;
 }
 
@@ -1617,16 +1788,71 @@ function builtAndMeant(state, id) {
   const words = [...new Set(done.map(t => t.x))].slice(-8).join(', ');
   const n = k => done.filter(t => t[k] === 1).length;
   return html`<div class="small built-meant">
-    <p>On the screen, over ${done.length} ${done.length === 1 ? 'word' : 'words'} (${words}):</p>
+    <p>
+      ${trn(
+        done.length,
+        'On the screen, over 1 word ({words}):',
+        'On the screen, over {n} words ({words}):',
+        {
+          words
+        }
+      )}
+    </p>
     <ul>
-      <li>Built the word with no wrong letter and no help: ${n('b')} of ${done.length}</li>
-      <li>Chose what it means first time, with no help: ${n('m')} of ${done.length}</li>
+      <li>
+        ${tr('Built the word with no wrong letter and no help: {done} of {n}', {
+          done: n('b'),
+          n: done.length
+        })}
+      </li>
+      <li>
+        ${tr('Chose what it means first time, with no help: {done} of {n}', { done: n('m'), n: done.length })}
+      </li>
     </ul>
     <p>
-      This is what happened on the screen, not a reading test. Listen to your child read the words to judge
-      their reading.
+      ${tr(
+        'This is what happened on the screen, not a reading test. Listen to your child read the words to judge their reading.'
+      )}
     </p>
   </div>`;
+}
+
+/** The language buttons (each language in its own name), with the review note in other languages. */
+function langPicker() {
+  if (LANGS.length < 2) return '';
+  const now = lang();
+  return html`<div class="lang-pick">
+    <p class="label" id="lang-label">${tr('Language')}${now === 'en' ? '' : ' · Language'}</p>
+    <div class="chips" role="group" aria-labelledby="lang-label">
+      ${LANGS.map(
+        l =>
+          html`<button
+            class="chip lang-chip ${l.code === now ? 'on' : ''}"
+            data-act="setLanguage"
+            data-arg="${l.code}"
+            lang="${l.code}"
+            aria-pressed="${String(l.code === now)}"
+          >
+            ${l.name}
+          </button>`
+      )}
+    </div>
+    ${now === 'en'
+      ? ''
+      : html`<p class="small lang-note">
+          ${tr('The translations are new and are still being checked by native speakers.')}
+        </p>`}
+  </div>`;
+}
+
+/** In other languages: why the reading games are not in the lists. */
+function englishOnlyNote() {
+  if (english()) return '';
+  return html`<p class="notice english-only">
+    ${tr(
+      'The letter-sound, word-building, rhyme and word-meaning games, and the puppet show (sentence order), are offered in English only for now: they are built on English spelling, sounds and grammar, and proper versions need content made for each language.'
+    )}
+  </p>`;
 }
 
 // ---------- first-time setup ----------
@@ -1640,22 +1866,31 @@ export function setupView() {
     update(s => {
       s.goals.forEach(e => (e.on = false));
     });
-  const STEPS = ['About your child', 'How they answer', 'What to practise', 'The treat'];
+  const STEPS = () => [
+    tr('About your child'),
+    tr('How they answer'),
+    tr('What to practise'),
+    tr('The treat')
+  ];
   const view = {
-    title: 'Set up',
+    get title() {
+      return tr('Set up');
+    },
     render() {
       const state = getState(),
         c = state.child;
       const body = [
         () =>
-          html`<p>
-              This helps the app talk to your child. It is saved only in this browser on this device and is
-              not sent anywhere. A first name or a nickname is enough; at school, use a nickname.
-              <a href="privacy.html">Privacy notice</a>
+          html`${langPicker()}
+            <p>
+              ${tr(
+                'This helps the app talk to your child. It is saved only in this browser on this device and is not sent anywhere. A first name or a nickname is enough; at school, use a nickname.'
+              )}
+              <a href="${privacyHref()}">${tr('Privacy notice')}</a>
             </p>
             <div class="fields">
               <label class="field"
-                >Your child’s name or nickname (optional)<input
+                >${tr('Your child’s name or nickname (optional)')}<input
                   id="s-name"
                   data-change="field"
                   data-key="name"
@@ -1664,7 +1899,7 @@ export function setupView() {
                   autocomplete="off"
               /></label>
               <label class="field"
-                >Age (optional)<input
+                >${tr('Age (optional)')}<input
                   id="s-age"
                   data-change="field"
                   data-key="age"
@@ -1696,9 +1931,9 @@ export function setupView() {
                 data-key="voice"
                 ${c.voice ? 'checked' : ''}
               />
-              Speak the instructions out loud</label
+              ${tr('Speak the instructions out loud')}</label
             >
-            <p class="label">Make answering easier</p>
+            <p class="label">${tr('Make answering easier')}</p>
             ${ANSWER_AIDS.map(
               ([key, name]) =>
                 html`<label class="check"
@@ -1714,8 +1949,8 @@ export function setupView() {
             )}`,
         () => {
           const band = bandOf(c),
-            plan = GOALS.filter(g => entryFor(state, g.id)?.on),
-            fits = g => !g.band || g.band === band,
+            plan = GOALS.filter(g => entryFor(state, g.id)?.on && offered(g)),
+            fits = g => (!g.band || g.band === band) && offered(g),
             short = area
               ? GOALS.filter(g => g.area === area && fits(g))
                   .sort((a, b) => (b.band === band) - (a.band === band))
@@ -1733,9 +1968,9 @@ export function setupView() {
               ><span><b>${g.activity}</b><small>${g.title}</small></span>
             </button>`;
           };
-          return html`<p class="setup-ask"><b>What would you like to practise today?</b></p>
-            <div class="area-choose" role="group" aria-label="What to practise">
-              ${AREAS.map(
+          return html`<p class="setup-ask"><b>${tr('What would you like to practise today?')}</b></p>
+            <div class="area-choose" role="group" aria-label="${tr('What to practise')}">
+              ${AREAS.filter(a => offered(a)).map(
                 a =>
                   html`<button
                     class="area-chip ${area === a.id ? 'on' : ''}"
@@ -1750,24 +1985,27 @@ export function setupView() {
             </div>
             ${area
               ? html`<fieldset class="area-pick" style="--area:${AREAS.find(a => a.id === area).colour}">
-                  <legend>Games for ${AREAS.find(a => a.id === area).name.toLowerCase()}</legend>
+                  <legend>${tr('Games for: {area}', { area: AREAS.find(a => a.id === area).name })}</legend>
                   ${short.map(pick)}
                 </fieldset>`
               : ''}
             <p class="small">
-              In the plan:
-              ${plan.length ? plan.map(g => g.activity).join(', ') : 'nothing yet (choose one or two games)'}.
-              You can change this any time in Goals.
+              ${tr('In the plan: {games}. You can change this any time in Goals.', {
+                games: plan.length
+                  ? plan.map(g => g.activity).join(', ')
+                  : tr('nothing yet (choose one or two games)')
+              })}
             </p>
+            ${englishOnlyNote()}
             <button class="soft-btn" data-act="setupAll" aria-expanded="${String(all)}">
-              ${all ? 'Hide the full library' : 'Show the full library'}
+              ${all ? tr('Hide the full library') : tr('Show the full library')}
             </button>
             ${all
-              ? AREAS.map(
+              ? AREAS.filter(a => offered(a)).map(
                   area =>
                     html`<fieldset class="area-pick" style="--area:${area.colour}">
                       <legend>${area.name}</legend>
-                      ${GOALS.filter(g => g.area === area.id).map(g => {
+                      ${GOALS.filter(g => g.area === area.id && offered(g)).map(g => {
                         const on = !!entryFor(state, g.id)?.on;
                         return html`<button
                           class="pick-goal ${on ? 'on' : ''}"
@@ -1784,7 +2022,8 @@ export function setupView() {
               : ''}`;
         },
         () =>
-          html`<p>At the end of each session your child chooses a treat. Pick the ones to offer.</p>
+          html`<p>${tr('At the end of each session your child chooses a treat. Pick the ones to offer.')}</p>
+
             <div class="reward-choices">
               ${Object.values(REWARDS).map(
                 r =>
@@ -1799,7 +2038,7 @@ export function setupView() {
               )}
             </div>
             <label class="field"
-              >Activities before the treat
+              >${tr('Activities before the treat')}
               <select id="s-acts" data-change="field" data-key="activities">
                 ${[1, 2, 3, 4, 5].map(
                   n => html`<option value="${n}" ${c.activities === n ? 'selected' : ''}>${n}</option>`
@@ -1809,12 +2048,12 @@ export function setupView() {
       ][step];
       return html`<section class="grown setup">
         <header class="grown-top">
-          <a class="back-play" href="#/"><span aria-hidden="true">←</span> Back to the circle</a>
-          <a class="privacy-link" href="privacy.html">Privacy</a>
-          <h1 tabindex="-1">Set up for your child</h1>
+          <a class="back-play" href="#/"><span aria-hidden="true">←</span> ${tr('Back to the circle')}</a>
+          <a class="privacy-link" href="${privacyHref()}">${tr('Privacy')}</a>
+          <h1 tabindex="-1">${tr('Set up for your child')}</h1>
         </header>
-        <ol class="steps" aria-label="Steps">
-          ${STEPS.map(
+        <ol class="steps" aria-label="${tr('Steps')}">
+          ${STEPS().map(
             (s, i) =>
               html`<li
                 class="${i === step ? 'on' : i < step ? 'done' : ''}"
@@ -1825,13 +2064,13 @@ export function setupView() {
           )}
         </ol>
         <div class="card">
-          <h2>${STEPS[step]}</h2>
+          <h2>${STEPS()[step]}</h2>
           ${body()}
           <div class="row wizard-nav">
-            ${step ? html`<button class="soft-btn" data-act="back">← Back</button>` : ''}
-            ${step < STEPS.length - 1
-              ? html`<button class="big-btn go" data-act="next">Next →</button>`
-              : html`<button class="big-btn go" data-act="finish">Finish</button>`}
+            ${step ? html`<button class="soft-btn" data-act="back">← ${tr('Back')}</button>` : ''}
+            ${step < STEPS().length - 1
+              ? html`<button class="big-btn go" data-act="next">${tr('Next')} →</button>`
+              : html`<button class="big-btn go" data-act="finish">${tr('Finish')}</button>`}
           </div>
         </div>
       </section>`;

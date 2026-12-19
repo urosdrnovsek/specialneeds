@@ -3,6 +3,7 @@
 // tap a column for the clue on the desk, or drag the clue there.) Then they choose a balanced thought that fits all the clues. The meter
 // shows how strong the hot thought feels, and it drops as the evidence comes in. Checking the evidence
 // for a thought is a core skill in CBT for children's anxiety, adapted for autistic children.
+import { tr, localize } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { tile, picOf } from '../../art/tokens.js';
 import { pickTarget } from '../../engine/session.js';
@@ -70,6 +71,7 @@ export const CASES = {
     hotter: ['I’m going to fail school.', 'My work is perfect and can’t be improved.']
   }
 };
+localize(CASES, '*');
 
 export const icon = `<svg viewBox="0 0 64 64" aria-hidden="true" class="act-icon"><rect x="6" y="10" width="40" height="48" rx="4" fill="#0f2238" stroke="#2ec4b6" stroke-width="3"/><path d="M14 22H38M14 30H38M14 38H30" stroke="#4a6b8a" stroke-width="3"/><circle cx="42" cy="38" r="12" fill="none" stroke="#ffb347" stroke-width="4"/><path d="M50 46L60 56" stroke="#ffb347" stroke-width="5" stroke-linecap="round"/></svg>`;
 
@@ -91,17 +93,17 @@ export default {
   },
   say(t) {
     const left = t.clues.filter(x => !t.sorted[x.i]).length;
-    if (!left) return 'All clues sorted. Choose a balanced thought that fits all the clues.';
+    if (!left) return tr('All clues sorted. Choose a balanced thought that fits all the clues.');
     return left === t.clues.length
-      ? `Case: ${t.what} Hot thought: “${t.hot}” Does the clue support it? Put it in a column.`
-      : 'Next clue: does it support the hot thought?';
+      ? tr`Case: ${t.what} Hot thought: “${t.hot}” Does the clue support it? Put it in a column.`
+      : tr('Next clue: does it support the hot thought?');
   },
   model(t) {
     const c = t.clues.find(x => !t.sorted[x.i]);
-    if (!c) return `This one fits all the clues: “${t.thoughts.find(x => x.ok).text}”`;
+    if (!c) return tr`This one fits all the clues: “${t.thoughts.find(x => x.ok).text}”`;
     return c.side === 'yes'
-      ? `“${c.text}” This clue supports the thought.`
-      : `“${c.text}” This clue does not support the thought.`;
+      ? tr`“${c.text}” This clue supports the thought.`
+      : tr`“${c.text}” This clue does not support the thought.`;
   },
   cue(t) {
     const c = t.clues.find(x => !t.sorted[x.i]);
@@ -117,8 +119,8 @@ export default {
       html`<div class="case-col ${side} ${st.wrongId === side ? 'nope' : ''}" data-drop="${side}">
         <button class="case-col-btn" data-act="side" data-arg="${side}" ${allSorted ? 'disabled' : ''}>
           ${raw(tile(side === 'yes' ? '👍' : '👎'))}${side === 'yes'
-            ? 'Supports the thought'
-            : 'Doesn’t support it'}
+            ? tr('Supports the thought')
+            : tr('Doesn’t support it')}
         </button>
         ${t.clues
           .filter(x => t.sorted[x.i] === side)
@@ -126,15 +128,21 @@ export default {
       </div>`;
     return html`<div class="detective ${allSorted ? 'sorted' : ''}">
       <div class="case-file">
-        <p class="case-what"><span class="lab-chip">Case</span> ${raw(tile(picOf(t.what)))}${t.what}</p>
-        <p class="case-hot">${raw(tile(picOf(t.hot)))}Hot thought: <b>“${t.hot}”</b></p>
-        <div class="case-meter" role="img" aria-label="How strong the hot thought feels: ${strength} percent">
+        <p class="case-what">
+          <span class="lab-chip">${tr`Case`}</span> ${raw(tile(picOf(t.what)))}${t.what}
+        </p>
+        <p class="case-hot">${tr`${raw(tile(picOf(t.hot)))}Hot thought:`} <b>“${t.hot}”</b></p>
+        <div
+          class="case-meter"
+          role="img"
+          aria-label="${tr`How strong the hot thought feels: ${strength} percent`}"
+        >
           <span style="width:${strength}%"></span><i>${strength}%</i>
         </div>
       </div>
       ${allSorted
-        ? html`<div class="case-thoughts" role="group" aria-label="Balanced thoughts">
-            <b>Which thought fits all the clues?</b>
+        ? html`<div class="case-thoughts" role="group" aria-label="${tr`Balanced thoughts`}">
+            <b>${tr`Which thought fits all the clues?`}</b>
             ${t.thoughts.map(
               x =>
                 html`<button
@@ -152,10 +160,10 @@ export default {
         : html`<div
             class="case-clues"
             role="group"
-            aria-label="Clue ${t.clues.filter(x => t.sorted[x.i]).length + 1} of ${t.clues.length}"
+            aria-label="${tr`Clue ${t.clues.filter(x => t.sorted[x.i]).length + 1} of ${t.clues.length}`}"
           >
             <span class="case-count"
-              >Clue ${t.clues.filter(x => t.sorted[x.i]).length + 1} of ${t.clues.length}</span
+              >${tr`Clue ${t.clues.filter(x => t.sorted[x.i]).length + 1} of ${t.clues.length}`}</span
             >
             ${t.clues
               .filter(x => !t.sorted[x.i])
@@ -180,8 +188,8 @@ export default {
         st.wrongId = side;
         st.wrongSay =
           c.side === 'yes'
-            ? 'Look again: this clue is the reason for the thought, so it supports it.'
-            : 'Look again: does this clue really prove the thought? It gives another explanation.';
+            ? tr('Look again: this clue is the reason for the thought, so it supports it.')
+            : tr('Look again: does this clue really prove the thought? It gives another explanation.');
         return 'wrong';
       }
       t.sorted[c.i] = side;
@@ -192,11 +200,11 @@ export default {
       const x = t.thoughts[+i];
       if (!x.ok) {
         st.wrongId = 'th' + x.i;
-        st.wrongSay = 'That thought ignores some of the clues. Which one fits all of them?';
+        st.wrongSay = tr('That thought ignores some of the clues. Which one fits all of them?');
         return 'wrong';
       }
       t.chosen = x.i;
-      st.sayNow = 'Case closed. The hot thought has cooled down.';
+      st.sayNow = tr('Case closed. The hot thought has cooled down.');
       return 'right';
     }
   },
@@ -204,5 +212,5 @@ export default {
     if (drag[0] === 'c' && (drop === 'yes' || drop === 'no'))
       return this.act.side(t, st, drop, activity, goal, +drag.slice(1));
   },
-  praise: () => 'You checked the evidence and found a fairer thought.'
+  praise: () => tr('You checked the evidence and found a fairer thought.')
 };

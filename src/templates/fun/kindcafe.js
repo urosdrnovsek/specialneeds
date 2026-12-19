@@ -3,6 +3,7 @@
 // drag it), so a cold friend gets the blanket and a birthday friend gets the cake. Something that
 // does not help is explained, and the friend's face changes only when they really get help. Little
 // children see a clear picture with each sentence; older ones get hints instead of plain statements.
+import { tr, localize } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
@@ -130,6 +131,7 @@ export const NEEDS = {
     thanks: 'A teddy to hold. I feel braver. Thank you!'
   }
 };
+localize(NEEDS, '*');
 // The things on the counter: a picture-library id or an emoji, and their names.
 const THINGS = {
   blanket: { pic: 'blanket', name: 'blanket' },
@@ -143,6 +145,7 @@ const THINGS = {
   cake: { pic: 'cake', name: 'cake' },
   'teddy-bear': { pic: 'teddy-bear', name: 'teddy' }
 };
+localize(THINGS, '*');
 const kid = id => KIDS.find(k => k.id === id);
 /** A friend's face, cut from their picture. */
 const face = (id, mood) => kidSvg(kid(id), mood).replace('viewBox="0 0 140 200"', 'viewBox="32 18 76 76"');
@@ -177,16 +180,16 @@ export default {
     };
   },
   say(t) {
-    if (t.held) return `Who needs the ${THINGS[t.held].name}?`;
+    if (t.held) return tr`Who needs the ${THINGS[t.held].name}?`;
     return t.guests.some(g => g.helped)
-      ? 'Who else needs help? Give them something that helps.'
-      : 'Friends are at the café. What does each friend need? Give it to them.';
+      ? tr('Who else needs help? Give them something that helps.')
+      : tr('Friends are at the café. What does each friend need? Give it to them.');
   },
   model(t) {
     const g = t.guests.find(x => !x.helped);
-    if (!g) return 'Everyone has what they need.';
+    if (!g) return tr('Everyone has what they need.');
     const n = NEEDS[g.need];
-    return `${kid(g.kid).name} ${n.hint}. Give ${kid(g.kid).name} the ${THINGS[n.help].name}.`;
+    return tr`${kid(g.kid).name} ${n.hint}. Give ${kid(g.kid).name} the ${THINGS[n.help].name}.`;
   },
   cue(t) {
     const i = t.guests.findIndex(x => !x.helped);
@@ -196,7 +199,7 @@ export default {
   },
   view(t, st) {
     return html`<div class="cafe">
-      <p class="cafe-sign" aria-hidden="true">☕ Kindness Café</p>
+      <p class="cafe-sign" aria-hidden="true">${tr`☕ Kindness Café`}</p>
       <div class="cafe-guests">
         ${t.guests.map((g, i) => {
           const n = NEEDS[g.need],
@@ -210,11 +213,9 @@ export default {
             data-act="give"
             data-arg="${i}"
             data-drop="g${i}"
-            aria-label="${k.name} says: ${words}${g.helped
-              ? ''
-              : t.held
-                ? ` Give the ${THINGS[t.held].name}.`
-                : ''}"
+            aria-label="${tr`${k.name} says: ${words}${
+              g.helped ? '' : t.held ? tr` Give the ${THINGS[t.held].name}.` : ''
+            }`}"
           >
             <span class="cafe-bubble">${raw(tile(g.helped ? '😊' : n.pic, 'sm'))}<span>${words}</span></span>
             <span class="cafe-face" aria-hidden="true">${raw(face(g.kid, g.helped ? 'happy' : n.mood))}</span>
@@ -225,7 +226,7 @@ export default {
           </button>`;
         })}
       </div>
-      <div class="cafe-counter" role="group" aria-label="The café counter">
+      <div class="cafe-counter" role="group" aria-label="${tr`The café counter`}">
         ${t.counter.map(
           id =>
             html`<button
@@ -252,14 +253,14 @@ export default {
       const g = t.guests[+i];
       if (!g || g.helped) return;
       if (!t.held) {
-        st.sayNow = 'First pick something from the counter.';
+        st.sayNow = tr('First pick something from the counter.');
         return 'step';
       }
       const n = NEEDS[g.need],
         name = kid(g.kid).name;
       if (t.held !== n.help) {
         st.wrongId = +i;
-        st.wrongSay = `${name} ${n.hint}. A ${THINGS[t.held].name} does not help with that.`;
+        st.wrongSay = tr`${name} ${n.hint}. A ${THINGS[t.held].name} does not help with that.`;
         t.held = null;
         return 'wrong';
       }
@@ -275,5 +276,5 @@ export default {
     t.held = drag;
     return this.act.give(t, st, drop.slice(1));
   },
-  praise: () => 'Everyone at the café feels better. You noticed what each friend needed.'
+  praise: () => tr('Everyone at the café feels better. You noticed what each friend needed.')
 };

@@ -14,6 +14,7 @@
 // built the word with no wrong letter and no help, and whether they chose what it means first time
 // with no help. Each part starts without the help glow of the last. Neither is a test of reading.
 // Ages 3–5 and 5–8: three-sound words (3–5 with the changed box shown); 8–12: four-sound words too.
+import { tr } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { pickTarget } from '../engine/session.js';
 import { rng } from '../core/util.js';
@@ -224,16 +225,16 @@ export default {
   say(t) {
     if (t.phase === 'build')
       return t.prev
-        ? `New clue! One sound changed. Find the letter that does not match its picture, and change it.`
-        : `Teddy’s clue is in code. Each picture starts with a sound. Find its letter.`;
+        ? tr`New clue! One sound changed. Find the letter that does not match its picture, and change it.`
+        : tr`Teddy’s clue is in code. Each picture starts with a sound. Find its letter.`;
     if (t.phase === 'read')
       return t.read < t.letters.length
-        ? 'Read it: touch each letter and say its sound.'
-        : 'Now slide along the arrow and say the word.';
-    return `Teddy says: “${ITEMS[t.target][1]}” The note says what will help. Give it to Teddy.`;
+        ? tr('Read it: touch each letter and say its sound.')
+        : tr('Now slide along the arrow and say the word.');
+    return tr`Teddy says: “${ITEMS[t.target][1]}” The note says what will help. Give it to Teddy.`;
   },
   // The finished picture shows Teddy using the thing, so the words say what he does with it.
-  doneSay: t => `Teddy ${ITEMS[t.target][2]}!`,
+  doneSay: t => tr`Teddy ${ITEMS[t.target][2]}!`,
   donePic: t => tile(ITEMS[t.target][0], 'lg'),
   // What the grown-up sees: built (no wrong letter) and meaning (first choice), kept apart.
   // Each counts only with no wrong try and no help in that part.
@@ -242,14 +243,14 @@ export default {
     if (t.phase === 'build') {
       const i = nextSlot(t);
       if (i < 0) return '';
-      if (t.slots[i]) return `This picture changed: ${keyName(t.keys[i])}. Take out its letter.`;
-      return `${keyName(t.keys[i])} starts with ${t.letters[i]}. Find the letter ${t.letters[i]}.`;
+      if (t.slots[i]) return tr`This picture changed: ${keyName(t.keys[i])}. Take out its letter.`;
+      return tr`${keyName(t.keys[i])} starts with ${t.letters[i]}. Find the letter ${t.letters[i]}.`;
     }
     if (t.phase === 'read')
       return t.read < t.letters.length
-        ? `Touch ${t.letters[t.read]} and say its sound.`
-        : `Slide along the arrow: ${t.letters.join('-')}, ${t.target}.`;
-    return `The note says “${t.target}”. Give Teddy the ${t.target}.`;
+        ? tr`Touch ${t.letters[t.read]} and say its sound.`
+        : tr`Slide along the arrow: ${t.letters.join('-')}, ${t.target}.`;
+    return tr`The note says “${t.target}”. Give Teddy the ${t.target}.`;
   },
   cue: t => cueOf(t),
   focus: t => cueOf(t),
@@ -271,7 +272,7 @@ export default {
                 class="wd-letter ${i < t.read ? 'said' : ''} ${st.wrongId === 'r' + i ? 'nope' : ''}"
                 data-act="wdSound"
                 data-arg="${i}"
-                aria-label="Letter ${l}${i < t.read ? ' (said)' : ''}"
+                aria-label="${tr`Letter ${l}${i < t.read ? tr(' (said)') : ''}`}"
               >
                 ${l}<i class="wd-dot" aria-hidden="true"></i>
               </button>`
@@ -286,21 +287,21 @@ export default {
           data-act="wdSlot"
           data-arg="${i}"
           data-drop="slot:${i}"
-          aria-label="Sound ${i + 1}: the first sound in ${keyName(t.keys[i])}${s
-            ? ', letter ' + s.l
-            : ', empty'}"
+          aria-label="${tr`Sound ${i + 1}: the first sound in ${keyName(t.keys[i])}${
+            s ? tr(', letter ') + s.l : tr(', empty')
+          }`}"
         >
           ${s ? s.l : ''}
         </button>
       </li>`;
     });
-    const code = html`<ol class="wd-code" aria-label="The clue">
+    const code = html`<ol class="wd-code" aria-label="${tr`The clue`}">
       ${boxes}
     </ol>`;
     if (t.phase === 'build')
       return html`<div class="wd wd-build">
         ${code}
-        <div class="wd-tiles" role="group" aria-label="Letter tiles">
+        <div class="wd-tiles" role="group" aria-label="${tr`Letter tiles`}">
           ${t.tiles.map(
             x =>
               html`<button
@@ -309,7 +310,7 @@ export default {
                 data-arg="${x.k}"
                 data-drag="tile:${x.k}"
                 ${kept(t.placed.includes(x.k), 'gap')}
-                aria-label="Letter ${x.l}"
+                aria-label="${tr`Letter ${x.l}`}"
               >
                 ${x.l}
               </button>`
@@ -322,7 +323,7 @@ export default {
         <button
           class="wd-blend ${t.read < t.letters.length ? 'wait' : ''}"
           data-act="wdBlend"
-          aria-label="Blend the sounds into a word"
+          aria-label="${tr`Blend the sounds into a word`}"
         >
           <span aria-hidden="true">${t.letters.map(() => '•').join(' ')} ➜</span>
         </button>
@@ -333,15 +334,15 @@ export default {
       <div class="wd-case">
         ${given
           ? html`<div class="wd-teddy wd-done" data-drop="teddy">
-              ${raw(useScene(given, `Teddy ${ITEMS[given][2]}`))}
+              ${raw(useScene(given, tr`Teddy ${ITEMS[given][2]}`))}
             </div>`
           : html`<div class="wd-teddy" data-drop="teddy">${raw(teddy({ mood: 'ok' }))}</div>`}
         <div class="wd-talk">
           <p class="wd-need">“${ITEMS[t.target][1]}”</p>
-          <p class="wd-note" aria-label="The note says ${t.target}">${t.target}</p>
+          <p class="wd-note" aria-label="${tr`The note says ${t.target}`}">${t.target}</p>
         </div>
       </div>
-      <div class="wd-things" role="group" aria-label="Things to give Teddy">
+      <div class="wd-things" role="group" aria-label="${tr`Things to give Teddy`}">
         ${t.things.map(
           x =>
             html`<button
@@ -366,7 +367,7 @@ export default {
       if (!x || t.placed.includes(x.k)) return;
       const i = t.sel !== null && !t.slots[t.sel] ? t.sel : t.slots.findIndex(s => !s);
       if (i < 0) {
-        st.sayNow = 'Every box has a letter. Tap the one whose picture changed to take it out.';
+        st.sayNow = tr('Every box has a letter. Tap the one whose picture changed to take it out.');
         return 'step';
       }
       return place(t, st, x, i);
@@ -383,14 +384,14 @@ export default {
       // A letter that already matches its picture stays (in a change of one sound, only one changes).
       if (s.l === t.letters[i] && s.k === null) {
         st.wrongId = 's' + i;
-        st.wrongSay = `${keyName(t.keys[i])} starts with ${s.l}: that sound did not change.`;
+        st.wrongSay = tr`${keyName(t.keys[i])} starts with ${s.l}: that sound did not change.`;
         t.buildWrong++;
         return 'wrong';
       }
       t.slots[i] = null;
       if (s.k !== null) t.placed = t.placed.filter(k => k !== s.k);
       t.sel = i;
-      st.sayNow = s.k === null ? `Out comes ${s.l}. Which letter now?` : null;
+      st.sayNow = s.k === null ? tr`Out comes ${s.l}. Which letter now?` : null;
       return 'step';
     },
     // Read it: each sound in order, then blend.
@@ -403,7 +404,7 @@ export default {
       }
       if (i !== t.read) {
         st.wrongId = 'r' + i;
-        st.sayNow = 'Start at the left, and go one by one.';
+        st.sayNow = tr('Start at the left, and go one by one.');
         return 'miss';
       }
       t.read++;
@@ -413,7 +414,7 @@ export default {
     wdBlend(t, st) {
       if (t.phase !== 'read') return;
       if (t.read < t.letters.length) {
-        st.sayNow = 'First touch each letter and say its sound.';
+        st.sayNow = tr('First touch each letter and say its sound.');
         return 'step';
       }
       t.phase = 'use';
@@ -427,7 +428,7 @@ export default {
       if (x !== t.target) {
         t.meaningWrong++;
         st.wrongId = 'g' + x;
-        st.wrongSay = `That is a ${x}. The note says “${t.target}”.`;
+        st.wrongSay = tr`That is a ${x}. The note says “${t.target}”.`;
         return 'wrong';
       }
       t.given = x;
@@ -442,14 +443,14 @@ export default {
         i = +drop.slice(5);
       if (!x || t.placed.includes(x.k)) return;
       if (t.slots[i]) {
-        st.sayNow = 'That box has a letter. Take it out first.';
+        st.sayNow = tr('That box has a letter. Take it out first.');
         return 'step';
       }
       return place(t, st, x, i);
     }
     if (drag.startsWith('thing:') && drop === 'teddy') return this.act.wdGive(t, st, drag.slice(6));
   },
-  praise: () => 'Case solved!'
+  praise: () => tr('Case solved!')
 };
 
 /** Where help points next. */
@@ -476,7 +477,7 @@ function place(t, st, x, i) {
   if (x.l !== t.letters[i]) {
     t.buildWrong++;
     st.wrongId = 't' + x.k;
-    st.wrongSay = `That is ${x.l}, like ${keyName(KEYS[x.l][0])}. Listen: ${keyName(t.keys[i])}.`;
+    st.wrongSay = tr`That is ${x.l}, like ${keyName(KEYS[x.l][0])}. Listen: ${keyName(t.keys[i])}.`;
     return 'wrong';
   }
   t.slots[i] = { l: x.l, k: x.k };
@@ -486,7 +487,7 @@ function place(t, st, x, i) {
     t.phase = 'read';
     t.buildHelp = st.level || 0;
     st.level = st.start || 0;
-    st.sayNow = 'You built the word! Now read it.';
+    st.sayNow = tr('You built the word! Now read it.');
   }
   return 'step';
 }

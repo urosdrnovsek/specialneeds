@@ -4,8 +4,9 @@
 // the right thing by tapping it or dragging it to Teddy. Each thing goes into the bowl (or Teddy uses
 // it) until the food is made. Asking when a message is unclear, and not when it is clear, is comprehension
 // monitoring (Dollaghan & Kaston, 1986). Guessing is never marked wrong: a guess gets a natural answer.
+import { tr, localize } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
-import { picture, pictureUrl } from '../data/vocab.js';
+import { picture, pictureUrl, label } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
 import { rng } from '../core/util.js';
 import { ICONS, teddy } from '../art/scenes.js';
@@ -46,6 +47,7 @@ export const TOOLS = {
   sieve: ['a net bowl with tiny holes'],
   grater: ['a box with sharp holes']
 };
+localize(TOOLS, '*');
 /** What Teddy makes: two things go in, then the special tool finishes it. */
 export const RECIPES = {
   pancakes: {
@@ -73,23 +75,28 @@ export const RECIPES = {
     done: 'Ta-da! The dough is rolled flat, and here are the cookies.'
   }
 };
+localize(RECIPES, '*');
 const ASKS = {
   again: ['🔁', 'Say it again'],
   which: ['👆', 'Which one?'],
   what: ['🤔', 'What is that?']
 };
+localize(ASKS, '*');
 /** Which ask answers which kind of unclear request. */
 const FIX = { quiet: 'again', which: 'which', word: 'what' };
-const name = id => id.replace(/-/g, ' ');
+const name = id => label(id);
 const SIZED = ['egg', 'tomato', 'cucumber', 'carrot', 'lettuce'];
 
 /** The request as Teddy says it now (unclear until the child asks, then clear). */
 function request(t) {
   const s = t.steps[t.i];
   if (!s) return '';
-  if (s.kind === 'quiet' && !s.fixed) return 'Pass me the mm-mm, please.';
-  if (s.kind === 'which' && s.fixed) return `The ${s.size} ${name(s.id)}, please.`;
-  return `Pass me the ${name(s.id)}, please.`;
+  if (s.kind === 'quiet' && !s.fixed) return tr('Pass me the mm-mm, please.');
+  if (s.kind === 'which' && s.fixed)
+    return s.size === 'big'
+      ? tr('The big {thing}, please.', { thing: name(s.id) })
+      : tr('The small {thing}, please.', { thing: name(s.id) });
+  return tr`Pass me the ${name(s.id)}, please.`;
 }
 
 /** The kitchen: Teddy (in an apron) behind the counter, the bowl on it, the food once it is made. */
@@ -135,7 +142,7 @@ function kitchen(t) {
   return `<svg class="actor clr-art" viewBox="0 0 420 250" role="img" aria-label="${
     done
       ? r.done
-      : `Teddy's kitchen. In the bowl: ${
+      : tr`Teddy's kitchen. In the bowl: ${
           t.steps
             .slice(0, t.i)
             .map(s => name(s.id))
@@ -185,12 +192,12 @@ export default {
   },
   say(t) {
     if (t.i >= t.steps.length) return t.r.done;
-    return `Teddy says: “${request(t)}”`;
+    return tr`Teddy says: “${request(t)}”`;
   },
   model(t) {
     const s = t.steps[t.i];
     if (!s || s.fixed || s.kind === 'clear') return null;
-    return `Tap “${ASKS[FIX[s.kind]][1]}”.`;
+    return tr`Tap “${ASKS[FIX[s.kind]][1]}”.`;
   },
   cue(t) {
     const s = t.steps[t.i];
@@ -209,16 +216,22 @@ export default {
           ? ''
           : html`<p class="clr-bubble" aria-hidden="true">
               ${s.kind === 'quiet' && !s.fixed
-                ? html`Pass me the <span class="clr-mumble">mm-mm</span>, please.`
+                ? tr`Pass me the ${html`<span class="clr-mumble">${tr`mm-mm`}</span>`}, please.`
                 : request(t)}
             </p>`}
       </div>
       ${done
         ? ''
-        : html`<div class="clr-tray" role="group" aria-label="Things on the counter">
+        : html`<div class="clr-tray" role="group" aria-label="${tr`Things on the counter`}">
               ${s.tray.map(arg => {
                 const [id, size] = arg.split(':');
-                const label = isTool ? TOOLS[id][0] : size ? `${size} ${name(id)}` : name(id);
+                const label = isTool
+                  ? TOOLS[id][0]
+                  : size
+                    ? size === 'big'
+                      ? tr('big {thing}', { thing: name(id) })
+                      : tr('small {thing}', { thing: name(id) })
+                    : name(id);
                 return html`<button
                   class="clr-item ${size ? 'is-' + size : ''} ${st.wrongId === arg ? 'nope' : ''}"
                   data-act="give"
@@ -230,7 +243,7 @@ export default {
                 </button>`;
               })}
             </div>
-            <div class="clr-board" role="group" aria-label="Ask Teddy">
+            <div class="clr-board" role="group" aria-label="${tr`Ask Teddy`}">
               ${Object.keys(ASKS).map(
                 a =>
                   html`<button class="aac clr-ask" data-act="ask" data-arg="${a}">
@@ -251,28 +264,35 @@ export default {
         t.asked++;
         st.sayNow =
           s.kind === 'quiet'
-            ? `Sorry, I mumbled! I said: “Pass me the ${name(s.id)}, please.”`
+            ? tr`Sorry, I mumbled! I said: “Pass me the ${name(s.id)}, please.”`
             : s.kind === 'which'
-              ? `Good question! The ${s.size} ${name(s.id)}, please.`
+              ? s.size === 'big'
+                ? tr('Good question! The big {thing}, please.', { thing: name(s.id) })
+                : tr('Good question! The small {thing}, please.', { thing: name(s.id) })
               : TOOLS[s.id][1];
         return 'step';
       }
       if (a === 'again') {
-        st.sayNow = `Of course: “${request(t)}”`;
+        st.sayNow = tr`Of course: “${request(t)}”`;
         return 'step';
       }
       // Asking again about something already made clear is fine: Teddy just says it again.
       if (right) {
-        st.sayNow = s.kind === 'word' ? TOOLS[s.id][1] : `The ${s.size} one, like I said.`;
+        st.sayNow =
+          s.kind === 'word'
+            ? TOOLS[s.id][1]
+            : s.size === 'big'
+              ? tr('The big one, like I said.')
+              : tr('The small one, like I said.');
         return 'step';
       }
       if (a === 'which')
-        st.sayNow = `There is only one ${name(s.id)}. ${s.kind === 'quiet' && !s.fixed ? 'Did you hear me? You can ask me to say it again.' : ''}`;
+        st.sayNow = tr`There is only one ${name(s.id)}. ${s.kind === 'quiet' && !s.fixed ? tr('Did you hear me? You can ask me to say it again.') : ''}`;
       else
         st.sayNow =
           s.kind === 'quiet' && !s.fixed
-            ? 'What is what? Oh, you could not hear me. Ask me to say it again.'
-            : `You know a ${name(s.id)}! It is right there on the counter.`;
+            ? tr('What is what? Oh, you could not hear me. Ask me to say it again.')
+            : tr`You know a ${name(s.id)}! It is right there on the counter.`;
       return 'miss';
     },
     give(t, st, arg) {
@@ -288,20 +308,27 @@ export default {
         if (unclear) t.guessed++;
         st.sayNow =
           s.kind === 'quiet' && !s.fixed
-            ? `A ${name(id)}? Hmm, that is not what I said. I mumbled: you can ask me to say it again.`
+            ? tr`A ${name(id)}? Hmm, that is not what I said. I mumbled: you can ask me to say it again.`
             : s.kind === 'which' && id === s.id
-              ? `That ${name(id)} is too ${size} for my bowl.${s.fixed ? ` I need the ${s.size} one.` : ' Which one do you think I meant?'}`
+              ? (size === 'big'
+                  ? tr('That {thing} is too big for my bowl.', { thing: name(id) })
+                  : tr('That {thing} is too small for my bowl.', { thing: name(id) })) +
+                (s.fixed
+                  ? s.size === 'big'
+                    ? tr(' I need the big one.')
+                    : tr(' I need the small one.')
+                  : tr(' Which one do you think I meant?'))
               : s.kind === 'word' && !s.fixed
-                ? `That is not a ${name(s.id)}. If you don't know the word, you can ask me what it is.`
-                : `That is the ${isTool(id) ? TOOLS[id][0] : name(id)}. I asked for the ${name(s.id)}.`;
+                ? tr`That is not a ${name(s.id)}. If you don't know the word, you can ask me what it is.`
+                : tr`That is the ${isTool(id) ? TOOLS[id][0] : name(id)}. I asked for the ${name(s.id)}.`;
         return 'miss';
       }
       if (unclear) t.guessed++;
       t.i++;
       if (t.i >= t.steps.length) return 'right';
       st.sayNow = unclear
-        ? `Yes, that one, good guess! Next time you can ask “${ASKS[FIX[s.kind]][1]}”.`
-        : `Thank you! In it goes. ${request(t) ? `Now: “${request(t)}”` : ''}`;
+        ? tr`Yes, that one, good guess! Next time you can ask “${ASKS[FIX[s.kind]][1]}”.`
+        : tr`Thank you! In it goes. ${request(t) ? tr`Now: “${request(t)}”` : ''}`;
       return 'step';
     }
   },
@@ -311,8 +338,9 @@ export default {
   // Asked before acting, out of the unclear requests (kept for the grown-up; not a score).
   marks: t => ({ ca: t.asked, cg: t.guessed }),
   doneSay: t =>
-    `${t.r.done} ${t.guessed ? 'When something is not clear, you can ask Teddy.' : 'You asked when you did not understand.'}`,
-  praise: t => (t.guessed ? 'Teddy’s food is ready!' : 'You noticed when you did not understand, and asked!')
+    `${t.r.done} ${t.guessed ? tr('When something is not clear, you can ask Teddy.') : tr('You asked when you did not understand.')}`,
+  praise: t =>
+    t.guessed ? tr('Teddy’s food is ready!') : tr('You noticed when you did not understand, and asked!')
 };
 
 const isTool = id => !!TOOLS[id];

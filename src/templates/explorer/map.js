@@ -3,6 +3,7 @@
 // sends the explorer to a square (tap the square, or drag the explorer there) and digs. Wrong squares
 // leave a hole of sand; the right one shows the chest. Words for position and direction: left, right,
 // above, below, between (receptive language, building on In, on, under).
+import { tr, localize } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
@@ -17,6 +18,7 @@ export const CLUES = {
   above: 'just above the lake',
   below: 'just below the hut'
 };
+localize(CLUES, '*');
 
 export const icon = `<svg viewBox="0 0 64 64" aria-hidden="true" class="act-icon"><path d="M6 10L22 4L42 10L58 4V54L42 60L22 54L6 60Z" fill="#f3dfae" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><path d="M22 4V54M42 10V60" stroke="#c9a96a" stroke-width="2"/><path d="M14 44Q24 30 34 36T48 22" fill="none" stroke="#e2675b" stroke-width="3" stroke-dasharray="4 4"/><path d="M44 18L52 26M52 18L44 26" stroke="#e2675b" stroke-width="4" stroke-linecap="round"/></svg>`;
 
@@ -27,6 +29,7 @@ const ART = {
   rock: `<path d="M10 58Q8 42 20 36Q28 24 42 30Q56 34 54 58Z" fill="#a39886" stroke="${O}" stroke-width="3"/><path d="M24 44Q30 40 36 44" fill="none" stroke="#7d7363" stroke-width="2.5"/>`
 };
 const NAMES = { hut: 'the hut', palm: 'the palm tree', lake: 'the lake', rock: 'a rock' };
+localize(NAMES, '*');
 const hole = `<ellipse cx="32" cy="48" rx="18" ry="8" fill="#b8925a" stroke="${O}" stroke-width="2.5"/><ellipse cx="32" cy="48" rx="11" ry="4.5" fill="#7a5c33"/>`;
 const chest = `<ellipse cx="32" cy="56" rx="22" ry="5" fill="#b8925a"/><rect x="12" y="34" width="40" height="22" rx="3" fill="#a8652d" stroke="${O}" stroke-width="3"/><path d="M12 34Q12 20 32 20Q52 20 52 34Z" fill="#c47a3a" stroke="${O}" stroke-width="3"/><rect x="28" y="32" width="8" height="10" fill="#f4c430" stroke="${O}" stroke-width="2"/><path d="M18 18L20 12M32 14V8M46 18L44 12" stroke="#f4c430" stroke-width="3" stroke-linecap="round"/>`;
 // The explorer stands with both feet on the bottom of the square.
@@ -81,8 +84,8 @@ export default {
     const isl = island(CLUES[target] ? target : 'between', r);
     return { target: isl.clue || target, ...isl, dug: [] };
   },
-  say: t => `The treasure is ${CLUES[t.target]}. Send the explorer there to dig.`,
-  model: t => `Look: the treasure is ${CLUES[t.target]}. Dig on the glowing square.`,
+  say: t => tr`The treasure is ${CLUES[t.target]}. Send the explorer there to dig.`,
+  model: t => tr`Look: the treasure is ${CLUES[t.target]}. Dig on the glowing square.`,
   cue: t => `[data-act="dig"][data-arg="${t.treasure}"]`,
   view(t, st) {
     const cells = [];
@@ -93,7 +96,13 @@ export default {
           dug = t.dug.includes(k),
           found = st.done && k === t.treasure;
         const art = thing ? ART[thing] : found ? chest : dug ? hole : '';
-        const name = thing ? NAMES[thing] : found ? 'the treasure' : dug ? 'a hole, just sand' : 'sand';
+        const name = thing
+          ? NAMES[thing]
+          : found
+            ? tr('the treasure')
+            : dug
+              ? tr('a hole, just sand')
+              : 'sand';
         cells.push(
           thing
             ? html`<span class="map-cell land" role="img" aria-label="${name}"
@@ -104,7 +113,7 @@ export default {
                 data-act="dig"
                 data-arg="${k}"
                 data-drop="${k}"
-                aria-label="Row ${y + 1}, square ${x + 1}: ${name}"
+                aria-label="${tr`Row ${y + 1}, square ${x + 1}: ${name}`}"
               >
                 ${art ? raw(`<svg viewBox="0 0 64 64" aria-hidden="true">${art}</svg>`) : ''}
                 ${t.me === k ? html`<span class="map-me" data-drag="me">${raw(explorer)}</span>` : ''}
@@ -112,8 +121,8 @@ export default {
         );
       }
     return html`<div class="map">
-      <p class="map-clue"><b>Clue:</b> The treasure is ${CLUES[t.target]}.</p>
-      <div class="map-grid" role="group" aria-label="The island map">${cells}</div>
+      <p class="map-clue"><b>${tr`Clue:`}</b> ${tr`The treasure is ${CLUES[t.target]}.`}</p>
+      <div class="map-grid" role="group" aria-label="${tr`The island map`}">${cells}</div>
     </div>`;
   },
   act: {
@@ -123,15 +132,15 @@ export default {
       if (k !== t.treasure) {
         t.dug.push(k);
         st.wrongId = k;
-        st.wrongSay = `Just sand! Remember: ${CLUES[t.target]}.`;
+        st.wrongSay = tr`Just sand! Remember: ${CLUES[t.target]}.`;
         return 'wrong';
       }
-      st.sayNow = 'Treasure!';
+      st.sayNow = tr('Treasure!');
       return 'right';
     }
   },
   drop(t, st, drag, drop) {
     return drag === 'me' ? this.act.dig(t, st, drop) : undefined;
   },
-  praise: t => `You found it, ${CLUES[t.target]}!`
+  praise: t => tr`You found it, ${CLUES[t.target]}!`
 };

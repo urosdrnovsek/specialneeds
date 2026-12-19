@@ -5,6 +5,8 @@
 // for the fast heart, stretching the fingers for tight fists), the clue changes to its calm version
 // and Sam's body turns from hot red to cool blue. Older children get more clues and less plain stories.
 // It is pretend: the game never measures how calm a child is.
+import { term } from '../../data/terms.js';
+import { tr, localize } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { kept, keptTick } from '../../engine/keep.js';
 import { pickTarget } from '../../engine/session.js';
@@ -41,6 +43,7 @@ export const CLUES = {
   },
   legs: { place: 'legs', name: 'wobbly legs', pic: '〰️', calm: '🦶', tool: 'sit', toolName: 'sit down' }
 };
+localize(CLUES, '*');
 const TOOLS = { water: '💧', stretch: '🖐️', breathe: '🌬️', hug: 'teddy-bear', sit: 'chair' };
 const PLACES = {
   face: { name: 'face', x: 50, y: 18 },
@@ -49,6 +52,7 @@ const PLACES = {
   hands: { name: 'hands', x: 15, y: 60 },
   legs: { name: 'legs', x: 50, y: 84 }
 };
+localize(PLACES, '*');
 // What happened, at three ages (plain → hinted), and the clues in the order they are used.
 export const EVENTS = {
   race: {
@@ -97,6 +101,7 @@ export const EVENTS = {
     clues: ['heart', 'tummy', 'face', 'legs']
   }
 };
+localize(EVENTS, '*');
 
 /** Sam, drawn simply so every body part is easy to point at; the colour shows how hot the body feels. */
 function body(hot, calm) {
@@ -135,17 +140,17 @@ export default {
     const tell = EVENTS[t.ev].tell[t.step] || EVENTS[t.ev].tell[0];
     if (t.placed.length < t.clues.length)
       return t.held
-        ? `Where does Sam feel the ${CLUES[t.held].name}?`
-        : `${tell} Put each body clue where Sam feels it.`;
+        ? tr`Where does Sam feel the ${CLUES[t.held].name}?`
+        : tr`${tell} Put each body clue where Sam feels it.`;
     return t.held
-      ? `Which clue does ${TOOLS_NAME(t.held)} help?`
-      : 'Now help Sam cool down. Give each clue something that calms it.';
+      ? tr`Which clue does ${TOOLS_NAME(t.held)} help?`
+      : tr('Now help Sam cool down. Give each clue something that calms it.');
   },
   model(t) {
     const c = t.clues.find(x => !t.placed.includes(x));
-    if (c) return `The ${CLUES[c].name} goes on the ${PLACES[CLUES[c].place].name}.`;
+    if (c) return tr`The ${CLUES[c].name} goes on the ${PLACES[CLUES[c].place].name}.`;
     const h = t.clues.find(x => !t.calmed.includes(x));
-    return h ? `${cap(CLUES[h].toolName)} helps the ${CLUES[h].name}.` : 'Sam feels calm.';
+    return h ? tr`${cap(CLUES[h].toolName)} helps the ${CLUES[h].name}.` : tr('Sam feels calm.');
   },
   cue(t) {
     const c = t.clues.find(x => !t.placed.includes(x));
@@ -180,13 +185,13 @@ export default {
               data-act="place"
               data-arg="${id}"
               data-drop="p-${id}"
-              aria-label="Sam’s ${p.name}${c ? ': ' + CLUES[c].name + (cool ? ', calm now' : '') : ''}"
+              aria-label="${tr`Sam’s ${term(p.name)}${c ? ': ' + CLUES[c].name + (cool ? tr(', calm now') : '') : ''}`}"
             >
-              ${c ? raw(tile(cool ? CLUES[c].calm : CLUES[c].pic, 'sm')) : html`<span>${p.name}</span>`}
+              ${c ? raw(tile(cool ? CLUES[c].calm : CLUES[c].pic, 'sm')) : html`<span>${term(p.name)}</span>`}
             </button>`;
           })}
         </div>
-        <div class="bc-tray" role="group" aria-label="${mapping ? 'Body clues' : 'Calming ideas'}">
+        <div class="bc-tray" role="group" aria-label="${mapping ? tr('Body clues') : tr('Calming ideas')}">
           ${mapping
             ? t.tray.map(
                 c =>
@@ -231,19 +236,19 @@ export default {
     place(t, st, id) {
       if (!t.held) {
         st.sayNow =
-          t.placed.length < t.clues.length ? 'First pick a body clue.' : 'First pick a calming idea.';
+          t.placed.length < t.clues.length ? tr('First pick a body clue.') : tr('First pick a calming idea.');
         return 'step';
       }
       if (CLUES[t.held]) {
         const c = CLUES[t.held];
         if (c.place !== id) {
           st.wrongId = id;
-          st.wrongSay = `The ${c.name} is not on the ${PLACES[id].name}. Where would Sam feel it?`;
+          st.wrongSay = tr`The ${c.name} is not on the ${term(PLACES[id].name)}. Where would Sam feel it?`;
           t.held = null;
           return 'wrong';
         }
         t.placed.push(t.held);
-        st.sayNow = `${cap(c.name)}: on the ${PLACES[id].name}.`;
+        st.sayNow = tr`${cap(c.name)}: on the ${term(PLACES[id].name)}.`;
         t.held = null;
         return 'step';
       }
@@ -252,14 +257,14 @@ export default {
       if (!c || CLUES[c].tool !== t.held) {
         st.wrongId = id;
         st.wrongSay = c
-          ? `${cap(TOOLS_NAME(t.held))} is for another clue. What helps the ${CLUES[c].name}?`
-          : `There is no clue on the ${PLACES[id].name} to calm.`;
+          ? tr`${cap(TOOLS_NAME(t.held))} is for another clue. What helps the ${CLUES[c].name}?`
+          : tr`There is no clue on the ${PLACES[id].name} to calm.`;
         t.held = null;
         return 'wrong';
       }
       t.calmed.push(c);
       t.held = null;
-      st.sayNow = `${cap(CLUES[c].toolName)}. The ${CLUES[c].name} calms down.`;
+      st.sayNow = tr`${cap(CLUES[c].toolName)}. The ${CLUES[c].name} calms down.`;
       return t.calmed.length === t.clues.length ? 'right' : 'step';
     }
   },
@@ -270,7 +275,7 @@ export default {
     else return;
     return this.act.place(t, st, drop.slice(2));
   },
-  praise: () => 'Sam’s body feels calm again. You found the clues and helped them cool down.'
+  praise: () => tr('Sam’s body feels calm again. You found the clues and helped them cool down.')
 };
 
 function TOOLS_NAME(k) {

@@ -3,6 +3,7 @@
 // out the meaning from the clues and files it (tap a meaning card, or drag it into the file). Step 2:
 // they choose the new sentence that uses the word correctly. Working out word meanings from context
 // and using new words: vocabulary and reading comprehension.
+import { tr } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { tile } from '../../art/tokens.js';
 import { pickTarget } from '../../engine/session.js';
@@ -133,12 +134,12 @@ export default {
   },
   say: t =>
     t.step === 0
-      ? `New file: “${t.target}”. Read the sentence and use the clues. What does “${t.target}” mean?`
-      : `“${t.target}” means ${t.filed}. Which sentence uses it correctly?`,
+      ? tr`New file: “${t.target}”. Read the sentence and use the clues. What does “${t.target}” mean?`
+      : tr`“${t.target}” means ${t.filed}. Which sentence uses it correctly?`,
   model: t =>
     t.step === 0
-      ? `The clue is “${t.clue}”. So “${t.target}” means ${t.mean.find(x => x.ok).text}.`
-      : `This one makes sense: “${t.use.find(x => x.ok).text}”`,
+      ? tr`The clue is “${t.clue}”. So “${t.target}” means ${t.mean.find(x => x.ok).text}.`
+      : tr`This one makes sense: “${t.use.find(x => x.ok).text}”`,
   cue: t =>
     t.step === 0
       ? `[data-act="mean"][data-arg="${t.mean.find(x => x.ok).i}"]`
@@ -148,17 +149,17 @@ export default {
     const sentence = parts.map((p, i) => (i % 2 ? html`<mark class="case-word">${p}</mark>` : p));
     return html`<div class="wordcase step-${t.step}">
       <div class="file-card">
-        <span class="lab-chip">File: ${t.target}</span>
+        <span class="lab-chip">${tr`File: ${t.target}`}</span>
         <div class="file-scene" aria-hidden="true">${raw(t.scene.map(p => tile(p, 'lg')).join(''))}</div>
         <p class="file-text">${sentence}</p>
         <div class="file-slot ${t.filed ? 'full' : ''}" data-drop="meaning">
-          <b>Meaning:</b> ${t.filed ? raw(tile(t.filedPic, 'sm')) : ''}${t.filed ||
-          html`<i>drop the meaning here</i>`}
+          <b>${tr`Meaning:`}</b> ${t.filed ? raw(tile(t.filedPic, 'sm')) : ''}${t.filed ||
+          html`<i>${tr`drop the meaning here`}</i>`}
         </div>
-        ${t.step >= 1 && t.filed ? html`<p class="file-clue">Clue: “${t.clue}”</p>` : ''}
+        ${t.step >= 1 && t.filed ? html`<p class="file-clue">${tr`Clue: “${t.clue}”`}</p>` : ''}
       </div>
       ${t.step === 0
-        ? html`<div class="file-options" role="group" aria-label="Meanings">
+        ? html`<div class="file-options" role="group" aria-label="${tr`Meanings`}">
             ${t.mean.map(
               x =>
                 html`<button
@@ -171,8 +172,8 @@ export default {
                 </button>`
             )}
           </div>`
-        : html`<div class="file-options use" role="group" aria-label="Sentences">
-            <b>Which sentence uses “${t.target}” correctly?</b>
+        : html`<div class="file-options use" role="group" aria-label="${tr`Sentences`}">
+            <b>${tr`Which sentence uses “${t.target}” correctly?`}</b>
             ${t.use.map(
               x =>
                 html`<button
@@ -187,7 +188,7 @@ export default {
                 </button>`
             )}
           </div>`}
-      ${st.done ? html`<p class="file-stamp" aria-hidden="true">SOLVED</p>` : ''}
+      ${st.done ? html`<p class="file-stamp" aria-hidden="true">${tr`SOLVED`}</p>` : ''}
     </div>`;
   },
   act: {
@@ -196,13 +197,13 @@ export default {
       const x = t.mean.find(m => m.i === +i);
       if (!x.ok) {
         st.wrongId = 'm' + x.i;
-        st.wrongSay = `Check the clue: “${t.clue}”. Does “${x.text}” fit?`;
+        st.wrongSay = tr`Check the clue: “${t.clue}”. Does “${x.text}” fit?`;
         return 'wrong';
       }
       t.filed = x.text;
       t.filedPic = x.pic;
       t.step = 1;
-      st.sayNow = `Filed: ${t.target} means ${x.text}.`;
+      st.sayNow = tr`Filed: ${t.target} means ${x.text}.`;
       return 'step';
     },
     use(t, st, i) {
@@ -210,7 +211,7 @@ export default {
       const x = t.use.find(m => m.i === +i);
       if (!x.ok) {
         st.wrongId = 'u' + x.i;
-        st.wrongSay = `Swap in “${t.filed}”: does the sentence still make sense?`;
+        st.wrongSay = tr`Swap in “${t.filed}”: does the sentence still make sense?`;
         return 'wrong';
       }
       return 'right';
@@ -219,5 +220,5 @@ export default {
   drop(t, st, drag, drop) {
     if (drop === 'meaning' && drag[0] === 'm') return this.act.mean(t, st, drag.slice(1));
   },
-  praise: t => `Case solved: you worked out “${t.target}” and used it.`
+  praise: t => tr`Case solved: you worked out “${t.target}” and used it.`
 };

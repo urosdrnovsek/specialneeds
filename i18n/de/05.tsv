@@ -1,0 +1,253 @@
+# src/templates/changeplan.js
+1a23bcc9	 (geändert)
+182dba65	 (gleich)
+56001a5b	 (zu ändern)
+9e141d1c	 Alles andere ist gleich. Jetzt ändere deinen Plan.
+c6493241	 Es findet {0} statt.
+97dcd822	, heute nicht
+5c257f2a	{0} und {1} haben getauscht.
+2b821b76	{0} statt {1}.
+413cf076	{0} ist heute {1}, nicht {2}.
+1dc78fff	{0} ist heute {1}.
+dc5c874d	{0} ist {1}.
+d84ea56f	{0} ist jetzt an Stelle {1}.
+393f4ae4	{0} ist heute an Stelle {1}.
+72116c15	{0} ist wie immer: {1}.
+f34760b3	{0} ist wie immer.
+40ab0c06	{0} Verschieb die Karte.
+ab19e627	{0} bleibt {1}, wie immer.
+4bed14eb	{0}: {1}. {2} gibt es trotzdem, nur woanders.
+be743310	{0}: heute nicht.
+e5a6de2f	{0}: Wohin kommt das heute?
+9d914bfc	Bauen
+d731c626	Heute besetzt
+51623b69	Ändere deinen Plan so, dass er zu heute passt. Verschieb jede Karte, die sich geändert hat.
+cb5424f6	Geändert
+0c78a07f	Buch aussuchen
+2db6ca7d	Etwas anderes wählen
+6aa18165	Heute fällt aus: {0}. Wähl etwas anderes zum Machen.
+958c43ff	Klassenzimmer
+57130ea5	Heute geschlossen
+0e3c56af	Speisesaal
+9de36050	Zeichnen
+bce82ad1	Finde, was sich noch geändert hat: noch {0}.
+9da0107b	Wähl zuerst eine Karte auf deinem Plan.
+a3b092bb	Halle
+2cd977a9	Halle für eine Aufführung vorbereitet
+a61d7e71	Morgenkreis
+769669a6	Morgenkreis
+fb5030b0	Ich brauche eine Minute
+4c8e38cd	Statt {0}
+f49f1d5a	Statt {0} wähle
+9bedd770	Es regnet, deshalb spielen wir in der Halle.
+56f25346	Die Sonne scheint: Das Mittagessen ist ein Picknick auf dem Spielplatz.
+1f9e3f5c	Bibliothek geschlossen
+8310fd0b	Schau dir Zeile {0} an. Auf deinem Plan steht {1} {2}; auf der Tafel der Lehrkraft steht etwas anderes.
+b30e78dc	Schau auf die Tafel der Lehrkraft: Wohin kommt „{0}“ heute?
+585ecb76	Mittagessen
+131260cb	Musik
+7a15e7e3	Mein Plan
+004c6e12	Mein Plan (wie immer)
+4301ccc0	Mein Plan, {0}: {1}, {2}{3}
+7196ab4b	Heute fällt aus: {0}. Das kommt zu „Heute nicht“.
+51f4f1d8	Heute fällt aus: {0}. Das kommt zu „Heute nicht“.
+1ed6717c	Heute fällt aus: {0}. Was möchtest du stattdessen machen?
+e12e52c5	Heute keine Musik
+80beddf3	Heute nicht
+c1e0123e	Heute nicht{0}
+f880552c	Draußen spielen
+d69cc39c	Malen
+3ddbb551	Sport
+9c5e0de2	Sport und Pause tauschen
+f8febd51	Sport und Pause tauschen heute die Plätze.
+b31924d4	Picknick draußen
+0cd35974	Orte
+b129e24d	Draußen spielen
+a68eb230	Spielplatz
+9a10b95a	Puzzles
+c6ffa871	Regentag
+b76aee97	Gleich
+c90361a3	Sagen
+071a0788	Pause mit Snack
+b355b3d0	Heute ist etwas anders. Schau auf deinen Plan und auf die Tafel der Lehrkraft. Tippe auf das, was sich geändert hat.
+93590400	im Klassenzimmer
+485e60d8	im Speisesaal
+e5cc0c77	in der Halle
+e2a232f2	Die Halle ist für die Schulaufführung vorbereitet, deshalb ist Sport auf dem Spielplatz.
+64f7b5ea	in der Bibliothek
+68f33cd5	Die Bibliothek ist heute geschlossen.
+8cda0d66	Die Musiklehrerin ist heute nicht da, deshalb gibt es heute keine Musik.
+4a75e506	auf dem Spielplatz
+ca5eedd4	Buch aussuchen
+d63702c6	Heute (Tafel der Lehrkraft)
+3ab4c5d9	Heute, {0}: {1}{2}
+c53fa502	Heute zu nass
+eff8640b	{0} gibt es heute trotzdem.{1}
+f9f44248	Was hat sich geändert?
+f793ca32	Was heute anders ist
+9c532a48	Was möchtest du stattdessen machen? Wähl eins aus.
+fc1df85f	Wohin gehe ich?
+9d756449	Du hast {0} statt {1} gewählt.
+fa0a78b0	Dein Plan ist fertig!
+8ea46da5	Dein Plan passt zu heute. {0} Alles andere ist gleich.
+# src/templates/clarify.js
+c4e044c6	 Ich brauche es in groß.
+9fb8643f	 Ich brauche es in klein.
+2d7a2f56	{thing} in groß
+fee12100	{thing} in klein
+583584a7	Gute Frage! {thing} in groß, bitte.
+d7feaaad	Gute Frage! {thing} in klein, bitte.
+24c5ac8f	{thing}: Das ist zu groß für meine Schüssel.
+9b570a11	{thing}: Das ist zu klein für meine Schüssel.
+c564d9d7	{thing} in groß, bitte.
+df4ca348	{thing} in klein, bitte.
+05cbb46a	In groß, wie ich gesagt habe.
+637ecaaa	In klein, wie ich gesagt habe.
+2dccf9ec	 Was glaubst du, welches ich gemeint habe?
+0d030df5	{0}? Hm, das habe ich nicht gesagt. Ich habe genuschelt: Du kannst mich bitten, es noch einmal zu sagen.
+00f2eb28	ein Kasten mit scharfen Löchern
+8999c075	ein tiefer Becher an einem langen Stiel
+cae84456	ein flacher Heber an einem Stiel
+46e4ccdd	eine kleine Schale an einem Stiel
+90191a4f	eine lange runde Rolle
+5e12e132	eine Netzschale mit winzigen Löchern
+baf08994	Mit einem Nudelholz wird Teig flach. Es ist eine lange runde Rolle.
+6e373835	einen Salat
+7bc641a0	Ein Schneebesen ist zum Rühren. Er hat Drahtschlaufen an einem Stiel.
+df869245	Hast du mich gehört? Du kannst mich bitten, es noch einmal zu sagen.
+637480cd	mm-mm
+534ab2d6	Jetzt: „{0}“
+c0ae8d5f	Natürlich: „{0}“
+0d5bac9f	Gib mir bitte: {0}.
+babc7910	Gib mir bitte das mm-mm.
+96604139	Zinken an einem Stiel
+0102daff	Noch einmal sagen
+46e6e246	Entschuldige, ich habe genuschelt! Ich habe gesagt: „Gib mir bitte: {0}.“
+4405e644	Ta-da! Teddy mischt den Salat mit der Zange. Salat für alle!
+9dcc7e87	Ta-da! Der Teig ist verrührt, und hier sind die Pfannkuchen.
+6a4cbce8	Ta-da! Der Teig ist ausgerollt, und hier sind die Kekse.
+6befb71f	Tippe auf „{0}“.
+ab8f7499	Teddy sagt: „{0}“
+d9a280e1	Teddys Essen ist fertig!
+d7b37218	Teddys Küche. In der Schüssel: {0}.
+e7cef4a1	Danke! Rein damit. {0}
+7f910ff5	Das ist nicht {0}. Wenn du das Wort nicht kennst, kannst du mich fragen, was es ist.
+004411d8	Das ist {0}. Ich wollte: {1}.
+6a581afb	Davon gibt es nur eins: {0}. {1}
+e5b15bc2	Sachen auf der Arbeitsfläche
+cb1fd3f2	Mit einer Zange hebt man Essen hoch. Sie hat zwei Arme, die zukneifen, wie ein Schnabel.
+6bcd1b60	zwei Arme, die zukneifen
+d8baec73	Was ist das?
+a6386c4c	Was ist was? Ach, du konntest mich nicht hören. Bitte mich, es noch einmal zu sagen.
+0ba0840d	Wenn etwas nicht klar ist, kannst du Teddy fragen.
+f9b0a114	Welches?
+db7fe1ef	Drahtschlaufen an einem Stiel
+a9d1abe2	Ja, genau das, gut geraten! Nächstes Mal kannst du fragen: „{0}“.
+f11c76f2	Du hast gefragt, als du etwas nicht verstanden hast.
+9c8e2a07	Du kennst das: {0}! Es liegt genau dort auf der Arbeitsfläche.
+8f366484	Du hast gemerkt, dass du etwas nicht verstanden hast, und gefragt!
+# src/templates/count.js
+c6ac3db8	{0} {1}: zurücknehmen
+dcfe74b7	{0} plus {1} ist {2}
+b779a802	{0}: auf den Teller legen
+4ed7417f	{0}. Ja! {1}. {2}
+c5124b0d	🔔 Fertig
+a96a2448	Eine Tüte mit {0} × {1}
+cd3ca8da	Knack, knack! Teddy schlägt jedes Ei in die Schüssel und macht Pfannkuchen.
+01676c93	Mampf, mampf! Teddy beißt von jedem einmal ab.
+177534ac	Noch eins. Zähl mit mir: {0}.
+a8f9057f	Leg es
+8bf611f0	Leg sie
+0bcd4758	Klingeln: Der Teller ist fertig
+50008946	Platsch! Die Enten schwimmen im Teich. Quak!
+c9da1f59	Teddy lässt die Bälle hüpfen!
+f9bc5d6e	Teddy baut einen Turm!
+558d65e5	Teddy hat {0} und möchte {1}. Zähl weiter ab {2} und klingle dann.
+716497ac	Teddy hat {0} und möchte {1}. Wie viele noch? Leg sie dazu und klingle dann.
+c6b85a74	Teddy möchte {0}. {1} auf den Teller und klingle dann.
+06cc01e9	Teddys Teller: {0}
+b03932c6	Das sind {0}. Klingle.
+69aa5128	Das sind {0}. Teddy möchte {1}.
+088c774f	Sachen zum Zählen
+# src/templates/explorer/bridge.js src/templates/explorer/stall.js
+2209549e	Eine leere Lücke
+# src/templates/explorer/coins.js
+6b041a3a	{0}er-Münze
+98564d89	{0}er-Münze in der Schale: Tippe, um sie zurückzunehmen
+831d1b9f	{0} ist nicht genug. Das kostet {2}: {1}.
+0587d2ef	{0} ist zu viel, und heute gibt es kein Wechselgeld. Nimm eine Münze zurück.
+0d8e6a98	{0}, genau richtig. Das gehört jetzt dir: {1}!
+c5bcd268	✓ Deins!
+3a44003f	In der Kasse: {0}
+dc9d4584	Bezahlt
+7797220f	Bezahlt: Es gehört dir
+80c37573	Bezahlen
+8239ee01	Preis {0}
+801ad0d7	Geldbeutel
+e5e1aa6e	Genau richtig. Tippe auf die Kasse, um zu bezahlen.
+fc6c80f0	Das ist zu viel. Nimm eine Münze aus der Schale.
+0cb20f33	Das kostet {1}: {0}. Leg Münzen in die Schale, bis es {2} sind, und tippe dann auf die Kasse.
+8bc6275b	Die Münzen sind in die Kasse gewandert.
+94f7413c	Die Kasse: Tippe, um {0} zu bezahlen
+7f1cf11b	In der Schale sind {0}. Das kostet {2}: {1}.
+bc77f9e9	Die Schale: {0}
+e816496b	Schale: {0}
+522e378c	Du hast {0}. Leg eine {1}er-Münze dazu, dann sind es {2}.
+3ee8972e	Du hast genau {0} bezahlt.
+# src/templates/explorer/comic.js
+75485aa7	 Versuch eine andere Sprechblase.
+23bb6acf	(schnappt sich das Blatt)
+5e4fb442	(fängt an, ein Buch zu lesen)
+798372f3	(dreht sich weg)
+5578838b	(geht weg)
+a4aec627	(läuft davon)
+8c9895c0	{0} sagt: „{1}“ Hilf Leo zu antworten. Welche Sprechblase hält das Gespräch am Laufen?
+8503741d	{0} sagt: „{1}“ Was könnte Leo als Nächstes sagen?
+f7ce7de8	Keks! Er kaut auf meinen Socken herum.
+5f56f1a4	Brrr! Hast du Muscheln gefunden?
+61805134	Darf ich ihn sehen?
+df633984	Cool! Bist du im Meer geschwommen?
+92bc3c34	Magst du Züge?
+c452cfb8	Drachen gibt es nicht, also ist das schlecht.
+960e1ce9	Igitt, eklig!
+b12cbc87	Fußball ist doof.
+6c59ed87	Ha! Darf ich ihn mal kennenlernen?
+ae2b1e3e	Hier ist er! Er speit Feuer.
+214d9bb4	He, wo gehst du hin?
+342699e7	Ich habe einen Drachen gemalt!
+f4241326	Ich habe einen neuen Welpen!
+412f1452	Ich habe eine Katze.
+1a404162	Ich mag Pizza.
+b48d23a7	Ich mag Schaukeln.
+e38ade8f	Ich habe ein Tor geschossen!
+49fc8f06	Ich habe Hunger.
+5aa024d4	Der ist super! Sollen wir zusammen einen malen?
+e216c285	Heute ist Dienstag.
+ea511a19	Leos leere Sprechblase
+64d679a3	Schau mal meine Schuhe an.
+168fe518	Mein Papa hat ein Auto.
+83c25101	mein Drache
+19f8b502	Mein Stift ist blau.
+76bcb24f	mein Welpe
+4f56c9cc	mein Zahn
+94eb19a9	unser Fußballspiel
+2ca41af2	Mir ist ein Zahn ausgefallen!
+4a94a9d8	Nein, er hat schon ewig gewackelt.
+00477f7b	Oh. Das macht mich traurig.
+71dd08b9	Welpen sind langweilig.
+50c9a123	Sprechblasen für Leo
+720db612	Der Comic
+8ae08f57	das Meer
+562c58eb	Das Meer ist doof.
+9c61c5c3	Diese bleibt beim Thema: „{0}“
+31011bca	Ähm … ich habe gerade von etwas anderem erzählt: {0}.
+7690042b	Wir waren am Meer!
+18ed0b07	Wir haben unser Fußballspiel gewonnen!
+d0507444	Super! Hast du ein Tor geschossen?
+4782651f	Was gibt es zum Mittagessen?
+8dc1051b	Wow! Hat es wehgetan?
+68b67df5	Legst du ihn unter dein Kopfkissen?
+ef824da1	Wow! Darf ich in der Pause mit euch spielen?
+24eef354	Wow! Wie heißt er?
+d723fbfc	Ja! Das Wasser war so kalt!
+0f78d7aa	Du hast das Gespräch am Laufen gehalten. Deinem Freund hat das Reden Spaß gemacht!

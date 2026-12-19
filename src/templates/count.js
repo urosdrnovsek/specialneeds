@@ -2,6 +2,7 @@
 // one (each is counted out loud), can take one back, and rings the bell when the plate is ready.
 // Older children (targets like '6+7'): Teddy already has a bag of 6 and wants 13, so the child counts
 // on from 6 (5–8), or works out the missing number in 6 + ? = 13 (8–12).
+import { tr, localize, english } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { picture, label } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
@@ -17,9 +18,12 @@ const USE = {
   duck: ['swim', 'Splash! The ducks swim in the pond. Quack!'],
   egg: ['cook', 'Crack, crack! Teddy cracks each egg into the bowl and makes pancakes.']
 };
-const useOf = id => USE[id] || ['eat', 'Munch, munch! Teddy takes a bite of each one.'];
+localize(USE, '*');
+const useOf = id => USE[id] || ['eat', tr('Munch, munch! Teddy takes a bite of each one.')];
 
-const plural = (n, id) => `${n} ${label(id)}${n === 1 ? '' : label(id).endsWith('s') ? '' : 's'}`;
+// English adds an s; other languages have no plural forms for picture words yet, so they show the count.
+const plural = (n, id) =>
+  english() ? `${n} ${label(id)}${n === 1 ? '' : label(id).endsWith('s') ? '' : 's'}` : `${n} × ${label(id)}`;
 const dots = n =>
   html`<span class="dots" aria-hidden="true">${Array.from({ length: n }, () => html`<i></i>`)}</span>`;
 
@@ -48,14 +52,14 @@ export default {
   },
   say: t =>
     t.sum
-      ? `Teddy has ${t.have} and wants ${t.n}. How many more? Put them on, then ring.`
+      ? tr`Teddy has ${t.have} and wants ${t.n}. How many more? Put them on, then ring.`
       : t.have
-        ? `Teddy has ${t.have} and wants ${t.n}. Count on from ${t.have}, then ring the bell.`
-        : `Teddy wants ${plural(t.n, t.thing)}. ${t.n === 1 ? 'Put it' : 'Put them'} on the plate, then ring the bell.`,
+        ? tr`Teddy has ${t.have} and wants ${t.n}. Count on from ${t.have}, then ring the bell.`
+        : tr`Teddy wants ${plural(t.n, t.thing)}. ${t.n === 1 ? tr('Put it') : tr('Put them')} on the plate, then ring the bell.`,
   model: t =>
     t.moved.length < t.add
-      ? `One more. Count with me: ${t.have + t.moved.length + 1}.`
-      : `That is ${t.n}. Ring the bell.`,
+      ? tr`One more. Count with me: ${t.have + t.moved.length + 1}.`
+      : tr`That is ${t.n}. Ring the bell.`,
   cue(t) {
     if (t.moved.length > t.add) return `[data-act="back"][data-arg="${t.moved[t.moved.length - 1]}"]`;
     if (t.moved.length === t.add) return '[data-act="done"]';
@@ -75,7 +79,7 @@ export default {
         </div>
       </div>
       <div class="count-table">
-        <div class="pile" aria-label="Things to count">
+        <div class="pile" aria-label="${tr`Things to count`}">
           ${Array.from({ length: t.pile }, (_, i) =>
             t.moved.includes(i)
               ? html`<span class="pile-gap" aria-hidden="true"></span>`
@@ -84,7 +88,7 @@ export default {
                   data-act="give"
                   data-arg="${i}"
                   data-drag="${i}"
-                  aria-label="${label(t.thing)}: put on the plate"
+                  aria-label="${tr`${label(t.thing)}: put on the plate`}"
                 >
                   ${picture(t.thing)}
                 </button>`
@@ -95,10 +99,13 @@ export default {
             class="plate ${st.wrongId ? 'nope' : ''}"
             data-drop="plate"
             role="group"
-            aria-label="Teddy’s plate: ${t.have + t.moved.length}"
+            aria-label="${tr`Teddy’s plate: ${t.have + t.moved.length}`}"
           >
             ${t.have
-              ? html`<span class="count-bag" role="img" aria-label="A bag of ${t.have} ${label(t.thing)}"
+              ? html`<span
+                  class="count-bag"
+                  role="img"
+                  aria-label="${tr`A bag of ${t.have} ${label(t.thing)}`}"
                   >${picture(t.thing)}<b>${t.have}</b></span
                 >`
               : ''}
@@ -108,15 +115,15 @@ export default {
                   class="thing on-plate"
                   data-act="back"
                   data-arg="${i}"
-                  aria-label="${label(t.thing)} ${k + 1}: take it back"
+                  aria-label="${tr`${label(t.thing)} ${k + 1}: take it back`}"
                 >
                   ${picture(t.thing)}<span class="count-tag">${t.have + k + 1}</span>
                 </button>`
             )}
           </div>
           <p class="plate-count" aria-live="polite">${t.have + t.moved.length}</p>
-          <button class="bell-btn" data-act="done" aria-label="Ring the bell: the plate is ready">
-            🔔 Ready
+          <button class="bell-btn" data-act="done" aria-label="${tr`Ring the bell: the plate is ready`}">
+            ${tr`🔔 Ready`}
           </button>
         </div>
       </div>
@@ -141,7 +148,7 @@ export default {
         return 'right';
       }
       st.wrongId = 'plate';
-      st.wrongSay = `That is ${t.have + t.moved.length}. Teddy wants ${t.n}.`;
+      st.wrongSay = tr`That is ${t.have + t.moved.length}. Teddy wants ${t.n}.`;
       return 'wrong';
     }
   },
@@ -151,9 +158,9 @@ export default {
   // Time for Teddy to use every thing before the next round starts.
   linger: t => Math.min(3600, 300 * t.n),
   praise: t =>
-    `${
+    tr`${
       t.sum
-        ? `${t.have} plus ${t.add} makes ${t.n}`
+        ? tr`${t.have} plus ${t.add} makes ${t.n}`
         : Array.from({ length: t.add }, (_, i) => t.have + i + 1).join(', ')
     }. Yes! ${plural(t.n, t.thing)}. ${useOf(t.thing)[1]}`
 };

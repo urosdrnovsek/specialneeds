@@ -1,0 +1,229 @@
+# src/templates/barrier.js
+e68bc614	cubul {0}
+f73943ca	{0} Gata? Arată-i adultului
+d2415f6d	{0} Compară
+9b04852a	{0} Ascunde
+5f30ef16	{0} Încă nu
+3568db2d	Locul din stânga
+76e8d942	Locul din mijloc
+b661fec2	Locul din dreapta
+14d0b195	{0}: gol.
+913024f3	{0} Pune cubul {1} aici.
+1d6c385e	{0} Gata
+f25ca34b	{0} La fel
+f99a0a1d	{0} Ia cubul {1} de acolo.
+7382b0b3	Toate cuburile tale sunt pe masă
+719ea396	Golește
+4296766a	Șterge cuvintele
+a0710da0	Găsește cubul {0}.
+fa1d950e	Adult: construiți, apoi atingeți Ascunde.
+4ba50a9c	Adult: construiți asta cu cuburile dvs. în spatele paravanului, apoi ascundeți imaginea.
+f54c2b0b	Adult: construiți asta cu cuburile dvs., în spatele paravanului.
+bb9dffd2	Adult: uitați-vă la cuburile dvs. și explicați. Țineți-le în spatele paravanului.
+e82895f5	Adult: puneți construcția dvs. lângă imagine.
+a4e119e2	Adult: așezați-vă în spatele unei cărți sau al unui capac de cutie, cu aceleași cuburi.
+92232b7b	Adult: următorul ecran este pentru dvs.
+c6591558	Cuburile adultului
+b7eda37d	Este la fel?
+810796bc	Ascultă și construiește. Atinge un cub, apoi locul unde merge. Apoi compară.
+a3f653d4	Uită-te la amândouă. Dacă se potrivesc, atinge La fel. Dacă nu, atinge Încă nu și vorbiți despre asta.
+5b308555	Nu te uita până la cartonașul următor
+8c5e9e6b	Eu construiesc
+777ad687	Eu îți explic
+52094cb0	Eu îți explic. Nu te uita cât timp adultul se uită la imagine.
+3f304d52	Încă nu e la fel. Vorbiți despre ce e diferit, apoi schimbă.
+12a33b7b	Acum atinge locul unde merge.
+9bae6da7	pe
+f91c3ee7	La fel! Ai ascultat și ai construit.
+2c3b6345	La fel! Tu mi-ai explicat, eu am construit. Eu ți-am explicat, tu ai construit.
+2bb04d4b	Începe cu cubul de jos: „{0}”. Apoi spune ce vine deasupra sau alături.
+05c64edc	Panou de vorbit
+4c0c57c4	Atinge mai întâi un cub, apoi atinge aici.
+98ace8f5	Atinge Compară.
+23693e92	Atinge cubul de sus ca să-l iei.
+333fe5f4	Explică-i adultului tău cum să construiască: arată, semnează, spune sau folosește panoul.
+74a6a733	Turnul acesta e destul de înalt. Încearcă alt loc.
+e4f0b588	Imaginea
+f3c71f8e	Întoarce telefonul. Construcția adultului este la fel ca imaginea?
+e21a2e8f	Ce e diferit? Spune-mi ce să schimb.
+29e4df98	Ce ai spus
+b272f0ae	Când sunteți amândoi gata, atinge Gata.
+9639c21f	Cuburile tale
+7c5277c9	Construcția ta
+3cb2e977	Tu construiești
+a0ea38ed	Tu construiești! Ascultă-ți adultul și construiește aici.
+3e206be2	Tu îmi explici
+63a681e6	Tu îmi explici! O să vezi niște cuburi. Explică-i adultului tău cum să le construiască.
+f5d74c3b	Cuvintele tale apar aici
+# src/templates/barrierwhich.js
+b9170aed	„Cel lung sau cel scurt?”
+4b3321cf	Încă nu e la fel. La care te-ai gândit? Folosește „schimbă” ca să iei un cub, apoi spune-i din nou lui Ursulețul.
+a09e93c7	încă nimic
+76aa5614	La fel! Ursulețul a înțeles la care te-ai gândit.
+7e9cff37	Spune „{0}”: cel {1}.
+72750092	Spune „{0}”.
+97601641	{colour}, {size}
+c47b240b	Ursulețul nu vede cuburile tale. Spune-i cum să le construiască, de jos în sus.
+84066b85	Ursulețul nu are încă niciun cub pe turn.
+9a483364	Ursulețul are două cuburi de culoarea asta: {0}. „Cel lung sau cel scurt?”
+d6cab11c	Ursulețul are două cuburi de culoarea asta: {0}. Spune „{1}” și „{2}”.
+daeabe3b	Ursulețul ascultă.
+58fd30a6	Ursulețul pune jos cubul {block}.
+420d826a	Ursulețul pune deasupra cubul {block}.
+4aa8990d	Ursulețul ia cubul {0}.
+c1e25ab6	Ursulețul: „Un cub {0}. Ce culoare?”
+4ee0e42a	Ursulețul: „Nu am niciun cub de culoarea asta: {0}.”
+352fc80d	Ursulețul: „Am folosit deja cubul de culoarea asta: {0}.”
+8aea9015	Ursulețul: „Am folosit deja cuburile de culoarea asta: {0}.”
+ceee2ac6	Ursulețul: „Cel lung sau cel scurt?”
+1ab0773b	Turnul lui Ursulețul
+2bfb6657	Turnul lui Ursulețul e la fel de înalt ca al tău. Folosește „schimbă” ca să iei un cub.
+3bf25f6b	Turnul lui Ursulețul: {0}
+663e996b	Cel lung sau cel scurt?
+264abd77	Cubul de sus nu e la fel. Atinge „schimbă” ca să-l iei.
+a00fdb9c	Acesta: cubul {0}
+e4242d60	Ce vine deasupra? Spune-i lui Ursulețul.
+2fd7a601	Cuburile tale: {0}
+# src/templates/breakcard.js
+7668d0b4	„O pauză, te rog!” Da, Ursulețul poate face o pauză. Du-l în colțul liniștit.
+22b6b5c8	{0} O pauză, apoi continuăm!
+7557bcd8	{0} E prea mult pentru Ursulețul. Ce poate spune Ursulețul?
+73e75b27	{0} Acum respiră încet cu el.
+aecd5373	un pahar cu apă
+f5631c09	o carte liniștită
+03b7c05c	o minge moale de strâns
+80fc3c43	o pătură moale
+7268efa6	Am terminat
+7c365dfe	Ai terminat? Ursulețul tot vrea {0}. Are nevoie doar de o pauză scurtă înainte.
+2a13a47d	Înapoi: {0}
+7506619a	Bum! O bătaie încetă. Ursulețul a bătut toba.
+6e7bbd1f	O pauză, te rog
+0e53d0e0	Inspiră… și expiră. Ursulețul e puțin mai liniștit.
+078348dd	Respiră încet cu Ursulețul: atinge-l pe Ursulețul la fiecare respirație.
+ce500528	Respiră cu Ursulețul ({0} din {1})
+1fb0fffe	Clic! Ultima piesă e la locul ei. Ursulețul a terminat puzzle-ul.
+55e16bde	Gata! Ursulețul a scris ultimul cuvânt.
+6d279005	să-și mănânce prânzul
+52788b5d	să termine de scris
+afb67319	să termine puzzle-ul
+10337c10	să termine cumpărăturile
+5c24b81a	Dă-i lui Ursulețul sandvișul.
+dd7b74db	Dă-i lui Ursulețul cartonașul „O pauză, te rog”.
+c062672a	Dă-i lui Ursulețul sandvișul
+bc58f4df	Ajută-l pe Ursulețul să scrie ultimul cuvânt.
+25b36b4b	Ajutor? Ursulețul știe să facă asta. Doar că acum e prea mult.
+b750ced7	Gata, înăuntru! Ursulețul a terminat cumpărăturile.
+3abe85bb	Inspiră… și expiră. Aproape liniștit.
+4bab2d8f	Mai mult
+617777f4	Mai mult? Ursulețul nu vrea mai mult zgomot și agitație. E deja prea mult.
+ab3626ff	Nam-nam! Ursulețul își mănâncă sandvișul.
+74f204c7	Ora de muzică
+6b01158b	Ora de muzică e foarte gălăgioasă azi.
+534dde64	Bate încet o dată în tobă.
+8406d3b7	să bată toba
+9130946f	Bate toba
+7af50764	Pune ultima piesă
+2c143443	Pune mărul în cărucior
+b5c2d87c	Pune mărul în cărucior.
+ce95d920	Pune ultima piesă în puzzle.
+a5c23b21	Colțul liniștit
+6a537957	Du-l pe Ursulețul în colțul liniștit.
+4826db0c	Ursulețul e liniștit. Pauza s-a terminat: adu-l înapoi pe Ursulețul.
+018b77b8	Ursulețul e liniștit. Pauza s-a terminat! Adu-l înapoi pe Ursulețul.
+5e84015d	Ursulețul bea încet puțină apă.
+7be9a205	Ursulețul ține pătura moale.
+a287d9fd	Ursulețul s-a întors. {0}
+a1d7784e	Ursulețul e în colțul liniștit. Ce îl ajută să se odihnească?
+c1728089	Ursulețul se uită într-o carte liniștită.
+1f60d0fd	Ursulețul strânge mingea moale.
+5b523d92	Puzzle-ul cel mare
+54d1f998	Magazinul aglomerat
+65cab76e	Sala de mese
+ae57d505	În sala de mese e gălăgie și aglomerație.
+c25a7f78	Puzzle-ul e lung și greu.
+b35e70b0	Colțul liniștit
+aa044aa8	Magazinul e aglomerat și foarte luminos.
+66f8141c	Scrisul devine greu.
+8e632dcc	Ce îl ajută pe Ursulețul să se odihnească
+fe174f42	Ce îl ajută pe Ursulețul să se odihnească? Dă-i un lucru.
+d3d6466d	Scrie ultimul cuvânt
+5366e2ea	Ora de scris
+1155c561	Ai cerut o pauză, te-ai odihnit și te-ai întors!
+# src/templates/build.js
+d36f1d45	{0} începe cu {1}{2}. Găsește litera {3}.
+716e6fed	{0}. {1}! Ai construit {2}.
+bed178bc	Hai să construim {0}. Ce sunet vine primul?
+13d29cd9	Litera {0}
+b247866a	Următorul sunet din {0}?
+9cc96e11	Asta sună /{0}/. Ascultă: {1}.
+# src/templates/calm.js
+3055759c	{0} Acum respirați încet împreună.
+d428cabb	{0} din {1} respirații
+1ed93935	{0} Emoțiile lui Ursulețul sunt mari. Ce l-ar ajuta?
+f4e20b0c	Mare
+45461202	Suflă
+56e96956	Suflă în lumânare
+f537647f	Suflă în lumânare.
+8f3ff0e7	Inspiră… miroase floarea.
+63786709	Expiră… fffff.
+48ecdb45	Respiră încet cu Ursulețul: atinge bula de respirație.
+7930bf9f	Liniștit
+91783685	Alege oricare. Ce te ajută pe tine?
+a0687165	Dă-i lui Ursulețul asta: {0}.
+8eca92cb	Inspiră… și expiră. Puțin mai liniștit.
+73ec287c	Inspiră… și expiră. Aproape liniștit.
+35ada09e	Inspiră… și expiră. Atinge bula la fiecare respirație lentă.
+8e310679	În clasă e foarte mult zgomot.
+976d1157	Du-i lui Ursulețul asta: {0}.
+4cd5f8d4	Acum atinge lumânarea și suflă în ea. Expiră încet.
+74261b3c	Respirație lentă
+c74fd971	Mic
+30219022	Mai mic
+1f2ab546	Miroase
+3b9d096c	Miroase floarea
+f2a8d7f1	Miroase floarea.
+9a79a0e3	Atinge floarea și miroase-o. Inspiră încet.
+e6ff972e	Ursulețul trebuie să aștepte mult, mult timp.
+2fde9ebc	Ursulețul își strânge tare ursulețul de pluș.
+d0bfa4b3	Ursulețul s-a liniștit. L-au ajutat: {0} și respirațiile lente. Arată-i adultului tău ce te ajută pe tine.
+3552aa22	Ursulețul se uită în cartea lui preferată.
+570ae33e	Ursulețul a pierdut jocul.
+60f140b0	Ursulețul își pune căștile. Acum zgomotul e mai încet.
+bc39d7a3	Ursulețul strânge perna moale.
+6aaa5403	Ursulețul se învelește în pătură. Cald și bine.
+0169e3e0	Emoțiile lui Ursulețul: {0} din 3
+72f275e3	{0}. Acum dă-i-l lui Ursulețul.
+acc914aa	Puzzle-ul e prea greu.
+52462209	Trei respirații lente. Bravo.
+# src/templates/catch.js
+af9887a7	{0} a prins-o! {1}
+07cf8df5	{0} o are.
+6280235e	{0} are mingea
+7e98a95f	Acum {0} are mingea. {1}
+26fb6862	{0} are mingea!
+3c6a3062	{0} din {1} prinse
+ff0e9dc7	{0}Aruncă-i lui
+1b913bf1	{0}Aruncă-i prietenului care
+dd3abc51	Ochelarii Avei o ajută pe Ava să vadă clar.
+6ea0cc22	Bastonul alb al lui Ben îl ajută pe Ben să-și găsească drumul.
+7e68c806	Iată: {0}, prietenul care {1}.
+2ad91dbe	Iată: {0}.
+2220d3b8	Scaunul cu rotile al lui Leo îl duce pe Leo peste tot.
+727605a6	Titirezul antistres al lui Lily o ajută pe Lily să rămână calmă și pregătită.
+37efd0eb	Tableta Miei spune cuvintele pe care le alege Mia.
+7aee303c	Aparatele auditive ale lui Noah îl ajută pe Noah să audă.
+20d21555	Căștile antifonice ale lui Sam fac locurile gălăgioase liniștite.
+6661b437	Aici e {0}. Găsește prietenul care {1}.
+4739d263	Aici e {0}. Unde e {1}?
+9c45fdf7	Mingea: atinge un prieten ca să i-o arunci
+49a895bc	Aruncă-i mingea lui {0}.
+2cc91b99	Aruncă mingea prietenului care {0}.
+0895f72f	are un titirez antistres
+a1828503	vorbește cu o tabletă
+24d5dc2c	folosește un scaun cu rotile
+d2ff05f7	folosește un baston alb
+61135573	merge cu un cadru de mers
+509dd101	poartă căști antifonice
+5aceb768	poartă aparate auditive
+f47e2612	poartă ochelari mov
+e261276a	Cadrul de mers al Zarei o ajută pe Zara să meargă în siguranță.

@@ -83,6 +83,9 @@ for (const name of [
 ])
   if (fs.existsSync(path.join(dist, name))) fs.copyFileSync(path.join(dist, name), path.join(out, name));
 fs.cpSync(path.join(dist, 'vocabulary'), path.join(out, 'vocabulary'), { recursive: true });
+// The play app's translations (loaded when another language is chosen).
+if (fs.existsSync(path.join(dist, 'locales')))
+  fs.cpSync(path.join(dist, 'locales'), path.join(out, 'locales'), { recursive: true });
 
 // Stamp the two bundles and refresh the service worker's offline list for the build.
 execFileSync(process.execPath, [path.join(__dirname, 'stamp-assets.cjs')], {

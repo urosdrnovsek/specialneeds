@@ -8,6 +8,7 @@
 // Ages 8–12 play the same game in an older setting, Rhyme lyrics: a friend (the one whose course it is,
 // or Zara) is writing a song. The first line ends with the word; word cards that rhyme go into the song
 // as its next lines (tap the card, or drag it to the sheet), and the friend sings the finished verse.
+import { tr } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { KIDS, kidHead } from '../../art/children.js';
 import { kept, keptTick } from '../../engine/keep.js';
@@ -122,7 +123,7 @@ export const LINES = {
 };
 /** A song line that ends with the word (a grown-up's own pad word gets a plain line). */
 const line = (w, first) => {
-  const l = LINES[w] || (first ? `My song ends with ${w}` : `and the next line ends with ${w}`);
+  const l = LINES[w] || (first ? tr`My song ends with ${w}` : tr`and the next line ends with ${w}`);
   return { lead: l.slice(0, l.lastIndexOf(' ')), w };
 };
 
@@ -132,10 +133,10 @@ export const icon = `<svg viewBox="0 0 64 64" aria-hidden="true" class="act-icon
 /** How the game says that two words do not rhyme. */
 function whyNot(pad, w, look, step) {
   if (look === w)
-    return `${pad} and ${w} look alike, but they do not sound the same at the end: ${pad}… ${w}.`;
+    return tr`${pad} and ${w} look alike, but they do not sound the same at the end: ${pad}… ${w}.`;
   return step
-    ? `${pad} and ${w} do not rhyme. Listen to the ends: ${pad}… ${w}.`
-    : `${pad}… ${w}. They do not sound the same at the end.`;
+    ? tr`${pad} and ${w} do not rhyme. Listen to the ends: ${pad}… ${w}.`
+    : tr`${pad}… ${w}. They do not sound the same at the end.`;
 }
 
 export default {
@@ -167,15 +168,18 @@ export default {
   say(t) {
     if (t.song)
       return t.on.length
-        ? `${[t.pad, ...t.on].join(', ')}… Any more words that rhyme with ${t.pad}?`
-        : `${t.friend} is writing a song. The first line ends with “${t.pad}”. Which words rhyme with ${t.pad}? Put them in the song.`;
-    if (!t.on.length) return `This pad says “${t.pad}”. Which frogs rhyme with ${t.pad}? Help them hop on.`;
-    return `${[t.pad, ...t.on].join(', ')}… Are there more frogs that rhyme with ${t.pad}?`;
+        ? tr`${[t.pad, ...t.on].join(', ')}… Any more words that rhyme with ${t.pad}?`
+        : tr`${t.friend} is writing a song. The first line ends with “${t.pad}”. Which words rhyme with ${t.pad}? Put them in the song.`;
+    if (!t.on.length) return tr`This pad says “${t.pad}”. Which frogs rhyme with ${t.pad}? Help them hop on.`;
+    return tr`${[t.pad, ...t.on].join(', ')}… Are there more frogs that rhyme with ${t.pad}?`;
   },
   model(t) {
     const w = t.rhyme.find(x => !t.on.includes(x));
-    if (t.song) return w ? `${t.pad}, ${w}: they rhyme. Put ${w} in the song.` : 'The verse is finished.';
-    return w ? `${t.pad}, ${w}: they rhyme. Help the ${w} frog hop on.` : 'All the rhyming frogs are on.';
+    if (t.song)
+      return w ? tr`${t.pad}, ${w}: they rhyme. Put ${w} in the song.` : tr('The verse is finished.');
+    return w
+      ? tr`${t.pad}, ${w}: they rhyme. Help the ${w} frog hop on.`
+      : tr('All the rhyming frogs are on.');
   },
   cue(t) {
     const w = t.rhyme.find(x => !t.on.includes(x));
@@ -189,7 +193,7 @@ export default {
           class="pond-pad"
           data-drop="pad"
           role="img"
-          aria-label="The big pad: ${t.pad}${t.on.length ? '. On it: ' + t.on.join(', ') : ''}"
+          aria-label="${tr`The big pad: ${t.pad}${t.on.length ? '. On it: ' + t.on.join(', ') : ''}`}"
         >
           <span class="pond-word">${raw(tile(PICS[t.pad], 'lg'))}<b>${t.pad}</b></span>
           <span class="pond-on">
@@ -202,7 +206,7 @@ export default {
           </span>
         </div>
       </div>
-      <div class="pond-bank" role="group" aria-label="Frogs on the bank">
+      <div class="pond-bank" role="group" aria-label="${tr`Frogs on the bank`}">
         ${t.bank.map(
           w =>
             html`<button
@@ -211,7 +215,7 @@ export default {
               data-act="hop"
               data-arg="${w}"
               data-drag="${w}"
-              aria-label="Frog: ${w}"
+              aria-label="${tr`Frog: ${w}`}"
               ${t.sung ? 'disabled' : ''}
             >
               <span class="pond-bubble">${raw(tile(PICS[w], 'sm'))}<b>${w}</b></span>
@@ -235,7 +239,7 @@ export default {
         st.sayNow = `${[t.pad, ...t.on].join(', ')}!`;
         return 'right';
       }
-      st.sayNow = t.song ? `${t.pad}, ${w}. That's the next line!` : `${t.pad}, ${w}. Hop!`;
+      st.sayNow = t.song ? tr`${t.pad}, ${w}. That's the next line!` : tr`${t.pad}, ${w}. Hop!`;
       return 'step';
     }
   },
@@ -244,12 +248,12 @@ export default {
   },
   // The finished turn: the pond sings the rhyme, or (ages 8–12) the friend sings the verse they wrote.
   doneSay(t) {
-    if (!t.song) return `${[t.pad, ...t.on].join(', ')}! Ribbit! ${this.praise(t)}`;
+    if (!t.song) return tr`${[t.pad, ...t.on].join(', ')}! Ribbit! ${this.praise(t)}`;
     const verse = [line(t.pad, true), ...t.on.map(w => line(w))].map(l => `${l.lead} ${l.w}`).join(', ');
-    return `${t.friend} sings: “${verse}.” ${this.praise(t)}`;
+    return tr`${t.friend} sings: “${verse}.” ${this.praise(t)}`;
   },
   linger: t => (t.song ? 1200 : 700),
-  praise: t => `${[t.pad, ...t.rhyme].join(', ')}: they all rhyme.`
+  praise: t => tr`${[t.pad, ...t.rhyme].join(', ')}: they all rhyme.`
 };
 
 /** Ages 8–12: the friend's song sheet. Each rhyming word card the child puts in becomes the next line. */
@@ -261,13 +265,13 @@ function songView(t, st) {
       class="lyr-sheet"
       data-drop="pad"
       role="img"
-      aria-label="${t.friend}’s song: ${lines.map(l => `${l.lead} ${l.w}`).join('. ')}${t.sung
-        ? ''
-        : '. The next line is empty'}"
+      aria-label="${tr`${t.friend}’s song: ${lines.map(l => `${l.lead} ${l.w}`).join('. ')}${
+        t.sung ? '' : '. The next line is empty'
+      }`}"
     >
       <div class="lyr-head">
         ${raw(kidHead(kid, '8-12', 'lyr-face'))}
-        <b>${t.friend}’s song</b>
+        <b>${tr`${t.friend}’s song`}</b>
         <span class="lyr-note" aria-hidden="true">♪</span>
       </div>
       <ol class="lyr-lines">
@@ -279,10 +283,12 @@ function songView(t, st) {
         )}
         ${t.sung
           ? ''
-          : html`<li class="lyr-line lyr-gap" aria-hidden="true">… a word that rhymes with ${t.pad}</li>`}
+          : html`<li class="lyr-line lyr-gap" aria-hidden="true">
+              ${tr`… a word that rhymes with ${t.pad}`}
+            </li>`}
       </ol>
     </div>
-    <div class="lyr-cards" role="group" aria-label="Word cards">
+    <div class="lyr-cards" role="group" aria-label="${tr`Word cards`}">
       ${t.bank.map(
         w =>
           html`<button
@@ -291,7 +297,7 @@ function songView(t, st) {
             data-act="hop"
             data-arg="${w}"
             data-drag="${w}"
-            aria-label="Word card: ${w}"
+            aria-label="${tr`Word card: ${w}`}"
             ${t.sung ? 'disabled' : ''}
           >
             ${raw(tile(PICS[w], 'sm'))}<b>${w}</b> ${keptTick(t.on.includes(w))}
