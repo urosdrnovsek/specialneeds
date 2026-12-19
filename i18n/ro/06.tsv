@@ -1979,3 +1979,96 @@ b1d9e5ec	Dau mâna
 46e156ff	Cineva scrie ceva urât despre Mia pe grupul de chat al clasei.
 9765c8b5	Ceva care ajută: {0}.
 5bea1a86	Îmi strâng mâinile
+71de1460	, de la {0} la {1}
+94f1b5d5	, aici e pionul tău
+a03d500a	{1} {0}, pus de {2}
+7e43c236	{0}: orice culoare e bună.
+e637eac2	{0}: {1} din {2}
+f9d02c9e	{0}. Pune pionul pe {1}.
+d8a5fc92	{0}. Mai învârte o dată!
+7fc3f160	{0}Du pionul până la {1}! Învârte roata.
+caae2f4a	{0}E rândul tău: învârte!
+ff2ee6d3	{box}: {a}: {na}, {b}: {nb}, goale: {ne}
+39e5a2f6	{"one":"{n} zecime","few":"{n} zecimi","other":"{n} de zecimi"}
+d6bf928f	⭐ Dă steaua {0}
+b2d2f895	Un {1} {0}! Acum dă mai departe steaua.
+33c8b2f1	un turn
+af72b4ab	un tren
+c1388282	la capăt
+25679038	Opțiunile se aprind pe rând; apăsați Spațiu sau Enter (sau un comutator setat așa) pentru a alege.
+311ce145	Alegere proprie
+beedfdb7	Numără mai departe de aici ({0}): {1}.
+2723fc42	Mai mult timp: scanare mai lentă cu comutatorul, oprire mai lungă pentru alegere, pauze mai lungi între rânduri
+07f1d53b	Mai puține opțiuni deodată (adesea două) și un ecran mai simplu
+4c6ac953	Ajunge la {0}
+7f5daa16	Dă steaua celuilalt jucător.
+ca7ea144	Adult: dați steaua înapoi copilului.
+7fc2f620	Rândul adultului. Adult: alegeți un {0} și puneți-l {1}.
+31f951f4	Rândul adultului. Adult: alegeți un {0} și puneți-l jos.
+2aa7210e	în coș
+2245d5ef	în cutie
+5da3f465	Butoane mari: butoane și imagini mai mari, cu mai mult spațiu între ele
+a8fb4507	Privire sau oprire
+e02ec606	Fă un monstru {0}{1}.
+766c7dff	Fă un monstru{0}.
+164337c8	A avut nevoie de puțină îndrumare
+7ccf8a7c	Acum dă steaua adultului tău.
+da5606c9	Pistă cu numere{0}
+81c361bc	Partenerul arată
+afe1e6e2	Indicare asistată de partener
+828ae05f	Arată ultimul {1}, cel {0}.
+8590a781	Dacă lăsați indicatorul pe o opțiune circa o secundă, aceasta se alege (privire și indicatoare de cap).
+41fc3726	Mai întâi învârte roata.
+0658fb9c	Strânge… și dă drumul
+952f3754	Start
+070074c3	Începe de la {0}.
+46ae3d7c	Fă un pas
+5e56e88e	Atingeri și trageri. Fiecare tragere merge și prin atingere, apoi atingere.
+a747615c	Ursulețul e la final! Acum termină și tu.
+a79b5f30	Ursulețul învârte {0}, până la {1}. E rândul tău!
+5b833ec6	Ursulețul a învârtit {0}, până la {1}.
+68767475	Ursulețul: {0}
+2cb0e942	Îi spun unui adult
+85951d1f	Acest {0} era deja acolo. Care e cel nou?
+6d649afd	Iată: {0}! Joacă-te.
+bc8ca9e9	copilului
+d856ce2a	Copilul arată, privește, semnează, spune sau își folosește mijlocul de comunicare; un adult atinge acea opțiune.
+3a801769	Sună alarma de incendiu. E foarte, foarte tare.
+dc1f8d80	adult
+4fb950e6	Adultul
+6705b1b4	adultului
+abd21808	Apoi: pictură
+ec1bbf1a	Azi e un profesor nou și totul e altfel.
+f00d5f44	Mâine e dictare și pe Noah îl strânge burtica.
+1c0909df	Arunc lucruri
+a0e99d34	Aruncatul lucrurilor poate răni pe cineva sau poate strica ceva.
+e1d05716	Mi-a spus răspunsul și l-am apăsat eu
+f6b49624	Prea mult ca să pot gândi
+bb5c2c27	Atingere sau mouse
+a658195d	pistă de la 0 la 1 în zecimi
+69e1022a	pistă de la 10 la 20
+7cd354dd	pistă de la 20 la 30
+5cee8e74	pistă de la minus 5 la 5 (trecând prin zero)
+1a57650f	pistă până la {0}
+bb4693e0	Steaua rândului
+f17e38a1	Supărat
+65ca9da1	Foarte supărat
+d065a008	Stai: e rândul adultului. Steaua arată al cui e rândul.
+e28c5dc6	Stai: e rândul tău. Steaua arată al cui e rândul.
+c6853ff3	Am lucrat împreună
+6b8098fb	Ce ar putea ajuta?
+251d5486	Ce a adăugat adultul tău? Arată noul {0}.
+5b484e01	Da! Adultul a adăugat un {1} {0}.
+8af56de6	tine
+905cb326	Tu
+09ff1209	Gata: {0}! Împreună, pe rând: {1} × {2}!
+076fe746	De obicei nu găsești asta {1}: {0}.
+4b9b15ac	Se găsește {0}.
+6f1d1111	Se găsește…
+babeeb67	Ai ajuns la {0}! Bine jucat. Ursulețul spune: „Joc frumos!”
+102e58cb	Ai învârtit {0}
+5dd174df	{"one":"Ai învârtit {amount}. Mută {n} pătrățel. Numără pe drum.","few":"Ai învârtit {amount}. Mută {n} pătrățele. Numără pe drum.","other":"Ai învârtit {amount}. Mută {n} de pătrățele. Numără pe drum."}
+5369bd39	Pionul tău, la start{0}
+0a4218a0	E rândul tău! Alege un {0} și pune-l {1}.
+174b9aec	E rândul tău! Alege un {0} și pune-l jos.
+7061c1dd	minus {0}

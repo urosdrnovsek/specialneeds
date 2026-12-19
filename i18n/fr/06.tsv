@@ -1979,3 +1979,96 @@ b1d9e5ec	Se serrer la main
 46e156ff	Quelqu’un écrit quelque chose de méchant sur Mia dans le groupe de discussion de la classe.
 9765c8b5	Quelque chose qui aide : {0}.
 5bea1a86	Serrer mes mains
+71de1460	, de {0} à {1}
+94f1b5d5	, ton pion est ici
+a03d500a	{1} {0}, posé par {2}
+7e43c236	{0} : n’importe quelle couleur.
+e637eac2	{0} : {1} sur {2}
+f9d02c9e	{0}. Pose le pion sur {1}.
+d8a5fc92	{0}. Fais encore tourner !
+7fc3f160	{0}Amène ton pion jusqu’à {1} ! Fais tourner la roue.
+caae2f4a	{0}À toi : fais tourner !
+ff2ee6d3	{box} : {a} : {na}, {b} : {nb}, vides : {ne}
+39e5a2f6	{"one":"{n} dixième","other":"{n} dixièmes"}
+d6bf928f	⭐ Passe l’étoile {0}
+b2d2f895	Un {1} {0} ! Maintenant, passe l’étoile.
+33c8b2f1	une tour
+af72b4ab	un train
+c1388282	au bout
+25679038	Les choix s’allument un par un ; appuyez sur Espace ou Entrée (ou sur un contacteur réglé ainsi) pour choisir.
+311ce145	Choix autonome
+beedfdb7	Compte à partir d’ici ({0}) : {1}.
+2723fc42	Plus de temps : défilement plus lent au contacteur, pause plus longue pour choisir, pauses plus longues entre les tours
+07f1d53b	Moins de choix à la fois (souvent deux) et un écran plus simple
+4c6ac953	Arrive à {0}
+7f5daa16	Donne l’étoile à l’autre joueur.
+ca7ea144	Adulte : rendez l’étoile à l’enfant.
+7fc2f620	Au tour de l’adulte. Adulte : choisissez un {0} et posez-le {1}.
+31f951f4	Au tour de l’adulte. Adulte : choisissez un {0} et posez-le.
+2aa7210e	dans le panier
+2245d5ef	dans la boîte
+5da3f465	Grandes cibles : boutons et images plus grands, plus espacés
+a8fb4507	Regard ou pause
+e02ec606	Fais un monstre {0}{1}.
+766c7dff	Fais un monstre{0}.
+164337c8	A eu besoin d’un peu d’aide
+7ccf8a7c	Passe maintenant l’étoile à ton adulte.
+da5606c9	Piste des nombres{0}
+81c361bc	Le partenaire pointe
+afe1e6e2	Pointage assisté par un partenaire
+828ae05f	Montre le {1} {0}, le dernier.
+8590a781	Laisser le pointeur environ une seconde sur un choix le sélectionne (commande oculaire et pointeurs de tête).
+41fc3726	Fais d’abord tourner la roue.
+0658fb9c	Serre… et relâche
+952f3754	Départ
+070074c3	Commence à {0}.
+46ae3d7c	Fais un pas
+5e56e88e	Touchers et glissers. Chaque glisser fonctionne aussi en touchant, puis en touchant.
+a747615c	Nounours est à l’arrivée ! Maintenant, finis toi aussi.
+a79b5f30	Nounours fait {0}, jusqu’à {1}. À toi !
+5b833ec6	Nounours a fait {0}, jusqu’à {1}.
+68767475	Nounours : {0}
+2cb0e942	Le dire à un adulte
+85951d1f	Ce {0} était déjà là. Lequel est nouveau ?
+6d649afd	Voilà : {0} ! Joue avec.
+bc8ca9e9	à l’enfant
+d856ce2a	L’enfant pointe, regarde, signe, dit ou utilise son aide à la communication ; un adulte touche ce choix.
+3a801769	L’alarme incendie sonne. Elle est très, très forte.
+dc1f8d80	l’adulte
+4fb950e6	L’adulte
+6705b1b4	à l’adulte
+abd21808	Ensuite : peinture
+ec1bbf1a	Aujourd’hui, il y a un nouvel enseignant et tout est différent.
+f00d5f44	Demain, il y a une dictée et Noah a le ventre noué.
+1c0909df	Lancer des objets
+a0e99d34	Lancer des objets peut blesser quelqu’un ou casser quelque chose.
+e1d05716	M’a dit sa réponse et je l’ai touchée
+f6b49624	Trop fort pour réfléchir
+bb5c2c27	Toucher ou souris
+a658195d	piste de 0 à 1 en dixièmes
+69e1022a	piste de 10 à 20
+7cd354dd	piste de 20 à 30
+5cee8e74	piste de moins 5 à 5 (en passant par zéro)
+1a57650f	piste jusqu’à {0}
+bb4693e0	Étoile du tour
+f17e38a1	Contrarié
+65ca9da1	Très contrarié
+d065a008	Attends : c’est le tour de l’adulte. L’étoile montre à qui c’est le tour.
+e28c5dc6	Attends : c’est ton tour. L’étoile montre à qui c’est le tour.
+c6853ff3	Nous l’avons fait ensemble
+6b8098fb	Qu’est-ce qui pourrait aider ?
+251d5486	Qu’a ajouté ton adulte ? Montre le nouveau {0}.
+5b484e01	Oui ! L’adulte a ajouté un {1} {0}.
+8af56de6	toi
+905cb326	Toi
+09ff1209	Bravo : {0} ! Ensemble, chacun son tour : {1} × {2} !
+076fe746	On ne trouve pas ça d’habitude {1} : {0}.
+4b9b15ac	On trouve ça {0}.
+6f1d1111	On trouve ça…
+babeeb67	Tu as atteint {0} ! Bien joué. Nounours dit : « Belle partie ! »
+102e58cb	Tu as fait {0}
+5dd174df	{"one":"Tu as fait {amount}. Avance de {n} case. Compte les nombres en avançant.","other":"Tu as fait {amount}. Avance de {n} cases. Compte les nombres en avançant."}
+5369bd39	Ton pion, au départ{0}
+0a4218a0	À toi ! Choisis un {0} et pose-le {1}.
+174b9aec	À toi ! Choisis un {0} et pose-le.
+7061c1dd	moins {0}

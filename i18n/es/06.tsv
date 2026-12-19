@@ -1979,3 +1979,96 @@ b1d9e5ec	Darse la mano
 46e156ff	Alguien escribe algo feo sobre Mia en el chat de grupo de la clase.
 9765c8b5	Algo que ayuda: {0}.
 5bea1a86	Apretar las manos
+71de1460	, de {0} a {1}
+94f1b5d5	, aquí está tu ficha
+a03d500a	{1} {0}, puesto por {2}
+7e43c236	{0}: cualquier color vale.
+e637eac2	{0}: {1} de {2}
+f9d02c9e	{0}. Pon la ficha en el {1}.
+d8a5fc92	{0}. ¡Gira otra vez!
+7fc3f160	{0}¡Lleva tu ficha hasta el {1}! Gira la ruleta.
+caae2f4a	{0}Te toca: ¡gira!
+ff2ee6d3	{box}: {a}: {na}, {b}: {nb}, vacías: {ne}
+39e5a2f6	{"one":"{n} décima","other":"{n} décimas"}
+d6bf928f	⭐ Pasa la estrella {0}
+b2d2f895	¡Un {1} {0}! Ahora pasa la estrella.
+33c8b2f1	una torre
+af72b4ab	un tren
+c1388282	al final
+25679038	Las opciones se iluminan una a una; pulsa Espacio o Intro (o un pulsador configurado así) para elegir.
+311ce145	Elección propia
+beedfdb7	Cuenta desde aquí ({0}): {1}.
+2723fc42	Más tiempo: barrido más lento con pulsador, más reposo para elegir, pausas más largas entre turnos
+07f1d53b	Menos opciones a la vez (a menudo dos) y una pantalla más sencilla
+4c6ac953	Llega al {0}
+7f5daa16	Dale la estrella al otro jugador.
+ca7ea144	Adulto: devuelve la estrella al niño.
+7fc2f620	Turno del adulto. Adulto: elige un {0} y ponlo {1}.
+31f951f4	Turno del adulto. Adulto: elige un {0} y ponlo.
+2aa7210e	en la cesta
+2245d5ef	en la caja
+5da3f465	Botones grandes: botones e imágenes más grandes, con más espacio entre ellos
+a8fb4507	Mirada o reposo
+e02ec606	Haz un monstruo {0}{1}.
+766c7dff	Haz un monstruo{0}.
+164337c8	Necesitó algo de guía
+7ccf8a7c	Ahora pasa la estrella a tu adulto.
+da5606c9	Pista de números{0}
+81c361bc	El acompañante señala
+afe1e6e2	Señalar con ayuda de un acompañante
+828ae05f	Señala el {1} {0}, el último.
+8590a781	Dejar el puntero sobre una opción durante un segundo la elige (mirada y punteros de cabeza).
+41fc3726	Primero gira la ruleta.
+0658fb9c	Aprieta… y suelta
+952f3754	Salida
+070074c3	Empieza en el {0}.
+46ae3d7c	Da un paso
+5e56e88e	Toques y arrastres. Cada arrastre también funciona como tocar y luego tocar.
+a747615c	¡Osito está en la meta! Ahora termina tú también.
+a79b5f30	Osito saca {0}, hasta el {1}. ¡Te toca!
+5b833ec6	Osito sacó {0}, hasta el {1}.
+68767475	Osito: {0}
+2cb0e942	Decírselo a un adulto
+85951d1f	Ese {0} ya estaba. ¿Cuál es el nuevo?
+6d649afd	¡Aquí está: {0}! A jugar.
+bc8ca9e9	al niño
+d856ce2a	El niño señala, mira, signa, dice o usa su sistema de comunicación; un adulto toca esa opción.
+3a801769	Suena la alarma de incendios. Es muy, muy fuerte.
+dc1f8d80	el adulto
+4fb950e6	El adulto
+6705b1b4	al adulto
+abd21808	Después: pintura
+ec1bbf1a	Hoy hay un profesor nuevo y todo es diferente.
+f00d5f44	Mañana hay un dictado y Noah tiene un nudo en la barriga.
+1c0909df	Tirar cosas
+a0e99d34	Tirar cosas puede hacer daño a alguien o romper algo.
+e1d05716	Me dijo su respuesta y yo la pulsé
+f6b49624	Demasiado para pensar
+bb5c2c27	Táctil o ratón
+a658195d	pista del 0 al 1 en décimas
+69e1022a	pista del 10 al 20
+7cd354dd	pista del 20 al 30
+5cee8e74	pista del menos 5 al 5 (pasando por el cero)
+1a57650f	pista hasta el {0}
+bb4693e0	Estrella de turno
+f17e38a1	Molesto
+65ca9da1	Muy molesto
+d065a008	Espera: es el turno del adulto. La estrella muestra de quién es el turno.
+e28c5dc6	Espera: es tu turno. La estrella muestra de quién es el turno.
+c6853ff3	Lo hicimos juntos
+6b8098fb	¿Qué podría ayudar?
+251d5486	¿Qué añadió tu adulto? Señala el {0} nuevo.
+5b484e01	¡Sí! El adulto añadió un {1} {0}.
+8af56de6	ti
+905cb326	Tú
+09ff1209	¡Listo: {0}! Por turnos: {1} × {2}.
+076fe746	Esto no suele estar {1}: {0}.
+4b9b15ac	Se encuentra {0}.
+6f1d1111	Se encuentra…
+babeeb67	¡Llegaste al {0}! Bien jugado. Osito dice: «¡Buen juego!»
+102e58cb	Sacaste {0}
+5dd174df	{"one":"Sacaste {amount}. Avanza {n} casilla. Cuenta los números al avanzar.","other":"Sacaste {amount}. Avanza {n} casillas. Cuenta los números al avanzar."}
+5369bd39	Tu ficha, en la salida{0}
+0a4218a0	¡Te toca! Elige un {0} y ponlo {1}.
+174b9aec	¡Te toca! Elige un {0} y ponlo.
+7061c1dd	menos {0}

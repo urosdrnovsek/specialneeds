@@ -1979,3 +1979,96 @@ b1d9e5ec	Rukujem se
 46e156ff	Netko u razrednoj grupi za dopisivanje napiše nešto ružno o Miji.
 9765c8b5	Nešto što pomaže: {0}.
 5bea1a86	Stisnem dlanove
+71de1460	, od {0} do {1}
+94f1b5d5	, ovdje je tvoja figura
+a03d500a	{1} ({0}), tko: {2}
+7e43c236	{0}: bilo koja boja je u redu.
+e637eac2	{0}: {1} od {2}
+f9d02c9e	{0}. Stavi figuru na {1}.
+d8a5fc92	{0}. Zavrti opet!
+7fc3f160	{0}Dovedi figuru do {1}! Zavrti kolo.
+caae2f4a	{0}Ti si na redu: zavrti!
+ff2ee6d3	{box}: {a}: {na}, {b}: {nb}, prazno: {ne}
+39e5a2f6	{"one":"{n} desetinka","few":"{n} desetinke","other":"{n} desetinki"}
+d6bf928f	⭐ Dodaj zvijezdu {0}
+b2d2f895	Super: {1} ({0})! Sad dodaj zvijezdu.
+33c8b2f1	toranj
+af72b4ab	vlak
+c1388282	na kraj
+25679038	Izbori svijetle jedan po jedan; za odabir pritisnite razmaknicu ili Enter (ili prekidač postavljen na to).
+311ce145	Samostalan izbor
+beedfdb7	Broji dalje odavde ({0}): {1}.
+2723fc42	Više vremena: sporije skeniranje prekidačem, dulje zadržavanje za odabir, dulje stanke između poteza
+07f1d53b	Manje izbora odjednom (često dva) i jednostavniji zaslon
+4c6ac953	Dođi do {0}
+7f5daa16	Daj zvijezdu drugom igraču.
+ca7ea144	Odrasla osoba: vratite zvijezdu djetetu.
+7fc2f620	Na redu je odrasla osoba. Odrasla osoba: uzmite komad ({0}) i stavite ga {1}.
+31f951f4	Na redu je odrasla osoba. Odrasla osoba: uzmite komad ({0}) i stavite ga.
+2aa7210e	u košaru
+2245d5ef	u kutiju
+5da3f465	Veliki gumbi: veći gumbi i slike s više razmaka između njih
+a8fb4507	Pogled ili zadržavanje
+e02ec606	Napravi čudovište{1}. Boja: {0}.
+766c7dff	Napravi čudovište{0}.
+164337c8	Trebalo je malo vođenja
+7ccf8a7c	Sad dodaj zvijezdu odrasloj osobi.
+da5606c9	Brojevna staza{0}
+81c361bc	Pokazuje partner
+afe1e6e2	Pokazivanje uz pomoć partnera
+828ae05f	Pokaži zadnji komad ({1}, {0}).
+8590a781	Ako pokazivač ostane na izboru oko sekundu, izbor se odabire (pogled i pokazivači glavom).
+41fc3726	Najprije zavrti kolo.
+0658fb9c	Stisni… i pusti
+952f3754	Početak
+070074c3	Počni od {0}.
+46ae3d7c	Napravi korak
+5e56e88e	Dodiri i povlačenja. Svako povlačenje radi i kao dodir, pa dodir.
+a747615c	Medo je na cilju! Sad završi i ti.
+a79b5f30	Medo vrti {0}, do {1}. Ti si na redu!
+5b833ec6	Medo: {0}, do {1}.
+68767475	Medo: {0}
+2cb0e942	Kažem odrasloj osobi
+85951d1f	Taj komad ({0}) već je bio tamo. Koji je novi?
+6d649afd	Evo: {0}! Igraj se.
+bc8ca9e9	djetetu
+d856ce2a	Dijete pokaže, pogleda, pokaže znakom, kaže ili upotrijebi svoje komunikacijsko pomagalo; odrasla osoba dodirne taj izbor.
+3a801769	Zvoni protupožarni alarm. Jako, jako je glasan.
+dc1f8d80	odrasla osoba
+4fb950e6	Odrasla osoba
+6705b1b4	odrasloj osobi
+abd21808	Zatim: slikanje
+ec1bbf1a	Danas je tu novi učitelj i sve je drukčije.
+f00d5f44	Sutra je diktat i Noahu se steže trbuščić.
+1c0909df	Bacam stvari
+a0e99d34	Bacanje stvari može nekoga ozlijediti ili nešto razbiti.
+e1d05716	Dijete kaže odgovor, ja ga pritisnem
+f6b49624	Preveliko za razmišljanje
+bb5c2c27	Dodir ili miš
+a658195d	staza od 0 do 1 u desetinkama
+69e1022a	staza od 10 do 20
+7cd354dd	staza od 20 do 30
+5cee8e74	staza od minus 5 do 5 (preko nule)
+1a57650f	staza do {0}
+bb4693e0	Zvijezda reda
+f17e38a1	Uzrujano
+65ca9da1	Jako uzrujano
+d065a008	Čekaj: na redu je odrasla osoba. Zvijezda pokazuje tko je na redu.
+e28c5dc6	Čekaj: ti si na redu. Zvijezda pokazuje tko je na redu.
+c6853ff3	Zajedno, korak po korak
+6b8098fb	Što bi moglo pomoći?
+251d5486	Što je dodala odrasla osoba? Pokaži novi komad ({0}).
+5b484e01	Da! Odrasla osoba dodala je: {1} ({0}).
+8af56de6	ti
+905cb326	Ti
+09ff1209	Gotovo: {0}! Zajedno, naizmjence: {1} × {2}!
+076fe746	To obično ne nalaziš {1}: {0}.
+4b9b15ac	To nalaziš {0}.
+6f1d1111	To nalaziš…
+babeeb67	Na cilju si: {0}! Dobro odigrano. Medo kaže: „Dobra igra!”
+102e58cb	Na kolu: {0}
+5dd174df	{"one":"Na kolu: {amount}. Pomakni se {n} polje. Usput broji brojeve.","few":"Na kolu: {amount}. Pomakni se {n} polja. Usput broji brojeve.","other":"Na kolu: {amount}. Pomakni se {n} polja. Usput broji brojeve."}
+5369bd39	Tvoja figura na početku{0}
+0a4218a0	Ti si na redu! Uzmi komad ({0}) i stavi ga {1}.
+174b9aec	Ti si na redu! Uzmi komad ({0}) i stavi ga.
+7061c1dd	minus {0}

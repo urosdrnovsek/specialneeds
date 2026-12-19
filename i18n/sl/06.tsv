@@ -1979,3 +1979,96 @@ b1d9e5ec	Podam roko
 46e156ff	Nekdo v razredni skupinski klepet napiše nekaj neprijaznega o Mii.
 9765c8b5	Nekaj, kar pomaga: {0}.
 5bea1a86	Stisnem dlani
+71de1460	, od {0} do {1}
+94f1b5d5	, tu je tvoja figura
+a03d500a	{1} ({0}), kdo: {2}
+7e43c236	{0}: katera koli barva je v redu.
+e637eac2	{0}: {1} od {2}
+f9d02c9e	{0}. Postavi figuro na {1}.
+d8a5fc92	{0}. Zavrti še enkrat!
+7fc3f160	{0}Pripelji figuro do {1}! Zavrti vrtavko.
+caae2f4a	{0}Na vrsti si: zavrti!
+ff2ee6d3	{box}: {a}: {na}, {b}: {nb}, prazno: {ne}
+39e5a2f6	{"one":"{n} desetinka","two":"{n} desetinki","few":"{n} desetinke","other":"{n} desetink"}
+d6bf928f	⭐ Podaj zvezdo {0}
+b2d2f895	Super: {1} ({0})! Zdaj podaj zvezdo.
+33c8b2f1	stolp
+af72b4ab	vlak
+c1388282	na konec
+25679038	Izbire zasvetijo ena za drugo; za izbiro pritisnite preslednico ali Enter (ali stikalo, nastavljeno nanju).
+311ce145	Samostojna izbira
+beedfdb7	Štej naprej od tu ({0}): {1}.
+2723fc42	Več časa: počasnejše preklapljanje s stikalom, daljše mirovanje za izbiro, daljši premori med potezami
+07f1d53b	Manj izbir hkrati (pogosto dve) in preprostejši zaslon
+4c6ac953	Pridi do {0}
+7f5daa16	Daj zvezdo drugemu igralcu.
+ca7ea144	Odrasli: vrnite zvezdo otroku.
+7fc2f620	Na vrsti je odrasli. Odrasli: vzemite kos ({0}) in ga postavite {1}.
+31f951f4	Na vrsti je odrasli. Odrasli: vzemite kos ({0}) in ga položite.
+2aa7210e	v košaro
+2245d5ef	v škatlo
+5da3f465	Veliki gumbi: večji gumbi in slike z več prostora med njimi
+a8fb4507	Pogled ali mirovanje
+e02ec606	Naredi pošast{1}. Barva: {0}.
+766c7dff	Naredi pošast{0}.
+164337c8	Potrebnega je bilo nekaj vodenja
+7ccf8a7c	Zdaj podaj zvezdo odraslemu.
+da5606c9	Številska steza{0}
+81c361bc	Pokaže partner
+afe1e6e2	Kazanje s pomočjo partnerja
+828ae05f	Pokaži zadnji kos ({1}, {0}).
+8590a781	Če kazalec približno sekundo miruje na izbiri, se ta izbere (pogled in naglavni kazalniki).
+41fc3726	Najprej zavrti vrtavko.
+0658fb9c	Stisni … in spusti
+952f3754	Začetek
+070074c3	Začni pri {0}.
+46ae3d7c	Naredi korak
+5e56e88e	Tapi in vlečenje. Vsako vlečenje deluje tudi kot tap, nato tap.
+a747615c	Medo je že na cilju! Zdaj pridi do konca še ti.
+a79b5f30	Medo zavrti {0}, do {1}. Na vrsti si!
+5b833ec6	Medo zavrti {0}, do {1}.
+68767475	Medo: {0}
+2cb0e942	Povem odraslemu
+85951d1f	Ta kos ({0}) je bil že tam. Kateri je nov?
+6d649afd	Tu je: {0}! Igraj se.
+bc8ca9e9	otroku
+d856ce2a	Otrok pokaže, pogleda, pokaže z znakom, pove ali uporabi svoj komunikacijski pripomoček; odrasli tapne to izbiro.
+3a801769	Zazvoni požarni alarm. Zelo, zelo glasen je.
+dc1f8d80	odrasli
+4fb950e6	Odrasli
+6705b1b4	odraslemu
+abd21808	Nato: slikanje
+ec1bbf1a	Danes je v razredu nov učitelj in vse je drugače.
+f00d5f44	Jutri je narek in Noahu se trebušček stiska.
+1c0909df	Mečem stvari
+a0e99d34	Metanje stvari lahko koga poškoduje ali kaj razbije.
+e1d05716	Otrok pove odgovor, jaz ga pritisnem
+f6b49624	Preveč, da bi lahko mislil
+bb5c2c27	Dotik ali miška
+a658195d	steza od 0 do 1 v desetinkah
+69e1022a	steza od 10 do 20
+7cd354dd	steza od 20 do 30
+5cee8e74	steza od minus 5 do 5 (čez ničlo)
+1a57650f	steza do {0}
+bb4693e0	Zvezda poteze
+f17e38a1	Razburjeno
+65ca9da1	Zelo razburjeno
+d065a008	Počakaj: na vrsti je odrasli. Zvezda kaže, kdo je na vrsti.
+e28c5dc6	Počakaj: na vrsti si ti. Zvezda kaže, kdo je na vrsti.
+c6853ff3	Skupaj, korak za korakom
+6b8098fb	Kaj bi lahko pomagalo?
+251d5486	Kaj je dodal odrasli? Pokaži nov kos ({0}).
+5b484e01	Ja! Odrasli je dodal: {1} ({0}).
+8af56de6	ti
+905cb326	Ti
+09ff1209	Hura, {0} je nared! Skupaj, po vrsti: {1} × {2}!
+076fe746	Tega običajno ne najdeš {1}: {0}.
+4b9b15ac	To najdeš {0}.
+6f1d1111	To najdeš …
+babeeb67	Na cilju si: {0}! Dobro igrano. Medo pravi: »Dobra igra!«
+102e58cb	Na vrtavki: {0}
+5dd174df	{"one":"Na vrtavki: {amount}. Premakni se za {n} polje. Med potjo štej številke.","two":"Na vrtavki: {amount}. Premakni se za {n} polji. Med potjo štej številke.","few":"Na vrtavki: {amount}. Premakni se za {n} polja. Med potjo štej številke.","other":"Na vrtavki: {amount}. Premakni se za {n} polj. Med potjo štej številke."}
+5369bd39	Tvoja figura na začetku{0}
+0a4218a0	Na vrsti si! Vzemi kos ({0}) in ga postavi {1}.
+174b9aec	Na vrsti si! Vzemi kos ({0}) in ga položi.
+7061c1dd	minus {0}

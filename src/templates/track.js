@@ -6,7 +6,7 @@
 // Older children keep the same straight 10-square board with older numbers: ages 5–8 race through
 // the teens or twenties (10 to 20, 20 to 30) with a 1–3 spinner; ages 8–12 race across zero
 // (minus 5 to 5) or along tenths (0 to 1). Squares are indexed 0..n; the label is worked out.
-import { tr, localize, trn } from '../core/i18n.js';
+import { tr, localize, trn, english } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { pickTarget } from '../engine/session.js';
 import { rng } from '../core/util.js';
@@ -25,11 +25,12 @@ export const raceName = x => RACES[x]?.name || tr`track to ${x}`;
 const race = x => RACES[x] || { start: 0, n: Number(x) || 10 };
 /** What square i shows (−4, 0.3) and what is said for it (minus 4, 0.3). */
 const value = (t, i) => (t.tenths ? (t.start * 10 + i) / 10 : t.start + i);
-const fmt = v => (Number.isInteger(v) ? String(Math.abs(v)) : Math.abs(v).toFixed(1));
+/** One decimal place, with the decimal comma that every language here but English uses. */
+const dec = v => (english() ? v.toFixed(1) : v.toFixed(1).replace('.', ','));
+const fmt = v => (Number.isInteger(v) ? String(Math.abs(v)) : dec(Math.abs(v)));
 const shown = (t, i) => (value(t, i) < 0 ? '−' : '') + fmt(value(t, i));
-const spoken = (t, i) => (value(t, i) < 0 ? 'minus ' : '') + fmt(value(t, i));
-const amount = (t, k) =>
-  t.tenths ? `${(k / 10).toFixed(1)} (${trn(k, '{n} tenth', '{n} tenths')})` : String(k);
+const spoken = (t, i) => (value(t, i) < 0 ? tr`minus ${fmt(value(t, i))}` : fmt(value(t, i)));
+const amount = (t, k) => (t.tenths ? `${dec(k / 10)} (${trn(k, '{n} tenth', '{n} tenths')})` : String(k));
 const counted = (t, from, to) => {
   const nums = [];
   for (let k = from + 1; k <= to; k++) nums.push(spoken(t, k));
@@ -129,7 +130,7 @@ export default {
                 ? raw(dots(t.roll))
                 : html`<b>?</b>`}</span
           >
-          <b>${done ? tr('Home') : t.roll ? (t.tenths ? (t.roll / 10).toFixed(1) : t.roll) : tr('Spin')}</b>
+          <b>${done ? tr('Home') : t.roll ? (t.tenths ? dec(t.roll / 10) : t.roll) : tr('Spin')}</b>
         </button>
         <p class="track-goal">
           ${tr`Get to ${html`<b>${shown(t, t.end)}</b>`}`}! <span aria-hidden="true">🏁</span>

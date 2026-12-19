@@ -1979,3 +1979,96 @@ b1d9e5ec	Die Hand geben
 46e156ff	Jemand schreibt im Klassenchat etwas Gemeines über Mia.
 9765c8b5	Etwas, das hilft: {0}.
 5bea1a86	Die Hände drücken
+71de1460	, von {0} bis {1}
+94f1b5d5	, hier ist deine Spielfigur
+a03d500a	{1} in {0}, gelegt von {2}
+7e43c236	{0}: Jede Farbe ist erlaubt.
+e637eac2	{0}: {1} von {2}
+f9d02c9e	{0}. Stell die Figur auf {1}.
+d8a5fc92	{0}. Dreh noch mal!
+7fc3f160	{0}Bring deine Figur bis {1}! Dreh den Kreisel.
+caae2f4a	{0}Du bist dran: dreh!
+ff2ee6d3	{box}: {a}: {na}, {b}: {nb}, leer: {ne}
+39e5a2f6	{"one":"{n} Zehntel","other":"{n} Zehntel"}
+d6bf928f	⭐ Gib den Stern {0}
+b2d2f895	Ein {1} in {0}! Jetzt gib den Stern weiter.
+33c8b2f1	ein Turm
+af72b4ab	ein Zug
+c1388282	ans Ende
+25679038	Die Auswahlmöglichkeiten leuchten nacheinander auf; zum Auswählen Leertaste oder Eingabetaste drücken (oder einen darauf eingestellten Schalter).
+311ce145	Selbst gewählt
+beedfdb7	Zähl weiter ab hier ({0}): {1}.
+2723fc42	Mehr Zeit: langsameres Scannen mit Schalter, längeres Verweilen zum Auswählen, längere Pausen zwischen den Zügen
+07f1d53b	Weniger Auswahl auf einmal (oft zwei) und ein schlichterer Bildschirm
+4c6ac953	Komm bis {0}
+7f5daa16	Gib den Stern dem anderen Spieler.
+ca7ea144	Erwachsene: Geben Sie den Stern an das Kind zurück.
+7fc2f620	Der Erwachsene ist dran. Erwachsene: Nehmen Sie einen {0} und setzen Sie ihn {1}.
+31f951f4	Der Erwachsene ist dran. Erwachsene: Nehmen Sie einen {0} und legen Sie ihn hin.
+2aa7210e	in den Korb
+2245d5ef	in die Kiste
+5da3f465	Große Schaltflächen: größere Schaltflächen und Bilder mit mehr Abstand dazwischen
+a8fb4507	Blick oder Verweilen
+e02ec606	Mach ein Monster in {0}{1}.
+766c7dff	Mach ein Monster{0}.
+164337c8	Brauchte etwas Anleitung
+7ccf8a7c	Gib den Stern jetzt deinem Erwachsenen.
+da5606c9	Zahlenbahn{0}
+81c361bc	Partner zeigt
+afe1e6e2	Partnergestütztes Zeigen
+828ae05f	Zeig auf den {1} in {0}, den letzten.
+8590a781	Bleibt der Zeiger etwa eine Sekunde auf einer Auswahl, wird sie gewählt (Augensteuerung und Kopfmaus).
+41fc3726	Dreh zuerst den Kreisel.
+0658fb9c	Drücken … und loslassen
+952f3754	Start
+070074c3	Beginne bei {0}.
+46ae3d7c	Mach einen Schritt
+5e56e88e	Tippen und Ziehen. Jedes Ziehen geht auch als Tippen, dann Tippen.
+a747615c	Teddy ist im Ziel! Jetzt komm du auch ins Ziel.
+a79b5f30	Teddy dreht {0}, bis {1}. Du bist dran!
+5b833ec6	Teddy hat {0} gedreht, bis {1}.
+68767475	Teddy: {0}
+2cb0e942	Einem Erwachsenen sagen
+85951d1f	Dieser {0} war schon da. Welcher ist neu?
+6d649afd	Da ist es: {0}! Spiel damit.
+bc8ca9e9	dem Kind
+d856ce2a	Das Kind zeigt, schaut, gebärdet, spricht oder nutzt seine Kommunikationshilfe; ein Erwachsener tippt diese Wahl an.
+3a801769	Der Feueralarm klingelt. Er ist sehr, sehr laut.
+dc1f8d80	dem Erwachsenen
+4fb950e6	Der Erwachsene
+6705b1b4	dem Erwachsenen
+abd21808	Dann: Malen
+ec1bbf1a	Heute ist eine neue Lehrkraft da, und alles ist anders.
+f00d5f44	Morgen ist ein Diktat, und Noahs Bauch fühlt sich eng an.
+1c0909df	Sachen werfen
+a0e99d34	Sachen werfen kann jemanden verletzen oder etwas kaputt machen.
+e1d05716	Hat mir die Antwort gesagt, und ich habe sie gedrückt
+f6b49624	Zu groß zum Denken
+bb5c2c27	Touch oder Maus
+a658195d	Bahn von 0 bis 1 in Zehnteln
+69e1022a	Bahn von 10 bis 20
+7cd354dd	Bahn von 20 bis 30
+5cee8e74	Bahn von minus 5 bis 5 (über null)
+1a57650f	Bahn bis {0}
+bb4693e0	Dran-Stern
+f17e38a1	Aufgeregt
+65ca9da1	Sehr aufgeregt
+d065a008	Warte: Der Erwachsene ist dran. Der Stern zeigt, wer dran ist.
+e28c5dc6	Warte: Du bist dran. Der Stern zeigt, wer dran ist.
+c6853ff3	Wir haben es zusammen gelöst
+6b8098fb	Was könnte helfen?
+251d5486	Was hat dein Erwachsener dazugelegt? Zeig den neuen {0}.
+5b484e01	Ja! Der Erwachsene hat einen {1} in {0} dazugelegt.
+8af56de6	dir
+905cb326	Du
+09ff1209	Geschafft: {0}! Zusammen, abwechselnd: {1} × {2}!
+076fe746	Das findet man normalerweise nicht {1}: {0}.
+4b9b15ac	Man findet es {0}.
+6f1d1111	Man findet es …
+babeeb67	Du bist bei {0}! Gut gespielt. Teddy sagt: „Gutes Spiel!“
+102e58cb	Du hast {0} gedreht
+5dd174df	{"one":"Du hast {amount} gedreht. Geh {n} Feld weiter. Zähl die Zahlen unterwegs.","other":"Du hast {amount} gedreht. Geh {n} Felder weiter. Zähl die Zahlen unterwegs."}
+5369bd39	Deine Figur, am Start{0}
+0a4218a0	Du bist dran! Nimm einen {0} und setz ihn {1}.
+174b9aec	Du bist dran! Nimm einen {0} und leg ihn hin.
+7061c1dd	minus {0}

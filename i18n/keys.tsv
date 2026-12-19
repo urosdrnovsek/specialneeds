@@ -1923,6 +1923,7 @@ e7843a3e	Mia points to the banana. A point is an answer. So is a long look, a re
 01a6483e	Milkshakes	src/templates/lab/budget.js
 2ac9f978	Mine too!	src/art/choices.js
 647e0003	MINE!	src/art/choices.js
+7061c1dd	minus {0}	src/templates/track.js
 63008cf5	Mission lab	src/screens/entrance.js
 da29732e	Mission lab · ages 8–12	src/screens/games.js
 268dac46	Mission lab games with their own look, plus harder versions of the others	src/core/age.js
