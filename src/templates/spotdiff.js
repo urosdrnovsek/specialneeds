@@ -50,7 +50,7 @@ const THINGS = [
   'trumpet',
   'basket'
 ];
-const where = i => tr`${i < 4 ? 'top' : 'bottom'} shelf`;
+const where = i => (i < 4 ? tr('top shelf') : tr('bottom shelf'));
 
 export default {
   id: 'spot',
@@ -95,7 +95,7 @@ export default {
             style="left:${((x - 44) / 400) * 100}%;top:${((y - 80) / 250) * 100}%"
             data-act="look"
             data-arg="${i}"
-            aria-label="${tr`${where(i)}, place ${(i % 4) + 1}: ${id ? label(id) : 'nothing'}`}"
+            aria-label="${tr`${where(i)}, place ${(i % 4) + 1}: ${id ? label(id) : tr('nothing')}`}"
           >
             ${id ? picture(id) : ''}
           </button>`;

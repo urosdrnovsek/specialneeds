@@ -61,7 +61,7 @@ export default {
     const total = sum(t);
     return Object.keys(t.basket).length
       ? tr`Total ${total}. Budget ${t.limit}.`
-      : tr`Party plan! Get one ${t.need.join(', one ')}. Spend ${t.limit} or less.`;
+      : tr`Party plan! Get ${t.need.map(c => tr('one {thing}', { thing: term(c) })).join(', ')}. Spend ${t.limit} or less.`;
   },
   model(t) {
     const total = sum(t);

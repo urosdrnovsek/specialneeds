@@ -156,7 +156,7 @@ export default {
         data-drop="pack"
         role="img"
         aria-label="${tr`The backpack list: ${t.need
-          .map(id => label(id) + (t.found.includes(id) ? ' found' : ''))
+          .map(id => (t.found.includes(id) ? tr('{thing}: found', { thing: label(id) }) : label(id)))
           .join(', ')}`}"
       >
         <span class="scout-bag" aria-hidden="true">${raw(BAG)}</span>

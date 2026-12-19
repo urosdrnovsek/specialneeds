@@ -11,7 +11,7 @@
 // Ages 8–12 play in the art club's studio, and a friend (the one whose course it is) helps instead
 // of Teddy.
 // Every answer is a good one. The grown-up can see which way the child chose (it is kept with the turn).
-import { tr, localize } from '../core/i18n.js';
+import { tr, localize, N } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { pickTarget } from '../engine/session.js';
 import { bandOf } from '../core/age.js';
@@ -217,6 +217,9 @@ function roomArt(t) {
 }
 
 const tray = t => t.tool;
+/** The tool's name in the app's language. */
+const TOOL_NAME = { brush: N('brush'), can: N('watering can'), sponge: N('sponge'), cup: N('cup') };
+const toolWord = id => tr(TOOL_NAME[id] || id);
 /** Who helps: Teddy, or (ages 8–12) the friend in the art studio. */
 const helper = t => (t.helper && KIDS.find(k => k.id === t.helper)?.name) || tr('Teddy');
 export default {
@@ -248,12 +251,16 @@ export default {
     if (t.phase === 'choose') return tr`${s.problem} What will you do?`;
     if (t.phase === 'look') return tr`${helper(t)}: “Let’s look together. Where could it be?”`;
     const verb = s.doing === 'paint' ? tr('Paint the picture') : tr('Water the plants'),
-      toolName = t.tool === 'can' ? 'watering can' : t.tool,
-      part = s.doing === 'paint' ? 'part' : 'plant';
-    if (t.done.length || t.held) return tr`${verb}: tap the next ${part}, or drag the ${toolName} there.`;
+      toolName = toolWord(t.tool);
+    if (t.done.length || t.held)
+      return s.doing === 'paint'
+        ? tr`${verb}: tap the next part, or drag the ${toolName} there.`
+        : tr`${verb}: tap the next plant, or drag the ${toolName} there.`;
     const start =
       t.how === 'ask' ? tr`${helper(t)}: “Here you are!” ` : t.how === 'help' ? tr('Found it! ') : '';
-    return tr`${start}${verb} with the ${toolName}: tap it, then tap a ${part}.`;
+    return s.doing === 'paint'
+      ? tr`${start}${verb} with the ${toolName}: tap it, then tap a part.`
+      : tr`${start}${verb} with the ${toolName}: tap it, then tap a plant.`;
   },
   doneSay: t => SCENES[t.scene].done[t.how].replace('HELPER', helper(t)),
   donePic: t => (t.how === 'finish' ? actionPic('finished') : toolPic(t.tool, 'ms-done-pic')),
@@ -264,7 +271,7 @@ export default {
     if (t.phase === 'choose')
       return tr`Any of these works: “${s.ask}”, ${s.use.toLowerCase()}, ask for help, or say you are finished.`;
     if (t.phase === 'look') return tr`Look ${SPOTS[t.hidden].word.toLowerCase()}.`;
-    if (!t.held) return tr`Tap the ${t.tool === 'can' ? 'watering can' : t.tool} to pick it up.`;
+    if (!t.held) return tr`Tap the ${toolWord(t.tool)} to pick it up.`;
     const next = s.parts.find(p => t.parts.includes(p.id) && !t.done.includes(p.id));
     return next ? tr`Now tap ${next.word}.` : '';
   },
@@ -336,7 +343,7 @@ export default {
         </div>
       </div>`;
     // Using the tool on the picture (or the plants).
-    const toolName = t.tool === 'can' ? 'watering can' : t.tool;
+    const toolName = toolWord(t.tool);
     return html`<div class="ms ms-use ms-${t.scene}">
       <div class="ms-tray" role="group" aria-label="${tr`Your ${toolName}`}">
         <button
@@ -370,7 +377,7 @@ export default {
               data-drop="p:${p.id}"
               aria-label="${p.word}${done
                 ? s.doing === 'paint'
-                  ? tr`: painted with the ${t.tool}`
+                  ? tr`: painted with the ${toolWord(t.tool)}`
                   : tr(': watered, it has a flower')
                 : ''}"
             >
@@ -431,7 +438,7 @@ export default {
     msUse(t, st, part) {
       if (st.done || t.phase !== 'use' || !t.parts.includes(part)) return;
       if (!t.held) {
-        st.sayNow = tr`Pick up the ${t.tool === 'can' ? 'watering can' : t.tool} first.`;
+        st.sayNow = tr`Pick up the ${toolWord(t.tool)} first.`;
         return 'step';
       }
       if (!t.done.includes(part)) t.done.push(part);

@@ -3379,8 +3379,8 @@ function state(child = {}, goals = null) {
     assert.equal(await page.locator('.follow-steps').count(), 0, 'the steps are heard, not shown');
     await page.click('[data-act="help"]');
     const first = await page.locator('.follow-steps li').first().innerText();
-    const [, thing, where] = first.match(/the (.+?) (in the box|in the basket|to Teddy)/);
-    const place = { 'in the box': 'box', 'in the basket': 'basket', 'to Teddy': 'teddy' }[where];
+    const [, thing, where] = first.match(/the (.+?) (into the box|into the basket|to Teddy)/);
+    const place = { 'into the box': 'box', 'into the basket': 'basket', 'to Teddy': 'teddy' }[where];
     const other = ['box', 'basket', 'teddy'].find(p => p !== place);
     await page.click(`[data-act="thing"][aria-label="${thing}"]`);
     await page.click(`[data-act="place"][data-arg="${other}"]`);
@@ -5067,7 +5067,10 @@ function state(child = {}, goals = null) {
       if (run === 0) {
         await page.goto('https://spot-match.test/#/grown/progress');
         await page.waitForSelector('.asked-guessed');
-        assert.match(await page.locator('.asked-guessed').innerText(), /asked first 2 times · guessed \d/);
+        assert.match(
+          await page.locator('.asked-guessed').innerText(),
+          /asked first 2 times · guessed (once|\d+ times)/
+        );
         await axeCheck(page, 'progress asked or guessed');
       }
       assert.deepEqual(errors, []);

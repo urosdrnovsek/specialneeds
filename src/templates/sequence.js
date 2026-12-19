@@ -1,6 +1,6 @@
 // What comes next: put the picture cards of a real routine in order (first, next, last).
 // Drag a card to the next slot, or tap the card that comes next.
-import { tr, localize } from '../core/i18n.js';
+import { tr, localize, lowerFirst } from '../core/i18n.js';
 import { html } from '../core/html.js';
 import { kept, keptTick } from '../engine/keep.js';
 import { picture } from '../data/vocab.js';
@@ -91,6 +91,5 @@ export default {
     return drop === 'slot' ? this.act.card(t, st, drag) : undefined;
   },
   stepSay: t => t.steps[t.placed.length - 1]?.[1],
-  praise: t =>
-    tr`Yes! ${t.steps.map((s, i) => (i ? s[1].charAt(0).toLowerCase() + s[1].slice(1) : s[1])).join(', then ')}.`
+  praise: t => tr`Yes! ${t.steps.map((s, i) => (i ? lowerFirst(s[1]) : s[1])).join(tr(', then '))}.`
 };

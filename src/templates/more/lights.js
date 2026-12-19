@@ -7,6 +7,7 @@
 // 2011; Schmitt et al., 2015). Ages 3–5 use green and red; 5–8 get more turns; 8–12 add purple.
 // Ages 8–12 play in a club workshop instead of a playroom: a friend asks for the club's tools (hammer,
 // tape, paintbrush, screwdriver) to go on the shelves, in the toolbox or on the workbench.
+import { term } from '../../data/terms.js';
 import { tr, localize } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
@@ -161,7 +162,7 @@ export default {
         <div
           class="lt-light ${a.light} ${st.wrongId === 'still' ? 'nope' : ''}"
           role="img"
-          aria-label="${tr`The light is ${a.light}`}"
+          aria-label="${tr`The light is ${term(a.light)}`}"
         >
           ${['red', 'purple', 'green']
             .filter(c => t.step === 2 || c !== 'purple')
@@ -240,8 +241,10 @@ export default {
         st.wrongId = 'still';
         st.wrongSay =
           a.light === 'green'
-            ? tr`The light is green: green means go. Move the ${t.room === 'workshop' ? 'tool' : 'toy'}.`
-            : tr`Purple means do the opposite: move the ${t.room === 'workshop' ? 'tool' : 'toy'}.`;
+            ? tr`The light is green: green means go. ${t.room === 'workshop' ? tr('Move the tool.') : tr('Move the toy.')}`
+            : t.room === 'workshop'
+              ? tr('Purple means do the opposite: move the tool.')
+              : tr('Purple means do the opposite: move the toy.');
         return 'wrong';
       }
       return advance(t, st, tr('You stopped. Red means stop!'));
@@ -268,6 +271,6 @@ function advance(t, st, words) {
     return 'right';
   }
   const next = t.asks[t.now];
-  st.sayNow = tr`${words} New light: ${next.light}.`;
+  st.sayNow = tr`${words} New light: ${term(next.light)}.`;
   return 'step';
 }

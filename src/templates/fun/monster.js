@@ -48,7 +48,8 @@ export function orderText(order) {
     .filter(([f]) => f !== 'colour')
     .map(([f, v]) => PARTS[f].say(v));
   const list = rest.length > 1 ? tr`${rest.slice(0, -1).join(', ')} and ${rest.at(-1)}` : rest[0];
-  return tr`Make a ${colour ? term(colour) + ' ' : ''}monster${list ? tr(' with ') + list : ''}.`;
+  const extra = list ? tr(' with ') + list : '';
+  return colour ? tr`Make a ${term(colour)} monster${extra}.` : tr`Make a monster${extra}.`;
 }
 
 /** The monster, standing on the ground line (y = 190): its feet always touch the ground. Its state is

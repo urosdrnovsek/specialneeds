@@ -16,7 +16,7 @@ export const BUILDS = {
   tower: { name: 'a tower', piece: 'block', where: 'on top' },
   train: { name: 'a train', piece: 'carriage', where: 'at the end' }
 };
-localize(BUILDS, '*');
+localize(BUILDS, ['name', 'piece', 'where']);
 
 export default {
   id: 'turns',
@@ -41,11 +41,16 @@ export default {
         ? tr('Now pass the turn star to your grown-up.')
         : tr('Grown-up: pass the turn star back to the child.');
     return t.turn === 'child'
-      ? tr`Your turn! Choose a ${p} and put it ${t.pieces.length ? t.b.where : 'down'}.`
-      : tr`Grown-up’s turn. Grown-up: choose a ${p} and put it ${t.pieces.length ? t.b.where : 'down'}.`;
+      ? t.pieces.length
+        ? tr`Your turn! Choose a ${p} and put it ${t.b.where}.`
+        : tr`Your turn! Choose a ${p} and put it down.`
+      : t.pieces.length
+        ? tr`Grown-up’s turn. Grown-up: choose a ${p} and put it ${t.b.where}.`
+        : tr`Grown-up’s turn. Grown-up: choose a ${p} and put it down.`;
   },
   model(t) {
-    if (t.phase === 'look') return tr`Point to the ${t.pieces.at(-1).colour} ${t.b.piece}, the last one.`;
+    if (t.phase === 'look')
+      return tr`Point to the ${term(t.pieces.at(-1).colour)} ${t.b.piece}, the last one.`;
     if (t.phase === 'pass') return tr('Give the star to the other player.');
     return tr`${t.turn === 'child' ? tr('You') : tr('The grown-up')} can choose any colour.`;
   },
@@ -105,7 +110,7 @@ export default {
                 style="--c:${COLOURS[p.colour]}"
                 data-act="look"
                 data-arg="${i}"
-                aria-label="${tr`${term(p.colour)} ${term(t.b.piece)}, added by ${p.by === 'child' ? tr('you') : tr('the grown-up')}`}"
+                aria-label="${tr`${term(p.colour)} ${t.b.piece}, added by ${p.by === 'child' ? tr('you') : tr('the grown-up')}`}"
               ></button>`
           )}
         </div>
@@ -127,7 +132,10 @@ export default {
       const [who, colour] = String(arg).split(':');
       if (t.phase !== 'place' || !COLOURS[colour]) return;
       if (who !== t.turn) {
-        st.sayNow = tr`Wait: it is ${t.turn === 'child' ? 'your' : tr('the grown-up’s')} turn. The star shows whose turn it is.`;
+        st.sayNow =
+          t.turn === 'child'
+            ? tr('Wait: it is your turn. The star shows whose turn it is.')
+            : tr('Wait: it is the grown-up’s turn. The star shows whose turn it is.');
         return 'miss';
       }
       t.pieces.push({ by: who, colour });
@@ -137,7 +145,7 @@ export default {
         return 'say';
       }
       t.phase = 'pass';
-      st.sayNow = tr`A ${term(colour)} ${term(t.b.piece)}! Now pass the turn star.`;
+      st.sayNow = tr`A ${term(colour)} ${t.b.piece}! Now pass the turn star.`;
       return 'step';
     },
     look(t, st, arg) {
@@ -149,7 +157,7 @@ export default {
         return 'miss';
       }
       t.phase = 'pass';
-      st.sayNow = tr`Yes! The grown-up added a ${t.pieces[i].colour} ${t.b.piece}.`;
+      st.sayNow = tr`Yes! The grown-up added a ${term(t.pieces[i].colour)} ${t.b.piece}.`;
       return 'step';
     },
     pass(t) {
@@ -164,5 +172,5 @@ export default {
       return drop !== t.turn && (drop === 'child' || drop === 'adult') ? this.act.pass(t) : undefined;
     if (drop === 'build') return this.act.add(t, st, drag);
   },
-  praise: t => tr`You built ${t.b.name} together, taking turns: ${t.size} × ${term(t.b.piece)}!`
+  praise: t => tr`You built ${t.b.name} together, taking turns: ${t.size} × ${t.b.piece}!`
 };

@@ -14,7 +14,7 @@ const SAID = {
   bathroom: 'bath things',
   kitchen: 'kitchen things'
 };
-localize(SAID, '*');
+localize(SAID, Object.keys(SAID));
 const said = (goal, gid) => SAID[gid] || goal?.groups[gid]?.name.toLowerCase() || 'others';
 
 export default {

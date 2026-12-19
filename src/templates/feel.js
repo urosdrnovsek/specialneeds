@@ -107,12 +107,12 @@ export default {
   },
   say: t =>
     t.answered
-      ? tr`${t.friend.name} feels ${t.target}. What could you do? Give ${t.friend.name} a kind card.`
+      ? tr`${t.friend.name} feels ${term(t.target)}. What could you do? Give ${t.friend.name} a kind card.`
       : tr`${t.story} How does ${t.friend.name} feel?`,
   model: t =>
     t.answered
       ? tr`Kind: ${fill(HELPS[t.target].good[1], t).toLowerCase()}.`
-      : tr`${t.friend.name} feels ${t.target}. Look at the face.`,
+      : tr`${t.friend.name} feels ${term(t.target)}. Look at the face.`,
   cue: t =>
     t.answered ? '[data-act="kind"][data-arg="good"]' : `[data-act="feeling"][data-arg="${t.target}"]`,
   view(t, st) {
@@ -127,7 +127,7 @@ export default {
       ${t.answered
         ? html`<p class="feel-question">
               <span class="feel-named">${raw(feelFace(t.target))}</span> ${tr`${t.friend.name} feels`}
-              ${tr`${html`<b>${t.target}</b>`} . What could you do?`}
+              ${tr`${html`<b>${term(t.target)}</b>`} . What could you do?`}
             </p>
             <div class="feel-kinds" role="group" aria-label="${tr`What could you do?`}">
               ${t.kind.map(k => {

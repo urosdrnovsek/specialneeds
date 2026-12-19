@@ -19,7 +19,8 @@ const dir = path.join(root, 'i18n');
 const LANGS = ['sl', 'de', 'fr', 'es', 'ro', 'sk', 'hr'];
 
 // Files only used by the games offered in English only (the reading games, built on English spelling,
-// and the puppet show, built on English sentence order). Their texts are listed but no translation is required.
+// and the puppet show and market stall, built on English word order and agreement). Their texts are listed
+// but no translation is required.
 const ENGLISH_ONLY = [
   'src/templates/sounds.js',
   'src/templates/soundbox.js',
@@ -29,7 +30,8 @@ const ENGLISH_ONLY = [
   'src/templates/fun/frogs.js',
   'src/templates/more/wordchain.js',
   'src/templates/explorer/bridge.js',
-  'src/templates/more/puppets.js'
+  'src/templates/more/puppets.js',
+  'src/templates/explorer/stall.js'
 ];
 
 const idOf = text => crypto.createHash('sha1').update(text).digest('hex').slice(0, 8);
@@ -291,6 +293,25 @@ function audit(code, keys = readKeys()) {
   return { missing, unknown, wrong, count: t.size };
 }
 
+/**
+ * A translation keeps the English text's leading and trailing spaces, which join it to the words around
+ * it (" with ", "Found it! "). TSV lines are easy to trim by accident, so the spaces are put back here.
+ * A translation that starts with punctuation (":" for " with ") keeps its own start.
+ */
+const keepEdges = (en, s) => {
+  if (typeof s !== 'string') return s;
+  const lead = en.match(/^\s*/)[0],
+    trail = en.match(/\s*$/)[0];
+  let out = s;
+  if (lead && !/^\s/.test(out) && !/^[,.:;!?)]/.test(out)) out = lead + out;
+  if (trail && !/\s$/.test(out)) out += trail;
+  return out;
+};
+const withEdges = (en, v) =>
+  typeof v === 'object'
+    ? Object.fromEntries(Object.entries(v).map(([k, f]) => [k, keepEdges(en, f)]))
+    : keepEdges(en, v);
+
 /** dist/locales/<code>.json: { texts: { English: translation }, words: { id: name } }. */
 function localeJson(code, keys = readKeys()) {
   const t = readLang(code);
@@ -300,7 +321,7 @@ function localeJson(code, keys = readKeys()) {
     const got = t.get(k.id);
     if (!got) continue;
     if (k.vocab) words[k.id.slice(2)] = got.value;
-    else texts[k.text] = got.value;
+    else texts[k.text] = withEdges(k.text, got.value);
   }
   return JSON.stringify({ lang: code, texts, words });
 }

@@ -42,8 +42,8 @@ export default {
     const options = r.shuffle(state.child.calm ? used : [...used, colours.find(c => !used.includes(c))]);
     return { target, beads, shown: length - 2, options };
   },
-  say: t => tr`${t.beads.slice(0, t.shown).join(', ')}. What comes next?`,
-  model: t => tr`Next comes ${t.beads[t.shown]}.`,
+  say: t => tr`${t.beads.slice(0, t.shown).map(term).join(', ')}. What comes next?`,
+  model: t => tr`Next comes ${term(t.beads[t.shown])}.`,
   cue: t => `[data-act="bead"][data-arg="${t.beads[t.shown]}"]`,
   view(t, st) {
     return html`<div class="pattern">
@@ -94,6 +94,6 @@ export default {
   drop(t, st, drag, drop) {
     return drop === 'string' ? this.act.bead(t, st, drag) : undefined;
   },
-  stepSay: t => t.beads[t.shown - 1],
-  praise: t => tr`${t.beads.join(', ')}. You finished the pattern!`
+  stepSay: t => term(t.beads[t.shown - 1]),
+  praise: t => tr`${t.beads.map(term).join(', ')}. You finished the pattern!`
 };

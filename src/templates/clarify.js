@@ -146,7 +146,7 @@ function kitchen(t) {
           t.steps
             .slice(0, t.i)
             .map(s => name(s.id))
-            .join(', ') || 'nothing yet'
+            .join(', ') || tr('nothing yet')
         }.`
   }"><rect width="420" height="250" rx="22" fill="#fbf3e6"/><rect x="20" y="22" width="120" height="70" rx="10" fill="#e7f1f6"/><path d="M80 22V92M20 57H140" stroke="#d6c4a6" stroke-width="4"/>${bear}<rect x="0" y="166" width="420" height="12" fill="#c99a68"/><rect x="0" y="178" width="420" height="72" fill="#e3c39b"/><path d="M140 178V250M280 178V250" stroke="#d1ad80" stroke-width="3"/><ellipse cx="90" cy="130" rx="58" ry="12" fill="#c46f52"/>${inBowl}${inside}<path d="M30 130Q34 166 90 166Q146 166 150 130Q120 140 90 140Q60 140 30 130Z" fill="#e88c6a" stroke="${OUT_LINE}" stroke-width="2.5"/>${across}${dish}</svg>`;
 }

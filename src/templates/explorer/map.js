@@ -102,7 +102,7 @@ export default {
             ? tr('the treasure')
             : dug
               ? tr('a hole, just sand')
-              : 'sand';
+              : tr('sand');
         cells.push(
           thing
             ? html`<span class="map-cell land" role="img" aria-label="${name}"

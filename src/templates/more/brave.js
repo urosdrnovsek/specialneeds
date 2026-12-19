@@ -21,7 +21,7 @@ const O = '#2e3a3f';
 export const FEARS = {
   dog: {
     pic: '🐶',
-    fear: 'dogs',
+    fear: 'big dogs',
     goal: 'stroke a calm dog',
     steps: [
       ['🖼️', 'Look at a dog picture'],
@@ -177,7 +177,7 @@ export default {
         <div
           class="brave-meter"
           role="img"
-          aria-label="${tr`Worry meter: ${['none', 'tiny', 'small', 'medium', 'big', 'very big'][level]}`}"
+          aria-label="${tr`Worry meter: ${[tr('none'), tr('tiny'), tr('small'), tr('medium'), tr('big'), tr('very big')][level]}`}"
         >
           <span class="brave-fill" style="--lv:${level}"></span><b>${tr`Worry`}</b>
         </div>

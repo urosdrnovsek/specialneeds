@@ -8,7 +8,7 @@
 //  4. A friend who was not there asks one follow-up question. The child answers with a card, or in
 //     their own way (speech, sign, pointing or a communication aid) and a grown-up taps “Answered”.
 // Every story is the child's own, so no answer is wrong. The app keeps which event was told.
-import { tr, localize } from '../core/i18n.js';
+import { tr, localize, english } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { pickTarget } from '../engine/session.js';
 import { rng } from '../core/util.js';
@@ -144,7 +144,8 @@ const eventPic = id => (hasPhoto(id) ? picture(id, { photo: true, cls: 'md-photo
 function line(t, part) {
   const e = EVENTS[t.event];
   if (part === 'who') return tr`I was ${e.at} with ${t.who[1]}.`;
-  if (part === 'what') return `I ${t.what[1]}.`;
+  // Other languages translate each happening as a whole sentence (“Spustim se po toboganu”).
+  if (part === 'what') return english() ? `I ${t.what[1]}.` : `${cap(t.what[1])}.`;
   return tr`In the end, ${t.end[1]}.`;
 }
 /** The listener's question: open for older children, yes / no for the youngest. */

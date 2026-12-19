@@ -4,7 +4,7 @@
 // shown as a help (with pictures), and "Say again" always repeats them. Pick a thing up by tapping it
 // (then tap where it goes) or drag it there.
 import { term } from '../data/terms.js';
-import { tr, localize } from '../core/i18n.js';
+import { tr, localize, lowerFirst } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { picture, label } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
@@ -14,15 +14,15 @@ import { bandStep } from '../core/age.js';
 
 const THINGS = ['ball', 'cup', 'book', 'apple', 'sock', 'banana', 'hat', 'spoon', 'toy-car', 'duck'];
 const PLACES = {
-  box: { words: 'in the box', verb: 'Put' },
-  basket: { words: 'in the basket', verb: 'Put' },
+  box: { words: 'into the box', verb: 'Put' },
+  basket: { words: 'into the basket', verb: 'Put' },
   teddy: { words: 'to Teddy', verb: 'Give' }
 };
 localize(PLACES, '*');
 const stepWords = s => tr`${PLACES[s.place].verb} the ${label(s.thing)} ${PLACES[s.place].words}`;
 
 // “Put the apple in the box, then give the hat to Teddy”: one sentence, so later steps start small.
-const chain = parts => parts.map((p, i) => (i ? p.charAt(0).toLowerCase() + p.slice(1) : p)).join(', then ');
+const chain = parts => parts.map((p, i) => (i ? lowerFirst(p) : p)).join(tr(', then '));
 
 export default {
   id: 'follow',

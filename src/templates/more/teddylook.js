@@ -119,13 +119,13 @@ export default {
     const b = belief(t.moves);
     const w = who(t);
     if (t.phase === 'move')
-      return tr`Tap the ${name(t, t.at)} to pick up the ${t.toy[1]}, then tap another place.`;
+      return tr`Tap the ${name(t, t.at)} to pick up the ${term(t.toy[1])}, then tap another place.`;
     const saw = t.moves.some(m => m.seen);
     if (t.phase === 'think')
       return b === t.at
         ? tr`${w} saw you put it in the ${name(t, b)}. ${w} knows it is there.`
-        : tr`${w} last saw the ${t.toy[1]} in the ${name(t, b)}${saw ? '' : tr`: ${w} did not see you move it`}. ${w} thinks it is still there.`;
-    return tr`The ${t.toy[1]} is in the ${name(t, t.at)}.`;
+        : tr`${w} last saw the ${term(t.toy[1])} in the ${name(t, b)}${saw ? '' : tr`: ${w} did not see you move it`}. ${w} thinks it is still there.`;
+    return tr`The ${term(t.toy[1])} is in the ${name(t, t.at)}.`;
   },
   cue(t) {
     if (t.phase === 'move') {
@@ -179,7 +179,7 @@ export default {
               ${grab ? raw('data-drag="toy"') : ''}
               style="--i:${i}"
               aria-label="${name(t, id)}${grab
-                ? tr`: ${own(t)} ${t.toy[1]} is in it. Tap to pick it up.`
+                ? tr`: ${own(t)} ${term(t.toy[1])} is in it. Tap to pick it up.`
                 : ''}"
             >
               ${raw(
@@ -219,7 +219,7 @@ export default {
           return 'say';
         }
         if (!t.held) {
-          st.sayNow = tr`First pick up the ${t.toy[1]}: tap the ${name(t, t.at)}.`;
+          st.sayNow = tr`First pick up the ${term(t.toy[1])}: tap the ${name(t, t.at)}.`;
           return 'step';
         }
         const seen = t.teddy === 'window';
@@ -229,8 +229,8 @@ export default {
         if (t.kind === 'twice' && t.moves.length === 1) {
           t.teddy = 'out';
           st.sayNow = club(t)
-            ? tr`${who(t)} saw that. Now ${who(t)} goes to the lunch hall and cannot see any more. Move the ${t.toy[1]} again.`
-            : tr`Teddy saw that. Now Teddy goes to the swings: he cannot see any more. Move the ${t.toy[1]} again.`;
+            ? tr`${who(t)} saw that. Now ${who(t)} goes to the lunch hall and cannot see any more. Move the ${term(t.toy[1])} again.`
+            : tr`Teddy saw that. Now Teddy goes to the swings: he cannot see any more. Move the ${term(t.toy[1])} again.`;
           return 'step';
         }
         t.phase = 'think';

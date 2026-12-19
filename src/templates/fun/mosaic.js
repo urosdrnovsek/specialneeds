@@ -76,7 +76,7 @@ export default {
     };
   },
   say(t) {
-    if (t.held) return tr`Paint the squares that are ${t.held} on the card.`;
+    if (t.held) return tr`Paint the squares that are ${term(t.held)} on the card.`;
     return t.glass.some(Boolean)
       ? tr('Copy the card. When the window matches, let the sun in.')
       : tr('Copy the card into the window: pick a paint, then tap a square. Then let the sun in.');
@@ -84,7 +84,7 @@ export default {
   model(t) {
     const i = t.want.findIndex((c, j) => t.glass[j] !== c);
     if (i < 0) return tr('The window matches the card. Let the sun in!');
-    return tr`Row ${Math.floor(i / t.n) + 1}, square ${(i % t.n) + 1} is ${t.want[i]} on the card.`;
+    return tr`Row ${Math.floor(i / t.n) + 1}, square ${(i % t.n) + 1} is ${term(t.want[i])} on the card.`;
   },
   cue(t) {
     if (t.lit) return '';
@@ -96,7 +96,7 @@ export default {
   },
   view(t, st) {
     return html`<div class="mos ${t.lit ? 'lit' : ''}">
-      <div class="mos-card" role="img" aria-label="${tr`The card: ${t.want.join(', ')}`}">
+      <div class="mos-card" role="img" aria-label="${tr`The card: ${t.want.map(term).join(', ')}`}">
         <b>${tr`Copy this`}</b>
         <span class="mos-grid small" style="--n:${t.n}">${t.want.map(c => raw(glassSvg(c)))}</span>
       </div>
@@ -109,7 +109,7 @@ export default {
                 data-act="paint"
                 data-arg="${i}"
                 data-drop="w${i}"
-                aria-label="${tr`Row ${Math.floor(i / t.n) + 1}, square ${(i % t.n) + 1}: ${c || 'clear'}`}"
+                aria-label="${tr`Row ${Math.floor(i / t.n) + 1}, square ${(i % t.n) + 1}: ${c ? term(c) : tr('clear')}`}"
                 ${t.lit ? 'disabled' : ''}
               >
                 ${raw(glassSvg(c))}
@@ -130,7 +130,7 @@ export default {
                 data-arg="${c}"
                 data-drag="${c}"
                 aria-pressed="${t.held === c ? 'true' : 'false'}"
-                aria-label="${tr`${c} paint`}"
+                aria-label="${tr`${term(c)} paint`}"
                 ${t.lit ? 'disabled' : ''}
               >
                 <span class="tok" aria-hidden="true">${raw(glassSvg(c))}</span><span>${term(c)}</span>

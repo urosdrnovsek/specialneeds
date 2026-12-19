@@ -5,7 +5,7 @@ import { html } from '../core/html.js';
 import { tr, lowerFirst } from '../core/i18n.js';
 import { getState, update } from '../core/store.js';
 import { render } from '../core/app.js';
-import { goalById } from '../data/goals.js';
+import { goalById, offered } from '../data/goals.js';
 import { HOME_CARDS } from '../data/homecards.js';
 import { hasRehearsal } from './rehearsal.js';
 
@@ -17,7 +17,8 @@ export const doneToday = id => home().done[id] === today();
 /** The card itself. `place` is 'offer' (after a game) or 'today' (Grown-ups → Today). */
 export function homeCard(id, place) {
   const c = HOME_CARDS[id];
-  if (!c) return '';
+  // A card for a game that is only in English for now is not shown in other languages.
+  if (!c || !offered(goalById(id))) return '';
   const done = doneToday(id),
     saved = isSaved(id);
   return html`<article class="home-card" id="home-card-${id}" aria-labelledby="home-card-${id}-h">

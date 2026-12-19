@@ -207,7 +207,7 @@ export default {
                     class="bot-card in ${t.ran?.bump === i ? 'bumped' : ''}"
                     data-act="unplan"
                     data-arg="${i}"
-                    aria-label="${tr`Arrow ${i + 1}: ${MOVES[m][2]}. Tap to take it out.`}"
+                    aria-label="${tr`Arrow ${i + 1}: ${term(MOVES[m][2])}. Tap to take it out.`}"
                   >
                     ${raw(arrow(m))}
                   </button>`

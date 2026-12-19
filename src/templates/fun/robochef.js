@@ -32,6 +32,7 @@ const WORDS = {
   and: { text: 'and', pic: '➕' }
 };
 localize(WORDS, '*');
+const andWord = () => ' ' + tr('and') + ' ';
 const kid = id => KIDS.find(k => k.id === id);
 const face = (id, mood) => kidSvg(kid(id), mood).replace('viewBox="0 0 140 200"', 'viewBox="32 18 76 76"');
 const cardText = c => WORDS[c]?.text || (/^\d$/.test(c) ? c : FOODS[c]?.one || c);
@@ -119,7 +120,7 @@ export default {
         <div
           class="chef-guest ${t.served ? 'served' : ''}"
           role="img"
-          aria-label="${tr`${k.name}’s order: ${t.order.map(named).join(' and ')}`}"
+          aria-label="${tr`${k.name}’s order: ${t.order.map(named).join(andWord())}`}"
         >
           <span class="chef-face" aria-hidden="true"
             >${raw(face(t.guest, t.served ? 'happy' : st.wrongId === 'talk' ? 'surprised' : 'happy'))}</span
@@ -141,7 +142,7 @@ export default {
             : ''}"
           role="img"
           aria-label="${t.made
-            ? tr('Robo-Chef made ') + (t.made.length ? t.made.map(named).join(' and ') : 'nothing')
+            ? tr('Robo-Chef made ') + (t.made.length ? t.made.map(named).join(andWord()) : tr('nothing'))
             : tr('An empty plate')}"
         >
           ${t.made?.map(o => Array.from({ length: o.n }, () => raw(tile(FOODS[o.food].pic))))}
@@ -217,12 +218,12 @@ export default {
       if (!same(heard, t.order)) {
         st.wrongId = 'talk';
         st.wrongSay = heard.length
-          ? tr`Robo-Chef made ${heard.map(named).join(' and ')}. ${name} says: “I wanted ${t.order.map(named).join(' and ')}.”`
+          ? tr`Robo-Chef made ${heard.map(named).join(andWord())}. ${name} says: “I wanted ${t.order.map(named).join(andWord())}.”`
           : tr('Beep? Want what? Add a food card.');
         return 'wrong';
       }
       t.served = true;
-      st.sayNow = tr`Robo-Chef made ${t.order.map(named).join(' and ')}. ${name} says: “Thank you!”`;
+      st.sayNow = tr`Robo-Chef made ${t.order.map(named).join(andWord())}. ${name} says: “Thank you!”`;
       return 'right';
     }
   },

@@ -120,6 +120,8 @@ const cardPic = c => (c.startsWith('sound:') ? '🔤' : CARDS[c][0]);
 /** “a car”, “an apple”. */
 const cap = s => s[0].toUpperCase() + s.slice(1);
 const an = w => (/^[aeiou]/.test(w) ? tr('an ') : 'a ') + w;
+/** The word with its article in English (“an apple”), and the translated picture name otherwise. */
+const aWord = id => (english() ? an(id) : word(id, id));
 const cardText = c => (c.startsWith('sound:') ? `“${c.slice(6)}”` : CARDS[c][1]);
 
 export const icon = `<svg viewBox="0 0 64 64" aria-hidden="true" class="act-icon"><path d="M32 4V60M4 32H60M12 12L52 52M52 12L12 52" stroke="${O}" stroke-width="2"/><circle cx="32" cy="32" r="9" fill="none" stroke="${O}" stroke-width="2"/><circle cx="32" cy="32" r="18" fill="none" stroke="${O}" stroke-width="2"/><circle cx="32" cy="32" r="27" fill="none" stroke="${O}" stroke-width="2"/><circle cx="46" cy="18" r="5" fill="${O}"/></svg>`;
@@ -156,7 +158,7 @@ export default {
   },
   say(t) {
     if (t.held) return tr`Which thread does “${cardText(t.held)}” go on?`;
-    return tr`Spin a web for the word “${t.id}”. Put a card that fits on each thread.`;
+    return tr`Spin a web for the word “${word(t.id, t.id)}”. Put a card that fits on each thread.`;
   },
   model(t) {
     const i = t.web.findIndex(c => !c);
@@ -261,12 +263,12 @@ export default {
             : s === 'sound'
               ? tr`“${t.id}” starts with “${t.id[0]}”, not ${cardText(c)}.`
               : s === 'group'
-                ? tr`${cap(an(t.id))} is not ${cardText(c)}.`
+                ? tr`${cap(aWord(t.id))} is not ${cardText(c)}.`
                 : s === 'where'
-                  ? tr`You do not usually find ${an(t.id)} ${cardText(c)}.`
+                  ? tr`You do not usually find ${aWord(t.id)} ${cardText(c)}.`
                   : s === 'does'
-                    ? tr`Can you ${cardText(c).replace(/ it$/, '')} ${an(t.id)}? Not really!`
-                    : tr`${cap(an(t.id))} does not have ${cardText(c)}.`;
+                    ? tr`Can you ${cardText(c).replace(/ it$/, '')} ${aWord(t.id)}? Not really!`
+                    : tr`${cap(aWord(t.id))} does not have ${cardText(c)}.`;
         return 'wrong';
       }
       t.web[i] = c;
@@ -295,8 +297,7 @@ export function describe(t) {
   return t.spokes
     .map(s => {
       const c = right(w, s);
-      if (s === 'group')
-        return tr('{thing} is {group}.', { thing: english() ? cap(an(w)) : word(w, w), group: cardText(c) });
+      if (s === 'group') return tr('{thing} is {group}.', { thing: cap(aWord(w)), group: cardText(c) });
       if (s === 'where') return tr`You find it ${cardText(c)}.`;
       if (s === 'does') return tr`You can ${cardText(c)}.`;
       if (s === 'has') return tr`It has ${cardText(c)}.`;

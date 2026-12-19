@@ -29,7 +29,7 @@ const THEMES = [
     b: ['blue counter', 'blue counters', 'Blue']
   }
 ];
-localize(THEMES, '*');
+localize(THEMES, ['box', 'a', 'b']);
 
 export default {
   id: 'tenframe',
@@ -74,9 +74,14 @@ export default {
           class="tf-frame"
           data-drop="frame"
           role="img"
-          aria-label="${tr`${box}: ${t.red} ${a[2].toLowerCase()}, ${t.blue} ${b[2].toLowerCase()}, ${
-            10 - t.red - t.blue
-          } empty`}"
+          aria-label="${tr('{box}: {a}: {na}, {b}: {nb}, empty: {ne}', {
+            box,
+            a: a[2],
+            b: b[2],
+            na: t.red,
+            nb: t.blue,
+            ne: 10 - t.red - t.blue
+          })}"
         >
           ${cells.map((c, i) =>
             c === 'red' && t.phase === 'red'

@@ -4,7 +4,7 @@
 // brings back what the report describes: if it fits more than one thing, the wrong one may come back,
 // so every detail matters. Describing precisely for a listener: expressive language and requesting.
 import { term } from '../../data/terms.js';
-import { tr } from '../../core/i18n.js';
+import { tr, N } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
@@ -14,6 +14,7 @@ export const TYPES = ['bottle', 'backpack', 'cap'];
 export const PAINTS = { blue: '#3f86d6', red: '#e0483b', green: '#4fae63' };
 export const MARKS = { stars: 'stars', stripes: 'stripes', dots: 'dots' };
 const KINDS = ['type', 'colour', 'mark'];
+const KIND_NAME = { type: N('thing'), colour: N('colour'), mark: N('pattern') };
 
 export const icon = `<svg viewBox="0 0 64 64" aria-hidden="true" class="act-icon"><rect x="6" y="38" width="52" height="20" rx="3" fill="#4a6b8a" stroke="#2ec4b6" stroke-width="3"/><path d="M22 30Q32 14 42 30Z" fill="#ffb347"/><rect x="20" y="30" width="24" height="4" rx="2" fill="#ffb347"/><circle cx="32" cy="14" r="3" fill="#ffb347"/><rect x="10" y="10" width="10" height="20" rx="3" fill="#3f86d6"/></svg>`;
 
@@ -110,18 +111,23 @@ export default {
             data-act="unfill"
             data-arg="${k}"
             data-drop="gap-${k}"
-            aria-label="${tr`${t.form[k]}: tap to take it out`}"
+            aria-label="${tr('{word}: tap to take it out', { word: term(t.form[k]) })}"
           >
-            ${raw(wordPic(k, t.form[k], 'sm'))}${t.form[k]}
+            ${raw(wordPic(k, t.form[k], 'sm'))}${term(t.form[k])}
           </button>`
-        : html`<span class="form-gap" data-drop="gap-${k}" aria-label="${tr`Empty gap for the ${k}`}"
-            >${k}</span
+        : html`<span
+            class="form-gap"
+            data-drop="gap-${k}"
+            aria-label="${tr('Empty gap: {kind}', { kind: tr(KIND_NAME[k]) })}"
+            >${tr(KIND_NAME[k])}</span
           >`;
     return html`<div class="lostdesk">
       <div
         class="lost-mine ${st.done ? 'found' : ''}"
         role="img"
-        aria-label="${st.done ? tr('Found') : tr('What you lost')}: a ${name(t.mine)}"
+        aria-label="${st.done
+          ? tr('Found: {thing}', { thing: name(t.mine) })
+          : tr('What you lost: {thing}', { thing: name(t.mine) })}"
       >
         <span class="lab-chip">${st.done ? tr('Found') : tr('Lost')}</span>${raw(lostSvg(t.mine))}
       </div>

@@ -103,13 +103,16 @@ export default {
         class="post-sign ${t.flash ? 'flash' : ''}"
         role="status"
         aria-label="${tr`The sign: ${
-          rule === 'border' ? tr('gold border by shape, others by colour') : tr('sort by ') + rule
+          rule === 'border'
+            ? tr('gold border by shape, others by colour')
+            : rule === 'colour'
+              ? tr('sort by colour')
+              : tr('sort by shape')
         }`}"
       >
         ${rule === 'border'
-          ? raw(
-              `<span class="post-rule"><i class="gold-chip"></i>➜ 🔷 shape</span><span class="post-rule"><i class="plain-chip"></i>➜ 🎨 colour</span>`
-            )
+          ? html`<span class="post-rule"><i class="gold-chip"></i>➜ 🔷 ${tr('shape')}</span
+              ><span class="post-rule"><i class="plain-chip"></i>➜ 🎨 ${tr('colour')}</span>`
           : rule === 'colour'
             ? html`<span class="post-rule big">${tr('🎨 Sort by COLOUR')}</span>`
             : html`<span class="post-rule big">${tr('🔷 Sort by SHAPE')}</span>`}
@@ -185,8 +188,14 @@ export default {
         const use = rule === 'border' ? (p.gold ? 'shape' : 'colour') : rule;
         st.wrongSay =
           rule === 'border'
-            ? `${p.gold ? tr('This parcel has a gold border: sort by shape. It has a ') + p.shape : tr('No gold border: sort by colour. It is ') + p.colour}.`
-            : tr`The sign says ${use}. This parcel ${use === 'colour' ? tr('is ') + p.colour : tr('has a ') + p.shape}.`;
+            ? p.gold
+              ? tr('This parcel has a gold border: sort by shape. Its shape: {shape}.', {
+                  shape: term(p.shape)
+                })
+              : tr('No gold border: sort by colour. Its colour: {colour}.', { colour: term(p.colour) })
+            : use === 'colour'
+              ? tr('The sign says colour. This parcel is {colour}.', { colour: term(p.colour) })
+              : tr('The sign says shape. This parcel has the shape: {shape}.', { shape: term(p.shape) });
         return 'wrong';
       }
       t.bags[i].push(p);
@@ -197,7 +206,10 @@ export default {
       }
       t.flash = t.rule[t.at] !== rule;
       if (t.flash) {
-        st.sayNow = tr`Ding! New sign: sort by ${t.rule[t.at].toUpperCase()}.`;
+        st.sayNow =
+          t.rule[t.at] === 'colour'
+            ? tr('Ding! New sign: sort by COLOUR.')
+            : tr('Ding! New sign: sort by SHAPE.');
         return 'step';
       }
       return 'step';
