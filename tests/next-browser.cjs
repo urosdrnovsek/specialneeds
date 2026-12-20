@@ -2596,6 +2596,74 @@ function state(child = {}, goals = null) {
     assert.deepEqual(errors, []);
     await ctx.close();
   }
+  // 1d. No computer voice in Slovenian, Croatian, Slovak and Romanian (the browsers' voices for them are not
+  // good enough yet): even with the voice on and a local voice for the language, nothing is spoken, the
+  // voice switches are hidden and Child settings says why. German keeps its voice.
+  for (const [code, voiceLang, speaks] of [
+    ['sl', 'sl-SI', false],
+    ['hr', 'hr-HR', false],
+    ['sk', 'sk-SK', false],
+    ['ro', 'ro-RO', false],
+    ['de', 'de-DE', true]
+  ]) {
+    const ctx = await browser.newContext();
+    const p2 = await ctx.newPage();
+    const errors = [];
+    p2.on('pageerror', e => errors.push(String(e)));
+    await p2.route('https://spot-match.test/**', r => {
+      const n = new URL(r.request().url()).pathname.slice(1) || 'index.html';
+      return r.fulfill({
+        contentType: types[path.extname(n)] || 'text/html',
+        body: fs.readFileSync(path.join(root, 'dist', n))
+      });
+    });
+    await p2.addInitScript(
+      ([key, value, voiceLang]) => {
+        const voices = [{ name: 'Local ' + voiceLang, lang: voiceLang, localService: true }];
+        window.spoken = [];
+        Object.defineProperty(window, 'speechSynthesis', {
+          value: {
+            getVoices: () => voices,
+            speak: u => {
+              window.spoken.push(u.text);
+              setTimeout(() => u.onend?.(), 10);
+            },
+            cancel() {},
+            addEventListener() {},
+            removeEventListener() {}
+          }
+        });
+        window.SpeechSynthesisUtterance = function (text) {
+          this.text = text;
+        };
+        if (!sessionStorage.getItem('seeded')) {
+          sessionStorage.setItem('seeded', '1');
+          localStorage.setItem(key, JSON.stringify(value));
+        }
+      },
+      [KEY, state({ voice: true, voiceChosen: true, lang: code }), voiceLang]
+    );
+    await p2.goto('https://spot-match.test/#/');
+    await p2.waitForSelector('.entrance');
+    assert.equal(await p2.evaluate(() => document.documentElement.lang), code);
+    assert.equal(
+      await p2.locator('.entrance .voice-switch').count(),
+      speaks ? 1 : 0,
+      `${code}: voice switch`
+    );
+    await p2.click('[data-act="kid"][data-arg="mia"]');
+    await p2.waitForTimeout(1200);
+    const spoken = await p2.evaluate(() => window.spoken);
+    if (speaks) assert(spoken.length > 0, `${code}: the computer voice speaks`);
+    else assert.deepEqual(spoken, [], `${code}: no computer voice`);
+    await p2.goto('https://spot-match.test/#/grown/child');
+    await p2.waitForSelector('#f-voice');
+    assert.equal(await p2.locator('.no-computer-voice').count(), speaks ? 0 : 1, `${code}: says why`);
+    assert.equal(await p2.locator('#f-rate').count(), speaks ? 1 : 0, `${code}: speaking speed`);
+    assert.equal(await p2.locator('[data-act="tryVoice"]').count(), speaks ? 1 : 0, `${code}: try the voice`);
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  }
   {
     // Only online voices in this browser: the app stays silent (the words stay on the screen) and says why.
     const ctx = await browser.newContext({ viewport: { width: 1100, height: 820 } });

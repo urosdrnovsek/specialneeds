@@ -4,9 +4,9 @@
 // keyboard, switch or dwell), and the help ladder steps in when needed. Every trial is saved with
 // the most help used and the number of tries that did not fit.
 import { html, raw } from '../core/html.js';
-import { tr, trn, lowerFirst } from '../core/i18n.js';
+import { tr, trn, lowerFirst, computerVoice } from '../core/i18n.js';
 import { getState, getMedia, update } from '../core/store.js';
-import { say, stop as stopVoice, voiceKey } from '../core/voice.js';
+import { say, stop as stopVoice, voiceKey, canBeHeard } from '../core/voice.js';
 import { sound } from '../core/sound.js';
 import { sleep, pause, reducedMotion } from '../core/util.js';
 import { goalById, activityName } from '../data/goals.js';
@@ -223,6 +223,9 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
    * or when the sound is off). It takes no space in the layout and goes away by itself. */
   let captionTimer = null;
   const voiceOn = () => !!getState().child.voice;
+  // Instructions are spoken aloud only with the voice on in a language that has a computer voice; otherwise
+  // they are captions for a grown-up to read (the grown-up's own recordings still play where they exist).
+  const spokenAloud = () => voiceOn() && computerVoice();
   // "Short" voice (the default): only the instructions and short words such as counting are spoken;
   // feedback sentences are written as captions and marked with a sound. A robotic voice reading every
   // sentence aloud tires children (and grown-ups) quickly.
@@ -249,11 +252,11 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
     el.classList.remove('gone');
     // The caption itself is hidden from screen readers (it comes and goes); its words go to the page's
     // one lasting announcement region instead whenever the voice does not say them.
-    if (!spoken || !voiceOn()) announce(text);
+    if (!spoken || !spokenAloud()) announce(text);
     clearTimeout(captionTimer);
     // With the voice off, the words arrive only as text: the caption stays long enough to read
     // aloud (it never takes taps, and the instruction itself stays in the bar above the game).
-    const wait = voiceOn() ? 4500 : Math.max(6000, 2500 + text.length * 70);
+    const wait = spokenAloud() ? 4500 : Math.max(6000, 2500 + text.length * 70);
     captionTimer = setTimeout(() => el.classList.add('gone'), wait);
   }
 
@@ -328,7 +331,7 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
       // Give a reader time to see the message and the finished scene before the next round.
       // With the voice off, a grown-up reads it aloud, so longer messages stay a little longer.
       // Reduced motion removes movement, not looking time: the still result stays just as long.
-      if (!voiceOn()) await pause(Math.max(1400, Math.min(3000, st.doneSay.length * 35)));
+      if (!spokenAloud()) await pause(Math.max(1400, Math.min(3000, st.doneSay.length * 35)));
       else if (!chatty()) await pause(1400);
       await pause(700);
       // Extra time (how the child answers): a longer look at what happened before the next turn.
@@ -674,18 +677,21 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
             </p>`
           : schedule()}
         <span class="grown-tools">
-          <button
-            class="top-tool voice-switch ${voiceOn() ? '' : 'off'}"
-            data-act="voiceSwitch"
-            aria-pressed="${voiceOn() ? 'true' : 'false'}"
-            aria-label="${voiceOn()
-              ? tr('Voice on. Turn it off so a grown-up can read aloud')
-              : tr('Voice off: a grown-up reads. Turn the voice on')}"
-          >
-            ${voiceOn()
-              ? html`<span aria-hidden="true">🔊</span><span class="wide-only"> ${tr('Voice on')}</span>`
-              : html`<span aria-hidden="true">🔇</span><span class="wide-only"> ${tr('Voice off')}</span>`}
-          </button>
+          ${canBeHeard()
+            ? html`<button
+                class="top-tool voice-switch ${voiceOn() ? '' : 'off'}"
+                data-act="voiceSwitch"
+                aria-pressed="${voiceOn() ? 'true' : 'false'}"
+                aria-label="${voiceOn()
+                  ? tr('Voice on. Turn it off so a grown-up can read aloud')
+                  : tr('Voice off: a grown-up reads. Turn the voice on')}"
+              >
+                ${voiceOn()
+                  ? html`<span aria-hidden="true">🔊</span><span class="wide-only"> ${tr('Voice on')}</span>`
+                  : html`<span aria-hidden="true">🔇</span
+                      ><span class="wide-only"> ${tr('Voice off')}</span>`}
+              </button>`
+            : ''}
           <button class="top-tool why-btn" data-act="why" aria-label="${tr('Grown-up notes and controls')}">
             <span aria-hidden="true">📖</span><span class="wide-only"> ${tr('Grown-up')}</span>
           </button>
@@ -693,7 +699,7 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
         ${tokens()}
       </header>
       <h1 class="visually-hidden" tabindex="-1">${activityName(g, getState().child)}</h1>
-      <p class="say-line" ${voiceOn() ? '' : html`aria-live="polite"`}>
+      <p class="say-line" ${spokenAloud() ? '' : html`aria-live="polite"`}>
         <span class="say-tag" aria-hidden="true"
           >${st.done && st.doneSay
             ? t.donePic
@@ -712,7 +718,7 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
         <button
           class="tool"
           data-act="again"
-          aria-label="${voiceOn()
+          aria-label="${spokenAloud()
             ? tr('Again: say the instruction again')
             : tr('Again: show the instruction again')}"
         >
@@ -1056,7 +1062,7 @@ export function playView({ tryGoal = null, kid = null, game = null, demo = false
           }
         },
         again() {
-          if (!voiceOn() && task) caption(sayLine(), true);
+          if (!spokenAloud() && task) caption(sayLine(), true);
           instruct();
         },
         // A grown-up can switch the voice off and read the words aloud instead (all text stays).

@@ -37,7 +37,8 @@ Pick: *Find my twin* (Notice what belongs together), *Hear It, Find It* (Every w
 - [ ] Visit goal 3: after three activities "That's today's visit" appears. *(automated with visit goal 2)*
 - [ ] Slovenščina: menus, course bar and visit screen switch language. *(menus automated)*
 - [ ] Each of the eight languages (sl, en, de, fr, es, ro, sk, hr) in the play app: choose it in the language picker, play two games, open the grown-ups area and the privacy notice; long words fit on buttons and cards at phone width. *(a test translation of every text is played in every game outside English by `tests/i18n-browser.cjs`; the real translations' lengths are not checked on devices)*
-- [ ] With voice on, each language speaks with an on-device voice for that language, or stays silent with the words on screen if the device has none. *(not automated: depends on the voices installed)*
+- [ ] With voice on, English, German, French and Spanish speak with an on-device voice for that language, or stay silent with the words on screen if the device has none. *(not automated: depends on the voices installed)*
+- [ ] Slovenian, Croatian, Slovak and Romanian never use a computer voice; the voice switches are hidden unless the grown-up has recorded words, and Child settings says why. *(automated with a stubbed local voice for each)*
 - [ ] A native speaker has read each language. *(not done yet: the translations are marked for review)*
 
 ## 4. Switch and dwell access

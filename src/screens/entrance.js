@@ -7,7 +7,7 @@
 import { html, raw } from '../core/html.js';
 import { tr } from '../core/i18n.js';
 import { getState, update } from '../core/store.js';
-import { say, stop as stopVoice } from '../core/voice.js';
+import { say, stop as stopVoice, canBeHeard } from '../core/voice.js';
 import { sound } from '../core/sound.js';
 import { reducedMotion } from '../core/util.js';
 import { KIDS, kidSvg, courseFor } from '../art/children.js';
@@ -211,14 +211,16 @@ export function entranceView() {
           <button class="games-btn" data-act="games">
             <span aria-hidden="true">🎲</span> ${tr('All games')}
           </button>
-          <button
-            class="games-btn voice-switch ${child.voice ? '' : 'off'}"
-            data-act="voiceSwitch"
-            aria-pressed="${child.voice ? 'true' : 'false'}"
-            aria-label="${voiceLabel(child.voice)}"
-          >
-            ${raw(voiceInner(child.voice))}
-          </button>
+          ${canBeHeard()
+            ? html`<button
+                class="games-btn voice-switch ${child.voice ? '' : 'off'}"
+                data-act="voiceSwitch"
+                aria-pressed="${child.voice ? 'true' : 'false'}"
+                aria-label="${voiceLabel(child.voice)}"
+              >
+                ${raw(voiceInner(child.voice))}
+              </button>`
+            : ''}
           <button
             class="grown-btn ${child.setUp ? '' : 'first'}"
             data-act="grown"

@@ -24,14 +24,16 @@ const STAMPS = {
 };
 
 const ALL_LANGS = [
-  { code: 'sl', name: 'Slovenščina', voice: 'sl-SI' },
+  // tts: false — the browsers' built-in voices for this language do not sound good enough yet, so the
+  // app does not use a computer voice in it (a grown-up's own recordings still play).
+  { code: 'sl', name: 'Slovenščina', voice: 'sl-SI', tts: false },
   { code: 'en', name: 'English', voice: 'en-GB' },
   { code: 'de', name: 'Deutsch', voice: 'de-DE' },
   { code: 'fr', name: 'Français', voice: 'fr-FR' },
   { code: 'es', name: 'Español', voice: 'es-ES' },
-  { code: 'ro', name: 'Română', voice: 'ro-RO' },
-  { code: 'sk', name: 'Slovenčina', voice: 'sk-SK' },
-  { code: 'hr', name: 'Hrvatski', voice: 'hr-HR' }
+  { code: 'ro', name: 'Română', voice: 'ro-RO', tts: false },
+  { code: 'sk', name: 'Slovenčina', voice: 'sk-SK', tts: false },
+  { code: 'hr', name: 'Hrvatski', voice: 'hr-HR', tts: false }
 ];
 /** The languages offered: English and every language whose translation is finished. */
 export const LANGS = ALL_LANGS.filter(l => l.code === 'en' || STAMPS[l.code]);
@@ -45,6 +47,8 @@ const listeners = new Set();
 
 export const lang = () => current;
 export const langInfo = (code = current) => ALL_LANGS.find(l => l.code === code) || ALL_LANGS[1];
+/** False in a language whose computer voices are not good enough to use (see ALL_LANGS). */
+export const computerVoice = (code = current) => langInfo(code).tts !== false;
 /** The privacy notice, in the app's language. */
 export const privacyHref = () => 'privacy.html?lang=' + current;
 /** True in English, where the reading games (built on English spelling) are offered. */

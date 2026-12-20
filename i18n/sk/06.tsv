@@ -2570,3 +2570,4 @@ a8568e29	Keď sa značka zmení, zastavte sa a nové pravidlo spolu povedzte nah
 f0c536cb	Keď vidíte znaky, že je niečoho priveľa, ukážte kartičku na prestávku a chvíľu počkajte, kým ju dieťa použije. Rešpektujte každú prosbu: prestávku dajte hneď, nech je krátka a pokojná, a potom sa spolu vráťte k malej, ľahkej časti úlohy.
 428a0bf7	Pri akejkoľvek knihe sa pýtajte „Čo je to?“, „Čo bude ďalej?“ a „Robil si to už aj ty?“ a ku každej odpovedi pridajte pár slov.
 77dfaa97	Zistí, čo niekto iný vie a myslí si
+eb3d007d	Jazyk {language}: aplikácia nepoužíva počítačový hlas, pretože hlasy, ktoré pre tento jazyk ponúkajú prehliadače, zatiaľ neznejú dosť dobre. Slová zostávajú na obrazovke, aby ich dospelý prečítal nahlas. Slová, ktoré nahráte vlastným hlasom (nižšie), sa prehrajú, keď je hlas zapnutý.

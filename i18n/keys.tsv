@@ -1618,6 +1618,7 @@ af10ef20	in	src/data/goals.js src/data/words.js
 8eca92cb	In … and out. A bit calmer.	src/templates/calm.js
 73ec287c	In … and out. Nearly calm.	src/templates/calm.js
 35ada09e	In … and out. Tap the bubble for each slow breath.	src/templates/calm.js
+eb3d007d	In {language} the app does not use a computer voice: the voices that browsers offer for it do not sound good enough yet. The words stay on the screen for a grown-up to read aloud. Words you record in your own voice (below) are played when the voice is on.	src/screens/grown.js
 b5acc98f	in a bedroom	src/templates/more/wordweb.js
 89410f0d	In a class project, {b} has a different idea from {a}.	src/templates/social.js
 e00f352c	in a wardrobe	src/templates/more/wordweb.js

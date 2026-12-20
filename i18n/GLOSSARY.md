@@ -77,7 +77,10 @@ de/fr/es one/other, ro one/few/other (“20 de …” in other), sk one/few/othe
 - Inserted words (colours, sizes, picture names) cannot agree in gender or case with the sentence around
   them. Sentences were written to keep the inserted word in a neutral position (after a colon, or as the
   subject) where possible; please flag any that still read badly.
-- Speech uses whatever voice for the language the device has; this was not tested on real devices.
+- No computer voice in sl, hr, sk and ro (`tts: false` in `src/core/i18n.js`): the browsers' voices for them
+  do not sound good enough yet. The words stay on screen, the voice switches are hidden, and Child settings
+  explains why; a grown-up's own recordings still play. de, fr and es use an on-device voice when the device
+  has one; this was not tested on real devices.
 
 ## Inserted words (src/data/terms.js) and the sentences around them
 

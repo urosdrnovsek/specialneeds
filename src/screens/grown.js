@@ -13,7 +13,8 @@ import {
   privacyHref,
   langInfo,
   setLang,
-  lowerFirst
+  lowerFirst,
+  computerVoice
 } from '../core/i18n.js';
 import {
   getState,
@@ -992,24 +993,31 @@ const PAGES = {
           />
           ${tr('Soft sounds')}</label
         >
-        <label class="field"
-          >${tr('Speaking speed')}
-          <input
-            id="f-rate"
-            type="range"
-            min="0.6"
-            max="1.1"
-            step="0.05"
-            value="${c.rate}"
-            data-change="field"
-            data-key="rate"
-        /></label>
-        ${voicePicker(c)}
-        <button class="soft-btn" data-act="tryVoice">🔊 ${tr('Try the voice')}</button>
-        ${canSpeak()
-          ? ''
-          : html`<p class="small">
-              ${tr('This browser has no built-in voice. Your own recordings still play.')}
+        ${computerVoice()
+          ? html`<label class="field"
+                >${tr('Speaking speed')}
+                <input
+                  id="f-rate"
+                  type="range"
+                  min="0.6"
+                  max="1.1"
+                  step="0.05"
+                  value="${c.rate}"
+                  data-change="field"
+                  data-key="rate"
+              /></label>
+              ${voicePicker(c)}
+              <button class="soft-btn" data-act="tryVoice">🔊 ${tr('Try the voice')}</button>
+              ${canSpeak()
+                ? ''
+                : html`<p class="small">
+                    ${tr('This browser has no built-in voice. Your own recordings still play.')}
+                  </p>`}`
+          : html`<p class="small no-computer-voice">
+              ${tr(
+                'In {language} the app does not use a computer voice: the voices that browsers offer for it do not sound good enough yet. The words stay on the screen for a grown-up to read aloud. Words you record in your own voice (below) are played when the voice is on.',
+                { language: langName() }
+              )}
             </p>`}
         <h3>${tr('Your own voice')}</h3>
         <p class="small">
@@ -1923,16 +1931,18 @@ export function setupView() {
                   </button>`
               )}
             </div>
-            <label class="check"
-              ><input
-                type="checkbox"
-                id="s-voice"
-                data-change="check"
-                data-key="voice"
-                ${c.voice ? 'checked' : ''}
-              />
-              ${tr('Speak the instructions out loud')}</label
-            >
+            ${computerVoice()
+              ? html`<label class="check"
+                  ><input
+                    type="checkbox"
+                    id="s-voice"
+                    data-change="check"
+                    data-key="voice"
+                    ${c.voice ? 'checked' : ''}
+                  />
+                  ${tr('Speak the instructions out loud')}</label
+                >`
+              : ''}
             <p class="label">${tr('Make answering easier')}</p>
             ${ANSWER_AIDS.map(
               ([key, name]) =>

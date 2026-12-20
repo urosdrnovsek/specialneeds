@@ -2,7 +2,7 @@
 // when one exists for the phrase; otherwise one of the browser's voices that run on this device
 // (never an online voice, which would send the words to its provider). Nothing is sent anywhere.
 import { getMedia, getState } from './store.js';
-import { lang, langInfo, onLangChange } from './i18n.js';
+import { lang, langInfo, onLangChange, computerVoice } from './i18n.js';
 
 let current = null;
 let ticket = 0; // a newer say() or stop() cancels speech that is still waiting for the voice list
@@ -115,6 +115,8 @@ const NOVELTY =
  * are never chosen, listed or used as a fallback. With no voice for the language, the app is silent.
  */
 export function localVoices() {
+  // Some languages have no computer voice in the app at all (see computerVoice in core/i18n.js).
+  if (!computerVoice()) return [];
   const prefix = new RegExp('^' + lang() + '([-_]|$)', 'i');
   try {
     return (globalThis.speechSynthesis?.getVoices() || []).filter(
@@ -156,6 +158,14 @@ try {
   globalThis.speechSynthesis?.addEventListener?.('voiceschanged', () => (cached = null));
 } catch {}
 onLangChange(() => (cached = null));
+
+/** True if the grown-up has recorded any words in the current language. */
+export const hasRecordings = () => {
+  const own = lang() === 'en' ? /^voice:(?![a-z]{2}:)/ : new RegExp('^voice:' + lang() + ':');
+  return Object.keys(getMedia()).some(k => own.test(k));
+};
+/** True if turning the voice on can make the app speak: a computer voice, or the grown-up's recordings. */
+export const canBeHeard = () => computerVoice() || hasRecordings();
 
 export const canSpeak = () => typeof SpeechSynthesisUtterance === 'function' && !!globalThis.speechSynthesis;
 
