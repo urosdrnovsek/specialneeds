@@ -5363,7 +5363,7 @@ function state(child = {}, goals = null) {
     page.on('request', r => hosts.add(new URL(r.url()).host));
     await page.waitForSelector('.setup');
     assert.match(await page.locator('.setup').innerText(), /use a nickname/);
-    await page.click('.setup a[href="privacy.html"]');
+    await page.click('.setup a[href="privacy.html?lang=en"]');
     await page.waitForSelector('h1');
     const text = await page.locator('main').innerText();
     for (const part of [
@@ -5389,6 +5389,43 @@ function state(child = {}, goals = null) {
     await axeCheck(page, 'privacy notice');
     await page.click('#clear-no');
     assert(await page.locator('#clear-confirm').isHidden());
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  // The privacy notice in every other language: the app links to it in its language, every text of the
+  // page is replaced, the page says the translation awaits review and links to the English, and the
+  // Clear messages are translated too.
+  {
+    const { context, page, errors } = await open('#/setup', { seed: null });
+    const origin = new URL(page.url()).origin;
+    await page.goto(origin + '/privacy.html?lang=en');
+    const english = await page.evaluate(() =>
+      Object.fromEntries([...document.querySelectorAll('[data-t]')].map(el => [el.dataset.t, el.innerHTML]))
+    );
+    assert(Object.keys(english).length > 40, 'the page marks its texts');
+    for (const code of ['sl', 'de', 'fr', 'es', 'ro', 'sk', 'hr']) {
+      await page.goto(origin + '/privacy.html?lang=' + code);
+      await page.waitForSelector('#review-note:not([hidden])');
+      assert.equal(await page.evaluate(() => document.documentElement.lang), code);
+      const now = await page.evaluate(() =>
+        Object.fromEntries([...document.querySelectorAll('[data-t]')].map(el => [el.dataset.t, el.innerHTML]))
+      );
+      const same = Object.keys(english).filter(k => k !== 'review' && now[k] === english[k]);
+      assert.deepEqual(same, [], `${code}: every text of the privacy notice is translated`);
+      assert.notEqual(await page.title(), 'Privacy notice · Spot & Match');
+      assert.equal(await page.locator('#review-note a').getAttribute('href'), 'privacy.html?lang=en');
+      assert.equal(
+        await page.locator('a[href="#delete"]').count(),
+        1,
+        `${code}: the link to How to delete it stays`
+      );
+      if (code === 'sl') {
+        await axeCheck(page, 'privacy notice in Slovene');
+        await page.click('#clear-ask');
+        await page.click('#clear-yes');
+        assert.match(await page.locator('#clear-status').innerText(), /izbrisano/);
+      }
+    }
     assert.deepEqual(errors, []);
     await context.close();
   }

@@ -1,0 +1,462 @@
+// The privacy notice in the app's languages. privacy.html is written in English; this file swaps in a
+// translation when the page is opened as privacy.html?lang=xx (the app's links always add the language),
+// or, without ?lang, when the browser prefers one of these languages. Without JavaScript the English
+// stays. The translations are marked for review: the page says so and links to the English.
+(() => {
+  const T = {
+    sl: {
+      title: 'Obvestilo o zasebnosti · Spot & Match',
+      desc: 'Kaj Spot & Match shrani, kje je shranjeno, kako to izbrišete, in opomba za šole.',
+      nav: 'Nazaj v aplikacijo',
+      classic: 'Klasična knjižnica (v angleščini)',
+      h1: 'Obvestilo o zasebnosti',
+      updated: 'Zadnja sprememba: 15. december 2026',
+      review:
+        'Ta prevod še ni bil strokovno pregledan. Če kaj ni jasno, velja <a href="privacy.html?lang=en">angleška različica</a>.',
+      shortH: 'Na kratko',
+      s1: 'Vse, kar vnesete, in vse, kar otrok počne v igrah, se shrani <b>samo v tem brskalniku na tej napravi</b>.',
+      s2: '<b>Računov ni.</b> Aplikacija otrokovih podatkov ne pošilja nam ali komur koli drugemu: ne rezultatov, ne imen, ne fotografij, ne posnetkov. Nima analitike, oglaševanja ali piškotkov za sledenje.',
+      s3: 'Govorjena navodila uporabljajo <b>samo glasove, ki delujejo na tej napravi</b>. Spletni glasovi se ne uporabljajo.',
+      s4: 'Vse lahko kadar koli izbrišete (glejte <a href="#delete">Kako to izbrišete</a>).',
+      savesH: 'Kaj aplikacija shrani',
+      savesP: 'Samo to, kar vnese odrasli, in to, kar se zgodi v igrah:',
+      sv1: '<b>O otroku:</b> ime ali vzdevek in starost, ki ju vpišete (oboje neobvezno), kako otrok odgovarja (dotik, stikalo, kazanje s partnerjem …), nastavitve prikaza in zvoka, črke, označene kot naučene, in izbrane nagrade.',
+      sv2: '<b>Načrti:</b> cilji, ki jih vklopite, in vaši lastni seznami besed.',
+      sv3: '<b>Zapisi o vadbi:</b> za vsako potezo igra, vadena beseda ali slika, ali je šlo dobro, uporabljena pomoč, odmori, »Ne tega«, poteze, označene kot narejene skupaj, in vaša neobvezna opomba o tem, kako je otrok sodeloval.',
+      sv4: '<b>Fotografije in glasovni posnetki</b>, ki jih dodate sami (neobvezno).',
+      sv5: '<b>V klasični knjižnici:</b> napredek v tečajih, vaše opombe o opazovanju, nastavitve, odgovori na »Where do I start?«, slike, označene kot prepoznane ali ne, in opombe za pregled.',
+      sv6: 'Če shranjenih podatkov ni mogoče prebrati (na primer po težavi z brskalnikom), aplikacija v istem brskalniku obdrži kopijo, da jih je mogoče obnoviti.',
+      savesNote:
+        'Zapisi o vadbi lahko pokažejo, kaj otroku dela težave. Z njimi ravnajte kot z občutljivimi podatki, enako kot z zapiski o otrokovem učenju ali zdravju.',
+      whereH: 'Kje je shranjeno',
+      w1: 'V lastnem pomnilniku tega brskalnika na tej napravi (»lokalna shramba«). Tam ostane, dokler tega ne izbrišete. Drug brskalnik, drug profil brskalnika ali druga naprava tega ne vidi.',
+      w2: 'V zasebnem oknu ali oknu brez beleženja zgodovine brskalnik podatke izbriše, ko okno zaprete.',
+      w3: 'Za uporabo brez povezave brskalnik hrani tudi kopijo datotek in slik aplikacije. Te so za vse enake in ne vsebujejo osebnih podatkov.',
+      deviceH: 'Kaj uporablja vašo napravo',
+      d1: '<b>Mikrofon:</b> samo ko pritisnete gumb za snemanje, da posnamete svoj glas. Posnetek se shrani v tem brskalniku.',
+      d2: '<b>Fotografije:</b> samo ko sami izberete fotografijo. Pomanjša se in shrani v tem brskalniku.',
+      d3: '<b>Govor:</b> aplikacija uporablja samo glasove, ki delujejo na tej napravi. Nekateri brskalniki ponujajo tudi spletne glasove (na primer Googlove glasove v Chromu ali glasove »Online (Natural)« v Edgu), ki izgovorjene besede pošljejo ponudniku glasu; aplikacija jih nikoli ne uporablja. Če naprava nima ustreznega glasu, aplikacija ostane tiha in besede ostanejo na zaslonu.',
+      backupH: 'Prenesene kopije (varnostne kopije)',
+      backupP:
+        '»Shrani kopijo« in varnostna kopija naprave v klasični knjižnici preneseta datoteko na vašo napravo. Vsebuje <b>enake podatke</b> kot zgoraj, tudi fotografije in posnetke. Hranite jo na zaščitenem mestu (na primer na napravi ali v računu z geslom), ne pošiljajte je po nezaščiteni e-pošti in jo izbrišite, ko je ne potrebujete več. Brisanje aplikacije ne izbriše datotek, ki ste jih prenesli.',
+      cfH: 'Cloudflare, ponudnik naše spletne strani',
+      cf1: 'Spletna stran se dostavlja prek storitve Cloudflare, ki je naš ponudnik gostovanja in omrežja. Da dostavi strani in zaščiti stran pred napadi, Cloudflare obdeluje tehnične podatke, ki jih nosi vsaka spletna zahteva, kot so naslov IP, vrsta brskalnika in naslov zahtevane strani. To velja za vsako spletno stran. Podatki o vadbi niso nikoli del teh zahtev, ker jih aplikacija ne pošilja.',
+      cf2: 'Povezave do raziskovalnih člankov odprejo druge spletne strani, ki imajo svoja obvestila o zasebnosti.',
+      delH: 'Kako to izbrišete',
+      del1: 'V aplikaciji: <b>Za odrasle → Otrok → Vaši podatki → Izbriši vse</b>. To izbriše vse, kar je aplikacija shranila v tem brskalniku: novo aplikacijo in klasično knjižnico.',
+      del2: 'Ali z gumbom spodaj, ki naredi isto.',
+      del3: 'Ali v nastavitvah brskalnika: izbrišite podatke spletnega mesta za to stran. S tem se odstrani tudi kopija aplikacije za uporabo brez povezave.',
+      del4: 'Izbrišite tudi vse kopije, ki ste jih sami prenesli.',
+      clearAsk: 'Izbriši vse na tej napravi …',
+      clearText:
+        'To iz tega brskalnika izbriše otrokov profil, načrte, zapise o vadbi, fotografije in posnetke ter opombe, napredek in nastavitve klasične knjižnice. Tega ni mogoče razveljaviti. Prenesene kopije ostanejo.',
+      clearYes: 'Da, izbriši vse',
+      clearNo: 'Prekliči',
+      clearOk: 'Vse je izbrisano iz tega brskalnika. Prenesene kopije ostanejo; te datoteke izbrišite sami.',
+      clearFail:
+        'Ta brskalnik strani ni dovolil, da odstrani vse. Za gotovost izbrišite podatke tega spletnega mesta v nastavitvah brskalnika.',
+      schoolH: 'Za šole, terapevte in druge skupne naprave',
+      sc1: 'Namesto otrokovega pravega imena uporabite <b>vzdevek</b>.',
+      sc2: '<b>Ne dodajajte fotografij in glasovnih posnetkov</b> otrok.',
+      sc3: '<b>Izogibajte se skupnim profilom brskalnika.</b> Kdor koli uporablja isti profil brskalnika na isti napravi, lahko odpre del Za odrasle in vidi zapise. Neobvezno vprašanje za odrasle v nastavitvah otroka otroke le upočasni; podatkov ne ščiti.',
+      sc4: '<b>Potem podatke izbrišite</b> (glejte zgoraj), ko napravo predate naprej ali ko se delo konča.',
+      sc5: '<b>Prenesene kopije zaščitite</b> enako kot druge zapise o učencih in jih izbrišite, ko jih ne potrebujete več.',
+      yoursH: 'Vaši podatki ostanejo pri vas',
+      yoursP:
+        'Ker aplikacija pri nas ne hrani nobenih podatkov, podatkov na vaši napravi ne moremo videti, popraviti ali izbrisati namesto vas. Upravljate jih vi na napravi.'
+    },
+    de: {
+      title: 'Datenschutzhinweis · Spot & Match',
+      desc: 'Was Spot & Match speichert, wo es liegt, wie Sie es löschen, und ein Hinweis für Schulen.',
+      nav: 'Zurück zur App',
+      classic: 'Die klassische Bibliothek (auf Englisch)',
+      h1: 'Datenschutzhinweis',
+      updated: 'Zuletzt aktualisiert: 15. Dezember 2026',
+      review:
+        'Diese Übersetzung wurde noch nicht fachlich geprüft. Im Zweifel gilt die <a href="privacy.html?lang=en">englische Fassung</a>.',
+      shortH: 'Kurz gesagt',
+      s1: 'Alles, was Sie eingeben, und alles, was Ihr Kind in den Spielen tut, wird <b>nur in diesem Browser auf diesem Gerät</b> gespeichert.',
+      s2: 'Es gibt <b>keine Konten</b>. Die App sendet die Daten Ihres Kindes weder an uns noch an andere: keine Ergebnisse, keine Namen, keine Fotos, keine Aufnahmen. Sie hat keine Analyse, keine Werbung und keine Tracking-Cookies.',
+      s3: 'Gesprochene Anweisungen nutzen <b>nur Stimmen, die auf diesem Gerät laufen</b>. Online-Stimmen werden nicht verwendet.',
+      s4: 'Sie können jederzeit alles löschen (siehe <a href="#delete">So löschen Sie die Daten</a>).',
+      savesH: 'Was die App speichert',
+      savesP: 'Nur, was ein Erwachsener eingibt und was in den Spielen geschieht:',
+      sv1: '<b>Zum Kind:</b> der Name oder Spitzname und das Alter, die Sie eingeben (beides freiwillig), wie das Kind antwortet (Berührung, Taster, Zeigen mit Partner …), Anzeige- und Toneinstellungen, die als gelernt markierten Buchstaben und die gewählten Belohnungen.',
+      sv2: '<b>Pläne:</b> die Ziele, die Sie einschalten, und Ihre eigenen Wortlisten.',
+      sv3: '<b>Übungsaufzeichnungen:</b> für jede Runde das Spiel, das geübte Wort oder Bild, ob es gut ging, die genutzte Hilfe, Pausen, „Nicht das“, gemeinsam erledigte Runden und Ihre freiwillige Notiz, wie das Kind mitgemacht hat.',
+      sv4: '<b>Fotos und Sprachaufnahmen</b>, die Sie selbst hinzufügen (freiwillig).',
+      sv5: '<b>In der klassischen Bibliothek:</b> Kursfortschritt, Ihre Beobachtungsnotizen, Einstellungen, Antworten auf „Where do I start?“, als erkannt oder nicht erkannt markierte Bilder und Prüfnotizen.',
+      sv6: 'Wenn gespeicherte Daten nicht gelesen werden können (zum Beispiel nach einem Browserproblem), behält die App eine Kopie im selben Browser, damit sie wiederhergestellt werden können.',
+      savesNote:
+        'Übungsaufzeichnungen können zeigen, was einem Kind schwerfällt. Behandeln Sie sie als vertraulich, so wie Notizen über das Lernen oder die Gesundheit eines Kindes.',
+      whereH: 'Wo es gespeichert wird',
+      w1: 'Im eigenen Speicher dieses Browsers auf diesem Gerät („lokaler Speicher“). Dort bleibt es, bis Sie es löschen. Ein anderer Browser, ein anderes Browserprofil oder ein anderes Gerät sieht es nicht.',
+      w2: 'In einem privaten bzw. Inkognito-Fenster löscht der Browser die Daten, wenn das Fenster geschlossen wird.',
+      w3: 'Für die Offline-Nutzung speichert der Browser außerdem eine Kopie der Dateien und Bilder der App. Diese sind für alle gleich und enthalten keine personenbezogenen Daten.',
+      deviceH: 'Was Ihr Gerät nutzt',
+      d1: '<b>Mikrofon:</b> nur wenn Sie eine Aufnahmetaste drücken, um Ihre eigene Stimme aufzunehmen. Die Aufnahme wird in diesem Browser gespeichert.',
+      d2: '<b>Fotos:</b> nur wenn Sie selbst ein Foto auswählen. Es wird verkleinert und in diesem Browser gespeichert.',
+      d3: '<b>Sprache:</b> Die App nutzt nur Stimmen, die auf diesem Gerät laufen. Manche Browser bieten auch Online-Stimmen an (zum Beispiel Google-Stimmen in Chrome oder „Online (Natural)“-Stimmen in Edge), die die gesprochenen Wörter an den Stimmenanbieter senden; die App verwendet diese nie. Hat ein Gerät keine passende Stimme, bleibt die App still und die Wörter bleiben auf dem Bildschirm.',
+      backupH: 'Heruntergeladene Kopien (Sicherungen)',
+      backupP:
+        '„Kopie speichern“ und die Gerätesicherung der klassischen Bibliothek laden eine Datei auf Ihr Gerät herunter. Sie enthält <b>dieselben Daten</b> wie oben, einschließlich Fotos und Aufnahmen. Bewahren Sie sie geschützt auf (zum Beispiel auf einem Gerät oder in einem Konto mit Passwort), senden Sie sie nicht per ungeschützter E-Mail und löschen Sie sie, wenn Sie sie nicht mehr brauchen. Das Löschen der App löscht keine heruntergeladenen Dateien.',
+      cfH: 'Cloudflare, unser Website-Anbieter',
+      cf1: 'Die Website wird über Cloudflare ausgeliefert, unseren Hosting- und Netzwerkanbieter. Um die Seiten auszuliefern und die Website vor Angriffen zu schützen, verarbeitet Cloudflare die technischen Angaben, die jede Webanfrage mitführt, etwa die IP-Adresse, den Browsertyp und die Adresse der angefragten Seite. Das ist bei jeder Website so. Die Übungsdaten der App sind nie Teil dieser Anfragen, weil die App sie nicht sendet.',
+      cf2: 'Links zu Forschungsartikeln öffnen andere Websites, die eigene Datenschutzhinweise haben.',
+      delH: 'So löschen Sie die Daten',
+      del1: 'In der App: <b>Für Erwachsene → Kind → Ihre Daten → Alles löschen</b>. Das löscht alles, was die App in diesem Browser gespeichert hat: die neue App und die klassische Bibliothek.',
+      del2: 'Oder mit der Schaltfläche unten, die dasselbe tut.',
+      del3: 'Oder in den Browsereinstellungen: Löschen Sie die Websitedaten dieser Website. Dabei wird auch die Offline-Kopie der App entfernt.',
+      del4: 'Löschen Sie auch alle Kopien, die Sie selbst heruntergeladen haben.',
+      clearAsk: 'Alles auf diesem Gerät löschen …',
+      clearText:
+        'Das löscht das Profil des Kindes, Pläne, Übungsaufzeichnungen, Fotos und Aufnahmen sowie Notizen, Fortschritt und Einstellungen der klassischen Bibliothek aus diesem Browser. Es kann nicht rückgängig gemacht werden. Heruntergeladene Kopien bleiben erhalten.',
+      clearYes: 'Ja, alles löschen',
+      clearNo: 'Abbrechen',
+      clearOk:
+        'Alles wurde aus diesem Browser gelöscht. Heruntergeladene Kopien bleiben erhalten; löschen Sie diese Dateien selbst.',
+      clearFail:
+        'Dieser Browser hat der Seite nicht erlaubt, alles zu entfernen. Löschen Sie zur Sicherheit die Daten dieser Website in den Browsereinstellungen.',
+      schoolH: 'Für Schulen, Therapeuten und andere gemeinsam genutzte Geräte',
+      sc1: 'Verwenden Sie einen <b>Spitznamen</b> statt des echten Namens des Kindes.',
+      sc2: '<b>Verzichten Sie auf Fotos und Sprachaufnahmen</b> von Kindern.',
+      sc3: '<b>Vermeiden Sie gemeinsame Browserprofile.</b> Wer dasselbe Browserprofil auf demselben Gerät nutzt, kann den Bereich für Erwachsene öffnen und die Aufzeichnungen sehen. Die freiwillige Erwachsenenfrage in den Einstellungen zum Kind bremst Kinder nur; sie schützt keine Daten.',
+      sc4: '<b>Löschen Sie die Daten danach</b> (siehe oben), wenn ein Gerät weitergegeben wird oder die Arbeit endet.',
+      sc5: '<b>Schützen Sie heruntergeladene Kopien</b> wie andere Unterlagen über Schülerinnen und Schüler und löschen Sie sie, wenn sie nicht mehr gebraucht werden.',
+      yoursH: 'Ihre Daten bleiben bei Ihnen',
+      yoursP:
+        'Da die App bei uns keine Daten speichert, können wir die Daten auf Ihrem Gerät weder sehen noch berichtigen oder für Sie löschen. Sie verwalten sie selbst auf dem Gerät.'
+    },
+    fr: {
+      title: 'Avis de confidentialité · Spot & Match',
+      desc: 'Ce que Spot & Match enregistre, où c’est conservé, comment l’effacer, et une note pour les écoles.',
+      nav: 'Retour à l’application',
+      classic: 'La bibliothèque classique (en anglais)',
+      h1: 'Avis de confidentialité',
+      updated: 'Dernière mise à jour : 15 décembre 2026',
+      review:
+        'Cette traduction n’a pas encore été relue par un spécialiste. En cas de doute, la <a href="privacy.html?lang=en">version anglaise</a> fait foi.',
+      shortH: 'En bref',
+      s1: 'Tout ce que vous saisissez et tout ce que votre enfant fait dans les jeux est enregistré <b>uniquement dans ce navigateur, sur cet appareil</b>.',
+      s2: 'Il n’y a <b>pas de compte</b>. L’application n’envoie les données de votre enfant ni à nous ni à personne d’autre : ni résultats, ni noms, ni photos, ni enregistrements. Elle n’a ni mesure d’audience, ni publicité, ni cookies de suivi.',
+      s3: 'Les consignes parlées utilisent <b>uniquement des voix qui fonctionnent sur cet appareil</b>. Les voix en ligne ne sont pas utilisées.',
+      s4: 'Vous pouvez tout effacer à tout moment (voir <a href="#delete">Comment l’effacer</a>).',
+      savesH: 'Ce que l’application enregistre',
+      savesP: 'Seulement ce qu’un adulte saisit et ce qui se passe dans les jeux :',
+      sv1: '<b>À propos de l’enfant :</b> le prénom ou surnom et l’âge que vous saisissez (tous deux facultatifs), la façon dont l’enfant répond (toucher, contacteur, désignation avec un partenaire…), les réglages d’affichage et de son, les lettres marquées comme apprises et les récompenses choisies.',
+      sv2: '<b>Plans :</b> les objectifs que vous activez et vos propres listes de mots.',
+      sv3: '<b>Suivi des séances :</b> pour chaque tour, le jeu, le mot ou l’image travaillé, si cela s’est bien passé, l’aide utilisée, les pauses, « Pas celui-là », les tours marqués comme faits ensemble, et votre note facultative sur la participation de l’enfant.',
+      sv4: '<b>Les photos et enregistrements vocaux</b> que vous ajoutez vous-même (facultatif).',
+      sv5: '<b>Dans la bibliothèque classique :</b> la progression dans les parcours, vos notes d’observation, les réglages, les réponses à « Where do I start? », les images marquées comme reconnues ou non, et les notes de relecture.',
+      sv6: 'Si des données enregistrées ne peuvent pas être lues (par exemple après un problème de navigateur), l’application en garde une copie dans le même navigateur pour pouvoir les récupérer.',
+      savesNote:
+        'Le suivi des séances peut montrer ce qui est difficile pour un enfant. Traitez-le comme une information sensible, au même titre que des notes sur l’apprentissage ou la santé d’un enfant.',
+      whereH: 'Où c’est conservé',
+      w1: 'Dans l’espace de stockage propre à ce navigateur sur cet appareil (« stockage local »). Les données y restent jusqu’à ce que vous les effaciez. Un autre navigateur, un autre profil de navigateur ou un autre appareil ne les voit pas.',
+      w2: 'Dans une fenêtre privée, le navigateur les efface à la fermeture de la fenêtre.',
+      w3: 'Pour l’utilisation hors ligne, le navigateur garde aussi une copie des fichiers et des images de l’application. Ils sont les mêmes pour tout le monde et ne contiennent aucune donnée personnelle.',
+      deviceH: 'Ce qui utilise votre appareil',
+      d1: '<b>Micro :</b> seulement quand vous appuyez sur un bouton d’enregistrement pour enregistrer votre propre voix. L’enregistrement est conservé dans ce navigateur.',
+      d2: '<b>Photos :</b> seulement quand vous choisissez vous-même une photo. Elle est réduite et conservée dans ce navigateur.',
+      d3: '<b>Voix :</b> l’application n’utilise que les voix qui fonctionnent sur cet appareil. Certains navigateurs proposent aussi des voix en ligne (par exemple les voix Google dans Chrome ou les voix « Online (Natural) » dans Edge) qui envoient les mots prononcés au fournisseur de la voix ; l’application ne les utilise jamais. Si un appareil n’a pas de voix adaptée, l’application reste silencieuse et les mots restent à l’écran.',
+      backupH: 'Copies téléchargées (sauvegardes)',
+      backupP:
+        '« Enregistrer une copie » et la sauvegarde de l’appareil de la bibliothèque classique téléchargent un fichier sur votre appareil. Il contient <b>les mêmes données</b> que ci-dessus, photos et enregistrements compris. Conservez-le en lieu sûr (par exemple sur un appareil ou un compte protégé par mot de passe), ne l’envoyez pas par un e-mail non protégé et supprimez-le quand vous n’en avez plus besoin. Effacer l’application ne supprime pas les fichiers que vous avez téléchargés.',
+      cfH: 'Cloudflare, notre prestataire du site',
+      cf1: 'Le site est fourni par l’intermédiaire de Cloudflare, notre hébergeur et prestataire réseau. Pour fournir les pages et protéger le site contre les attaques, Cloudflare traite les informations techniques que contient toute requête web, comme l’adresse IP, le type de navigateur et l’adresse de la page demandée. C’est le cas pour tout site web. Les données de séance de l’application ne font jamais partie de ces requêtes, car l’application ne les envoie pas.',
+      cf2: 'Les liens vers des articles de recherche ouvrent d’autres sites, qui ont leurs propres avis de confidentialité.',
+      delH: 'Comment l’effacer',
+      del1: 'Dans l’application : <b>Espace adultes → Enfant → Vos données → Tout effacer</b>. Cela efface tout ce que l’application a enregistré dans ce navigateur : la nouvelle application et la bibliothèque classique.',
+      del2: 'Ou avec le bouton ci-dessous, qui fait la même chose.',
+      del3: 'Ou dans les réglages du navigateur : effacez les données de ce site. Cela supprime aussi la copie hors ligne de l’application.',
+      del4: 'Supprimez aussi les copies que vous avez téléchargées vous-même.',
+      clearAsk: 'Tout effacer sur cet appareil…',
+      clearText:
+        'Cela efface de ce navigateur le profil de l’enfant, les plans, le suivi des séances, les photos et enregistrements, ainsi que les notes, la progression et les réglages de la bibliothèque classique. C’est irréversible. Les copies téléchargées ne sont pas touchées.',
+      clearYes: 'Oui, tout effacer',
+      clearNo: 'Annuler',
+      clearOk:
+        'Tout a été effacé de ce navigateur. Les copies téléchargées ne sont pas touchées ; supprimez ces fichiers vous-même.',
+      clearFail:
+        'Ce navigateur n’a pas laissé la page tout supprimer. Pour en être sûr, effacez les données de ce site dans les réglages du navigateur.',
+      schoolH: 'Pour les écoles, les thérapeutes et les autres appareils partagés',
+      sc1: 'Utilisez un <b>surnom</b> plutôt que le vrai prénom de l’enfant.',
+      sc2: '<b>N’ajoutez pas de photos ni d’enregistrements vocaux</b> d’enfants.',
+      sc3: '<b>Évitez les profils de navigateur partagés.</b> Toute personne qui utilise le même profil de navigateur sur le même appareil peut ouvrir l’espace adultes et voir le suivi. La question facultative pour adultes dans les réglages de l’enfant ralentit les enfants ; elle ne protège pas les données.',
+      sc4: '<b>Effacez les données ensuite</b> (voir ci-dessus) quand un appareil change de mains ou que le travail se termine.',
+      sc5: '<b>Protégez les copies téléchargées</b> comme les autres dossiers d’élèves, et supprimez-les quand elles ne sont plus nécessaires.',
+      yoursH: 'Vos données restent chez vous',
+      yoursP:
+        'Comme l’application ne conserve aucune donnée chez nous, nous ne pouvons pas voir, corriger ou effacer à votre place les données de votre appareil. C’est vous qui les gérez sur l’appareil.'
+    },
+    es: {
+      title: 'Aviso de privacidad · Spot & Match',
+      desc: 'Qué guarda Spot & Match, dónde se guarda, cómo borrarlo y una nota para colegios.',
+      nav: 'Volver a la aplicación',
+      classic: 'La biblioteca clásica (en inglés)',
+      h1: 'Aviso de privacidad',
+      updated: 'Última actualización: 15 de diciembre de 2026',
+      review:
+        'Esta traducción aún no ha sido revisada por un especialista. En caso de duda, prevalece la <a href="privacy.html?lang=en">versión en inglés</a>.',
+      shortH: 'En resumen',
+      s1: 'Todo lo que introduces y todo lo que tu hijo o hija hace en los juegos se guarda <b>solo en este navegador, en este dispositivo</b>.',
+      s2: '<b>No hay cuentas.</b> La aplicación no nos envía los datos del niño ni a nosotros ni a nadie: ni resultados, ni nombres, ni fotos, ni grabaciones. No tiene analítica, ni publicidad, ni cookies de seguimiento.',
+      s3: 'Las instrucciones habladas usan <b>solo voces que funcionan en este dispositivo</b>. No se usan voces en línea.',
+      s4: 'Puedes borrarlo todo en cualquier momento (consulta <a href="#delete">Cómo borrarlo</a>).',
+      savesH: 'Qué guarda la aplicación',
+      savesP: 'Solo lo que introduce un adulto y lo que ocurre en los juegos:',
+      sv1: '<b>Sobre el niño:</b> el nombre o apodo y la edad que escribas (ambos opcionales), cómo responde el niño (toque, pulsador, señalar con un compañero…), los ajustes de pantalla y sonido, las letras marcadas como enseñadas y los premios elegidos.',
+      sv2: '<b>Planes:</b> los objetivos que actives y tus propias listas de palabras.',
+      sv3: '<b>Registros de práctica:</b> en cada turno, el juego, la palabra o imagen practicada, si salió bien, la ayuda usada, los descansos, «Este no», los turnos marcados como hechos juntos y tu nota opcional sobre cómo participó el niño.',
+      sv4: '<b>Fotos y grabaciones de voz</b> que añadas tú (opcional).',
+      sv5: '<b>En la biblioteca clásica:</b> el progreso en los cursos, tus notas de observación, los ajustes, las respuestas a «Where do I start?», las imágenes marcadas como reconocidas o no, y las notas de revisión.',
+      sv6: 'Si los datos guardados no se pueden leer (por ejemplo, tras un problema del navegador), la aplicación guarda una copia en el mismo navegador para poder recuperarlos.',
+      savesNote:
+        'Los registros de práctica pueden mostrar qué le cuesta a un niño. Trátalos como información sensible, igual que las notas sobre el aprendizaje o la salud de un niño.',
+      whereH: 'Dónde se guarda',
+      w1: 'En el almacenamiento propio de este navegador en este dispositivo («almacenamiento local»). Permanece ahí hasta que lo borres. Otro navegador, otro perfil del navegador u otro dispositivo no lo ve.',
+      w2: 'En una ventana privada o de incógnito, el navegador lo borra al cerrar la ventana.',
+      w3: 'Para usarla sin conexión, el navegador también guarda una copia de los archivos e imágenes de la aplicación. Son iguales para todos y no contienen datos personales.',
+      deviceH: 'Qué usa tu dispositivo',
+      d1: '<b>Micrófono:</b> solo cuando pulsas un botón de grabar para grabar tu propia voz. La grabación se guarda en este navegador.',
+      d2: '<b>Fotos:</b> solo cuando eliges tú una foto. Se reduce y se guarda en este navegador.',
+      d3: '<b>Voz:</b> la aplicación usa solo las voces que funcionan en este dispositivo. Algunos navegadores ofrecen también voces en línea (por ejemplo, las voces de Google en Chrome o las voces «Online (Natural)» en Edge) que envían las palabras habladas al proveedor de la voz; la aplicación nunca las usa. Si un dispositivo no tiene una voz adecuada, la aplicación se queda en silencio y las palabras siguen en la pantalla.',
+      backupH: 'Copias descargadas (copias de seguridad)',
+      backupP:
+        '«Guardar una copia» y la copia de seguridad del dispositivo de la biblioteca clásica descargan un archivo en tu dispositivo. Contiene <b>los mismos datos</b> que arriba, incluidas fotos y grabaciones. Guárdalo en un lugar protegido (por ejemplo, un dispositivo o una cuenta con contraseña), no lo envíes por correo electrónico sin protección y bórralo cuando ya no lo necesites. Borrar la aplicación no borra los archivos que hayas descargado.',
+      cfH: 'Cloudflare, nuestro proveedor web',
+      cf1: 'El sitio web se sirve a través de Cloudflare, nuestro proveedor de alojamiento y de red. Para servir las páginas y proteger el sitio de ataques, Cloudflare trata la información técnica que lleva toda petición web, como la dirección IP, el tipo de navegador y la dirección de la página solicitada. Esto es igual en cualquier sitio web. Los datos de práctica de la aplicación nunca forman parte de estas peticiones, porque la aplicación no los envía.',
+      cf2: 'Los enlaces a artículos de investigación abren otros sitios web, que tienen sus propios avisos de privacidad.',
+      delH: 'Cómo borrarlo',
+      del1: 'En la aplicación: <b>Para adultos → Niño o niña → Tus datos → Borrar todo</b>. Esto borra todo lo que la aplicación guardó en este navegador: la nueva aplicación y la biblioteca clásica.',
+      del2: 'O con el botón de abajo, que hace lo mismo.',
+      del3: 'O en los ajustes del navegador: borra los datos de este sitio web. Así también se elimina la copia sin conexión de la aplicación.',
+      del4: 'Borra también las copias que hayas descargado tú.',
+      clearAsk: 'Borrar todo en este dispositivo…',
+      clearText:
+        'Esto borra de este navegador el perfil del niño, los planes, los registros de práctica, las fotos y grabaciones, y las notas, el progreso y los ajustes de la biblioteca clásica. No se puede deshacer. Las copias descargadas no se ven afectadas.',
+      clearYes: 'Sí, borrar todo',
+      clearNo: 'Cancelar',
+      clearOk:
+        'Se ha borrado todo de este navegador. Las copias descargadas no se ven afectadas; borra esos archivos tú.',
+      clearFail:
+        'Este navegador no ha permitido que la página lo elimine todo. Para estar seguro, borra los datos de este sitio en los ajustes del navegador.',
+      schoolH: 'Para colegios, terapeutas y otros dispositivos compartidos',
+      sc1: 'Usa un <b>apodo</b> en lugar del nombre real del niño.',
+      sc2: '<b>No añadas fotos ni grabaciones de voz</b> de niños.',
+      sc3: '<b>Evita los perfiles de navegador compartidos.</b> Cualquiera que use el mismo perfil del navegador en el mismo dispositivo puede abrir la zona para adultos y ver los registros. La pregunta opcional para adultos de los ajustes del niño solo frena a los niños; no protege los datos.',
+      sc4: '<b>Borra los datos después</b> (ver arriba) cuando el dispositivo pase a otra persona o termine el trabajo.',
+      sc5: '<b>Protege las copias descargadas</b> igual que otros registros del alumnado y bórralas cuando ya no se necesiten.',
+      yoursH: 'Tus datos se quedan contigo',
+      yoursP:
+        'Como la aplicación no guarda datos en nuestro lado, no podemos ver, corregir ni borrar por ti los datos de tu dispositivo. Tú los controlas en el dispositivo.'
+    },
+    ro: {
+      title: 'Notă de confidențialitate · Spot & Match',
+      desc: 'Ce salvează Spot & Match, unde se păstrează, cum le ștergeți și o notă pentru școli.',
+      nav: 'Înapoi la aplicație',
+      classic: 'Biblioteca clasică (în engleză)',
+      h1: 'Notă de confidențialitate',
+      updated: 'Ultima actualizare: 15 decembrie 2026',
+      review:
+        'Această traducere nu a fost încă verificată de un specialist. În caz de îndoială, prevalează <a href="privacy.html?lang=en">versiunea în engleză</a>.',
+      shortH: 'Pe scurt',
+      s1: 'Tot ce introduceți și tot ce face copilul în jocuri se salvează <b>doar în acest browser, pe acest dispozitiv</b>.',
+      s2: '<b>Nu există conturi.</b> Aplicația nu trimite datele copilului nici nouă, nici altcuiva: nici rezultate, nici nume, nici fotografii, nici înregistrări. Nu are analiză statistică, publicitate sau cookie-uri de urmărire.',
+      s3: 'Instrucțiunile vorbite folosesc <b>doar voci care funcționează pe acest dispozitiv</b>. Vocile online nu sunt folosite.',
+      s4: 'Puteți șterge totul oricând (vedeți <a href="#delete">Cum le ștergeți</a>).',
+      savesH: 'Ce salvează aplicația',
+      savesP: 'Doar ce introduce un adult și ce se întâmplă în jocuri:',
+      sv1: '<b>Despre copil:</b> numele sau porecla și vârsta pe care le scrieți (ambele opționale), cum răspunde copilul (atingere, comutator, indicare cu un partener…), setările de afișare și sunet, literele marcate ca predate și recompensele alese.',
+      sv2: '<b>Planuri:</b> obiectivele pe care le activați și propriile liste de cuvinte.',
+      sv3: '<b>Înregistrări ale exersării:</b> pentru fiecare tură, jocul, cuvântul sau imaginea exersată, dacă a mers bine, ajutorul folosit, pauzele, „Nu pe acesta”, turele marcate ca făcute împreună și nota dvs. opțională despre cum a participat copilul.',
+      sv4: '<b>Fotografii și înregistrări vocale</b> pe care le adăugați chiar dvs. (opțional).',
+      sv5: '<b>În biblioteca clasică:</b> progresul la cursuri, notele dvs. de observație, setările, răspunsurile la „Where do I start?”, imaginile marcate ca recunoscute sau nu și notele de verificare.',
+      sv6: 'Dacă datele salvate nu pot fi citite (de exemplu după o problemă a browserului), aplicația păstrează o copie în același browser, ca să poată fi recuperate.',
+      savesNote:
+        'Înregistrările exersării pot arăta ce îi este greu unui copil. Tratați-le ca pe informații sensibile, la fel ca notițele despre învățarea sau sănătatea unui copil.',
+      whereH: 'Unde se păstrează',
+      w1: 'În spațiul de stocare propriu al acestui browser pe acest dispozitiv („stocare locală”). Rămân acolo până le ștergeți. Alt browser, alt profil de browser sau alt dispozitiv nu le vede.',
+      w2: 'Într-o fereastră privată sau incognito, browserul le șterge la închiderea ferestrei.',
+      w3: 'Pentru folosirea offline, browserul păstrează și o copie a fișierelor și imaginilor aplicației. Acestea sunt aceleași pentru toți și nu conțin date personale.',
+      deviceH: 'Ce folosește dispozitivul dvs.',
+      d1: '<b>Microfon:</b> doar când apăsați un buton de înregistrare ca să vă înregistrați vocea. Înregistrarea se salvează în acest browser.',
+      d2: '<b>Fotografii:</b> doar când alegeți chiar dvs. o fotografie. Este micșorată și salvată în acest browser.',
+      d3: '<b>Vorbire:</b> aplicația folosește doar vocile care funcționează pe acest dispozitiv. Unele browsere oferă și voci online (de exemplu vocile Google în Chrome sau vocile „Online (Natural)” în Edge) care trimit cuvintele rostite furnizorului vocii; aplicația nu le folosește niciodată. Dacă un dispozitiv nu are o voce potrivită, aplicația rămâne tăcută, iar cuvintele rămân pe ecran.',
+      backupH: 'Copii descărcate (copii de rezervă)',
+      backupP:
+        '„Salvează o copie” și copia de rezervă a dispozitivului din biblioteca clasică descarcă un fișier pe dispozitivul dvs. Acesta conține <b>aceleași date</b> ca mai sus, inclusiv fotografii și înregistrări. Păstrați-l într-un loc protejat (de exemplu pe un dispozitiv sau într-un cont cu parolă), nu-l trimiteți prin e-mail neprotejat și ștergeți-l când nu mai aveți nevoie de el. Ștergerea aplicației nu șterge fișierele pe care le-ați descărcat.',
+      cfH: 'Cloudflare, furnizorul site-ului nostru',
+      cf1: 'Site-ul este livrat prin Cloudflare, furnizorul nostru de găzduire și rețea. Pentru a livra paginile și a proteja site-ul de atacuri, Cloudflare prelucrează informațiile tehnice pe care le conține orice cerere web, cum ar fi adresa IP, tipul browserului și adresa paginii cerute. Așa este la orice site. Datele de exersare ale aplicației nu fac niciodată parte din aceste cereri, pentru că aplicația nu le trimite.',
+      cf2: 'Linkurile către articole de cercetare deschid alte site-uri, care au propriile note de confidențialitate.',
+      delH: 'Cum le ștergeți',
+      del1: 'În aplicație: <b>Pentru adulți → Copil → Datele dvs. → Șterge tot</b>. Aceasta șterge tot ce a salvat aplicația în acest browser: aplicația nouă și biblioteca clasică.',
+      del2: 'Sau cu butonul de mai jos, care face același lucru.',
+      del3: 'Sau în setările browserului: ștergeți datele site-ului pentru acest site. Astfel se elimină și copia offline a aplicației.',
+      del4: 'Ștergeți și copiile pe care le-ați descărcat chiar dvs.',
+      clearAsk: 'Șterge tot de pe acest dispozitiv…',
+      clearText:
+        'Aceasta șterge din acest browser profilul copilului, planurile, înregistrările exersării, fotografiile și înregistrările, precum și notele, progresul și setările bibliotecii clasice. Nu poate fi anulată. Copiile descărcate nu sunt afectate.',
+      clearYes: 'Da, șterge tot',
+      clearNo: 'Anulează',
+      clearOk:
+        'Totul a fost șters din acest browser. Copiile descărcate nu sunt afectate; ștergeți chiar dvs. acele fișiere.',
+      clearFail:
+        'Acest browser nu a permis paginii să elimine totul. Pentru siguranță, ștergeți datele acestui site din setările browserului.',
+      schoolH: 'Pentru școli, terapeuți și alte dispozitive folosite în comun',
+      sc1: 'Folosiți o <b>poreclă</b> în locul numelui real al copilului.',
+      sc2: '<b>Nu adăugați fotografii și înregistrări vocale</b> ale copiilor.',
+      sc3: '<b>Evitați profilurile de browser comune.</b> Oricine folosește același profil de browser pe același dispozitiv poate deschide zona pentru adulți și poate vedea înregistrările. Întrebarea opțională pentru adulți din setările copilului doar îi încetinește pe copii; nu protejează datele.',
+      sc4: '<b>Ștergeți apoi datele</b> (vedeți mai sus) când dispozitivul trece la altcineva sau când lucrul se încheie.',
+      sc5: '<b>Protejați copiile descărcate</b> la fel ca alte evidențe despre elevi și ștergeți-le când nu mai sunt necesare.',
+      yoursH: 'Datele dvs. rămân la dvs.',
+      yoursP:
+        'Pentru că aplicația nu păstrează date la noi, nu putem vedea, corecta sau șterge în locul dvs. datele de pe dispozitivul dvs. Dvs. le gestionați pe dispozitiv.'
+    },
+    sk: {
+      title: 'Informácie o ochrane súkromia · Spot & Match',
+      desc: 'Čo Spot & Match ukladá, kde sa to uchováva, ako to vymazať a poznámka pre školy.',
+      nav: 'Späť do aplikácie',
+      classic: 'Klasická knižnica (v angličtine)',
+      h1: 'Informácie o ochrane súkromia',
+      updated: 'Posledná aktualizácia: 15. decembra 2026',
+      review:
+        'Tento preklad zatiaľ neprešiel odbornou kontrolou. V prípade pochybností platí <a href="privacy.html?lang=en">anglická verzia</a>.',
+      shortH: 'Stručne',
+      s1: 'Všetko, čo zadáte, a všetko, čo dieťa robí v hrách, sa ukladá <b>iba v tomto prehliadači na tomto zariadení</b>.',
+      s2: '<b>Nie sú žiadne účty.</b> Aplikácia neposiela údaje dieťaťa nám ani nikomu inému: žiadne výsledky, mená, fotografie ani nahrávky. Nemá analytiku, reklamu ani sledovacie súbory cookie.',
+      s3: 'Hovorené pokyny používajú <b>iba hlasy, ktoré fungujú na tomto zariadení</b>. Online hlasy sa nepoužívajú.',
+      s4: 'Všetko môžete kedykoľvek vymazať (pozrite <a href="#delete">Ako to vymazať</a>).',
+      savesH: 'Čo aplikácia ukladá',
+      savesP: 'Iba to, čo zadá dospelý, a to, čo sa deje v hrách:',
+      sv1: '<b>O dieťati:</b> meno alebo prezývka a vek, ktoré zadáte (oboje nepovinné), ako dieťa odpovedá (dotyk, spínač, ukazovanie s partnerom…), nastavenia zobrazenia a zvuku, písmená označené ako naučené a vybrané odmeny.',
+      sv2: '<b>Plány:</b> ciele, ktoré zapnete, a vaše vlastné zoznamy slov.',
+      sv3: '<b>Záznamy o cvičení:</b> pri každom ťahu hra, precvičované slovo alebo obrázok, či sa darilo, použitá pomoc, prestávky, „Toto nie“, ťahy označené ako urobené spolu a vaša nepovinná poznámka o tom, ako sa dieťa zapojilo.',
+      sv4: '<b>Fotografie a hlasové nahrávky</b>, ktoré pridáte sami (nepovinné).',
+      sv5: '<b>V klasickej knižnici:</b> postup v kurzoch, vaše poznámky z pozorovania, nastavenia, odpovede na „Where do I start?“, obrázky označené ako rozpoznané alebo nie a poznámky na kontrolu.',
+      sv6: 'Ak sa uložené údaje nedajú prečítať (napríklad po probléme s prehliadačom), aplikácia si v tom istom prehliadači ponechá ich kópiu, aby sa dali obnoviť.',
+      savesNote:
+        'Záznamy o cvičení môžu ukázať, čo je pre dieťa ťažké. Zaobchádzajte s nimi ako s citlivými údajmi, rovnako ako s poznámkami o učení alebo zdraví dieťaťa.',
+      whereH: 'Kde sa to uchováva',
+      w1: 'V úložisku tohto prehliadača na tomto zariadení („lokálne úložisko“). Zostáva tam, kým to nevymažete. Iný prehliadač, iný profil prehliadača ani iné zariadenie to nevidí.',
+      w2: 'V súkromnom okne (inkognito) prehliadač údaje vymaže, keď okno zatvoríte.',
+      w3: 'Na používanie offline si prehliadač uchováva aj kópiu súborov a obrázkov aplikácie. Sú pre všetkých rovnaké a neobsahujú žiadne osobné údaje.',
+      deviceH: 'Čo využíva vaše zariadenie',
+      d1: '<b>Mikrofón:</b> iba keď stlačíte tlačidlo nahrávania, aby ste nahrali vlastný hlas. Nahrávka sa uloží v tomto prehliadači.',
+      d2: '<b>Fotografie:</b> iba keď si fotografiu sami vyberiete. Zmenší sa a uloží v tomto prehliadači.',
+      d3: '<b>Reč:</b> aplikácia používa iba hlasy, ktoré fungujú na tomto zariadení. Niektoré prehliadače ponúkajú aj online hlasy (napríklad hlasy Google v Chrome alebo hlasy „Online (Natural)“ v Edge), ktoré posielajú vyslovené slová poskytovateľovi hlasu; aplikácia ich nikdy nepoužíva. Ak zariadenie nemá vhodný hlas, aplikácia zostane ticho a slová zostanú na obrazovke.',
+      backupH: 'Stiahnuté kópie (zálohy)',
+      backupP:
+        '„Uložiť kópiu“ a záloha zariadenia v klasickej knižnici stiahnu súbor do vášho zariadenia. Obsahuje <b>rovnaké údaje</b> ako vyššie vrátane fotografií a nahrávok. Uchovávajte ho na chránenom mieste (napríklad v zariadení alebo účte chránenom heslom), neposielajte ho nechráneným e-mailom a vymažte ho, keď ho už nepotrebujete. Vymazanie aplikácie nevymaže súbory, ktoré ste stiahli.',
+      cfH: 'Cloudflare, poskytovateľ našej webovej stránky',
+      cf1: 'Webová stránka sa doručuje cez Cloudflare, nášho poskytovateľa hostingu a siete. Aby mohol doručiť stránky a chrániť web pred útokmi, Cloudflare spracúva technické údaje, ktoré nesie každá webová požiadavka, napríklad IP adresu, typ prehliadača a adresu požadovanej stránky. Platí to pre každý web. Údaje o cvičení z aplikácie nikdy nie sú súčasťou týchto požiadaviek, pretože ich aplikácia neposiela.',
+      cf2: 'Odkazy na výskumné články otvárajú iné webové stránky, ktoré majú vlastné informácie o ochrane súkromia.',
+      delH: 'Ako to vymazať',
+      del1: 'V aplikácii: <b>Pre dospelých → Dieťa → Vaše údaje → Vymazať všetko</b>. Vymaže to všetko, čo aplikácia uložila v tomto prehliadači: novú aplikáciu aj klasickú knižnicu.',
+      del2: 'Alebo tlačidlom nižšie, ktoré urobí to isté.',
+      del3: 'Alebo v nastaveniach prehliadača: vymažte údaje stránky pre tento web. Tým sa odstráni aj offline kópia aplikácie.',
+      del4: 'Vymažte aj všetky kópie, ktoré ste si sami stiahli.',
+      clearAsk: 'Vymazať všetko v tomto zariadení…',
+      clearText:
+        'Z tohto prehliadača sa vymaže profil dieťaťa, plány, záznamy o cvičení, fotografie a nahrávky, ako aj poznámky, postup a nastavenia klasickej knižnice. Nedá sa to vrátiť späť. Stiahnuté kópie zostanú.',
+      clearYes: 'Áno, vymazať všetko',
+      clearNo: 'Zrušiť',
+      clearOk: 'Všetko sa vymazalo z tohto prehliadača. Stiahnuté kópie zostali; tieto súbory vymažte sami.',
+      clearFail:
+        'Tento prehliadač nedovolil stránke odstrániť všetko. Pre istotu vymažte údaje tejto stránky v nastaveniach prehliadača.',
+      schoolH: 'Pre školy, terapeutov a iné zdieľané zariadenia',
+      sc1: 'Namiesto skutočného mena dieťaťa používajte <b>prezývku</b>.',
+      sc2: '<b>Nepridávajte fotografie ani hlasové nahrávky</b> detí.',
+      sc3: '<b>Vyhnite sa zdieľaným profilom prehliadača.</b> Ktokoľvek, kto používa rovnaký profil prehliadača na rovnakom zariadení, môže otvoriť časť pre dospelých a vidieť záznamy. Nepovinná otázka pre dospelých v nastaveniach dieťaťa deti len spomalí; údaje nechráni.',
+      sc4: '<b>Potom údaje vymažte</b> (pozrite vyššie), keď zariadenie odovzdávate ďalej alebo keď práca skončí.',
+      sc5: '<b>Chráňte stiahnuté kópie</b> rovnako ako iné záznamy o žiakoch a vymažte ich, keď už nie sú potrebné.',
+      yoursH: 'Vaše údaje zostávajú u vás',
+      yoursP:
+        'Keďže aplikácia u nás neuchováva žiadne údaje, nemôžeme údaje vo vašom zariadení vidieť, opraviť ani za vás vymazať. Spravujete ich vy v zariadení.'
+    },
+    hr: {
+      title: 'Obavijest o privatnosti · Spot & Match',
+      desc: 'Što Spot & Match sprema, gdje se čuva, kako to izbrisati i napomena za škole.',
+      nav: 'Natrag u aplikaciju',
+      classic: 'Klasična knjižnica (na engleskom)',
+      h1: 'Obavijest o privatnosti',
+      updated: 'Posljednja izmjena: 15. prosinca 2026.',
+      review:
+        'Ovaj prijevod još nije stručno pregledan. U slučaju dvojbe vrijedi <a href="privacy.html?lang=en">engleska verzija</a>.',
+      shortH: 'Ukratko',
+      s1: 'Sve što unesete i sve što dijete radi u igrama sprema se <b>samo u ovom pregledniku na ovom uređaju</b>.',
+      s2: '<b>Nema korisničkih računa.</b> Aplikacija ne šalje djetetove podatke nama ni bilo kome drugome: ni rezultate, ni imena, ni fotografije, ni snimke. Nema analitiku, oglašavanje ni kolačiće za praćenje.',
+      s3: 'Izgovorene upute koriste <b>samo glasove koji rade na ovom uređaju</b>. Mrežni glasovi se ne koriste.',
+      s4: 'Sve možete izbrisati u bilo kojem trenutku (pogledajte <a href="#delete">Kako to izbrisati</a>).',
+      savesH: 'Što aplikacija sprema',
+      savesP: 'Samo ono što unese odrasla osoba i ono što se događa u igrama:',
+      sv1: '<b>O djetetu:</b> ime ili nadimak i dob koje upišete (oboje neobavezno), kako dijete odgovara (dodir, prekidač, pokazivanje s partnerom…), postavke prikaza i zvuka, slova označena kao naučena i odabrane nagrade.',
+      sv2: '<b>Planovi:</b> ciljevi koje uključite i vaši vlastiti popisi riječi.',
+      sv3: '<b>Zapisi o vježbanju:</b> za svaki potez igra, vježbana riječ ili slika, je li išlo dobro, korištena pomoć, pauze, „Ne to”, potezi označeni kao napravljeni zajedno i vaša neobavezna napomena o tome kako je dijete sudjelovalo.',
+      sv4: '<b>Fotografije i glasovne snimke</b> koje sami dodate (neobavezno).',
+      sv5: '<b>U klasičnoj knjižnici:</b> napredak u tečajevima, vaše bilješke o promatranju, postavke, odgovori na „Where do I start?”, slike označene kao prepoznate ili ne te bilješke za pregled.',
+      sv6: 'Ako se spremljeni podaci ne mogu pročitati (na primjer nakon problema s preglednikom), aplikacija u istom pregledniku čuva kopiju kako bi se mogli vratiti.',
+      savesNote:
+        'Zapisi o vježbanju mogu pokazati što je djetetu teško. Postupajte s njima kao s osjetljivim podacima, jednako kao s bilješkama o djetetovu učenju ili zdravlju.',
+      whereH: 'Gdje se čuva',
+      w1: 'U vlastitoj pohrani ovog preglednika na ovom uređaju („lokalna pohrana”). Ondje ostaje dok to ne izbrišete. Drugi preglednik, drugi profil preglednika ili drugi uređaj to ne vidi.',
+      w2: 'U privatnom ili anonimnom prozoru preglednik to briše kad se prozor zatvori.',
+      w3: 'Za korištenje bez veze preglednik čuva i kopiju datoteka i slika aplikacije. One su iste za sve i ne sadrže osobne podatke.',
+      deviceH: 'Što koristi vaš uređaj',
+      d1: '<b>Mikrofon:</b> samo kad pritisnete gumb za snimanje da biste snimili vlastiti glas. Snimka se sprema u ovom pregledniku.',
+      d2: '<b>Fotografije:</b> samo kad sami odaberete fotografiju. Smanji se i spremi u ovom pregledniku.',
+      d3: '<b>Govor:</b> aplikacija koristi samo glasove koji rade na ovom uređaju. Neki preglednici nude i mrežne glasove (na primjer Googleove glasove u Chromeu ili glasove „Online (Natural)” u Edgeu) koji izgovorene riječi šalju pružatelju glasa; aplikacija ih nikad ne koristi. Ako uređaj nema prikladan glas, aplikacija ostaje tiha, a riječi ostaju na zaslonu.',
+      backupH: 'Preuzete kopije (sigurnosne kopije)',
+      backupP:
+        '„Spremi kopiju” i sigurnosna kopija uređaja u klasičnoj knjižnici preuzimaju datoteku na vaš uređaj. Ona sadrži <b>iste podatke</b> kao gore, uključujući fotografije i snimke. Čuvajte je na zaštićenom mjestu (na primjer na uređaju ili računu zaštićenom lozinkom), ne šaljite je nezaštićenom e-poštom i izbrišite je kad vam više ne treba. Brisanje aplikacije ne briše datoteke koje ste preuzeli.',
+      cfH: 'Cloudflare, pružatelj naše web-stranice',
+      cf1: 'Web-stranica se isporučuje putem Cloudflarea, našeg pružatelja smještaja i mreže. Kako bi isporučio stranice i zaštitio web-mjesto od napada, Cloudflare obrađuje tehničke podatke koje nosi svaki web-zahtjev, poput IP adrese, vrste preglednika i adrese tražene stranice. Tako je kod svake web-stranice. Podaci o vježbanju iz aplikacije nikad nisu dio tih zahtjeva jer ih aplikacija ne šalje.',
+      cf2: 'Poveznice na znanstvene članke otvaraju druge web-stranice, koje imaju vlastite obavijesti o privatnosti.',
+      delH: 'Kako to izbrisati',
+      del1: 'U aplikaciji: <b>Za odrasle → Dijete → Vaši podaci → Izbriši sve</b>. Time se briše sve što je aplikacija spremila u ovom pregledniku: nova aplikacija i klasična knjižnica.',
+      del2: 'Ili gumbom ispod, koji čini isto.',
+      del3: 'Ili u postavkama preglednika: izbrišite podatke web-mjesta za ovu stranicu. Time se uklanja i kopija aplikacije za rad bez veze.',
+      del4: 'Izbrišite i sve kopije koje ste sami preuzeli.',
+      clearAsk: 'Izbriši sve na ovom uređaju…',
+      clearText:
+        'Time se iz ovog preglednika brišu djetetov profil, planovi, zapisi o vježbanju, fotografije i snimke te bilješke, napredak i postavke klasične knjižnice. To se ne može poništiti. Preuzete kopije ostaju.',
+      clearYes: 'Da, izbriši sve',
+      clearNo: 'Odustani',
+      clearOk: 'Sve je izbrisano iz ovog preglednika. Preuzete kopije ostaju; te datoteke izbrišite sami.',
+      clearFail:
+        'Ovaj preglednik nije dopustio stranici da ukloni sve. Za svaki slučaj izbrišite podatke ove stranice u postavkama preglednika.',
+      schoolH: 'Za škole, terapeute i druge zajedničke uređaje',
+      sc1: 'Umjesto djetetova pravog imena koristite <b>nadimak</b>.',
+      sc2: '<b>Ne dodajte fotografije ni glasovne snimke</b> djece.',
+      sc3: '<b>Izbjegavajte zajedničke profile preglednika.</b> Svatko tko koristi isti profil preglednika na istom uređaju može otvoriti dio Za odrasle i vidjeti zapise. Neobavezno pitanje za odrasle u postavkama djeteta samo usporava djecu; ne štiti podatke.',
+      sc4: '<b>Poslije izbrišite podatke</b> (pogledajte gore) kad uređaj prelazi drugome ili kad rad završi.',
+      sc5: '<b>Zaštitite preuzete kopije</b> jednako kao druge zapise o učenicima i izbrišite ih kad više nisu potrebne.',
+      yoursH: 'Vaši podaci ostaju kod vas',
+      yoursP:
+        'Budući da aplikacija kod nas ne čuva nikakve podatke, ne možemo vidjeti, ispraviti ni izbrisati podatke na vašem uređaju umjesto vas. Vi njima upravljate na uređaju.'
+    }
+  };
+
+  const asked = /[?&]lang=([a-z]{2})\b/.exec(location.search)?.[1];
+  let code = asked === 'en' || T[asked] ? asked : '';
+  if (!code)
+    for (const p of navigator.languages || [navigator.language || '']) {
+      const c = String(p).slice(0, 2).toLowerCase();
+      if (c === 'en' || T[c]) {
+        code = c;
+        break;
+      }
+    }
+  const t = T[code];
+  /** A text of the page in its language (the inline script's messages use it too). */
+  globalThis.privacyText = (key, en) => (t && t[key]) || en;
+  if (!t) return;
+  document.documentElement.lang = code;
+  document.title = t.title;
+  document.querySelector('meta[name="description"]')?.setAttribute('content', t.desc);
+  for (const el of document.querySelectorAll('[data-t]')) if (t[el.dataset.t]) el.innerHTML = t[el.dataset.t];
+  for (const el of document.querySelectorAll('[data-t-label]'))
+    el.setAttribute('aria-label', t[el.dataset.tLabel]);
+  const note = document.getElementById('review-note');
+  if (note) note.hidden = false;
+})();

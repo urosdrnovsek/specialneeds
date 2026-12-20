@@ -46,7 +46,7 @@ const listeners = new Set();
 export const lang = () => current;
 export const langInfo = (code = current) => ALL_LANGS.find(l => l.code === code) || ALL_LANGS[1];
 /** The privacy notice, in the app's language. */
-export const privacyHref = () => 'privacy.html' + (current === 'en' ? '' : '?lang=' + current);
+export const privacyHref = () => 'privacy.html?lang=' + current;
 /** True in English, where the reading games (built on English spelling) are offered. */
 export const english = () => current === 'en';
 

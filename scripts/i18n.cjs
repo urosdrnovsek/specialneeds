@@ -348,7 +348,19 @@ if (require.main === module) {
       console.error('i18n/keys.tsv is out of date. Run: node scripts/i18n.cjs');
       process.exit(1);
     }
-    console.log('The list of texts is current.');
+    // A translation whose placeholders differ from the English, or whose id no longer exists, is an error.
+    // A missing translation is only reported: the app shows that text in English until it is translated.
+    let bad = 0;
+    for (const code of LANGS) {
+      const a = audit(code);
+      for (const w of a.wrong) console.error(`${code}: ${w}`);
+      for (const id of a.unknown) console.error(`${code}: unknown id ${id}`);
+      if (a.missing.length)
+        console.log(`${code}: ${a.missing.length} texts not translated yet (shown in English)`);
+      bad += a.wrong.length + a.unknown.length;
+    }
+    if (bad) process.exit(1);
+    console.log('The list of texts is current and every translation matches it.');
     process.exit(0);
   }
   fs.mkdirSync(dir, { recursive: true });
