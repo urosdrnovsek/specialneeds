@@ -6,9 +6,23 @@ were written without a native speaker and **are still being checked**; the app s
 picker. Native reviewers: please correct `i18n/<code>/*.tsv` directly (one `id<TAB>text` line per text; the
 English is in `i18n/keys.tsv` under the same id) and keep every `{placeholder}`.
 
-Not translated on purpose: the classic library (`classic.html`), and the letter-sound, word-building, rhyme,
-word-meaning and puppet-show games, which are built on English spelling, sounds and grammar. They are hidden
-in other languages and the grown-ups area explains why.
+Not translated on purpose: the classic library (`classic.html`), the reading area and three games built on
+English spelling, sounds and grammar (word files, puppet show, market stall: `ENGLISH_ONLY` in
+`src/data/goals.js`). They are hidden in other languages and the grown-ups area explains why.
+
+## Files
+
+- `i18n/keys.tsv`: every English text with its id, written by `node scripts/i18n.cjs` (do not edit).
+- `i18n/<code>/01–06.tsv`: the texts of the app, grown-ups area, goals and teaching notes.
+- `i18n/<code>/07.tsv`: the 1,136 picture-word names (`w:` ids), in the base form.
+- `dist/privacy-i18n.js`: the privacy notice (one object per language, HTML allowed for `<b>` and links).
+  It shows a line saying the translation awaits review, with a link to the English.
+
+`node scripts/i18n.cjs` prints how many texts each language has; `--todo <code> --texts|--vocab` lists the
+missing ones. `npm run check` fails if a translation's `{placeholders}` differ from the English or its id no
+longer exists, and reports (without failing) texts that are not translated yet: those show in English.
+`node tests/i18n-browser.cjs` plays the games with a test translation and reports any English left on screen;
+`tests/next-browser.cjs` checks that every text of the privacy notice is replaced in each language.
 
 ## How the texts address people
 
@@ -76,3 +90,18 @@ common noun they meet (block / bead / colour):
 
 Sentences that insert a word where a case ending would be needed use a colon instead
 (sl “Tapni: {0}.”, de “Tippe auf: {0}.”).
+
+## Other conventions
+
+- Leading and trailing spaces of the English are kept by the build, whatever the translation file has.
+- Numbers with a decimal use the decimal comma in every language but English (2,5); negative numbers on the
+  number track are spoken with the language's word for minus.
+- Abbreviations: AAC is AAC (sl, en), UK (de), CAA (fr, es, ro), AAK (sk), PK (hr); CBT is KVT (sl, de), TCC
+  (fr, es, ro), KBT (sk, hr).
+- The spinner is vrtavka / Kreisel / roue / ruleta / roata / koleso / kolo.
+- Game titles that are names keep the English pun where it works (Robo-Chef) and are otherwise translated
+  (Fair share picnic: Pravični piknik / Faires Picknick / Pique-nique du partage / Picnic del reparto justo /
+  Picnicul împărțirii corecte / Spravodlivý piknik / Piknik pravedne podjele).
+- Past tense about a named friend or the child avoids gendered endings where the language allows (sl, sk,
+  hr, ro use present or impersonal forms); where it does not, the masculine generic is used for the child.
+- Research citations (author, year, NCAEP, EEF) stay as in English.

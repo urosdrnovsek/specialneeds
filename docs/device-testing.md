@@ -36,6 +36,9 @@ Pick: *Find my twin* (Notice what belongs together), *Hear It, Find It* (Every w
 - [ ] Child mode: menus hidden; holding the lock for 2 seconds leaves it; a quick tap does not. *(automated)*
 - [ ] Visit goal 3: after three activities "That's today's visit" appears. *(automated with visit goal 2)*
 - [ ] Slovenščina: menus, course bar and visit screen switch language. *(menus automated)*
+- [ ] Each of the eight languages (sl, en, de, fr, es, ro, sk, hr) in the play app: choose it in the language picker, play two games, open the grown-ups area and the privacy notice; long words fit on buttons and cards at phone width. *(a test translation of every text is played in every game outside English by `tests/i18n-browser.cjs`; the real translations' lengths are not checked on devices)*
+- [ ] With voice on, each language speaks with an on-device voice for that language, or stays silent with the words on screen if the device has none. *(not automated: depends on the voices installed)*
+- [ ] A native speaker has read each language. *(not done yet: the translations are marked for review)*
 
 ## 4. Switch and dwell access
 - [ ] One switch (automatic scanning): highlight moves through the game's buttons at the chosen speed; the switch selects. *(automated with a keyboard key as the switch)*
