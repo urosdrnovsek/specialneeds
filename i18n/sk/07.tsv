@@ -1,0 +1,1136 @@
+w:sofa	pohovka
+w:chair	stolička
+w:table	stôl
+w:rug	koberec
+w:lamp	lampa
+w:pillow	vankúš
+w:blanket	deka
+w:television	televízor
+w:remote	ovládač
+w:clock	hodiny
+w:shelf	polica
+w:book	kniha
+w:picture	obraz
+w:picture-frame	rám na obrázok
+w:curtain	záves
+w:window	okno
+w:door	dvere
+w:basket	košík
+w:plant	rastlina
+w:vase	váza
+w:bed	posteľ
+w:bed-sheet	plachta
+w:mattress	matrac
+w:teddy-bear	plyšový macko
+w:mirror	zrkadlo
+w:closet	skriňa
+w:drawer	zásuvka
+w:desk	písací stôl
+w:slippers	papuče
+w:pajamas	pyžamo
+w:toy	hračka
+w:hanger	vešiak
+w:sink	umývadlo
+w:toilet	záchod
+w:bathtub	vaňa
+w:shower	sprcha
+w:towel	uterák
+w:soap	mydlo
+w:toothbrush	zubná kefka
+w:toothpaste	zubná pasta
+w:comb	hrebeň
+w:hair-brush	kefa na vlasy
+w:cup	šálka
+w:sponge	špongia
+w:shampoo	šampón
+w:bottle	fľaša
+w:tap	kohútik
+w:mat	rohožka
+w:tissue	vreckovka
+w:bin	kôš
+w:bath-toy	hračka do vane
+w:fridge	chladnička
+w:oven	rúra
+w:stove	sporák
+w:cupboard	kuchynská skrinka
+w:kitchen-counter	kuchynská linka
+w:microwave	mikrovlnka
+w:toaster	hriankovač
+w:kettle	kanvica
+w:blender	mixér
+w:apron	zástera
+w:plate	tanier
+w:bowl	miska
+w:drinking-glass	pohár
+w:fork	vidlička
+w:spoon	lyžica
+w:knife	nôž
+w:napkin	servítka
+w:placemat	prestieranie
+w:pitcher	džbán
+w:tray	podnos
+w:candle	sviečka
+w:tablecloth	obrus
+w:salt-shaker	soľnička
+w:door-handle	kľučka
+w:lock	zámka
+w:key	kľúč
+w:knob	gombík
+w:hinge	pánt
+w:window-frame	okenný rám
+w:blind	žalúzia
+w:window-screen	sieťka proti hmyzu
+w:window-glass	okenné sklo
+w:bell	zvonček
+w:step	schod
+w:gate	bránka
+w:latch	západka
+w:wall	stena
+w:sill	parapet
+w:shade	slnečník
+w:stool	taburetka
+w:bench	lavička
+w:bookcase	knižnica
+w:cabinet	skrinka
+w:dresser	komoda
+w:nightstand	nočný stolík
+w:armchair	kreslo
+w:rocking-chair	hojdacie kreslo
+w:bunk-bed	poschodová posteľ
+w:coffee-table	konferenčný stolík
+w:chest	truhlica
+w:ceiling-light	stropné svietidlo
+w:bulb	žiarovka
+w:flashlight	baterka
+w:lantern	lampáš
+w:night-light	nočné svetielko
+w:desk-lamp	stolná lampa
+w:wall-light	nástenné svietidlo
+w:string-lights	svetelná reťaz
+w:lampshade	tienidlo
+w:switch	vypínač
+w:plug	zástrčka
+w:wire	kábel
+w:battery	batéria
+w:headlamp	čelovka
+w:spotlight	reflektor
+w:streetlight	pouličná lampa
+w:broom	metla
+w:mop	mop
+w:bucket	vedro
+w:cleaning-brush	kefa na čistenie
+w:cloth	handra
+w:duster	prachovka
+w:vacuum	vysávač
+w:dustpan	lopatka na smeti
+w:spray-bottle	rozprašovač
+w:trash-bag	vrece na odpad
+w:glove	rukavica
+w:wipes	vlhčené obrúsky
+w:detergent	čistiaci prostriedok
+w:duster-brush	metlička na prach
+w:scrubber	drôtenka
+w:paper-towel	papierová utierka
+w:box	krabica
+w:bag	taška
+w:jar	pohár
+w:can	plechovka
+w:suitcase	kufor
+w:backpack	ruksak
+w:pouch	vrecúško
+w:tub	vanička
+w:lunchbox	desiatový box
+w:pencil-case	peračník
+w:toy-box	krabica na hračky
+w:container	nádoba
+w:apple	jablko
+w:banana	banán
+w:orange	pomaranč
+w:pear	hruška
+w:peach	broskyňa
+w:plum	slivka
+w:grape	hrozno
+w:lemon	citrón
+w:lime	limetka
+w:mango	mango
+w:pineapple	ananás
+w:melon	melón
+w:watermelon	melón vodový
+w:strawberry	jahoda
+w:blueberry	čučoriedka
+w:raspberry	malina
+w:cherry	čerešňa
+w:kiwi	kivi
+w:coconut	kokosový orech
+w:fig	figa
+w:carrot	mrkva
+w:potato	zemiak
+w:tomato	paradajka
+w:onion	cibuľa
+w:cucumber	uhorka
+w:pepper	paprika
+w:broccoli	brokolica
+w:cabbage	kapusta
+w:lettuce	šalát
+w:spinach	špenát
+w:corn	kukurica
+w:pea	hrášok
+w:bean	fazuľa
+w:pumpkin	tekvica
+w:mushroom	huba
+w:radish	reďkovka
+w:beet	cvikla
+w:celery	zeler
+w:zucchini	cuketa
+w:garlic	cesnak
+w:bread	chlieb
+w:toast	hrianka
+w:bun	žemľa
+w:roll	rožok
+w:bagel	bagel
+w:muffin	muffin
+w:cookie	sušienka
+w:cake	torta
+w:cupcake	košíček
+w:donut	šiška
+w:pancake	palacinka
+w:waffle	wafla
+w:croissant	croissant
+w:biscuit	keks
+w:cracker	kreker
+w:pie	koláč
+w:tart	tartaleta
+w:pretzel	praclík
+w:breadstick	tyčinka
+w:brownie	brownie
+w:egg	vajce
+w:cereal	cereálie
+w:oatmeal	ovsená kaša
+w:yogurt	jogurt
+w:butter	maslo
+w:jam	džem
+w:honey	med
+w:cheese	syr
+w:milk	mlieko
+w:granola	granola
+w:fruit	ovocie
+w:popcorn	pukance
+w:chips	čipsy
+w:raisin	hrozienko
+w:carrot-stick	mrkvová tyčinka
+w:cheese-stick	syrová tyčinka
+w:granola-bar	cereálna tyčinka
+w:fruit-cup	ovocný pohárik
+w:rice-cake	ryžový chlebík
+w:sandwich	sendvič
+w:smoothie	smoothie
+w:water	voda
+w:juice	džús
+w:tea	čaj
+w:cocoa	kakao
+w:lemonade	limonáda
+w:milkshake	mliečny koktail
+w:mug	hrnček
+w:straw	slamka
+w:carton	krabica
+w:thermos	termoska
+w:teapot	čajník
+w:flask	čutora
+w:candy	cukrík
+w:chocolate	čokoláda
+w:ice-cream	zmrzlina
+w:popsicle	nanuk
+w:pudding	puding
+w:jelly	želé
+w:lollipop	lízanka
+w:marshmallow	marshmallow
+w:custard	vanilkový krém
+w:pot	hrniec
+w:pan	panvica
+w:spatula	obracačka
+w:whisk	metlička
+w:ladle	naberačka
+w:tongs	kliešte
+w:peeler	škrabka
+w:grater	strúhadlo
+w:rolling-pin	valček
+w:sieve	sitko
+w:strainer	cedidlo
+w:cutting-board	doska na krájanie
+w:timer	minútka
+w:mitt	chňapka
+w:measuring-cup	odmerka
+w:saucer	tanierik
+w:chopsticks	paličky
+w:serving-spoon	servírovacia lyžica
+w:wrapper	obal
+w:packet	balíček
+w:lid	pokrievka
+w:cap	uzáver
+w:label	štítok
+w:paper-bag	papierové vrecko
+w:plastic-bag	igelitka
+w:shirt	košeľa
+w:t-shirt	tričko
+w:pants	nohavice
+w:jeans	džínsy
+w:shorts	šortky
+w:skirt	sukňa
+w:dress	šaty
+w:sweater	sveter
+w:jacket	bunda
+w:coat	kabát
+w:hoodie	mikina s kapucňou
+w:sock	ponožka
+w:underwear	spodná bielizeň
+w:uniform	uniforma
+w:vest	vesta
+w:leggings	legíny
+w:cardigan	kardigan
+w:overalls	lacláče
+w:raincoat	pršiplášť
+w:scarf	šál
+w:hat	čiapka
+w:mitten	palčiak
+w:boot	čižma
+w:earmuffs	klapky na uši
+w:thick-pants	hrubé nohavice
+w:snow-boot	snehule
+w:snowsuit	zimná kombinéza
+w:thermal-shirt	termotričko
+w:fleece	flíska
+w:neck-warmer	nákrčník
+w:sandal	sandála
+w:flip-flop	žabka
+w:swimsuit	plavky
+w:sun-hat	klobúk proti slnku
+w:sunglasses	slnečné okuliare
+w:tank-top	tielko
+w:light-shirt	ľahká košeľa
+w:swim-shorts	plavkové šortky
+w:beach-shoes	topánky do vody
+w:sundress	letné šaty
+w:beach-towel	osuška na pláž
+w:swim-cap	plavecká čiapka
+w:light-jacket	ľahká bunda
+w:beach-cover-up	plážová tunika
+w:shoe	topánka
+w:sneaker	tenisky
+w:slipper	papuča
+w:rain-boot	gumák
+w:sports-shoe	športová obuv
+w:school-shoe	školská topánka
+w:shoelace	šnúrka
+w:sole	podrážka
+w:heel	podpätok
+w:tongue	jazyk topánky
+w:strap	remienok
+w:buckle	pracka
+w:insole	vložka do topánky
+w:shoe-box	krabica od topánok
+w:shoe-rack	botník
+w:helmet	prilba
+w:crown	koruna
+w:headband	čelenka
+w:hair-band	čelenka do vlasov
+w:hair-clip	sponka do vlasov
+w:bow	mašľa
+w:ribbon	stuha
+w:clothing-hood	kapucňa
+w:party-hat	párty klobúčik
+w:cowboy-hat	kovbojský klobúk
+w:beanie	pletená čiapka
+w:costume-hat	kostýmový klobúk
+w:visor	šilt
+w:handbag	kabelka
+w:wallet	peňaženka
+w:lunch-bag	desiatová taška
+w:tote-bag	plátená taška
+w:shopping-bag	nákupná taška
+w:carrier	prepravka
+w:travel-bag	cestovná taška
+w:beach-bag	plážová taška
+w:drawstring-bag	vak so šnúrkou
+w:duffel-bag	športová taška
+w:bag-strap	popruh tašky
+w:keychain	kľúčenka
+w:ring	prsteň
+w:necklace	náhrdelník
+w:bracelet	náramok
+w:earring	náušnica
+w:watch	náramkové hodinky
+w:belt	opasok
+w:tie	kravata
+w:bow-tie	motýlik
+w:badge	odznak
+w:pin	špendlík
+w:brooch	brošňa
+w:bracelet-charm	prívesok na náramok
+w:locket	medailón
+w:anklet	retiazka na členok
+w:hairdryer	fén
+w:conditioner	kondicionér
+w:hairpin	vlásnička
+w:scrunchie	gumička do vlasov
+w:hair-roller	natáčka
+w:hair-scissors	kadernícke nožnice
+w:washcloth	žinka
+w:bath-mat	kúpeľňová predložka
+w:shower-cap	kúpacia čiapka
+w:bathrobe	župan
+w:loofah	lufa
+w:small-hand-towel	malý uterák
+w:handkerchief	vreckovka z látky
+w:water-bottle	fľaša na vodu
+w:eyeglasses	okuliare
+w:umbrella	dáždnik
+w:notebook	zošit
+w:pencil	ceruzka
+w:phone	telefón
+w:classroom-board	tabuľa
+w:pen	pero
+w:eraser	guma
+w:ruler	pravítko
+w:paper	papier
+w:marker	fixka
+w:scissors	nožnice
+w:glue	lepidlo
+w:map	mapa
+w:crayon	voskovka
+w:chalk	krieda
+w:highlighter	zvýrazňovač
+w:colored-pencil	pastelka
+w:sharpener	strúhadlo na ceruzky
+w:ink	atrament
+w:dry-erase-marker	fixka na tabuľu
+w:brush-pen	štetcové pero
+w:stamp	pečiatka
+w:pencil-grip	nadstavec na ceruzku
+w:pencil-box	škatuľka na ceruzky
+w:textbook	učebnica
+w:workbook	pracovný zošit
+w:storybook	kniha rozprávok
+w:picture-book	obrázková kniha
+w:comic-book	komiks
+w:magazine	časopis
+w:newspaper	noviny
+w:diary	denník
+w:folder	obal na spisy
+w:envelope	obálka
+w:card	pohľadnica
+w:bookmark	záložka
+w:poster	plagát
+w:calendar	kalendár
+w:notepad	poznámkový blok
+w:sticker-book	album nálepiek
+w:sketchbook	skicár
+w:tape	lepiaca páska
+w:paint	farba
+w:paintbrush	štetec
+w:stickers	nálepky
+w:clay	plastelína
+w:glitter	trblietky
+w:string	špagát
+w:cardboard	kartón
+w:stamps	poštová známka
+w:colored-paper	farebný papier
+w:pom-pom	brmbolec
+w:canvas	plátno
+w:palette	paleta
+w:water-cup	pohárik na vodu
+w:easel	maliarsky stojan
+w:paint-tray	miska na farby
+w:watercolor	vodové farby
+w:paint-tube	tuba farby
+w:roller	valček
+w:paint-pot	téglik farby
+w:paint-stick	farebná tyčinka
+w:dropper	kvapkadlo
+w:mixing-dish	miska na miešanie
+w:paint-bottle	fľaša farby
+w:stencil	šablóna
+w:drawing-compass	kružidlo
+w:drawing-board	rysovacia doska
+w:sharpener-box	strúhadlo so zásobníkom
+w:tracing-paper	pauzovací papier
+w:drawing-pad	blok na kreslenie
+w:glue-stick	lepiaca tyčinka
+w:craft-knife	orezávač
+w:hole-punch	dierovačka
+w:stapler	zošívačka
+w:staple	spinka
+w:paper-clip	kancelárska spinka
+w:tissue-paper	hodvábny papier
+w:glue-bottle	fľaška lepidla
+w:drum	bubon
+w:tambourine	tamburína
+w:triangle	triangel
+w:maraca	marakas
+w:xylophone	xylofón
+w:piano	klavír
+w:guitar	gitara
+w:flute	flauta
+w:recorder	zobcová flauta
+w:musical-keyboard	klávesy
+w:microphone	mikrofón
+w:speaker	reproduktor
+w:music-book	spevník
+w:drumstick	palička
+w:whistle	píšťalka
+w:cymbal	činel
+w:shaker	hrkálka
+w:music-stand	notový stojan
+w:headphones	slúchadlá
+w:number-card	kartička s číslom
+w:dice	kocka
+w:abacus	počítadlo
+w:calculator	kalkulačka
+w:counting-counter	počítací žetón
+w:building-block	stavebná kocka
+w:cube	kocka
+w:bead	korálka
+w:coin	minca
+w:tape-measure	meter
+w:shape-card	kartička s tvarom
+w:number-puzzle	puzzle s číslami
+w:graph-paper	štvorčekový papier
+w:weighing-scale	váha
+w:protractor	uhlomer
+w:domino	domino
+w:binder	šanón
+w:name-tag	menovka
+w:timetable	rozvrh
+w:locker	skrinka
+w:hook	háčik
+w:desk-organizer	stolový organizér
+w:clipboard	podložka s klipom
+w:bunny	zajačik
+w:puppy	šteniatko
+w:kitten	mačiatko
+w:duck	kačka
+w:elephant	slon
+w:monkey	opica
+w:lion	lev
+w:panda	panda
+w:dinosaur	dinosaurus
+w:doll	bábika
+w:plush-ball	plyšová loptička
+w:toy-mouse	myška hračka
+w:toy-frog	žabka hračka
+w:toy-sheep	ovečka hračka
+w:toy-cow	kravička hračka
+w:toy-horse	koník hračka
+w:stuffed-penguin	plyšový tučniak
+w:stuffed-giraffe	plyšová žirafa
+w:dollhouse	domček pre bábiky
+w:doll-bed	postieľka pre bábiku
+w:doll-chair	stolička pre bábiku
+w:doll-clothes	oblečenie pre bábiku
+w:doll-shoes	topánočky pre bábiku
+w:doll-hat	klobúčik pre bábiku
+w:doll-brush	kefka pre bábiku
+w:doll-stroller	kočík pre bábiky
+w:doll-blanket	dečka pre bábiku
+w:doll-bottle	fľaštička pre bábiku
+w:doll-bag	kabelka pre bábiku
+w:doll-cup	šálka pre bábiku
+w:doll-plate	tanierik pre bábiku
+w:doll-table	stolík pre bábiku
+w:doll-car	autíčko pre bábiku
+w:doll-bath	vanička pre bábiku
+w:doll-pillow	vankúšik pre bábiku
+w:doll-dress	šatočky pre bábiku
+w:doll-mirror	zrkadielko pre bábiku
+w:brick	tehla
+w:tile	dlaždica
+w:stick	palica
+w:wheel	koleso
+w:connector	spojka
+w:building-plate	stavebná doska
+w:toy-door	dvere hračka
+w:toy-window	okno hračka
+w:toy-roof	strecha hračka
+w:toy-tree	stromček hračka
+w:toy-figure	figúrka
+w:toy-car	autíčko
+w:toy-bridge	mostík hračka
+w:tower	veža
+w:castle	hrad
+w:toy-house	domček hračka
+w:toy-fence	plôtik hračka
+w:building-set	stavebnica
+w:toy-bus	autobus hračka
+w:toy-truck	nákladiak hračka
+w:toy-train	vláčik
+w:toy-plane	lietadlo hračka
+w:toy-boat	loďka
+w:toy-helicopter	vrtuľník hračka
+w:toy-tractor	traktor hračka
+w:toy-bike	bicykel hračka
+w:toy-scooter	kolobežka hračka
+w:toy-fire-truck	hasičské auto hračka
+w:toy-ambulance	sanitka hračka
+w:toy-taxi	taxík hračka
+w:toy-van	dodávka hračka
+w:toy-rocket	raketa hračka
+w:toy-ship	loď hračka
+w:toy-motorcycle	motorka hračka
+w:toy-crane	žeriav hračka
+w:toy-digger	bager hračka
+w:toy-submarine	ponorka hračka
+w:game-board	hracia doska
+w:token	žetón
+w:pawn	figúrka
+w:spinner	koleso
+w:game-box	krabica od hry
+w:chess-piece	šachová figúrka
+w:checker	kameň na dámu
+w:marble	guľôčka
+w:playing-card	hracia karta
+w:puzzle	hlavolam
+w:bingo-card	bingo karta
+w:bingo-chip	bingo žetón
+w:game-mat	hracia podložka
+w:scorecard	bodovací list
+w:game-tile	herná kartička
+w:jigsaw-puzzle	skladačka
+w:puzzle-piece	dielik skladačky
+w:shape-puzzle	skladačka s tvarmi
+w:word-puzzle	slovná hádanka
+w:picture-puzzle	obrázková skladačka
+w:maze	bludisko
+w:cube-puzzle	hlavolam kocka
+w:block-puzzle	kockový hlavolam
+w:matching-card	párová kartička
+w:puzzle-board	podložka na skladačku
+w:puzzle-box	krabica so skladačkou
+w:wooden-puzzle	drevená skladačka
+w:floor-puzzle	podlahová skladačka
+w:tangram	tangram
+w:sliding-puzzle	posuvná skladačka
+w:peg-puzzle	vkladačka
+w:animal-puzzle	skladačka so zvieratami
+w:alphabet-puzzle	skladačka s abecedou
+w:sticker-puzzle	skladačka s nálepkami
+w:slide	šmykľavka
+w:swing	hojdačka
+w:seesaw	hojdačka na váhu
+w:sandbox	pieskovisko
+w:climbing-frame	preliezačka
+w:ladder	rebrík
+w:monkey-bars	ručkovadlo
+w:tunnel	tunel
+w:rope	lano
+w:bridge	most
+w:playhouse	domček na hranie
+w:balance-beam	kladina
+w:climbing-wall	lezecká stena
+w:trampoline	trampolína
+w:roundabout	kolotoč
+w:play-panel	herný panel
+w:stepping-stone	nášľapný kameň
+w:spring-rider	pružinová hojdačka
+w:sand-table	stôl s pieskom
+w:swing-seat	sedadlo hojdačky
+w:shovel	lopatka
+w:rake	hrable
+w:sand-mold	formička na piesok
+w:sandcastle	hrad z piesku
+w:scoop	naberačka
+w:ball	lopta
+w:watering-can	krhla
+w:toy-fish	rybka hračka
+w:shell	mušľa
+w:sand-wheel	mlynček na piesok
+w:sand-roller	valček na piesok
+w:sand-brush	kefka na piesok
+w:toy-kitchen	kuchynka hračka
+w:toy-food	jedlo hračka
+w:toy-phone	telefón hračka
+w:toy-cash-register	pokladňa hračka
+w:toy-money	peniaze hračka
+w:toy-doctor-kit	lekársky kufrík hračka
+w:toy-tool-set	náradie hračka
+w:toy-camera	fotoaparát hračka
+w:toy-microphone	mikrofón hračka
+w:toy-shop	obchod hračka
+w:toy-cart	vozík hračka
+w:toy-stove	sporák hračka
+w:toy-oven	rúra hračka
+w:toy-plate	tanier hračka
+w:toy-cup	šálka hračka
+w:toy-broom	metla hračka
+w:toy-iron	žehlička hračka
+w:costume	kostým
+w:puppet	bábka
+w:toy-steering-wheel	volant hračka
+w:balloon	balón
+w:bubble-wand	palička na bubliny
+w:bubble-bottle	fľaštička na bubliny
+w:party-horn	párty píšťalka
+w:streamer	serpentína
+w:confetti	konfety
+w:gift-bag	darčeková taška
+w:present	darček
+w:party-cup	párty pohárik
+w:party-plate	párty tanierik
+w:party-mask	párty maska
+w:toy-drum	bubienok hračka
+w:party-banner	párty girlanda
+w:paper-fan	papierový vejár
+w:piata	piñata
+w:glow-stick	svietiaca tyčinka
+w:soccer-ball	futbalová lopta
+w:basketball	basketbalová lopta
+w:tennis-ball	tenisová loptička
+w:volleyball	volejbalová lopta
+w:beach-ball	plážová lopta
+w:baseball	bejzbalová loptička
+w:golf-ball	golfová loptička
+w:ping-pong-ball	pingpongová loptička
+w:rugby-ball	ragbyová lopta
+w:softball	softbalová loptička
+w:bowling-ball	bowlingová guľa
+w:medicine-ball	medicinbal
+w:handball	hádzanárska lopta
+w:dodgeball	lopta na vybíjanú
+w:goal	bránka
+w:net	sieť
+w:cleated-shoe	kopačka
+w:jersey	dres
+w:shin-guard	chránič holene
+w:cone-marker	kužeľ
+w:flag	vlajka
+w:bib	rozlišovací dres
+w:ball-pump	pumpa na loptu
+w:training-ladder	koordinačný rebrík
+w:captain-band	kapitánska páska
+w:goalkeeper-glove	brankárska rukavica
+w:scoreboard	výsledková tabuľa
+w:medal	medaila
+w:hoop	obruč
+w:backboard	basketbalová doska
+w:court-marker	značka ihriska
+w:wristband	potítko
+w:training-bib	tréningový rozlišovák
+w:trophy	pohár
+w:basketball-stand	basketbalový kôš
+w:goggles	plavecké okuliare
+w:float	plavecká doska
+w:pool-noodle	plavecký had
+w:kickboard	doska na kopanie
+w:pool-ring	nafukovacie koleso
+w:life-jacket	záchranná vesta
+w:pool-toy	hračka do bazéna
+w:diving-toy	potápacia hračka
+w:swim-bag	taška na plávanie
+w:pool-ladder	rebrík do bazéna
+w:pool-mat	nafukovací matrac
+w:flippers	plutvy
+w:bicycle	bicykel
+w:tire	pneumatika
+w:pedal	pedál
+w:handlebar	riadidlá
+w:seat	sedadlo
+w:chain	reťaz
+w:brake	brzda
+w:bicycle-light	svetlo na bicykel
+w:reflector	odrazka
+w:pump	pumpa
+w:bike-bag	taška na bicykel
+w:bike-rack	stojan na bicykle
+w:training-wheel	pomocné koliesko
+w:bike-stand	stojan bicykla
+w:stopwatch	stopky
+w:jump-rope	švihadlo
+w:track-marker	značka dráhy
+w:hurdle	prekážka
+w:baton	štafetový kolík
+w:tennis-racket	tenisová raketa
+w:badminton-racket	bedmintonová raketa
+w:table-tennis-paddle	pingpongová pálka
+w:baseball-bat	bejzbalová pálka
+w:cricket-bat	kriketová pálka
+w:hockey-stick	hokejka
+w:golf-club	golfová palica
+w:shuttlecock	košík
+w:cricket-ball	kriketová loptička
+w:hockey-puck	puk
+w:tee	týčko
+w:racket-bag	taška na rakety
+w:ball-basket	kôš na lopty
+w:grip	omotávka
+w:frisbee	frisbee
+w:kite	šarkan
+w:beanbag	vrecúško s fazuľou
+w:bowling-pins-toy	kolky hračka
+w:ring-toss	hádzanie krúžkov
+w:water-balloon	vodná bomba
+w:lawn-game	záhradná hra
+w:toy-racket	raketa hračka
+w:toy-parachute	padák hračka
+w:scooter	kolobežka
+w:skateboard	skejtbord
+w:roller-skate	koliesková korčuľa
+w:inline-skate	kolieskové korčule
+w:knee-pad	chránič kolena
+w:elbow-pad	chránič lakťa
+w:wrist-guard	chránič zápästia
+w:skateboard-deck	doska skejtbordu
+w:skate-bag	taška na korčule
+w:ramp	rampa
+w:tent	stan
+w:sleeping-bag	spacák
+w:cooler	chladiaci box
+w:picnic-mat	deka na piknik
+w:folding-chair	skladacia stolička
+w:navigation-compass	kompas
+w:camping-table	kempingový stolík
+w:flowerpot	kvetináč
+w:hose	hadica
+w:wheelbarrow	fúrik
+w:garden-chair	záhradná stolička
+w:garden-table	záhradný stôl
+w:fence	plot
+w:birdhouse	búdka pre vtáky
+w:flower	kvet
+w:seed	semienko
+w:soil	zemina
+w:garden-bed	záhon
+w:sprinkler	postrekovač
+w:tree	strom
+w:tree-trunk	kmeň
+w:branch	konár
+w:leaf	list
+w:root	koreň
+w:bark	kôra
+w:twig	vetvička
+w:pine-needle	ihlica
+w:acorn	žaluď
+w:edible-nut	orech
+w:sapling	stromček
+w:log	poleno
+w:stump	peň
+w:wood	drevo
+w:tree-ring	letokruh
+w:rose	ruža
+w:tulip	tulipán
+w:daisy	sedmokráska
+w:sunflower	slnečnica
+w:lily	ľalia
+w:violet	fialka
+w:dandelion	púpava
+w:poppy	mak
+w:stem	stonka
+w:petal	okvetný lístok
+w:bud	púčik
+w:thorn	tŕň
+w:pollen	peľ
+w:bouquet	kytica
+w:rock	skala
+w:pebble	kamienok
+w:sand	piesok
+w:mud	blato
+w:gravel	štrk
+w:crystal	kryštál
+w:dust	prach
+w:boulder	balvan
+w:cobblestone	dlažobná kocka
+w:concrete-block	betónová tvárnica
+w:gem	drahokam
+w:sled	sánky
+w:fan	ventilátor
+w:thermometer	teplomer
+w:windmill	veterný mlyn
+w:weather-vane	veterník
+w:snow-shovel	lopata na sneh
+w:ice-cube	kocka ľadu
+w:snowball	snehová guľa
+w:rain-gauge	zrážkomer
+w:seaweed	morská riasa
+w:driftwood	naplavené drevo
+w:feather	pierko
+w:clam-shell	lastúra mušle
+w:mussel-shell	lastúra slávky
+w:sea-glass	morské sklo
+w:coral-piece	kúsok koralu
+w:sand-dollar	morský piškót
+w:snail-shell	ulita slimáka
+w:sea-sponge	morská špongia
+w:sea-urchin-shell	schránka ježovky
+w:tiny-crab-shell	malá schránka kraba
+w:scallop-shell	hrebenatka
+w:sun	slnko
+w:moon	mesiac
+w:star	hviezda
+w:cloud	oblak
+w:rainbow	dúha
+w:airplane	lietadlo
+w:helicopter	vrtuľník
+w:bird	vták
+w:rocket	raketa
+w:satellite	satelit
+w:comet	kométa
+w:planet	planéta
+w:snowflake	snehová vločka
+w:raindrop	dažďová kvapka
+w:hailstone	krúpa
+w:parachute	padák
+w:hot-air-balloon	teplovzdušný balón
+w:shooting-star	padajúca hviezda
+w:pinecone	šiška
+w:moss	mach
+w:fern	papraď
+w:berry	bobuľa
+w:reed	trstina
+w:lily-pad	list lekna
+w:water-plant	vodná rastlina
+w:boat	loďka
+w:paddle	pádlo
+w:fishing-rod	rybársky prút
+w:shed	kôlňa
+w:treehouse	domček na strome
+w:greenhouse	skleník
+w:fountain	fontána
+w:statue	socha
+w:path	chodník
+w:steps	schody
+w:sign	tabuľa
+w:mailbox	poštová schránka
+w:lamp-post	stĺp lampy
+w:car	auto
+w:seatbelt	bezpečnostný pás
+w:steering-wheel	volant
+w:car-light	svetlo auta
+w:horn	klaksón
+w:car-trunk	kufor auta
+w:car-hood	kapota
+w:bumper	nárazník
+w:engine	motor
+w:windshield	predné sklo
+w:wiper	stierač
+w:dashboard	palubná doska
+w:car-mat	rohožka do auta
+w:spoke	špica
+w:bicycle-frame	rám bicykla
+w:mudguard	blatník
+w:bus	autobus
+w:train	vlak
+w:tram	električka
+w:taxi	taxík
+w:subway	metro
+w:ferry	trajekt
+w:ticket	lístok
+w:bus-grab-handle	držadlo v autobuse
+w:rail	koľajnica
+w:stop-button	tlačidlo na zastavenie
+w:platform	nástupište
+w:station-clock	staničné hodiny
+w:ticket-machine	automat na lístky
+w:glider	vetroň
+w:drone	dron
+w:wing	krídlo
+w:propeller	vrtuľa
+w:cockpit	kokpit
+w:tail	chvost
+w:luggage	batožina
+w:boarding-pass	palubný lístok
+w:pilot-helmet	pilotná prilba
+w:ship	loď
+w:canoe	kanoe
+w:kayak	kajak
+w:raft	plť
+w:sailboat	plachetnica
+w:motorboat	motorový čln
+w:submarine	ponorka
+w:oar	veslo
+w:sail	plachta
+w:anchor	kotva
+w:life-ring	záchranný kruh
+w:boat-deck	paluba
+w:cabin	kajuta
+w:carriage	vagón
+w:track	trať
+w:station	stanica
+w:signal	návestidlo
+w:barrier	závora
+w:train-driver-hat	čiapka rušňovodiča
+w:stop-sign	značka stop
+w:traffic-light	semafor
+w:crossing	priechod pre chodcov
+w:sidewalk	chodník
+w:road	cesta
+w:curb	obrubník
+w:signpost	smerovník
+w:speed-sign	značka rýchlosti
+w:parking-meter	parkovací automat
+w:bus-stop	autobusová zastávka
+w:drain	kanál
+w:bicycle-lane-sign	značka cyklotrasy
+w:road-mirror	dopravné zrkadlo
+w:bollard	stĺpik
+w:road-marking	vodorovné značenie
+w:passport	pas
+w:camera	fotoaparát
+w:luggage-tag	visačka na batožinu
+w:neck-pillow	cestovný vankúš
+w:charger	nabíjačka
+w:guidebook	sprievodca
+w:luggage-trolley	vozík na batožinu
+w:gate-sign	tabuľa východu
+w:display-screen	informačná tabuľa
+w:conveyor-belt	pásový dopravník
+w:security-tray	bezpečnostná prepravka
+w:scanner	skener
+w:service-counter	prepážka
+w:luggage-scale	váha na batožinu
+w:toolbox	kufor na náradie
+w:wrench	kľúč na skrutky
+w:screwdriver	skrutkovač
+w:hammer	kladivo
+w:oil-can	olejnička
+w:workbench	pracovný stôl
+w:tablet	tablet
+w:power-button	tlačidlo napájania
+w:cable	kábel
+w:case	obal
+w:earbuds	slúchadlá do uší
+w:stand	stojan
+w:socket	zásuvka
+w:stylus	dotykové pero
+w:cover	kryt
+w:screen-protector	ochranné sklo
+w:phone-holder	držiak na telefón
+w:computer	počítač
+w:laptop	notebook
+w:monitor	monitor
+w:computer-keyboard	klávesnica
+w:computer-mouse	myš
+w:printer	tlačiareň
+w:webcam	webkamera
+w:usb-stick	USB kľúč
+w:mouse-pad	podložka pod myš
+w:computer-case	skrinka počítača
+w:touchpad	touchpad
+w:projector	projektor
+w:movie-ticket	lístok do kina
+w:popcorn-box	škatuľa na pukance
+w:cinema-seat	sedadlo v kine
+w:dvd	DVD
+w:dvd-player	DVD prehrávač
+w:tv-stand	televízny stolík
+w:movie-poster	filmový plagát
+w:popcorn-bucket	vedro pukancov
+w:lens	objektív
+w:flash	blesk
+w:tripod	statív
+w:photograph	fotografia
+w:photo-album	fotoalbum
+w:memory-card	pamäťová karta
+w:camera-bag	taška na fotoaparát
+w:camera-button	spúšť
+w:photo-paper	fotopapier
+w:selfie-stick	selfie tyč
+w:camera-cover	krytka objektívu
+w:violin	husle
+w:trumpet	trúbka
+w:harmonica	ústna harmonika
+w:ukulele	ukulele
+w:harp	harfa
+w:cello	violončelo
+w:pliers	kliešte
+w:saw	píla
+w:level	vodováha
+w:clamp	zvierka
+w:file	pilník
+w:chisel	dláto
+w:mallet	palička
+w:work-glove	pracovná rukavica
+w:hand-drill	ručná vŕtačka
+w:scraper	škrabka
+w:putty-knife	stierka
+w:nail	klinec
+w:screw	skrutka
+w:bolt	skrutka s maticou
+w:fastener-nut	matica
+w:washer	podložka
+w:sandpaper	brúsny papier
+w:pipe	rúra
+w:wooden-board	drevená doska
+w:metal-sheet	plech
+w:radio	rádio
+w:power-bank	powerbanka
+w:battery-case	puzdro na batérie
+w:extension-cord	predlžovačka
+w:measuring-spoon	odmerná lyžička
+w:kitchen-scale	kuchynská váha
+w:height-chart	meter na výšku
+w:measuring-stick	meracia tyč
+w:speedometer	tachometer
+w:medical-mask	rúško
+w:safety-vest	reflexná vesta
+w:first-aid-kit	lekárnička
+w:fire-extinguisher	hasiaci prístroj
+w:hard-hat	ochranná prilba
+w:safety-sign	bezpečnostná značka
+w:protective-apron	ochranná zástera
+w:shopping-cart	nákupný vozík
+w:checkout	pokladňa
+w:receipt	blok
+w:price-tag	cenovka
+w:cash-register	registračná pokladňa
+w:menu	jedálny lístok
+w:pepper-shaker	korenička
+w:bill	účet
+w:stethoscope	stetoskop
+w:body-scale	osobná váha
+w:medicine-bottle	fľaštička lieku
+w:cotton-ball	vatová guľôčka
+w:wheelchair	invalidný vozík
+w:crutch	barla
+w:adhesive-bandage	náplasť
+w:eye-chart	optotyp
+w:bandage-roll	obväz
+w:dental-floss	zubná niť
+w:dental-chair	zubárske kreslo
+w:dental-light	zubárska lampa
+w:tooth-model	model zubov
+w:tooth-chart	zubná schéma
+w:water-sprayer	vodný rozprašovač
+w:dental-pick	zubná sonda
+w:suction-tube	odsávačka
+w:cotton-roll	vatový valček
+w:mouthwash-bottle	ústna voda
+w:library-card	čitateľský preukaz
+w:dictionary	slovník
+w:atlas	atlas
+w:book-cart	vozík na knihy
+w:reading-lamp	lampa na čítanie
+w:book-bag	taška na knihy
+w:letter	list
+w:postcard	pohľadnica
+w:parcel	balík
+w:address-sticker	adresný štítok
+w:delivery-bag	doručovacia taška
+w:stamp-pad	poduška na pečiatky
+w:parcel-cart	vozík na balíky
+w:banner	transparent
+w:balloon-string	šnúrka balóna
+w:ornament	ozdoba
+w:wreath	veniec
+w:garland	girlanda
+w:paper-chain	papierová reťaz
+w:decoration-ball	vianočná guľa
+w:stocking	vianočná pančucha
+w:snowflake-decoration	ozdobná vločka
+w:table-centerpiece	stolová dekorácia
+w:tractor	traktor
+w:pitchfork	vidly
+w:barn	stodola
+w:hay-bale	bal sena
+w:feed-bowl	miska na krmivo
+w:milk-pail	vedro na mlieko
+w:cart	vozík
+w:trough	koryto
+w:bicycle-rack	stojan na bicykle
+w:picnic-table	piknikový stôl

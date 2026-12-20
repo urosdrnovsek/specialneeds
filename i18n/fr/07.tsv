@@ -1,0 +1,1136 @@
+w:sofa	canapé
+w:chair	chaise
+w:table	table
+w:rug	tapis
+w:lamp	lampe
+w:pillow	oreiller
+w:blanket	couverture
+w:television	télévision
+w:remote	télécommande
+w:clock	horloge
+w:shelf	étagère
+w:book	livre
+w:picture	image
+w:picture-frame	cadre photo
+w:curtain	rideau
+w:window	fenêtre
+w:door	porte
+w:basket	panier
+w:plant	plante
+w:vase	vase
+w:bed	lit
+w:bed-sheet	drap
+w:mattress	matelas
+w:teddy-bear	ours en peluche
+w:mirror	miroir
+w:closet	placard
+w:drawer	tiroir
+w:desk	bureau
+w:slippers	chaussons
+w:pajamas	pyjama
+w:toy	jouet
+w:hanger	cintre
+w:sink	lavabo
+w:toilet	toilettes
+w:bathtub	baignoire
+w:shower	douche
+w:towel	serviette
+w:soap	savon
+w:toothbrush	brosse à dents
+w:toothpaste	dentifrice
+w:comb	peigne
+w:hair-brush	brosse à cheveux
+w:cup	tasse
+w:sponge	éponge
+w:shampoo	shampooing
+w:bottle	bouteille
+w:tap	robinet
+w:mat	tapis de bain
+w:tissue	mouchoir
+w:bin	poubelle
+w:bath-toy	jouet de bain
+w:fridge	réfrigérateur
+w:oven	four
+w:stove	cuisinière
+w:cupboard	placard
+w:kitchen-counter	plan de travail
+w:microwave	micro-ondes
+w:toaster	grille-pain
+w:kettle	bouilloire
+w:blender	mixeur
+w:apron	tablier
+w:plate	assiette
+w:bowl	bol
+w:drinking-glass	verre
+w:fork	fourchette
+w:spoon	cuillère
+w:knife	couteau
+w:napkin	serviette de table
+w:placemat	set de table
+w:pitcher	pichet
+w:tray	plateau
+w:candle	bougie
+w:tablecloth	nappe
+w:salt-shaker	salière
+w:door-handle	poignée de porte
+w:lock	serrure
+w:key	clé
+w:knob	bouton
+w:hinge	charnière
+w:window-frame	cadre de fenêtre
+w:blind	store
+w:window-screen	moustiquaire
+w:window-glass	vitre
+w:bell	sonnette
+w:step	marche
+w:gate	portail
+w:latch	loquet
+w:wall	mur
+w:sill	rebord de fenêtre
+w:shade	parasol
+w:stool	tabouret
+w:bench	banc
+w:bookcase	bibliothèque
+w:cabinet	meuble
+w:dresser	commode
+w:nightstand	table de chevet
+w:armchair	fauteuil
+w:rocking-chair	fauteuil à bascule
+w:bunk-bed	lits superposés
+w:coffee-table	table basse
+w:chest	coffre
+w:ceiling-light	plafonnier
+w:bulb	ampoule
+w:flashlight	lampe de poche
+w:lantern	lanterne
+w:night-light	veilleuse
+w:desk-lamp	lampe de bureau
+w:wall-light	applique
+w:string-lights	guirlande lumineuse
+w:lampshade	abat-jour
+w:switch	interrupteur
+w:plug	prise
+w:wire	fil
+w:battery	pile
+w:headlamp	lampe frontale
+w:spotlight	projecteur
+w:streetlight	réverbère
+w:broom	balai
+w:mop	serpillière
+w:bucket	seau
+w:cleaning-brush	brosse de nettoyage
+w:cloth	chiffon
+w:duster	chiffon à poussière
+w:vacuum	aspirateur
+w:dustpan	pelle à poussière
+w:spray-bottle	vaporisateur
+w:trash-bag	sac poubelle
+w:glove	gant
+w:wipes	lingettes
+w:detergent	détergent
+w:duster-brush	plumeau
+w:scrubber	tampon à récurer
+w:paper-towel	essuie-tout
+w:box	boîte
+w:bag	sac
+w:jar	bocal
+w:can	boîte de conserve
+w:suitcase	valise
+w:backpack	sac à dos
+w:pouch	pochette
+w:tub	bac
+w:lunchbox	boîte à goûter
+w:pencil-case	trousse
+w:toy-box	coffre à jouets
+w:container	récipient
+w:apple	pomme
+w:banana	banane
+w:orange	orange
+w:pear	poire
+w:peach	pêche
+w:plum	prune
+w:grape	raisin
+w:lemon	citron
+w:lime	citron vert
+w:mango	mangue
+w:pineapple	ananas
+w:melon	melon
+w:watermelon	pastèque
+w:strawberry	fraise
+w:blueberry	myrtille
+w:raspberry	framboise
+w:cherry	cerise
+w:kiwi	kiwi
+w:coconut	noix de coco
+w:fig	figue
+w:carrot	carotte
+w:potato	pomme de terre
+w:tomato	tomate
+w:onion	oignon
+w:cucumber	concombre
+w:pepper	poivron
+w:broccoli	brocoli
+w:cabbage	chou
+w:lettuce	laitue
+w:spinach	épinards
+w:corn	maïs
+w:pea	petit pois
+w:bean	haricot
+w:pumpkin	citrouille
+w:mushroom	champignon
+w:radish	radis
+w:beet	betterave
+w:celery	céleri
+w:zucchini	courgette
+w:garlic	ail
+w:bread	pain
+w:toast	pain grillé
+w:bun	petit pain
+w:roll	petit pain rond
+w:bagel	bagel
+w:muffin	muffin
+w:cookie	cookie
+w:cake	gâteau
+w:cupcake	cupcake
+w:donut	beignet
+w:pancake	crêpe
+w:waffle	gaufre
+w:croissant	croissant
+w:biscuit	biscuit
+w:cracker	cracker
+w:pie	tourte
+w:tart	tartelette
+w:pretzel	bretzel
+w:breadstick	gressin
+w:brownie	brownie
+w:egg	œuf
+w:cereal	céréales
+w:oatmeal	porridge
+w:yogurt	yaourt
+w:butter	beurre
+w:jam	confiture
+w:honey	miel
+w:cheese	fromage
+w:milk	lait
+w:granola	granola
+w:fruit	fruit
+w:popcorn	pop-corn
+w:chips	chips
+w:raisin	raisin sec
+w:carrot-stick	bâtonnet de carotte
+w:cheese-stick	bâtonnet de fromage
+w:granola-bar	barre de céréales
+w:fruit-cup	coupe de fruits
+w:rice-cake	galette de riz
+w:sandwich	sandwich
+w:smoothie	smoothie
+w:water	eau
+w:juice	jus
+w:tea	thé
+w:cocoa	chocolat chaud
+w:lemonade	limonade
+w:milkshake	milk-shake
+w:mug	mug
+w:straw	paille
+w:carton	brique
+w:thermos	thermos
+w:teapot	théière
+w:flask	gourde
+w:candy	bonbon
+w:chocolate	chocolat
+w:ice-cream	glace
+w:popsicle	glace à l’eau
+w:pudding	pudding
+w:jelly	gelée
+w:lollipop	sucette
+w:marshmallow	guimauve
+w:custard	crème anglaise
+w:pot	casserole
+w:pan	poêle
+w:spatula	spatule
+w:whisk	fouet
+w:ladle	louche
+w:tongs	pince
+w:peeler	éplucheur
+w:grater	râpe
+w:rolling-pin	rouleau à pâtisserie
+w:sieve	tamis
+w:strainer	passoire
+w:cutting-board	planche à découper
+w:timer	minuteur
+w:mitt	gant de cuisine
+w:measuring-cup	verre doseur
+w:saucer	soucoupe
+w:chopsticks	baguettes
+w:serving-spoon	cuillère de service
+w:wrapper	emballage
+w:packet	sachet
+w:lid	couvercle
+w:cap	bouchon
+w:label	étiquette
+w:paper-bag	sac en papier
+w:plastic-bag	sac en plastique
+w:shirt	chemise
+w:t-shirt	tee-shirt
+w:pants	pantalon
+w:jeans	jean
+w:shorts	short
+w:skirt	jupe
+w:dress	robe
+w:sweater	pull
+w:jacket	veste
+w:coat	manteau
+w:hoodie	sweat à capuche
+w:sock	chaussette
+w:underwear	sous-vêtements
+w:uniform	uniforme
+w:vest	gilet
+w:leggings	legging
+w:cardigan	gilet en laine
+w:overalls	salopette
+w:raincoat	imperméable
+w:scarf	écharpe
+w:hat	bonnet
+w:mitten	moufle
+w:boot	botte
+w:earmuffs	cache-oreilles
+w:thick-pants	pantalon épais
+w:snow-boot	botte de neige
+w:snowsuit	combinaison de ski
+w:thermal-shirt	tee-shirt thermique
+w:fleece	polaire
+w:neck-warmer	tour de cou
+w:sandal	sandale
+w:flip-flop	tong
+w:swimsuit	maillot de bain
+w:sun-hat	chapeau de soleil
+w:sunglasses	lunettes de soleil
+w:tank-top	débardeur
+w:light-shirt	chemise légère
+w:swim-shorts	short de bain
+w:beach-shoes	chaussures de plage
+w:sundress	robe d’été
+w:beach-towel	serviette de plage
+w:swim-cap	bonnet de bain
+w:light-jacket	veste légère
+w:beach-cover-up	paréo
+w:shoe	chaussure
+w:sneaker	basket
+w:slipper	chausson
+w:rain-boot	botte de pluie
+w:sports-shoe	chaussure de sport
+w:school-shoe	chaussure d’école
+w:shoelace	lacet
+w:sole	semelle
+w:heel	talon
+w:tongue	languette
+w:strap	bride
+w:buckle	boucle
+w:insole	semelle intérieure
+w:shoe-box	boîte à chaussures
+w:shoe-rack	range-chaussures
+w:helmet	casque
+w:crown	couronne
+w:headband	bandeau
+w:hair-band	serre-tête
+w:hair-clip	barrette
+w:bow	nœud
+w:ribbon	ruban
+w:clothing-hood	capuche
+w:party-hat	chapeau de fête
+w:cowboy-hat	chapeau de cow-boy
+w:beanie	bonnet tricoté
+w:costume-hat	chapeau de déguisement
+w:visor	visière
+w:handbag	sac à main
+w:wallet	portefeuille
+w:lunch-bag	sac à goûter
+w:tote-bag	sac en toile
+w:shopping-bag	sac de courses
+w:carrier	cabas
+w:travel-bag	sac de voyage
+w:beach-bag	sac de plage
+w:drawstring-bag	sac à cordon
+w:duffel-bag	sac de sport
+w:bag-strap	bandoulière
+w:keychain	porte-clés
+w:ring	bague
+w:necklace	collier
+w:bracelet	bracelet
+w:earring	boucle d’oreille
+w:watch	montre
+w:belt	ceinture
+w:tie	cravate
+w:bow-tie	nœud papillon
+w:badge	badge
+w:pin	épingle
+w:brooch	broche
+w:bracelet-charm	breloque
+w:locket	médaillon
+w:anklet	bracelet de cheville
+w:hairdryer	sèche-cheveux
+w:conditioner	après-shampooing
+w:hairpin	épingle à cheveux
+w:scrunchie	chouchou
+w:hair-roller	bigoudi
+w:hair-scissors	ciseaux de coiffeur
+w:washcloth	gant de toilette
+w:bath-mat	tapis de bain
+w:shower-cap	bonnet de douche
+w:bathrobe	peignoir
+w:loofah	éponge végétale
+w:small-hand-towel	petite serviette
+w:handkerchief	mouchoir en tissu
+w:water-bottle	gourde
+w:eyeglasses	lunettes
+w:umbrella	parapluie
+w:notebook	cahier
+w:pencil	crayon à papier
+w:phone	téléphone
+w:classroom-board	tableau
+w:pen	stylo
+w:eraser	gomme
+w:ruler	règle
+w:paper	papier
+w:marker	feutre
+w:scissors	ciseaux
+w:glue	colle
+w:map	carte
+w:crayon	crayon de cire
+w:chalk	craie
+w:highlighter	surligneur
+w:colored-pencil	crayon de couleur
+w:sharpener	taille-crayon
+w:ink	encre
+w:dry-erase-marker	feutre effaçable
+w:brush-pen	feutre pinceau
+w:stamp	tampon encreur
+w:pencil-grip	guide-doigts
+w:pencil-box	boîte à crayons
+w:textbook	manuel
+w:workbook	cahier d’exercices
+w:storybook	livre d’histoires
+w:picture-book	album illustré
+w:comic-book	bande dessinée
+w:magazine	magazine
+w:newspaper	journal
+w:diary	journal intime
+w:folder	chemise
+w:envelope	enveloppe
+w:card	carte
+w:bookmark	marque-page
+w:poster	affiche
+w:calendar	calendrier
+w:notepad	bloc-notes
+w:sticker-book	album d’autocollants
+w:sketchbook	carnet de croquis
+w:tape	ruban adhésif
+w:paint	peinture
+w:paintbrush	pinceau
+w:stickers	autocollants
+w:clay	pâte à modeler
+w:glitter	paillettes
+w:string	ficelle
+w:cardboard	carton
+w:stamps	timbre
+w:colored-paper	papier de couleur
+w:pom-pom	pompon
+w:canvas	toile
+w:palette	palette
+w:water-cup	pot à eau
+w:easel	chevalet
+w:paint-tray	bac à peinture
+w:watercolor	aquarelle
+w:paint-tube	tube de peinture
+w:roller	rouleau
+w:paint-pot	pot de peinture
+w:paint-stick	bâton de peinture
+w:dropper	pipette
+w:mixing-dish	godet
+w:paint-bottle	flacon de peinture
+w:stencil	pochoir
+w:drawing-compass	compas
+w:drawing-board	planche à dessin
+w:sharpener-box	taille-crayon à réservoir
+w:tracing-paper	papier calque
+w:drawing-pad	bloc à dessin
+w:glue-stick	bâton de colle
+w:craft-knife	cutter
+w:hole-punch	perforatrice
+w:stapler	agrafeuse
+w:staple	agrafe
+w:paper-clip	trombone
+w:tissue-paper	papier de soie
+w:glue-bottle	flacon de colle
+w:drum	tambour
+w:tambourine	tambourin
+w:triangle	triangle
+w:maraca	maraca
+w:xylophone	xylophone
+w:piano	piano
+w:guitar	guitare
+w:flute	flûte
+w:recorder	flûte à bec
+w:musical-keyboard	clavier
+w:microphone	micro
+w:speaker	enceinte
+w:music-book	livre de musique
+w:drumstick	baguette de batterie
+w:whistle	sifflet
+w:cymbal	cymbale
+w:shaker	œuf sonore
+w:music-stand	pupitre
+w:headphones	casque audio
+w:number-card	carte à nombre
+w:dice	dé
+w:abacus	boulier
+w:calculator	calculatrice
+w:counting-counter	jeton à compter
+w:building-block	cube de construction
+w:cube	cube
+w:bead	perle
+w:coin	pièce
+w:tape-measure	mètre ruban
+w:shape-card	carte de forme
+w:number-puzzle	puzzle de nombres
+w:graph-paper	papier quadrillé
+w:weighing-scale	balance
+w:protractor	rapporteur
+w:domino	domino
+w:binder	classeur
+w:name-tag	badge nominatif
+w:timetable	emploi du temps
+w:locker	casier
+w:hook	crochet
+w:desk-organizer	organiseur de bureau
+w:clipboard	porte-bloc
+w:bunny	lapin
+w:puppy	chiot
+w:kitten	chaton
+w:duck	canard
+w:elephant	éléphant
+w:monkey	singe
+w:lion	lion
+w:panda	panda
+w:dinosaur	dinosaure
+w:doll	poupée
+w:plush-ball	balle en peluche
+w:toy-mouse	souris jouet
+w:toy-frog	grenouille jouet
+w:toy-sheep	mouton jouet
+w:toy-cow	vache jouet
+w:toy-horse	cheval jouet
+w:stuffed-penguin	pingouin en peluche
+w:stuffed-giraffe	girafe en peluche
+w:dollhouse	maison de poupée
+w:doll-bed	lit de poupée
+w:doll-chair	chaise de poupée
+w:doll-clothes	vêtements de poupée
+w:doll-shoes	chaussures de poupée
+w:doll-hat	chapeau de poupée
+w:doll-brush	brosse de poupée
+w:doll-stroller	poussette de poupée
+w:doll-blanket	couverture de poupée
+w:doll-bottle	biberon de poupée
+w:doll-bag	sac de poupée
+w:doll-cup	tasse de poupée
+w:doll-plate	assiette de poupée
+w:doll-table	table de poupée
+w:doll-car	voiture de poupée
+w:doll-bath	baignoire de poupée
+w:doll-pillow	oreiller de poupée
+w:doll-dress	robe de poupée
+w:doll-mirror	miroir de poupée
+w:brick	brique
+w:tile	carreau
+w:stick	bâton
+w:wheel	roue
+w:connector	connecteur
+w:building-plate	plaque de construction
+w:toy-door	porte jouet
+w:toy-window	fenêtre jouet
+w:toy-roof	toit jouet
+w:toy-tree	arbre jouet
+w:toy-figure	figurine
+w:toy-car	petite voiture
+w:toy-bridge	pont jouet
+w:tower	tour
+w:castle	château
+w:toy-house	maison jouet
+w:toy-fence	clôture jouet
+w:building-set	jeu de construction
+w:toy-bus	bus jouet
+w:toy-truck	camion jouet
+w:toy-train	petit train
+w:toy-plane	avion jouet
+w:toy-boat	petit bateau
+w:toy-helicopter	hélicoptère jouet
+w:toy-tractor	tracteur jouet
+w:toy-bike	vélo jouet
+w:toy-scooter	trottinette jouet
+w:toy-fire-truck	camion de pompiers jouet
+w:toy-ambulance	ambulance jouet
+w:toy-taxi	taxi jouet
+w:toy-van	camionnette jouet
+w:toy-rocket	fusée jouet
+w:toy-ship	navire jouet
+w:toy-motorcycle	moto jouet
+w:toy-crane	grue jouet
+w:toy-digger	pelleteuse jouet
+w:toy-submarine	sous-marin jouet
+w:game-board	plateau de jeu
+w:token	jeton
+w:pawn	pion
+w:spinner	roue
+w:game-box	boîte de jeu
+w:chess-piece	pièce d’échecs
+w:checker	pion de dames
+w:marble	bille
+w:playing-card	carte à jouer
+w:puzzle	casse-tête
+w:bingo-card	carte de bingo
+w:bingo-chip	jeton de bingo
+w:game-mat	tapis de jeu
+w:scorecard	feuille de score
+w:game-tile	tuile de jeu
+w:jigsaw-puzzle	puzzle
+w:puzzle-piece	pièce de puzzle
+w:shape-puzzle	puzzle de formes
+w:word-puzzle	jeu de mots
+w:picture-puzzle	puzzle d’image
+w:maze	labyrinthe
+w:cube-puzzle	cube casse-tête
+w:block-puzzle	puzzle de blocs
+w:matching-card	carte à associer
+w:puzzle-board	plateau de puzzle
+w:puzzle-box	boîte de puzzle
+w:wooden-puzzle	puzzle en bois
+w:floor-puzzle	puzzle géant
+w:tangram	tangram
+w:sliding-puzzle	taquin
+w:peg-puzzle	puzzle à boutons
+w:animal-puzzle	puzzle d’animaux
+w:alphabet-puzzle	puzzle alphabet
+w:sticker-puzzle	puzzle à autocollants
+w:slide	toboggan
+w:swing	balançoire
+w:seesaw	tape-cul
+w:sandbox	bac à sable
+w:climbing-frame	structure d’escalade
+w:ladder	échelle
+w:monkey-bars	échelle horizontale
+w:tunnel	tunnel
+w:rope	corde
+w:bridge	pont
+w:playhouse	cabane
+w:balance-beam	poutre
+w:climbing-wall	mur d’escalade
+w:trampoline	trampoline
+w:roundabout	tourniquet
+w:play-panel	panneau de jeu
+w:stepping-stone	pierre de gué
+w:spring-rider	jeu à ressort
+w:sand-table	table à sable
+w:swing-seat	siège de balançoire
+w:shovel	pelle
+w:rake	râteau
+w:sand-mold	moule à sable
+w:sandcastle	château de sable
+w:scoop	pelle à sable
+w:ball	balle
+w:watering-can	arrosoir
+w:toy-fish	poisson jouet
+w:shell	coquillage
+w:sand-wheel	moulin à sable
+w:sand-roller	rouleau à sable
+w:sand-brush	brosse à sable
+w:toy-kitchen	cuisine jouet
+w:toy-food	dînette
+w:toy-phone	téléphone jouet
+w:toy-cash-register	caisse enregistreuse jouet
+w:toy-money	argent jouet
+w:toy-doctor-kit	mallette de docteur
+w:toy-tool-set	boîte à outils jouet
+w:toy-camera	appareil photo jouet
+w:toy-microphone	micro jouet
+w:toy-shop	marchande
+w:toy-cart	chariot jouet
+w:toy-stove	cuisinière jouet
+w:toy-oven	four jouet
+w:toy-plate	assiette jouet
+w:toy-cup	tasse jouet
+w:toy-broom	balai jouet
+w:toy-iron	fer à repasser jouet
+w:costume	déguisement
+w:puppet	marionnette
+w:toy-steering-wheel	volant jouet
+w:balloon	ballon de baudruche
+w:bubble-wand	bâton à bulles
+w:bubble-bottle	flacon à bulles
+w:party-horn	langue de belle-mère
+w:streamer	serpentin
+w:confetti	confettis
+w:gift-bag	sac cadeau
+w:present	cadeau
+w:party-cup	gobelet de fête
+w:party-plate	assiette de fête
+w:party-mask	masque de fête
+w:toy-drum	tambour jouet
+w:party-banner	banderole de fête
+w:paper-fan	éventail en papier
+w:piata	piñata
+w:glow-stick	bâton lumineux
+w:soccer-ball	ballon de foot
+w:basketball	ballon de basket
+w:tennis-ball	balle de tennis
+w:volleyball	ballon de volley
+w:beach-ball	ballon de plage
+w:baseball	balle de baseball
+w:golf-ball	balle de golf
+w:ping-pong-ball	balle de ping-pong
+w:rugby-ball	ballon de rugby
+w:softball	balle de softball
+w:bowling-ball	boule de bowling
+w:medicine-ball	médecine-ball
+w:handball	ballon de handball
+w:dodgeball	ballon prisonnier
+w:goal	but
+w:net	filet
+w:cleated-shoe	chaussure à crampons
+w:jersey	maillot
+w:shin-guard	protège-tibia
+w:cone-marker	plot
+w:flag	drapeau
+w:bib	chasuble
+w:ball-pump	pompe à ballon
+w:training-ladder	échelle de rythme
+w:captain-band	brassard de capitaine
+w:goalkeeper-glove	gant de gardien
+w:scoreboard	tableau des scores
+w:medal	médaille
+w:hoop	cerceau
+w:backboard	panneau
+w:court-marker	marquage de terrain
+w:wristband	poignet éponge
+w:training-bib	chasuble d’entraînement
+w:trophy	trophée
+w:basketball-stand	panier de basket
+w:goggles	lunettes de natation
+w:float	planche de natation
+w:pool-noodle	frite de piscine
+w:kickboard	planche de battements
+w:pool-ring	bouée
+w:life-jacket	gilet de sauvetage
+w:pool-toy	jouet de piscine
+w:diving-toy	jouet de plongée
+w:swim-bag	sac de piscine
+w:pool-ladder	échelle de piscine
+w:pool-mat	matelas gonflable
+w:flippers	palmes
+w:bicycle	vélo
+w:tire	pneu
+w:pedal	pédale
+w:handlebar	guidon
+w:seat	selle
+w:chain	chaîne
+w:brake	frein
+w:bicycle-light	lampe de vélo
+w:reflector	catadioptre
+w:pump	pompe
+w:bike-bag	sacoche de vélo
+w:bike-rack	râtelier à vélos
+w:training-wheel	roue stabilisatrice
+w:bike-stand	béquille
+w:stopwatch	chronomètre
+w:jump-rope	corde à sauter
+w:track-marker	repère de piste
+w:hurdle	haie
+w:baton	témoin
+w:tennis-racket	raquette de tennis
+w:badminton-racket	raquette de badminton
+w:table-tennis-paddle	raquette de ping-pong
+w:baseball-bat	batte de baseball
+w:cricket-bat	batte de cricket
+w:hockey-stick	crosse de hockey
+w:golf-club	club de golf
+w:shuttlecock	volant
+w:cricket-ball	balle de cricket
+w:hockey-puck	palet
+w:tee	tee de golf
+w:racket-bag	sac de raquettes
+w:ball-basket	panier à balles
+w:grip	grip
+w:frisbee	frisbee
+w:kite	cerf-volant
+w:beanbag	sac de graines
+w:bowling-pins-toy	quilles jouet
+w:ring-toss	jeu d’anneaux
+w:water-balloon	bombe à eau
+w:lawn-game	jeu de jardin
+w:toy-racket	raquette jouet
+w:toy-parachute	parachute jouet
+w:scooter	trottinette
+w:skateboard	skateboard
+w:roller-skate	patin à roulettes
+w:inline-skate	roller en ligne
+w:knee-pad	genouillère
+w:elbow-pad	coudière
+w:wrist-guard	protège-poignet
+w:skateboard-deck	planche de skate
+w:skate-bag	sac de patins
+w:ramp	rampe
+w:tent	tente
+w:sleeping-bag	sac de couchage
+w:cooler	glacière
+w:picnic-mat	nappe de pique-nique
+w:folding-chair	chaise pliante
+w:navigation-compass	boussole
+w:camping-table	table de camping
+w:flowerpot	pot de fleurs
+w:hose	tuyau d’arrosage
+w:wheelbarrow	brouette
+w:garden-chair	chaise de jardin
+w:garden-table	table de jardin
+w:fence	clôture
+w:birdhouse	nichoir
+w:flower	fleur
+w:seed	graine
+w:soil	terre
+w:garden-bed	parterre
+w:sprinkler	arroseur
+w:tree	arbre
+w:tree-trunk	tronc
+w:branch	branche
+w:leaf	feuille
+w:root	racine
+w:bark	écorce
+w:twig	brindille
+w:pine-needle	aiguille de pin
+w:acorn	gland
+w:edible-nut	noix
+w:sapling	jeune arbre
+w:log	bûche
+w:stump	souche
+w:wood	bois
+w:tree-ring	cerne
+w:rose	rose
+w:tulip	tulipe
+w:daisy	marguerite
+w:sunflower	tournesol
+w:lily	lys
+w:violet	violette
+w:dandelion	pissenlit
+w:poppy	coquelicot
+w:stem	tige
+w:petal	pétale
+w:bud	bourgeon
+w:thorn	épine
+w:pollen	pollen
+w:bouquet	bouquet
+w:rock	rocher
+w:pebble	caillou
+w:sand	sable
+w:mud	boue
+w:gravel	gravier
+w:crystal	cristal
+w:dust	poussière
+w:boulder	rocher
+w:cobblestone	pavé
+w:concrete-block	bloc de béton
+w:gem	pierre précieuse
+w:sled	luge
+w:fan	ventilateur
+w:thermometer	thermomètre
+w:windmill	moulin à vent
+w:weather-vane	girouette
+w:snow-shovel	pelle à neige
+w:ice-cube	glaçon
+w:snowball	boule de neige
+w:rain-gauge	pluviomètre
+w:seaweed	algue
+w:driftwood	bois flotté
+w:feather	plume
+w:clam-shell	coquille de palourde
+w:mussel-shell	coquille de moule
+w:sea-glass	verre de mer
+w:coral-piece	morceau de corail
+w:sand-dollar	dollar des sables
+w:snail-shell	coquille d’escargot
+w:sea-sponge	éponge de mer
+w:sea-urchin-shell	coquille d’oursin
+w:tiny-crab-shell	petite carapace de crabe
+w:scallop-shell	coquille Saint-Jacques
+w:sun	soleil
+w:moon	lune
+w:star	étoile
+w:cloud	nuage
+w:rainbow	arc-en-ciel
+w:airplane	avion
+w:helicopter	hélicoptère
+w:bird	oiseau
+w:rocket	fusée
+w:satellite	satellite
+w:comet	comète
+w:planet	planète
+w:snowflake	flocon de neige
+w:raindrop	goutte de pluie
+w:hailstone	grêlon
+w:parachute	parachute
+w:hot-air-balloon	montgolfière
+w:shooting-star	étoile filante
+w:pinecone	pomme de pin
+w:moss	mousse
+w:fern	fougère
+w:berry	baie
+w:reed	roseau
+w:lily-pad	feuille de nénuphar
+w:water-plant	plante aquatique
+w:boat	bateau
+w:paddle	pagaie
+w:fishing-rod	canne à pêche
+w:shed	cabanon
+w:treehouse	cabane dans l’arbre
+w:greenhouse	serre
+w:fountain	fontaine
+w:statue	statue
+w:path	chemin
+w:steps	escalier
+w:sign	panneau
+w:mailbox	boîte aux lettres
+w:lamp-post	lampadaire
+w:car	voiture
+w:seatbelt	ceinture de sécurité
+w:steering-wheel	volant
+w:car-light	phare
+w:horn	klaxon
+w:car-trunk	coffre
+w:car-hood	capot
+w:bumper	pare-chocs
+w:engine	moteur
+w:windshield	pare-brise
+w:wiper	essuie-glace
+w:dashboard	tableau de bord
+w:car-mat	tapis de voiture
+w:spoke	rayon
+w:bicycle-frame	cadre de vélo
+w:mudguard	garde-boue
+w:bus	bus
+w:train	train
+w:tram	tramway
+w:taxi	taxi
+w:subway	métro
+w:ferry	ferry
+w:ticket	billet
+w:bus-grab-handle	poignée de bus
+w:rail	rail
+w:stop-button	bouton d’arrêt
+w:platform	quai
+w:station-clock	horloge de gare
+w:ticket-machine	distributeur de billets
+w:glider	planeur
+w:drone	drone
+w:wing	aile
+w:propeller	hélice
+w:cockpit	cockpit
+w:tail	queue
+w:luggage	bagages
+w:boarding-pass	carte d’embarquement
+w:pilot-helmet	casque de pilote
+w:ship	navire
+w:canoe	canoë
+w:kayak	kayak
+w:raft	radeau
+w:sailboat	voilier
+w:motorboat	bateau à moteur
+w:submarine	sous-marin
+w:oar	rame
+w:sail	voile
+w:anchor	ancre
+w:life-ring	bouée de sauvetage
+w:boat-deck	pont
+w:cabin	cabine
+w:carriage	wagon
+w:track	voie ferrée
+w:station	gare
+w:signal	signal
+w:barrier	barrière
+w:train-driver-hat	casquette de conducteur
+w:stop-sign	panneau stop
+w:traffic-light	feu de circulation
+w:crossing	passage piéton
+w:sidewalk	trottoir
+w:road	route
+w:curb	bordure
+w:signpost	poteau indicateur
+w:speed-sign	panneau de vitesse
+w:parking-meter	parcmètre
+w:bus-stop	arrêt de bus
+w:drain	bouche d’égout
+w:bicycle-lane-sign	panneau de piste cyclable
+w:road-mirror	miroir de circulation
+w:bollard	borne
+w:road-marking	marquage au sol
+w:passport	passeport
+w:camera	appareil photo
+w:luggage-tag	étiquette de bagage
+w:neck-pillow	coussin de voyage
+w:charger	chargeur
+w:guidebook	guide de voyage
+w:luggage-trolley	chariot à bagages
+w:gate-sign	panneau de porte d’embarquement
+w:display-screen	écran d’affichage
+w:conveyor-belt	tapis roulant
+w:security-tray	bac de contrôle
+w:scanner	scanner
+w:service-counter	guichet
+w:luggage-scale	pèse-bagage
+w:toolbox	boîte à outils
+w:wrench	clé plate
+w:screwdriver	tournevis
+w:hammer	marteau
+w:oil-can	burette d’huile
+w:workbench	établi
+w:tablet	tablette
+w:power-button	bouton marche
+w:cable	câble
+w:case	étui
+w:earbuds	écouteurs
+w:stand	support
+w:socket	prise murale
+w:stylus	stylet
+w:cover	housse
+w:screen-protector	protection d’écran
+w:phone-holder	support de téléphone
+w:computer	ordinateur
+w:laptop	ordinateur portable
+w:monitor	écran
+w:computer-keyboard	clavier d’ordinateur
+w:computer-mouse	souris
+w:printer	imprimante
+w:webcam	webcam
+w:usb-stick	clé USB
+w:mouse-pad	tapis de souris
+w:computer-case	boîtier d’ordinateur
+w:touchpad	pavé tactile
+w:projector	projecteur
+w:movie-ticket	billet de cinéma
+w:popcorn-box	boîte de pop-corn
+w:cinema-seat	fauteuil de cinéma
+w:dvd	DVD
+w:dvd-player	lecteur DVD
+w:tv-stand	meuble télé
+w:movie-poster	affiche de film
+w:popcorn-bucket	seau de pop-corn
+w:lens	objectif
+w:flash	flash
+w:tripod	trépied
+w:photograph	photo
+w:photo-album	album photo
+w:memory-card	carte mémoire
+w:camera-bag	sac photo
+w:camera-button	déclencheur
+w:photo-paper	papier photo
+w:selfie-stick	perche à selfie
+w:camera-cover	cache d’objectif
+w:violin	violon
+w:trumpet	trompette
+w:harmonica	harmonica
+w:ukulele	ukulélé
+w:harp	harpe
+w:cello	violoncelle
+w:pliers	pince
+w:saw	scie
+w:level	niveau à bulle
+w:clamp	serre-joint
+w:file	lime
+w:chisel	ciseau à bois
+w:mallet	maillet
+w:work-glove	gant de travail
+w:hand-drill	chignole
+w:scraper	grattoir
+w:putty-knife	couteau à mastic
+w:nail	clou
+w:screw	vis
+w:bolt	boulon
+w:fastener-nut	écrou
+w:washer	rondelle
+w:sandpaper	papier de verre
+w:pipe	tuyau
+w:wooden-board	planche en bois
+w:metal-sheet	tôle
+w:radio	radio
+w:power-bank	batterie externe
+w:battery-case	boîtier de piles
+w:extension-cord	rallonge
+w:measuring-spoon	cuillère doseuse
+w:kitchen-scale	balance de cuisine
+w:height-chart	toise
+w:measuring-stick	règle graduée
+w:speedometer	compteur de vitesse
+w:medical-mask	masque médical
+w:safety-vest	gilet de sécurité
+w:first-aid-kit	trousse de secours
+w:fire-extinguisher	extincteur
+w:hard-hat	casque de chantier
+w:safety-sign	panneau de sécurité
+w:protective-apron	tablier de protection
+w:shopping-cart	chariot
+w:checkout	caisse
+w:receipt	ticket de caisse
+w:price-tag	étiquette de prix
+w:cash-register	caisse enregistreuse
+w:menu	menu
+w:pepper-shaker	poivrière
+w:bill	addition
+w:stethoscope	stéthoscope
+w:body-scale	pèse-personne
+w:medicine-bottle	flacon de médicament
+w:cotton-ball	boule de coton
+w:wheelchair	fauteuil roulant
+w:crutch	béquille
+w:adhesive-bandage	pansement
+w:eye-chart	tableau d’acuité
+w:bandage-roll	rouleau de bande
+w:dental-floss	fil dentaire
+w:dental-chair	fauteuil dentaire
+w:dental-light	lampe dentaire
+w:tooth-model	modèle de dents
+w:tooth-chart	schéma dentaire
+w:water-sprayer	jet d’eau dentaire
+w:dental-pick	sonde dentaire
+w:suction-tube	aspirateur de salive
+w:cotton-roll	rouleau de coton
+w:mouthwash-bottle	bain de bouche
+w:library-card	carte de bibliothèque
+w:dictionary	dictionnaire
+w:atlas	atlas
+w:book-cart	chariot à livres
+w:reading-lamp	lampe de lecture
+w:book-bag	cartable
+w:letter	lettre
+w:postcard	carte postale
+w:parcel	colis
+w:address-sticker	étiquette d’adresse
+w:delivery-bag	sac de livraison
+w:stamp-pad	tampon encreur
+w:parcel-cart	chariot à colis
+w:banner	banderole
+w:balloon-string	ficelle de ballon
+w:ornament	décoration
+w:wreath	couronne
+w:garland	guirlande
+w:paper-chain	guirlande en papier
+w:decoration-ball	boule de Noël
+w:stocking	chaussette de Noël
+w:snowflake-decoration	flocon décoratif
+w:table-centerpiece	centre de table
+w:tractor	tracteur
+w:pitchfork	fourche
+w:barn	grange
+w:hay-bale	botte de foin
+w:feed-bowl	gamelle
+w:milk-pail	seau à lait
+w:cart	charrette
+w:trough	abreuvoir
+w:bicycle-rack	support à vélos
+w:picnic-table	table de pique-nique

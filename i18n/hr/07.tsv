@@ -1,0 +1,1136 @@
+w:sofa	kauč
+w:chair	stolica
+w:table	stol
+w:rug	tepih
+w:lamp	svjetiljka
+w:pillow	jastuk
+w:blanket	deka
+w:television	televizor
+w:remote	daljinski upravljač
+w:clock	sat
+w:shelf	polica
+w:book	knjiga
+w:picture	slika
+w:picture-frame	okvir za sliku
+w:curtain	zavjesa
+w:window	prozor
+w:door	vrata
+w:basket	košara
+w:plant	biljka
+w:vase	vaza
+w:bed	krevet
+w:bed-sheet	plahta
+w:mattress	madrac
+w:teddy-bear	plišani medvjedić
+w:mirror	ogledalo
+w:closet	ormar
+w:drawer	ladica
+w:desk	radni stol
+w:slippers	papuče
+w:pajamas	pidžama
+w:toy	igračka
+w:hanger	vješalica
+w:sink	umivaonik
+w:toilet	zahod
+w:bathtub	kada
+w:shower	tuš
+w:towel	ručnik
+w:soap	sapun
+w:toothbrush	četkica za zube
+w:toothpaste	pasta za zube
+w:comb	češalj
+w:hair-brush	četka za kosu
+w:cup	šalica
+w:sponge	spužva
+w:shampoo	šampon
+w:bottle	boca
+w:tap	slavina
+w:mat	prostirka
+w:tissue	maramica
+w:bin	kanta za smeće
+w:bath-toy	igračka za kupanje
+w:fridge	hladnjak
+w:oven	pećnica
+w:stove	štednjak
+w:cupboard	kuhinjski ormarić
+w:kitchen-counter	kuhinjski pult
+w:microwave	mikrovalna pećnica
+w:toaster	toster
+w:kettle	kuhalo za vodu
+w:blender	blender
+w:apron	pregača
+w:plate	tanjur
+w:bowl	zdjela
+w:drinking-glass	čaša
+w:fork	vilica
+w:spoon	žlica
+w:knife	nož
+w:napkin	salveta
+w:placemat	podmetač
+w:pitcher	vrč
+w:tray	pladanj
+w:candle	svijeća
+w:tablecloth	stolnjak
+w:salt-shaker	slanik
+w:door-handle	kvaka
+w:lock	brava
+w:key	ključ
+w:knob	gumb
+w:hinge	šarka
+w:window-frame	prozorski okvir
+w:blind	roleta
+w:window-screen	mreža protiv komaraca
+w:window-glass	prozorsko staklo
+w:bell	zvono
+w:step	stepenica
+w:gate	vrata ograde
+w:latch	zasun
+w:wall	zid
+w:sill	prozorska daska
+w:shade	suncobran
+w:stool	stolčić
+w:bench	klupa
+w:bookcase	polica za knjige
+w:cabinet	ormarić
+w:dresser	komoda
+w:nightstand	noćni ormarić
+w:armchair	fotelja
+w:rocking-chair	stolica za ljuljanje
+w:bunk-bed	krevet na kat
+w:coffee-table	stolić
+w:chest	škrinja
+w:ceiling-light	stropna svjetiljka
+w:bulb	žarulja
+w:flashlight	džepna svjetiljka
+w:lantern	fenjer
+w:night-light	noćno svjetlo
+w:desk-lamp	stolna svjetiljka
+w:wall-light	zidna svjetiljka
+w:string-lights	lampice
+w:lampshade	sjenilo
+w:switch	prekidač
+w:plug	utikač
+w:wire	žica
+w:battery	baterija
+w:headlamp	čeona svjetiljka
+w:spotlight	reflektor
+w:streetlight	ulična svjetiljka
+w:broom	metla
+w:mop	brisač poda
+w:bucket	kanta
+w:cleaning-brush	četka za čišćenje
+w:cloth	krpa
+w:duster	krpa za prašinu
+w:vacuum	usisavač
+w:dustpan	lopatica za smeće
+w:spray-bottle	raspršivač
+w:trash-bag	vreća za smeće
+w:glove	rukavica
+w:wipes	vlažne maramice
+w:detergent	deterdžent
+w:duster-brush	metlica za prašinu
+w:scrubber	spužvica za ribanje
+w:paper-towel	papirnati ručnik
+w:box	kutija
+w:bag	vrećica
+w:jar	staklenka
+w:can	limenka
+w:suitcase	kofer
+w:backpack	ruksak
+w:pouch	torbica
+w:tub	posuda
+w:lunchbox	kutija za užinu
+w:pencil-case	pernica
+w:toy-box	kutija za igračke
+w:container	spremnik
+w:apple	jabuka
+w:banana	banana
+w:orange	naranča
+w:pear	kruška
+w:peach	breskva
+w:plum	šljiva
+w:grape	grožđe
+w:lemon	limun
+w:lime	limeta
+w:mango	mango
+w:pineapple	ananas
+w:melon	dinja
+w:watermelon	lubenica
+w:strawberry	jagoda
+w:blueberry	borovnica
+w:raspberry	malina
+w:cherry	trešnja
+w:kiwi	kivi
+w:coconut	kokos
+w:fig	smokva
+w:carrot	mrkva
+w:potato	krumpir
+w:tomato	rajčica
+w:onion	luk
+w:cucumber	krastavac
+w:pepper	paprika
+w:broccoli	brokula
+w:cabbage	kupus
+w:lettuce	zelena salata
+w:spinach	špinat
+w:corn	kukuruz
+w:pea	grašak
+w:bean	grah
+w:pumpkin	bundeva
+w:mushroom	gljiva
+w:radish	rotkvica
+w:beet	cikla
+w:celery	celer
+w:zucchini	tikvica
+w:garlic	češnjak
+w:bread	kruh
+w:toast	tost
+w:bun	pecivo
+w:roll	kifla
+w:bagel	bagel
+w:muffin	muffin
+w:cookie	keks
+w:cake	torta
+w:cupcake	kolačić
+w:donut	krafna
+w:pancake	palačinka
+w:waffle	vafl
+w:croissant	kroasan
+w:biscuit	biskvit
+w:cracker	kreker
+w:pie	pita
+w:tart	tortica
+w:pretzel	perec
+w:breadstick	štapić
+w:brownie	brownie
+w:egg	jaje
+w:cereal	žitarice
+w:oatmeal	zobena kaša
+w:yogurt	jogurt
+w:butter	maslac
+w:jam	džem
+w:honey	med
+w:cheese	sir
+w:milk	mlijeko
+w:granola	granola
+w:fruit	voće
+w:popcorn	kokice
+w:chips	čips
+w:raisin	grožđica
+w:carrot-stick	štapić mrkve
+w:cheese-stick	štapić sira
+w:granola-bar	pločica žitarica
+w:fruit-cup	čašica voća
+w:rice-cake	rižin kreker
+w:sandwich	sendvič
+w:smoothie	smoothie
+w:water	voda
+w:juice	sok
+w:tea	čaj
+w:cocoa	kakao
+w:lemonade	limunada
+w:milkshake	milkshake
+w:mug	šalica
+w:straw	slamka
+w:carton	tetrapak
+w:thermos	termosica
+w:teapot	čajnik
+w:flask	čutura
+w:candy	bombon
+w:chocolate	čokolada
+w:ice-cream	sladoled
+w:popsicle	ledena lizalica
+w:pudding	puding
+w:jelly	žele
+w:lollipop	lizalica
+w:marshmallow	sljez bombon
+w:custard	krema od vanilije
+w:pot	lonac
+w:pan	tava
+w:spatula	lopatica
+w:whisk	pjenjača
+w:ladle	kutlača
+w:tongs	hvataljka
+w:peeler	gulilica
+w:grater	ribež
+w:rolling-pin	valjak za tijesto
+w:sieve	sito
+w:strainer	cjedilo
+w:cutting-board	daska za rezanje
+w:timer	mjerač vremena
+w:mitt	kuhinjska rukavica
+w:measuring-cup	mjerica
+w:saucer	tanjurić
+w:chopsticks	štapići za jelo
+w:serving-spoon	žlica za posluživanje
+w:wrapper	omot
+w:packet	paket
+w:lid	poklopac
+w:cap	čep
+w:label	etiketa
+w:paper-bag	papirnata vrećica
+w:plastic-bag	plastična vrećica
+w:shirt	košulja
+w:t-shirt	majica
+w:pants	hlače
+w:jeans	traperice
+w:shorts	kratke hlače
+w:skirt	suknja
+w:dress	haljina
+w:sweater	džemper
+w:jacket	jakna
+w:coat	kaput
+w:hoodie	majica s kapuljačom
+w:sock	čarapa
+w:underwear	donje rublje
+w:uniform	uniforma
+w:vest	prsluk
+w:leggings	tajice
+w:cardigan	kardigan
+w:overalls	tregerice
+w:raincoat	kabanica
+w:scarf	šal
+w:hat	kapa
+w:mitten	rukavica s jednim prstom
+w:boot	čizma
+w:earmuffs	štitnici za uši
+w:thick-pants	debele hlače
+w:snow-boot	čizma za snijeg
+w:snowsuit	skijaško odijelo
+w:thermal-shirt	termo majica
+w:fleece	flis
+w:neck-warmer	grijač za vrat
+w:sandal	sandala
+w:flip-flop	japanka
+w:swimsuit	kupaći kostim
+w:sun-hat	šešir za sunce
+w:sunglasses	sunčane naočale
+w:tank-top	majica bez rukava
+w:light-shirt	lagana košulja
+w:swim-shorts	kupaće hlačice
+w:beach-shoes	cipele za plažu
+w:sundress	ljetna haljina
+w:beach-towel	ručnik za plažu
+w:swim-cap	kapa za plivanje
+w:light-jacket	lagana jakna
+w:beach-cover-up	tunika za plažu
+w:shoe	cipela
+w:sneaker	tenisica
+w:slipper	papuča
+w:rain-boot	gumena čizma
+w:sports-shoe	sportska tenisica
+w:school-shoe	školska cipela
+w:shoelace	vezica
+w:sole	đon
+w:heel	peta
+w:tongue	jezičac cipele
+w:strap	remen
+w:buckle	kopča
+w:insole	uložak
+w:shoe-box	kutija za cipele
+w:shoe-rack	stalak za cipele
+w:helmet	kaciga
+w:crown	kruna
+w:headband	traka za glavu
+w:hair-band	obruč za kosu
+w:hair-clip	šnala
+w:bow	mašna
+w:ribbon	vrpca
+w:clothing-hood	kapuljača
+w:party-hat	šeširić za zabavu
+w:cowboy-hat	kaubojski šešir
+w:beanie	pletena kapa
+w:costume-hat	šešir za kostim
+w:visor	štitnik
+w:handbag	torbica
+w:wallet	novčanik
+w:lunch-bag	torba za užinu
+w:tote-bag	platnena torba
+w:shopping-bag	torba za kupovinu
+w:carrier	nosiljka
+w:travel-bag	putna torba
+w:beach-bag	torba za plažu
+w:drawstring-bag	vreća s vezicom
+w:duffel-bag	sportska torba
+w:bag-strap	remen torbe
+w:keychain	privjesak za ključeve
+w:ring	prsten
+w:necklace	ogrlica
+w:bracelet	narukvica
+w:earring	naušnica
+w:watch	ručni sat
+w:belt	remen
+w:tie	kravata
+w:bow-tie	leptir-mašna
+w:badge	značka
+w:pin	bedž
+w:brooch	broš
+w:bracelet-charm	privjesak za narukvicu
+w:locket	medaljon
+w:anklet	narukvica za gležanj
+w:hairdryer	sušilo za kosu
+w:conditioner	regenerator
+w:hairpin	ukosnica
+w:scrunchie	gumica za kosu
+w:hair-roller	vikler
+w:hair-scissors	frizerske škare
+w:washcloth	krpica za pranje
+w:bath-mat	kupaonski tepih
+w:shower-cap	kapa za tuširanje
+w:bathrobe	kućni ogrtač
+w:loofah	lufa
+w:small-hand-towel	mali ručnik
+w:handkerchief	rupčić
+w:water-bottle	boca za vodu
+w:eyeglasses	naočale
+w:umbrella	kišobran
+w:notebook	bilježnica
+w:pencil	olovka
+w:phone	telefon
+w:classroom-board	školska ploča
+w:pen	kemijska olovka
+w:eraser	gumica
+w:ruler	ravnalo
+w:paper	papir
+w:marker	flomaster
+w:scissors	škare
+w:glue	ljepilo
+w:map	karta
+w:crayon	voštana bojica
+w:chalk	kreda
+w:highlighter	signir
+w:colored-pencil	drvena bojica
+w:sharpener	šiljilo
+w:ink	tinta
+w:dry-erase-marker	marker za ploču
+w:brush-pen	flomaster kist
+w:stamp	pečat
+w:pencil-grip	držač olovke
+w:pencil-box	kutija za olovke
+w:textbook	udžbenik
+w:workbook	radna bilježnica
+w:storybook	knjiga priča
+w:picture-book	slikovnica
+w:comic-book	strip
+w:magazine	časopis
+w:newspaper	novine
+w:diary	dnevnik
+w:folder	fascikl
+w:envelope	omotnica
+w:card	čestitka
+w:bookmark	straničnik
+w:poster	plakat
+w:calendar	kalendar
+w:notepad	blok
+w:sticker-book	album sa sličicama
+w:sketchbook	bilježnica za crtanje
+w:tape	ljepljiva traka
+w:paint	boja
+w:paintbrush	kist
+w:stickers	naljepnice
+w:clay	plastelin
+w:glitter	šljokice
+w:string	uzica
+w:cardboard	karton
+w:stamps	poštanska marka
+w:colored-paper	kolaž papir
+w:pom-pom	pompon
+w:canvas	platno
+w:palette	paleta
+w:water-cup	čašica za vodu
+w:easel	štafelaj
+w:paint-tray	posudica za boje
+w:watercolor	vodene boje
+w:paint-tube	tuba boje
+w:roller	valjak
+w:paint-pot	lončić boje
+w:paint-stick	štapić boje
+w:dropper	kapaljka
+w:mixing-dish	posudica za miješanje
+w:paint-bottle	boca boje
+w:stencil	šablona
+w:drawing-compass	šestar
+w:drawing-board	ploča za crtanje
+w:sharpener-box	šiljilo sa spremnikom
+w:tracing-paper	paus-papir
+w:drawing-pad	blok za crtanje
+w:glue-stick	ljepilo u stiku
+w:craft-knife	skalpel za rukotvorine
+w:hole-punch	bušilica za papir
+w:stapler	klamerica
+w:staple	spajalica
+w:paper-clip	spajalica za papir
+w:tissue-paper	svileni papir
+w:glue-bottle	bočica ljepila
+w:drum	bubanj
+w:tambourine	tamburin
+w:triangle	triangl
+w:maraca	marakas
+w:xylophone	ksilofon
+w:piano	klavir
+w:guitar	gitara
+w:flute	flauta
+w:recorder	kljunasta flauta
+w:musical-keyboard	klavijatura
+w:microphone	mikrofon
+w:speaker	zvučnik
+w:music-book	knjiga s notama
+w:drumstick	palica za bubanj
+w:whistle	zviždaljka
+w:cymbal	činela
+w:shaker	zvečka
+w:music-stand	stalak za note
+w:headphones	slušalice
+w:number-card	kartica s brojem
+w:dice	kocka
+w:abacus	računaljka
+w:calculator	kalkulator
+w:counting-counter	žeton za brojanje
+w:building-block	kocka za gradnju
+w:cube	kocka
+w:bead	perla
+w:coin	kovanica
+w:tape-measure	metar
+w:shape-card	kartica s oblikom
+w:number-puzzle	slagalica s brojevima
+w:graph-paper	milimetarski papir
+w:weighing-scale	vaga
+w:protractor	kutomjer
+w:domino	domino
+w:binder	registrator
+w:name-tag	pločica s imenom
+w:timetable	raspored
+w:locker	ormarić
+w:hook	kuka
+w:desk-organizer	organizator za stol
+w:clipboard	podloga s kvačicom
+w:bunny	zečić
+w:puppy	štene
+w:kitten	mače
+w:duck	patka
+w:elephant	slon
+w:monkey	majmun
+w:lion	lav
+w:panda	panda
+w:dinosaur	dinosaur
+w:doll	lutka
+w:plush-ball	plišana loptica
+w:toy-mouse	miš igračka
+w:toy-frog	žabica igračka
+w:toy-sheep	ovčica igračka
+w:toy-cow	kravica igračka
+w:toy-horse	konjić igračka
+w:stuffed-penguin	plišani pingvin
+w:stuffed-giraffe	plišana žirafa
+w:dollhouse	kućica za lutke
+w:doll-bed	krevetić za lutku
+w:doll-chair	stolčić za lutku
+w:doll-clothes	odjeća za lutku
+w:doll-shoes	cipelice za lutku
+w:doll-hat	šeširić za lutku
+w:doll-brush	četkica za lutku
+w:doll-stroller	kolica za lutke
+w:doll-blanket	dekica za lutku
+w:doll-bottle	bočica za lutku
+w:doll-bag	torbica za lutku
+w:doll-cup	šalica za lutku
+w:doll-plate	tanjurić za lutku
+w:doll-table	stolić za lutku
+w:doll-car	autić za lutku
+w:doll-bath	kadica za lutku
+w:doll-pillow	jastučić za lutku
+w:doll-dress	haljinica za lutku
+w:doll-mirror	ogledalce za lutku
+w:brick	cigla
+w:tile	pločica
+w:stick	štap
+w:wheel	kotač
+w:connector	spojnica
+w:building-plate	podloga za gradnju
+w:toy-door	vrata igračka
+w:toy-window	prozor igračka
+w:toy-roof	krov igračka
+w:toy-tree	drvce igračka
+w:toy-figure	figurica
+w:toy-car	autić
+w:toy-bridge	mostić igračka
+w:tower	toranj
+w:castle	dvorac
+w:toy-house	kućica igračka
+w:toy-fence	ogradica igračka
+w:building-set	set za gradnju
+w:toy-bus	autobus igračka
+w:toy-truck	kamion igračka
+w:toy-train	vlakić
+w:toy-plane	avion igračka
+w:toy-boat	brodić
+w:toy-helicopter	helikopter igračka
+w:toy-tractor	traktor igračka
+w:toy-bike	bicikl igračka
+w:toy-scooter	romobil igračka
+w:toy-fire-truck	vatrogasno vozilo igračka
+w:toy-ambulance	vozilo hitne pomoći igračka
+w:toy-taxi	taksi igračka
+w:toy-van	kombi igračka
+w:toy-rocket	raketa igračka
+w:toy-ship	brod igračka
+w:toy-motorcycle	motor igračka
+w:toy-crane	dizalica igračka
+w:toy-digger	bager igračka
+w:toy-submarine	podmornica igračka
+w:game-board	ploča za igru
+w:token	žeton
+w:pawn	figura
+w:spinner	kolo
+w:game-box	kutija igre
+w:chess-piece	šahovska figura
+w:checker	pločica za damu
+w:marble	kliker
+w:playing-card	igraća karta
+w:puzzle	zagonetka
+w:bingo-card	bingo listić
+w:bingo-chip	bingo žeton
+w:game-mat	podloga za igru
+w:scorecard	listić za bodove
+w:game-tile	pločica za igru
+w:jigsaw-puzzle	slagalica
+w:puzzle-piece	dio slagalice
+w:shape-puzzle	slagalica s oblicima
+w:word-puzzle	igra riječi
+w:picture-puzzle	slikovna slagalica
+w:maze	labirint
+w:cube-puzzle	kocka zagonetka
+w:block-puzzle	slagalica od kocaka
+w:matching-card	kartica za parove
+w:puzzle-board	ploča za slagalicu
+w:puzzle-box	kutija slagalice
+w:wooden-puzzle	drvena slagalica
+w:floor-puzzle	podna slagalica
+w:tangram	tangram
+w:sliding-puzzle	klizna slagalica
+w:peg-puzzle	umetaljka
+w:animal-puzzle	slagalica sa životinjama
+w:alphabet-puzzle	slagalica sa slovima
+w:sticker-puzzle	slagalica s naljepnicama
+w:slide	tobogan
+w:swing	ljuljačka
+w:seesaw	klackalica
+w:sandbox	pješčanik
+w:climbing-frame	penjalica
+w:ladder	ljestve
+w:monkey-bars	penjalica za ruke
+w:tunnel	tunel
+w:rope	uže
+w:bridge	most
+w:playhouse	kućica za igru
+w:balance-beam	greda za ravnotežu
+w:climbing-wall	zid za penjanje
+w:trampoline	trampolin
+w:roundabout	vrtuljak
+w:play-panel	ploča za igru
+w:stepping-stone	kamen za skakanje
+w:spring-rider	ljuljačka na oprugu
+w:sand-table	stol s pijeskom
+w:swing-seat	sjedalo ljuljačke
+w:shovel	lopatica
+w:rake	grablje
+w:sand-mold	kalup za pijesak
+w:sandcastle	dvorac od pijeska
+w:scoop	lopatica za pijesak
+w:ball	lopta
+w:watering-can	kanta za zalijevanje
+w:toy-fish	ribica igračka
+w:shell	školjka
+w:sand-wheel	mlinčić za pijesak
+w:sand-roller	valjak za pijesak
+w:sand-brush	četkica za pijesak
+w:toy-kitchen	kuhinja igračka
+w:toy-food	hrana igračka
+w:toy-phone	telefon igračka
+w:toy-cash-register	blagajna igračka
+w:toy-money	novac igračka
+w:toy-doctor-kit	liječnička torba igračka
+w:toy-tool-set	alat igračka
+w:toy-camera	fotoaparat igračka
+w:toy-microphone	mikrofon igračka
+w:toy-shop	trgovina igračka
+w:toy-cart	kolica igračka
+w:toy-stove	štednjak igračka
+w:toy-oven	pećnica igračka
+w:toy-plate	tanjur igračka
+w:toy-cup	šalica igračka
+w:toy-broom	metla igračka
+w:toy-iron	glačalo igračka
+w:costume	kostim
+w:puppet	lutka na ruci
+w:toy-steering-wheel	volan igračka
+w:balloon	balon
+w:bubble-wand	štapić za mjehuriće
+w:bubble-bottle	bočica za mjehuriće
+w:party-horn	trubica za zabavu
+w:streamer	serpentina
+w:confetti	konfeti
+w:gift-bag	vrećica za poklon
+w:present	poklon
+w:party-cup	čaša za zabavu
+w:party-plate	tanjur za zabavu
+w:party-mask	maska za zabavu
+w:toy-drum	bubanj igračka
+w:party-banner	transparent za zabavu
+w:paper-fan	papirnata lepeza
+w:piata	piñata
+w:glow-stick	svjetleći štapić
+w:soccer-ball	nogometna lopta
+w:basketball	košarkaška lopta
+w:tennis-ball	teniska loptica
+w:volleyball	odbojkaška lopta
+w:beach-ball	lopta za plažu
+w:baseball	bejzbolska loptica
+w:golf-ball	loptica za golf
+w:ping-pong-ball	loptica za stolni tenis
+w:rugby-ball	lopta za ragbi
+w:softball	loptica za softbol
+w:bowling-ball	kugla za kuglanje
+w:medicine-ball	medicinka
+w:handball	rukometna lopta
+w:dodgeball	lopta za graničara
+w:goal	gol
+w:net	mreža
+w:cleated-shoe	kopačka
+w:jersey	dres
+w:shin-guard	štitnik za potkoljenicu
+w:cone-marker	čunj
+w:flag	zastava
+w:bib	markirka
+w:ball-pump	pumpa za loptu
+w:training-ladder	koordinacijske ljestve
+w:captain-band	kapetanska traka
+w:goalkeeper-glove	golmanska rukavica
+w:scoreboard	semafor
+w:medal	medalja
+w:hoop	obruč
+w:backboard	koš ploča
+w:court-marker	oznaka terena
+w:wristband	znojnica
+w:training-bib	trening markirka
+w:trophy	pehar
+w:basketball-stand	koš
+w:goggles	naočale za plivanje
+w:float	daska za plivanje
+w:pool-noodle	plivaći valjak
+w:kickboard	daska za noge
+w:pool-ring	kolut za plivanje
+w:life-jacket	prsluk za spašavanje
+w:pool-toy	igračka za bazen
+w:diving-toy	igračka za ronjenje
+w:swim-bag	torba za plivanje
+w:pool-ladder	ljestve za bazen
+w:pool-mat	madrac za bazen
+w:flippers	peraje
+w:bicycle	bicikl
+w:tire	guma
+w:pedal	pedala
+w:handlebar	upravljač
+w:seat	sjedalo
+w:chain	lanac
+w:brake	kočnica
+w:bicycle-light	svjetlo za bicikl
+w:reflector	reflektor
+w:pump	pumpa
+w:bike-bag	torba za bicikl
+w:bike-rack	stalak za bicikle
+w:training-wheel	pomoćni kotač
+w:bike-stand	nožica bicikla
+w:stopwatch	štoperica
+w:jump-rope	vijača
+w:track-marker	oznaka staze
+w:hurdle	prepona
+w:baton	štafetna palica
+w:tennis-racket	teniski reket
+w:badminton-racket	reket za badminton
+w:table-tennis-paddle	reket za stolni tenis
+w:baseball-bat	bejzbolska palica
+w:cricket-bat	palica za kriket
+w:hockey-stick	hokejaška palica
+w:golf-club	palica za golf
+w:shuttlecock	loptica za badminton
+w:cricket-ball	loptica za kriket
+w:hockey-puck	pak
+w:tee	tee za golf
+w:racket-bag	torba za rekete
+w:ball-basket	košara za lopte
+w:grip	drška
+w:frisbee	frizbi
+w:kite	zmaj
+w:beanbag	vrećica s grahom
+w:bowling-pins-toy	čunjevi igračka
+w:ring-toss	bacanje obruča
+w:water-balloon	vodeni balon
+w:lawn-game	igra na travnjaku
+w:toy-racket	reket igračka
+w:toy-parachute	padobran igračka
+w:scooter	romobil
+w:skateboard	skejtbord
+w:roller-skate	koturaljka
+w:inline-skate	rolera
+w:knee-pad	štitnik za koljeno
+w:elbow-pad	štitnik za lakat
+w:wrist-guard	štitnik za zapešće
+w:skateboard-deck	daska skejtborda
+w:skate-bag	torba za role
+w:ramp	rampa
+w:tent	šator
+w:sleeping-bag	vreća za spavanje
+w:cooler	ručni hladnjak
+w:picnic-mat	deka za piknik
+w:folding-chair	sklopiva stolica
+w:navigation-compass	kompas
+w:camping-table	stol za kampiranje
+w:flowerpot	teglica za cvijeće
+w:hose	crijevo
+w:wheelbarrow	tačke
+w:garden-chair	vrtna stolica
+w:garden-table	vrtni stol
+w:fence	ograda
+w:birdhouse	kućica za ptice
+w:flower	cvijet
+w:seed	sjemenka
+w:soil	zemlja
+w:garden-bed	gredica
+w:sprinkler	prskalica
+w:tree	stablo
+w:tree-trunk	deblo
+w:branch	grana
+w:leaf	list
+w:root	korijen
+w:bark	kora
+w:twig	grančica
+w:pine-needle	iglica
+w:acorn	žir
+w:edible-nut	orah
+w:sapling	mladica
+w:log	klada
+w:stump	panj
+w:wood	drvo
+w:tree-ring	godišnji prsten
+w:rose	ruža
+w:tulip	tulipan
+w:daisy	tratinčica
+w:sunflower	suncokret
+w:lily	ljiljan
+w:violet	ljubičica
+w:dandelion	maslačak
+w:poppy	mak
+w:stem	stabljika
+w:petal	latica
+w:bud	pupoljak
+w:thorn	trn
+w:pollen	pelud
+w:bouquet	buket
+w:rock	stijena
+w:pebble	kamenčić
+w:sand	pijesak
+w:mud	blato
+w:gravel	šljunak
+w:crystal	kristal
+w:dust	prašina
+w:boulder	gromada
+w:cobblestone	kamena kocka
+w:concrete-block	betonski blok
+w:gem	dragulj
+w:sled	sanjke
+w:fan	ventilator
+w:thermometer	toplomjer
+w:windmill	vjetrenjača
+w:weather-vane	vjetrokaz
+w:snow-shovel	lopata za snijeg
+w:ice-cube	kockica leda
+w:snowball	grudva
+w:rain-gauge	kišomjer
+w:seaweed	alga
+w:driftwood	naplavljeno drvo
+w:feather	pero
+w:clam-shell	ljuštura školjke
+w:mussel-shell	ljuštura dagnje
+w:sea-glass	morsko staklo
+w:coral-piece	komadić koralja
+w:sand-dollar	pješčani dolar
+w:snail-shell	kućica puža
+w:sea-sponge	morska spužva
+w:sea-urchin-shell	ljuštura ježinca
+w:tiny-crab-shell	mali oklop rakovice
+w:scallop-shell	kapica
+w:sun	sunce
+w:moon	mjesec
+w:star	zvijezda
+w:cloud	oblak
+w:rainbow	duga
+w:airplane	avion
+w:helicopter	helikopter
+w:bird	ptica
+w:rocket	raketa
+w:satellite	satelit
+w:comet	komet
+w:planet	planet
+w:snowflake	pahulja
+w:raindrop	kap kiše
+w:hailstone	zrno tuče
+w:parachute	padobran
+w:hot-air-balloon	balon na vrući zrak
+w:shooting-star	zvijezda padalica
+w:pinecone	šišarka
+w:moss	mahovina
+w:fern	paprat
+w:berry	bobica
+w:reed	trska
+w:lily-pad	list lopoča
+w:water-plant	vodena biljka
+w:boat	čamac
+w:paddle	veslo
+w:fishing-rod	štap za pecanje
+w:shed	šupa
+w:treehouse	kućica na drvetu
+w:greenhouse	staklenik
+w:fountain	fontana
+w:statue	kip
+w:path	staza
+w:steps	stepenice
+w:sign	znak
+w:mailbox	poštanski sandučić
+w:lamp-post	stup rasvjete
+w:car	auto
+w:seatbelt	sigurnosni pojas
+w:steering-wheel	volan
+w:car-light	svjetlo automobila
+w:horn	truba
+w:car-trunk	prtljažnik
+w:car-hood	hauba
+w:bumper	branik
+w:engine	motor
+w:windshield	vjetrobransko staklo
+w:wiper	brisač
+w:dashboard	nadzorna ploča
+w:car-mat	tepih za auto
+w:spoke	žbica
+w:bicycle-frame	okvir bicikla
+w:mudguard	blatobran
+w:bus	autobus
+w:train	vlak
+w:tram	tramvaj
+w:taxi	taksi
+w:subway	podzemna željeznica
+w:ferry	trajekt
+w:ticket	karta
+w:bus-grab-handle	rukohvat u autobusu
+w:rail	tračnica
+w:stop-button	tipka za stajanje
+w:platform	peron
+w:station-clock	kolodvorski sat
+w:ticket-machine	automat za karte
+w:glider	jedrilica
+w:drone	dron
+w:wing	krilo
+w:propeller	propeler
+w:cockpit	kokpit
+w:tail	rep
+w:luggage	prtljaga
+w:boarding-pass	ukrcajna karta
+w:pilot-helmet	pilotska kaciga
+w:ship	brod
+w:canoe	kanu
+w:kayak	kajak
+w:raft	splav
+w:sailboat	jedrilica
+w:motorboat	motorni čamac
+w:submarine	podmornica
+w:oar	veslo
+w:sail	jedro
+w:anchor	sidro
+w:life-ring	pojas za spašavanje
+w:boat-deck	paluba
+w:cabin	kabina
+w:carriage	vagon
+w:track	pruga
+w:station	kolodvor
+w:signal	signal
+w:barrier	rampa
+w:train-driver-hat	kapa strojovođe
+w:stop-sign	znak stop
+w:traffic-light	semafor
+w:crossing	pješački prijelaz
+w:sidewalk	nogostup
+w:road	cesta
+w:curb	rubnik
+w:signpost	putokaz
+w:speed-sign	znak ograničenja brzine
+w:parking-meter	parkirni automat
+w:bus-stop	autobusna stanica
+w:drain	slivnik
+w:bicycle-lane-sign	znak biciklističke staze
+w:road-mirror	prometno ogledalo
+w:bollard	stupić
+w:road-marking	oznaka na cesti
+w:passport	putovnica
+w:camera	fotoaparat
+w:luggage-tag	privjesak za prtljagu
+w:neck-pillow	jastuk za vrat
+w:charger	punjač
+w:guidebook	turistički vodič
+w:luggage-trolley	kolica za prtljagu
+w:gate-sign	oznaka izlaza
+w:display-screen	zaslon
+w:conveyor-belt	pokretna traka
+w:security-tray	sigurnosni pladanj
+w:scanner	skener
+w:service-counter	šalter
+w:luggage-scale	vaga za prtljagu
+w:toolbox	kutija za alat
+w:wrench	ključ
+w:screwdriver	odvijač
+w:hammer	čekić
+w:oil-can	kanta za ulje
+w:workbench	radni stol
+w:tablet	tablet
+w:power-button	tipka za uključivanje
+w:cable	kabel
+w:case	maska
+w:earbuds	slušalice za uši
+w:stand	stalak
+w:socket	utičnica
+w:stylus	olovka za zaslon
+w:cover	poklopac
+w:screen-protector	zaštitno staklo
+w:phone-holder	držač za mobitel
+w:computer	računalo
+w:laptop	prijenosno računalo
+w:monitor	monitor
+w:computer-keyboard	tipkovnica
+w:computer-mouse	miš
+w:printer	pisač
+w:webcam	web-kamera
+w:usb-stick	USB stick
+w:mouse-pad	podloga za miš
+w:computer-case	kućište računala
+w:touchpad	dodirna ploča
+w:projector	projektor
+w:movie-ticket	ulaznica za kino
+w:popcorn-box	kutija kokica
+w:cinema-seat	kino sjedalo
+w:dvd	DVD
+w:dvd-player	DVD uređaj
+w:tv-stand	TV ormarić
+w:movie-poster	filmski plakat
+w:popcorn-bucket	kanta kokica
+w:lens	objektiv
+w:flash	bljeskalica
+w:tripod	tronožac
+w:photograph	fotografija
+w:photo-album	foto album
+w:memory-card	memorijska kartica
+w:camera-bag	torba za fotoaparat
+w:camera-button	okidač
+w:photo-paper	foto papir
+w:selfie-stick	štap za selfie
+w:camera-cover	poklopac objektiva
+w:violin	violina
+w:trumpet	truba
+w:harmonica	usna harmonika
+w:ukulele	ukulele
+w:harp	harfa
+w:cello	violončelo
+w:pliers	kliješta
+w:saw	pila
+w:level	libela
+w:clamp	stega
+w:file	turpija
+w:chisel	dlijeto
+w:mallet	drveni čekić
+w:work-glove	radna rukavica
+w:hand-drill	ručna bušilica
+w:scraper	strugač
+w:putty-knife	lopatica za kit
+w:nail	čavao
+w:screw	vijak
+w:bolt	svornjak
+w:fastener-nut	matica
+w:washer	podloška
+w:sandpaper	brusni papir
+w:pipe	cijev
+w:wooden-board	drvena daska
+w:metal-sheet	lim
+w:radio	radio
+w:power-bank	prijenosna baterija
+w:battery-case	kutija za baterije
+w:extension-cord	produžni kabel
+w:measuring-spoon	mjerna žličica
+w:kitchen-scale	kuhinjska vaga
+w:height-chart	mjerač visine
+w:measuring-stick	mjerna letva
+w:speedometer	brzinomjer
+w:medical-mask	zaštitna maska
+w:safety-vest	reflektirajući prsluk
+w:first-aid-kit	kutija prve pomoći
+w:fire-extinguisher	aparat za gašenje
+w:hard-hat	zaštitna kaciga
+w:safety-sign	sigurnosni znak
+w:protective-apron	zaštitna pregača
+w:shopping-cart	kolica za kupovinu
+w:checkout	blagajna
+w:receipt	račun
+w:price-tag	oznaka cijene
+w:cash-register	registar blagajna
+w:menu	jelovnik
+w:pepper-shaker	papričnjak
+w:bill	račun u restoranu
+w:stethoscope	stetoskop
+w:body-scale	osobna vaga
+w:medicine-bottle	bočica lijeka
+w:cotton-ball	vatica
+w:wheelchair	invalidska kolica
+w:crutch	štaka
+w:adhesive-bandage	flaster
+w:eye-chart	tablica za vid
+w:bandage-roll	zavoj
+w:dental-floss	zubni konac
+w:dental-chair	stomatološka stolica
+w:dental-light	stomatološka svjetiljka
+w:tooth-model	model zubi
+w:tooth-chart	zubna karta
+w:water-sprayer	vodeni raspršivač
+w:dental-pick	zubna sonda
+w:suction-tube	sisaljka
+w:cotton-roll	valjak vate
+w:mouthwash-bottle	tekućina za ispiranje usta
+w:library-card	iskaznica knjižnice
+w:dictionary	rječnik
+w:atlas	atlas
+w:book-cart	kolica za knjige
+w:reading-lamp	svjetiljka za čitanje
+w:book-bag	torba za knjige
+w:letter	pismo
+w:postcard	razglednica
+w:parcel	paket
+w:address-sticker	naljepnica s adresom
+w:delivery-bag	dostavna torba
+w:stamp-pad	jastučić za pečat
+w:parcel-cart	kolica za pakete
+w:banner	transparent
+w:balloon-string	uzica balona
+w:ornament	ukras
+w:wreath	vijenac
+w:garland	girlanda
+w:paper-chain	papirnati lanac
+w:decoration-ball	kuglica za bor
+w:stocking	božićna čarapa
+w:snowflake-decoration	ukrasna pahulja
+w:table-centerpiece	ukras za stol
+w:tractor	traktor
+w:pitchfork	vile
+w:barn	štala
+w:hay-bale	bala sijena
+w:feed-bowl	zdjelica za hranu
+w:milk-pail	kanta za mlijeko
+w:cart	kola
+w:trough	korito
+w:bicycle-rack	stalak za bicikle
+w:picnic-table	stol za piknik

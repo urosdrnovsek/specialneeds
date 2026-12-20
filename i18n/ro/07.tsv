@@ -1,0 +1,1136 @@
+w:sofa	canapea
+w:chair	scaun
+w:table	masă
+w:rug	covor
+w:lamp	lampă
+w:pillow	pernă
+w:blanket	pătură
+w:television	televizor
+w:remote	telecomandă
+w:clock	ceas
+w:shelf	raft
+w:book	carte
+w:picture	tablou
+w:picture-frame	ramă foto
+w:curtain	perdea
+w:window	fereastră
+w:door	ușă
+w:basket	coș
+w:plant	plantă
+w:vase	vază
+w:bed	pat
+w:bed-sheet	cearșaf
+w:mattress	saltea
+w:teddy-bear	ursuleț de pluș
+w:mirror	oglindă
+w:closet	dulap
+w:drawer	sertar
+w:desk	birou
+w:slippers	papuci
+w:pajamas	pijama
+w:toy	jucărie
+w:hanger	umeraș
+w:sink	chiuvetă
+w:toilet	toaletă
+w:bathtub	cadă
+w:shower	duș
+w:towel	prosop
+w:soap	săpun
+w:toothbrush	periuță de dinți
+w:toothpaste	pastă de dinți
+w:comb	pieptene
+w:hair-brush	perie de păr
+w:cup	cană
+w:sponge	burete
+w:shampoo	șampon
+w:bottle	sticlă
+w:tap	robinet
+w:mat	preș
+w:tissue	șervețel
+w:bin	coș de gunoi
+w:bath-toy	jucărie de baie
+w:fridge	frigider
+w:oven	cuptor
+w:stove	aragaz
+w:cupboard	dulap de bucătărie
+w:kitchen-counter	blat de bucătărie
+w:microwave	cuptor cu microunde
+w:toaster	prăjitor de pâine
+w:kettle	fierbător
+w:blender	blender
+w:apron	șorț
+w:plate	farfurie
+w:bowl	bol
+w:drinking-glass	pahar
+w:fork	furculiță
+w:spoon	lingură
+w:knife	cuțit
+w:napkin	șervețel de masă
+w:placemat	suport de farfurie
+w:pitcher	carafă
+w:tray	tavă
+w:candle	lumânare
+w:tablecloth	față de masă
+w:salt-shaker	solniță
+w:door-handle	clanță
+w:lock	încuietoare
+w:key	cheie
+w:knob	buton
+w:hinge	balama
+w:window-frame	toc de fereastră
+w:blind	jaluzea
+w:window-screen	plasă de țânțari
+w:window-glass	geam
+w:bell	sonerie
+w:step	treaptă
+w:gate	poartă
+w:latch	zăvor
+w:wall	perete
+w:sill	pervaz
+w:shade	umbrelă de soare
+w:stool	taburet
+w:bench	bancă
+w:bookcase	bibliotecă
+w:cabinet	dulăpior
+w:dresser	comodă
+w:nightstand	noptieră
+w:armchair	fotoliu
+w:rocking-chair	balansoar
+w:bunk-bed	pat supraetajat
+w:coffee-table	măsuță de cafea
+w:chest	cufăr
+w:ceiling-light	lustră
+w:bulb	bec
+w:flashlight	lanternă
+w:lantern	felinar
+w:night-light	lampă de veghe
+w:desk-lamp	veioză de birou
+w:wall-light	aplică
+w:string-lights	instalație de lumini
+w:lampshade	abajur
+w:switch	întrerupător
+w:plug	ștecher
+w:wire	cablu
+w:battery	baterie
+w:headlamp	lanternă frontală
+w:spotlight	reflector
+w:streetlight	stâlp de iluminat
+w:broom	mătură
+w:mop	mop
+w:bucket	găleată
+w:cleaning-brush	perie de curățat
+w:cloth	cârpă
+w:duster	cârpă de praf
+w:vacuum	aspirator
+w:dustpan	făraș
+w:spray-bottle	pulverizator
+w:trash-bag	sac de gunoi
+w:glove	mănușă
+w:wipes	șervețele umede
+w:detergent	detergent
+w:duster-brush	pămătuf de praf
+w:scrubber	burete abraziv
+w:paper-towel	prosop de hârtie
+w:box	cutie
+w:bag	pungă
+w:jar	borcan
+w:can	cutie de conserve
+w:suitcase	valiză
+w:backpack	rucsac
+w:pouch	săculeț
+w:tub	cuvă
+w:lunchbox	cutie de prânz
+w:pencil-case	penar
+w:toy-box	cutie de jucării
+w:container	recipient
+w:apple	măr
+w:banana	banană
+w:orange	portocală
+w:pear	pară
+w:peach	piersică
+w:plum	prună
+w:grape	strugure
+w:lemon	lămâie
+w:lime	lime
+w:mango	mango
+w:pineapple	ananas
+w:melon	pepene galben
+w:watermelon	pepene verde
+w:strawberry	căpșună
+w:blueberry	afină
+w:raspberry	zmeură
+w:cherry	cireașă
+w:kiwi	kiwi
+w:coconut	nucă de cocos
+w:fig	smochină
+w:carrot	morcov
+w:potato	cartof
+w:tomato	roșie
+w:onion	ceapă
+w:cucumber	castravete
+w:pepper	ardei
+w:broccoli	broccoli
+w:cabbage	varză
+w:lettuce	salată verde
+w:spinach	spanac
+w:corn	porumb
+w:pea	mazăre
+w:bean	fasole
+w:pumpkin	dovleac
+w:mushroom	ciupercă
+w:radish	ridiche
+w:beet	sfeclă
+w:celery	țelină
+w:zucchini	dovlecel
+w:garlic	usturoi
+w:bread	pâine
+w:toast	pâine prăjită
+w:bun	chiflă
+w:roll	corn
+w:bagel	bagel
+w:muffin	brioșă
+w:cookie	biscuit
+w:cake	tort
+w:cupcake	cupcake
+w:donut	gogoașă
+w:pancake	clătită
+w:waffle	vafă
+w:croissant	croissant
+w:biscuit	biscuite
+w:cracker	biscuit sărat
+w:pie	plăcintă
+w:tart	tartă
+w:pretzel	covrig
+w:breadstick	grisină
+w:brownie	brownie
+w:egg	ou
+w:cereal	cereale
+w:oatmeal	terci de ovăz
+w:yogurt	iaurt
+w:butter	unt
+w:jam	gem
+w:honey	miere
+w:cheese	brânză
+w:milk	lapte
+w:granola	granola
+w:fruit	fruct
+w:popcorn	floricele
+w:chips	chipsuri
+w:raisin	stafidă
+w:carrot-stick	bețișor de morcov
+w:cheese-stick	baton de brânză
+w:granola-bar	baton de cereale
+w:fruit-cup	cupă cu fructe
+w:rice-cake	rondea de orez
+w:sandwich	sandviș
+w:smoothie	smoothie
+w:water	apă
+w:juice	suc
+w:tea	ceai
+w:cocoa	cacao
+w:lemonade	limonadă
+w:milkshake	milkshake
+w:mug	cană mare
+w:straw	pai
+w:carton	cutie de carton
+w:thermos	termos
+w:teapot	ceainic
+w:flask	bidon
+w:candy	bomboană
+w:chocolate	ciocolată
+w:ice-cream	înghețată
+w:popsicle	înghețată pe băț
+w:pudding	budincă
+w:jelly	jeleu
+w:lollipop	acadea
+w:marshmallow	marshmallow
+w:custard	cremă de vanilie
+w:pot	oală
+w:pan	tigaie
+w:spatula	spatulă
+w:whisk	tel
+w:ladle	polonic
+w:tongs	clește
+w:peeler	curățător de legume
+w:grater	răzătoare
+w:rolling-pin	sucitor
+w:sieve	sită
+w:strainer	strecurătoare
+w:cutting-board	tocător
+w:timer	cronometru
+w:mitt	mănușă de bucătărie
+w:measuring-cup	cană gradată
+w:saucer	farfurioară
+w:chopsticks	bețișoare
+w:serving-spoon	lingură de servit
+w:wrapper	ambalaj
+w:packet	pachet
+w:lid	capac
+w:cap	dop
+w:label	etichetă
+w:paper-bag	pungă de hârtie
+w:plastic-bag	pungă de plastic
+w:shirt	cămașă
+w:t-shirt	tricou
+w:pants	pantaloni
+w:jeans	blugi
+w:shorts	pantaloni scurți
+w:skirt	fustă
+w:dress	rochie
+w:sweater	pulover
+w:jacket	geacă
+w:coat	palton
+w:hoodie	hanorac
+w:sock	șosetă
+w:underwear	lenjerie
+w:uniform	uniformă
+w:vest	vestă
+w:leggings	colanți
+w:cardigan	cardigan
+w:overalls	salopetă
+w:raincoat	pelerină de ploaie
+w:scarf	fular
+w:hat	căciulă
+w:mitten	mănușă cu un deget
+w:boot	cizmă
+w:earmuffs	apărători pentru urechi
+w:thick-pants	pantaloni groși
+w:snow-boot	cizmă de zăpadă
+w:snowsuit	combinezon de zăpadă
+w:thermal-shirt	bluză termică
+w:fleece	polar
+w:neck-warmer	guler călduros
+w:sandal	sandală
+w:flip-flop	șlap
+w:swimsuit	costum de baie
+w:sun-hat	pălărie de soare
+w:sunglasses	ochelari de soare
+w:tank-top	maiou
+w:light-shirt	cămașă subțire
+w:swim-shorts	șort de baie
+w:beach-shoes	încălțări de plajă
+w:sundress	rochie de vară
+w:beach-towel	prosop de plajă
+w:swim-cap	cască de înot
+w:light-jacket	geacă subțire
+w:beach-cover-up	tunică de plajă
+w:shoe	pantof
+w:sneaker	teniș
+w:slipper	papuc
+w:rain-boot	cizmă de cauciuc
+w:sports-shoe	pantof sport
+w:school-shoe	pantof de școală
+w:shoelace	șiret
+w:sole	talpă
+w:heel	toc
+w:tongue	limbă de pantof
+w:strap	baretă
+w:buckle	cataramă
+w:insole	branț
+w:shoe-box	cutie de pantofi
+w:shoe-rack	suport de pantofi
+w:helmet	cască
+w:crown	coroană
+w:headband	bentiță
+w:hair-band	cordeluță
+w:hair-clip	agrafă de păr
+w:bow	fundă
+w:ribbon	panglică
+w:clothing-hood	glugă
+w:party-hat	coif de petrecere
+w:cowboy-hat	pălărie de cowboy
+w:beanie	căciulă tricotată
+w:costume-hat	pălărie de costum
+w:visor	cozoroc
+w:handbag	poșetă
+w:wallet	portofel
+w:lunch-bag	geantă de prânz
+w:tote-bag	sacoșă de pânză
+w:shopping-bag	sacoșă de cumpărături
+w:carrier	geantă de transport
+w:travel-bag	geantă de voiaj
+w:beach-bag	geantă de plajă
+w:drawstring-bag	săculeț cu șnur
+w:duffel-bag	geantă sport
+w:bag-strap	curea de geantă
+w:keychain	breloc
+w:ring	inel
+w:necklace	colier
+w:bracelet	brățară
+w:earring	cercel
+w:watch	ceas de mână
+w:belt	curea
+w:tie	cravată
+w:bow-tie	papion
+w:badge	insignă
+w:pin	insignă cu ac
+w:brooch	broșă
+w:bracelet-charm	talisman de brățară
+w:locket	medalion
+w:anklet	brățară de gleznă
+w:hairdryer	uscător de păr
+w:conditioner	balsam de păr
+w:hairpin	ac de păr
+w:scrunchie	elastic de păr
+w:hair-roller	bigudiu
+w:hair-scissors	foarfece de tuns
+w:washcloth	mănușă de baie
+w:bath-mat	covoraș de baie
+w:shower-cap	cască de duș
+w:bathrobe	halat de baie
+w:loofah	burete natural
+w:small-hand-towel	prosop mic
+w:handkerchief	batistă
+w:water-bottle	sticlă de apă
+w:eyeglasses	ochelari
+w:umbrella	umbrelă
+w:notebook	caiet
+w:pencil	creion
+w:phone	telefon
+w:classroom-board	tablă
+w:pen	pix
+w:eraser	radieră
+w:ruler	riglă
+w:paper	hârtie
+w:marker	carioca
+w:scissors	foarfece
+w:glue	lipici
+w:map	hartă
+w:crayon	creion cerat
+w:chalk	cretă
+w:highlighter	marker evidențiator
+w:colored-pencil	creion colorat
+w:sharpener	ascuțitoare
+w:ink	cerneală
+w:dry-erase-marker	marker de tablă albă
+w:brush-pen	carioca pensulă
+w:stamp	ștampilă
+w:pencil-grip	suport de creion
+w:pencil-box	cutie de creioane
+w:textbook	manual
+w:workbook	caiet de lucru
+w:storybook	carte de povești
+w:picture-book	carte cu imagini
+w:comic-book	carte de benzi desenate
+w:magazine	revistă
+w:newspaper	ziar
+w:diary	jurnal
+w:folder	dosar
+w:envelope	plic
+w:card	felicitare
+w:bookmark	semn de carte
+w:poster	afiș
+w:calendar	calendar
+w:notepad	carnețel
+w:sticker-book	album de abțibilduri
+w:sketchbook	caiet de schițe
+w:tape	bandă adezivă
+w:paint	vopsea
+w:paintbrush	pensulă
+w:stickers	abțibilduri
+w:clay	plastilină
+w:glitter	sclipici
+w:string	sfoară
+w:cardboard	carton
+w:stamps	timbru
+w:colored-paper	hârtie colorată
+w:pom-pom	pompon
+w:canvas	pânză
+w:palette	paletă
+w:water-cup	pahar cu apă
+w:easel	șevalet
+w:paint-tray	tavă de vopsea
+w:watercolor	acuarelă
+w:paint-tube	tub de vopsea
+w:roller	trafalet
+w:paint-pot	borcan de vopsea
+w:paint-stick	baton de vopsea
+w:dropper	pipetă
+w:mixing-dish	bol de amestecat
+w:paint-bottle	sticlă de vopsea
+w:stencil	șablon
+w:drawing-compass	compas
+w:drawing-board	planșetă
+w:sharpener-box	ascuțitoare cu recipient
+w:tracing-paper	hârtie de calc
+w:drawing-pad	bloc de desen
+w:glue-stick	lipici solid
+w:craft-knife	cutter
+w:hole-punch	perforator
+w:stapler	capsator
+w:staple	capsă
+w:paper-clip	agrafă
+w:tissue-paper	hârtie creponată
+w:glue-bottle	sticlă de lipici
+w:drum	tobă
+w:tambourine	tamburină
+w:triangle	triunghi
+w:maraca	maracas
+w:xylophone	xilofon
+w:piano	pian
+w:guitar	chitară
+w:flute	flaut
+w:recorder	flaut drept
+w:musical-keyboard	orgă electronică
+w:microphone	microfon
+w:speaker	boxă
+w:music-book	caiet de note
+w:drumstick	bețe de tobă
+w:whistle	fluier
+w:cymbal	cinel
+w:shaker	ou muzical
+w:music-stand	stativ pentru note
+w:headphones	căști
+w:number-card	cartonaș cu număr
+w:dice	zar
+w:abacus	abac
+w:calculator	calculator
+w:counting-counter	jeton de numărat
+w:building-block	cub de construcție
+w:cube	cub
+w:bead	mărgea
+w:coin	monedă
+w:tape-measure	ruletă
+w:shape-card	cartonaș cu forme
+w:number-puzzle	puzzle cu numere
+w:graph-paper	hârtie milimetrică
+w:weighing-scale	cântar
+w:protractor	raportor
+w:domino	domino
+w:binder	biblioraft
+w:name-tag	ecuson cu nume
+w:timetable	orar
+w:locker	dulăpior școlar
+w:hook	cuier
+w:desk-organizer	organizator de birou
+w:clipboard	clipboard
+w:bunny	iepuraș
+w:puppy	cățeluș
+w:kitten	pisoi
+w:duck	rață
+w:elephant	elefant
+w:monkey	maimuță
+w:lion	leu
+w:panda	panda
+w:dinosaur	dinozaur
+w:doll	păpușă
+w:plush-ball	minge de pluș
+w:toy-mouse	șoricel de jucărie
+w:toy-frog	broscuță de jucărie
+w:toy-sheep	oaie de jucărie
+w:toy-cow	văcuță de jucărie
+w:toy-horse	căluț de jucărie
+w:stuffed-penguin	pinguin de pluș
+w:stuffed-giraffe	girafă de pluș
+w:dollhouse	casă de păpuși
+w:doll-bed	pătuț de păpușă
+w:doll-chair	scăunel de păpușă
+w:doll-clothes	haine de păpușă
+w:doll-shoes	pantofi de păpușă
+w:doll-hat	pălărie de păpușă
+w:doll-brush	perie de păpușă
+w:doll-stroller	cărucior de păpuși
+w:doll-blanket	păturică de păpușă
+w:doll-bottle	biberon de păpușă
+w:doll-bag	gentuță de păpușă
+w:doll-cup	ceșcuță de păpușă
+w:doll-plate	farfurioară de păpușă
+w:doll-table	măsuță de păpușă
+w:doll-car	mașinuță de păpușă
+w:doll-bath	cădiță de păpușă
+w:doll-pillow	perniță de păpușă
+w:doll-dress	rochiță de păpușă
+w:doll-mirror	oglinjoară de păpușă
+w:brick	cărămidă
+w:tile	plăcuță
+w:stick	băț
+w:wheel	roată
+w:connector	conector
+w:building-plate	placă de construcție
+w:toy-door	ușă de jucărie
+w:toy-window	fereastră de jucărie
+w:toy-roof	acoperiș de jucărie
+w:toy-tree	copăcel de jucărie
+w:toy-figure	figurină
+w:toy-car	mașinuță
+w:toy-bridge	podeț de jucărie
+w:tower	turn
+w:castle	castel
+w:toy-house	căsuță de jucărie
+w:toy-fence	gărduleț de jucărie
+w:building-set	set de construcție
+w:toy-bus	autobuz de jucărie
+w:toy-truck	camion de jucărie
+w:toy-train	trenuleț
+w:toy-plane	avion de jucărie
+w:toy-boat	bărcuță
+w:toy-helicopter	elicopter de jucărie
+w:toy-tractor	tractor de jucărie
+w:toy-bike	bicicletă de jucărie
+w:toy-scooter	trotinetă de jucărie
+w:toy-fire-truck	mașină de pompieri de jucărie
+w:toy-ambulance	ambulanță de jucărie
+w:toy-taxi	taxi de jucărie
+w:toy-van	dubiță de jucărie
+w:toy-rocket	rachetă de jucărie
+w:toy-ship	vapor de jucărie
+w:toy-motorcycle	motocicletă de jucărie
+w:toy-crane	macara de jucărie
+w:toy-digger	excavator de jucărie
+w:toy-submarine	submarin de jucărie
+w:game-board	tablă de joc
+w:token	jeton
+w:pawn	pion
+w:spinner	roată
+w:game-box	cutie de joc
+w:chess-piece	piesă de șah
+w:checker	piesă de dame
+w:marble	bilă
+w:playing-card	carte de joc
+w:puzzle	joc de logică
+w:bingo-card	bilet de bingo
+w:bingo-chip	jeton de bingo
+w:game-mat	covoraș de joc
+w:scorecard	fișă de punctaj
+w:game-tile	plăcuță de joc
+w:jigsaw-puzzle	puzzle
+w:puzzle-piece	piesă de puzzle
+w:shape-puzzle	puzzle cu forme
+w:word-puzzle	joc de cuvinte
+w:picture-puzzle	puzzle cu imagine
+w:maze	labirint
+w:cube-puzzle	cub rubik
+w:block-puzzle	puzzle din cuburi
+w:matching-card	cartonaș de potrivire
+w:puzzle-board	planșă de puzzle
+w:puzzle-box	cutie de puzzle
+w:wooden-puzzle	puzzle din lemn
+w:floor-puzzle	puzzle de podea
+w:tangram	tangram
+w:sliding-puzzle	puzzle glisant
+w:peg-puzzle	puzzle cu butoni
+w:animal-puzzle	puzzle cu animale
+w:alphabet-puzzle	puzzle cu alfabet
+w:sticker-puzzle	puzzle cu abțibilduri
+w:slide	tobogan
+w:swing	leagăn
+w:seesaw	balansoar
+w:sandbox	cutie cu nisip
+w:climbing-frame	cadru de cățărat
+w:ladder	scară
+w:monkey-bars	bare de cățărat
+w:tunnel	tunel
+w:rope	frânghie
+w:bridge	pod
+w:playhouse	căsuță de joacă
+w:balance-beam	bârnă
+w:climbing-wall	perete de cățărare
+w:trampoline	trambulină
+w:roundabout	carusel
+w:play-panel	panou de joacă
+w:stepping-stone	piatră de trecere
+w:spring-rider	balansoar pe arc
+w:sand-table	masă cu nisip
+w:swing-seat	scaun de leagăn
+w:shovel	lopată
+w:rake	greblă
+w:sand-mold	formă de nisip
+w:sandcastle	castel de nisip
+w:scoop	linguriță de nisip
+w:ball	minge
+w:watering-can	stropitoare
+w:toy-fish	peștișor de jucărie
+w:shell	scoică
+w:sand-wheel	moară de nisip
+w:sand-roller	rolă de nisip
+w:sand-brush	perie de nisip
+w:toy-kitchen	bucătărie de jucărie
+w:toy-food	mâncare de jucărie
+w:toy-phone	telefon de jucărie
+w:toy-cash-register	casă de marcat de jucărie
+w:toy-money	bani de jucărie
+w:toy-doctor-kit	trusă de doctor
+w:toy-tool-set	trusă de unelte de jucărie
+w:toy-camera	aparat foto de jucărie
+w:toy-microphone	microfon de jucărie
+w:toy-shop	magazin de jucărie
+w:toy-cart	cărucior de jucărie
+w:toy-stove	aragaz de jucărie
+w:toy-oven	cuptor de jucărie
+w:toy-plate	farfurie de jucărie
+w:toy-cup	cană de jucărie
+w:toy-broom	mătură de jucărie
+w:toy-iron	fier de călcat de jucărie
+w:costume	costum
+w:puppet	marionetă
+w:toy-steering-wheel	volan de jucărie
+w:balloon	balon
+w:bubble-wand	baghetă pentru baloane de săpun
+w:bubble-bottle	sticluță cu baloane de săpun
+w:party-horn	trompetă de petrecere
+w:streamer	serpentină
+w:confetti	confetti
+w:gift-bag	pungă de cadou
+w:present	cadou
+w:party-cup	pahar de petrecere
+w:party-plate	farfurie de petrecere
+w:party-mask	mască de petrecere
+w:toy-drum	tobă de jucărie
+w:party-banner	banner de petrecere
+w:paper-fan	evantai de hârtie
+w:piata	piñata
+w:glow-stick	baton luminos
+w:soccer-ball	minge de fotbal
+w:basketball	minge de baschet
+w:tennis-ball	minge de tenis
+w:volleyball	minge de volei
+w:beach-ball	minge de plajă
+w:baseball	minge de baseball
+w:golf-ball	minge de golf
+w:ping-pong-ball	minge de ping-pong
+w:rugby-ball	minge de rugby
+w:softball	minge de softball
+w:bowling-ball	bilă de bowling
+w:medicine-ball	minge medicinală
+w:handball	minge de handbal
+w:dodgeball	minge de țintar
+w:goal	poartă
+w:net	plasă
+w:cleated-shoe	ghete cu crampoane
+w:jersey	tricou de echipă
+w:shin-guard	apărătoare de tibie
+w:cone-marker	con
+w:flag	steag
+w:bib	vestă de antrenament
+w:ball-pump	pompă de minge
+w:training-ladder	scară de coordonare
+w:captain-band	banderolă de căpitan
+w:goalkeeper-glove	mănușă de portar
+w:scoreboard	tabelă de scor
+w:medal	medalie
+w:hoop	cerc
+w:backboard	panou de baschet
+w:court-marker	marcaj de teren
+w:wristband	bandă pentru încheietură
+w:training-bib	vestă de antrenament colorată
+w:trophy	trofeu
+w:basketball-stand	coș de baschet
+w:goggles	ochelari de înot
+w:float	placă de înot
+w:pool-noodle	tub de înot
+w:kickboard	placă pentru picioare
+w:pool-ring	colac de înot
+w:life-jacket	vestă de salvare
+w:pool-toy	jucărie de piscină
+w:diving-toy	jucărie de scufundat
+w:swim-bag	geantă de înot
+w:pool-ladder	scară de piscină
+w:pool-mat	saltea gonflabilă
+w:flippers	labe de înot
+w:bicycle	bicicletă
+w:tire	anvelopă
+w:pedal	pedală
+w:handlebar	ghidon
+w:seat	șa
+w:chain	lanț
+w:brake	frână
+w:bicycle-light	far de bicicletă
+w:reflector	catadioptru
+w:pump	pompă
+w:bike-bag	geantă de bicicletă
+w:bike-rack	rastel de biciclete
+w:training-wheel	roată ajutătoare
+w:bike-stand	cric de bicicletă
+w:stopwatch	cronometru
+w:jump-rope	coardă
+w:track-marker	marcaj de pistă
+w:hurdle	obstacol
+w:baton	ștafetă
+w:tennis-racket	rachetă de tenis
+w:badminton-racket	rachetă de badminton
+w:table-tennis-paddle	paletă de ping-pong
+w:baseball-bat	bâtă de baseball
+w:cricket-bat	bâtă de cricket
+w:hockey-stick	crosă de hochei
+w:golf-club	crosă de golf
+w:shuttlecock	fluturaș
+w:cricket-ball	minge de cricket
+w:hockey-puck	puc
+w:tee	suport de golf
+w:racket-bag	husă de rachetă
+w:ball-basket	coș de mingi
+w:grip	grip
+w:frisbee	frisbee
+w:kite	zmeu
+w:beanbag	săculeț cu boabe
+w:bowling-pins-toy	popice de jucărie
+w:ring-toss	aruncat cu inele
+w:water-balloon	balon cu apă
+w:lawn-game	joc de grădină
+w:toy-racket	rachetă de jucărie
+w:toy-parachute	parașută de jucărie
+w:scooter	trotinetă
+w:skateboard	skateboard
+w:roller-skate	patină cu rotile
+w:inline-skate	role
+w:knee-pad	genunchieră
+w:elbow-pad	cotieră
+w:wrist-guard	apărătoare de încheietură
+w:skateboard-deck	placă de skateboard
+w:skate-bag	geantă de role
+w:ramp	rampă
+w:tent	cort
+w:sleeping-bag	sac de dormit
+w:cooler	ladă frigorifică
+w:picnic-mat	pătură de picnic
+w:folding-chair	scaun pliant
+w:navigation-compass	busolă
+w:camping-table	masă de camping
+w:flowerpot	ghiveci
+w:hose	furtun
+w:wheelbarrow	roabă
+w:garden-chair	scaun de grădină
+w:garden-table	masă de grădină
+w:fence	gard
+w:birdhouse	căsuță pentru păsări
+w:flower	floare
+w:seed	sămânță
+w:soil	pământ
+w:garden-bed	strat
+w:sprinkler	aspersor
+w:tree	copac
+w:tree-trunk	trunchi
+w:branch	ramură
+w:leaf	frunză
+w:root	rădăcină
+w:bark	scoarță
+w:twig	crenguță
+w:pine-needle	ac de pin
+w:acorn	ghindă
+w:edible-nut	nucă
+w:sapling	puiet
+w:log	buștean
+w:stump	ciot
+w:wood	lemn
+w:tree-ring	inel anual
+w:rose	trandafir
+w:tulip	lalea
+w:daisy	margaretă
+w:sunflower	floarea-soarelui
+w:lily	crin
+w:violet	violetă
+w:dandelion	păpădie
+w:poppy	mac
+w:stem	tulpină
+w:petal	petală
+w:bud	boboc
+w:thorn	spin
+w:pollen	polen
+w:bouquet	buchet
+w:rock	stâncă
+w:pebble	pietricică
+w:sand	nisip
+w:mud	noroi
+w:gravel	pietriș
+w:crystal	cristal
+w:dust	praf
+w:boulder	bolovan
+w:cobblestone	piatră de pavaj
+w:concrete-block	bloc de beton
+w:gem	piatră prețioasă
+w:sled	sanie
+w:fan	ventilator
+w:thermometer	termometru
+w:windmill	moară de vânt
+w:weather-vane	giruetă
+w:snow-shovel	lopată de zăpadă
+w:ice-cube	cub de gheață
+w:snowball	bulgăre de zăpadă
+w:rain-gauge	pluviometru
+w:seaweed	algă
+w:driftwood	lemn adus de mare
+w:feather	pană
+w:clam-shell	cochilie de scoică
+w:mussel-shell	cochilie de midie
+w:sea-glass	sticlă de mare
+w:coral-piece	bucată de coral
+w:sand-dollar	dolar de nisip
+w:snail-shell	cochilie de melc
+w:sea-sponge	burete de mare
+w:sea-urchin-shell	cochilie de arici de mare
+w:tiny-crab-shell	carapace de crab mic
+w:scallop-shell	cochilie de scoică pieptene
+w:sun	soare
+w:moon	lună
+w:star	stea
+w:cloud	nor
+w:rainbow	curcubeu
+w:airplane	avion
+w:helicopter	elicopter
+w:bird	pasăre
+w:rocket	rachetă
+w:satellite	satelit
+w:comet	cometă
+w:planet	planetă
+w:snowflake	fulg de zăpadă
+w:raindrop	picătură de ploaie
+w:hailstone	grindină
+w:parachute	parașută
+w:hot-air-balloon	balon cu aer cald
+w:shooting-star	stea căzătoare
+w:pinecone	con de brad
+w:moss	mușchi
+w:fern	ferigă
+w:berry	boabă
+w:reed	trestie
+w:lily-pad	frunză de nufăr
+w:water-plant	plantă acvatică
+w:boat	barcă
+w:paddle	vâslă
+w:fishing-rod	undiță
+w:shed	șopron
+w:treehouse	căsuță în copac
+w:greenhouse	seră
+w:fountain	fântână arteziană
+w:statue	statuie
+w:path	cărare
+w:steps	trepte
+w:sign	indicator
+w:mailbox	cutie poștală
+w:lamp-post	stâlp de felinar
+w:car	mașină
+w:seatbelt	centură de siguranță
+w:steering-wheel	volan
+w:car-light	far
+w:horn	claxon
+w:car-trunk	portbagaj
+w:car-hood	capotă
+w:bumper	bară de protecție
+w:engine	motor
+w:windshield	parbriz
+w:wiper	ștergător
+w:dashboard	bord
+w:car-mat	covoraș de mașină
+w:spoke	spiță
+w:bicycle-frame	cadru de bicicletă
+w:mudguard	aripă de bicicletă
+w:bus	autobuz
+w:train	tren
+w:tram	tramvai
+w:taxi	taxi
+w:subway	metrou
+w:ferry	feribot
+w:ticket	bilet
+w:bus-grab-handle	mâner de autobuz
+w:rail	șină
+w:stop-button	buton de oprire
+w:platform	peron
+w:station-clock	ceas de gară
+w:ticket-machine	automat de bilete
+w:glider	planor
+w:drone	dronă
+w:wing	aripă
+w:propeller	elice
+w:cockpit	cabina pilotului
+w:tail	coadă
+w:luggage	bagaj
+w:boarding-pass	carte de îmbarcare
+w:pilot-helmet	cască de pilot
+w:ship	navă
+w:canoe	canoe
+w:kayak	caiac
+w:raft	plută
+w:sailboat	barcă cu pânze
+w:motorboat	barcă cu motor
+w:submarine	submarin
+w:oar	vâslă
+w:sail	pânză
+w:anchor	ancoră
+w:life-ring	colac de salvare
+w:boat-deck	punte
+w:cabin	cabină
+w:carriage	vagon
+w:track	cale ferată
+w:station	gară
+w:signal	semnal
+w:barrier	barieră
+w:train-driver-hat	șapcă de mecanic
+w:stop-sign	indicator stop
+w:traffic-light	semafor
+w:crossing	trecere de pietoni
+w:sidewalk	trotuar
+w:road	drum
+w:curb	bordură
+w:signpost	stâlp indicator
+w:speed-sign	indicator de viteză
+w:parking-meter	parcometru
+w:bus-stop	stație de autobuz
+w:drain	canal
+w:bicycle-lane-sign	indicator de pistă de biciclete
+w:road-mirror	oglindă rutieră
+w:bollard	stâlpișor
+w:road-marking	marcaj rutier
+w:passport	pașaport
+w:camera	aparat foto
+w:luggage-tag	etichetă de bagaj
+w:neck-pillow	pernă de gât
+w:charger	încărcător
+w:guidebook	ghid turistic
+w:luggage-trolley	cărucior de bagaje
+w:gate-sign	indicator de poartă
+w:display-screen	ecran de afișaj
+w:conveyor-belt	bandă rulantă
+w:security-tray	tavă de control
+w:scanner	scaner
+w:service-counter	ghișeu
+w:luggage-scale	cântar de bagaje
+w:toolbox	trusă de scule
+w:wrench	cheie fixă
+w:screwdriver	șurubelniță
+w:hammer	ciocan
+w:oil-can	cutie de ulei
+w:workbench	bancă de lucru
+w:tablet	tabletă
+w:power-button	buton de pornire
+w:cable	cablu
+w:case	husă
+w:earbuds	căști intraauriculare
+w:stand	suport
+w:socket	priză
+w:stylus	creion tactil
+w:cover	capac
+w:screen-protector	folie de protecție
+w:phone-holder	suport de telefon
+w:computer	calculator
+w:laptop	laptop
+w:monitor	monitor
+w:computer-keyboard	tastatură
+w:computer-mouse	mouse
+w:printer	imprimantă
+w:webcam	cameră web
+w:usb-stick	stick USB
+w:mouse-pad	mousepad
+w:computer-case	carcasă de calculator
+w:touchpad	touchpad
+w:projector	proiector
+w:movie-ticket	bilet la film
+w:popcorn-box	cutie de floricele
+w:cinema-seat	scaun de cinema
+w:dvd	DVD
+w:dvd-player	DVD player
+w:tv-stand	comodă TV
+w:movie-poster	afiș de film
+w:popcorn-bucket	găleată de floricele
+w:lens	obiectiv
+w:flash	bliț
+w:tripod	trepied
+w:photograph	fotografie
+w:photo-album	album foto
+w:memory-card	card de memorie
+w:camera-bag	geantă foto
+w:camera-button	buton declanșator
+w:photo-paper	hârtie foto
+w:selfie-stick	baston de selfie
+w:camera-cover	capac de obiectiv
+w:violin	vioară
+w:trumpet	trompetă
+w:harmonica	muzicuță
+w:ukulele	ukulele
+w:harp	harpă
+w:cello	violoncel
+w:pliers	clește
+w:saw	fierăstrău
+w:level	nivelă
+w:clamp	menghină
+w:file	pilă
+w:chisel	daltă
+w:mallet	ciocan de lemn
+w:work-glove	mănușă de lucru
+w:hand-drill	burghiu manual
+w:scraper	răzuitor
+w:putty-knife	spaclu
+w:nail	cui
+w:screw	șurub
+w:bolt	bolț
+w:fastener-nut	piuliță
+w:washer	șaibă
+w:sandpaper	șmirghel
+w:pipe	țeavă
+w:wooden-board	scândură
+w:metal-sheet	tablă
+w:radio	radio
+w:power-bank	baterie externă
+w:battery-case	cutie de baterii
+w:extension-cord	prelungitor
+w:measuring-spoon	lingură de măsurat
+w:kitchen-scale	cântar de bucătărie
+w:height-chart	grafic de înălțime
+w:measuring-stick	riglă de măsurat
+w:speedometer	vitezometru
+w:medical-mask	mască medicală
+w:safety-vest	vestă reflectorizantă
+w:first-aid-kit	trusă de prim ajutor
+w:fire-extinguisher	stingător
+w:hard-hat	cască de protecție
+w:safety-sign	indicator de siguranță
+w:protective-apron	șorț de protecție
+w:shopping-cart	cărucior de cumpărături
+w:checkout	casă
+w:receipt	bon fiscal
+w:price-tag	etichetă de preț
+w:cash-register	casă de marcat
+w:menu	meniu
+w:pepper-shaker	piperniță
+w:bill	notă de plată
+w:stethoscope	stetoscop
+w:body-scale	cântar de persoane
+w:medicine-bottle	flacon de medicament
+w:cotton-ball	bilă de vată
+w:wheelchair	scaun cu rotile
+w:crutch	cârjă
+w:adhesive-bandage	plasture
+w:eye-chart	tabel optometric
+w:bandage-roll	rolă de bandaj
+w:dental-floss	ață dentară
+w:dental-chair	scaun stomatologic
+w:dental-light	lampă stomatologică
+w:tooth-model	model de dinți
+w:tooth-chart	schemă dentară
+w:water-sprayer	pulverizator de apă
+w:dental-pick	sondă dentară
+w:suction-tube	aspirator de salivă
+w:cotton-roll	rulou de vată
+w:mouthwash-bottle	apă de gură
+w:library-card	permis de bibliotecă
+w:dictionary	dicționar
+w:atlas	atlas
+w:book-cart	cărucior de cărți
+w:reading-lamp	lampă de citit
+w:book-bag	geantă de cărți
+w:letter	scrisoare
+w:postcard	carte poștală
+w:parcel	colet
+w:address-sticker	etichetă cu adresă
+w:delivery-bag	geantă de livrare
+w:stamp-pad	tuș pentru ștampilă
+w:parcel-cart	cărucior de colete
+w:banner	banner
+w:balloon-string	sfoară de balon
+w:ornament	ornament
+w:wreath	coroniță
+w:garland	ghirlandă
+w:paper-chain	lanț de hârtie
+w:decoration-ball	glob
+w:stocking	ciorap de Crăciun
+w:snowflake-decoration	fulg decorativ
+w:table-centerpiece	decor de masă
+w:tractor	tractor
+w:pitchfork	furcă
+w:barn	hambar
+w:hay-bale	balot de fân
+w:feed-bowl	castron de hrană
+w:milk-pail	găleată de lapte
+w:cart	căruță
+w:trough	jgheab
+w:bicycle-rack	suport pentru biciclete
+w:picnic-table	masă de picnic
