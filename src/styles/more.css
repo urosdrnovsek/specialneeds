@@ -2717,7 +2717,8 @@ button.ec-seat:focus-visible {
 .cp-heads,
 .cp-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+  /* The middle column holds the ✓/≠/= mark and its word; it grows to fit a longer word. */
+  grid-template-columns: minmax(0, 1fr) minmax(64px, auto) minmax(0, 1fr);
   align-items: stretch;
   gap: 6px;
 }
@@ -2763,10 +2764,20 @@ button.ec-seat:focus-visible {
 }
 .cp-words small {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 3px;
+  gap: 1px 3px;
+
   color: #4d5a5e;
   font-weight: 700;
+}
+/* On a phone a place name goes under its small picture when the two do not fit on one line; a name
+   longer than the whole card (Blagovaonica) breaks inside it, with a hyphen where the browser knows the
+   language. */
+.cp-words small > span {
+  min-width: 0;
+  -webkit-hyphens: auto;
+  hyphens: auto;
 }
 .cp-words small .tok {
   width: 1.5em;
@@ -2779,6 +2790,7 @@ button.ec-seat:focus-visible {
   justify-content: center;
   border-radius: 12px;
   color: #6b7478;
+  padding: 0 2px;
   font-size: 0.72rem;
   font-weight: 900;
 }
@@ -2955,7 +2967,7 @@ button.ec-seat:focus-visible {
   }
   .cp-heads,
   .cp-row {
-    grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(40px, auto) minmax(0, 1fr);
     gap: 4px;
   }
   .cp-heads {
@@ -2965,17 +2977,15 @@ button.ec-seat:focus-visible {
     gap: 4px;
   }
   .cp-card {
-    gap: 4px;
-    min-height: 48px;
-    padding: 3px 4px;
+    gap: 3px;
+    min-height: 44px;
+    padding: 3px;
     border-width: 2px;
     font-size: 0.72rem;
   }
-  .cp-card {
-    min-height: 44px;
-  }
+  /* A slightly smaller picture leaves the words room for a place name such as Playground. */
   .cp-card > .tok {
-    font-size: 0.78rem;
+    font-size: 0.72rem;
   }
   .cp-mark {
     font-size: 0.56rem;

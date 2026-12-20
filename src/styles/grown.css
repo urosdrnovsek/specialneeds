@@ -310,6 +310,21 @@
 .goal-head p {
   margin: 0;
 }
+@media (max-width: 420px) {
+  .goal-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 8px 12px;
+  }
+  .goal-head > div {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .goal-head > .switch {
+    grid-row: 1;
+    grid-column: 3;
+  }
+}
 .switch {
   position: relative;
   flex: none;

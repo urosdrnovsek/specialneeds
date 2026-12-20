@@ -32,6 +32,10 @@ body {
   color: var(--ink);
   font: 18px/1.45 var(--font);
   overscroll-behavior: none;
+  /* A word longer than its box wraps inside it rather than running out of it. No automatic
+     hyphenation (it splits words a beginning reader is still learning to read whole); the longest
+     German compounds carry soft hyphens in their translations, so they break there with a hyphen. */
+  overflow-wrap: break-word;
 }
 #root {
   min-height: 100vh;

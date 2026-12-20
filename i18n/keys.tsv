@@ -874,6 +874,7 @@ a9f5ba30	Build something small with your blocks behind the book, where your chil
 1b7d81bd	Build the walls	src/templates/explorer/raft.js
 afffbe10	Build the word “{0}”. Say it slowly. Which sound comes first?	* src/templates/explorer/bridge.js
 4a13c6a0	Build: {thing}	src/screens/grown.js
+b8114546	building	src/templates/changeplan.js
 9d914bfc	Building	src/templates/changeplan.js
 d39018f8	Building webs of meaning around words (semantic features and categories) helped children and young people with word-finding difficulties in a randomised trial (Ebbels et al., 2012) and a group study (Best et al., 2021); gains were on the practised words and did not always spread to everyday talk.	src/data/goals.js
 150d1f2c	Builds a clear request from word cards	src/data/goals.js
@@ -1118,7 +1119,7 @@ af8978b1	dragon	src/data/goals.js
 c452cfb8	Dragons aren’t real, so it’s bad.	src/templates/explorer/comic.js
 bfa50c7a	Draw	src/templates/thermo.js
 2dc41cda	Draw a quick comic of a real chat from the day, with stick figures and speech bubbles.	src/data/goals.js
-f4f99578	drawing	src/data/goals.js
+f4f99578	drawing	src/data/goals.js src/templates/changeplan.js
 9de36050	Drawing	src/templates/changeplan.js
 29ecfdf1	Drawing thoughts as thought bubbles helped autistic children pass false-belief tasks in small studies (Wellman et al., 2002). A Cochrane review found that theory-of-mind skills can be taught, but there is little evidence that they carry over to everyday life, so use the same words in real situations.	src/data/goals.js
 98c2c8fc	drew with crayons	src/templates/myday.js
@@ -1869,7 +1870,7 @@ e65fe20a	Looks carefully and checks	src/data/goals.js
 2010281d	lost	src/data/goals.js
 75a7bf99	Lost	src/templates/lab/lostdesk.js
 6ed602a3	Lost property desk	src/data/goals.js
-09453054	lunch	src/data/goals.js
+09453054	lunch	src/data/goals.js src/templates/changeplan.js
 585ecb76	Lunch	src/templates/changeplan.js src/templates/myday.js
 a94431ee	Make	* src/templates/more/wordchain.js
 a30d1d5d	Make 10 with real things: 6 spoons on the table, how many more for 10?	src/data/goals.js
@@ -1961,7 +1962,7 @@ cd0df300	Mr Lee frowned at my page.	src/templates/lab/detective.js
 6257940c	Mum	src/templates/myday.js
 01676c93	Munch, munch! Teddy takes a bite of each one.	src/templates/count.js
 ab3626ff	Munch! Teddy eats his sandwich.	src/templates/breakcard.js
-3a01be17	music	src/data/goals.js
+3a01be17	music	src/data/goals.js src/templates/changeplan.js
 131260cb	Music	src/templates/changeplan.js
 22b3bc77	Music circle	src/rewards/index.js
 74f204c7	Music class	src/templates/breakcard.js
@@ -2214,6 +2215,7 @@ c74ad9c7	Paint on the paper!	src/templates/help.js
 91d242d9	Paint the squares that are {0} on the card.	src/templates/fun/mosaic.js
 b39bcf55	paintbrush	src/templates/more/lights.js
 cffacb59	painted a picture	src/templates/myday.js
+36f2a10c	painting	src/templates/changeplan.js
 d69cc39c	Painting	src/templates/changeplan.js src/templates/missing.js
 4e520d93	Painting: the brush is missing	src/screens/grown.js
 8090200a	pancakes	src/data/goals.js src/templates/clarify.js
@@ -2457,6 +2459,7 @@ b568eab3	Puts a routine in order	src/data/goals.js
 d45e0671	Puts letters in order to make a short word (sounding out and spelling).	* src/data/goals.js
 f71b8160	Putting a cup in front of each person, pointing at each person in turn, saying or signing “one”, or showing on their device who still needs one. Any of these counts.	src/data/homecards.js
 3d704968	Putting the letters in, pointing to each letter while you say the sound, saying or signing the word, or handing over the real thing. Building the word and knowing what it means are two different things: notice each.	src/data/homecards.js
+a2530b7f	puzzles	src/templates/changeplan.js
 9a10b95a	Puzzles	src/templates/changeplan.js
 9b9f369a	Pyjamas on	src/data/words.js
 a5c23b21	Quiet corner	src/templates/breakcard.js
@@ -2721,6 +2724,7 @@ fee12100	small {thing}	src/templates/clarify.js
 f2a8d7f1	Smell the flower.	src/templates/calm.js
 26f580ae	smile	src/data/terms.js
 630757af	Smoothies	src/templates/lab/budget.js
+1ba61a11	snack	src/templates/changeplan.js
 071a0788	Snack	src/templates/changeplan.js src/templates/lab/planner.js
 a1326e7f	Snack time. Teddy shows first: one cup for each person at his table. Then the child sets the next table, one cup for each person sitting there (an empty chair gets none), and checks: “Does everyone have one?” Anyone still without one says so. Only then does another person sit down, and they need one too. Each turn uses a new thing: cups, then plates, then spoons. Ages 3–5 start with two people, 5–8 with three, 8–12 with four; ages 8–12 count first and take that many from the cupboard. This is an early, simpler step before Fair share picnic.	src/data/goals.js
 a2d810c9	Snail race	src/data/goals.js

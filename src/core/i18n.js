@@ -95,6 +95,20 @@ export function tr(text, values) {
   return fill(typeof found === 'string' ? found : text, values);
 }
 
+let back = null;
+/**
+ * The English a shown text was translated from (the text itself in English, or when it is not a
+ * translation). For lookups that are written in English, such as the picture for a task's name.
+ */
+export function sourceOf(text) {
+  if (current === 'en' || typeof text !== 'string') return text;
+  if (!back) {
+    back = new Map();
+    for (const [en, t] of Object.entries(texts)) if (typeof t === 'string' && !back.has(t)) back.set(t, en);
+  }
+  return back.get(text) ?? text;
+}
+
 /** A name used inside a sentence: its first letter in lower case (German keeps its capitals). */
 export const lowerFirst = w => (!w || current === 'de' ? w || '' : w[0].toLowerCase() + w.slice(1));
 
@@ -131,7 +145,7 @@ export const isProse = s =>
 const PHRASE =
   /(?<![\w-])(the|a|an|to|of|in|on|under|behind|next|and|or|is|are|it|my|your|his|her|their|with|for|at|up|out|into|from|by|not|no|me|you|we|they|this|that|some|more|one|two|three)(?![\w-])/;
 // In a table localized with '*', these fields are words to show even when they are one short word.
-export const NAMES = ['name', 'one', 'many', 'title', 'label', 'word', 'text', 'the'];
+export const NAMES = ['name', 'one', 'many', 'title', 'label', 'word', 'text', 'the', 'noun'];
 const tables = [];
 function apply(entry) {
   const { table, fields, originals, skip } = entry;
@@ -194,6 +208,7 @@ export function useTexts(code, data = {}) {
   texts = current === 'en' ? {} : data.texts || {};
   words = current === 'en' ? {} : data.words || {};
   rules = null;
+  back = null;
   for (const entry of tables) apply(entry);
   try {
     document.documentElement.lang = current;

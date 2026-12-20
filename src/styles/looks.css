@@ -1365,7 +1365,7 @@
 .plan-day {
   position: relative;
   display: grid;
-  grid-template-columns: 54px 1fr;
+  grid-template-columns: 54px minmax(0, 1fr);
   grid-template-rows: repeat(8, minmax(44px, auto));
   gap: 4px 8px;
   padding-bottom: 20px;
@@ -2357,7 +2357,7 @@
     font-size: 0.85rem;
   }
   .plan-day {
-    grid-template-columns: 38px 1fr;
+    grid-template-columns: 38px minmax(0, 1fr);
     grid-template-rows: repeat(8, minmax(36px, auto));
     gap: 3px 4px;
   }
@@ -2642,6 +2642,35 @@
 }
 .plan-card > .tok {
   grid-row: span 2;
+}
+.plan-card > :not(.tok) {
+  grid-column: 2;
+}
+/* A narrow phone: the picture sits above the task's name and rule, so the words have the card's width
+   (German and Slovak names and rules are long). A fixed event's name wraps under its picture. */
+@media (max-width: 400px) {
+  .plan-card {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+  .plan-card > .tok {
+    grid-row: auto;
+  }
+  .plan-card > :not(.tok) {
+    grid-column: 1;
+  }
+  .plan-block {
+    flex-wrap: wrap;
+  }
+  /* The afternoon gets a little more of the width, so an event's longest word (Fußball-, d’anniversaire,
+     Împachetează) fits its block. */
+  .planner {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+  .plan-block,
+  .plan-slot {
+    padding: 2px 4px;
+  }
 }
 .file-scene {
   display: flex;

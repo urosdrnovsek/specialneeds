@@ -108,3 +108,20 @@ Sentences that insert a word where a case ending would be needed use a colon ins
 - Past tense about a named friend or the child avoids gendered endings where the language allows (sl, sk,
   hr, ro use present or impersonal forms); where it does not, the masculine generic is used for the child.
 - Research citations (author, year, NCAEP, EEF) stay as in English.
+
+## Long words
+
+- The app does not hyphenate automatically (beginning readers should see whole words). A word longer than
+  its box wraps inside it rather than running out of it.
+- The longest German compounds that are shown in narrow places carry a soft hyphen (U+00AD) in the
+  translation file, so they break there with a hyphen on a phone: Lebensmittel­einkauf, Schnecken­rennen,
+  Gefühls­thermometer, Freundlichkeits­café, Nachmittags­planer, Forscher­rucksack, Schwimm­stunde,
+  Haus­aufgaben, Fußball­training, Aufmerksamkeits­schwierigkeiten. Soft hyphens are invisible unless the word breaks, are
+  never spoken, and are not part of a recording's name. Vocabulary names (07.tsv) have none, so the
+  picture search still finds them.
+- `npm run test:i18n:fit` (tests/i18n-fit-browser.cjs) opens the entrance, a friend's card, the grown-ups
+  area, All games and every game in every language at 320 and 390 px and lists words wider than their box,
+  cut-off text and sideways scrolling; English is checked too, so layout problems are told apart from
+  translation ones. It takes about a quarter of an hour, so it is not part of `npm test`; run it after
+  changing translations or a screen's layout. A reviewer who shortens a word should prefer a shorter
+  everyday word over a soft hyphen.

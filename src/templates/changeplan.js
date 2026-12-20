@@ -270,7 +270,8 @@ export default {
       closed = closedRooms(t);
     const face = c =>
       html`${raw(tile(ACTS[c.a].pic))}<span class="cp-words"
-          ><b>${words(c.a)}</b><small>${raw(tile(ROOMS[c.place].pic))}${ROOMS[c.place].name}</small></span
+          ><b>${words(c.a)}</b
+          ><small>${raw(tile(ROOMS[c.place].pic))}<span>${ROOMS[c.place].name}</span></small></span
         >`;
     const news = html`<div class="cp-news" role="note" aria-label="${tr`What is different today`}">
       ${t.ids.map(

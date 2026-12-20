@@ -2665,6 +2665,43 @@ function state(child = {}, goals = null) {
     await ctx.close();
   }
   {
+    // Pictures found from a task's English name still show in another language: the afternoon planner's
+    // task cards in Slovak each keep their picture (they were blank when the names were translated).
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 760 } });
+    const p2 = await ctx.newPage();
+    const errors = [];
+    p2.on('pageerror', e => errors.push(String(e)));
+    await p2.route('https://spot-match.test/**', r => {
+      const n = new URL(r.request().url()).pathname.slice(1) || 'index.html';
+      return r.fulfill({
+        contentType: types[path.extname(n)] || 'text/html',
+        body: fs.readFileSync(path.join(root, 'dist', n))
+      });
+    });
+    await p2.addInitScript(
+      ([key, value]) => {
+        if (!sessionStorage.getItem('seeded')) {
+          sessionStorage.setItem('seeded', '1');
+          localStorage.setItem(key, JSON.stringify(value));
+        }
+      },
+      [KEY, state({ lang: 'sk', band: '8-12' })]
+    );
+    await p2.goto('https://spot-match.test/#/game/day-planner');
+    await p2.waitForSelector('.plan-card');
+    const cards = await p2.locator('.plan-card').evaluateAll(cs =>
+      cs.map(c => ({
+        name: c.querySelector('b')?.textContent,
+        pic: !!c.querySelector('.tok')?.innerHTML.trim()
+      }))
+    );
+    assert(cards.length >= 3, 'the planner has task cards');
+    for (const c of cards) assert(c.pic, `sk: “${c.name}” has its picture`);
+    assert.notEqual(cards[0].name, 'Snack', 'the names are in Slovak');
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  }
+  {
     // Only online voices in this browser: the app stays silent (the words stay on the screen) and says why.
     const ctx = await browser.newContext({ viewport: { width: 1100, height: 820 } });
     const p3 = await ctx.newPage();

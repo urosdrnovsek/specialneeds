@@ -8,6 +8,9 @@ let current = null;
 let ticket = 0; // a newer say() or stop() cancels speech that is still waiting for the voice list
 // A recording is found by its words. English keys keep their original form (so recordings made before
 // other languages arrived still play); other languages keep their own letters and carry the language.
+// A soft hyphen (U+00AD) only marks where a long translated word may break on screen: it is never spoken
+// and never part of a recording's name.
+const plain = text => String(text).replace(/\u00ad/g, '');
 const key = text =>
   lang() === 'en'
     ? 'voice:' +
@@ -38,6 +41,7 @@ export function stop() {
 /** say('Find the cup!') — speaks if voice is on. Returns a promise that settles when speech ends. */
 export function say(text, { force = false } = {}) {
   const child = getState().child;
+  if (text) text = plain(text);
   if (!text || (!child.voice && !force)) return Promise.resolve();
   stop();
   const clip = getMedia()[key(text)];

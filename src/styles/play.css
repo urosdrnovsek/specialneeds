@@ -592,8 +592,13 @@
   border-radius: 22px;
   background: #fff;
   box-shadow: var(--shadow);
+  min-width: 0;
   font-size: 1.05rem;
   text-align: center;
+}
+/* One column as wide as the card, so a long name wraps inside it (at a soft hyphen where it has one). */
+.game-card {
+  grid-template-columns: minmax(0, 1fr);
 }
 .game-card:hover,
 .game-card:focus-visible {

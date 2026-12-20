@@ -3,6 +3,7 @@
 // A picture is either an id from the picture library (dist/vocabulary-data.js) or an emoji. It is
 // drawn in a round tile that looks the same on light and dark game panels.
 import { exists, pictureUrl } from '../data/vocab.js';
+import { sourceOf } from '../core/i18n.js';
 
 const esc = s =>
   String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -108,9 +109,10 @@ export const PIC_WORDS = [
   [/dinner/i, '🍽️']
 ];
 
-/** The picture for a sentence or label, or '' when nothing fits. */
+/** The picture for a sentence or label, or '' when nothing fits (a translated text uses its English). */
 export function picOf(text) {
-  for (const [re, p] of PIC_WORDS) if (re.test(text)) return p;
+  const en = sourceOf(text);
+  for (const [re, p] of PIC_WORDS) if (re.test(en)) return p;
   return '';
 }
 
