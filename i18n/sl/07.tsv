@@ -21,7 +21,7 @@ w:vase	vaza
 w:bed	postelja
 w:bed-sheet	rjuha
 w:mattress	vzmetnica
-w:teddy-bear	medvedek
+w:teddy-bear	medve­dek
 w:mirror	ogledalo
 w:closet	omara
 w:drawer	predal
@@ -536,7 +536,7 @@ w:doll-bag	torbica za punčko
 w:doll-cup	skodelica za punčko
 w:doll-plate	krožniček za punčko
 w:doll-table	mizica za punčko
-w:doll-car	avtomobilček za punčko
+w:doll-car	avto za punčko
 w:doll-bath	kadička za punčko
 w:doll-pillow	blazinica za punčko
 w:doll-dress	oblekica za punčko
@@ -552,7 +552,7 @@ w:toy-window	okno igrača
 w:toy-roof	streha igrača
 w:toy-tree	drevesce igrača
 w:toy-figure	figurica
-w:toy-car	avtomobilček
+w:toy-car	avto
 w:toy-bridge	mostiček igrača
 w:tower	stolp
 w:castle	grad

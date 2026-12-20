@@ -54,7 +54,11 @@ export function search(query, limit = 40) {
     .objects.filter(
       o =>
         o.label.toLowerCase().includes(q) ||
-        label(o.id).toLowerCase().includes(q) ||
+        // a translated name may hold soft hyphens (where it breaks on a phone)
+        label(o.id)
+          .replace(/\u00ad/g, '')
+          .toLowerCase()
+          .includes(q) ||
         o.aliases?.some(a => a.toLowerCase().includes(q))
     )
     .slice(0, limit)

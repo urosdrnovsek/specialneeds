@@ -967,6 +967,7 @@
     height: 22px;
   }
   .stall-ask {
+    max-width: 42%; /* room for "Teddy" on its own line */
     min-height: 44px;
     padding: 4px 8px 4px 6px;
     font-size: 0.92rem;
@@ -1091,6 +1092,7 @@
 }
 .coins-till {
   width: 150px;
+  min-width: min-content; /* Paid in every language (Zaplatené) */
   padding: 6px;
   border: 0;
   background: none;
@@ -1770,6 +1772,7 @@
 }
 .lost-bell {
   width: 110px;
+  min-width: min-content; /* Found! in every language (¡Encontrado!, Pronađeno!) */
   min-height: 110px;
   display: flex;
   flex-direction: column;
@@ -2425,8 +2428,14 @@
     font-size: 0.85rem;
   }
   .lostdesk {
-    grid-template-columns: 84px minmax(0, 1fr);
+    grid-template-columns: minmax(84px, max-content) minmax(0, 1fr);
     gap: 6px 8px;
+  }
+  /* The report card's tag (Lost, Izgubljeno) in tighter letters, so the card stays narrow. */
+  .lost-mine .lab-chip {
+    margin: 0;
+    padding: 2px 6px;
+    letter-spacing: 0.02em;
   }
   .lost-mine svg {
     width: 60px;
@@ -2500,6 +2509,8 @@
   }
   .budget-till {
     flex-direction: row;
+    flex-wrap: wrap; /* after paying, a long message moves the Pay word to the next line */
+    justify-content: center;
     align-items: center;
     padding: 4px;
   }
@@ -2543,6 +2554,17 @@
     min-width: 66px;
     min-height: 46px;
     font-size: 1rem;
+  }
+}
+/* The narrowest phones: the four things in a row closer together and their names a little smaller, so a
+   long name (Sandwiches, Milkshakes) stays inside its tile and the shop still fits above the toolbar. */
+@media (max-width: 360px) {
+  .budget-shelf {
+    gap: 2px;
+  }
+  .budget-item {
+    padding: 3px 1px;
+    font-size: 0.62rem;
   }
 }
 /* The narrowest phones (or a big zoom): the parts wrap onto a second line rather than run off the side. */
@@ -2662,10 +2684,10 @@
   .plan-block {
     flex-wrap: wrap;
   }
-  /* The afternoon gets a little more of the width, so an event's longest word (Fußball-, d’anniversaire,
-     Împachetează) fits its block. */
+  /* The afternoon gets a little more of the width, so an event's longest word (Bibliothèque, Antre-)
+     fits its block; tests/i18n-pool-fit-browser.cjs measures every event and task name. */
   .planner {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   }
   .plan-block,
   .plan-slot {

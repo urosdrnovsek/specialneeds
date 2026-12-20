@@ -890,6 +890,12 @@
   position: relative;
   margin-left: 10px;
 }
+/* The meter is at least as wide as its word (Preocupación, Inquiétude); beside the breathing button on a
+   phone, the button moves to the next line rather than squeeze the word out of the meter. */
+.brave-meter {
+  min-width: min-content;
+  padding-right: 8px;
+}
 .brave-breathe {
   min-height: 56px;
   padding: 8px 16px;
@@ -1639,6 +1645,11 @@
   .brave-meter {
     flex: 1;
     height: 30px;
+  }
+  /* The meter's word (Worry) stays inside the narrower meter. */
+  .brave-meter b {
+    margin-left: 6px;
+    font-size: 0.85rem;
   }
   .brave-breathe {
     min-height: 46px;
@@ -2630,15 +2641,21 @@ button.ec-seat:focus-visible {
     font-size: 0.88rem;
   }
   .md-strip {
-    gap: 6px;
+    gap: 4px;
   }
+  /* The slots share the strip's width. */
   .md-slot {
-    width: 28vw;
+    flex: 1 1 0;
+    width: auto;
+    max-width: 150px;
     min-height: 96px;
   }
+  /* The story strip's words use the slot's full width, a little smaller, so a long word (verschüttet,
+     voščenkami, cumpleaños) stays inside its slot; tests/i18n-pool-fit-browser.cjs measures them all. */
   .md-slot-in,
   .md-tell {
-    font-size: 0.76rem;
+    padding-inline: 2px;
+    font-size: 0.7rem;
   }
   .md-where {
     display: none;
@@ -3023,7 +3040,7 @@ button.ec-seat:focus-visible {
   }
   .cp-closed,
   .cp-gone {
-    font-size: 0.56rem;
+    font-size: 0.54rem;
   }
   .cp-talk {
     flex: 1 1 100%;

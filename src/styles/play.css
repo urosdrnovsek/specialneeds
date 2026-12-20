@@ -613,6 +613,13 @@
   color: var(--ink-soft);
   font-weight: 700;
 }
+/* The narrowest phones: a game's name a little smaller, so a long word (Fenstermosaik, Planificatorul)
+   stays inside its card. */
+@media (max-width: 360px) {
+  .game-card {
+    font-size: 0.98rem;
+  }
+}
 @media (max-width: 520px) {
   .games-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

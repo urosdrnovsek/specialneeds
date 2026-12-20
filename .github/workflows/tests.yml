@@ -30,3 +30,20 @@ jobs:
           name: test-screenshots
           path: test-results/
           if-no-files-found: ignore
+  # Long words: every screen and game in all eight languages at 320 and 390 px, and every word a game
+  # can put in its small boxes. Measured in DejaVu Sans (wider than phones' own fonts), with each game's
+  # content fixed, so results are the same here as on any machine. Runs beside the main tests.
+  long-words:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get install -y fonts-dejavu-core
+      - run: npm run test:i18n:words
+      - run: npm run test:i18n:fit

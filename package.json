@@ -30,7 +30,8 @@
     "test:checklist": "node tests/device-checklist-browser.cjs",
     "test:next": "node tests/next-browser.cjs",
     "test:i18n": "node tests/i18n-browser.cjs --quick",
-    "test:i18n:fit": "node tests/i18n-fit-browser.cjs"
+    "test:i18n:fit": "node tests/i18n-fit-browser.cjs",
+    "test:i18n:words": "node tests/i18n-pool-fit-browser.cjs"
   },
   "engines": {
     "node": ">=20"

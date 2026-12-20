@@ -259,6 +259,7 @@
 }
 .seq-slots {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
   margin: 0;
@@ -266,9 +267,12 @@
   list-style: none;
   width: 100%;
 }
+/* A slot and a card are at least as wide as their longest word (Siguiente, Zahnpasta): on a phone the row
+   wraps in a language with long words instead of a word running past its card. */
 .slot {
-  flex: 0 1 190px;
-  min-width: 0;
+  flex: 1 1 0;
+  max-width: 190px;
+  min-width: min-content;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -313,6 +317,7 @@
 }
 .seq-card {
   width: clamp(120px, 20vw, 180px);
+  min-width: min-content;
   padding: 10px;
   border-radius: 22px;
   background: #fff;
@@ -503,7 +508,10 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  width: 150px;
+  /* As wide as its picture and word (Blagajna, Pokladňa), and at least 150px. */
+  width: max-content;
+  min-width: 150px;
+  max-width: 100%;
   padding: 6px 12px;
   border-radius: 18px;
   border: 3px dashed #6fb98f;
@@ -1965,6 +1973,7 @@ button.more-play {
   display: grid;
   justify-items: center;
   width: 104px;
+  min-width: min-content; /* a long colour (ljubičasta) widens its card; the box wraps */
   padding: 8px;
   border: 0;
   border-radius: 18px;
@@ -2024,6 +2033,7 @@ button.more-play {
   justify-items: center;
   gap: 4px;
   width: 128px;
+  min-width: min-content; /* a long feeling (presenečenje) widens its card; the row wraps */
   padding: 10px;
   border: 3px solid transparent;
   border-radius: 20px;
@@ -2265,7 +2275,7 @@ button.more-play {
   }
   .seq-card {
     width: calc((100% - 24px) / 4);
-    min-width: 0;
+    min-width: min-content;
     padding: 5px;
     border-radius: 16px;
     font-size: 0.8rem;
@@ -3645,6 +3655,7 @@ button.more-play {
 }
 .story-choice {
   width: 112px;
+  min-width: min-content; /* a long word (Kugelschreiber) widens its card; the row wraps */
 }
 
 /* Watch and do */
@@ -4714,7 +4725,7 @@ button.more-play {
     display: inline;
   }
   .retell-map.tell .retell-slot {
-    width: 64px;
+    width: 78px; /* the longest part's name (Problème, Problema) on one line */
     font-size: 0.75rem;
   }
   .retell-map.tell .retell-face .pic,
@@ -4726,6 +4737,7 @@ button.more-play {
   }
   .retell-card {
     width: calc(50% - 4px);
+    min-width: min-content; /* a card with a long word (cronometru) takes a row of its own */
     min-height: 52px;
     padding: 4px 6px;
     font-size: 0.78rem;
@@ -4834,6 +4846,33 @@ button.more-play {
   }
   .turns-build.train .turns-piece.stacked {
     width: 38px;
+  }
+}
+
+/* A phone: the story map in rows of three and two, so each slot's name (Problem, Problème, gemacht) has
+   room to stay whole; the pictures in it stay small so the map is not much taller. */
+@media (max-width: 480px) {
+  .retell-map:not(.tell) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .retell-map:not(.tell) li {
+    grid-column: span 2;
+    min-height: 0;
+  }
+  .retell-map:not(.tell) .slot-empty {
+    font-size: 1.1rem;
+    line-height: 1.2;
+  }
+  .retell-map:not(.tell) li:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+  .retell-map:not(.tell) li:nth-child(5) {
+    grid-column: 4 / span 2;
+  }
+  .retell-map:not(.tell) .retell-face .pic,
+  .retell-map:not(.tell) .retell-kid {
+    width: 40px;
+    margin: 0 auto;
   }
 }
 
@@ -6630,7 +6669,7 @@ button.more-play {
     font-size: 0.8rem;
   }
   .clr-item {
-    min-width: 0;
+    min-width: min-content; /* a long name (cucumber) widens its card; the tray wraps */
     flex: 1 1 0;
     padding: 4px 6px;
   }
@@ -7083,5 +7122,41 @@ button.more-play {
   :root[data-big] .thermo-meter {
     gap: 2px;
     padding: 2px;
+  }
+}
+
+/* Picture boards on phones, so every name fits inside its card with a little to spare (the longest:
+   Teddybär, mașinuță, headphones, Trinkflasche; tests/i18n-pool-fit-browser.cjs measures them all): the
+   talking board's five cards and the three calming things per row get thinner borders and gaps, and
+   slightly smaller words. */
+@media (max-width: 640px) {
+  .ask .board {
+    gap: 4px;
+  }
+  .ask .aac {
+    border-width: 2px;
+    font-size: 0.68rem;
+  }
+}
+@media (max-width: 420px) {
+  .calm-choose .calm-card {
+    border-width: 2px;
+    font-size: 0.75rem;
+  }
+}
+/* More small boxes on phones: the talking board's sentence strip, the thermometer's plan steps and the
+   closed places in Change of Plan, so the longest names (manzana, maľovanie, Ocupată) stay inside. */
+@media (max-width: 640px) {
+  .ask .strip-card {
+    border-width: 2px;
+    font-size: 0.68rem;
+  }
+}
+@media (max-width: 420px) {
+  .th-step {
+    border-width: 2px;
+  }
+  .th-step small {
+    font-size: 0.74rem;
   }
 }

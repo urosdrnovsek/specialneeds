@@ -112,16 +112,45 @@ Sentences that insert a word where a case ending would be needed use a colon ins
 ## Long words
 
 - The app does not hyphenate automatically (beginning readers should see whole words). A word longer than
-  its box wraps inside it rather than running out of it.
-- The longest German compounds that are shown in narrow places carry a soft hyphen (U+00AD) in the
-  translation file, so they break there with a hyphen on a phone: Lebensmittel­einkauf, Schnecken­rennen,
-  Gefühls­thermometer, Freundlichkeits­café, Nachmittags­planer, Forscher­rucksack, Schwimm­stunde,
-  Haus­aufgaben, Fußball­training, Aufmerksamkeits­schwierigkeiten. Soft hyphens are invisible unless the word breaks, are
-  never spoken, and are not part of a recording's name. Vocabulary names (07.tsv) have none, so the
-  picture search still finds them.
-- `npm run test:i18n:fit` (tests/i18n-fit-browser.cjs) opens the entrance, a friend's card, the grown-ups
-  area, All games and every game in every language at 320 and 390 px and lists words wider than their box,
-  cut-off text and sideways scrolling; English is checked too, so layout problems are told apart from
-  translation ones. It takes about a quarter of an hour, so it is not part of `npm test`; run it after
-  changing translations or a screen's layout. A reviewer who shortens a word should prefer a shorter
-  everyday word over a soft hyphen.
+  its box wraps inside it rather than running out of it; a card in a row that can wrap (feelings, beads,
+  story choices, café counter, routine cards and slots) grows to its longest word instead.
+- Some long words carry a soft hyphen (U+00AD) in the translation file, so on a phone they break there
+  with a hyphen:
+  - German: Lebensmittel­einkauf, Schnecken­rennen, Gefühls­thermometer,
+    Nachmittags­planer, Forscher­rucksack, Schwimm­stunde, Haus­aufgaben, Fußball­training,
+    Geburtstags­party, Geburtstags­kuchen, runter­gefallen, Morgen­kreis, Mittag­essen,
+    Werkzeug­kasten, Schrauben­zieher, Aufmerksamkeits­schwierigkeiten, Spielzeug­laden,
+    Geschichten­zeit, Monster­werkstatt, Weichen­wechsel, Sorgen­gläser, Signal­scanner,
+    Gedanken­detektiv, Partner­gestütztes, Schul­aufführung, Musik­lehrerin, Freund­lichkeits­café,
+    Wachsmal­stiften, ausge­schnitten; the picture names Spiel­zeug­auto,
+    Hand­puppe, Luft­ballon, Kleider­schrank.
+  - French: d’anni­versaire, anni­versaire, d’explo­rateur, écla­boussures; the picture names marion­nette, bau­druche.
+  - Spanish: preocu­paciones, pensa­mientos, pensa­miento, Lanza­miento; the picture name mario­neta.
+  - Romanian: Antre­nament, explora­torului, Constru­iește, învăță­toarea; the picture name
+    mario­netă.
+  - Slovenian: Sestav­ljanke, Raziskoval­čev, Telo­vadba, priprav­ljena, rojstno­dnevno; the picture name medve­dek.
+  - Slovak: prieskum­níka, Nepod­poruje, narodeni­novú.
+  - Croatian: poslije­podneva, priprem­ljena, pre­mokro, rođen­dansku; the picture name medvje­dić.
+- Soft hyphens are invisible unless the word breaks, are never spoken, are not part of a recording's
+  name, and the grown-ups' picture search ignores them.
+- Shorter wording chosen to fit a phone: Day Planner events sl Rojstni dan, sk Oslava narodenín, hr
+  Rođendan, fr Séance de foot, es Entreno de fútbol, ro Ambalează cadoul; café lines sl Torta za rojstni
+  dan, sk Torta na narodeniny and Všetci niečo robia; Change of Plan blocks es Bloques, fr Cubes, and its
+  closed places fr Fermée and Occupée; the toy car sl avto (also avto za punčko); the toolbar's
+  Finished es Listo.
+- Two checks measure the real translations, in DejaVu Sans (tests/i18n-font.cjs): it is wider than the
+  phones' own fonts, so what fits in it has room to spare there, and the result is the same on every
+  machine. Each word is measured where the page draws it. It must stay inside the border of its label
+  and of the card or button it is on (it may use their padding). Both checks run on GitHub (the
+  long-words job) beside the main tests.
+  - `npm run test:i18n:fit` opens the entrance, a friend's card, the grown-ups area, All games and every
+    game in every language at 320 and 390 px and lists words that run past their box or are split in the
+    middle, cut-off text and sideways scrolling. English is checked too, so layout problems are told
+    apart from translation ones. About a quarter of an hour.
+  - `npm run test:i18n:words`: the games choose their content at random, so one visit shows only some of
+    the words a box can hold. For the small boxes (a school-day card, an afternoon event or task, a toy
+    on the talking board, a calming thing, a thing to sort, a café guest's words or counter item, a paint
+    pot, a toy or place in the light game, a story-map slot) it puts every text the game can show into
+    the real box and checks it fits with 2px to spare. A few minutes. Add a box here when a new game
+    shows chosen words in a small space.
+  - A reviewer who shortens a word should prefer a shorter everyday word over a soft hyphen.

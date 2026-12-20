@@ -1183,7 +1183,7 @@
   }
   .cafe-item {
     flex: 1 1 56px;
-    min-width: 0;
+    min-width: min-content; /* a long thing (Regenschirm) widens its card; the counter wraps */
     max-width: 90px;
     padding: 4px 2px;
     font-size: 0.72rem;
