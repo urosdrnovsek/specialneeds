@@ -27,6 +27,7 @@ Pick: *Find my twin* (Notice what belongs together), *Hear It, Find It* (Every w
 - [ ] "Show me how" points at the right thing and the hand animation is visible.
 - [ ] The canal: unloading Duck and the parcel at the landing works by tapping the landing.
 - [ ] Nothing scrolls the page sideways; pinch-zoom is still possible. *(automated: no sideways scrolling at six sizes; the viewport allows zoom)*
+- [ ] A phone held sideways (also in a stand that cannot turn): five games, the start page and the break card. The game fills most of the height, the buttons on the right are easy to reach, nothing sits under the camera notch or the browser's bars, and dragging works. *(automated: every game at 667×375 and 844×390 in headless Chromium, in all eight languages; notches and browser bars are not simulated)*
 
 ## 3. Settings
 - [ ] Text size Large and Larger: nothing is cut off; games still fit or scroll sensibly. *(automated for the six games above, and for the play app with a larger root font)*
@@ -81,6 +82,7 @@ All in emulated Chromium (`npm test` runs them):
   - one-switch automatic scanning moves on by itself, and the switch selects.
 - `tests/play-plus-browser.cjs`: settings and translation, the setup questions, visit goal and visit screen, two-switch scanning, dwell, child mode, phone fit for eight courses, and offline loading through the service worker.
 - `tests/next-browser.cjs` (the play app): every game's toolbar stays on screen at phone sizes and with Large targets; a list of games that used to overflow now fits at 1280×720 with Large targets, at 320×568 and at 360×640; with a 130% root font (a stand-in for the phone's text size) no button's words are cut off.
+- `tests/sideways-browser.cjs` (the play app on a phone held sideways): for nine steps of every game, the game keeps at least 70% of the height, scrolls down by no more than half of its height, nothing is cut off at the side, and every button is on screen and at least 43 px high.
 - `tests/a11y-browser.cjs`: axe checks, names and pressed states of choices, and contrast.
 
 Not covered by any test: how touch feels, Safari and iPadOS, the phone's real text-size setting, real switches and eye gaze, screen readers, sound and the silent switch.

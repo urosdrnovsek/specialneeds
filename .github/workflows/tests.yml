@@ -47,3 +47,18 @@ jobs:
       - run: sudo apt-get install -y fonts-dejavu-core
       - run: npm run test:i18n:words
       - run: npm run test:i18n:fit
+  # A phone held sideways: every game in all eight languages (English also runs in the main tests).
+  sideways:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:sideways
+        env:
+          LANGS: de,sl,fr,es,ro,sk,hr

@@ -1,0 +1,2815 @@
+/* A phone held sideways (some children's devices sit in a stand and cannot be turned): the schedule, the
+   grown-up controls and the stars stand in a strip on the left and the child's buttons in a column on the
+   right, so the game has almost the whole height. Loaded last, so it wins over the other screen sizes. */
+@media (orientation: landscape) and (max-height: 480px) {
+  .play.task {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / auto minmax(0, 1fr) auto;
+    gap: 5px 8px;
+    /* Clear of the camera notch and the home bar. */
+    padding: 6px max(8px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-left));
+  }
+  .play.task > .play-top {
+    grid-area: 1 / 1 / 3 / 2;
+    width: 48px;
+    height: 100%;
+    min-height: 0;
+    flex-flow: column nowrap;
+    justify-content: flex-start;
+    gap: 6px;
+    overflow: hidden auto;
+    scrollbar-width: none;
+  }
+  .play.task > .say-line {
+    grid-area: 1 / 2;
+    width: 100%;
+    max-width: none;
+    padding: 3px 10px;
+    font-size: 0.95rem;
+    line-height: 1.2;
+  }
+  .play.task > .stage {
+    grid-area: 2 / 2;
+    max-width: none;
+    height: 100%;
+    padding: 6px;
+    border-radius: 18px;
+  }
+  .play.task > .play-tools {
+    grid-area: 1 / 3 / 3 / 4;
+    width: 104px;
+    height: 100%;
+    min-height: 0;
+    flex-flow: column nowrap;
+    align-items: stretch;
+    justify-content: center;
+    gap: 5px;
+    overflow: hidden auto;
+    scrollbar-width: none;
+  }
+
+  /* The strip on the left: pictures only. */
+  .play.task .schedule {
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-height: 44px;
+    max-width: none;
+    padding: 4px;
+    gap: 3px;
+    border-radius: 24px;
+    overflow: hidden auto;
+  }
+  .play.task .sched {
+    flex: none;
+    padding: 2px;
+  }
+  .play.task .sched-icon {
+    width: 34px;
+    height: 34px;
+  }
+  .play.task :is(.sched-name, .wide-only, .trying, .buddy b, .help-level) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .play.task .grown-tools {
+    flex: none;
+    flex-direction: column;
+    gap: 5px;
+    margin: 0;
+  }
+  .play.task .top-tool {
+    width: 44px;
+    min-height: 44px;
+    padding: 4px;
+  }
+  .play.task .tokens {
+    flex: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px;
+    margin: auto 0;
+  }
+  .play.task .token {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* The column on the right: same order as always, a short label beside each picture. */
+  .play.task .play-tools .tool {
+    flex: 0 1 62px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 3px 6px;
+    font-size: 0.82rem;
+    line-height: 1.1;
+    text-align: center;
+  }
+  .play.task .play-tools .choice-tools {
+    display: contents;
+  }
+  .play.task .play-tools .choice-tools .tool {
+    order: 0;
+  }
+
+  /* The start page: words and the friend's card on the left, the circle on the right. */
+  .entrance {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  .entrance .entrance-top {
+    flex-wrap: nowrap;
+    padding: 6px 12px 0;
+  }
+  .entrance .entrance-top button {
+    min-height: 44px;
+    padding: 4px 12px;
+    font-size: 0.9rem;
+  }
+  .entrance .circle-wrap {
+    display: grid;
+    grid-template: auto auto auto / minmax(0, 1fr) auto;
+    align-content: center;
+    justify-items: center;
+    gap: 6px 14px;
+    padding: 0 12px 4px;
+  }
+  .entrance .hello {
+    grid-area: 1 / 1;
+    font-size: 1.5rem;
+    line-height: 1.1;
+    text-align: center;
+  }
+  .entrance .motto {
+    grid-area: 2 / 1;
+    margin: 0;
+    font-size: 0.9rem;
+  }
+  .entrance .entrance-offer {
+    grid-area: 3 / 1;
+  }
+  .entrance .entrance-hint {
+    border-radius: 16px;
+    font-size: 0.9rem;
+  }
+  .entrance .ring {
+    --ring: min(calc(100dvh - 92px), 52vw);
+    grid-area: 1 / 2 / 4 / 3;
+    margin: calc(var(--ring) * 0.04) 0 calc(var(--ring) * 0.06);
+  }
+  .entrance .circle-wrap:has(.offer-card) :is(.hello, .motto) {
+    display: none;
+  }
+  .entrance .offer-card {
+    gap: 4px 8px;
+    padding: 8px 10px;
+    border-radius: 18px;
+    max-height: calc(100dvh - 72px);
+    overflow: auto;
+    font-size: 0.85rem;
+    line-height: 1.2;
+  }
+  .entrance .offer-kid {
+    display: none;
+  }
+  .entrance .offer-go {
+    min-height: 48px;
+    padding: 4px 16px;
+    font-size: 1rem;
+  }
+  .break-card:not(.why-card, .rh-card) {
+    max-height: calc(100dvh - 16px);
+    overflow: auto;
+    gap: 4px;
+    padding: 12px 28px;
+  }
+  .break-card:not(.why-card, .rh-card) .break-cloud {
+    font-size: 56px;
+  }
+  .break-card:not(.why-card, .rh-card) :is(h1, h2, p) {
+    margin: 2px 0;
+  }
+  .break-card:not(.why-card, .rh-card) .break-cloud svg {
+    width: 56px;
+    height: 56px;
+  }
+  /* The friend's card, beside the circle, already says this. */
+  .entrance .kid-gain {
+    display: none;
+  }
+}
+
+/* Each game with its picture and its choices side by side, or a little smaller, so a turn is in view without
+   scrolling. --room: the height inside the game's frame. */
+@media (orientation: landscape) and (max-height: 480px) {
+  .play.task .stage {
+    --room: calc(100dvh - 90px);
+  }
+  /* What was said, as a caption: one low strip, so it covers as little of the game as it can. */
+  .play.task .stage .say-caption {
+    width: max-content;
+    max-width: 94%;
+    padding: 4px 14px;
+    border-radius: 14px;
+    font-size: 0.85rem;
+    line-height: 1.2;
+  }
+  /* asking */
+  .play.task .stage .clr {
+    grid-template: auto auto / minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 8px;
+    align-content: center;
+  }
+  .play.task .stage .clr-scene {
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: center;
+  }
+  .play.task .stage .clr-tray {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .play.task .stage .clr-item {
+    width: auto;
+    height: auto;
+    min-height: 76px;
+    padding: 4px;
+  }
+  .play.task .stage .clr-pic {
+    width: 46px;
+    height: 46px;
+  }
+  .play.task .stage .clr-board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .play.task .stage .clr-board .aac {
+    min-width: 0;
+    padding: 4px;
+    font-size: 0.8rem;
+  }
+  .play.task .stage .help-game {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: center;
+  }
+  .play.task .stage .help-want {
+    grid-column: 1 / -1;
+    justify-self: center;
+    padding-block: 2px;
+  }
+  .play.task .stage .help-scene {
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .play.task .stage .help-scene :is(.help-thing, .help-teddy) {
+    height: min(200px, calc(var(--room) - 60px));
+  }
+  .play.task .stage .help-board {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 5px;
+  }
+  .play.task .stage .help-board .aac {
+    min-height: 60px;
+    width: 124px;
+    padding: 3px;
+    font-size: 0.85rem;
+    line-height: 1.1;
+  }
+  .play.task .stage .help-stuck {
+    width: max-content;
+    max-width: 100%;
+    font-size: 0.74rem;
+    line-height: 1.1;
+    white-space: normal;
+  }
+  .play.task .stage .help-board .aac svg,
+  .play.task .stage .help-board .aac .pic {
+    max-height: 32px;
+  }
+  .play.task .stage .ask {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+  }
+  .play.task .stage .ask .ask-board {
+    width: 100%;
+    gap: 6px;
+    padding: 6px;
+  }
+  .play.task .stage .ask .strip {
+    min-height: 66px;
+    padding: 2px 4px;
+    gap: 4px;
+  }
+  .play.task .stage .ask .strip .speak {
+    width: 44px;
+    min-width: 44px;
+    height: 48px;
+    min-height: 48px;
+    padding: 4px;
+  }
+  .play.task .stage .ask .strip .aac {
+    width: 54px;
+    flex: 0 1 54px;
+    min-width: 0;
+    height: 74px;
+    min-height: 56px;
+    padding: 2px;
+    font-size: 0.62rem;
+  }
+  .play.task .stage .ask .board {
+    gap: 6px;
+    padding: 0;
+  }
+  .play.task .stage .ask.want .board {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .play.task .stage .ask .board .aac {
+    min-width: 0;
+    min-height: 76px;
+    height: auto;
+    padding: 3px 2px;
+    font-size: 0.76rem;
+  }
+  .play.task .stage .ask .board .aac svg {
+    max-height: 50px;
+  }
+  .play.task .stage .ask-room {
+    min-height: 0;
+    height: auto;
+  }
+  .play.task .stage .ask-shelf .shelf-toy {
+    width: 44px;
+    height: 44px;
+  }
+  .play.task .stage .ask-shelf {
+    min-height: 0;
+    padding-top: 6px;
+  }
+  .play.task .stage .ask-floor {
+    min-height: 0;
+    height: calc(var(--room) - 80px);
+    flex-wrap: nowrap;
+  }
+  .play.task .stage .ask-floor .spot-teddy {
+    height: 100%;
+    min-width: 0;
+    flex: 0 1 150px;
+  }
+  .play.task .stage .ask-floor .room-spot:not(.spot-teddy) {
+    width: 80px;
+    height: 80px;
+    min-width: 0;
+  }
+  .play.task .stage .ask .strip-words {
+    gap: 3px;
+    min-width: 0;
+    flex-wrap: nowrap;
+  }
+  .play.task .stage .ask .strip .aac svg {
+    max-height: 32px;
+    max-width: 100%;
+  }
+  .play.task .stage .ask .strip .clear {
+    width: 44px;
+    min-width: 44px;
+    height: 48px;
+    min-height: 48px;
+    padding: 2px;
+  }
+  .play.task .stage .more-scene {
+    min-height: 0;
+    height: var(--room);
+  }
+  /* finding and shopping */
+  .play.task .stage .shop {
+    grid-template-columns: minmax(0, 3.2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+  }
+  .play.task .stage .shop-counter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .play.task .stage .shop-counter .speech {
+    padding: 3px 6px;
+    font-size: 0.82rem;
+    line-height: 1.15;
+  }
+  .play.task .stage .shop-counter .teddy-wrap {
+    width: 68px;
+  }
+  .play.task .stage .shop-counter .basket {
+    width: 84px;
+  }
+  .play.task .stage .shop-shelf .thing {
+    padding: 0;
+    border-radius: 12px;
+  }
+  .play.task .stage .shop-counter .till {
+    width: 100%;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 4px;
+    min-height: 60px;
+  }
+  .play.task .stage .shop-counter .till svg {
+    max-height: 44px;
+  }
+  .play.task .stage .scout {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+  }
+  .play.task .stage .scout-pack {
+    gap: 0;
+  }
+  .play.task .stage .scout-bag {
+    width: 84px;
+    height: 84px;
+  }
+  .play.task .stage .scout-tag {
+    width: 100%;
+    padding: 6px;
+  }
+  .play.task .stage .scout-list {
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 4px;
+  }
+  .play.task .stage .scout-list > * {
+    width: 56px;
+    height: 56px;
+    min-height: 0;
+    padding: 4px;
+  }
+  .play.task .stage .spy-room {
+    width: min(100%, calc((var(--room) - 60px) * 1.58));
+    min-width: 0;
+  }
+  .play.task .stage .spy {
+    gap: 6px;
+  }
+  .play.task .stage .spy-clue {
+    flex-wrap: nowrap;
+    padding-block: 4px;
+    font-size: 1rem;
+  }
+  .play.task .stage .place {
+    display: grid;
+    grid-template: 1fr / minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+  }
+  .play.task .stage .place-scene {
+    grid-area: 1 / 1;
+    width: min(100%, calc(var(--room) * 1.875));
+    min-width: 0;
+  }
+  .play.task .stage .place-toy {
+    grid-area: 1 / 2;
+    width: 100px;
+    height: 100px;
+  }
+  .play.task .stage .place-toy > .thing {
+    width: 100px;
+    height: 100px;
+  }
+  .play.task .stage .place-toy .toy-pic {
+    width: 80px;
+    height: 80px;
+  }
+  .play.task .stage .hunt {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 10px;
+  }
+  .play.task .stage .hunt-card {
+    padding-block: 4px;
+  }
+  .play.task .stage .hunt-look {
+    width: 34px;
+    height: 34px;
+  }
+  .play.task .stage .hunt-grid {
+    width: min(100%, calc((var(--room) - 56px) * var(--cols) / 4.2));
+    gap: 5px;
+  }
+  .play.task .stage .hunt-side {
+    width: 130px;
+    gap: 6px;
+  }
+  .play.task .stage .hunt-side .hunt-jar {
+    width: 100px;
+    height: 100px;
+  }
+  .play.task .stage .hunt-side .hunt-done {
+    width: 100%;
+    padding: 6px;
+    font-size: 0.95rem;
+    min-height: 52px;
+  }
+  .play.task .stage .pairs {
+    gap: 8px;
+    width: min(100%, calc(var(--cols) * 130px), calc(var(--room) * var(--cols) / var(--rows, 3)));
+  }
+  .play.task .stage .spot-pair {
+    width: min(100%, calc((var(--room) - 40px) * 3.2));
+    gap: 8px;
+  }
+  .play.task .stage .catch {
+    display: grid;
+    grid-template: auto auto / 140px auto;
+    align-content: center;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 12px;
+  }
+  .play.task .stage .catch-ring {
+    --ring: min(calc(var(--room) - 12px), 320px);
+  }
+  .play.task .stage .catch .feel-help {
+    grid-area: 2 / 1;
+  }
+  .play.task .stage .catch-ask {
+    grid-area: 1 / 1;
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  .play.task .stage .catch .catch-ring {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+  /* building, words and sounds */
+  .play.task .stage .bb-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 4px 12px;
+    align-items: center;
+    padding: 8px 12px;
+  }
+  .play.task .stage .bb-card-title {
+    grid-column: 1 / -1;
+    font-size: 1.3rem;
+  }
+  .play.task .stage .bb-card-pic {
+    grid-row: 2 / 5;
+    max-width: 100%;
+  }
+  .play.task .stage .bb-card-note {
+    margin: 0;
+    font-size: 0.85rem;
+  }
+  .play.task .stage .bb-tell {
+    gap: 5px;
+  }
+  .play.task .stage .bb-tell .bb-model-box {
+    max-height: 76px;
+  }
+  .play.task .stage .bb-tell .bb-model-box svg {
+    max-height: 74px;
+    width: auto;
+  }
+  .play.task .stage .bb-tell .bb-board {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
+  }
+  .play.task .stage .bb-tell .bb-word {
+    min-width: 0;
+    min-height: 68px;
+    padding: 2px;
+    font-size: 0.72rem;
+    line-height: 1.05;
+    gap: 2px;
+  }
+  .play.task .stage .bb-tell .bb-word svg {
+    max-width: 34px;
+    max-height: 34px;
+  }
+  .play.task .stage .bb-strip {
+    min-height: 44px;
+    padding: 2px 8px;
+  }
+  .play.task .stage .bb-go,
+  .play.task .stage .bb-check {
+    min-height: 46px;
+    padding-block: 2px;
+  }
+  .play.task .stage .build {
+    display: grid;
+    grid-template: auto auto / auto auto;
+    justify-content: center;
+    align-items: center;
+    gap: 10px 14px;
+  }
+  .play.task .stage .build-pic {
+    grid-row: 1 / 3;
+    width: 120px;
+    height: 120px;
+  }
+  .play.task .stage .build-tiles {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .play.task .stage .build :is(.tile, .lslot) {
+    width: 62px;
+    height: 80px;
+    min-width: 0;
+  }
+  .play.task .stage .raft {
+    grid-template: 1fr / minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 0.7fr);
+    align-items: center;
+    gap: 8px;
+  }
+  .play.task .stage .raft-plan {
+    grid-area: 1 / 1;
+    gap: 5px;
+    min-width: 0;
+  }
+  .play.task .stage .raft-plan > * {
+    min-height: 0;
+    padding: 4px;
+    font-size: 0.72rem;
+    line-height: 1.1;
+    gap: 3px;
+  }
+  .play.task .stage .raft-build {
+    grid-area: 1 / 2;
+    width: 100%;
+  }
+  .play.task .stage .raft-tray {
+    grid-area: 1 / 3;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .play.task .stage .raft-part {
+    width: 58px;
+    height: 58px;
+  }
+  .play.task .stage .sounds {
+    gap: 8px;
+  }
+  .play.task .stage .sound-home {
+    width: 100%;
+    padding: 4px 8px;
+    flex-wrap: nowrap;
+  }
+  .play.task .stage .sound-choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+    gap: 5px;
+    width: 100%;
+  }
+  .play.task .stage .sound-choice {
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 3px 2px;
+    font-size: 0.78rem;
+  }
+  .play.task .stage .soundbox {
+    gap: 8px;
+  }
+  .play.task .stage .sound-pics {
+    min-width: 0;
+    flex-wrap: nowrap;
+  }
+  .play.task .stage .sound-pic {
+    flex: 0 1 73px;
+    min-width: 0;
+  }
+  .play.task .stage .sound-choice svg {
+    max-height: 50px;
+  }
+  .play.task .stage .sb-pic {
+    width: 70px;
+    height: 70px;
+  }
+  .play.task .stage .sb-boxes {
+    padding: 4px;
+  }
+  .play.task .stage .sb-box {
+    width: 88px;
+    height: 88px;
+  }
+  .play.task .stage .sb-tiles {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .play.task .stage .sb-tile {
+    flex: 0 1 64px;
+    min-width: 0;
+    width: auto;
+    height: 64px;
+  }
+  .play.task .stage .bridge {
+    gap: 4px;
+    padding-top: 0;
+  }
+  .play.task .stage .bridge-word {
+    padding: 4px 10px;
+  }
+  .play.task .stage .bridge-word svg {
+    max-height: 60px;
+  }
+  .play.task .stage .bridge-river {
+    --plank: 46px;
+    padding: 6px 0 14px;
+  }
+  .play.task .stage .bridge-stones {
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 4px;
+    width: 100%;
+    justify-content: center;
+  }
+  .play.task .stage .bridge-stone {
+    flex: 0 1 54px;
+    min-width: 0;
+    width: 54px;
+    height: 54px;
+    white-space: nowrap;
+    padding-inline: 2px;
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+  }
+  .play.task .stage .bridge-gaps {
+    margin-bottom: 40px;
+  }
+  .play.task .stage .bridge-bank {
+    height: calc(40px + 8px + var(--plank));
+  }
+  .play.task .stage .bridge-walker {
+    bottom: calc(14px + 40px + 8px + var(--plank));
+    width: 40px;
+  }
+  .play.task .stage .chain {
+    display: grid;
+    grid-template: auto auto auto / auto auto;
+    justify-content: center;
+    align-items: center;
+    justify-items: center;
+    gap: 8px 18px;
+  }
+  .play.task .stage .chain-stage {
+    grid-row: 1 / 4;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .play.task .stage .chain-trail {
+    min-height: 0;
+  }
+  .play.task .stage .wordcase {
+    display: grid;
+    grid-template: 1fr / minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+  }
+  .play.task .stage .file-card {
+    grid-area: 1 / 1;
+    min-width: 0;
+    padding: 6px 10px;
+    font-size: 0.88rem;
+    box-shadow: none;
+  }
+  .play.task .stage .file-options {
+    grid-area: 1 / 2;
+    min-width: 0;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding-left: 8px;
+  }
+  .play.task .stage .file-opt {
+    width: 100%;
+    min-height: 50px;
+    padding: 4px 8px;
+  }
+  .play.task .stage .file-slot {
+    padding: 6px 10px;
+  }
+  .play.task .stage .file-options.use {
+    gap: 4px;
+  }
+  .play.task .stage .file-options.use .file-opt {
+    padding: 4px 6px;
+    font-size: 0.82rem;
+    line-height: 1.15;
+  }
+  .play.task .stage .file-text {
+    margin: 4px 0;
+    font-size: 0.92rem;
+    line-height: 1.25;
+  }
+  .play.task .stage .file-scene .tok {
+    width: 36px;
+    height: 36px;
+  }
+  .play.task .stage .wordlab {
+    gap: 6px;
+  }
+  .play.task .stage .lab-brief {
+    flex-wrap: nowrap;
+    padding-block: 0;
+    font-size: 0.9rem;
+  }
+  .play.task .stage .lab-machine {
+    flex-flow: row wrap;
+    justify-content: center;
+    padding: 8px;
+    gap: 6px 8px;
+  }
+  .play.task .stage .lab-slots {
+    flex: 1 0 100%;
+    justify-content: center;
+  }
+  .play.task .stage .lab-tiles {
+    gap: 6px;
+    padding: 0;
+  }
+  .play.task .stage .lab-tile {
+    min-height: 44px;
+    padding: 1px 6px;
+    font-size: 0.92rem;
+  }
+  .play.task .stage .lab-slot {
+    height: 46px;
+    min-height: 0;
+  }
+  .play.task .stage .lab-out {
+    padding-block: 4px;
+  }
+  .play.task .stage .lab-btn.run {
+    min-height: 44px;
+    padding-block: 2px;
+  }
+  .play.task .stage .web {
+    flex-wrap: nowrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .play.task .stage .web-area {
+    flex: none;
+    width: min(54%, calc(var(--room) - 8px));
+    margin-left: 18px;
+  }
+  .play.task .stage .web-cards {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 5px;
+  }
+  .play.task .stage .web-card {
+    min-height: 44px;
+    padding: 2px 8px;
+    font-size: 0.85rem;
+  }
+  .play.task .stage .web-thread {
+    max-width: 88px;
+    font-size: 0.72rem;
+    line-height: 1.1;
+    padding: 3px;
+  }
+  .play.task .stage .pond {
+    gap: 6px;
+  }
+  .play.task .stage .pond-water {
+    min-height: 0;
+    padding: 6px;
+  }
+  .play.task .stage .pond-pad {
+    min-height: 0;
+    height: 96px;
+  }
+  .play.task .stage .pond-bank {
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 8px;
+  }
+  .play.task .stage .pond-frog {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    padding: 4px 0;
+  }
+  .play.task .stage .pond-frog svg {
+    max-width: 100%;
+  }
+  .play.task .stage .pond-bubble {
+    font-size: 0.9rem;
+  }
+  .play.task .stage .pond-on {
+    flex-wrap: nowrap;
+  }
+  .play.task .stage .pond-word .pic {
+    max-height: 80px;
+  }
+  /* counting */
+  .play.task .stage .count {
+    grid-template: 1fr / 110px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+  }
+  .play.task .stage .count-ask {
+    grid-template: auto auto / 1fr;
+    justify-items: center;
+    gap: 4px;
+  }
+  .play.task .stage .count-ask .teddy-wrap {
+    width: 84px;
+    order: 2;
+  }
+  .play.task .stage .count-speech {
+    padding: 6px 12px;
+  }
+  .play.task .stage .count-table {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+  .play.task .stage .pile {
+    grid-template-columns: repeat(auto-fit, minmax(48px, 1fr));
+    gap: 5px;
+    padding: 6px;
+  }
+  .play.task .stage .count-thing {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1;
+    padding: 3px;
+  }
+  .play.task .stage .plate {
+    min-height: 0;
+    height: 150px;
+    padding: 12px 20px;
+    gap: 2px;
+  }
+  .play.task .stage .plate > * {
+    width: 40px;
+    height: 40px;
+    min-width: 0;
+    min-height: 0;
+    padding: 2px;
+  }
+  .play.task .stage .share {
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+  }
+  .play.task .stage .share-top {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+  }
+  .play.task .stage .share-basket {
+    width: 100%;
+    min-width: 0;
+    padding: 6px;
+  }
+  .play.task .stage .share-treats {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .play.task .stage .share-blanket {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 6px;
+    padding: 8px;
+    width: 100%;
+    min-width: 0;
+  }
+  .play.task .stage .share-seat {
+    width: auto;
+    min-width: 0;
+    padding: 4px;
+  }
+  .play.task .stage .share-bell {
+    width: 100%;
+  }
+  .play.task .stage .share-dish {
+    width: 100%;
+  }
+  .play.task .stage .coins {
+    display: grid;
+    grid-template: auto auto / minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+  }
+  .play.task .stage .coins-shop {
+    grid-area: 1 / 1 / 3 / 2;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .play.task .stage .coins-toy {
+    width: 118px;
+    height: 118px;
+  }
+  .play.task .stage .coins-till {
+    width: 100px;
+    padding: 6px;
+  }
+  .play.task .stage .coins-purse {
+    grid-area: 2 / 2;
+    gap: 8px;
+    justify-content: center;
+  }
+  .play.task .stage .coins-tray {
+    grid-area: 1 / 2;
+    width: 100%;
+    padding: 6px 8px;
+    min-height: 60px;
+  }
+  .play.task .stage .coins-in {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .play.task .stage .coins-in .coin-btn {
+    width: 46px;
+    height: 46px;
+    min-width: 0;
+    min-height: 0;
+  }
+  .play.task .stage .coin-btn {
+    width: 72px;
+    height: 72px;
+  }
+  .play.task .stage .track {
+    gap: 4px;
+  }
+  .play.task .stage .track-top {
+    gap: 8px 14px;
+  }
+  .play.task .stage .tf-frame {
+    width: min(100%, calc((var(--room) - 34px) * 2.4));
+  }
+  .play.task .stage .tf-main {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .play.task .stage .tf-side {
+    width: 120px;
+    flex: none;
+  }
+  .play.task .stage .tf-pot {
+    grid-template-columns: repeat(3, 26px);
+    padding: 8px;
+    justify-content: center;
+  }
+  .play.task .stage .tf-many {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 4px;
+  }
+  .play.task .stage .tf-num {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+  }
+  .play.task .stage .tf-side .big-btn {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 4px;
+    font-size: 0.92rem;
+    line-height: 1.15;
+  }
+  .play.task .stage .tenframe {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  .play.task .stage .budget {
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) auto;
+    grid-template-areas: 'list list' 'shelf shelf' 'basket till';
+    gap: 6px;
+  }
+  .play.task .stage .budget-list {
+    font-size: 0.85rem;
+    gap: 2px 10px;
+  }
+  .play.task .stage .budget-shelf {
+    grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
+    gap: 4px;
+  }
+  .play.task .stage .budget-item {
+    height: auto;
+    min-height: 48px;
+    padding: 1px 2px;
+    font-size: 0.76rem;
+    line-height: 1.05;
+    gap: 0;
+  }
+  .play.task .stage .budget-item svg {
+    max-height: 28px;
+  }
+  .play.task .stage .budget-basket {
+    min-height: 46px;
+    flex-flow: row wrap;
+    padding: 2px 6px;
+    gap: 3px;
+    align-items: center;
+  }
+  .play.task .stage .budget-till {
+    flex-direction: row;
+    align-items: center;
+    height: auto;
+    min-height: 46px;
+    width: auto;
+    padding: 2px 8px;
+  }
+  .play.task .stage .budget-basket > * {
+    min-height: 0;
+    padding: 1px 4px;
+    font-size: 0.85rem;
+  }
+  .play.task .stage .budget-basket .pic,
+  .play.task .stage .budget-basket svg {
+    max-height: 26px;
+    max-width: 26px;
+  }
+  /* feelings and friends */
+  .play.task .stage .feel {
+    grid-template: auto 1fr / minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+  }
+  .play.task .stage .feel-scene {
+    grid-row: 1 / 3;
+    padding: 8px;
+  }
+  .play.task .stage .feel-kid {
+    width: 120px;
+    height: auto;
+  }
+  .play.task .stage .feel-prop {
+    width: 90px;
+    height: 90px;
+  }
+  .play.task .stage .feel-choices {
+    gap: 6px;
+  }
+  .play.task .stage .feel-choice {
+    width: calc(50% - 3px);
+    min-width: 0;
+    height: auto;
+    min-height: 60px;
+    padding: 4px 2px;
+    font-size: 0.82rem;
+  }
+  .play.task .stage .feel-choice svg {
+    max-height: 62px;
+  }
+  .play.task .stage .feel-kid .kid-art {
+    min-height: 0;
+    max-height: 150px;
+  }
+  .play.task .stage .feel-story {
+    font-size: 0.95rem;
+  }
+  .play.task .stage .feel-kinds {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    min-width: 0;
+    gap: 6px;
+  }
+  .play.task .stage .feel-kind {
+    width: 100%;
+    min-width: 0;
+    min-height: 56px;
+    height: auto;
+    padding: 4px 8px;
+    font-size: 0.85rem;
+    line-height: 1.15;
+  }
+  .play.task .stage .feel-question {
+    margin: 0;
+    min-width: 0;
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+  }
+  .play.task .stage .feel-help {
+    width: 100%;
+    font-size: 0.85rem;
+  }
+  .play.task .stage .feel-kinds > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .play.task .stage .feel > * {
+    min-width: 0;
+  }
+  .play.task .stage .thermo-step {
+    min-height: 42px;
+    min-width: 0;
+    font-size: 0.92rem;
+    padding-inline: 8px;
+  }
+  .play.task .stage .bc {
+    gap: 4px;
+  }
+  .play.task .stage .bc-story {
+    padding: 4px 10px;
+  }
+  .play.task .stage .bc-story p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  .play.task .stage .bc-main {
+    flex-wrap: nowrap;
+  }
+  .play.task .stage .bc-body {
+    flex: none;
+    width: calc((var(--room) - 44px) / 1.5);
+  }
+  .play.task .stage .bc-tray {
+    gap: 5px;
+  }
+  .play.task .stage .bc-chip {
+    min-height: 44px;
+    padding: 2px 10px;
+  }
+  .play.task .stage .bc-tray .tool {
+    min-height: 44px;
+  }
+  .play.task .stage .brave {
+    grid-template: auto auto / minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px 10px;
+  }
+  .play.task .stage .brave-left {
+    grid-area: 1 / 1;
+    gap: 4px;
+  }
+  .play.task .stage .brave-goal {
+    padding: 4px 10px;
+    font-size: 0.9rem;
+  }
+  .play.task .stage .brave-ladder {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: center;
+  }
+  .play.task .stage .brave-cards {
+    grid-area: 2 / 1;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 5px;
+  }
+  .play.task .stage .brave-card {
+    width: 100%;
+    min-height: 44px;
+    padding: 2px 8px;
+    font-size: 0.85rem;
+  }
+  .play.task .stage .brave-breathe {
+    padding: 6px 12px;
+    min-height: 52px;
+    font-size: 1rem;
+  }
+  .play.task .stage .brave-rung .brave-kid {
+    right: 2px;
+  }
+  .play.task .stage .brave-rungrow .brave-kid {
+    right: 0;
+    width: 44px;
+    height: 44px;
+  }
+  .play.task .stage .brave-rungrow .brave-rung {
+    padding-right: 40px;
+  }
+  .play.task .stage .brave-climb {
+    font-size: 0.85rem;
+    line-height: 1.1;
+    padding: 4px 8px;
+    min-height: 48px;
+  }
+  .play.task .stage .breathe {
+    gap: 4px;
+  }
+  .play.task .stage .breathe-btn {
+    padding: 6px 16px;
+  }
+  .play.task .stage .breathe-btn svg {
+    height: min(200px, calc(var(--room) - 90px));
+    width: auto;
+  }
+  .play.task .stage .calm-choose {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+  .play.task .stage .calm-room {
+    padding: 6px;
+  }
+  .play.task .stage .calm-worry-pic {
+    width: 34px;
+    height: 34px;
+  }
+  .play.task .stage .calm-target svg {
+    height: auto;
+    width: 100%;
+    max-height: calc(var(--room) - 84px);
+  }
+  .play.task .stage .calm-grid {
+    gap: 6px;
+  }
+  .play.task .stage .calm-card {
+    min-width: 0;
+    min-height: 88px;
+    padding: 4px;
+    font-size: 0.82rem;
+  }
+  .play.task .stage .calm-meter {
+    flex: none;
+  }
+  .play.task .stage .calm-target {
+    min-width: 0;
+    padding: 4px 2px;
+    max-width: calc(100% - 44px);
+  }
+  .play.task .stage .calm-stage {
+    min-width: 0;
+    width: 100%;
+    gap: 4px;
+  }
+  .play.task .stage .cafe {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+  }
+  .play.task .stage .cafe-sign {
+    display: none;
+  }
+  .play.task .stage .cafe-guests {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .play.task .stage .cafe-guest {
+    width: 100%;
+    min-height: 0;
+    padding: 6px;
+    display: grid;
+    grid-template: auto auto / 58px minmax(0, 1fr) 44px;
+    align-items: center;
+    gap: 2px 6px;
+  }
+  .play.task .stage .cafe-face {
+    grid-area: 1 / 1;
+    width: 54px;
+    height: 54px;
+  }
+  .play.task .stage .cafe-guest > b {
+    grid-area: 2 / 1;
+    font-size: 0.8rem;
+  }
+  .play.task .stage .cafe-bubble {
+    grid-area: 1 / 2 / 3 / 3;
+    width: 100%;
+    min-height: 0;
+    font-size: 0.8rem;
+    padding: 4px 6px;
+  }
+  .play.task .stage .cafe-table {
+    grid-area: 1 / 3 / 3 / 4;
+    width: 100%;
+  }
+  .play.task .stage .cafe-counter {
+    gap: 6px;
+    padding: 6px;
+  }
+  .play.task .stage .cafe-item {
+    flex: 1 1 40%;
+    min-width: 0;
+    width: auto;
+    padding: 4px;
+    font-size: 0.85rem;
+  }
+  .play.task .stage .cafe-bubble .tok {
+    display: none;
+  }
+  .play.task .stage .social {
+    display: grid;
+    grid-template: auto auto auto / minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4px 10px;
+    align-items: center;
+  }
+  .play.task .stage .social-story {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .play.task .stage .social-choices {
+    grid-area: 2 / 2 / 4 / 3;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .play.task .stage .social-choice {
+    flex: none;
+    width: 100%;
+    min-height: 56px;
+    padding: 4px 8px;
+    font-size: 0.88rem;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 8px;
+    text-align: left;
+  }
+  .play.task .stage .social-q {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  .play.task .stage .social-choice .choice-pic {
+    order: 2;
+    flex: none;
+    width: 92px;
+  }
+  .play.task .stage .comic {
+    gap: 6px;
+  }
+  .play.task .stage .comic-panel {
+    min-height: 0;
+    height: 186px;
+    padding: 4px;
+  }
+  .play.task .stage .comic-bubble {
+    font-size: 0.75rem;
+    line-height: 1.15;
+    padding: 4px 6px;
+  }
+  .play.task .stage .comic-kid {
+    height: 100px;
+  }
+  .play.task .stage .comic-kid svg {
+    height: 100%;
+  }
+  .play.task .stage .comic-options {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .play.task .stage .comic-option {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    padding: 4px 6px;
+    font-size: 0.85rem;
+  }
+  .play.task .stage .chat {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+  .play.task .stage .phone {
+    width: 100%;
+    height: var(--room);
+    min-width: 0;
+  }
+  .play.task .stage .chat-replies {
+    min-width: 0;
+    gap: 6px;
+    justify-content: center;
+  }
+  .play.task .stage .chat-reply {
+    min-height: 48px;
+    padding: 4px 8px;
+    font-size: 0.88rem;
+  }
+  .play.task .stage .detective {
+    display: grid;
+    grid-template: auto auto / minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-content: center;
+    gap: 6px;
+  }
+  .play.task .stage .case-file {
+    grid-area: 1 / 1 / 3 / 2;
+    padding: 6px;
+    font-size: 0.85rem;
+    line-height: 1.2;
+  }
+  .play.task .stage .case-clues {
+    grid-area: 1 / 2;
+    min-width: 0;
+  }
+  .play.task .stage .case-cols {
+    grid-area: 2 / 2;
+    min-width: 0;
+    gap: 6px;
+  }
+  .play.task .stage .case-col {
+    min-width: 0;
+    padding: 4px;
+  }
+  .play.task .stage .case-col-btn {
+    width: 100%;
+    min-width: 0;
+    padding: 4px;
+    font-size: 0.82rem;
+  }
+  .play.task .stage .case-clue.now {
+    padding: 4px 8px;
+    font-size: 0.88rem;
+    line-height: 1.2;
+  }
+  .play.task .stage .case-hot,
+  .play.task .stage .case-what {
+    gap: 4px 8px;
+  }
+  .play.task .stage .case-thoughts {
+    grid-area: 1 / 2;
+    min-width: 0;
+    gap: 5px;
+  }
+  .play.task .stage .case-thought {
+    min-height: 46px;
+    padding: 3px 8px;
+    font-size: 0.82rem;
+    line-height: 1.15;
+  }
+  .play.task .stage .case-clue.placed {
+    padding: 2px 4px;
+    font-size: 0.68rem;
+    line-height: 1.1;
+    min-height: 0;
+  }
+  .play.task .stage .case-clue.placed .tok {
+    display: none;
+  }
+  .play.task .stage .case-col-btn .tok {
+    width: 24px;
+    height: 24px;
+  }
+  /* plans, stories and turns */
+  .play.task .stage .cp {
+    gap: 4px;
+    align-content: start;
+  }
+  .play.task .stage .cp-head {
+    gap: 6px;
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+  .play.task .stage .cp-news {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .play.task .stage .cp-talk {
+    flex: none;
+    width: 150px;
+    gap: 4px;
+  }
+  .play.task .stage .cp-say {
+    min-height: 44px;
+    padding: 2px 8px;
+    font-size: 0.85rem;
+  }
+  .play.task .stage .cp-rows {
+    gap: 3px;
+  }
+  .play.task .stage .cp-row > * {
+    min-height: 0;
+    padding-block: 1px;
+    font-size: 0.85rem;
+    line-height: 1.15;
+  }
+  .play.task .stage .cp-news > * {
+    padding: 3px 8px;
+    font-size: 0.85rem;
+    line-height: 1.2;
+  }
+  .play.task .stage .cp-fix .cp-talk {
+    flex-direction: column;
+  }
+  .play.task .stage .cp-fix .cp-say {
+    min-height: 44px;
+  }
+  .play.task .stage .cp-fix {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 92px;
+    gap: 4px 6px;
+  }
+  .play.task .stage .cp-fix .cp-head {
+    grid-column: 1 / -1;
+  }
+  .play.task .stage .cp-fix .cp-places {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 4px;
+  }
+  .play.task .stage .cp-places > button {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 2px;
+    font-size: 0.75rem;
+    line-height: 1.05;
+  }
+  .play.task .stage .cp-places .tok {
+    width: 24px;
+    height: 24px;
+  }
+  .play.task .stage .cp-fix .cp-heads {
+    font-size: 0.8rem;
+  }
+  .play.task .stage .cp-heads {
+    font-size: 0.8rem;
+    line-height: 1.1;
+  }
+  .play.task .stage .cp-boards {
+    align-self: start;
+    min-width: 0;
+  }
+  .play.task .stage .cp-places {
+    align-self: start;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .play.task .stage .cp-places .cp-room {
+    min-height: 44px;
+    padding: 2px 4px;
+    font-size: 0.7rem;
+    line-height: 1.05;
+    gap: 1px;
+    flex-flow: row wrap;
+  }
+  .play.task .stage .cp-places .cp-room .tok {
+    width: 18px;
+    height: 18px;
+  }
+  .play.task .stage .move {
+    grid-template: 1fr / 100px minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+  }
+  .play.task .stage .move-goal {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    padding: 6px;
+    font-size: 0.8rem;
+  }
+  .play.task .stage .move-goal .move-teddy {
+    width: 84px;
+    height: 84px;
+  }
+  .play.task .stage .move-phases {
+    gap: 3px;
+    font-size: 0.75rem;
+  }
+  .play.task .stage .move-slot {
+    min-height: 50px;
+    padding: 2px 6px;
+    font-size: 0.82rem;
+    line-height: 1.1;
+  }
+  .play.task .stage .move-act {
+    grid-area: 1 / 3;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .play.task .stage .move-card {
+    width: 100%;
+    min-height: 48px;
+    padding: 4px 8px;
+    font-size: 0.85rem;
+  }
+  .play.task .stage .move-steps {
+    grid-area: 1 / 2;
+    min-width: 0;
+  }
+  .play.task .stage .move-plan {
+    gap: 4px;
+  }
+  .play.task .stage .move-goal > * {
+    font-size: 0.8rem;
+    line-height: 1.2;
+  }
+  .play.task .stage .move-now {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  .play.task .stage .follow {
+    gap: 6px;
+  }
+  .play.task .stage .follow-says {
+    padding-block: 2px;
+  }
+  .play.task .stage .follow-place {
+    height: 116px;
+    min-height: 0;
+    padding: 2px;
+  }
+  .play.task .stage .follow-place svg {
+    max-height: 92px;
+  }
+  .play.task .stage .follow-mat {
+    flex-wrap: nowrap;
+    padding: 6px;
+  }
+  .play.task .stage .follow-thing {
+    width: 72px;
+    height: 72px;
+  }
+  .play.task .stage .follow-steps {
+    gap: 0 8px;
+    font-size: 0.8rem;
+    line-height: 1.15;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 0;
+  }
+  .play.task .stage .seq {
+    gap: 6px;
+  }
+  .play.task .stage .seq-title {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+  .play.task .stage .seq-slots > * {
+    height: 112px;
+    min-height: 0;
+    padding: 4px;
+  }
+  .play.task .stage .seq-cards {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .play.task .stage .seq-card {
+    flex: 0 1 120px;
+    min-width: 0;
+    width: auto;
+    padding: 4px;
+    font-size: 0.85rem;
+  }
+  .play.task .stage .seq-card > svg {
+    max-height: 74px;
+  }
+  .play.task .stage .seq-slots .slot > :is(svg, .pic, img) {
+    height: 44px;
+    width: 44px;
+    max-height: 44px;
+    flex: none;
+  }
+  .play.task .stage .seq-slots .slot {
+    gap: 1px;
+    font-size: 0.85rem;
+    line-height: 1.1;
+  }
+  .play.task .stage .seq-slots .slot .card-words {
+    font-size: 0.82rem;
+    line-height: 1.1;
+  }
+  .play.task .stage .retell {
+    gap: 5px;
+  }
+  .play.task .stage .retell-title {
+    margin: 0;
+  }
+  .play.task .stage .retell-face.big {
+    padding: 6px;
+  }
+  .play.task .stage .retell-face.big .retell-kid {
+    height: auto;
+    width: calc((var(--room) - 160px) * 0.7);
+  }
+  .play.task .stage .retell-face.big .pic {
+    max-height: calc(var(--room) - 150px);
+  }
+  .play.task .stage .retell-map {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+    gap: 4px;
+    padding: 4px;
+    width: 100%;
+  }
+  .play.task .stage .retell-map > * {
+    min-width: 0;
+    width: auto;
+    min-height: 0;
+    padding: 3px;
+    font-size: 0.72rem;
+    line-height: 1.1;
+  }
+  .play.task .stage .retell-map .slot-empty {
+    min-height: 40px;
+    height: 40px;
+  }
+  .play.task .stage .retell-map .retell-face {
+    flex-direction: column;
+    gap: 1px;
+  }
+  .play.task .stage .retell-map .retell-kid,
+  .play.task .stage .retell-map .retell-face .pic {
+    width: 30px;
+  }
+  .play.task .stage .retell-cards {
+    gap: 5px;
+  }
+  .play.task .stage .retell-card {
+    min-height: 48px;
+    padding: 3px 8px;
+    font-size: 0.8rem;
+    line-height: 1.15;
+  }
+  .play.task .stage .retell-card .retell-kid,
+  .play.task .stage .retell-card .retell-face .pic {
+    width: 32px;
+  }
+  .play.task .stage .retell-map.tell li {
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .play.task .stage .retell-map.tell .retell-face {
+    flex-direction: column;
+    width: 100%;
+    font-size: 0.74rem;
+    line-height: 1.15;
+    text-align: center;
+  }
+  .play.task .stage .retell-map.tell .retell-words {
+    min-width: 0;
+    width: 100%;
+    font-size: 0.74rem;
+  }
+  .play.task .stage .retell-map.tell .retell-slot {
+    width: 100%;
+    font-size: 0.74rem;
+    white-space: normal;
+  }
+  .play.task .stage .retell-big {
+    padding: 6px 12px;
+  }
+  .play.task .stage .retell-big .retell-face .pic,
+  .play.task .stage .retell-big svg {
+    max-height: 84px;
+  }
+  .play.task .stage .story {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+  }
+  .play.task .stage .story-page {
+    padding: 6px 10px;
+  }
+  .play.task .stage .story-pic {
+    height: auto;
+    padding: 4px;
+  }
+  .play.task .stage .story-text {
+    font-size: 0.95rem;
+  }
+  .play.task .stage .story-choices {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .play.task .stage .story-choice {
+    flex: 1 1 66px;
+    min-width: min-content;
+    width: auto;
+    padding: 4px 1px;
+    font-size: 0.8rem;
+  }
+  .play.task .stage .story-kid {
+    width: 62px;
+  }
+  .play.task .stage .story > * {
+    min-width: 0;
+  }
+  .play.task .stage .story-choice > svg {
+    max-width: 100%;
+  }
+  .play.task .stage .model {
+    gap: 5px;
+  }
+  .play.task .stage .model-title {
+    margin: 0;
+  }
+  .play.task .stage .model-teddy {
+    height: 140px;
+  }
+  .play.task .stage .model-step {
+    padding: 6px;
+    gap: 2px;
+    font-size: 1rem;
+  }
+  .play.task .stage .model-pic {
+    width: 74px;
+    height: auto;
+  }
+  .play.task .stage .model-buttons :is(.soft-btn, .big-btn) {
+    min-height: 48px;
+    padding-block: 4px;
+  }
+  .play.task .stage .model-dots {
+    margin-top: 12px;
+  }
+  .play.task .stage .model-done {
+    grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+    gap: 4px;
+    padding: 4px;
+  }
+  .play.task .stage .model-done > * {
+    min-width: 0;
+    padding: 3px;
+    font-size: 0.72rem;
+    line-height: 1.1;
+    min-height: 58px;
+    max-height: 84px;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .play.task .stage .model-done .pic {
+    max-height: 34px;
+  }
+  .play.task .stage .model-cards {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .play.task .stage .model-card {
+    flex: 0 1 31%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 3px 6px;
+    font-size: 0.8rem;
+    line-height: 1.15;
+  }
+  .play.task .stage .model-card .pic {
+    max-height: 38px;
+  }
+  .play.task .stage .turns {
+    grid-template-columns: 112px minmax(0, 1fr) 112px;
+    gap: 6px;
+  }
+  .play.task .stage .turns-tray {
+    min-width: 0;
+    width: 100%;
+    padding: 4px;
+    font-size: 0.88rem;
+  }
+  .play.task .stage .turns-pile {
+    width: 100%;
+  }
+  .play.task .stage .turns-build {
+    width: 100%;
+    min-width: 0;
+  }
+  .play.task .stage .turns-build.tower {
+    height: calc(var(--room) - 60px);
+    min-height: 0;
+  }
+  .play.task .stage .turns-pass {
+    grid-column: 1 / -1;
+    min-height: 46px;
+    padding-block: 2px;
+  }
+  .play.task .stage .turns-pile .turns-piece {
+    width: 100%;
+    height: 40px;
+  }
+  .play.task .stage .turns-build.train .turns-piece.stacked {
+    flex: 0 1 60px;
+    min-width: 0;
+    width: auto;
+  }
+  .play.task .stage .turns-build.tower .turns-piece.stacked {
+    height: 36px;
+  }
+  .play.task .stage .turns-build.train .turns-stack {
+    max-width: 100%;
+    justify-content: center;
+  }
+  .play.task .stage .post {
+    gap: 6px;
+  }
+  .play.task .stage .post-sign {
+    padding: 3px 14px;
+  }
+  .play.task .stage .post-belt {
+    padding: 4px 12px;
+  }
+  .play.task .stage .post-parcel.first {
+    width: 74px;
+  }
+  .play.task .stage .post-bag {
+    padding: 4px;
+  }
+  .play.task .stage .post-parcel.first svg {
+    width: 48px;
+    height: 48px;
+  }
+  .play.task .stage .sort {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+  }
+  .play.task .stage .sort .sort-item {
+    width: 130px;
+  }
+  .play.task .stage .sort .sort-item .thing {
+    width: 130px;
+    height: 130px;
+  }
+  .play.task .stage .sort .sort-item > :not(.thing) {
+    max-width: 134px;
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  .play.task .stage .pack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    justify-items: center;
+  }
+  .play.task .stage .pack-list {
+    padding: 4px 10px;
+  }
+  .play.task .stage .pack-need {
+    width: 46px;
+    height: 46px;
+  }
+  .play.task .stage .pack-room {
+    grid-template-columns: minmax(0, 1fr) 140px;
+    gap: 8px;
+    align-items: center;
+  }
+  .play.task .stage .pack-shelf {
+    gap: 6px;
+    padding: 6px;
+  }
+  .play.task .stage .pack-thing {
+    width: 60px;
+    height: 60px;
+  }
+  .play.task .stage .pack-close {
+    min-height: 46px;
+    padding-block: 2px;
+  }
+  .play.task .stage .pack-bag {
+    width: 100%;
+  }
+  /* making, maps and machines */
+  .play.task .stage .mon {
+    gap: 5px;
+  }
+  .play.task .stage .mon-order {
+    padding: 3px 12px;
+    font-size: 0.95rem;
+  }
+  .play.task .stage .mon-main {
+    flex-wrap: nowrap;
+  }
+  .play.task .stage .mon-stage {
+    flex: 0 0 150px;
+    min-width: 0;
+  }
+  .play.task .stage .mon-stage svg {
+    max-height: 170px;
+  }
+  .play.task .stage .mon-wake {
+    min-height: 48px;
+    padding: 4px 10px;
+    font-size: 0.95rem;
+  }
+  .play.task .stage .mon-parts {
+    flex: 1 1 0;
+    width: auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .play.task .stage .mon-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 6px;
+  }
+  .play.task .stage .mon-group > b {
+    width: 48px;
+    font-size: 0.8rem;
+  }
+  .play.task .stage .mon-group button {
+    min-height: 40px;
+    padding: 1px 6px 1px 2px;
+    font-size: 0.82rem;
+  }
+  .play.task .stage .mos {
+    flex-wrap: nowrap;
+    gap: 10px;
+    justify-content: center;
+  }
+  .play.task .stage .mos-card {
+    flex: none;
+    padding: 6px;
+    width: 96px;
+    font-size: 0.82rem;
+  }
+  .play.task .stage .mos-window {
+    width: auto;
+    flex: none;
+  }
+  .play.task .stage .mos-window::before {
+    width: calc(var(--room) - 60px);
+    height: 30px;
+  }
+  .play.task .stage .mos-grid.big {
+    width: calc(var(--room) - 60px);
+  }
+  .play.task .stage .mos-pane {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .play.task .stage .mos-tools {
+    flex: 0 1 116px;
+    min-width: 0;
+  }
+  .play.task .stage .mos-pots {
+    gap: 5px;
+    min-width: 0;
+    width: 100%;
+  }
+  .play.task .stage .mos-pot {
+    min-height: 46px;
+    width: 100%;
+    min-width: 0;
+    padding-inline: 6px;
+    font-size: 0.85rem;
+  }
+  .play.task .stage .mos-sun {
+    width: 100%;
+    padding: 6px;
+    font-size: 0.9rem;
+    min-height: 48px;
+  }
+  .play.task .stage .map {
+    display: grid;
+    grid-template: 1fr / minmax(112px, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+  }
+  .play.task .stage .map-clue {
+    grid-area: 1 / 1;
+    min-width: 0;
+    padding: 6px 8px;
+    font-size: 0.88rem;
+    line-height: 1.25;
+  }
+  .play.task .stage .map-grid {
+    grid-area: 1 / 2;
+    width: min(calc((var(--room) - 4px) * 1.2), calc(100vw - 330px));
+    padding: 6px;
+    gap: 3px;
+  }
+  .play.task .stage .bot-game {
+    flex-wrap: nowrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .play.task .stage .bot-board {
+    flex: none;
+    width: min(48%, calc(var(--room) * var(--cols) / var(--rows)));
+  }
+  .play.task .stage .bot-side {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 6px;
+  }
+  .play.task .stage .bot-plan {
+    width: 100%;
+  }
+  .play.task .stage .bot-cards {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+  .play.task .stage .bot-card {
+    width: auto;
+    min-width: 48px;
+    height: 60px;
+    padding: 2px 4px;
+    font-size: 0.78rem;
+  }
+  .play.task .stage .lt {
+    flex-wrap: nowrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .play.task .stage .lt-ask {
+    flex: 0 0 150px;
+    min-width: 0;
+    width: 150px;
+    gap: 6px;
+  }
+  .play.task .stage .lt-says {
+    width: 100%;
+    padding: 6px;
+    font-size: 0.85rem;
+  }
+  .play.task .stage .lt-still {
+    width: 100%;
+    padding: 2px 8px;
+  }
+  .play.task .stage .lt-room {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+  }
+  .play.task .stage .lt-spot {
+    height: 76px;
+    min-height: 0;
+    padding: 4px;
+  }
+  .play.task .stage .lt-count {
+    position: absolute;
+    left: auto;
+    right: 12px;
+    top: 4px;
+    width: auto;
+    font-size: 0.8rem;
+  }
+  .play.task .stage .tl-wall {
+    height: 76px;
+    min-height: 0;
+  }
+  .play.task .stage .tl-floor {
+    padding-block: 0;
+  }
+  .play.task .stage .lostdesk {
+    gap: 5px;
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+  .play.task .stage .lost-mine {
+    padding: 4px;
+    height: 76px;
+  }
+  .play.task .stage .lost-mine svg {
+    max-height: 52px;
+  }
+  .play.task .stage .lost-form {
+    padding: 4px 8px;
+    font-size: 0.88rem;
+  }
+  .play.task .stage .lost-bell {
+    height: auto;
+    min-height: 60px;
+    padding: 4px;
+  }
+  .play.task .stage .lost-chips {
+    gap: 5px;
+  }
+  .play.task .stage .lost-chip {
+    min-height: 44px;
+    padding: 1px 6px 1px 2px;
+    font-size: 0.8rem;
+    gap: 3px;
+  }
+  .play.task .stage .lost-shelf {
+    gap: 2px;
+  }
+  .play.task .stage .lost-mine .lab-chip {
+    max-width: 100%;
+    padding: 2px 4px;
+    font-size: 0.68rem;
+    letter-spacing: 0;
+  }
+  .play.task .stage .stall {
+    grid-template: auto auto auto / minmax(0, 0.9fr) minmax(0, 1.2fr);
+    align-content: center;
+    align-items: center;
+    gap: 4px 10px;
+  }
+  .play.task .stage .stall .stall-main {
+    grid-area: 1 / 1 / 4 / 2;
+  }
+  .play.task .stage .stall .stall-sentence,
+  .play.task .stage .stall .stall-tiles {
+    grid-column: 2;
+  }
+  .play.task .stage .stall-sentence {
+    gap: 3px 5px;
+    font-size: 0.95rem;
+  }
+  .play.task .stage .stall-slot {
+    min-width: 54px;
+    min-height: 40px;
+  }
+  .play.task .stage .stall-tiles {
+    gap: 4px;
+  }
+  .play.task .stage .stall-tile {
+    min-height: 44px;
+    padding: 1px 8px 1px 3px;
+    font-size: 0.85rem;
+  }
+  .play.task .stage .stall-tile .tok {
+    width: 30px;
+    height: 30px;
+  }
+  .play.task .stage .stall .stall-sentence {
+    grid-area: 2 / 2;
+  }
+  .play.task .stage .stall .stall-tiles {
+    grid-area: 3 / 2;
+  }
+  .play.task .stage .stall .stall-check {
+    grid-area: 1 / 2;
+  }
+  .play.task .stage .stall-check button {
+    min-height: 44px;
+    padding: 3px 8px;
+    font-size: 0.88rem;
+  }
+  .play.task .stage .stall-ask {
+    right: 0;
+    max-width: 46%;
+    min-width: 0;
+    padding: 3px 5px;
+    font-size: 0.72rem;
+    line-height: 1.1;
+    gap: 2px;
+    min-height: 44px;
+  }
+  .play.task .stage .stall-ask .stall-btn-pic {
+    width: 15px;
+    height: 15px;
+  }
+  .play.task .stage .pup {
+    gap: 5px;
+  }
+  .play.task .stage .pup-top {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .play.task .stage .pup-picture {
+    flex: none;
+    width: 190px;
+    padding: 4px;
+    font-size: 0.85rem;
+  }
+  .play.task .stage .pup-theatre {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100px;
+    min-height: 0;
+  }
+  .play.task .stage .pup-cards {
+    gap: 5px;
+  }
+  .play.task .stage .pup-card,
+  .play.task .stage .pup-show {
+    min-height: 46px;
+    padding-block: 2px;
+  }
+  .play.task .stage .pup-slot {
+    min-height: 48px;
+  }
+  .play.task .stage .pup-scene {
+    transform: scale(0.8);
+  }
+  .play.task .stage .ms {
+    gap: 6px;
+  }
+  .play.task .stage .ms-room-box {
+    height: 122px;
+  }
+  .play.task .stage .ms-choice {
+    min-height: 0;
+    height: 148px;
+    padding: 6px;
+  }
+  .play.task .stage .ms-paper {
+    width: 100%;
+    min-width: 0;
+    gap: 6px;
+  }
+  .play.task .stage .ms-part {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    height: auto;
+  }
+  .play.task .stage .ms-part svg {
+    width: 100%;
+    height: auto;
+  }
+  .play.task .stage .memgrid {
+    gap: 5px;
+  }
+  .play.task .stage .grid-board {
+    width: calc(var(--room) - 84px);
+    min-width: 0;
+  }
+  .play.task .stage .memgrid .big-btn {
+    min-height: 48px;
+    padding-block: 4px;
+  }
+  .play.task .stage .worries {
+    gap: 6px;
+  }
+  .play.task .stage .worries .worry-meter {
+    position: static;
+    flex-direction: row;
+    justify-self: end;
+    align-self: flex-end;
+    gap: 6px;
+  }
+  .play.task .stage .worry-card {
+    padding: 2px 14px;
+    font-size: 1rem;
+  }
+  .play.task .stage .worry-card svg {
+    max-height: 56px;
+  }
+  .play.task .stage .worry-jars {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .play.task .stage .worry-jar {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    min-height: 0;
+    padding: 6px;
+    font-size: 0.88rem;
+    line-height: 1.15;
+  }
+  .play.task .stage .worry-jar svg {
+    max-height: 80px;
+  }
+  .play.task .stage .worry-plans {
+    gap: 6px;
+  }
+  .play.task .stage .worry-plan {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    padding: 4px;
+    font-size: 0.85rem;
+  }
+  .play.task .stage .worry-plan svg {
+    max-height: 70px;
+  }
+  .play.task .stage .worry-middle {
+    min-height: 0;
+    gap: 4px;
+  }
+  .play.task .stage .worry-bars {
+    flex-direction: row;
+  }
+  .play.task .stage .planner {
+    gap: 4px 8px;
+  }
+  .play.task .stage .plan-slot {
+    min-height: 30px;
+    padding-block: 0;
+  }
+  .play.task .stage .chef {
+    gap: 6px;
+  }
+  .play.task .stage .chef-counter {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+  .play.task .stage .chef-guest {
+    flex-direction: row;
+    padding: 4px 8px;
+  }
+  .play.task .stage .chef-talk svg {
+    max-height: 74px;
+  }
+  .play.task .stage .chef-face {
+    width: 56px;
+    height: 56px;
+  }
+  .play.task .stage .chef-plate {
+    height: 74px;
+  }
+  .play.task .stage .chef-plate .tok {
+    width: 40px;
+    height: 40px;
+  }
+  .play.task .stage .chef-msg {
+    min-height: 54px;
+    padding: 2px 6px;
+  }
+  .play.task .stage .chef-cards {
+    gap: 5px;
+  }
+  .play.task .stage .plan-card {
+    min-height: 0;
+    padding: 4px 8px;
+    font-size: 0.85rem;
+  }
+  .play.task .stage .plan-day {
+    grid-template-rows: repeat(8, minmax(30px, auto));
+    gap: 2px 6px;
+    padding-bottom: 14px;
+  }
+  .play.task .stage .plan-block {
+    padding-block: 2px;
+    min-height: 0;
+  }
+  .play.task .stage .form-gap {
+    min-height: 38px;
+  }
+  .play.task .stage .string {
+    flex-wrap: nowrap;
+  }
+  .play.task .stage .pattern {
+    gap: 8px;
+  }
+  .play.task .stage .bead-box {
+    flex-wrap: nowrap;
+    padding: 6px;
+    gap: 6px;
+  }
+  .play.task .stage .bead-choice {
+    flex: 0 1 104px;
+    min-width: 0;
+    padding: 6px 4px;
+  }
+  .play.task .stage .social.doing {
+    grid-template: auto / minmax(0, 1fr) auto;
+  }
+  .play.task .stage .social.doing .social-scene {
+    grid-area: auto;
+    min-width: 0;
+  }
+  .play.task .stage .social-result {
+    grid-column: 1 / -1;
+    padding: 2px 10px;
+    font-size: 0.85rem;
+  }
+  .play.task .stage .social-prop svg,
+  .play.task .stage .social-tower {
+    max-height: calc(var(--room) - 120px);
+  }
+  .play.task .stage .social-tool {
+    width: 80px;
+    height: 80px;
+  }
+  .play.task .stage .md {
+    gap: 4px;
+  }
+  .play.task .stage .md-strip {
+    gap: 4px;
+    padding: 2px;
+  }
+  .play.task .stage .md-strip > * {
+    height: auto;
+    min-height: 44px;
+    flex-direction: row;
+    padding: 2px 6px;
+    font-size: 0.78rem;
+    line-height: 1.1;
+    gap: 4px;
+  }
+  .play.task .stage .md-strip .tok {
+    width: 30px;
+    height: 30px;
+  }
+  .play.task .stage .md-face {
+    width: 46px;
+    height: 66px;
+  }
+  .play.task .stage .md-listener {
+    gap: 8px;
+  }
+  .play.task .stage .md-bubble {
+    padding: 4px 12px;
+    font-size: 0.95rem;
+  }
+  .play.task .stage .md-question .md-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .play.task .stage .md-question .md-card {
+    height: auto;
+    min-height: 58px;
+    padding: 3px;
+    font-size: 0.8rem;
+    line-height: 1.1;
+    gap: 1px;
+  }
+  .play.task .stage .md-question .md-card .tok {
+    width: 34px;
+    height: 34px;
+  }
+  .play.task .stage .md-card {
+    padding: 4px;
+    font-size: 0.88rem;
+    line-height: 1.15;
+    min-height: 0;
+    gap: 3px;
+  }
+  .play.task .stage .md-card .md-words {
+    font-size: 0.88rem;
+    line-height: 1.15;
+  }
+  .play.task .stage .wd-code {
+    padding: 6px;
+  }
+  .play.task .stage .thermo.rated {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+  }
+  .play.task .stage .thermo.rated > .thermo-scene {
+    display: none;
+  }
+  .play.task .stage .thermo.rated > .thermo-meter {
+    grid-area: 1 / 1;
+  }
+  .play.task .stage .thermo.rated > :not(.thermo-meter):not(.thermo-scene) {
+    grid-area: 1 / 2;
+    width: 100%;
+    min-width: 0;
+    padding: 6px;
+    gap: 6px;
+  }
+  .play.task .stage .thermo.rated .thermo-step {
+    font-size: 0.85rem;
+    padding-inline: 4px;
+    min-width: 0;
+    width: 100%;
+  }
+  .play.task .stage .thermo.rated .thermo-marker {
+    display: none;
+  }
+  .play.task .stage .thermo > * {
+    min-width: 0;
+  }
+  .play.task .stage .thermo-cards > * {
+    min-width: 0;
+  }
+  .play.task .stage .thermo-card {
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+    padding: 4px;
+  }
+  .play.task .stage .thermo-card :is(span, b) {
+    font-size: 0.8rem;
+    line-height: 1.12;
+  }
+  .play.task .stage .thermo-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-width: 0;
+    gap: 5px;
+  }
+  .play.task .stage .thermo-card .cope-pic {
+    max-width: 92px;
+  }
+  .play.task .stage .th-plan {
+    width: 100%;
+    min-width: 0;
+    gap: 4px;
+  }
+  .play.task .stage .th-plan > * {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+  }
+  .play.task .stage .ec {
+    gap: 6px;
+  }
+  .play.task .stage .ec-table {
+    width: 100%;
+    justify-content: center;
+  }
+  .play.task .stage .ec-seat {
+    flex: 0 1 150px;
+    min-width: 0;
+    width: auto;
+  }
+  .play.task .stage .ec-set .ec-seat {
+    height: 180px;
+  }
+  .play.task .stage .ec-seat svg {
+    max-width: 100%;
+  }
+  .play.task .stage .ec-side {
+    gap: 8px;
+  }
+  .play.task .stage .ec-stack {
+    width: 90px;
+    height: auto;
+    min-height: 60px;
+    padding: 2px;
+  }
+  .play.task .stage .ec-stack svg {
+    max-height: 46px;
+  }
+  .play.task .stage .ec-check {
+    min-height: 52px;
+    padding: 4px 14px;
+    font-size: 1rem;
+  }
+  .play.task .stage .detective.sorted {
+    grid-template: auto / minmax(0, 0.9fr) minmax(0, 1fr);
+  }
+  .play.task .stage .detective.sorted .case-file {
+    grid-area: 1 / 1;
+    align-self: start;
+  }
+  .play.task .stage .detective.sorted .case-cols {
+    grid-area: 2 / 1 / 3 / 3;
+    gap: 4px;
+  }
+  .play.task .stage .detective.sorted .case-col-btn {
+    min-height: 0;
+  }
+  .play.task .stage .detective.sorted .case-clue.placed {
+    font-size: 0.66rem;
+  }
+  .play.task .stage .detective.sorted .case-hot,
+  .play.task .stage .detective.sorted .case-what {
+    font-size: 0.82rem;
+    line-height: 1.2;
+  }
+  .play.task .stage .slot .seq-card svg,
+  .play.task .stage .seq-slots > * svg {
+    max-height: 60px;
+  }
+  .play.task .stage .brk-task-done {
+    min-height: 0;
+  }
+  .play.task .stage .brk {
+    gap: 6px;
+  }
+  .play.task .stage .brk-place {
+    min-height: 0;
+    height: calc(var(--room) - 118px);
+  }
+  .play.task .stage .brk-teddy {
+    width: 100px;
+    height: 134px;
+  }
+  .play.task .stage .brk-rests {
+    padding: 4px;
+    gap: 8px;
+  }
+  .play.task .stage .brk-rest {
+    min-height: 0;
+    padding: 4px 10px;
+    font-size: 0.9rem;
+  }
+  .play.task .stage .brk-rest svg {
+    max-height: 56px;
+  }
+  .play.task .stage .phase-float .worry-middle {
+    height: 150px;
+    flex-direction: row;
+    justify-content: center;
+  }
+  .play.task .stage .phase-float .worry-balloon {
+    height: 130px;
+    width: 76px;
+    flex: none;
+  }
+  .play.task .stage .till-screen {
+    height: auto;
+    align-self: center;
+  }
+  .play.task .stage .thermo:not(.rated) {
+    grid-template: 1fr / minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 8px;
+  }
+  .play.task .stage .thermo:not(.rated) > .thermo-scene {
+    grid-area: 1 / 1;
+    min-width: 0;
+    padding: 6px;
+  }
+  .play.task .stage .thermo:not(.rated) > .thermo-meter {
+    grid-area: 1 / 2;
+    min-width: 0;
+  }
+  .play.task .stage .thermo-text {
+    min-width: 0;
+    font-size: 0.92rem;
+    line-height: 1.2;
+  }
+  .play.task .stage .plan-tray {
+    gap: 4px;
+  }
+}
