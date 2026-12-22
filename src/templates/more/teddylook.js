@@ -31,7 +31,7 @@ const TOYS = [
 ];
 // Ages 8–12 play in a club room: a friend leaves something of theirs in a crate and goes to lunch.
 const CLUB = {
-  places: { red: 'red crate', blue: 'blue crate', basket: 'basket' },
+  places: { red: 'red crate', blue: 'blue crate' },
   things: [
     ['headphones', 'headphones'],
     ['water-bottle', 'water bottle'],
@@ -306,6 +306,6 @@ const club = t => t.room === 'club';
 const who = t => (club(t) ? KIDS.find(k => k.id === t.kid)?.name || 'Leo' : tr('Teddy'));
 const own = t => tr`${who(t)}’s`;
 function name(t, id) {
-  if (club(t)) return CLUB.places[id] || id;
+  if (club(t) && id !== 'basket') return CLUB.places[id] || id;
   return PLACES.find(p => p.id === id)?.name || id;
 }

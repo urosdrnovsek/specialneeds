@@ -4,7 +4,7 @@
 // wrong tags, and the child fixes them. Holding a rule in mind while scanning, ignoring near misses,
 // and checking one’s own work: selective attention and self-monitoring.
 import { term } from '../../data/terms.js';
-import { tr, localize, trn } from '../../core/i18n.js';
+import { tr, localize, trn, english } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
@@ -21,8 +21,16 @@ export const RULES = {
   'pink-triangle-up': ['pink', 'triangle', 'up']
 };
 localize(RULES, '*');
-const ruleWords = ([c, s, d]) =>
-  `${term(c)} ${term(s + 's')}${d ? ' ' + tr('pointing {d}', { d: term(d) }) : ''}`;
+// Whole phrases: colours agree with their shape, and stand before or after it, by language.
+const RULE_WORDS = {
+  'amber-triangle-up': 'amber triangles pointing up',
+  'teal-circle': 'teal circles',
+  'pink-diamond': 'pink diamonds',
+  'teal-triangle-down': 'teal triangles pointing down',
+  'amber-square': 'amber squares',
+  'pink-triangle-up': 'pink triangles pointing up'
+};
+localize(RULE_WORDS, '*');
 
 export const icon = `<svg viewBox="0 0 64 64" aria-hidden="true" class="act-icon"><rect x="4" y="8" width="56" height="44" rx="6" fill="#0f2238" stroke="#2ec4b6" stroke-width="3"/><path d="M16 38L22 26L28 38Z" fill="#ffb347"/><circle cx="40" cy="32" r="6" fill="#2ec4b6"/><circle cx="22" cy="33" r="11" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="22" y="54" width="20" height="5" rx="2" fill="#2ec4b6"/></svg>`;
 
@@ -67,7 +75,14 @@ export default {
       if (!fits(sig, rule)) signals.push(sig);
     }
     const list = r.shuffle(signals).map((x, i) => ({ ...x, i, yes: fits(x, rule) }));
-    return { target, rule, words: ruleWords(rule), list, tags: [], checked: false };
+    return {
+      target,
+      rule,
+      words: RULE_WORDS[target] || RULE_WORDS['teal-circle'],
+      list,
+      tags: [],
+      checked: false
+    };
   },
   say: t =>
     t.checked
@@ -77,7 +92,7 @@ export default {
     const miss = t.list.find(x => x.yes && !t.tags.includes(x.i));
     const extra = t.list.find(x => !x.yes && t.tags.includes(x.i));
     if (extra) return tr('That glowing tag does not fit the rule. Tap it to remove the tag.');
-    if (miss) return tr`This one is a ${t.words.replace(/s( |$)/, '$1')}. Tag it.`;
+    if (miss) return tr`This one is a ${english() ? t.words.replace(/s( |$)/, '$1') : tr(t.target)}. Tag it.`;
     return tr('All tagged. Run the check.');
   },
   cue(t) {

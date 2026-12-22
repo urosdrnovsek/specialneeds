@@ -626,6 +626,8 @@ a7053ea7	All three found at {0}. Great looking, explorer!	src/templates/explorer
 e0b032ee	All tidy! You checked the light before every move.	src/templates/more/lights.js
 7382b0b3	All your blocks are on the table	src/templates/barrier.js
 ef4bfd1e	amber	src/data/terms.js
+f2321ce4	amber squares	src/templates/lab/scanner.js
+fd0cbfad	amber triangles pointing up	src/templates/lab/scanner.js
 bf2e1bed	amber-square	src/data/goals.js
 cde0e496	amber-triangle-up	src/data/goals.js
 1a0ebdb2	an 	src/templates/more/wordweb.js
@@ -2259,6 +2261,8 @@ b0f7f128	pink	src/data/terms.js
 54076359	Pink	src/templates/tenframe.js
 5b4e3f23	pink cake	src/templates/tenframe.js
 25557214	pink cakes	src/templates/tenframe.js
+9a4246f3	pink diamonds	src/templates/lab/scanner.js
+a144d703	pink triangles pointing up	src/templates/lab/scanner.js
 7b616433	pink-diamond	src/data/goals.js
 eb4d6cca	pink-triangle-up	src/data/goals.js
 1f6ccd2b	pizza	src/data/goals.js src/templates/fun/robochef.js
@@ -2960,6 +2964,8 @@ b141f0cf	Teaching word meanings directly and using them in play helps vocabulary
 7e4704df	Teaching word meanings directly, with pictures and repeated use, helps young children learn words (Marulis & Neuman, 2010).	src/data/goals.js
 a7df36c6	Teaching word meanings directly, with pictures, real things and repeated chances to use them, helps young children learn words (Marulis & Neuman, 2010, a review of 67 studies). The words still need to be used in everyday life.	src/data/goals.js
 03e06c4b	teal	src/data/terms.js
+57b1a9aa	teal circles	src/templates/lab/scanner.js
+9600314c	teal triangles pointing down	src/templates/lab/scanner.js
 a82a2a9d	teal-circle	src/data/goals.js
 81e74b11	teal-triangle-down	src/data/goals.js
 d25187dc	team	src/data/goals.js
@@ -3031,7 +3037,9 @@ a79b5f30	Teddy spins {0}, to {1}. Your turn!	src/templates/track.js
 5b833ec6	Teddy spun {0}, to {1}. 	src/templates/track.js
 1f60d0fd	Teddy squeezes the soft ball.	src/templates/breakcard.js
 bc39d7a3	Teddy squeezes the soft pillow.	src/templates/calm.js
-d87c366c	Teddy stopped. Ask for more {0}!	src/templates/ask.js
+921dd1b2	Teddy stopped. Ask for more apples!	src/templates/ask.js
+7ec7d19f	Teddy stopped. Ask for more balloons!	src/templates/ask.js
+019714b9	Teddy stopped. Ask for more blocks!	src/templates/ask.js
 4aa8990d	Teddy takes the {0} block off.	src/templates/barrierwhich.js
 dc5abfce	Teddy turns the cap. It opens. Here is your drink.	src/templates/help.js
 ba1ec18b	Teddy twists the lid. Pop! Here is your cookie.	src/templates/help.js

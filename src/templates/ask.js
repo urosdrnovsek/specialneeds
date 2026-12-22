@@ -62,6 +62,7 @@ export const MORE = {
   'building-block': {
     kind: 'tower',
     start: 'Let’s build a tower as tall as Teddy! Ask for more blocks.',
+    again: 'Teddy stopped. Ask for more blocks!',
     end: 'The tower is as tall as Teddy! Knock it down!',
     endTap: 'Knock the tower down',
     done: 'CRASH! The tower falls down.'
@@ -69,6 +70,7 @@ export const MORE = {
   balloon: {
     kind: 'bunch',
     start: 'Teddy wants lots of balloons. Ask for more balloons!',
+    again: 'Teddy stopped. Ask for more balloons!',
     end: 'Teddy has lots of balloons! Tap Teddy to float up.',
     endTap: 'Let Teddy float up',
     done: 'Whoosh! Teddy floats up with the balloons.'
@@ -76,13 +78,13 @@ export const MORE = {
   apple: {
     kind: 'basket',
     start: 'Let’s fill Teddy’s basket with apples. Ask for more apples!',
+    again: 'Teddy stopped. Ask for more apples!',
     end: 'The basket is full! Give the basket to Teddy.',
     endTap: 'Give the basket to Teddy',
     done: 'Teddy says: “Thank you! Apples for everyone!”'
   }
 };
 localize(MORE, '*');
-const plural = id => `${label(id)}s`;
 
 export default {
   id: 'ask',
@@ -118,11 +120,7 @@ export default {
   },
   say(t) {
     if (t.more)
-      return t.phase === 'end'
-        ? MORE[t.target].end
-        : t.count
-          ? tr`Teddy stopped. Ask for more ${plural(t.target)}!`
-          : MORE[t.target].start;
+      return t.phase === 'end' ? MORE[t.target].end : t.count ? MORE[t.target].again : MORE[t.target].start;
     if (t.phase === 'check') return tr`Teddy gave you the ${label(t.given)}. Is that what you wanted?`;
     if (t.phase === 'play') return PLAY[t.target].go;
     return tr('Which toy do you want to play with? Ask Teddy with the board.');

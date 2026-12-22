@@ -3811,3 +3811,8 @@ span.wd-letter .wd-dot {
     font-size: 0.8rem;
   }
 }
+
+/* Capital letters on every word are an English habit: "Boca Za Vodu" is wrong elsewhere. */
+html:not([lang='en']) :is(.budget-list, .thing-name, .aac, .calm-card, .mos-pot) {
+  text-transform: none;
+}
