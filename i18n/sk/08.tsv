@@ -1,0 +1,94 @@
+# Market stall, puppet show and the page description (their inflected words: src/data/grammar.js)
+313968ab	„{0}“ hovorí, čo niekto robí: patrí na zelené miesto.
+81869505	„{0}“ hovorí, kto. Na zelené miesto patrí slovo, čo niekto robí.
+104890f5	{0} Opýtaj sa Macka
+1b132c14	{0} Zmeniť slová
+2a35db3f	{0} chce {1}
+b90327f8	{0} chce práve toto. Opýtaš sa Macka?
+2e93026f	{0} Áno, to je ono
+35430ed3	▶ Ukázať
+804468ad	Bublina kamaráta ukazuje, čo chce; dieťa poprosí presne o to.
+d545b898	Obrázok ukazuje, čo sa stalo (pes naháňa mačku). Dieťa skladá vetu z kartičiek na farebných miestach: oranžové pre toho, kto niečo robí, zelené pre činnosť, modré pre toho, komu sa to deje. Potom bábky zahrajú presne túto vetu, takže po výmene zvierat mačka naháňa psa. Slovo na svojom mieste dostane správnu koncovku (mačka, mačku). Vek 3–5 skladá „kto + čo robí“, 5–8 „kto + čo robí + koho“ a 8–12 aj obrátené vety („Mačku naháňa pes“), v ktorých prvé slovo nie je ten, kto niečo robí.
+8e0ac806	Zahrajte vety s hračkami: „Medveď šteklí kačku.“ Potom vymeňte: „Kačka šteklí medveďa!“
+94bdf56b	Prosí opisnými slovami (5–8)
+609807f7	Zlož vetu a stlač Ukázať
+1b30b553	Zloží prosbu so slovami pre veľkosť, farbu a neskôr počet a od predavača dostane presne to, čo slová hovoria. V „Moja voľba“ dieťa poprosí o to, čo chce, a skontroluje, čo Macko priniesol; v „Podľa objednávky“ poprosí o to, čo chce kamarát.
+02bb9706	Skladá vety, ktoré hovoria, kto čo urobil
+a5e470a6	Môžem dostať {0}, prosím?
+cde25564	Ak chceš, zmeň slovo a potom sa opýtaj Macka.
+d9e8c75f	Zmeň slová a znova sa opýtaj Macka.
+dc63e3ec	Vyber farbu.
+891b1aee	Vyber veľké alebo malé.
+5c2065af	Vyber, koľko.
+0ab210bb	Označovanie častí vety farbami a tvarmi pomohlo deťom s vývinovou jazykovou poruchou rozumieť vetám a používať ich, v angličtine aj trpné, v malých štúdiách, väčšinou od autorov tohto prístupu (prehľad: Balthazar, Ebbels a Zwitserlood, 2020). Táto hra si požičiava vizuálny nápad; nie je to táto terapia.
+0bf10c44	tancuje
+f15fd675	čo robí
+d6eb18dd	Čo robí
+d86eeb75	Najprv zaplň všetky miesta.
+c6209792	Najprv si vyber kartičku so slovom.
+b7b2fb74	darček
+6128a2c9	Je to to, čo chceš? Ťukni na „Áno, to je ono“ alebo „Zmeniť slová“.
+8f2e80a4	Je to to, čo chceš?
+97c8395c	Je to to, čo chce {0}? Zmeň slovo a opýtaj sa znova.
+eda92612	skáče
+0b86971a	Zlož vetu k obrázku. Začína sa slovom „{0}“: tomuto zvieraťu sa niečo deje. Potom stlač Ukázať.
+fccbed74	Stánok na trhu
+c43b5031	Podľa objednávky
+85b91c1d	Moja voľba
+e7ce0dc0	Teraz sa opýtaj Macka: ťukni na „Opýtaj sa Macka“.
+9cde2122	Teraz sa opýtaj Macka.
+33b86c02	Ponúknite dva skutočné predmety. Počkajte, kým dieťa ukáže, použije znak, slovo alebo svoje komunikačné zariadenie. Dajte mu ten, ktorý si vybralo. V hre si spolu nahlas prečítajte hotovú prosbu; dieťa môže odpovedať svojím obvyklým spôsobom a na kartičky môže zaň ťukať dospelý.
+61852524	Obrázok
+66c14ee1	Hrajte sa na obchod so skutočnými vecami, ktoré sa líšia veľkosťou a farbou. Podajte presne to, o čo dieťa poprosí, nech poprosí akokoľvek (ukázaním, znakom, zariadením alebo rečou), a dovoľte mu zmeniť názor.
+678aeefd	Pri čítaní vety ukazujte na farby. Ak bábky urobia niečo iné, opýtajte sa: „Kto na obrázku naháňa? Ktoré miesto je pre toho, kto to robí?“
+d5576b8d	Bábkové divadlo
+c046b9e7	Daj „{0}“ na prázdne miesto.
+11f50cf0	Polož kartičky so slovami na miesta a povedz, čo je na obrázku. Potom stlač Ukázať: bábky urobia, čo hovorí tvoja veta.
+b34554a5	spieva
+42004703	spí
+fdefffb1	Niečo iné? Macko má aj {0}.
+6a40edf4	Učenie prosieb v hre s prirodzenými dôsledkami je súčasťou naturalistických prístupov s dobrou podporou (prehľad NCAEP, Hume et al., 2021). Hry s opisnými slovami sú v logopédii bežné, ale priameho výskumu je málo.
+3529f05a	Macko sa pýta: „Veľké alebo malé?“
+a6d9c177	Macko sa pýta: „Koľko?“
+b1f79a72	Macko sa pýta: „Akej farby?“
+71d76bbf	Macko priniesol {0}. Je to to, čo chceš?
+e9e1054b	Toto chce {0}. Macko priniesol {1}.
+dfa71294	Macko ti priniesol {0}. To bola tvoja prosba.
+3da8fe00	Macko ti dáva {0}. Je to to, čo chce {1}?
+652009f3	Macko ti podáva {0}.
+112f2bc1	Na Mackovej poličke sú {0}, veľké aj malé: {1}. {2}
+687c539a	Toto slovo hovorí, koľko. Patrí na miesto pre počet.
+2ce8ef8f	Toto slovo hovorí farbu.
+dcb80a8b	Toto slovo hovorí veľkosť.
+df6e9ca0	{0} {1} {2}.
+e7721788	{0} {1}.
+1d07a958	{0} {1} {2}.
+ce80e70b	Dieťa poprosí o to, čo chce; Macko to prinesie a dieťa to skontroluje.
+9d08a26d	Hry s písmenami a hláskami, skladaním slov, rýmami a významom slov sú zatiaľ len v angličtine: stoja na anglickom pravopise a hláskach a skutočné verzie potrebujú obsah vytvorený pre každý jazyk.
+42552233	Obrázok: {0}
+0f3a1339	Bábkové divadlo
+01f1c7b1	Bábky to zahrali: {0} Na obrázku však {1} {2}.
+6349c758	Bábky to zahrali: {0} Kto na obrázku {2}? To je {1}.
+9d18f8dc	Bábky urobili presne to, čo hovorí tvoja veta: {0}
+34d8acf5	Bábky ukazujú: 
+00ba0225	Veta
+6f1d781a	Veta je: „{0}“
+0f009016	Čo chceš z Mackovho stánku? Vyber slová a potom sa opýtaj Macka.
+897f5070	Kam patrí „{0}“?
+95b04aaf	kto
+46be17bc	Kto to robí
+988d1c3a	koho
+9589fc24	Komu sa to deje
+f8d1a129	Kartičky so slovami
+b0b4fa73	Tvoja prosba bola jasná, preto Macko priniesol presne to, čo chce tvoj kamarát!
+27ece150	Tvoja prosba sa podarila: Macko priniesol to, čo chceš.
+535e8626	naháňa
+d39d8bfd	strká
+17c8fb28	šteklí
+fcdf0eae	objíma
+a4219fb0	ostriekava
+faa39f8d	umýva
+f6d8d552	Spot & Match: krátke hravé cvičenia pre deti so špeciálnymi potrebami, spolu s dospelým. Bežné slová, rutiny, prosby, rozprávanie a upokojenie.
+80fee5c6	Vzdelávacie hry a rady pre deti so špeciálnymi výchovno-vzdelávacími potrebami, pod vedením dospelého.
+e03481a6	Spot & Match potrebuje JavaScript.
+f99abcfa	dvakrát

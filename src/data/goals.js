@@ -1019,9 +1019,9 @@ GOALS.push(...BAND_GOALS);
  * rhyme and word-meaning games are built on English spelling and sounds, so they are offered in English
  * only for now; proper versions need reading content made for each language.
  */
-// Games built on English words and grammar, offered in English only for now: the reading games, the
-// word files (word parts) and the puppet show (English sentence order and the passive).
-const ENGLISH_ONLY = ['word-files', 'puppet-show', 'market-stall'];
+// Games built on English words and grammar, offered in English only for now: the reading games
+// and the word files (word parts).
+const ENGLISH_ONLY = ['word-files'];
 export const englishOnly = x => x?.id === 'read' || x?.area === 'read' || ENGLISH_ONLY.includes(x?.id);
 export const offered = x => english() || !englishOnly(x);
 

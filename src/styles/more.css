@@ -3736,3 +3736,78 @@ span.wd-letter .wd-dot {
     max-height: 24vh;
   }
 }
+
+/* Puppet show on phones, in the languages whose words carry an article ("der Frosch", "a la vaca") and
+   whose turned sentences have small words between the places: the sentence may take two rows. The cards
+   and the stage are lower, so the sentence, the cards and Show still fit above the toolbar. */
+@media (max-width: 560px) {
+  html:not([lang='en']) .pup-sentence,
+  .pup-sentence:has(.pup-fixed) {
+    flex-wrap: wrap;
+  }
+  html:not([lang='en']) .pup-fixed {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 360px) {
+  html:not([lang='en']) .pup {
+    gap: 5px;
+  }
+  html:not([lang='en']) .pup-scene {
+    font-size: 1.5rem;
+  }
+  html:not([lang='en']) .pup-theatre {
+    min-height: 84px;
+    padding-top: 20px;
+  }
+  html:not([lang='en']) .pup-curtain {
+    height: 16px;
+  }
+  html:not([lang='en']) .puppet {
+    font-size: 1.9rem;
+  }
+  html:not([lang='en']) .pup-floor em {
+    font-size: 0.8rem;
+  }
+  html:not([lang='en']) .pup-floor {
+    min-height: 40px;
+  }
+  html:not([lang='en']) .pup-slot {
+    min-height: 44px;
+  }
+  html:not([lang='en']) .pup-cards {
+    gap: 5px;
+  }
+  html:not([lang='en']) .pup-card {
+    min-height: 44px;
+    padding: 2px 9px 2px 3px;
+    font-size: 0.8rem;
+  }
+  html:not([lang='en']) .pup-show {
+    min-height: 46px;
+    padding: 4px 16px;
+    font-size: 1rem;
+  }
+  /* Market stall: four longer words in one row; the picture gives up height for the longer request. */
+  html:not([lang='en']) .stall:has(.k-n) .stall-main {
+    width: min(100%, 31dvh);
+  }
+  html:not([lang='en']) .stall-sentence {
+    font-size: 0.95rem;
+  }
+  html:not([lang='en']) .stall-ask {
+    right: 0;
+    gap: 2px;
+    min-width: min-content;
+    padding: 4px 5px 4px 4px;
+    font-size: 0.78rem;
+  }
+  html:not([lang='en']) .stall-ask .stall-btn-pic {
+    width: 16px;
+    height: 16px;
+  }
+  html:not([lang='en']) .look-explorer .stall-tile {
+    padding: 4px 3px 2px;
+    font-size: 0.8rem;
+  }
+}

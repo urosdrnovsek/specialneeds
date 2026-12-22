@@ -39,7 +39,8 @@ Pick: *Find my twin* (Notice what belongs together), *Hear It, Find It* (Every w
 - [ ] Each of the eight languages (sl, en, de, fr, es, ro, sk, hr) in the play app: choose it in the language picker, play two games, open the grown-ups area and the privacy notice; long words fit on buttons and cards at phone width. *(a test translation of every text is played in every game outside English by `tests/i18n-browser.cjs`; the real translations are checked for words running over their box or card or split in the middle, cut-off text and sideways scrolling at 320 and 390 px in headless Chromium, in DejaVu Sans (wider than phone fonts), by `npm run test:i18n:fit` and `npm run test:i18n:words` on every push; not checked on devices, where fonts and hyphenation differ)*
 - [ ] With voice on, English, German, French and Spanish speak with an on-device voice for that language, or stay silent with the words on screen if the device has none. *(not automated: depends on the voices installed)*
 - [ ] Slovenian, Croatian, Slovak and Romanian never use a computer voice; the voice switches are hidden unless the grown-up has recorded words, and Child settings says why. *(automated with a stubbed local voice for each)*
-- [ ] A native speaker has read each language. *(not done yet: the translations are marked for review)*
+- [ ] Installed from a language's own page (for example `sl.html`), the app opens in that language. *(the page and install file are automated; the install itself is not)*
+- [ ] A native speaker has read each language, including the sentences of the market stall and the puppet show (`src/data/grammar.js`). *(not done yet: the translations are marked for review)*
 
 ## 4. Switch and dwell access
 - [ ] One switch (automatic scanning): highlight moves through the game's buttons at the chosen speed; the switch selects. *(automated with a keyboard key as the switch)*

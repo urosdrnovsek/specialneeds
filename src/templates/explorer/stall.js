@@ -5,9 +5,10 @@
 //    whether it is the one they wanted, or changes the words and asks again. Self-expression.
 //  - Match the order: a friend’s bubble shows what they want, and the child asks for exactly that.
 //    Accurate description.
+// The words, their endings and their order in each language are in data/grammar.js.
 // A missing word brings a question back (“Big or small?”). Requesting with describing words.
-import { term } from '../../data/terms.js';
-import { tr, localize } from '../../core/i18n.js';
+import { stallOrder, stallWord, stallArticle, stallMany, stallPhrase } from '../../data/grammar.js';
+import { tr, localize, english } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
@@ -18,9 +19,9 @@ import { bandOf } from '../../core/age.js';
 
 const O = '#2b2118';
 export const GOODS = {
-  apple: { one: 'apple', many: 'apples', colours: ['red', 'green'] },
-  ball: { one: 'ball', many: 'balls', colours: ['yellow', 'blue'] },
-  gift: { one: 'present', many: 'presents', colours: ['purple', 'orange'] }
+  apple: { colours: ['red', 'green'] },
+  ball: { colours: ['yellow', 'blue'] },
+  gift: { colours: ['purple', 'orange'] }
 };
 const PAINT = {
   red: '#e0483b',
@@ -30,10 +31,8 @@ const PAINT = {
   purple: '#9061c2',
   orange: '#f08a2c'
 };
-const NUM = ['', 'one', 'two', 'three'];
-localize(NUM, ['']);
-localize(GOODS, ['one', 'many']);
-const KINDS = ['n', 'size', 'colour'];
+/** The gaps of a round, in the order they stand in the sentence (no number in the first round). */
+const kindsNow = round => stallOrder().filter(k => k !== 'noun' && (round || k !== 'n'));
 /** The picture that goes with a word tile: dots for a number, the stall's own thing (big or small, in
  * grey, on a ground line: the same drawing as on the shelf) for a size, a colour blob for a colour. */
 const wordPic = (t, k, v, cls = '') =>
@@ -187,8 +186,12 @@ export const MODES = [
   ['match', 'Match the order', 'A friend’s bubble shows what they want; the child asks for exactly that.']
 ];
 localize(MODES, '*');
-const said = (t, x) =>
-  `${NUM[x.n]} ${term(x.size)} ${term(x.colour)} ${x.n > 1 ? GOODS[t.thing].many : GOODS[t.thing].one}`;
+const said = (t, x) => stallPhrase(t.thing, x);
+/** “the big red apple you asked for”: English leaves “one” out; the other languages keep it. */
+const saidThe = t => (english() ? said(t, t.given).replace(/^one /, '') : said(t, t.given));
+/** How many the words agree with: the number chosen, or until then “more” in a round with numbers. */
+const count = t => t.put.n ?? (t.kinds.includes('n') ? 2 : 1);
+const wordFor = (t, k, v) => stallWord(t.thing, k, v, count(t));
 const ready = t => t.kinds.every(k => t.put[k] !== undefined);
 /** Who wants something in Match the order: the friend the child is playing with, otherwise Mia. */
 const customer = t => KIDS.find(k => k.id === t.kid) || KIDS.find(k => k.id === 'mia');
@@ -213,9 +216,10 @@ export default {
     // Word tiles in the order of the sentence, always in the same places: a chosen tile stays where it
     // is (with a tick), so a child who looks at a word and a grown-up who asks “This one?” see it stay put.
     const tiles = [
-      ...(round ? [1, 2, 3].map(n => ({ kind: 'n', v: n, w: NUM[n] })) : []),
-      ...['big', 'small'].map(v => ({ kind: 'size', v, w: v })),
-      ...GOODS[thing].colours.map(v => ({ kind: 'colour', v, w: v }))
+      ...(round ? [1, 2, 3].map(v => ({ kind: 'n', v })) : []),
+      ...kindsNow(0).flatMap(kind =>
+        (kind === 'size' ? ['big', 'small'] : GOODS[thing].colours).map(v => ({ kind, v }))
+      )
     ];
     return {
       target,
@@ -225,7 +229,7 @@ export default {
       kid: kid.id,
       age: bandOf(state?.child),
       want: mode === 'match' ? want : null,
-      kinds: round ? KINDS : KINDS.slice(1),
+      kinds: kindsNow(round),
       tiles,
       put: {},
       order: [], // the words in the order they were chosen, for Change my answer
@@ -248,8 +252,8 @@ export default {
   },
   doneSay: t =>
     t.mode === 'choice'
-      ? tr`Teddy brought the ${said(t, t.given).replace(/^one /, '')} you asked for.`
-      : tr`Teddy brought ${who(t)}’s ${said(t, t.given).replace(/^one /, '')}.`,
+      ? tr`Teddy brought the ${saidThe(t)} you asked for.`
+      : tr`Teddy brought ${who(t)}’s ${saidThe(t)}.`,
   donePic(t) {
     const g = t.given,
       w = g.n * wide(t.thing, 'big') + (g.n - 1) * 8 + 8;
@@ -287,7 +291,7 @@ export default {
     }
     const missing = t.kinds.find(k => t.put[k] !== t.want[k]);
     if (!missing) return tr('Now ask Teddy: tap “Ask Teddy”.');
-    return tr`Put “${missing === 'n' ? NUM[t.want.n] : t.want[missing]}” in the gap.`;
+    return tr`Put “${stallWord(t.thing, missing, t.want[missing], t.want.n)}” in the gap.`;
   },
   cue(t) {
     if (t.mode === 'choice') {
@@ -300,8 +304,6 @@ export default {
     return `[data-act="tile"][data-arg="${missing}:${t.want[missing]}"]`;
   },
   view(t, st) {
-    const g = GOODS[t.thing],
-      n = t.put.n ?? (t.kinds.includes('n') ? 2 : 1);
     const slot = k =>
       t.put[k] !== undefined
         ? html`<button
@@ -309,13 +311,20 @@ export default {
             data-act="clear"
             data-arg="${k}"
             data-drop="slot-${k}"
-            aria-label="${tr`${k === 'n' ? NUM[t.put[k]] : t.put[k]}: tap to take it out`}"
+            aria-label="${tr`${wordFor(t, k, t.put[k])}: tap to take it out`}"
           >
-            ${raw(wordPic(t, k, t.put[k], 'sm'))}${k === 'n' ? NUM[t.put[k]] : t.put[k]}
+            ${raw(wordPic(t, k, t.put[k], 'sm'))}${wordFor(t, k, t.put[k])}
           </button>`
         : html`<span class="stall-slot" data-drop="slot-${k}" aria-label="${tr`An empty gap`}">?</span>`;
     // Three places to look, each with one job: the shelf shows what there is; the friend's bubble (Match
     // the order only) shows what they want; Teddy's tray shows what he brought.
+    const colours = GOODS[t.thing].colours
+      .map(c => stallWord(t.thing, 'colour', c, 3))
+      .join(english() ? ' and ' : ', ');
+    const article = t.kinds.includes('n') ? '' : stallArticle(t.thing);
+    const phrase = stallOrder().map(k =>
+      k === 'noun' ? html` ${wordFor(t, 'noun')}` : t.kinds.includes(k) ? slot(k) : ''
+    );
     const want =
       t.mode === 'match'
         ? html`<div class="stall-want" role="img" aria-label="${tr`${who(t)} wants ${said(t, t.want)}`}">
@@ -327,7 +336,7 @@ export default {
         ${want}
         <div class="stall-scene ${st.wrongId === 'ask' ? 'nope' : ''}">
           <p class="visually-hidden">
-            ${tr`Teddy’s shelf has big and small ${g.many}: ${g.colours.join(' and ')}. ${t.given ? tr`Teddy holds out ${said(t, t.given)}.` : ''}`}
+            ${tr`Teddy’s shelf has big and small ${stallMany(t.thing)}: ${colours}. ${t.given ? tr`Teddy holds out ${said(t, t.given)}.` : ''}`}
           </p>
           <div class="stall-tap" data-act="ask" aria-hidden="true">${raw(stallArt(t, t.given))}</div>
           ${ready(t) && !t.given
@@ -342,7 +351,7 @@ export default {
           </div>`
         : ''}
       <p class="stall-sentence">
-        ${tr`Can I have ${t.kinds.map(k => slot(k))} ${n > 1 ? g.many : g.one}, please?`}
+        ${tr`Can I have ${html`${article ? article + ' ' : ''}${phrase}`}, please?`}
       </p>
       ${t.mode === 'choice' && t.given
         ? ''
@@ -356,7 +365,7 @@ export default {
                 data-drag="${x.kind}:${x.v}"
                 aria-pressed="${on}"
               >
-                ${raw(wordPic(t, x.kind, x.v))}<span>${term(x.w)}</span>
+                ${raw(wordPic(t, x.kind, x.v))}<span>${wordFor(t, x.kind, x.v)}</span>
                 ${on ? html`<i class="stall-tick" aria-hidden="true">✓</i>` : ''}
               </button>`;
             })}
@@ -402,12 +411,12 @@ export default {
       t.tiles = t.tiles.map((x, i, all) => {
         if (x.kind !== 'colour') return x;
         const v = GOODS[t.thing].colours[all.slice(0, i).filter(y => y.kind === 'colour').length];
-        return { kind: 'colour', v, w: v };
+        return { kind: 'colour', v };
       });
       t.put = {};
       t.order = [];
       t.given = null;
-      st.sayNow = tr`Something else? Teddy has ${GOODS[t.thing].many} too.`;
+      st.sayNow = tr`Something else? Teddy has ${stallMany(t.thing)} too.`;
       return 'step';
     },
     ask(t, st) {

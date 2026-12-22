@@ -1,0 +1,94 @@
+# Market stall, puppet show and the page description (their inflected words: src/data/grammar.js)
+313968ab	«{0}» dice qué hace alguien: va en el sitio verde.
+81869505	«{0}» dice quién. En el sitio verde va una palabra de acción.
+104890f5	{0} Pregunta a Osito
+1b132c14	{0} Cambiar mis palabras
+2a35db3f	{0} quiere {1}
+b90327f8	{0} quiere justo esto. ¿Puedes pedírselo a Osito?
+2e93026f	{0} Sí, justo eso
+35430ed3	▶ Mostrar
+804468ad	El bocadillo de un amigo muestra lo que quiere; el niño pide exactamente eso.
+d545b898	Una imagen muestra lo que pasó (el perro persigue al gato). El niño construye la frase con tarjetas en sitios de colores: naranja para quien lo hace, verde para la palabra de acción, azul para quien lo recibe. Después las marionetas representan exactamente esa frase, así que, si se cambian los animales, el gato persigue al perro. En su sitio, la palabra toma la forma que toca (el gato, al gato). De 3 a 5 años se construye «quién + qué hace»; de 5 a 8, «quién + qué hace + a quién»; y de 8 a 12, también la pasiva («El gato es perseguido por el perro»).
+8e0ac806	Representa frases con juguetes: «El oso acaricia al pato». Después cámbialo: «¡El pato acaricia al oso!».
+94bdf56b	Pide con palabras que describen (5–8)
+609807f7	Construye una frase y pulsa Mostrar
+1b30b553	Construye una petición con palabras de tamaño, color y, más adelante, número, y recibe del vendedor justo lo que dicen las palabras. En «Mi elección» el niño pide lo que quiere y comprueba lo que ha traído Osito; en «Por encargo» pide lo que quiere un amigo.
+02bb9706	Construye frases que dicen quién hizo qué
+a5e470a6	Por favor, ¿me das {0}?
+cde25564	Cambia una palabra si quieres y luego pregunta a Osito.
+d9e8c75f	Cambia las palabras y vuelve a preguntar a Osito.
+dc63e3ec	Elige un color.
+891b1aee	Elige grande o pequeño.
+5c2065af	Elige cuántos.
+0ab210bb	Marcar las partes de la frase con colores y formas ha ayudado a niños con trastorno del desarrollo del lenguaje a entender y usar frases, también pasivas, en ensayos pequeños, casi todos de los creadores del método (revisión de Balthazar, Ebbels y Zwitserlood, 2020). Este juego toma prestada la idea visual; no es esa terapia.
+0bf10c44	baila
+f15fd675	qué hace
+d6eb18dd	Palabra de acción
+d86eeb75	Primero llena todos los sitios.
+c6209792	Primero elige una tarjeta de palabra.
+b7b2fb74	regalo
+6128a2c9	¿Es lo que querías? Toca «Sí, justo eso» o «Cambiar mis palabras».
+8f2e80a4	¿Es lo que querías?
+97c8395c	¿Es lo que quiere {0}? Cambia una palabra y vuelve a preguntar.
+eda92612	salta
+0b86971a	Haz la frase de la imagen. Empieza por «{0}»: a ese animal le pasa algo. Después pulsa Mostrar.
+fccbed74	Puesto del mercado
+c43b5031	Por encargo
+85b91c1d	Mi elección
+e7ce0dc0	Ahora pregunta a Osito: toca «Pregunta a Osito».
+9cde2122	Ahora pregunta a Osito.
+33b86c02	Ofrece dos objetos reales. Espera a que el niño señale, signe, hable o use su dispositivo de comunicación. Dale el que haya elegido. En el juego, leed juntos en voz alta la petición terminada; el niño puede responder con su manera habitual de comunicarse, y un adulto puede tocar las fichas por él.
+61852524	Imagen
+66c14ee1	Jugad a las tiendas con cosas reales de distinto tamaño y color. Dale exactamente lo que pida, lo pida como lo pida (señalando, signando, con un dispositivo o hablando), y deja que cambie de idea.
+678aeefd	Señala cada color al leer la frase. Si las marionetas hacen lo que no es, pregunta: «¿Quién persigue en la imagen? ¿Qué sitio es para quien lo hace?».
+d5576b8d	Teatro de marionetas
+c046b9e7	Pon «{0}» en el hueco.
+11f50cf0	Pon las tarjetas en los sitios para contar lo que hay en la imagen. Después pulsa Mostrar: las marionetas hacen lo que dice tu frase.
+b34554a5	canta
+42004703	duerme
+fdefffb1	¿Otra cosa? Osito también tiene {0}.
+6a40edf4	Enseñar a pedir en el juego, con resultados naturales, forma parte de las intervenciones naturalistas, que tienen buen respaldo (revisión NCAEP, Hume et al., 2021). Los juegos de palabras descriptivas son habituales en logopedia, pero hay poca investigación directa.
+3529f05a	Osito pregunta: «¿Grande o pequeño?».
+a6d9c177	Osito pregunta: «¿Cuántos?».
+b1f79a72	Osito pregunta: «¿De qué color?».
+71d76bbf	Osito ha traído {0}. ¿Es lo que querías?
+e9e1054b	Para {0}, Osito ha traído {1}.
+dfa71294	Osito te ha traído {0}, como has pedido.
+3da8fe00	Osito te da {0}. ¿Es lo que quiere {1}?
+652009f3	Osito te ofrece {0}.
+112f2bc1	En el estante de Osito hay {0} en grande y en pequeño: {1}. {2}
+687c539a	Esa palabra dice cuántos. Va en el hueco del número.
+2ce8ef8f	Esa palabra dice el color.
+dcb80a8b	Esa palabra dice el tamaño.
+df6e9ca0	{0} {1} {2}.
+e7721788	{0} {1}.
+1d07a958	{0} es {1} por {2}.
+ce80e70b	El niño pide lo que quiere; Osito lo trae y el niño lo comprueba.
+9d08a26d	Los juegos de letras y sonidos, de formar palabras, de rimas y de significado de las palabras solo se ofrecen en inglés por ahora: se basan en la ortografía y los sonidos del inglés, y unas versiones de verdad necesitan contenido creado para cada idioma.
+42552233	La imagen: {0}
+0f3a1339	El teatro de marionetas
+01f1c7b1	Las marionetas lo han hecho: {0} Pero en la imagen {1} {2}.
+6349c758	Las marionetas lo han hecho: {0} ¿Y quién {2} en la imagen? Es {1}.
+9d18f8dc	Las marionetas han hecho justo lo que dice tu frase: {0}
+34d8acf5	Las marionetas muestran: 
+00ba0225	La frase
+6f1d781a	La frase es: «{0}»
+0f009016	¿Qué quieres del puesto de Osito? Elige las palabras y luego pregunta a Osito.
+897f5070	¿Dónde va «{0}»?
+95b04aaf	quién
+46be17bc	Quién lo hace
+988d1c3a	a quién
+9589fc24	A quién le pasa
+f8d1a129	Fichas de palabras
+b0b4fa73	Lo has pedido con claridad, ¡y Osito ha traído justo lo que quería tu amigo!
+27ece150	Has pedido lo que querías y Osito lo ha traído.
+535e8626	persigue
+d39d8bfd	empuja
+17c8fb28	acaricia
+fcdf0eae	abraza
+a4219fb0	salpica
+faa39f8d	lava
+f6d8d552	Spot & Match: sesiones cortas y divertidas para niños con necesidades especiales, con un adulto a su lado. Palabras cotidianas, rutinas, pedir, hablar y calma.
+80fee5c6	Juegos educativos y orientación para niños con necesidades educativas especiales, guiados por un adulto.
+e03481a6	Spot & Match necesita JavaScript.
+f99abcfa	dos veces

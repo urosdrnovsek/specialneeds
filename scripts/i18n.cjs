@@ -18,9 +18,8 @@ const root = path.resolve(__dirname, '..');
 const dir = path.join(root, 'i18n');
 const LANGS = ['sl', 'de', 'fr', 'es', 'ro', 'sk', 'hr'];
 
-// Files only used by the games offered in English only (the reading games, built on English spelling,
-// and the puppet show and market stall, built on English word order and agreement). Their texts are listed
-// but no translation is required.
+// Files only used by the games offered in English only (the reading games, built on English spelling).
+// Their texts are listed but no translation is required.
 const ENGLISH_ONLY = [
   'src/templates/sounds.js',
   'src/templates/soundbox.js',
@@ -29,9 +28,7 @@ const ENGLISH_ONLY = [
   'src/templates/lab/wordlab.js',
   'src/templates/fun/frogs.js',
   'src/templates/more/wordchain.js',
-  'src/templates/explorer/bridge.js',
-  'src/templates/more/puppets.js',
-  'src/templates/explorer/stall.js'
+  'src/templates/explorer/bridge.js'
 ];
 
 const idOf = text => crypto.createHash('sha1').update(text).digest('hex').slice(0, 8);

@@ -1,5 +1,7 @@
 # Spot & Match: expert review guide
 
+> A shorter version without the implementation notes is in eight languages: [reviewer guide](reviewer-guide/en.md).
+
 Open **My practice → Expert review workspace**, or use:
 https://spot-and-match-visual-course.blossomingchip1.chatgpt.site/#review
 

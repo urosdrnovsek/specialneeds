@@ -9,7 +9,11 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const dist = path.resolve(process.env.APP_DIST || path.resolve(__dirname, '../dist'));
 const hash = buf => crypto.createHash('sha256').update(buf).digest('hex').slice(0, 10);
-const pages = ['index.html', 'classic.html', 'privacy.html'].filter(p => fs.existsSync(path.join(dist, p)));
+// index.html, the same page in each other language (sl.html …), the classic library and the privacy notice.
+const languagePages = fs.readdirSync(dist).filter(n => /^[a-z]{2}\.html$/.test(n));
+const pages = ['index.html', ...languagePages.sort(), 'classic.html', 'privacy.html'].filter(p =>
+  fs.existsSync(path.join(dist, p))
+);
 if (!pages.length) throw Error('No app page found in ' + dist);
 let changed = 0;
 const assets = new Set(),
@@ -33,6 +37,8 @@ const extra = [
   'classic.html',
   'privacy.html',
   'manifest.webmanifest',
+  ...languagePages,
+  ...languagePages.map(n => `manifest.${n.slice(0, 2)}.webmanifest`),
   'icon.svg',
   'icon-192.png',
   'icon-512.png',

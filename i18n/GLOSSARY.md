@@ -6,9 +6,8 @@ were written without a native speaker and **are still being checked**; the app s
 picker. Native reviewers: please correct `i18n/<code>/*.tsv` directly (one `id<TAB>text` line per text; the
 English is in `i18n/keys.tsv` under the same id) and keep every `{placeholder}`.
 
-Not translated on purpose: the classic library (`classic.html`), the reading area and three games built on
-English spelling, sounds and grammar (word files, puppet show, market stall: `ENGLISH_ONLY` in
-`src/data/goals.js`). They are hidden in other languages and the grown-ups area explains why.
+Not translated on purpose: the classic library (`classic.html`), the reading area and the word files
+game, built on English spelling, sounds and word parts (`ENGLISH_ONLY` in `src/data/goals.js`). They are hidden in other languages and the grown-ups area explains why.
 
 ## Files
 
@@ -23,6 +22,19 @@ missing ones. `npm run check` fails if a translation's `{placeholders}` differ f
 longer exists, and reports (without failing) texts that are not translated yet: those show in English.
 `node tests/i18n-browser.cjs` plays the games with a test translation and reports any English left on screen;
 `tests/next-browser.cjs` checks that every text of the privacy notice is replaced in each language.
+
+- `i18n/<code>/08.tsv`: the market stall, the puppet show and the page description (`src/data/page.js`).
+- `src/data/grammar.js`: the words those two games put together into sentences, with their endings and order
+  in each language. Correct a wrong ending or a better verb there. English, de, fr, es and ro turn the
+  sentence round with the passive (ages 8–12); sl, sk and hr put the one it happens to first (»Mačko lovi
+  pes«), because a passive that names the doer is rare there. es uses *acariciar* for the feather
+  (*hacer cosquillas* has no passive). `npm run test:i18n:grammar` checks every sentence is complete and
+  that swapping the animals always changes it.
+- `dist/<code>.html` and `dist/manifest.<code>.webmanifest`: each language's own page and install file, written
+  by `npm run build:next`. Share `sl.html` (and so on) to open the app in that language on a first visit; a
+  search result or shared link then shows that language's description.
+- `docs/trial-kit/` and `docs/reviewer-guide/`: the guides for trying and reviewing the app, one file per
+  language. Screen names in bold must match the app's texts.
 
 ## How the texts address people
 

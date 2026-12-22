@@ -64,6 +64,12 @@ for (const [, name] of next.matchAll(/(?:src|href)="([\w./-]+\.(?:js|css))(?:\?v
 }
 fs.writeFileSync(path.join(out, 'index.html'), next);
 
+// The same page in each other language, with its install file (see scripts/build-next.cjs).
+for (const name of fs
+  .readdirSync(dist)
+  .filter(n => /^([a-z]{2}\.html|manifest\.[a-z]{2}\.webmanifest)$/.test(n)))
+  fs.copyFileSync(path.join(dist, name), path.join(out, name));
+
 // The privacy notice: a plain page that uses only the shared storage layer (for its Clear button).
 if (fs.existsSync(path.join(dist, 'privacy.html'))) {
   const privacy = fs.readFileSync(path.join(dist, 'privacy.html'), 'utf8');

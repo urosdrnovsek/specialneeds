@@ -1,0 +1,94 @@
+# Market stall, puppet show and the page description (their inflected words: src/data/grammar.js)
+313968ab	« {0} » dit ce que quelqu’un fait : ça va dans la place verte.
+81869505	« {0} » dit qui. La place verte attend un mot d’action.
+104890f5	{0} Demande à Nounours
+1b132c14	{0} Changer mes mots
+2a35db3f	{0} veut {1}
+b90327f8	{0} veut exactement ça. Tu peux demander à Nounours ?
+2e93026f	{0} Oui, c’est ça
+35430ed3	▶ Montrer
+804468ad	La bulle d’un ami montre ce qu’il veut ; l’enfant demande exactement cela.
+d545b898	Une image montre ce qui s’est passé (le chien poursuit le chat). L’enfant construit la phrase avec des cartes dans des places de couleur : orange pour celui qui fait l’action, vert pour le mot d’action, bleu pour celui à qui ça arrive. Puis les marionnettes jouent exactement cette phrase : si l’on échange les animaux, le chat poursuit le chien. À 3–5 ans : « qui + fait quoi » ; à 5–8 ans : « qui + fait quoi + à qui » ; à 8–12 ans, aussi le passif (« Le chat est poursuivi par le chien »).
+8e0ac806	Jouez des phrases avec des jouets : « L’ours chatouille le canard. » Puis échangez : « Le canard chatouille l’ours ! »
+94bdf56b	Demande avec des mots qui décrivent (5–8)
+609807f7	Construis une phrase, puis appuie sur Montrer
+1b30b553	Construit une demande avec la taille, la couleur puis le nombre, et reçoit du marchand exactement ce que disent les mots. Dans « Mon choix », l’enfant demande ce qu’il veut et vérifie ce que Nounours a apporté ; dans « Sur commande », il demande ce que veut un ami.
+02bb9706	Construit des phrases qui disent qui a fait quoi
+a5e470a6	S’il te plaît, je peux avoir {0} ?
+cde25564	Change un mot si tu veux, puis demande à Nounours.
+d9e8c75f	Change les mots, puis redemande à Nounours.
+dc63e3ec	Choisis une couleur.
+891b1aee	Choisis gros ou petit.
+5c2065af	Choisis combien.
+0ab210bb	Repérer les parties de la phrase par des couleurs et des formes a aidé des enfants ayant un trouble développemental du langage à comprendre et à utiliser des phrases, y compris passives, dans de petits essais menés surtout par les auteurs de l’approche (revue de Balthazar, Ebbels et Zwitserlood, 2020). Ce jeu emprunte l’idée visuelle ; ce n’est pas cette thérapie.
+0bf10c44	danse
+f15fd675	fait quoi
+d6eb18dd	Mot d’action
+d86eeb75	Remplis d’abord toutes les places.
+c6209792	Prends d’abord une carte-mot.
+b7b2fb74	cadeau
+6128a2c9	C’est ce que tu voulais ? Touche « Oui, c’est ça » ou « Changer mes mots ».
+8f2e80a4	C’est ce que tu voulais ?
+97c8395c	C’est ce que veut {0} ? Change un mot et redemande.
+eda92612	saute
+0b86971a	Fais la phrase de l’image. Elle commence par « {0} » : c’est à cet animal que ça arrive. Puis appuie sur Montrer.
+fccbed74	L’étal du marché
+c43b5031	Sur commande
+85b91c1d	Mon choix
+e7ce0dc0	Maintenant, demande à Nounours : touche « Demande à Nounours ».
+9cde2122	Maintenant, demande à Nounours.
+33b86c02	Proposez deux vrais objets. Attendez que l’enfant montre, signe, parle ou utilise son appareil de communication. Donnez-lui celui qu’il a choisi. Dans le jeu, lisez ensemble à voix haute la demande terminée ; l’enfant peut répondre à sa manière habituelle, et un adulte peut toucher les étiquettes à sa place.
+61852524	Image
+66c14ee1	Jouez à la marchande avec de vraies choses de tailles et de couleurs différentes. Donnez exactement ce qui est demandé, quelle que soit la manière (en montrant, en signant, avec un appareil ou en parlant), et laissez l’enfant changer d’avis.
+678aeefd	Montrez chaque couleur en lisant la phrase. Si les marionnettes se trompent, demandez : « Qui poursuit, sur l’image ? Quelle place est pour celui qui le fait ? »
+d5576b8d	Théâtre de marionnettes
+c046b9e7	Mets « {0} » dans le trou.
+11f50cf0	Mets les cartes-mots dans les places pour dire ce qu’il y a sur l’image. Puis appuie sur Montrer : les marionnettes font ce que dit ta phrase.
+b34554a5	chante
+42004703	dort
+fdefffb1	Autre chose ? Nounours a aussi des {0}.
+6a40edf4	Apprendre à demander dans le jeu, avec des conséquences naturelles, fait partie des interventions naturalistes, bien étayées (revue NCAEP, Hume et al., 2021). Les jeux de mots descriptifs sont courants en orthophonie mais peu étudiés directement.
+3529f05a	Nounours demande : « Gros ou petit ? »
+a6d9c177	Nounours demande : « Combien ? »
+b1f79a72	Nounours demande : « Quelle couleur ? »
+71d76bbf	Nounours a apporté {0}. C’est ce que tu voulais ?
+e9e1054b	Pour {0}, Nounours a apporté {1}.
+dfa71294	Nounours a apporté {0}, comme tu l’as demandé.
+3da8fe00	Nounours te donne {0}. C’est ce que veut {1} ?
+652009f3	Nounours te tend {0}.
+112f2bc1	Sur l’étagère de Nounours, il y a des {0} en grand et en petit : {1}. {2}
+687c539a	Ce mot dit combien. Il va dans le trou du nombre.
+2ce8ef8f	Ce mot dit la couleur.
+dcb80a8b	Ce mot dit la taille.
+df6e9ca0	{0} {1} {2}.
+e7721788	{0} {1}.
+1d07a958	{0} est {1} par {2}.
+ce80e70b	L’enfant demande ce qu’il veut ; Nounours l’apporte et l’enfant vérifie.
+9d08a26d	Les jeux de lettres et sons, de construction de mots, de rimes et de sens des mots ne sont proposés qu’en anglais pour l’instant : ils reposent sur l’orthographe et les sons de l’anglais, et de vraies versions demandent un contenu créé pour chaque langue.
+42552233	L’image : {0}
+0f3a1339	Le théâtre de marionnettes
+01f1c7b1	Les marionnettes l’ont joué : {0} Mais sur l’image : {1} {2}.
+6349c758	Les marionnettes l’ont joué : {0} Et qui {2}, sur l’image ? C’est {1}.
+9d18f8dc	Les marionnettes ont fait exactement ce que dit ta phrase : {0}
+34d8acf5	Les marionnettes montrent : 
+00ba0225	La phrase
+6f1d781a	La phrase est : « {0} »
+0f009016	Que veux-tu à l’étal de Nounours ? Choisis les mots, puis demande à Nounours.
+897f5070	Où va « {0} » ?
+95b04aaf	qui
+46be17bc	Qui le fait
+988d1c3a	à qui
+9589fc24	À qui ça arrive
+f8d1a129	Étiquettes de mots
+b0b4fa73	Ta demande était claire : Nounours a apporté exactement ce que voulait ton ami !
+27ece150	Tu as demandé ce que tu voulais, et Nounours l’a apporté.
+535e8626	poursuit
+d39d8bfd	pousse
+17c8fb28	chatouille
+fcdf0eae	câline
+a4219fb0	éclabousse
+faa39f8d	lave
+f6d8d552	Spot & Match : de courtes séances ludiques pour les enfants à besoins particuliers, avec un adulte à leurs côtés. Mots du quotidien, routines, demandes, parole et calme.
+80fee5c6	Des jeux éducatifs et des conseils pour les enfants à besoins éducatifs particuliers, avec l’accompagnement d’un adulte.
+e03481a6	Spot & Match a besoin de JavaScript.
+f99abcfa	deux fois

@@ -49,9 +49,9 @@ ce44b0ea	… a word that rhymes with {0}	* src/templates/fun/frogs.js
 8d4125a0	· page {0} of {1}	src/templates/story.js
 76cd2036	“{0}” Can you do something about it, or let it float away?	src/templates/explorer/worries.js
 74ff2299	“{0}” is a bigger step. It goes higher up the ladder.	src/templates/more/brave.js
-313968ab	“{0}” is a doing word: it goes in the green place.	* src/templates/more/puppets.js
+313968ab	“{0}” is a doing word: it goes in the green place.	src/templates/more/puppets.js
 50750b69	“{0}” is a smaller step. It goes lower down.	src/templates/more/brave.js
-81869505	“{0}” is a who card. The green place needs a doing word.	* src/templates/more/puppets.js
+81869505	“{0}” is a who card. The green place needs a doing word.	src/templates/more/puppets.js
 bc0a128a	“{0}” is not a real word. The order is “{1}”.	* src/templates/lab/wordlab.js
 4c1e215f	“{0}” is true, but it goes on the thread “{1}”.	src/templates/more/wordweb.js
 14ca46bb	“{0}” means {1}. The order is “{2}”.	* src/templates/lab/wordlab.js
@@ -146,7 +146,7 @@ f4c667a4	{0} and {1}	src/templates/fun/monster.js
 b765420f	{0} and {1} look alike, but they do not sound the same at the end: {2}… {3}.	* src/templates/fun/frogs.js
 257e3b6e	{0} and {1} make 10!	src/templates/tenframe.js
 5c257f2a	{0} and {1} swapped.	src/templates/changeplan.js
-104890f5	{0} Ask Teddy	* src/templates/explorer/stall.js
+104890f5	{0} Ask Teddy	src/templates/explorer/stall.js
 a95b7153	{0} asked for the {1}, not the {2}.	src/templates/more/lights.js
 c167cab4	{0} at {1}.	src/templates/lab/planner.js
 73ee0093	{0} becomes {1}: add “{2}” at the end.	* src/templates/more/wordchain.js
@@ -160,7 +160,7 @@ f73943ca	{0} Built it? Show the grown-up	src/templates/barrier.js
 68356e64	{0} cannot find {1}. Show {2} where it is.	src/templates/more/teddylook.js
 709a1b0a	{0} cannot see. 	src/templates/more/teddylook.js
 af9887a7	{0} caught it! {1}	src/templates/catch.js
-1b132c14	{0} Change my words	* src/templates/explorer/stall.js
+1b132c14	{0} Change my words	src/templates/explorer/stall.js
 4d8d8efa	{0} Choose a picture.	src/templates/myday.js
 6b041a3a	{0} coin	src/templates/explorer/coins.js
 98564d89	{0} coin in the tray: tap to take it back	src/templates/explorer/coins.js
@@ -276,8 +276,8 @@ f99a0a1d	{0} Take the {1} block off.	src/templates/barrier.js
 5b23f8d0	{0} things fit that report. The desk brought a {1}.	src/templates/lab/lostdesk.js
 e2c4d2c5	{0} This one can float away.	src/templates/explorer/worries.js
 e19d0e61	{0} Turn the page.	src/templates/story.js
-2a35db3f	{0} wants {1}	* src/templates/explorer/stall.js
-b90327f8	{0} wants this one. Can you ask Teddy?	* src/templates/explorer/stall.js
+2a35db3f	{0} wants {1}	src/templates/explorer/stall.js
+b90327f8	{0} wants this one. Can you ask Teddy?	src/templates/explorer/stall.js
 51339fc8	{0} wants to {1}	src/templates/more/brave.js
 45df9c7e	{0} was not there. {1} asks: “{2}”	src/templates/myday.js
 93410b26	{0} was watching through the window and saw you put it in the {1}. Seeing means knowing.	src/templates/more/teddylook.js
@@ -288,7 +288,7 @@ b90327f8	{0} wants this one. Can you ask Teddy?	* src/templates/explorer/stall.j
 c8ab5cca	{0} What will you do?	src/templates/missing.js
 b05a3018	{0} What would be kind?	src/templates/feel.js
 e7c5d8ed	{0} wrongly	* src/templates/lab/wordlab.js
-2e93026f	{0} Yes, that one	* src/templates/explorer/stall.js
+2e93026f	{0} Yes, that one	src/templates/explorer/stall.js
 f71b6efd	{0} You were a good friend.	src/templates/feel.js
 68869fba	{0}, {1} to {2}	src/templates/lab/planner.js
 737f92a5	{0}, {1}: they rhyme. Help the {2} frog hop on.	* src/templates/fun/frogs.js
@@ -444,7 +444,7 @@ c83b7071	{word} needs {letters}	src/screens/play.js
 439429c9	▶ Go	src/templates/fun/robot.js
 82b94611	▶ Next	src/templates/retell.js
 65e032c1	▶ Next step	src/templates/model.js
-35430ed3	▶ Show	* src/templates/more/puppets.js
+35430ed3	▶ Show	src/templates/more/puppets.js
 5922ff56	▶ Show me	src/templates/fun/enough.js
 2687a7a6	▶ Turn the page	src/templates/story.js
 39a90724	☀️ Let the sun in	src/templates/fun/mosaic.js
@@ -502,7 +502,7 @@ cae84456	a flat lifter on a handle	src/templates/clarify.js
 06d3b146	a flower	src/rewards/index.js
 d8f618a5	A friend gets hurt	src/templates/social.js
 574254fb	A friend is scared of something (dogs, the dark, the loud hand dryer…). The child builds a brave ladder from the smallest step at the bottom to the biggest at the top. Then the friend climbs: on each rung the child helps them stay and breathe until the worry meter goes down, then moves them up. Ages 3–5 build three rungs, 5–8 four, 8–12 five.	src/data/goals.js
-804468ad	A friend’s bubble shows what they want; the child asks for exactly that.	* src/templates/explorer/stall.js
+804468ad	A friend’s bubble shows what they want; the child asks for exactly that.	src/templates/explorer/stall.js
 7506b4ae	a fruit	src/templates/more/wordweb.js
 d702ab5e	A full row is 5, and {0} more. 	src/templates/tenframe.js
 9fedcb74	A game for talking about difference and the aids friends use; there is no study of this game itself.	src/data/goals.js
@@ -526,7 +526,7 @@ aa45db40	A party that fits the budget. Smart shopping!	src/templates/lab/budget.
 be17630a	a peel	src/templates/more/wordweb.js
 b238b9e9	A personal story. The child chooses something that really happened today (the playground, lunch, a bus ride…) and builds the story with picture cards in a story strip: who was there, what happened and, from age 5, how it ended. Then they tell the whole story, pointing to each picture in turn. A friend who was not there asks one follow-up question, and the child answers with a card or in their own way: speech, signing, pointing or their communication aid. Every story is the child’s own, so no answer is wrong.	src/data/goals.js
 4bba2945	a picnic	src/templates/pack.js
-d545b898	A picture shows what happened (the dog chases the cat). The child builds the sentence from cards in coloured places: orange for who does it, green for the doing word, blue for who it happens to. Then the puppets act out exactly that sentence, so swapping the animals makes the cat chase the dog. Ages 3–5 build “who + doing”, 5–8 “who + doing + who”, and 8–12 also passives (“The cat is chased by the dog”).	* src/data/goals.js
+d545b898	A picture shows what happened (the dog chases the cat). The child builds the sentence from cards in coloured places: orange for who does it, green for the doing word, blue for who it happens to. Then the puppets act out exactly that sentence, so swapping the animals makes the cat chase the dog. Ages 3–5 build “who + doing”, 5–8 “who + doing + who”, and 8–12 also passives (“The cat is chased by the dog”).	src/data/goals.js
 80a58480	a pillow	src/templates/more/wordweb.js
 8bfbf0ea	A plan that works: every task fits its time and its rule.	src/templates/lab/planner.js
 554e471e	A plaster on the knee. {b} feels better.	src/templates/social.js
@@ -566,7 +566,7 @@ d0a4fdc6	AAARGH!	src/art/choices.js
 9b0bc8ac	About ten blocks (or cups or boxes to stack), on the floor or a table between you.	src/data/homecards.js
 03f29f2f	About your child	src/screens/grown.js
 9fbb3974	above	src/data/goals.js
-8e0ac806	Act out sentences with toys: “The bear tickles the duck.” Then swap: “The duck tickles the bear!”	* src/data/goals.js
+8e0ac806	Act out sentences with toys: “The bear tickles the duck.” Then swap: “The duck tickles the bear!”	src/data/goals.js
 44ae5dce	Activities before the treat	src/screens/grown.js
 0ca6802e	Add “{0}”.	src/templates/fun/robochef.js
 2f24a9e3	Add a {0}	src/templates/tenframe.js
@@ -581,6 +581,7 @@ b1880639	Add the milk	src/data/words.js
 83fa9622	Add the steering	src/templates/explorer/raft.js
 8ce82b2f	Add to plan	src/screens/grown.js
 db15804a	added for today	src/screens/grown.js
+80fee5c6	Adult-led learning games and guidance for children with special educational needs.	src/data/page.js
 f4f33ce8	After a trip or a day at school, tell it with the same five questions: who, where, what went wrong, what did you do, how did it end?	src/data/goals.js
 cda66cbd	After an in-game hint	src/engine/progress.js
 f9a4df8d	after football	src/templates/lab/planner.js
@@ -629,7 +630,7 @@ bf2e1bed	amber-square	src/data/goals.js
 cde0e496	amber-triangle-up	src/data/goals.js
 1a0ebdb2	an 	src/templates/more/wordweb.js
 c7ecbc9f	an animal	src/templates/more/wordweb.js
-2209549e	An empty gap	* src/templates/explorer/bridge.js src/templates/explorer/stall.js
+2209549e	An empty gap	src/templates/explorer/bridge.js src/templates/explorer/stall.js
 c92ba01e	An empty plate	src/templates/fun/robochef.js
 8adf8845	An order card describes a monster (“a green monster with three eyes and no horns”). The child builds it from parts and wakes it up; the monster checks itself and says which part does not match the order. Ages 3–5 follow one describing word, 5–8 two, 8–12 three, including “no”.	src/data/goals.js
 9c92ad25	ancient	* src/data/goals.js
@@ -652,9 +653,9 @@ c38842e6	Any guess is fine. Choose one.	src/templates/story.js
 7f1d0dda	Any request is right in Ask Teddy, so this shows what your child chose to ask for.	src/screens/grown.js
 4c6f6b49	any time	src/templates/lab/planner.js
 0b4c3ef7	Anyone seen the new film?	src/templates/lab/chat.js
-d0be2dc4	apple	src/templates/explorer/stall.js src/templates/fun/fairshare.js src/templates/fun/robochef.js
+d0be2dc4	apple	src/templates/fun/fairshare.js src/templates/fun/robochef.js
 c1a8308f	Apple, then.	src/data/rehearsals.js
-76c2436b	apples	src/templates/explorer/stall.js src/templates/fun/fairshare.js src/templates/fun/robochef.js
+76c2436b	apples	src/templates/fun/fairshare.js src/templates/fun/robochef.js
 c3ce9af4	are one sound each	* src/templates/soundbox.js
 12fb7d38	Are you OK?	src/art/choices.js
 6ab09d3a	Arms in the sleeves	src/templates/move.js
@@ -688,7 +689,7 @@ d4588d92	Asked for it	src/screens/grown.js
 28cf7612	Asks for a break instead of getting upset, then comes back	src/data/goals.js
 6d81463d	Asks for help instead of getting upset	src/data/goals.js
 9be2d3e7	Asks for things: “I want …”	src/data/goals.js
-94bdf56b	Asks with describing words (5–8)	* src/data/goals.js
+94bdf56b	Asks with describing words (5–8)	src/data/goals.js
 0d01e5d3	at a birthday party	src/templates/myday.js
 21537e6b	at art time	src/templates/myday.js
 8ae651e8	At break the others pick teams, and Zara is not picked.	src/templates/thermo.js
@@ -741,10 +742,9 @@ d49f2e76	backpack	src/data/terms.js
 746dfb95	Bad idea!	src/art/choices.js
 8dfa30e0	balance	src/data/goals.js
 38efb9ae	Balanced thoughts	src/templates/lab/detective.js
-8bec0406	ball	src/data/terms.js src/templates/explorer/stall.js src/templates/fun/kindcafe.js src/templates/more/lights.js
+8bec0406	ball	src/data/terms.js src/templates/fun/kindcafe.js src/templates/more/lights.js
 26fac89c	Balloons	src/templates/lab/budget.js
 fc190dda	Balloons! Red, blue and yellow balloons.	src/templates/story.js
-99e4f5b9	balls	* src/templates/explorer/stall.js
 250e77f1	banana	src/templates/fun/fairshare.js src/templates/fun/robochef.js
 fcd2a64b	Banana.	src/data/rehearsals.js
 d13218f1	bananas	src/templates/fun/fairshare.js src/templates/fun/robochef.js
@@ -867,7 +867,7 @@ c763b213	Bubble	src/rewards/index.js
 58356fb4	Bubbles	src/rewards/index.js
 93ef455d	Bubbles to pop	src/rewards/index.js
 ca2320fa	Budget {0}	src/templates/lab/budget.js
-609807f7	Build a sentence, then press Show	* src/templates/more/puppets.js
+609807f7	Build a sentence, then press Show	src/templates/more/puppets.js
 d85c876f	Build it, step by step	src/data/goals.js
 a9f5ba30	Build something small with your blocks behind the book, where your child cannot see it. Tell them how to build the same thing, one block at a time: the colour, then “on top” or “next to”. Lift the book away and compare together. Then swap: your child builds one in secret and tells you. Build exactly what you understood. Once a game, put in two blocks of the same colour, a long one and a short one. When your child says just “red”, ask “The long one or the short one?” and wait for the detail.	src/data/homecards.js
 5576b249	Build the story map. {0} Find that card.	src/templates/retell.js
@@ -879,11 +879,11 @@ b8114546	building	src/templates/changeplan.js
 d39018f8	Building webs of meaning around words (semantic features and categories) helped children and young people with word-finding difficulties in a randomised trial (Ebbels et al., 2012) and a group study (Best et al., 2021); gains were on the practised words and did not always spread to everyday talk.	src/data/goals.js
 150d1f2c	Builds a clear request from word cards	src/data/goals.js
 8b568a27	Builds a raft, a tree house or a go-kart by following a numbered picture plan. A part added too early does not fit, and the game says why.	src/data/goals.js
-1b30b553	Builds a request with size, colour and later number words, and gets exactly what the words say from the stall keeper. In My choice the child asks for the one they want and checks what Teddy brought; in Match the order they ask for what a friend wants.	* src/data/goals.js
+1b30b553	Builds a request with size, colour and later number words, and gets exactly what the words say from the stall keeper. In My choice the child asks for the one they want and checks what Teddy brought; in Match the order they ask for what a friend wants.	src/data/goals.js
 03ce0d91	Builds a two-symbol request, like on an AAC device: “I want” + a thing. The toy the child asks for is the toy they get to play with, so asking has a real result. Once, Teddy gives the wrong toy, and the child practises saying “No, I want …”.	src/data/goals.js
 2a8afdc3	Builds a word from a prefix, a root and a suffix to fit a meaning; the machine shows what the built word really means.	* src/data/goals.js
 10b0019e	Builds a word from its sounds, reads it, and shows what it means	* src/data/goals.js
-02bb9706	Builds sentences that say who did what	* src/data/goals.js
+02bb9706	Builds sentences that say who did what	src/data/goals.js
 1e271997	Builds short words	* src/data/goals.js
 7c5dd624	Builds words with prefixes and suffixes (8–12)	* src/data/goals.js
 ab6914b7	built a sandcastle	src/templates/myday.js
@@ -909,7 +909,7 @@ ac9fe393	Calms down with the breathing flower	src/data/goals.js
 fac37bc7	camp	src/data/goals.js
 d6ef5371	Can I come to practice too? I’ve never played.	src/templates/lab/chat.js
 423259f2	Can I do the poster? I like drawing.	src/templates/lab/chat.js
-f90a9a7d	Can I have {0} {1}, please?	* src/templates/explorer/stall.js
+a5e470a6	Can I have {0}, please?	src/templates/explorer/stall.js
 c1e24b10	Can I play?	src/art/choices.js
 61805134	Can I see it?	src/templates/explorer/comic.js
 118c6592	Can you {0} {1}? Not really!	src/templates/more/wordweb.js
@@ -938,15 +938,16 @@ b288d5b1	Case closed. The hot thought has cooled down.	src/templates/lab/detecti
 375c9724	Catch a soft ball that a grown-up throws.	src/templates/move.js
 9396d7a7	Catch the clue	src/data/goals.js
 1af7892f	Catch!	src/data/goals.js
-cde25564	Change a word if you like, then ask Teddy.	* src/templates/explorer/stall.js
+cde25564	Change a word if you like, then ask Teddy.	src/templates/explorer/stall.js
 14c3d10f	change it	src/data/terms.js src/templates/barrierwhich.js
 3b0f049a	Change my answer	src/art/actions.js
 56a2b413	Change of Plan	src/data/goals.js
-d9e8c75f	Change the words, then ask Teddy again.	* src/templates/explorer/stall.js
+d9e8c75f	Change the words, then ask Teddy again.	src/templates/explorer/stall.js
 51623b69	Change your plan to match today. Move each card that changed.	src/templates/changeplan.js
 cb5424f6	Changed	src/templates/changeplan.js
 097ebcb1	Changes one sound to make a new word	* src/data/goals.js
 2320683e	Changing one letter at a time and reading the new word is the heart of Word Building, which improved decoding for children with poor reading skills in a randomised trial (McCandliss et al., 2003). Systematic phonics teaching is well supported (National Reading Panel). A game is practice; it does not replace teaching.	* src/data/goals.js
+535e8626	chases	src/data/terms.js
 5cea2c6d	CHEAT!	src/art/choices.js
 4b5e84be	Check	src/templates/move.js
 816b744b	Check failed. Fix the flashing signals, then run the check again.	src/templates/lab/scanner.js
@@ -966,14 +967,14 @@ c5c3b320	Children with language difficulties often do not notice when they have 
 25679038	Choices light up one by one; press Space or Enter (or a switch set to it) to choose.	src/data/answer.js
 9477fdc8	choose	src/data/goals.js
 0c78a07f	Choose a book	src/templates/changeplan.js
-dc63e3ec	Choose a colour.	* src/templates/explorer/stall.js
+dc63e3ec	Choose a colour.	src/templates/explorer/stall.js
 6fa9f393	Choose a game	src/screens/games.js
 8bc7c89e	Choose a game.	src/screens/games.js
 6b8a96e6	Choose a toy	src/templates/thermo.js
 76332803	Choose another activity	src/screens/play.js
 91783685	Choose any one. What helps you?	src/templates/calm.js
-891b1aee	Choose big or small.	* src/templates/explorer/stall.js
-5c2065af	Choose how many.	* src/templates/explorer/stall.js
+891b1aee	Choose big or small.	src/templates/explorer/stall.js
+5c2065af	Choose how many.	src/templates/explorer/stall.js
 2db6ca7d	Choose instead	src/templates/changeplan.js
 6aa18165	Choose something to do instead of {0}.	src/templates/changeplan.js
 ad7f1304	Choose the letters already taught in Settings. Say the letter’s sound as well as its name.	* src/data/goals.js
@@ -1017,7 +1018,7 @@ cac48bdf	Coin shop	src/data/goals.js
 cb63ac90	Collect words with un-, re- or -less from books and sort them.	* src/data/goals.js
 79d41a47	colour	src/data/goals.js src/templates/lab/lostdesk.js src/templates/more/sorter.js
 f28563a4	Colour	src/templates/fun/monster.js
-0ab210bb	Colour-and-shape coding of sentence parts has helped children with developmental language disorder understand and use sentences, including passives, in small trials, mostly by the approach’s developers (reviewed by Balthazar, Ebbels & Zwitserlood, 2020). This game borrows the visual idea; it is not that therapy.	* src/data/goals.js
+0ab210bb	Colour-and-shape coding of sentence parts has helped children with developmental language disorder understand and use sentences, including passives, in small trials, mostly by the approach’s developers (reviewed by Balthazar, Ebbels & Zwitserlood, 2020). This game borrows the visual idea; it is not that therapy.	src/data/goals.js
 12514669	Comic chat	src/data/goals.js
 2d9e2798	Comic strip conversations are widely used with autistic children but have little controlled research. Teaching social skills directly, with practice, has evidence (NCAEP review, Hume et al., 2021).	src/data/goals.js
 4ef54c81	Compares carefully, place by place	src/data/goals.js
@@ -1074,7 +1075,7 @@ ba8ed4dc	cups	src/templates/fun/enough.js
 8268efc9	cut out shapes	src/templates/myday.js
 3c363836	d	src/data/goals.js
 3e7af64f	Dad	src/templates/myday.js
-0bf10c44	dances	* src/data/goals.js
+0bf10c44	dances	src/data/goals.js
 3d09ba44	dark	src/data/goals.js
 72d53736	Deal out loud: “One for you, one for you…” Count each plate together before ringing the bell.	src/data/goals.js
 d48392cd	Decides whether a worry is something to act on or something to let float away, then makes a plan or breathes it away.	src/data/goals.js
@@ -1105,7 +1106,8 @@ df3c3b41	Do the “Watch” part on the screen, then go to the sink, the door or
 92bc3c34	Do you like trains?	src/templates/explorer/comic.js
 534575b2	Doesn’t support it	src/templates/lab/detective.js
 e4951252	dog	src/data/goals.js
-d6eb18dd	Doing word	* src/templates/more/puppets.js
+f15fd675	doing	src/templates/more/puppets.js
+d6eb18dd	Doing word	src/templates/more/puppets.js
 ea5d07e3	Don’t come then.	src/templates/lab/chat.js
 e9b450d1	Done	src/screens/rehearsal.js src/templates/model.js
 fe44e5e3	Done for today	src/screens/homecard.js
@@ -1209,7 +1211,7 @@ f8bacc62	Feelings thermometer	src/data/goals.js src/templates/thermo.js
 07f1d53b	Fewer choices at once (often two) and a plainer screen	src/data/answer.js
 d6eb108d	File: {0}	* src/templates/lab/wordcase.js
 0f166491	Filed: {0} means {1}.	* src/templates/lab/wordcase.js
-d86eeb75	Fill every place first.	* src/templates/more/puppets.js
+d86eeb75	Fill every place first.	src/templates/more/puppets.js
 aa7ce8be	Fill the empty spaces with {0}, to make 10.	src/templates/tenframe.js
 8718d4be	Fills in a lost-property report so that it fits only their own thing; a vague report brings back the wrong one.	src/data/goals.js
 e374bf19	Fills Leo’s speech bubbles in a comic: answers that stay on the topic keep the chat going; off-topic or unkind answers show how the friend feels.	src/data/goals.js
@@ -1255,7 +1257,7 @@ a6a7ff43	First pick a step card.	src/templates/more/brave.js
 2274d0d0	First pick a task card.	src/templates/lab/planner.js
 ecd79802	First pick a tool.	src/templates/more/lights.js
 f74cb0d1	First pick a toy.	src/templates/more/lights.js
-c6209792	First pick a word card.	* src/templates/more/puppets.js
+c6209792	First pick a word card.	src/templates/more/puppets.js
 23eaec56	First pick something from the counter.	src/templates/fun/kindcafe.js
 9f72cb74	First pick up a thing.	src/templates/follow.js
 c5bd76ea	First pick up the {0}: tap the {1}.	src/templates/more/teddylook.js
@@ -1337,7 +1339,7 @@ ff8e36ed	Get up and do step {0}:	src/templates/move.js
 f45629bb	Get your book out of the bag.	src/templates/help.js
 75dbcc60	get-dressed	src/data/goals.js
 7aa20e56	Getting ready to go out	src/data/homecards.js src/data/words.js
-b7b2fb74	gift	* src/data/goals.js
+b7b2fb74	gift	src/data/goals.js
 fbefae1e	Give	src/templates/follow.js
 4fb2e6f1	Give {0} one more.	src/templates/fun/fairshare.js
 cb3e855d	Give {0} one more. {1} has {2}.	src/templates/fun/fairshare.js
@@ -1549,6 +1551,7 @@ ac40e1ae	How to help	src/screens/play.js
 4bf92644	How to teach it	src/screens/grown.js
 ffe1b3cf	How your child solved it:	src/screens/grown.js
 6ac1703a	hug a teddy	src/templates/fun/bodyclues.js
+fcdf0eae	hugs	src/data/terms.js
 eff2146b	hungry	src/data/goals.js
 7ee201fb	hurt	src/data/goals.js
 806347e4	hurt their knee	src/templates/fun/kindcafe.js
@@ -1654,15 +1657,15 @@ a54ebdce	is crying	src/templates/fun/kindcafe.js
 cd8e29bf	is getting wet in the rain	src/templates/fun/kindcafe.js
 db2ed75e	is here	src/templates/spy.js
 af532712	is hungry	src/templates/fun/kindcafe.js
-6128a2c9	Is it the one you wanted? Tap “Yes, that one” or “Change my words”.	* src/templates/explorer/stall.js
+6128a2c9	Is it the one you wanted? Tap “Yes, that one” or “Change my words”.	src/templates/explorer/stall.js
 b7eda37d	Is it the same?	src/templates/barrier.js
 b16861a7	is not in this app	src/engine/session.js
 4fbe7243	is one sound	* src/templates/soundbox.js
 1d62a788	is only in English for now	src/engine/session.js
 a8c509f2	is scared of the thunder	src/templates/fun/kindcafe.js
 c5c98c52	is soft to hug	src/data/words.js
-8f2e80a4	Is that the one you wanted?	* src/templates/explorer/stall.js
-97c8395c	Is that what {0} wanted? Change a word and ask again.	* src/templates/explorer/stall.js
+8f2e80a4	Is that the one you wanted?	src/templates/explorer/stall.js
+97c8395c	Is that what {0} wanted? Change a word and ask again.	src/templates/explorer/stall.js
 4c43df20	is thirsty	src/templates/fun/kindcafe.js
 07bc6287	Is this it?	src/templates/lab/lostdesk.js
 ad5385df	It grows!	src/data/words.js
@@ -1706,7 +1709,7 @@ fedc126f	Jump over a line first	src/templates/move.js
 0a364eb4	Jump over a rope on the floor, feet together.	src/templates/move.js
 712d414c	Jump over the rope	src/templates/move.js
 54053a7a	jumper	src/data/goals.js
-eda92612	jumps	* src/data/goals.js
+eda92612	jumps	src/data/goals.js
 cfd47b3b	jungle	src/data/goals.js
 f4064197	just above the lake	src/templates/explorer/map.js
 a07bdb5a	just below the hut	src/templates/explorer/map.js
@@ -1886,7 +1889,7 @@ dc098c45	Make the animal’s sound together after each find.	src/data/goals.js
 3ee108fa	Make the face together in a mirror. Talk about a time you felt that way too.	src/data/goals.js
 5bbcc4b7	Make the same words with magnetic letters on the fridge.	* src/data/goals.js
 c607cda0	Make the same words with magnetic letters, then change one letter: “map … now make it mat.” Read the word, then use the real thing: find the map, put on the hat.	* src/data/goals.js
-0b86971a	Make the sentence for the picture. It starts with the {0}, the one it happens to. Then press Show.	* src/templates/more/puppets.js
+0b86971a	Make the sentence for the picture. It starts with the {0}, the one it happens to. Then press Show.	src/templates/more/puppets.js
 bb504f6e	Make word chains with magnetic letters on the fridge: change one letter and read the new word.	* src/data/goals.js
 06b8d9c6	Make: {0}	* src/templates/more/wordchain.js
 19f495a9	Makes 10 on a ten-frame	src/data/goals.js
@@ -1894,10 +1897,10 @@ abb6c1de	makes a loud sound	src/data/words.js
 a178a8aa	Makes an exact price with 1, 2, 5 and 10 coins, counting on and checking the total before paying.	src/data/goals.js
 c1e3c905	Mark as learned	src/screens/grown.js
 c4dc6039	Marked done for today.	src/screens/homecard.js
-fccbed74	Market stall	* src/data/goals.js
+fccbed74	Market stall	src/data/goals.js
 cc7c5be3	mat	src/templates/more/lights.js
 ef5c844e	match	src/data/goals.js
-c43b5031	Match the order	* src/templates/explorer/stall.js
+c43b5031	Match the order	src/templates/explorer/stall.js
 1265de00	Matches pictures that start with the same sound, with the letter in sight (s, like sun: sock).	* src/data/goals.js
 08e71594	Maya doesn’t like me any more.	src/templates/lab/detective.js
 e84ab73e	Maya might not have seen me. I can say hi at break.	src/templates/lab/detective.js
@@ -1971,7 +1974,7 @@ db954c3a	My body doesn’t do what I plan. Catching, balancing and zipping my co
 87071a65	my brother	src/templates/myday.js
 a8c3bbb3	My calm choice	src/data/goals.js
 842eb21e	My cat sneezed today.	src/templates/lab/chat.js
-85b91c1d	My choice	* src/templates/explorer/stall.js
+85b91c1d	My choice	src/templates/explorer/stall.js
 70c6d658	My cone is on the ground, and I only had one lick.	src/templates/fun/kindcafe.js
 168fe518	My dad has a car.	src/templates/explorer/comic.js
 83c25101	my dragon	src/templates/explorer/comic.js
@@ -2105,8 +2108,8 @@ aab8da57	Notice glasses, wheelchairs and hearing aids out and about, and talk ab
 897ec7e1	Notices what a friend needs and helps	src/data/goals.js
 1c3bf9f5	Notices when a message is unclear and asks (say it again, which one, what is that)	src/data/goals.js
 4fbd383a	Now {b} sits with friends.	src/templates/social.js
-e7ce0dc0	Now ask Teddy: tap “Ask Teddy”.	* src/templates/explorer/stall.js
-9cde2122	Now ask Teddy.	* src/templates/explorer/stall.js
+e7ce0dc0	Now ask Teddy: tap “Ask Teddy”.	src/templates/explorer/stall.js
+9cde2122	Now ask Teddy.	src/templates/explorer/stall.js
 9907ae14	Now everyone can see the picture!	src/templates/social.js
 b1d39dcd	Now help Sam cool down. Give each clue something that calms it.	src/templates/fun/bodyclues.js
 99e1b89b	Now I know what comes next. 	src/templates/thermo.js
@@ -2138,7 +2141,7 @@ da5606c9	Number track{0}	src/templates/track.js
 f1423624	of {0}	src/templates/ask.js
 c0ae8d5f	Of course: “{0}”	src/templates/clarify.js
 0cb3e656	Off it sails!	src/templates/explorer/raft.js
-33b86c02	Offer two real objects. Wait for the child to point, sign, speak or use their communication device. Give them the one they chose. In the game, read the finished request aloud together; the child can answer with their usual way of communicating, and a grown-up may tap the tiles for them.	* src/data/goals.js
+33b86c02	Offer two real objects. Wait for the child to point, sign, speak or use their communication device. Give them the one they chose. In the game, read the finished request aloud together; the child can answer with their usual way of communicating, and a grown-up may tap the tiles for them.	src/data/goals.js
 9ba5012c	Offering a choice at snack time	src/data/rehearsals.js
 dac91147	Oh no, I dropped my ice cream on the floor!	src/templates/fun/kindcafe.js
 00477f7b	Oh. That makes me sad.	src/templates/explorer/comic.js
@@ -2166,7 +2169,7 @@ cd01befa	On their own	src/engine/progress.js
 20f4979f	on top	src/data/terms.js src/templates/turns.js
 9bae6da7	on top of	src/templates/barrier.js src/templates/barrierwhich.js
 b23679bd	On: the turns from now on are saved as “together with a grown-up”, not as done on their own.	src/screens/play.js
-fe05bcdc	one	src/templates/explorer/stall.js src/templates/fun/monster.js
+fe05bcdc	one	src/templates/fun/monster.js
 b49a56df	One {0} for {1}.	src/templates/fun/enough.js
 a1d0c1e9	One {0} goes back in the cupboard.	src/templates/fun/enough.js
 670b7074	one {thing}	src/templates/lab/budget.js
@@ -2250,7 +2253,7 @@ a0652df5	Picks replies in a class group chat; kind, on-topic replies are sent, o
 8cb7f0ef	picnic	src/data/goals.js
 4ea3c5c2	Picnic	src/templates/pack.js
 b31924d4	Picnic lunch outside	src/templates/changeplan.js
-61852524	Picture	* src/templates/more/puppets.js
+61852524	Picture	src/templates/more/puppets.js
 2d8c5127	Piñata	src/templates/lab/budget.js
 b0f7f128	pink	src/data/terms.js
 54076359	Pink	src/templates/tenframe.js
@@ -2303,7 +2306,7 @@ b129e24d	Play outside	src/templates/changeplan.js
 c517361a	Play pairs with real socks or shoes.	src/data/goals.js
 4286822d	Play Red light, green light (and purple light: do the opposite!) when walking or tidying up.	src/data/goals.js
 c761b2c5	Play rhyming games in the car or at bedtime: “I spy something that rhymes with hat.”	* src/data/goals.js
-66c14ee1	Play shop with real things that differ in size and colour. Hand over exactly what is asked for, however it is asked (pointing, signing, a device or speech), and let the child change their mind.	* src/data/goals.js
+66c14ee1	Play shop with real things that differ in size and colour. Hand over exactly what is asked for, however it is asked (pointing, signing, a device or speech), and let the child change their mind.	src/data/goals.js
 d3c44883	Play snakes and ladders, or draw a track with chalk and hop along it: 1 to 10, 10 to 20, minus 5 to 5, or 0 to 1 in tenths.	src/data/goals.js
 8406d3b7	play the drum	src/templates/breakcard.js
 9130946f	Play the drum	src/templates/breakcard.js
@@ -2326,7 +2329,7 @@ c03e2112	Plays a board game on a straight, numbered track: spin, move on and say
 4510eee0	Plays catch with friends: names	src/data/goals.js
 f79a2842	Point	src/engine/help.js
 52fc4fca	Point to each card as the message is read out. If the plate is wrong, ask: “What did the message say?” Then use the same words at snack time.	src/data/goals.js
-678aeefd	Point to each colour as you read the sentence. If the puppets do the wrong thing, ask: “Who is chasing in the picture? Which place is for the one who does it?”	* src/data/goals.js
+678aeefd	Point to each colour as you read the sentence. If the puppets do the wrong thing, ask: “Who is chasing in the picture? Which place is for the one who does it?”	src/data/goals.js
 70f988aa	Point to each picture on the list and say it. If the child closes the bag too soon, the game checks the list with them.	src/data/goals.js
 267f0827	Point to picture {0} and tell it: “{1}”	src/templates/myday.js
 828ae05f	Point to the {0} {1}, the last one.	src/templates/turns.js
@@ -2381,8 +2384,6 @@ d7bccc23	Practise understanding a change of plan	src/data/homecards.js
 623124a4	Practises a slow, comfortable breath with a picture to follow.	src/data/goals.js
 0541692f	Practising	src/screens/grown.js
 2326f2af	preheat	* src/data/goals.js
-50644481	present	* src/templates/explorer/stall.js
-a4d5b0a0	presents	* src/templates/explorer/stall.js
 d956a66a	pressed the bell	src/templates/myday.js
 8239ee01	Price {0}	src/templates/explorer/coins.js
 5b221e9c	Print	src/screens/homecard.js
@@ -2396,7 +2397,7 @@ c464a8ae	Problem solving and learning to let go of worries we cannot change are 
 f4b917c9	Projects are boring.	src/templates/lab/chat.js
 1cb9c15e	psst…	src/art/choices.js
 af7e8d62	Pull {b} off the swing	src/templates/social.js
-d5576b8d	Puppet show	* src/data/goals.js
+d5576b8d	Puppet show	src/data/goals.js
 71dd08b9	Puppies are boring.	src/templates/explorer/comic.js
 afaed754	purple	src/data/terms.js
 7dbfd268	Purple means do the opposite: move the tool.	src/templates/more/lights.js
@@ -2409,9 +2410,10 @@ a39b76e9	Push {0} on the swing	src/templates/social.js
 7346078b	Push and shout	src/templates/feel.js
 012d2a2a	Push the swing. Count {b}’s five swings!	src/templates/social.js
 ec486af7	Push the zip ends together	src/templates/move.js
+d39d8bfd	pushes	src/data/terms.js
 fa0dcf58	Pushing hurts, and then two people are angry.	src/templates/feel.js
 7fd768e4	Put	src/templates/follow.js
-c046b9e7	Put “{0}” in the gap.	* src/templates/explorer/stall.js
+c046b9e7	Put “{0}” in the gap.	src/templates/explorer/stall.js
 635f75d5	Put {0} {1} in the {2}. Then tap “Check”.	src/templates/tenframe.js
 43c871f4	Put a {0} in every empty space.	src/templates/tenframe.js
 13fcfda4	Put a block on the tower. Then {b} puts one on.	src/templates/social.js
@@ -2448,7 +2450,7 @@ ce95d920	Put the last piece in the puzzle.	src/templates/breakcard.js
 b32c084b	Put the spoon next to it	src/templates/model.js
 84ed1874	Put the stars back.	src/templates/memgrid.js
 4f84d9e2	Put the teddy bear in the bed.	src/templates/ask.js
-11f50cf0	Put the word cards in the places to tell what is in the picture. Then press Show: the puppets do what your sentence says.	* src/templates/more/puppets.js
+11f50cf0	Put the word cards in the places to tell what is in the picture. Then press Show: the puppets do what your sentence says.	src/templates/more/puppets.js
 8bf611f0	Put them	src/templates/count.js
 c2687535	Put them in the save-for-later box.	src/templates/fun/fairshare.js
 8e42e368	Put toothpaste on the brush	src/templates/model.js
@@ -2696,7 +2698,7 @@ ba5c1409	showed my ticket	src/templates/myday.js
 b5463d32	Shower	src/templates/lab/planner.js
 a3a07819	Signal scanner	src/data/goals.js
 2346a18e	Signals	src/templates/lab/scanner.js
-b34554a5	sings	* src/data/goals.js
+b34554a5	sings	src/data/goals.js
 1e3845ae	sit down	src/templates/fun/bodyclues.js
 0a8a0a40	Sit down to do it	src/templates/move.js
 1f992c41	Sit near your child. Put one block down and say “My turn.” Slide the next block towards them and say “Your turn.” Wait. Keep going, one block each, until the tower falls or they have had enough. Knocking it down together can be the fun ending.	src/data/homecards.js
@@ -2708,7 +2710,7 @@ d451db4f	sketchbook	src/data/terms.js
 7cb1cc5b	sleep in it	src/templates/more/wordweb.js
 5fd14c60	Sleep tight	src/data/words.js
 a7c7a3a4	sleep with the light off	src/templates/more/brave.js
-42004703	sleeps	* src/data/goals.js
+42004703	sleeps	src/data/goals.js
 f6e3e568	Slide along the arrow: {0}, {1}.	* src/templates/worddetective.js
 4d26b55b	Slide the block a little closer, point to the tower and wait again. If they take two turns or want to build alone, that is fine: join in with “My turn” next time. If they lose interest, stop and try another day.	src/data/homecards.js
 74261b3c	Slow breath	src/templates/calm.js
@@ -2754,7 +2756,7 @@ e435203e	someone who {0}s	* src/templates/lab/wordlab.js
 46e156ff	Someone writes something unkind about Mia in the class group chat.	src/templates/thermo.js
 48f88ac3	Something else	src/art/actions.js
 40933c40	Something else? Teddy brings other toys.	src/templates/ask.js
-fdefffb1	Something else? Teddy has {0} too.	* src/templates/explorer/stall.js
+fdefffb1	Something else? Teddy has {0} too.	src/templates/explorer/stall.js
 f580f63b	Something gets too much for Teddy (loud music, a long puzzle, a noisy lunch hall). The child gives Teddy the “Break please” card, takes him to the quiet corner, chooses what helps him rest and breathes with him until he is calm. Then the break is over: the child brings Teddy back and they finish what he was doing.	src/data/goals.js
 3dac64a2	Something happens to Sam (losing a race, a loud fire alarm). The child puts each body clue where Sam feels it (a hot face, tight fists, a fast heartbeat), then helps each clue cool down: slow breaths for the heart, stretching the fingers for tight fists. Sam’s body turns from red to cool blue.	src/data/goals.js
 8ff2659a	Something hard happens to a friend (a loud alarm, a lost teddy, a friend says no). The child shows how big the feeling would be on the thermometer, then chooses something that helps; the thermometer goes down.	src/data/goals.js
@@ -2799,10 +2801,13 @@ a935c7c5	Splash my hands	src/templates/more/brave.js
 0310444d	Splash! The plant flowers.	src/templates/fun/robot.js
 44abdd38	Splash! The wave washes the sandcastle away. Zara laughs and builds another one.	src/templates/story.js
 801c4db0	splashed in the sea	src/templates/myday.js
+a4219fb0	splashes	src/data/terms.js
 54435a83	sponge	src/templates/missing.js
 f557e929	spoon	src/templates/fun/enough.js
 1b9bf193	spoons	src/templates/fun/enough.js
 2e1b074b	Spoons	src/screens/grown.js
+e03481a6	Spot & Match needs JavaScript.	src/data/page.js
+f6d8d552	Spot & Match: short, playful practice sessions for children with special needs, with a grown-up alongside. Everyday words, routines, asking, talking and calm.	src/data/page.js
 34715615	Spot the difference	src/data/goals.js
 49ccb9d3	Spot-the-difference practises careful visual comparison. Attention games on their own mostly improve the game itself, not attention in class (Cortese et al., 2015); the useful part to carry into class is the checking routine, as in self-monitoring, which improves on-task behaviour for many children with attention difficulties (Bruhn et al., 2020 review).	src/data/goals.js
 bfed89e8	square	src/data/terms.js
@@ -2946,7 +2951,7 @@ be7072cd	Teaching a child a quick, easy way to ask for help or a break instead o
 0c89ed00	Teaching children to split words into their sounds, especially together with letters (for example with Elkonin sound boxes), helps early reading and spelling (National Reading Panel, 2000). It works best in short, regular sessions as part of a full reading programme.	* src/data/goals.js
 4ddbbfee	Teaching conversation skills directly, with practice, has evidence for autistic teenagers (for example the PEERS programme; NCAEP review, Hume et al., 2021). There is little research on online chat practice.	src/data/goals.js
 143230fd	Teaching how words are built from parts (morphology) helps reading and spelling, especially for children who find reading hard (National Reading Panel; later reviews of morphology teaching). The app saves taps, not reading.	* src/data/goals.js
-6a40edf4	Teaching requests in play, with natural results, is part of naturalistic interventions with good support (NCAEP review, Hume et al., 2021). Describing-word games are common in speech and language therapy but have little direct research.	* src/data/goals.js
+6a40edf4	Teaching requests in play, with natural results, is part of naturalistic interventions with good support (NCAEP review, Hume et al., 2021). Describing-word games are common in speech and language therapy but have little direct research.	src/data/goals.js
 97369594	Teaching social skills directly, with practice and real situations, is an evidence-based practice for autistic children (NCAEP review, Hume et al., 2021). This game practises noticing needs; it cannot tell how a child responds to real people.	src/data/goals.js
 011fc64e	Teaching story structure with visual story-grammar cards and practising retelling (narrative intervention) is promising for children with language disorders, but the evidence is still emerging (Petersen, 2011). The retelling is done to a person, not to the device.	src/data/goals.js
 1aa23ccf	Teaching word meanings directly and using them helps vocabulary (Marulis & Neuman, 2010). Learning to use context clues is a common part of reading teaching.	* src/data/goals.js
@@ -2963,13 +2968,13 @@ d25187dc	team	src/data/goals.js
 ef9454fe	Teddy {0}	* src/templates/worddetective.js
 d119f8c3	Teddy {0}!	* src/templates/worddetective.js
 28d62e11	Teddy asks for a toy to be tidied away (“Put the car on the top shelf”). A traffic light says what to do: green means do it, red means stop and keep still, and for 8–12 purple means do the opposite (top ↔ bottom, box ↔ mat). There is no clock: the skill is stopping to check the light before moving.	src/data/goals.js
-3529f05a	Teddy asks: “Big or small?”	* src/templates/explorer/stall.js
-a6d9c177	Teddy asks: “How many?”	* src/templates/explorer/stall.js
-b1f79a72	Teddy asks: “Which colour?”	* src/templates/explorer/stall.js
+3529f05a	Teddy asks: “Big or small?”	src/templates/explorer/stall.js
+a6d9c177	Teddy asks: “How many?”	src/templates/explorer/stall.js
+b1f79a72	Teddy asks: “Which colour?”	src/templates/explorer/stall.js
 c9da1f59	Teddy bounces the balls!	src/templates/count.js
-71d76bbf	Teddy brought {0}. Is that the one you wanted?	* src/templates/explorer/stall.js
-e9e1054b	Teddy brought {0}’s {1}.	* src/templates/explorer/stall.js
-dfa71294	Teddy brought the {0} you asked for.	* src/templates/explorer/stall.js
+71d76bbf	Teddy brought {0}. Is that the one you wanted?	src/templates/explorer/stall.js
+e9e1054b	Teddy brought {0}’s {1}.	src/templates/explorer/stall.js
+dfa71294	Teddy brought the {0} you asked for.	src/templates/explorer/stall.js
 f9bc5d6e	Teddy builds a tower!	src/templates/count.js
 c47b240b	Teddy can’t see your blocks. Tell him how to build them, from the bottom up.	src/templates/barrierwhich.js
 60a59f45	Teddy catches the ball!	src/templates/help.js
@@ -2979,7 +2984,7 @@ c47b240b	Teddy can’t see your blocks. Tell him how to build them, from the bot
 07c9c050	Teddy gave you the {0}	src/templates/ask.js
 9f130179	Teddy gave you the {0}. Is that what you wanted?	src/templates/ask.js
 3d4ea816	Teddy gave you the {0}. You asked for the {1}.	src/templates/ask.js
-3da8fe00	Teddy gives you {0}. Is that what {1} wanted?	* src/templates/explorer/stall.js
+3da8fe00	Teddy gives you {0}. Is that what {1} wanted?	src/templates/explorer/stall.js
 a747615c	Teddy got to the end! Now you finish too.	src/templates/track.js
 558d65e5	Teddy has {0} and wants {1}. Count on from {2}, then ring the bell.	src/templates/count.js
 716497ac	Teddy has {0} and wants {1}. How many more? Put them on, then ring.	src/templates/count.js
@@ -2989,7 +2994,7 @@ a747615c	Teddy got to the end! Now you finish too.	src/templates/track.js
 e6ff972e	Teddy has to wait a long, long time.	src/templates/calm.js
 9a483364	Teddy has two {0} blocks. “The long one or the short one?”	src/templates/barrierwhich.js
 d6cab11c	Teddy has two {0} blocks. Say “{1}” and “{2}”.	src/templates/barrierwhich.js
-652009f3	Teddy holds out {0}.	* src/templates/explorer/stall.js
+652009f3	Teddy holds out {0}.	src/templates/explorer/stall.js
 ec9b060a	Teddy holds the balloon. Teddy is so happy!	src/templates/ask.js
 7be9a205	Teddy holds the soft blanket.	src/templates/breakcard.js
 2fde9ebc	Teddy hugs the teddy bear tight.	src/templates/calm.js
@@ -3048,7 +3053,7 @@ acf42542	Teddy’s clue is in code. Each picture starts with a sound. Find its l
 d9a280e1	Teddy’s food is ready!	src/templates/clarify.js
 d7b37218	Teddy's kitchen. In the bowl: {0}.	src/templates/clarify.js
 06cc01e9	Teddy’s plate: {0}	src/templates/count.js
-112f2bc1	Teddy’s shelf has big and small {0}: {1}. {2}	* src/templates/explorer/stall.js
+112f2bc1	Teddy’s shelf has big and small {0}: {1}. {2}	src/templates/explorer/stall.js
 db2d03b1	Teddy’s shelf: {0}	src/templates/ask.js
 4e8d821d	Teddy’s table	src/templates/fun/enough.js
 1ab0773b	Teddy’s tower	src/templates/barrierwhich.js
@@ -3094,7 +3099,7 @@ c09c9663	That is {0}. We need {1}. {2}	src/templates/tenframe.js
 4739d263	That is {0}. Where is {1}?	src/templates/catch.js
 0b3644bd	That is a {0}. The note says “{1}”.	* src/templates/worddetective.js
 f3462a84	That is a {0}. We are looking for {1}.	src/templates/hunt.js
-687c539a	That is a number word. It goes in the number gap.	* src/templates/explorer/stall.js
+687c539a	That is a number word. It goes in the number gap.	src/templates/explorer/stall.js
 e5e1aa6e	That is just right. Tap the till to pay.	src/templates/explorer/coins.js
 7f910ff5	That is not a {0}. If you don't know the word, you can ask me what it is.	src/templates/clarify.js
 b866b997	That is the {0}. Find the {1}.	src/templates/find.js
@@ -3110,8 +3115,8 @@ c1761162	That one is in flower!	src/rewards/index.js
 9cc96e11	That says /{0}/. Listen: {1}.	src/templates/build.js src/templates/soundbox.js
 ac48e5d8	That thought ignores some of the clues. Which one fits all of them?	src/templates/lab/detective.js
 74a6a733	That tower is tall enough. Try another place.	src/templates/barrier.js
-2ce8ef8f	That word tells the colour.	* src/templates/explorer/stall.js
-dcb80a8b	That word tells the size.	* src/templates/explorer/stall.js
+2ce8ef8f	That word tells the colour.	src/templates/explorer/stall.js
+dcb80a8b	That word tells the size.	src/templates/explorer/stall.js
 17474a43	That would hurt your feet! Learning a knot fixes it.	src/templates/explorer/worries.js
 4e35021d	That would make {n} sad. Happy times are better shared.	src/templates/feel.js
 3e51bb9b	That’s {0}: {1} over the budget. Swap something for a cheaper one.	src/templates/lab/budget.js
@@ -3121,8 +3126,8 @@ ec2db220	That’s so kind, thank you!	src/templates/lab/chat.js
 645fb95f	the {0}	src/templates/help.js
 0a9eb891	The {0}	src/templates/missing.js
 a5e061a6	The {0} {1} bag: {2} parcels	src/templates/more/sorter.js
-df6e9ca0	The {0} {1} the {2}.	* src/templates/more/puppets.js
-e7721788	The {0} {1}.	* src/templates/more/puppets.js
+df6e9ca0	The {0} {1} the {2}.	src/templates/more/puppets.js
+e7721788	The {0} {1}.	src/templates/more/puppets.js
 0cb20f33	The {0} costs {1}. Put coins in the tray to make {2}, then tap the till.	src/templates/explorer/coins.js
 309fa1b5	The {0} does not go with the {1}. Where does it go?	src/templates/sort.js
 3d1076fd	The {0} goes back to the tray.	src/templates/fun/enough.js
@@ -3130,7 +3135,7 @@ e7721788	The {0} {1}.	* src/templates/more/puppets.js
 772e318d	The {0} goes somewhere else.	src/templates/follow.js
 cdffda60	The {0} goes to the {1}.	src/templates/ask.js
 d70b6968	The {0} goes with the {1}.	src/templates/sort.js
-1d07a958	The {0} is {1} by the {2}.	* src/templates/more/puppets.js
+1d07a958	The {0} is {1} by the {2}.	src/templates/more/puppets.js
 61a26259	The {0} is empty.	src/templates/fun/fairshare.js
 37af938d	The {0} is full.	src/templates/tenframe.js
 41bd1dcf	The {0} is in the {1}.	src/templates/more/teddylook.js
@@ -3180,7 +3185,7 @@ aaadf547	The cake	src/templates/retell.js
 1f73866e	The card: {0}	src/templates/fun/mosaic.js
 bc8ca9e9	the child	src/templates/turns.js
 02ab946d	The child and a grown-up build a tower or a train together, one piece each. Whoever has the star adds a piece and passes the star; after the grown-up’s turn the child shows which piece is new.	src/data/goals.js
-ce80e70b	The child asks for the one they want; Teddy brings it and they check.	* src/templates/explorer/stall.js
+ce80e70b	The child asks for the one they want; Teddy brings it and they check.	src/templates/explorer/stall.js
 2fbcdf00	The child copies a small coloured card into a big window, square by square, then lets the sun in: squares that do not match are marked. Every colour also has its own shape. Ages 3–5 copy 2 × 2 squares, 5–8 3 × 3, and 8–12 4 × 4.	src/data/goals.js
 69b4760f	The child plans the robot’s way to a thirsty plant with arrow cards, then presses Go. The robot follows the plan exactly and leaves a trail, so a wrong arrow shows where the plan went wrong. Ages 3–5 plan a straight line, 5–8 turn a corner, 8–12 go round rocks.	src/data/goals.js
 d856ce2a	The child points, looks, signs, says or uses their communication aid; a grown-up taps that choice.	src/data/answer.js
@@ -3228,7 +3233,7 @@ ba829c6e	the lake	src/templates/explorer/map.js
 df349a94	the last plant	src/templates/missing.js
 80beec0e	The last turn was done together	src/screens/play.js
 92088a6c	The last two weeks	src/screens/grown.js
-e441aab2	The letter-sound, word-building, rhyme and word-meaning games, and the puppet show (sentence order), are offered in English only for now: they are built on English spelling, sounds and grammar, and proper versions need content made for each language.	src/screens/grown.js
+9d08a26d	The letter-sound, word-building, rhyme and word-meaning games are offered in English only for now: they are built on English spelling and sounds, and proper versions need content made for each language.	src/screens/grown.js
 ba43eb57	the letters taught so far (none are marked)	src/screens/play.js
 64f7b5ea	the library	src/templates/changeplan.js
 68f33cd5	The library is closed today.	src/templates/changeplan.js
@@ -3264,18 +3269,18 @@ f7433141	The party is noisy and crowded. Sam feels it is all too much. Where doe
 8bb5cbdc	The party shop	src/templates/lab/budget.js
 00548dee	The picnic	src/templates/story.js
 e4f0b588	The picture	src/templates/barrier.js src/templates/missing.js
-42552233	The picture: {0}	* src/templates/more/puppets.js
+42552233	The picture: {0}	src/templates/more/puppets.js
 7d188e15	The plan	src/templates/explorer/raft.js src/templates/fun/robot.js
 66e83863	The plan reaches the plant. Press Go!	src/templates/fun/robot.js
 676ff250	The plan still needs a {0}.	src/templates/lab/budget.js
 f18ed2d1	The plants	src/templates/missing.js
 4a75e506	the playground	src/templates/changeplan.js
 8750b4c3	The puppet says hello. Teddy laughs!	src/templates/ask.js
-0f3a1339	The puppet theatre	* src/templates/more/puppets.js
-01f1c7b1	The puppets did it: {0} In the picture the {1} {2}.	* src/templates/more/puppets.js
-6349c758	The puppets did it: {0} In the picture the {1} is the one who {2}.	* src/templates/more/puppets.js
-9d18f8dc	The puppets did just what your sentence said: {0}	* src/templates/more/puppets.js
-34d8acf5	The puppets show: 	* src/templates/more/puppets.js
+0f3a1339	The puppet theatre	src/templates/more/puppets.js
+01f1c7b1	The puppets did it: {0} In the picture the {1} {2}.	src/templates/more/puppets.js
+6349c758	The puppets did it: {0} In the picture the {1} is the one who {2}.	src/templates/more/puppets.js
+9d18f8dc	The puppets did just what your sentence said: {0}	src/templates/more/puppets.js
+34d8acf5	The puppets show: 	src/templates/more/puppets.js
 4fa32c0a	The puppy grabs Mia’s sock and runs away!	src/templates/retell.js
 c25a7f78	The puzzle is long and tricky.	src/templates/breakcard.js
 acc914aa	The puzzle is too hard.	src/templates/calm.js
@@ -3291,8 +3296,8 @@ c092edc8	The sail needs the mast to hang on.	src/templates/explorer/raft.js
 926c654d	the save-for-later box	src/templates/fun/fairshare.js
 8ae08f57	the seaside	src/templates/explorer/comic.js
 562c58eb	The seaside is silly.	src/templates/explorer/comic.js
-00ba0225	The sentence	* src/templates/more/puppets.js
-6f1d781a	The sentence is: “{0}”	* src/templates/more/puppets.js
+00ba0225	The sentence	src/templates/more/puppets.js
+6f1d781a	The sentence is: “{0}”	src/templates/more/puppets.js
 7c0ba83a	The shelf is too high!	src/templates/help.js
 aa044aa8	The shop is busy and bright.	src/templates/breakcard.js
 86d6246f	The sign says colour. This parcel is {colour}.	src/templates/more/sorter.js
@@ -3423,7 +3428,7 @@ e0c0a4ac	This pot has a seed. It needs water.	src/rewards/index.js
 4f22d910	This removes everything this app saved in this browser: the profile, goals, practice, photos and recordings, and the classic library’s notes, progress and settings. Downloaded copies are not affected.	src/screens/grown.js
 2e0e2255	Those look the same. Look again.	src/templates/spotdiff.js
 6f8c37cb	Thought detective	src/data/goals.js
-b802f384	three	src/templates/explorer/stall.js src/templates/fun/monster.js
+b802f384	three	src/templates/fun/monster.js
 52462209	Three slow breaths. Well done.	src/templates/calm.js
 f7935223	throw	src/data/goals.js
 8e3ed9d0	Throw a beanbag into a box.	src/templates/move.js
@@ -3437,6 +3442,7 @@ f3743522	Throw the game on the floor	src/templates/social.js
 25e7707b	Throw, and point at the box	src/templates/move.js
 a0e99d34	Throwing things can hurt someone or break something.	src/templates/thermo.js
 badcfa3c	thunder	src/data/goals.js
+17c8fb28	tickles	src/data/terms.js
 dc61bff5	Tidy room	src/templates/lab/planner.js
 cf54ff2f	Tidy toys and clothes into different boxes at home.	src/data/goals.js
 41ad80b5	Tidy up	src/data/goals.js
@@ -3516,7 +3522,8 @@ bb4693e0	Turn star	src/templates/turns.js
 f3c71f8e	Turn the phone round. Is the grown-up’s building the same as the picture?	src/templates/barrier.js
 3037e104	Turns	src/screens/grown.js
 82890130	Turns cards to find pairs: visual memory, attention and taking it step by step.	src/data/goals.js
-ad782ecd	two	src/templates/explorer/stall.js src/templates/fun/monster.js
+f99abcfa	twice	src/data/terms.js
+ad782ecd	two	src/templates/fun/monster.js
 6bcd1b60	two arms that pinch	src/templates/clarify.js
 88a7d604	Two cards, and the snail landed exactly on 100. Tens first, then ones!	src/templates/more/snail.js
 c4ad1c37	Two or three photos from today (or quick drawings), and a listener who was not there.	src/data/homecards.js
@@ -3605,6 +3612,7 @@ b21f9222	Warm and cosy now. Thank you!	src/templates/fun/kindcafe.js
 6814a21e	wash	src/data/goals.js
 adb62026	Wash your hands	src/templates/model.js
 c8281579	wash-hands	src/data/goals.js
+faa39f8d	washes	src/data/terms.js
 0ca110e7	Washing hands	src/data/words.js
 af8a584a	wasn’t there. “{0}”	src/templates/myday.js
 298b8aa3	Watch a dog far away	src/templates/more/brave.js
@@ -3714,7 +3722,7 @@ d1d415ba	What was the story about?	src/templates/myday.js
 63ac7efe	What will keep the rain off Mia?	src/templates/story.js
 ef5bc3b4	What will you do?	src/templates/missing.js
 f4de19c4	What would you like for your birthday? Why?	src/templates/story.js
-0f009016	What would you like from Teddy’s stall? Choose the words, then ask Teddy.	* src/templates/explorer/stall.js
+0f009016	What would you like from Teddy’s stall? Choose the words, then ask Teddy.	src/templates/explorer/stall.js
 9c532a48	What would you like to do instead? Choose one.	src/templates/changeplan.js
 8f7f59ed	What would you like to practise today?	src/screens/grown.js
 986a9ca0	What you lost: {thing}	src/templates/lab/lostdesk.js
@@ -3741,7 +3749,7 @@ f0c536cb	When you see signs that something is getting too much, show the break c
 c6e6e818	Where did you ride?	src/templates/myday.js
 fc1df85f	Where do I go?	src/templates/changeplan.js
 c697e4be	Where do you think Teddy is?	src/templates/story.js
-897f5070	Where does “{0}” go?	* src/templates/more/puppets.js src/templates/more/wordchain.js
+897f5070	Where does “{0}” go?	src/templates/more/puppets.js src/templates/more/wordchain.js
 6a324a8d	Where does it happen?	src/templates/retell.js
 aa1df6ef	Where does Sam feel the {0}?	src/templates/fun/bodyclues.js
 ec3f8cc8	Where does the {0} go?	src/templates/more/lights.js src/templates/sort.js
@@ -3771,14 +3779,14 @@ e424a042	Whisper about {b} with friends	src/templates/social.js
 f0f5e6d8	white eggs	src/templates/tenframe.js
 7d531617	Who	src/templates/retell.js
 0c84b0fe	Who added you?	src/templates/lab/chat.js
-95b04aaf	who does it	* src/templates/more/puppets.js
-46be17bc	Who does it	* src/templates/more/puppets.js
+95b04aaf	who does it	src/templates/more/puppets.js
+46be17bc	Who does it	src/templates/more/puppets.js
 0735cfc2	Who else needs help? Give them something that helps.	src/templates/fun/kindcafe.js
-988d1c3a	who gets it	* src/templates/more/puppets.js
+988d1c3a	who gets it	src/templates/more/puppets.js
 0895f72f	who has a fidget spinner	src/templates/catch.js
 4a0785ac	Who is missing?	src/templates/story.js
 6cd8db7e	Who is the story about?	src/templates/retell.js
-9589fc24	Who it happens to	* src/templates/more/puppets.js
+9589fc24	Who it happens to	src/templates/more/puppets.js
 51c7e110	Who needs the {0}?	src/templates/fun/kindcafe.js
 a1828503	who talks with a tablet	src/templates/catch.js
 24d5dc2c	who uses a wheelchair	src/templates/catch.js
@@ -3817,7 +3825,7 @@ d203eead	Without an age: 3–5	src/screens/grown.js
 f33ed6a1	Word detective files	* src/data/goals.js
 391b9c40	Word lab	* src/data/goals.js
 14445b9c	Word parts	* src/templates/lab/wordlab.js
-f8d1a129	Word tiles	* src/templates/explorer/stall.js
+f8d1a129	Word tiles	src/templates/explorer/stall.js
 484d9b72	Words & understanding	src/data/goals.js
 398f4e17	Words and stories	src/art/children.js
 42700649	Words for the report	src/templates/lab/lostdesk.js
@@ -3884,7 +3892,7 @@ af1c2129	Yes! What time?	src/templates/lab/chat.js
 9a76f0cd	Yes. Tap the balloon and breathe out slowly.	src/templates/explorer/worries.js
 8af56de6	you	src/templates/turns.js
 905cb326	You	src/templates/turns.js
-b0b4fa73	You asked clearly, so Teddy brought just what your friend wanted!	* src/templates/explorer/stall.js
+b0b4fa73	You asked clearly, so Teddy brought just what your friend wanted!	src/templates/explorer/stall.js
 1155c561	You asked for a break, rested, and came back!	src/templates/breakcard.js
 027557d5	You asked for help, and it worked!	src/templates/help.js
 22bb25eb	You asked for help, we found the brush together, and you painted it!	src/templates/missing.js
@@ -3892,7 +3900,7 @@ bd17fe42	You asked for help, we found the watering can together, and the plants 
 abb7438c	You asked for more {0} times. More, more, more!	src/templates/ask.js
 4926e184	You asked for the {0}, and you played with it.	src/templates/ask.js
 f13edc46	You asked for the brush. Look at your brush strokes!	src/templates/missing.js
-27ece150	You asked for the one you wanted, and Teddy brought it.	* src/templates/explorer/stall.js
+27ece150	You asked for the one you wanted, and Teddy brought it.	src/templates/explorer/stall.js
 e318a6e3	You asked for the watering can. The plants have flowers!	src/templates/missing.js
 f11c76f2	You asked when you did not understand.	src/templates/clarify.js
 09ff1209	You built {0} together, taking turns: {1} × {2}!	src/templates/turns.js

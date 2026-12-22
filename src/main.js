@@ -23,7 +23,8 @@ import { playView } from './screens/play.js';
 import { grownView, setupView } from './screens/grown.js';
 import { parentGate } from './screens/gate.js';
 import { gamesView } from './screens/games.js';
-import { setLang, startLang, onLangChange } from './core/i18n.js';
+import { setLang, startLang, onLangChange, lang, english, tr } from './core/i18n.js';
+import { PAGE } from './data/page.js';
 
 function legacyRedirect() {
   const { search, hash } = location;
@@ -100,14 +101,27 @@ addEventListener(
   true
 );
 
+/** The page's description and install file, in the language in use (see data/page.js). */
+function describe() {
+  for (const meta of document.querySelectorAll('meta[name="description"], meta[property="og:description"]'))
+    meta.content = tr(PAGE.about);
+  const manifest = english() ? 'manifest.webmanifest' : `manifest.${lang()}.webmanifest`;
+  const link = document.querySelector('link[rel="manifest"]');
+  if (link && link.getAttribute('href') !== manifest) link.setAttribute('href', manifest);
+}
+
 document.documentElement.dataset.access = getState().child.access;
 start(document.getElementById('root'));
 addEventListener('hashchange', route);
 // The language's texts are loaded before the first screen (the page shows nothing for that moment
 // rather than a flash of English). A change of language redraws the screen that is open.
 setLang(startLang(getState().child.lang)).then(() => {
+  describe();
   route();
-  onLangChange(() => route());
+  onLangChange(() => {
+    describe();
+    route();
+  });
 });
 
 // Offline support. Automated test browsers skip it unless the page is opened with ?sw=on.

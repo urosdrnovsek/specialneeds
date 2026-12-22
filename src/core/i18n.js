@@ -54,11 +54,16 @@ export const privacyHref = () => 'privacy.html?lang=' + current;
 /** True in English, where the reading games (built on English spelling) are offered. */
 export const english = () => current === 'en';
 
-/** The language a first visit starts in: ?lang=xx, then the browser's languages, then English. */
+/**
+ * The language a visit starts in: ?lang=xx, then the saved one, then the page's own (sl.html and the
+ * other languages' pages), then the browser's languages, then English.
+ */
 export function startLang(saved) {
   const asked = /[?&]lang=([a-z]{2})\b/.exec(globalThis.location?.search || '')?.[1];
   if (asked && isLang(asked)) return asked;
   if (saved && isLang(saved)) return saved;
+  const page = globalThis.document?.documentElement?.lang;
+  if (page && page !== 'en' && isLang(page)) return page;
   const prefs = globalThis.navigator?.languages || [globalThis.navigator?.language || ''];
   for (const p of prefs) {
     const code = String(p).slice(0, 2).toLowerCase();

@@ -5,14 +5,17 @@
 // shape coding of sentence parts has helped school-age children with language disorder understand and
 // use sentence structures, including passives (Ebbels, 2007, 2014; Balthazar, Ebbels & Zwitserlood,
 // 2020). Ages 3–5 build “who + doing”; 5–8 “who + doing + who”; 8–12 also build passives (“The cat is
-// chased by the dog”), where the first word is not the one doing it.
+// chased by the dog”), where the first word is not the one doing it. The words, their forms and their
+// order in each language are in data/grammar.js (a word takes its form when it is put in its place).
 import { tr } from '../../core/i18n.js';
+import { frame, fixedWord, isFixed, puppetWord, quoted } from '../../data/grammar.js';
 import { html, raw } from '../../core/html.js';
 import { kept, keptTick } from '../../engine/keep.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
 import { bandStep } from '../../core/age.js';
 
+export { frame };
 const O = '#2e3a3f';
 export const ANIMALS = {
   dog: '🐶',
@@ -24,35 +27,36 @@ export const ANIMALS = {
   bear: '🐻',
   mouse: '🐭'
 };
-// Doing words: the picture, the word after one animal (“chases”) and in a passive (“chased”).
+// Doing words: the picture, and whether the sentence has one animal (solo) or two.
 export const VERBS = {
   sleeps: { pic: '😴', solo: true },
   jumps: { pic: '⤴️', solo: true },
   dances: { pic: '💃', solo: true },
   sings: { pic: '🎵', solo: true },
-  chases: { pic: '🏃', past: 'chased' },
-  pushes: { pic: '👐', past: 'pushed' },
-  tickles: { pic: '🪶', past: 'tickled' },
-  hugs: { pic: '🤗', past: 'hugged' },
-  splashes: { pic: '💦', past: 'splashed' },
-  washes: { pic: '🧽', past: 'washed' }
+  chases: { pic: '🏃' },
+  pushes: { pic: '👐' },
+  tickles: { pic: '🪶' },
+  hugs: { pic: '🤗' },
+  splashes: { pic: '💦' },
+  washes: { pic: '🧽' }
 };
 const KIND = { doer: 'animal', verb: 'verb', getter: 'animal' };
-/** The places of a sentence for a round, in order. */
-export const frame = (solo, passive) =>
-  solo ? ['doer', 'verb'] : passive ? ['getter', 'is', 'verb', 'by', 'doer'] : ['doer', 'verb', 'getter'];
 /** A sentence as words. */
 export function sentence(s, passive) {
-  if (!s.getter) return tr`The ${s.doer} ${s.verb}.`;
-  return passive
-    ? tr`The ${s.getter} is ${VERBS[s.verb].past} by the ${s.doer}.`
-    : tr`The ${s.doer} ${s.verb} the ${s.getter}.`;
+  const doer = puppetWord(s.doer, { place: 'doer', turned: passive }),
+    verb = puppetWord(s.verb, { place: 'verb', turned: passive, getter: s.getter });
+  if (!s.getter) return capital(tr`The ${doer} ${verb}.`);
+  const getter = puppetWord(s.getter, { place: 'getter', turned: passive });
+  return capital(
+    passive ? tr`The ${getter} is ${verb} by the ${doer}.` : tr`The ${doer} ${verb} the ${getter}.`
+  );
 }
+const capital = s => s[0].toUpperCase() + s.slice(1);
 /** What a filled-in frame means: who does what to whom (or null if a card is in the wrong kind of place). */
 export function meaning(slots, places) {
   const out = {};
   for (const [i, p] of places.entries()) {
-    if (p === 'is' || p === 'by') continue;
+    if (isFixed(p)) continue;
     const c = slots[i];
     if (!c) return null;
     const kind = ANIMALS[c] ? 'animal' : 'verb';
@@ -99,7 +103,7 @@ export default {
   say(t) {
     if (t.held) return tr`Where does “${word(t, t.held)}” go?`;
     if (t.passive)
-      return tr`Make the sentence for the picture. It starts with the ${t.want.getter}, the one it happens to. Then press Show.`;
+      return tr`Make the sentence for the picture. It starts with the ${word(t, t.want.getter, 'getter')}, the one it happens to. Then press Show.`;
     return tr(
       'Put the word cards in the places to tell what is in the picture. Then press Show: the puppets do what your sentence says.'
     );
@@ -108,7 +112,7 @@ export default {
     return tr`The sentence is: “${sentence(t.want, t.passive)}”`;
   },
   cue(t) {
-    const right = t.places.map(p => (p === 'is' || p === 'by' ? null : t.want[p]));
+    const right = t.places.map(p => (isFixed(p) ? null : t.want[p]));
     const i = right.findIndex((c, j) => c && t.slots[j] !== c);
     if (i < 0) return '[data-act="show"]';
     if (t.slots[i] && !t.held) return `[data-act="place"][data-arg="${i}"]`;
@@ -153,13 +157,13 @@ export default {
               ? onStage.map(id => pup(id))
               : html`<em>${tr`Build a sentence, then press Show`}</em>`}</span
           >
-          ${p ? html`<span class="pup-says">“${p.text}”</span>` : ''}
+          ${p ? html`<span class="pup-says">${quoted(p.text)}</span>` : ''}
         </div>
       </div>
       <div class="pup-sentence" role="group" aria-label="${tr`The sentence`}">
         ${t.places.map((place, i) =>
-          place === 'is' || place === 'by'
-            ? html`<span class="pup-fixed">${place}</span>`
+          isFixed(place)
+            ? html`<span class="pup-fixed">${fixedWord(place)}</span>`
             : html`<button
                 class="pup-slot ${place} ${t.slots[i] ? 'has' : ''} ${st.wrongId === i ? 'nope' : ''} ${t.held
                   ? 'ready'
@@ -171,13 +175,13 @@ export default {
                   ? tr('Doing word')
                   : place === 'doer'
                     ? tr('Who does it')
-                    : tr('Who it happens to')}${t.slots[i] ? ': ' + word(t, t.slots[i]) : ''}"
+                    : tr('Who it happens to')}${t.slots[i] ? ': ' + word(t, t.slots[i], place) : ''}"
               >
                 ${t.slots[i]
-                  ? cardFace(t, t.slots[i])
+                  ? cardFace(t, t.slots[i], place)
                   : html`<small
                       >${place === 'verb'
-                        ? 'doing'
+                        ? tr('doing')
                         : place === 'doer'
                           ? tr('who does it')
                           : tr('who gets it')}</small
@@ -217,7 +221,7 @@ export default {
     },
     place(t, st, i) {
       i = +i;
-      if (!t.places[i] || t.places[i] === 'is' || t.places[i] === 'by') return;
+      if (!t.places[i] || isFixed(t.places[i])) return;
       t.played = null;
       if (!t.held) {
         if (!t.slots[i]) {
@@ -250,14 +254,14 @@ export default {
       const ok = m.doer === t.want.doer && m.verb === t.want.verb && (t.solo || m.getter === t.want.getter);
       t.played = { ...m, ok, text };
       if (ok) {
-        st.sayNow = `“${text}”`;
+        st.sayNow = quoted(text);
         return 'right';
       }
       st.wrongId = 'show';
       st.wrongSay =
         m.verb !== t.want.verb
-          ? tr`The puppets did it: ${text} In the picture the ${t.want.doer} ${t.want.verb}.`
-          : tr`The puppets did it: ${text} In the picture the ${t.want.doer} is the one who ${t.want.verb}.`;
+          ? tr`The puppets did it: ${text} In the picture the ${puppetWord(t.want.doer)} ${puppetWord(t.want.verb)}.`
+          : tr`The puppets did it: ${text} In the picture the ${puppetWord(t.want.doer)} is the one who ${puppetWord(t.want.verb)}.`;
       return 'wrong';
     }
   },
@@ -271,12 +275,13 @@ export default {
   praise: t => tr`The puppets did just what your sentence said: ${sentence(t.want, t.passive)}`
 };
 
-function word(t, c) {
-  if (ANIMALS[c]) return c;
-  return t.passive ? VERBS[c].past : c;
+/** A card's word: as on the card, or in the form for its place in the sentence. */
+function word(t, c, place) {
+  const getter = place ? t.slots[t.places.indexOf('getter')] : '';
+  return puppetWord(c, { place, turned: t.passive, getter });
 }
-function cardFace(t, c) {
+function cardFace(t, c, place) {
   return raw(
-    `<span class="tok" aria-hidden="true"><span class="tok-emoji">${ANIMALS[c] || VERBS[c].pic}</span></span><span>${word(t, c)}</span>`
+    `<span class="tok" aria-hidden="true"><span class="tok-emoji">${ANIMALS[c] || VERBS[c].pic}</span></span><span>${word(t, c, place)}</span>`
   );
 }

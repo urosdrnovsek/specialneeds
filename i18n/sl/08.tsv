@@ -1,0 +1,94 @@
+# Market stall, puppet show and the page description (their inflected words: src/data/grammar.js)
+313968ab	»{0}« pove, kaj kdo dela: sodi na zeleno mesto.
+81869505	»{0}« pove, kdo. Na zeleno mesto sodi beseda za dejanje.
+104890f5	{0} Vprašaj Meda
+1b132c14	{0} Spremeni besede
+2a35db3f	{0} želi: {1}
+b90327f8	{0} želi prav to. Lahko vprašaš Meda?
+2e93026f	{0} Ja, to je to
+35430ed3	▶ Pokaži
+804468ad	Prijateljev oblaček pokaže, kaj želi; otrok prosi prav za to.
+d545b898	Slika pokaže, kaj se je zgodilo (pes lovi mačko). Otrok sestavi poved iz kartic na barvnih mestih: oranžno za tistega, ki nekaj dela, zeleno za dejanje, modro za tistega, ki se mu to zgodi. Nato lutke odigrajo natanko to poved, zato ob zamenjavi živali mačka lovi psa. Beseda na svojem mestu dobi pravo končnico (mačka, mačko). Starost 3–5 sestavlja »kdo + kaj dela«, 5–8 »kdo + kaj dela + koga«, 8–12 pa tudi obrnjene povedi (»Mačko lovi pes«), v katerih prva beseda ni tista, ki nekaj dela.
+8e0ac806	Z igračami odigrajta povedi: »Medved žgečka raco.« Nato zamenjajta: »Raca žgečka medveda!«
+94bdf56b	Prosi z opisnimi besedami (5–8)
+609807f7	Sestavi poved in pritisni Pokaži
+1b30b553	Sestavi prošnjo z besedami za velikost, barvo in pozneje število ter od prodajalca dobi natanko to, kar povedo besede. Pri »Moja izbira« otrok prosi za tisto, kar želi, in preveri, kaj je Medo prinesel; pri »Po naročilu« prosi za to, kar želi prijatelj.
+02bb9706	Sestavlja povedi, ki povedo, kdo je kaj naredil
+a5e470a6	Ali lahko dobim {0}, prosim?
+cde25564	Če želiš, spremeni besedo, nato vprašaj Meda.
+d9e8c75f	Spremeni besede, nato znova vprašaj Meda.
+dc63e3ec	Izberi barvo.
+891b1aee	Izberi veliko ali malo.
+5c2065af	Izberi, koliko.
+0ab210bb	Označevanje delov povedi z barvami in oblikami je v majhnih raziskavah, večinoma avtorjev tega pristopa, pomagalo otrokom z razvojno jezikovno motnjo razumeti in uporabljati povedi, v angleščini tudi trpnik (pregled: Balthazar, Ebbels in Zwitserlood, 2020). Ta igra si izposodi vidno zamisel; ni pa ta terapija.
+0bf10c44	pleše
+f15fd675	kaj dela
+d6eb18dd	Kaj dela
+d86eeb75	Najprej zapolni vsa mesta.
+c6209792	Najprej izberi kartico z besedo.
+b7b2fb74	darilo
+6128a2c9	Je to tisto, kar želiš? Tapni »Ja, to je to« ali »Spremeni besede«.
+8f2e80a4	Je to tisto, kar želiš?
+97c8395c	Je to tisto, kar želi {0}? Spremeni besedo in vprašaj znova.
+eda92612	skače
+0b86971a	Sestavi poved za sliko. Začne se z besedo »{0}«: tej živali se nekaj zgodi. Nato pritisni Pokaži.
+fccbed74	Stojnica na tržnici
+c43b5031	Po naročilu
+85b91c1d	Moja izbira
+e7ce0dc0	Zdaj vprašaj Meda: tapni »Vprašaj Meda«.
+9cde2122	Zdaj vprašaj Meda.
+33b86c02	Ponudite dva resnična predmeta. Počakajte, da otrok pokaže, uporabi znak, besedo ali svojo komunikacijsko napravo. Dajte mu tistega, ki ga je izbral. V igri skupaj na glas preberita končano prošnjo; otrok lahko odgovori na svoj običajni način, ploščice pa lahko namesto njega tapka odrasli.
+61852524	Slika
+66c14ee1	Igrajta se trgovino z resničnimi stvarmi, ki se razlikujejo po velikosti in barvi. Dajte natanko to, za kar otrok prosi, ne glede na način (s kazanjem, znakom, napravo ali govorom), in dovolite, da si premisli.
+678aeefd	Med branjem povedi kažite na barve. Če lutke naredijo napačno, vprašajte: »Kdo na sliki lovi? Katero mesto je za tistega, ki to dela?«
+d5576b8d	Lutkovna predstava
+c046b9e7	Daj »{0}« v prazno mesto.
+11f50cf0	Položi kartice z besedami na mesta in povej, kaj je na sliki. Nato pritisni Pokaži: lutke naredijo, kar pravi tvoja poved.
+b34554a5	poje
+42004703	spi
+fdefffb1	Kaj drugega? Medo ima tudi {0}.
+6a40edf4	Učenje prošenj med igro, z naravnimi posledicami, je del naturalističnih pristopov, ki so dobro podprti (pregled NCAEP, Hume idr., 2021). Igre z opisnimi besedami so v logopediji pogoste, a neposrednih raziskav je malo.
+3529f05a	Medo vpraša: »Veliko ali malo?«
+a6d9c177	Medo vpraša: »Koliko?«
+b1f79a72	Medo vpraša: »Katere barve?«
+71d76bbf	Medo prinese {0}. Je to tisto, kar želiš?
+e9e1054b	To želi {0}. Medo prinese {1}.
+dfa71294	Medo je prinesel {0}. To je bila tvoja prošnja.
+3da8fe00	Medo ti da {0}. Je to tisto, kar želi {1}?
+652009f3	Medo ponuja {0}.
+112f2bc1	Na Medovi polici so v veliki in mali velikosti {0}: {1}. {2}
+687c539a	Ta beseda pove, koliko. Sodi na mesto za število.
+2ce8ef8f	Ta beseda pove barvo.
+dcb80a8b	Ta beseda pove velikost.
+df6e9ca0	{0} {1} {2}.
+e7721788	{0} {1}.
+1d07a958	{0} {1} {2}.
+ce80e70b	Otrok prosi za tisto, kar želi; Medo prinese in skupaj preverita.
+9d08a26d	Igre s črkami in glasovi, sestavljanjem besed, rimami in pomeni besed so zaenkrat na voljo samo v angleščini: zgrajene so na angleškem črkovanju in glasovih, prave različice pa potrebujejo vsebino, narejeno za vsak jezik posebej.
+42552233	Slika: {0}
+0f3a1339	Lutkovno gledališče
+01f1c7b1	Lutke so to odigrale: {0} Na sliki pa {1} {2}.
+6349c758	Lutke so to odigrale: {0} Kdo na sliki {2}? To je {1}.
+9d18f8dc	Lutke so naredile natanko to, kar pravi tvoja poved: {0}
+34d8acf5	Lutke pokažejo: 
+00ba0225	Poved
+6f1d781a	Poved je: »{0}«
+0f009016	Kaj želiš z Medove stojnice? Izberi besede, nato vprašaj Meda.
+897f5070	Kam sodi »{0}«?
+95b04aaf	kdo
+46be17bc	Kdo to dela
+988d1c3a	koga
+9589fc24	Komu se to zgodi
+f8d1a129	Ploščice z besedami
+b0b4fa73	Tvoja prošnja je bila jasna, zato je Medo prinesel natanko to, kar želi tvoj prijatelj!
+27ece150	Tvoja prošnja je uspela: Medo je prinesel to, kar želiš.
+535e8626	lovi
+d39d8bfd	poriva
+17c8fb28	žgečka
+fcdf0eae	objema
+a4219fb0	škropi
+faa39f8d	umiva
+f6d8d552	Spot & Match: kratke, igrive vaje za otroke s posebnimi potrebami, skupaj z odraslim. Vsakdanje besede, rutine, prošnje, pogovor in umirjanje.
+80fee5c6	Učne igre in nasveti za otroke s posebnimi potrebami, ob vodenju odraslega.
+e03481a6	Spot & Match potrebuje JavaScript.
+f99abcfa	dvakrat

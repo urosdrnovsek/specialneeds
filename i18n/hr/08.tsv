@@ -1,0 +1,94 @@
+# Market stall, puppet show and the page description (their inflected words: src/data/grammar.js)
+313968ab	„{0}” kaže što netko radi: ide na zeleno mjesto.
+81869505	„{0}” kaže tko. Na zeleno mjesto ide riječ za radnju.
+104890f5	{0} Pitaj Medu
+1b132c14	{0} Promijeni riječi
+2a35db3f	{0} želi {1}
+b90327f8	{0} želi baš ovo. Možeš li pitati Medu?
+2e93026f	{0} Da, to je to
+35430ed3	▶ Prikaži
+804468ad	Prijateljev oblačić pokazuje što želi; dijete traži točno to.
+d545b898	Slika pokazuje što se dogodilo (pas lovi mačku). Dijete slaže rečenicu od kartica na obojenim mjestima: narančasto za onoga tko nešto radi, zeleno za radnju, plavo za onoga kome se to događa. Zatim lutke odglume točno tu rečenicu, pa zamjenom životinja mačka lovi psa. Riječ na svojem mjestu dobiva pravi nastavak (mačka, mačku). Dob 3–5 slaže „tko + što radi”, 5–8 „tko + što radi + koga”, a 8–12 i obrnute rečenice („Mačku lovi pas”), u kojima prva riječ nije onaj tko nešto radi.
+8e0ac806	Odglumite rečenice s igračkama: „Medvjed škaklja patku.” Zatim zamijenite: „Patka škaklja medvjeda!”
+94bdf56b	Traži opisnim riječima (5–8)
+609807f7	Složi rečenicu i pritisni Prikaži
+1b30b553	Slaže molbu s riječima za veličinu, boju i kasnije broj te od prodavača dobiva točno ono što riječi kažu. U „Moj izbor” dijete traži ono što želi i provjerava što je Medo donio; u „Po narudžbi” traži ono što želi prijatelj.
+02bb9706	Slaže rečenice koje govore tko je što učinio
+a5e470a6	Mogu li dobiti {0}, molim?
+cde25564	Ako želiš, promijeni riječ, zatim pitaj Medu.
+d9e8c75f	Promijeni riječi, zatim ponovno pitaj Medu.
+dc63e3ec	Odaberi boju.
+891b1aee	Odaberi veliko ili malo.
+5c2065af	Odaberi koliko.
+0ab210bb	Označavanje dijelova rečenice bojama i oblicima pomoglo je djeci s razvojnim jezičnim poremećajem razumjeti i koristiti rečenice, u engleskom i pasivne, u malim istraživanjima, većinom autora tog pristupa (pregled: Balthazar, Ebbels i Zwitserlood, 2020). Ova igra posuđuje vizualnu zamisao; nije ta terapija.
+0bf10c44	pleše
+f15fd675	što radi
+d6eb18dd	Što radi
+d86eeb75	Najprije popuni sva mjesta.
+c6209792	Najprije odaberi karticu s riječju.
+b7b2fb74	poklon
+6128a2c9	Je li to ono što želiš? Dodirni „Da, to je to” ili „Promijeni riječi”.
+8f2e80a4	Je li to ono što želiš?
+97c8395c	Je li to ono što želi {0}? Promijeni riječ i pitaj ponovno.
+eda92612	skače
+0b86971a	Složi rečenicu za sliku. Počinje riječju „{0}”: toj se životinji nešto događa. Zatim pritisni Prikaži.
+fccbed74	Štand na tržnici
+c43b5031	Po narudžbi
+85b91c1d	Moj izbor
+e7ce0dc0	Sada pitaj Medu: dodirni „Pitaj Medu”.
+9cde2122	Sada pitaj Medu.
+33b86c02	Ponudite dva stvarna predmeta. Pričekajte da dijete pokaže, upotrijebi znak, riječ ili svoj komunikacijski uređaj. Dajte mu onaj koji je odabralo. U igri zajedno naglas pročitajte gotovu molbu; dijete može odgovoriti na svoj uobičajeni način, a pločice umjesto njega može dodirivati odrasla osoba.
+61852524	Slika
+66c14ee1	Igrajte se trgovine sa stvarnim predmetima koji se razlikuju po veličini i boji. Dajte točno ono što dijete zatraži, kako god to zatražilo (pokazivanjem, znakom, uređajem ili govorom), i dopustite mu da se predomisli.
+678aeefd	Dok čitate rečenicu, pokazujte na boje. Ako lutke učine nešto drugo, pitajte: „Tko na slici lovi? Koje je mjesto za onoga tko to radi?”
+d5576b8d	Lutkarska predstava
+c046b9e7	Stavi „{0}” na prazno mjesto.
+11f50cf0	Stavi kartice s riječima na mjesta i reci što je na slici. Zatim pritisni Prikaži: lutke rade ono što kaže tvoja rečenica.
+b34554a5	pjeva
+42004703	spava
+fdefffb1	Nešto drugo? Medo ima i {0}.
+6a40edf4	Učenje molbi u igri, s prirodnim posljedicama, dio je naturalističkih pristupa s dobrom potporom (pregled NCAEP, Hume et al., 2021). Igre s opisnim riječima česte su u logopediji, ali izravnih istraživanja je malo.
+3529f05a	Medo pita: „Veliko ili malo?”
+a6d9c177	Medo pita: „Koliko?”
+b1f79a72	Medo pita: „Koje boje?”
+71d76bbf	Medo je donio {0}. Je li to ono što želiš?
+e9e1054b	To želi {0}. Medo je donio {1}.
+dfa71294	Medo ti je donio {0}. To je bila tvoja molba.
+3da8fe00	Medo ti daje {0}. Je li to ono što želi {1}?
+652009f3	Medo ti pruža {0}.
+112f2bc1	Medo na polici ima {0}, u velikoj i maloj veličini. Boje: {1}. {2}
+687c539a	Ta riječ kaže koliko. Ide na mjesto za broj.
+2ce8ef8f	Ta riječ kaže boju.
+dcb80a8b	Ta riječ kaže veličinu.
+df6e9ca0	{0} {1} {2}.
+e7721788	{0} {1}.
+1d07a958	{0} {1} {2}.
+ce80e70b	Dijete traži ono što želi; Medo donese, a dijete provjeri.
+9d08a26d	Igre sa slovima i glasovima, slaganjem riječi, rimama i značenjem riječi zasad su dostupne samo na engleskom: izgrađene su na engleskom pravopisu i glasovima, a prave inačice trebaju sadržaj napravljen za svaki jezik.
+42552233	Slika: {0}
+0f3a1339	Lutkarsko kazalište
+01f1c7b1	Lutke su to odglumile: {0} Na slici, međutim, {1} {2}.
+6349c758	Lutke su to odglumile: {0} Tko na slici {2}? To je {1}.
+9d18f8dc	Lutke su učinile točno ono što kaže tvoja rečenica: {0}
+34d8acf5	Lutke pokazuju: 
+00ba0225	Rečenica
+6f1d781a	Rečenica je: „{0}”
+0f009016	Što želiš s Medinog štanda? Odaberi riječi, zatim pitaj Medu.
+897f5070	Kamo ide „{0}”?
+95b04aaf	tko
+46be17bc	Tko to radi
+988d1c3a	koga
+9589fc24	Kome se to događa
+f8d1a129	Pločice s riječima
+b0b4fa73	Tvoja je molba bila jasna, pa je Medo donio točno ono što želi tvoj prijatelj!
+27ece150	Tvoja je molba uspjela: Medo je donio ono što želiš.
+535e8626	lovi
+d39d8bfd	gura
+17c8fb28	škaklja
+fcdf0eae	grli
+a4219fb0	prska
+faa39f8d	pere
+f6d8d552	Spot & Match: kratke, razigrane vježbe za djecu s posebnim potrebama, zajedno s odraslom osobom. Svakodnevne riječi, rutine, molbe, razgovor i smirivanje.
+80fee5c6	Obrazovne igre i savjeti za djecu s posebnim obrazovnim potrebama, uz vodstvo odrasle osobe.
+e03481a6	Spot & Match treba JavaScript.
+f99abcfa	dvaput

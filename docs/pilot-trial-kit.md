@@ -1,5 +1,7 @@
 # Pilot trial kit
 
+> This kit is for the three pilot courses in the classic library, which are in English only. To try the main app, use the [trial kit for parents and teachers](trial-kit/en.md), in eight languages.
+
 A short guide for trying the three pilot courses with a few adults and children before the curriculum grows. It is for parents, teachers, teaching assistants and therapists who agree to try the app and say what happened.
 
 **What a trial can show.** Whether adults can find a sensible starting point, prepare an activity, run it, and use the everyday example. Whether children understand what to do and want to continue. Where the app gets in the way.

@@ -61,6 +61,7 @@ import { BOOKS } from '../templates/story.js';
 import { SHOWS } from '../templates/model.js';
 import { TALES } from '../templates/retell.js';
 import { WORRIES } from '../templates/thermo.js';
+import { FEARS } from '../templates/more/brave.js';
 import { BUILDS } from '../templates/turns.js';
 import { EVENTS as MYDAY } from '../templates/myday.js';
 import { CHANGES } from '../templates/changeplan.js';
@@ -267,6 +268,7 @@ function targetName(goal, x) {
   if (goal.template === 'tenframe') return tr('{a} and {b} make 10', { a: x, b: 10 - x });
   if (goal.template === 'retell') return TALES[x]?.title || term(x);
   if (goal.template === 'soundbox') return `${x} (${(SOUND_WORDS[x] || []).join('-')})`;
+  if (goal.template === 'brave') return FEARS[x]?.fear || term(x);
   if (goal.template === 'thermo') return WORRIES[x]?.text || term(x);
   if (goal.template === 'turns') return tr('Build: {thing}', { thing: BUILDS[x]?.name || x });
   if (goal.template === 'barrier') return BARRIER_KINDS[x] || term(x);
@@ -277,6 +279,8 @@ function targetName(goal, x) {
   if (goal.template === 'worddetective') return x;
   if (goal.variant === 'letter') return `${x} (${LETTER_WORD[x]})`;
   if (goal.template === 'build') return x;
+  // 6+7: Teddy already has 6 (ages 5–12)
+  if (goal.template === 'count' && String(x).includes('+')) return String(x).replace('+', ' + ');
   if (goal.template === 'count') return trn(+x, '{n} thing', '{n} things');
   if (goal.template === 'pairs') return trn(+x, '{n} pair', '{n} pairs');
   if (goal.template === 'pattern') return tr('{pattern} pattern', { pattern: x.split('').join('-') });
@@ -1293,7 +1297,7 @@ const PAGES = {
             <p>
               ${tr('The translations are new and are still being checked by native speakers.')}
               ${tr(
-                'The letter-sound, word-building, rhyme and word-meaning games, and the puppet show (sentence order), are offered in English only for now: they are built on English spelling, sounds and grammar, and proper versions need content made for each language.'
+                'The letter-sound, word-building, rhyme and word-meaning games are offered in English only for now: they are built on English spelling and sounds, and proper versions need content made for each language.'
               )}
             </p>`}
       <p>
@@ -1858,7 +1862,7 @@ function englishOnlyNote() {
   if (english()) return '';
   return html`<p class="notice english-only">
     ${tr(
-      'The letter-sound, word-building, rhyme and word-meaning games, and the puppet show (sentence order), are offered in English only for now: they are built on English spelling, sounds and grammar, and proper versions need content made for each language.'
+      'The letter-sound, word-building, rhyme and word-meaning games are offered in English only for now: they are built on English spelling and sounds, and proper versions need content made for each language.'
     )}
   </p>`;
 }

@@ -1,7 +1,7 @@
 // Long words, every possible one: the games pick their content at random, so a screen shows only some of
 // the words a box can hold. For the small fixed boxes on a phone (a school-day card, an afternoon event,
 // a toy on the talking board, a calming thing, a tell-my-day card or story slot, a thing to sort, a café
-// guest's words, a paint pot, a story-map slot) this opens the game, takes the box's real width and font,
+// guest's words, a paint pot, a puppet or market-stall word, a story-map slot) this opens the game, takes the box's real width and font,
 // and measures every text the game can put in it, in every language, at 320 and 390 px. A word must stay
 // inside the border of its box with 2px to spare. Fonts are pinned as in i18n-fit-browser.cjs (DejaVu
 // Sans, wider than the phones' own fonts).
@@ -31,13 +31,14 @@ const keys = (text, name) => {
 const quoted = (text, re) => [...text.matchAll(re)].map(m => m[1].replace(/\\'/g, "'"));
 
 async function pools() {
+  const { GRAMMAR } = await import(pathToFileURL(path.join(root, 'src/data/grammar.js')).href);
   const { GOALS } = await import(pathToFileURL(path.join(root, 'src/data/goals.js')).href);
   const vocab = await import(pathToFileURL(path.join(root, 'src/data/vocab.js')).href);
   const sortGoal = GOALS.find(g => g.id === 'sort-groups');
   const members = [...new Set(Object.values(sortGoal.groups).flatMap(g => g.members))];
   const cafe = src('templates/fun/kindcafe.js');
   const myday = src('templates/myday.js');
-  return [
+  const all = [
     {
       what: 'school-day card',
       game: 'change-of-plan',
@@ -150,6 +151,30 @@ async function pools() {
         'black'
       ]
     },
+    // The sentences of the puppet show and the market stall are not in the word lists: each language has
+    // its own words and endings (src/data/grammar.js).
+    {
+      what: 'puppet word card',
+      game: 'puppet-show',
+      band: '8-12',
+      sel: '.pup-card > span:last-of-type',
+      grammar: g => [...Object.values(g.puppets.animals), ...Object.values(g.puppets.verbs)].flat()
+    },
+    {
+      what: 'word in the puppets’ sentence',
+      game: 'puppet-show',
+      band: '8-12',
+      before: ['.pup-card', '.pup-slot'], // a card in a place
+      sel: '.pup-slot.has > span:last-child',
+      grammar: g => [...Object.values(g.puppets.animals), ...Object.values(g.puppets.verbs)].flat()
+    },
+    {
+      what: 'market stall word',
+      game: 'market-stall',
+      band: '5-8',
+      sel: '.stall-tile > span:not(.tok)',
+      grammar: g => Object.values(g.stall).flatMap(x => (Array.isArray(x) ? x : Object.values(x).flat()))
+    },
     {
       what: 'story-map slot',
       game: 'story-retell',
@@ -162,6 +187,10 @@ async function pools() {
       }))
     }
   ];
+  return all.map(p => ({
+    ...p,
+    grammar: p.grammar && (lang => p.grammar({ stall: GRAMMAR.stall[lang], puppets: GRAMMAR.puppets[lang] }))
+  }));
 }
 
 function state(lang, band, goal) {
@@ -242,6 +271,7 @@ function state(lang, band, goal) {
         try {
           await page.goto('https://spot-match.test/#/game/' + pool.game);
           await page.waitForSelector('.stage');
+          for (const b of pool.before || []) await page.locator(b).first().click();
           for (let i = 0; i < 12 && !(await page.locator(pool.sel).count()); i++) {
             const glow = page.locator('.stage .help-glow');
             if (await glow.count())
@@ -258,9 +288,9 @@ function state(lang, band, goal) {
             await page.waitForTimeout(700);
           }
           if (!(await page.locator(pool.sel).count())) throw Error(`no ${pool.sel}`);
-          const texts = pool.texts
-            .map(t => say(lang, t))
-            .map(t => (pool.cap ? t[0].toUpperCase() + t.slice(1) : t));
+          const texts = (pool.grammar ? pool.grammar(lang) : pool.texts.map(t => say(lang, t))).map(t =>
+            pool.cap ? t[0].toUpperCase() + t.slice(1) : t
+          );
           const found = await page.evaluate(
             ([sel, texts]) => {
               const SPARE = 2;

@@ -29,5 +29,9 @@ export const TERMS = [
   // building together and barrier games
   N('block'), N('carriage'), N('on top'), N('next to'), N('yes'), N('change it'),
   // where Teddy looks
-  N('ball'), N('car'), N('cookie'), N('basket'), N('box'), N('headphones'), N('water bottle'), N('sketchbook')
+  N('ball'), N('car'), N('cookie'), N('basket'), N('box'), N('headphones'), N('water bottle'), N('sketchbook'),
+  // puppet show (the targets of ages 5–12)
+  N('chases'), N('pushes'), N('tickles'), N('hugs'), N('splashes'), N('washes'),
+  // where Teddy looks: the toy moves twice
+  N('twice')
 ];

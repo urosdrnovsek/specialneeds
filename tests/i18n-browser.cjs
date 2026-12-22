@@ -13,6 +13,8 @@ const root = path.resolve(__dirname, '..');
 const KEY = 'spotmatch-next-v1';
 const quick = process.argv.includes('--quick');
 // ONLY=feelings,patterns node tests/i18n-browser.cjs: just those games (and not the grown-ups area)
+// BAND=8-12: at that age instead of each game's own
+const BAND = process.env.BAND;
 const only = process.env.ONLY ? process.env.ONLY.split(',') : null;
 const types = {
   '.js': 'application/javascript',
@@ -109,6 +111,10 @@ function leftovers() {
       window.__pace = 0.25;
       window.__testLocales = { sl: 'test' };
     });
+    // The words of src/data/grammar.js (market stall, puppet show) get the same test translation.
+    await context.addInitScript(accent => {
+      window.__testWords = w => String(w).replace(/[A-Za-z]/g, c => accent[c]);
+    }, ACCENT);
     const page = await context.newPage();
     page.setDefaultTimeout(8000);
     const errors = [];
@@ -206,13 +212,44 @@ function leftovers() {
     await context.close();
   }
 
+  // The goals list of the older ages (each age practises its own words).
+  if (!only)
+    for (const band of ['3-5', '8-12']) {
+      const { context, page, errors } = await open('#/grown/goals', state({ band }));
+      for (const d of await page.locator('details:not([open]) > summary').all()) await tap(d);
+      note('goals, ages ' + band, await page.evaluate(leftovers));
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+  // A language's own page (sl.html) opens the app in that language on a first visit, whatever the
+  // browser's language; its description and install file follow the language in use.
+  if (!only) {
+    const seed = state();
+    delete seed.child.lang;
+    const { context, page, errors } = await open('sl.html', seed);
+    const link = () => page.locator('link[rel="manifest"]').getAttribute('href');
+    const about = () => page.locator('meta[name="description"]').getAttribute('content');
+    await page.waitForSelector('.ring-kid');
+    assert.equal(await link(), 'manifest.sl.webmanifest');
+    assert.match(await about(), /[áƀçđéƒĝĥíĵķĺṁñóṕŕśţúṽŵẋýź]{3}/, 'the description in the language in use');
+    await page.goto('https://spot-match.test/sl.html#/grown/child');
+    await page.locator('[data-act="setLanguage"][data-arg="en"]').click();
+    await page.waitForFunction(() => document.documentElement.lang === 'en');
+    assert.equal(await link(), 'manifest.webmanifest');
+    assert.match(await about(), /playful practice/);
+    await page.reload();
+    await page.waitForFunction(() => document.documentElement.lang === 'en');
+    await context.close();
+    assert.deepEqual(errors, []);
+  }
+
   // 2. Every game offered outside English, played with the help glow.
   const games = GOALS.filter(g => g.template && !englishOnly(g) && (!only || only.includes(g.id)));
   const queue = [...games];
   const failures = [];
   async function worker() {
     for (let g = queue.shift(); g; g = queue.shift()) {
-      const band = g.band || '5-8';
+      const band = BAND || g.band || '5-8';
       const { context, page, errors } = await open('#/try/' + g.id, state({ band }, [g.id]));
       try {
         await page.waitForSelector('.play', { timeout: 8000 });
