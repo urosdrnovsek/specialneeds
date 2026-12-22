@@ -1,12 +1,14 @@
 // A phone held sideways (some children's devices sit in a stand and cannot be turned). Every game, played for
 // several steps at two phone sizes: the game keeps most of the height, nothing is cut off at the side, the
 // child's buttons are all on screen, and scrolling stays short. Then the start page and the break card.
-// A simulated screen, not a real phone: see docs/device-testing.md.
+// A simulated screen, not a real phone: see docs/device-testing.md. Measured in DejaVu Sans, wider than the
+// phones' own fonts (see i18n-font.cjs), with the same rounds on every run.
 //   LANGS=de,sl   other languages   GAMES=pairs,letters   only these games   SEED=11   other rounds
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { pinFont } = require('./i18n-font.cjs');
 const root = path.join(__dirname, '..');
 const langs = (process.env.LANGS || 'en').split(',');
 const only = process.env.GAMES?.split(',');
@@ -26,7 +28,8 @@ const types = {
 (async () => {
   const { GOALS, englishOnly } = await import(path.join(root, 'src/data/goals.js'));
   const browser = await chromium.launch({
-    executablePath: process.env.CHROMIUM_PATH || undefined
+    executablePath: process.env.CHROMIUM_PATH || undefined,
+    env: { ...process.env, FONTCONFIG_FILE: pinFont() }
   });
   const open = async ([width, height], lang, id, band, hash) => {
     const context = await browser.newContext({
@@ -48,9 +51,11 @@ const types = {
     await page.addInitScript(
       ([lang, band, id, SEED]) => {
         window.__pace = 0.1;
-        // The same rounds on every run, so a pass or a failure means the same thing everywhere.
-        let seed = +SEED;
-        Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+        // The same rounds on every run: a game seeds its random choices from the clock when it starts, so
+        // the clock reads one fixed time for a page's first five seconds and then runs on from there.
+        const real = Date.now.bind(Date);
+        const start = real();
+        Date.now = () => 1767225600000 + 60000 * SEED + Math.max(0, real() - start - 5000);
         localStorage.setItem(
           'spotmatch-next-v1',
           JSON.stringify({
@@ -78,7 +83,7 @@ const types = {
           })
         );
       },
-      [lang, band, id, process.env.SEED || '7']
+      [lang, band, id, +(process.env.SEED || 0)]
     );
     await page.goto('https://spot-match.test/' + hash);
     return { context, page };

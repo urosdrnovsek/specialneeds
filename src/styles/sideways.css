@@ -399,20 +399,23 @@
   }
   /* finding and shopping */
   .play.task .stage .shop {
-    grid-template-columns: minmax(0, 3.2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 2.7fr) minmax(0, 1fr);
     align-items: center;
-    gap: 8px;
+    gap: 6px;
   }
   .play.task .stage .shop-counter {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 4px;
+    min-width: 0;
   }
   .play.task .stage .shop-counter .speech {
-    padding: 3px 6px;
-    font-size: 0.82rem;
+    padding: 3px 5px;
+    font-size: 0.74rem;
     line-height: 1.15;
+    max-width: 100%;
+    min-width: 0;
   }
   .play.task .stage .shop-counter .teddy-wrap {
     width: 68px;
@@ -431,9 +434,13 @@
     gap: 0;
     padding: 4px;
     min-height: 60px;
+    font-size: 0.85rem;
   }
   .play.task .stage .shop-counter .till svg {
     max-height: 44px;
+  }
+  .play.task .stage .shop-counter .speech-word {
+    font-size: 0.74rem;
   }
   .play.task .stage .scout {
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
@@ -942,8 +949,8 @@
     padding: 6px 12px;
   }
   .play.task .stage .count-table {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 8px;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 6px;
   }
   .play.task .stage .pile {
     grid-template-columns: repeat(auto-fit, minmax(48px, 1fr));
@@ -960,7 +967,9 @@
   .play.task .stage .plate {
     min-height: 0;
     height: 150px;
-    padding: 12px 20px;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 16px;
     gap: 2px;
   }
   .play.task .stage .plate > * {
@@ -969,6 +978,10 @@
     min-width: 0;
     min-height: 0;
     padding: 2px;
+  }
+  .play.task .stage .plate-wrap {
+    min-width: 0;
+    width: 100%;
   }
   .play.task .stage .share {
     display: grid;
@@ -1060,6 +1073,13 @@
   }
   .play.task .stage .track-top {
     gap: 8px 14px;
+  }
+  .play.task .stage .track-start b {
+    font-size: 0.68rem;
+  }
+  .play.task .stage .track-start {
+    min-width: 0;
+    padding-left: 4px;
   }
   .play.task .stage .tf-frame {
     width: min(100%, calc((var(--room) - 34px) * 2.4));
@@ -1240,6 +1260,7 @@
   .play.task .stage .bc-body {
     flex: none;
     width: calc((var(--room) - 44px) / 1.5);
+    margin-left: 12px;
   }
   .play.task .stage .bc-tray {
     gap: 5px;
@@ -1247,21 +1268,28 @@
   .play.task .stage .bc-chip {
     min-height: 44px;
     padding: 2px 10px;
+    font-size: 0.92rem;
+    line-height: 1.15;
   }
   .play.task .stage .bc-tray .tool {
     min-height: 44px;
   }
+  .play.task .stage .bc-place {
+    font-size: 0.72rem;
+    min-width: 0;
+  }
   .play.task .stage .brave {
     grid-template: auto auto / minmax(0, 1fr) minmax(0, 1fr);
-    gap: 6px 10px;
+    gap: 4px 10px;
   }
   .play.task .stage .brave-left {
     grid-area: 1 / 1;
     gap: 4px;
   }
   .play.task .stage .brave-goal {
-    padding: 4px 10px;
-    font-size: 0.9rem;
+    padding: 3px 8px;
+    font-size: 0.8rem;
+    line-height: 1.15;
   }
   .play.task .stage .brave-ladder {
     grid-area: 1 / 2 / 3 / 3;
@@ -1277,7 +1305,8 @@
     width: 100%;
     min-height: 44px;
     padding: 2px 8px;
-    font-size: 0.85rem;
+    font-size: 0.78rem;
+    line-height: 1.1;
   }
   .play.task .stage .brave-breathe {
     padding: 6px 12px;
@@ -1300,6 +1329,10 @@
     line-height: 1.1;
     padding: 4px 8px;
     min-height: 48px;
+  }
+  .play.task .stage .brave-rung {
+    font-size: 0.8rem;
+    line-height: 1.1;
   }
   .play.task .stage .breathe {
     gap: 4px;
@@ -1671,8 +1704,9 @@
     height: 84px;
   }
   .play.task .stage .move-phases {
-    gap: 3px;
-    font-size: 0.75rem;
+    gap: 2px;
+    font-size: 0.68rem;
+    flex-wrap: nowrap;
   }
   .play.task .stage .move-slot {
     min-height: 50px;
@@ -1700,12 +1734,22 @@
     gap: 4px;
   }
   .play.task .stage .move-goal > * {
-    font-size: 0.8rem;
+    font-size: 0.74rem;
     line-height: 1.2;
   }
   .play.task .stage .move-now {
     margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.2;
+  }
+  .play.task .stage .move-act .big-btn {
+    max-width: 100%;
+    min-width: 0;
+    padding: 6px 12px;
     font-size: 0.95rem;
+  }
+  .play.task .stage .move-phases > * {
+    padding-inline: 5px;
   }
   .play.task .stage .follow {
     gap: 6px;
@@ -1883,11 +1927,11 @@
     gap: 5px;
   }
   .play.task .stage .story-choice {
-    flex: 1 1 66px;
+    flex: 1 1 60px;
     min-width: min-content;
     width: auto;
     padding: 4px 1px;
-    font-size: 0.8rem;
+    font-size: 0.72rem;
   }
   .play.task .stage .story-kid {
     width: 62px;
@@ -1897,6 +1941,17 @@
   }
   .play.task .stage .story-choice > svg {
     max-width: 100%;
+    max-height: 72px;
+  }
+  .play.task .stage .story-q {
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+  .play.task .stage .story-prompt .big-btn {
+    max-width: 100%;
+    min-width: 0;
+    padding: 8px 12px;
+    font-size: 1rem;
   }
   .play.task .stage .model {
     gap: 5px;
@@ -2204,11 +2259,12 @@
     gap: 4px;
   }
   .play.task .stage .bot-card {
+    flex: 1 1 0;
     width: auto;
-    min-width: 48px;
+    min-width: 0;
     height: 60px;
-    padding: 2px 4px;
-    font-size: 0.78rem;
+    padding: 2px;
+    font-size: 0.7rem;
   }
   .play.task .stage .lt {
     flex-wrap: nowrap;
@@ -2490,31 +2546,56 @@
   .play.task .stage .chef-counter {
     flex-wrap: nowrap;
     align-items: center;
+    width: 100%;
+    min-width: 0;
+    gap: 6px;
   }
   .play.task .stage .chef-guest {
     flex-direction: row;
-    padding: 4px 8px;
+    padding: 4px 6px;
+    min-width: 0;
+    font-size: 0.88rem;
   }
   .play.task .stage .chef-talk svg {
-    max-height: 74px;
+    max-height: 60px;
   }
   .play.task .stage .chef-face {
-    width: 56px;
-    height: 56px;
+    width: 48px;
+    height: 48px;
+    flex: none;
   }
   .play.task .stage .chef-plate {
     height: 74px;
+    min-width: 0;
+    flex: 0 1 132px;
   }
   .play.task .stage .chef-plate .tok {
     width: 40px;
     height: 40px;
   }
   .play.task .stage .chef-msg {
-    min-height: 54px;
+    min-height: 50px;
     padding: 2px 6px;
   }
   .play.task .stage .chef-cards {
     gap: 5px;
+  }
+  .play.task .stage .chef-talk {
+    width: auto;
+    min-width: 0;
+    flex: 0 1 124px;
+  }
+  .play.task .stage .chef-talk-btn {
+    min-height: 44px;
+    min-width: 0;
+    padding: 4px 8px;
+    font-size: 0.85rem;
+    line-height: 1.1;
+  }
+  .play.task .stage .chef-card {
+    padding: 2px 8px 2px 4px;
+    min-height: 44px;
+    font-size: 0.88rem;
   }
   .play.task .stage .plan-card {
     min-height: 0;
@@ -2579,9 +2660,10 @@
   .play.task .stage .md-strip > * {
     height: auto;
     min-height: 44px;
+    max-height: 84px;
     flex-direction: row;
     padding: 2px 6px;
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     line-height: 1.1;
     gap: 4px;
   }
@@ -2624,8 +2706,12 @@
     gap: 3px;
   }
   .play.task .stage .md-card .md-words {
-    font-size: 0.88rem;
+    font-size: 0.8rem;
     line-height: 1.15;
+    max-width: 100%;
+  }
+  .play.task .stage .md-event-card .md-words {
+    font-size: 0.7rem;
   }
   .play.task .stage .wd-code {
     padding: 6px;
@@ -2808,6 +2894,13 @@
     min-width: 0;
     font-size: 0.92rem;
     line-height: 1.2;
+  }
+  .play.task .stage .bell-btn {
+    max-width: 100%;
+    min-width: 0;
+    padding: 6px 10px;
+    font-size: 0.95rem;
+    line-height: 1.15;
   }
   .play.task .stage .plan-tray {
     gap: 4px;

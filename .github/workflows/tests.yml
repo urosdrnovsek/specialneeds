@@ -18,6 +18,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get install -y fonts-dejavu-core
       - run: npm run check
       - run: npx prettier --check "src/**/*.{js,css}" "dist/*.js" "dist/*.css" "tests/*.cjs" "scripts/*.cjs" "scripts/*.mjs"
       - run: npm test
@@ -59,6 +60,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get install -y fonts-dejavu-core
       - run: npm run test:sideways
         env:
           LANGS: de,sl,fr,es,ro,sk,hr
