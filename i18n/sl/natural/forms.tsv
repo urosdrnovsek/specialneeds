@@ -1,0 +1,215 @@
+# The forms of each word that the sentences in sentences.tsv ask for: word<TAB>form=word<TAB>…  See i18n/GLOSSARY.md.
+Medo	acc=Meda	to=k Medu
+avto	acc=avto	gen=avta
+balon	acc=balon
+banana	acc=banano
+belo jajce	acc=belo jajce
+blazina	acc=blazino
+boben	acc=boben
+brisača	acc=brisačo
+cvet	acc=cvet
+dežni plašč	acc=dežni plašč
+dežnik	acc=dežnik
+dolga modra	acc=dolgo modro
+dolga rdeča	acc=dolgo rdečo
+dolga rumena	acc=dolgo rumeno
+dolga zelena	acc=dolgo zeleno
+drevo	acc=drevo
+fotoalbum	acc=fotoalbum
+fotoaparat	acc=fotoaparat
+goba	acc=gobo
+gokart	acc=gokart
+grelnik vode	acc=grelnik vode
+hiter srčni utrip	acc=hiter srčni utrip
+hiša	acc=hišo
+hišica na drevesu	acc=hišico na drevesu
+hlod	acc=hlod
+hrana	acc=hrano
+hruška	acc=hruško
+igra	acc=igro
+igrače	acc=igrače
+izvijač	acc=izvijač
+jabolko	acc=jabolko
+jadro	acc=jadro
+jagoda	acc=jagodo
+jajce	acc=jajce	big=veliko jajce	one=eno jajce	small=majhno jajce
+japonka	acc=japonko
+kapa	acc=kapo
+kladivo	acc=kladivo
+klančina	acc=klančino	to=na klančino
+klešče	acc=klešče	one=ene klešče
+ključ	acc=ključ
+klobuk za sonce	acc=klobuk za sonce
+knjiga	acc=knjigo
+kolo	acc=kolo
+kompas	acc=kompas
+konjiček igračka	acc=konjička igračko
+kopalke	acc=kopalke
+korenje	acc=korenje
+kovček	acc=kovček
+kozarec vode	acc=kozarec vode
+košara	acc=košaro	by=ob košari	in=v košari	to=v košaro
+kratka modra	acc=kratko modro
+kratka rdeča	acc=kratko rdečo
+kratka rumena	acc=kratko rumeno
+kratka zelena	acc=kratko zeleno
+kravica igračka	acc=kravico igračko
+krožnik	acc=krožnik	gen=krožnika	to=na krožnik
+krpica za umivanje	acc=krpico za umivanje
+kruh	acc=kruh
+kuhinjske stvari	acc=kuhinjske stvari
+kumara	acc=kumaro	big=veliko kumaro	one=eno kumaro	small=majhno kumaro
+kužek	acc=kužka
+lanterna	acc=lanterno
+lepilni trak	acc=lepilni trak
+lepilo	acc=lepilo
+lesena deska	acc=leseno desko
+lestev	acc=lestev
+lev	acc=leva
+likovni krožek	acc=likovni krožek
+lonček	acc=lonček	gen=lončka
+lopata	acc=lopato
+luna	acc=luno
+lutka	acc=lutko
+majhen oklep rakovice	acc=majhen oklep rakovice
+majica	acc=majico
+maslo	acc=maslo	big=veliko maslo	one=eno maslo	small=majhno maslo
+medvedek	acc=medvedka
+metlica	acc=metlico	one=eno metlico
+metuljčki v trebuhu	acc=metuljčke v trebuhu
+milo	acc=milo
+mleko	acc=mleko	big=veliko mleko	one=eno mleko	small=majhno mleko
+modelček za pesek	acc=modelček za pesek
+moder žeton	acc=moder žeton
+modra	acc=modro	as=moder	gen=modre	plural=modri	two=modri
+modra luna	des=modre lune	many=vse modre lune	one=modra luna
+modra srce	des=modra srca	many=vsa modra srca	one=modro srce
+modra zvezda	des=modre zvezde	many=vse modre zvezde	one=modra zvezda
+modra škatla	acc=modro škatlo	in=v modri škatli	to=v modro škatlo
+modra žoga	des=modre žoge	many=vse modre žoge	one=modra žoga
+modri zaboj	acc=modri zaboj	in=v modrem zaboju	to=v modri zaboj
+mucek	acc=mucka
+naglavna svetilka	acc=naglavno svetilko
+nahrbtnik	acc=nahrbtnik
+nogavica	acc=nogavico
+noge	in=v nogah
+oblaki	acc=oblaki	to=k oblakom
+oblačila	acc=oblačila
+obleka	acc=obleko
+obliž	acc=obliž
+obraz	in=na obrazu
+obroč	acc=obroč	to=v obroč
+odeja	acc=odejo
+okras	acc=okras
+okvir	to=v okvir
+opica	acc=opico
+ovčka igračka	acc=ovčko igračko
+palica	acc=palico
+palčnik	acc=palčnik
+paradižnik	acc=paradižnik	big=velik paradižnik	one=en paradižnik	small=majhen paradižnik
+penasti bonbon	acc=penasti bonbon
+pero	acc=pero
+pijača	acc=pijačo
+piknik	acc=piknik
+piškot	acc=piškot	gen=piškota
+pladenj za kolačke	to=na pladenj za kolačke
+plastenka za vodo	acc=plastenko za vodo	gen=plastenke za vodo
+plavalna očala	acc=plavalna očala
+plavanje	acc=plavanje
+plašč	acc=plašč
+pomaranča	acc=pomarančo
+ponev	acc=ponev
+postelja	acc=posteljo	by=ob postelji	to=na posteljo
+prsni koš	in=v prsih
+prva rastlina	acc=prvo rastlino
+punčka	acc=punčko
+raca	acc=raco
+rdeč žeton	acc=rdeč žeton
+rdeča	acc=rdečo	as=rdeč	gen=rdeče	plural=rdeči	two=rdeči
+rdeča luna	des=rdeče lune	many=vse rdeče lune	one=rdeča luna
+rdeča srce	des=rdeča srca	many=vsa rdeča srca	one=rdeče srce
+rdeča zvezda	des=rdeče zvezde	many=vse rdeče zvezde	one=rdeča zvezda
+rdeča škatla	acc=rdečo škatlo	in=v rdeči škatli	to=v rdečo škatlo
+rdeča žoga	des=rdeče žoge	many=vse rdeče žoge	one=rdeča žoga
+rdeči zaboj	acc=rdeči zaboj	in=v rdečem zaboju	to=v rdeči zaboj
+rjavo jajce	acc=rjavo jajce
+robček	acc=robček
+rokavica	acc=rokavico
+roke	in=v rokah
+roza kolaček	acc=roza kolaček
+ročna svetilka	acc=ročno svetilko
+rumen kolaček	acc=rumen kolaček
+rumena	acc=rumeno	as=rumen	gen=rumene	plural=rumeni	two=rumeni
+rumena luna	des=rumene lune	many=vse rumene lune	one=rumena luna
+rumena srce	des=rumena srca	many=vsa rumena srca	one=rumeno srce
+rumena zvezda	des=rumene zvezde	many=vse rumene zvezde	one=rumena zvezda
+rumena žoga	des=rumene žoge	many=vse rumene žoge	one=rumena žoga
+sedež	acc=sedež
+sendvič	acc=sendvič
+sir	acc=sir
+skicirka	acc=skicirko	gen=skicirke
+skleda	acc=skledo
+skodelica	acc=skodelico	gen=skodelice
+sladoled	acc=sladoled
+slon	acc=slona
+slušalke	acc=slušalke	gen=slušalk
+snežen dan	acc=snežen dan
+sok	acc=sok
+solata	acc=solato	big=veliko solato	one=eno solato	small=majhno solato
+sonce	acc=sonce
+sončna očala	acc=sončna očala
+spalna vreča	acc=spalno vrečo
+splav	acc=splav
+spodnja polica	acc=spodnjo polico	to=na spodnjo polico
+sprehod v dežju	acc=sprehod v dežju
+srednja rastlina	acc=srednjo rastlino
+steklenica	acc=steklenico
+steklenička za vodo	acc=stekleničko za vodo	gen=stekleničke za vodo
+stena	acc=steno
+stisnjene pesti	acc=stisnjene pesti
+storž	acc=storž
+streha igrača	acc=streho igračo
+stvari za kopalnico	acc=stvari za kopalnico
+svetilka	acc=svetilko
+sveča	acc=svečo
+svinčnik	acc=svinčnik
+torta	acc=torto
+trebušček	in=v trebuščku
+tresoče se noge	acc=tresoče se noge
+ura	acc=uro
+valjar	acc=valjar	one=en valjar
+vedro	acc=vedro
+vijolična	acc=vijolično	as=vijoličen	gen=vijolične	plural=vijolični	two=vijolični
+vilica	acc=vilico
+vlakec	acc=vlakec
+volan	acc=volan
+voščenka	acc=voščenko
+vroč obraz	acc=vroč obraz
+vrv	acc=vrv
+zadnja rastlina	acc=zadnjo rastlino
+zalivalka	acc=zalivalko
+zamašek	acc=zamašek
+zelena	acc=zeleno	as=zelen	gen=zelene	plural=zeleni	two=zeleni
+zemljevid	acc=zemljevid
+zgornja polica	acc=zgornjo polico	to=na zgornjo polico
+zmaj	acc=zmaja
+zobna ščetka	acc=zobno ščetko
+zvezda	acc=zvezdo
+čevelj	acc=čevelj
+čolniček	acc=čolniček
+čopič	acc=čopič
+šal	acc=šal
+šampon	acc=šampon
+škarje	acc=škarje
+škatla	acc=škatlo	by=ob škatli	in=v škatli	to=v škatlo
+škatla s sestavljanko	acc=škatlo s sestavljanko
+škatla za jajca	to=v škatlo za jajca
+škatla za malico	acc=škatlo za malico
+školjka	acc=školjko
+škorenj	acc=škorenj
+šolski dan	acc=šolski dan
+žabica igračka	acc=žabico igračko
+želod	acc=želod
+žlica	acc=žlico	gen=žlice
+žoga	acc=žogo	gen=žoge
+žoga za plažo	acc=žogo za plažo

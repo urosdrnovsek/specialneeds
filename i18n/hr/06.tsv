@@ -384,7 +384,7 @@ a2c5f8d3	Da, {0} osjeća {1}.
 83693d82	Možeš li naći: {0}?
 598d6209	Sve je u košari. Odnesi košaru na blagajnu platiti.
 20184b05	Pronađi slovo {0}. {1}, kao {2}.
-0c0c8b08	Evo: {0}.
+0c0c8b08	Ovdje je {0}.
 00ed69ee	Evo slova {0}.
 ee140506	Slovo
 3308aa5f	Pomakni košaru na blagajnu.
@@ -598,7 +598,7 @@ ed5c2906	Propustio sam ručak i kruli mi u trbuhu.
 a54ebdce	plače
 cd8e29bf	kisne na kiši
 af532712	je gladan
-a8c509f2	boji se grmljavine
+a8c509f2	se boji grmljavine
 4c43df20	je žedan
 e98ce161	Rođendan mi je!
 8f77baeb	Pada kiša po meni.
@@ -1315,7 +1315,7 @@ b4ab7a84	Ovaj paket je: {colour}
 44afb301	Pamtio si oba pravila i svaki put se prebacio.
 736df878	Prebacio si se kad se znak promijenio. Fleksibilno razmišljanje!
 88a59352	: u njoj je {0} {1}. Dodirni da uzmeš.
-b600cd16	: {0} nije vidio da si ga premjestio
+b600cd16	: {0} nije vidio da si to premjestio
 68356e64	{0} ne može naći: {1}. Pokaži prijatelju ({2}) gdje je.
 709a1b0a	{0} ne vidi.
 d5f43e09	{0} nije vidio pomicanje pa je {1} mislio da je još na starom mjestu. Shvatio si što misli {2}!
@@ -1604,7 +1604,7 @@ d4effadc	Probaj ovu karticu.
 30389a45	Pronašao si sve parove ({0})!
 5c4eade6	{0}. Što dolazi sljedeće?
 f5a4b15a	{0}. Uzorak je gotov!
-a25d33b7	Sljedeće dolazi: {0}.
+a25d33b7	Sljedeća je {0}.
 0a546812	Ne {0}. Reci uzorak: {1}, …
 9715c230	Niz perlica
 7017a2f2	{0}: dodirni kamo ide
@@ -1802,8 +1802,8 @@ f27115af	Pronašao si sve ({0})! Pažljivo gledanje.
 bfa735b2	Vidim nešto {0}
 40988b9c	Vidim nešto {0}.
 db2ed75e	što je ovdje
-7462a094	To je: {0}. {1} je nešto {2}.
-55a4c2b6	To je: {0}. Vidim nešto {1}.
+7462a094	To je {0}. {1} je nešto {2}.
+55a4c2b6	To je {0}. Vidim nešto {1}.
 f0fa8121	Da! {0} je nešto {1}.
 8d4125a0	· stranica {0} od {1}
 e19d0e61	{0} Okreni stranicu.
@@ -1832,7 +1832,7 @@ c92d3309	U košari su sendviči, jabuke i sir.
 653a6365	Ava ima rođendan! Posvuda su baloni.
 527a008d	Vrijeme je za spavanje. Noah opere zube i obuče pidžamu.
 14ab9526	Pada kiša. Mia obuje čizme i sprema se za šetnju.
-c953dc8e	To je: {0}.
+c953dc8e	To je {0}.
 7ef6d7a2	Leo i baka idu u park na piknik. Na travu stave deku.
 e9e18b8b	Leo baci loptu. Štene trči za njom i sendviči su na sigurnom!
 440267c7	Noah ide u krevet. Ali gdje je Medo? Mede nema na jastuku.
@@ -1843,7 +1843,7 @@ a6d234d9	Noah pogleda na policu i u kutiju za igračke. Mede nema.
 64da9b9f	Dodirni „Kraj”.
 bbe40b06	Mede nema. Joj ne!
 715b989a	Medo je ispod deke! Noah ga čvrsto zagrli i zaspi.
-500ff250	To je: {0}. Pogledaj opet sliku.
+500ff250	To je {0}. Pogledaj opet sliku.
 b5a45ad4	To je kraj priče. Dodirni „Kraj”.
 5e8ed392	{0}? {1}
 cc02cedf	Kraj priče „{0}”. Hvala na zajedničkom čitanju!
@@ -2028,7 +2028,7 @@ a79b5f30	Medo vrti {0}, do {1}. Ti si na redu!
 68767475	Medo: {0}
 2cb0e942	Kažem odrasloj osobi
 85951d1f	Taj komad ({0}) već je bio tamo. Koji je novi?
-6d649afd	Evo: {0}! Igraj se.
+6d649afd	Ovdje je {0}! Igraj se.
 bc8ca9e9	djetetu
 d856ce2a	Dijete pokaže, pogleda, pokaže znakom, kaže ili upotrijebi svoje komunikacijsko pomagalo; odrasla osoba dodirne taj izbor.
 3a801769	Zvoni protupožarni alarm. Jako, jako je glasan.

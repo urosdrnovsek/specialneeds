@@ -340,7 +340,7 @@ function doView(t) {
           html`<button
             class="th-spot ${i < did ? 'looked' : ''}"
             ${i < did ? 'disabled' : html`data-act="calm" data-drop="calm"`}
-            aria-label="${tr`Look by the ${p}`}"
+            aria-label="${tr`Look by the ${label(p)}`}"
           >
             ${picture(p)}${i < did
               ? i === need - 1

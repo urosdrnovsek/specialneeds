@@ -488,7 +488,7 @@ b2ba1a90	Todos tienen uno. Toca «¿Todos tienen uno?».
 f2954ae1	tiene: {0}
 9dd3ee44	¿Cuántos {0} necesitamos? Cuenta las personas y coge esa cantidad.
 1cc04694	¿Cuántos {0} coger?
-812edbbd	todavía no: {0}
+812edbbd	todavía sin {0}
 6f9b5190	Ahí todavía no hay nadie. {0} es para una persona.
 012f6704	Ahora mi mesa
 b49a56df	Para {1}: {0}.
@@ -1137,7 +1137,7 @@ f25e2a1d	¡Lo has hecho, igual que Osito: {0}!
 908e35e7	¡{0} lo ha conseguido: {1}! La preocupación bajó al quedarse.
 56e5af9e	{0} está en un paso valiente. Ayuda a {1} a quedarse y respirar hasta que la preocupación baje.
 57dc61be	{0} tiene miedo: {1}. Objetivo: {2}. Construye una escalera valiente: el paso más pequeño abajo y el más grande arriba.
-51339fc8	{0} quiere: {1}
+51339fc8	{0} quiere {1}
 a71c3361	{0}: «{1}. Estoy preocupado.»
 6d40dc44	{0}Quédate y respira
 0a7e6bcf	Responder una pregunta fácil
@@ -1319,7 +1319,7 @@ b600cd16	: {0} no te vio moverlo
 68356e64	{0} no encuentra {1}. Enséñale a {2} dónde está.
 709a1b0a	{0} no puede ver.
 d5f43e09	{0} no vio cómo se movía, así que {1} pensaba que seguía en el sitio de antes. ¡Has descubierto lo que pensaba {2}!
-8d29fcca	{0} ha vuelto. ¿Dónde buscará {1} primero: {2}? Pon la burbuja de pensamiento en un sitio.
+8d29fcca	{0} ha vuelto. ¿Dónde buscará {1} primero {2}? Pon la burbuja de pensamiento en un sitio.
 bf4e25b5	¡{0} mira por la ventana!
 92cf4c1d	{0} vio {1} por última vez aquí: {2}{3}. {4} cree que sigue allí.
 d1aceaf3	{0} miró aquí: {1}, donde {2} lo vio por última vez. {3} no te vio moverlo.

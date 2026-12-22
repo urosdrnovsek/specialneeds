@@ -25,7 +25,7 @@ d731c626	Danas zauzeto
 cb5424f6	Promijenjeno
 0c78a07f	Biranje knjige
 2db6ca7d	Izaberi nešto drugo
-6aa18165	Danas otpada: {0}. Izaberi što ćeš raditi umjesto toga.
+6aa18165	Danas otpada {0}. Izaberi što ćeš raditi umjesto toga.
 958c43ff	Učionica
 57130ea5	Danas zatvoreno
 0e3c56af	Blagovaonica
@@ -49,9 +49,9 @@ b30e78dc	Pogledaj učiteljičinu ploču: kamo danas ide „{0}”?
 7a15e7e3	Moj plan
 004c6e12	Moj plan (uobičajeni)
 4301ccc0	Moj plan, {0}: {1}, {2}{3}
-7196ab4b	Danas otpada: {0}. Ide pod „Danas ne”.
-51f4f1d8	Danas otpada: {0}. Ide pod „Danas ne”.
-1ed6717c	Danas otpada: {0}. Što bi htio raditi umjesto toga?
+7196ab4b	Danas otpada {0}. Ide pod „Danas ne”.
+51f4f1d8	Danas otpada {0}. Ide pod „Danas ne”.
+1ed6717c	Danas otpada {0}. Što bi htio raditi umjesto toga?
 e12e52c5	Danas nema glazbenog
 80beddf3	Danas ne
 c1e0123e	Danas ne{0}

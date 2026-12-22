@@ -384,7 +384,7 @@ a2c5f8d3	Ja, {0} čuti {1}.
 83693d82	Ali najdeš: {0}?
 598d6209	Vse je v košari. Nesi košaro na blagajno plačat.
 20184b05	Poišči črko {0}. {1}, kot {2}.
-0c0c8b08	Tukaj je: {0}.
+0c0c8b08	Tukaj je {0}.
 00ed69ee	Tukaj je črka {0}.
 ee140506	Črka
 3308aa5f	Premakni košaro na blagajno.
@@ -1315,7 +1315,7 @@ b4ab7a84	Ta paket je: {colour}
 44afb301	Obe pravili si imel v mislih in vsakič preklopil.
 736df878	Preklopil si, ko se je znak spremenil. Prožno razmišljanje!
 88a59352	: v njej je {0} {1}. Tapni, da ga vzameš.
-b600cd16	: {0} ni videl, da si ga premaknil
+b600cd16	: {0} ni videl, da si to premaknil
 68356e64	{0} ne najde: {1}. Pokaži prijatelju ({2}), kje je.
 709a1b0a	{0} ne vidi.
 d5f43e09	{0} ni videl premika, zato je {1} mislil, da je še na starem mestu. Ugotovil si, kaj misli {2}!
@@ -1383,7 +1383,7 @@ b5acc98f	v spalnici
 e00f352c	v omari
 8420b0a5	v kuhinji
 c31c9c64	v parku
-bec094de	Ima: {0}.
+bec094de	Ima {0}.
 e4d3aa1d	Ima …
 da7ad7a9	To je …
 10915837	Začne se z …
@@ -1604,7 +1604,7 @@ d4effadc	Poskusi to kartico.
 30389a45	Našel si vse pare ({0})!
 5c4eade6	{0}. Kaj pride naslednje?
 f5a4b15a	{0}. Vzorec je dokončan!
-a25d33b7	Naslednje pride: {0}.
+a25d33b7	Naslednja je {0}.
 0a546812	Ne {0}. Povej vzorec: {1}, …
 9715c230	Niz kroglic
 7017a2f2	{0}: tapni, kam gre
@@ -1832,7 +1832,7 @@ c92d3309	V košari so sendviči, jabolka in sir.
 653a6365	Ava ima rojstni dan! Povsod so baloni.
 527a008d	Čas je za spanje. Noah si umije zobe in obleče pižamo.
 14ab9526	Dežuje. Mia obuje škornje in se pripravi na sprehod.
-c953dc8e	To je: {0}.
+c953dc8e	To je {0}.
 7ef6d7a2	Leo in babica gresta v park na piknik. Na travo položita odejo.
 e9e18b8b	Leo vrže žogo. Kuža steče za njo in sendviči so na varnem!
 440267c7	Noah gre v posteljo. Kje pa je Medo? Meda ni na blazini.
@@ -1843,7 +1843,7 @@ a6d234d9	Noah pogleda na polico in v škatlo za igrače. Meda ni.
 64da9b9f	Tapni »Konec«.
 bbe40b06	Meda ni. Ojoj!
 715b989a	Medo je pod odejo! Noah ga močno objame in zaspi.
-500ff250	To je: {0}. Še enkrat poglej sliko.
+500ff250	To je {0}. Še enkrat poglej sliko.
 b5a45ad4	To je konec zgodbe. Tapni »Konec«.
 5e8ed392	{0}? {1}
 cc02cedf	Konec zgodbe »{0}«. Hvala za skupno branje!
@@ -2028,7 +2028,7 @@ a79b5f30	Medo zavrti {0}, do {1}. Na vrsti si!
 68767475	Medo: {0}
 2cb0e942	Povem odraslemu
 85951d1f	Ta kos ({0}) je bil že tam. Kateri je nov?
-6d649afd	Tu je: {0}! Igraj se.
+6d649afd	Tu je {0}! Igraj se.
 bc8ca9e9	otroku
 d856ce2a	Otrok pokaže, pogleda, pokaže z znakom, pove ali uporabi svoj komunikacijski pripomoček; odrasli tapne to izbiro.
 3a801769	Zazvoni požarni alarm. Zelo, zelo glasen je.

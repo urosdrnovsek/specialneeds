@@ -1,0 +1,130 @@
+# Natural sentences: id<TAB>text. {0:acc} asks for a form of the word put in (forms.tsv). See i18n/GLOSSARY.md.
+004411d8	Das ist {0:nom}. Ich wollte {1:acc}.
+076eb912	Nein, ich möchte {0:acc}. Hoppla! Entschuldigung, ich gebe dir {1:acc}.
+0778cf19	„Leg {0:acc} {1}.“
+07c9c050	Teddy hat dir {0:acc} gegeben
+0c0c8b08	Hier ist {0:nom}.
+0c574be2	Wenn du {0:acc} wolltest, tippe auf „Nein“.
+0cb20f33	{0:Nom} kostet {1}. Leg Münzen in die Schale, bis es {2} sind, und tippe dann auf die Kasse.
+0d5bac9f	Gib mir bitte {0:acc}.
+0d8e6a98	{0}, genau richtig. {1:Nom} gehört jetzt dir!
+16c5407f	{0:Nom} für dich
+1be602e2	{toy:acc}
+2037311c	{0} hat schon {1:a}.
+24be6e07	Ja, {0:nom} ist auch gut. Bitte schön!
+29db8bd5	Nein, ich möchte {0:acc}
+2c259640	Grün heißt: Mach es! Leg {0:acc} {1}.
+2f24a9e3	{0:A} dazu
+309fa1b5	{0:Nom} gehört nicht {1:to}. Wohin gehört das?
+336d00e3	Teddy: „{1} bekommt {0:a}.“
+352fc80d	Teddy: „Den {0:acc} Klotz habe ich schon benutzt.“
+35fab14f	{0:A} raus
+370d8f0a	{0}: aufheben, dann auf {1:acc} tippen
+37af938d	{0:Nom} ist voll.
+3c652025	Fertig? Teddy räumt {t:acc} weg … aber du willst noch weitermachen!
+3d4ea816	Teddy hat dir {0:acc} gegeben. Du wolltest {1:acc}.
+41bd1dcf	{0:Nom} ist {1:in}.
+420d826a	Teddy setzt den {block:acc} Klotz oben drauf.
+43c871f4	Leg auf jeden leeren Platz {0:a}.
+45430aca	{0}: Das spürt Sam {1:in}.
+45ba1204	Schritt {0}: {1}. Nimm {2:acc}.
+466becbf	Schau {0:by}
+46e6e246	Entschuldige, ich habe genuschelt! Ich habe gesagt: „Gib mir bitte {0:acc}.“
+473c9b71	Nimm zuerst {0:acc}.
+47c38be2	Finde {0:acc} für den Rucksack.
+4926e184	Du hast um {0:acc} gebeten und damit gespielt.
+4aa8990d	Teddy nimmt den {0:acc} Klotz weg.
+4acf48cf	{0}: Tippe auf die nächste Pflanze oder zieh {1:acc} dorthin.
+4b405683	Tippe jetzt auf {0:acc}.
+4ee0e42a	Teddy: „Ich habe keinen {0:acc} Klotz.“
+500ff250	Das ist {0:nom}. Schau dir das Bild noch einmal an.
+51c7e110	Wer braucht {0:acc}?
+55a4c2b6	Das ist {0:nom}. Ich sehe etwas, {1}.
+5752da17	{0}{1}. Tippe auf {2:acc}, dann auf eine Pflanze.
+58fd30a6	Teddy stellt den {block:acc} Klotz unten hin.
+5abc0942	Teddy hat durchs Fenster geschaut: Er hat gesehen, dass du es {0:to} gelegt hast. Sehen heißt wissen.
+5bc21f44	{0} Teddy gibt dir … {1:acc}?
+61db8c77	 hat {0:a}
+635f75d5	Leg {0} {1} {2:to}. Dann tippe auf „Prüfen“.
+6407b54e	Jeder hat {0:a}: {1} Leute, {2} {3}.
+676ff250	Im Plan fehlt noch {0:one}.
+68c7f956	Tippe auf {0:acc}.
+6a581afb	Hier gibt es nur {0:a}. {1}
+6b2cb6cd	Teddy hat {0:acc} {1:to} gelegt und ist zum Spielen nach draußen gegangen. 
+6d649afd	Da ist {0:nom}! Spiel damit.
+6e3142bb	Prüfen wir die Liste. Ist {0:nom} in der Tasche?
+7462a094	Es ist {0:nom}. {1:Nom} ist etwas, {2}.
+75b43d2e	{0}: „Ich brauche noch {1:a}!“
+75fef1da	{0} hat gesehen, dass du es {1:to} gelegt hast. {2} weiß, dass es dort ist.
+77b22fe6	Gib jeder Person {0:a}. Dann prüfe: Haben alle etwas?
+7c4b3c31	Wo ist {0:other}? Hier.
+7d4b0039	{0} sagt: „Leg {1:acc} {2}.“ Schau auf das Licht!
+7e39f29b	 Gib {0:acc}.
+7e9cff37	Sag „{0}“: der {1:nom} Klotz.
+7f1cf11b	In der Schale sind {0}. {1:Nom} kostet {2}.
+7f7443f3	Reihe {0}, Feld {1} ist auf der Karte {2:as}.
+812edbbd	noch {0:no}
+831d1b9f	{0} ist nicht genug. {1:Nom} kostet {2}.
+83693d82	Findest du {0:acc}?
+8938f4cc	Tippe jetzt auf {0:acc}.
+8aea9015	Teddy: „Die {0:acc} Klötze habe ich schon benutzt.“
+913024f3	{0} Stell den {1:acc} Klotz hierhin.
+91d242d9	Male die Felder an, die auf der Karte {0:as} sind.
+9218102e	{0} hat {1:acc} {2:to} gelegt und ist zum Mittagessen gegangen. 
+92cf4c1d	{0} hat {1:acc} zuletzt {2:in} gesehen{3}. {4} denkt, es ist noch dort.
+93410b26	{0} hat durchs Fenster geschaut und gesehen, dass du es {1:to} gelegt hast. Sehen heißt wissen.
+93fb09d3	{0}: Das spürt Sam {1:in}.
+976d1157	Bring Teddy {0:acc}.
+9a483364	Teddy hat zwei {0:two} Klötze. „Den langen oder den kurzen?“
+9b7525b7	Bring {0:acc} {1:to}.
+9f130179	Teddy hat dir {0:acc} gegeben. Wolltest du das?
+a0687165	Gib Teddy {0:acc}.
+a0710da0	Finde den {0:acc} Klotz.
+a1d0c1e9	{0:Eins} kommt zurück in den Schrank.
+a95b7153	{0} wollte {1:acc}, nicht {2:acc}.
+aa1df6ef	Wo spürt Sam {0:acc}?
+aaf5f394	{0}{1}Bring {2:acc} an einen anderen Platz.
+adcf2240	Ja! {0:Nom} gehört {1:to}.
+b49a56df	{1} bekommt {0:a}.
+b818baf0	Ja! Teddy denkt, es ist noch {0:in}. Er hat nicht gesehen, dass du es bewegt hast. Jetzt zeig ihm, wo es ist.
+b866b997	Das ist {0:nom}. Finde {1:acc}.
+b9c28753	Hier ist {0:one}.
+bf664767	Finde {0:many}. Wenn du überall geschaut hast, tippe auf „Ich habe überall geschaut“.
+c1e25ab6	Teddy: „Ein {0:adj} Klotz. Welche Farbe?“
+c258e899	Teddy hat das gesehen. Jetzt geht Teddy zur Schaukel: Er kann nichts mehr sehen. Beweg {0:acc} noch einmal.
+c4ac1529	Du bist dem Plan gefolgt und hast {0:acc} gebaut.
+c5bd76ea	Nimm zuerst {0:acc}: Tippe auf {1:acc}.
+c953dc8e	Es ist {0:nom}.
+cc5845c7	Schau auf {0:acc}. Prüf einen Platz nach dem anderen: links, dann rechts.
+cce7dc4b	{0}: Tippe auf den nächsten Teil oder zieh {1:acc} dorthin.
+cd456719	Auf der Liste steht: {0}. Leg {1:acc} in die Tasche.
+cdffda60	{0:Nom} kommt {1:to}.
+d0bfa4b3	Teddy ist wieder ruhig. {0:Nom} und langsames Atmen haben geholfen. Zeig deinem Erwachsenen, was dir hilft.
+d1aceaf3	{0} hat {1:in} nachgeschaut, wo {2} es zuletzt gesehen hat. {3} hat nicht gesehen, dass du es bewegt hast.
+d35cd26b	Teddy hat {0:in} nachgeschaut, wo er es zuletzt gesehen hat. Er hat nicht gesehen, dass du es bewegt hast.
+d369f042	Wir bauen {1:a}. {0:Acc} brauchen wir dafür nicht.
+d4e02f71	{0:Nom} steht nicht auf der Liste.
+d6448e31	Tippe auf {0:acc}, um {1:acc} zu nehmen. Dann tippe auf einen anderen Platz.
+d6cab11c	Teddy hat zwei {0:two} Klötze. Sag „{1}“ und „{2}“.
+d70b6968	{0:Nom} gehört {1:to}.
+d9ecabd0	Du brauchst noch {0:a}. Versuch etwas Günstiges.
+db090daf	{0} hat das gesehen. Jetzt geht {1} in den Speisesaal und kann nichts mehr sehen. Beweg {2:acc} noch einmal.
+df17c190	Nicht dort: Du hast es {0:to} gelegt.
+df32606d	Noch {0:eins} aus dem Schrank.
+e316c216	Tippe auf {0:acc}, um das Werkzeug zu nehmen.
+e3701e32	Ja! {0} denkt, es ist noch {1:in}. {2} hat nicht gesehen, dass du es bewegt hast. Jetzt zeig {3}, wo es ist.
+e3f7de84	{0}{1}. Tippe auf {2:acc}, dann auf einen Teil.
+e61da78f	Wir bauen {0:a}! Folge dem Plan: Schritt 1, 2, 3, 4.
+e68bc614	{0:Adj} Klotz
+eb8c0b6e	{0:To}
+ebc736ab	{0} braucht noch {1:a}.
+ec3f8cc8	Wohin gehört {0:nom}?
+ee935c65	{0} {1}. Gib {2} {3:acc}.
+f0a46c82	{0} {1}. {2:Nom} hilft da nicht.
+f23c8362	Ich möchte {0:acc}
+f2954ae1	hat {0:a}
+f3462a84	Das ist {0:one}. Wir suchen {1:des}.
+f99a0a1d	{0} Nimm den {1:acc} Klotz weg.
+fd6a6569	Jeder an Teddys Tisch hat {0:a}. Jetzt deckst du den nächsten Tisch.
+fe862f53	Alle drei sind eingepackt: {0:nom}, {1:nom} und {2:nom}.
+ff931569	Finde {0:many}

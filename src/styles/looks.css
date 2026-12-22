@@ -2941,6 +2941,17 @@
     font-size: 0.85rem;
   }
 }
+/* On the narrowest phones a word with its picture ("agree") needs a little more room in its tile. */
+@media (max-width: 340px) {
+  .wordlab .lab-tile {
+    font-size: 0.95rem;
+  }
+  .wordlab .lab-tile .tok {
+    width: 1.6em;
+    height: 1.6em;
+    margin-right: 0.15em;
+  }
+}
 
 /* Afternoon planner with Large targets on a wide screen: eight half-hour rows of 88px do not fit a
    short laptop screen, so the afternoon runs left to right (like a timeline) with the task cards in a

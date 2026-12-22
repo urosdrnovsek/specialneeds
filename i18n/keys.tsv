@@ -1598,6 +1598,7 @@ bfa735b2	I spy something that {0}	src/templates/spy.js
 36add394	I tripped on the step. Look at my knee.	src/templates/fun/kindcafe.js
 6c34821c	I want	src/templates/ask.js src/templates/fun/robochef.js
 c5575583	I want … {0}.	src/templates/ask.js
+f23c8362	I want {0}	src/templates/ask.js
 8c403dd8	I was {0} with {1}.	src/templates/myday.js
 17448108	I was picked last today.	src/templates/lab/detective.js
 99bb0b53	I was tired	src/templates/myday.js

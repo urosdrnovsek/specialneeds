@@ -1,0 +1,212 @@
+# The forms of each word that the sentences in sentences.tsv ask for: word<TAB>form=word<TAB>…  See i18n/GLOSSARY.md.
+Nounours	the=Nounours	to=vers Nounours
+affaires de bain	the=les affaires de bain
+affaires de cuisine	the=les affaires de cuisine
+album photo	a=un album photo	other=l’autre album photo	the=l’album photo
+appareil photo	a=un appareil photo	other=l’autre appareil photo	the=l’appareil photo
+arrosoir	a=un arrosoir	other=l’autre arrosoir	the=l’arrosoir
+assiette	a=une assiette	de=d’assiette	other=l’autre assiette	the=l’assiette	to=dans l’assiette
+balle	a=une balle	other=l’autre balle	the=la balle
+ballon	a=un ballon	the=le ballon
+ballon de baudruche	a=un ballon de baudruche	other=l’autre ballon de baudruche	the=le ballon de baudruche
+ballon de plage	a=un ballon de plage	other=l’autre ballon de plage	the=le ballon de plage
+banane	a=une banane	other=l’autre banane	the=la banane
+bateau	the=le bateau
+beurre	a=du beurre	other=l’autre beurre	the=le beurre
+biscuit	a=un biscuit	the=le biscuit
+bleu	as=bleue	plural=bleues	two=bleus
+bleu ballon	des=des ballons bleus	many=tous les ballons bleus	one=un ballon bleu
+bleu cœur	des=des cœurs bleus	many=tous les cœurs bleus	one=un cœur bleu
+bleu lune	des=des lunes bleues	many=toutes les lunes bleues	one=une lune bleue
+bleu étoile	des=des étoiles bleues	many=toutes les étoiles bleues	one=une étoile bleue
+boisson	a=une boisson	other=l’autre boisson	the=la boisson
+bol	a=un bol	other=l’autre bol	the=le bol
+bonnet	a=un bonnet	other=l’autre bonnet	the=le bonnet
+botte	a=une botte	other=l’autre botte	the=la botte
+bouchon	a=un bouchon	other=l’autre bouchon	the=le bouchon
+bougie	a=une bougie	other=l’autre bougie	the=la bougie
+bouilloire	a=une bouilloire	other=l’autre bouilloire	the=la bouilloire
+boussole	a=une boussole	other=l’autre boussole	the=la boussole
+bouteille	a=une bouteille	other=l’autre bouteille	the=la bouteille
+boîte	a=une boîte	by=près de la boîte	in=dans la boîte	other=l’autre boîte	the=la boîte	to=dans la boîte
+boîte bleue	a=une boîte bleue	in=dans la boîte bleue	other=l’autre boîte bleue	the=la boîte bleue	to=dans la boîte bleue
+boîte de puzzle	a=une boîte de puzzle	other=l’autre boîte de puzzle	the=la boîte de puzzle
+boîte rouge	a=une boîte rouge	in=dans la boîte rouge	other=l’autre boîte rouge	the=la boîte rouge	to=dans la boîte rouge
+boîte à goûter	a=une boîte à goûter	other=l’autre boîte à goûter	the=la boîte à goûter
+boîte à œufs	in=dans la boîte à œufs	to=dans la boîte à œufs
+brosse à dents	a=une brosse à dents	other=l’autre brosse à dents	the=la brosse à dents
+bus	the=le bus
+bâton	a=un bâton	other=l’autre bâton	the=le bâton
+bûche	a=une bûche	other=l’autre bûche	the=la bûche
+cabane dans l’arbre	a=une cabane dans l’arbre	other=l’autre cabane dans l’arbre	the=la cabane dans l’arbre
+cadre	in=dans le cadre	to=dans le cadre
+caisse bleue	a=une caisse bleue	in=dans la caisse bleue	other=l’autre caisse bleue	the=la caisse bleue	to=dans la caisse bleue
+caisse rouge	a=une caisse rouge	in=dans la caisse rouge	other=l’autre caisse rouge	the=la caisse rouge	to=dans la caisse rouge
+canard	a=un canard	other=l’autre canard	the=le canard
+carnet de croquis	a=un carnet de croquis	other=l’autre carnet de croquis	the=le carnet de croquis
+carotte	a=une carotte	other=l’autre carotte	the=la carotte
+carte	a=une carte	other=l’autre carte	the=la carte
+casque	the=le casque
+casque audio	a=un casque audio	other=l’autre casque audio	the=le casque audio
+cerceau	a=un cerceau	other=l’autre cerceau	the=le cerceau	to=dans le cerceau
+cerf-volant	a=un cerf-volant	other=l’autre cerf-volant	the=le cerf-volant
+chapeau de soleil	a=un chapeau de soleil	other=l’autre chapeau de soleil	the=le chapeau de soleil
+chaton	a=un chaton	other=l’autre chaton	the=le chaton
+chaussette	a=une chaussette	other=l’autre chaussette	the=la chaussette
+chaussure	a=une chaussure	other=l’autre chaussure	the=la chaussure
+cheval jouet	a=un cheval jouet	other=l’autre cheval jouet	the=le cheval jouet
+chiot	a=un chiot	other=l’autre chiot	the=le chiot
+ciseaux	a=des ciseaux	other=les autres ciseaux	the=les ciseaux
+clé	a=une clé	other=l’autre clé	the=la clé
+colle	a=de la colle	other=l’autre colle	the=la colle
+concombre	a=un concombre	other=l’autre concombre	the=le concombre
+cookie	a=un cookie	other=l’autre cookie	the=le cookie
+coquillage	a=un coquillage	other=l’autre coquillage	the=le coquillage
+corde	a=une corde	other=l’autre corde	the=la corde
+couverture	a=une couverture	other=l’autre couverture	the=la couverture
+crayon de cire	a=un crayon de cire	other=l’autre crayon de cire	the=le crayon de cire
+crayon à papier	a=un crayon à papier	other=l’autre crayon à papier	the=le crayon à papier
+cuillère	a=une cuillère	de=de cuillère	other=l’autre cuillère	the=la cuillère
+des papillons dans le ventre	the=des papillons
+droite	go=à droite
+décoration	a=une décoration	other=l’autre décoration	the=la décoration
+en bas	go=vers le bas
+en haut	go=vers le haut
+fleur	a=une fleur	other=l’autre fleur	the=la fleur
+fouet	a=un fouet	other=l’autre fouet	the=le fouet
+fourchette	a=une fourchette	other=l’autre fourchette	the=la fourchette
+fraise	a=une fraise	other=l’autre fraise	the=la fraise
+fromage	a=du fromage	other=l’autre fromage	the=le fromage
+gant	a=un gant	other=l’autre gant	the=le gant
+gant de toilette	a=un gant de toilette	other=l’autre gant de toilette	the=le gant de toilette
+gauche	go=à gauche
+glace	a=une glace	other=l’autre glace	the=la glace
+gland	a=un gland	other=l’autre gland	the=le gland
+gobelet	a=un gobelet	de=de gobelet	the=le gobelet
+gourde	a=une gourde	other=l’autre gourde	the=la gourde
+grenouille jouet	a=une grenouille jouet	other=l’autre grenouille jouet	the=la grenouille jouet
+guimauve	a=une guimauve	other=l’autre guimauve	the=la guimauve
+gâteau	a=un gâteau	other=l’autre gâteau	the=le gâteau
+gâteau jaune	a=un gâteau jaune
+gâteau rose	a=un gâteau rose
+horloge	a=une horloge	other=l’autre horloge	the=l’horloge
+imperméable	a=un imperméable	other=l’autre imperméable	the=l’imperméable
+jambes	in=dans les jambes
+jaune	as=jaune	plural=jaunes	two=jaunes
+jaune ballon	des=des ballons jaunes	many=tous les ballons jaunes	one=un ballon jaune
+jaune cœur	des=des cœurs jaunes	many=tous les cœurs jaunes	one=un cœur jaune
+jaune lune	des=des lunes jaunes	many=toutes les lunes jaunes	one=une lune jaune
+jaune étoile	des=des étoiles jaunes	many=toutes les étoiles jaunes	one=une étoile jaune
+jeton bleu	a=un jeton bleu
+jeton rouge	a=un jeton rouge
+jeu	a=un jeu	other=l’autre jeu	the=le jeu
+jouets	the=les jouets
+jus	a=du jus	other=l’autre jus	the=le jus
+kart	a=un kart	other=l’autre kart	the=le kart
+la dernière plante	the=la dernière plante
+la maison	the=la maison
+la plante du milieu	the=la plante du milieu
+la première plante	the=la première plante
+lait	a=du lait	other=l’autre lait	the=le lait
+laitue	a=une laitue	other=l’autre laitue	the=la laitue
+lampe	a=une lampe	other=l’autre lampe	the=la lampe
+lampe de poche	a=une lampe de poche	other=l’autre lampe de poche	the=la lampe de poche
+lampe frontale	a=une lampe frontale	other=l’autre lampe frontale	the=la lampe frontale
+lanterne	a=une lanterne	other=l’autre lanterne	the=la lanterne
+le cœur qui bat vite	the=le cœur qui bat vite
+le soleil	the=le soleil
+le visage chaud	the=le visage chaud
+les jambes qui tremblent	the=les jambes qui tremblent
+les poings serrés	the=les poings serrés
+lion	a=un lion	other=l’autre lion	the=le lion
+lit	a=un lit	by=près du lit	other=l’autre lit	the=le lit	to=dans le lit
+livre	a=un livre	other=l’autre livre	the=le livre
+lune	a=une lune	other=l’autre lune	the=la lune
+lunettes de natation	a=des lunettes de natation	other=les autres lunettes de natation	the=les lunettes de natation
+lunettes de soleil	a=des lunettes de soleil	other=les autres lunettes de soleil	the=les lunettes de soleil
+l’arbre	the=l’arbre
+maillot de bain	a=un maillot de bain	other=l’autre maillot de bain	the=le maillot de bain
+mains	in=dans les mains
+manteau	a=un manteau	other=l’autre manteau	the=le manteau
+marionnette	a=une marionnette	other=l’autre marionnette	the=la marionnette
+marteau	a=un marteau	other=l’autre marteau	the=le marteau
+mouchoir	a=un mouchoir	other=l’autre mouchoir	the=le mouchoir
+moufle	a=une moufle	other=l’autre moufle	the=la moufle
+moule à sable	a=un moule à sable	other=l’autre moule à sable	the=le moule à sable
+mouton jouet	a=un mouton jouet	other=l’autre mouton jouet	the=le mouton jouet
+mug	a=un mug	other=l’autre mug	the=le mug
+mur	a=un mur	other=l’autre mur	the=le mur
+nounours	a=un nounours	other=l’autre nounours	the=le nounours
+nourriture	a=quelque chose à manger	the=la nourriture
+nuages	a=des nuages	other=les autres nuages	the=les nuages	to=vers les nuages
+orange	a=une orange	other=l’autre orange	the=l’orange
+oreiller	a=un oreiller	other=l’autre oreiller	the=l’oreiller
+ours en peluche	a=un ours en peluche	other=l’autre ours en peluche	the=l’ours en peluche
+pain	a=du pain	other=l’autre pain	the=le pain
+panier	a=un panier	by=près du panier	in=dans le panier	other=l’autre panier	the=le panier	to=dans le panier
+pansement	a=un pansement	other=l’autre pansement	the=le pansement
+parapluie	a=un parapluie	other=l’autre parapluie	the=le parapluie
+pelle	a=une pelle	other=l’autre pelle	the=la pelle
+petit bateau	a=un petit bateau	other=l’autre petit bateau	the=le petit bateau
+petit train	a=un petit train	other=l’autre petit train	the=le petit train
+petite carapace de crabe	a=une petite carapace de crabe	other=l’autre petite carapace de crabe	the=la petite carapace de crabe
+petite voiture	a=une petite voiture	other=l’autre petite voiture	the=la petite voiture
+pince	a=une pince	other=l’autre pince	the=la pince
+pinceau	a=un pinceau	other=l’autre pinceau	the=le pinceau
+planche en bois	a=une planche en bois	other=l’autre planche en bois	the=la planche en bois
+plaque à gâteaux	in=sur la plaque à gâteaux	to=sur la plaque à gâteaux
+plume	a=une plume	other=l’autre plume	the=la plume
+poire	a=une poire	other=l’autre poire	the=la poire
+poitrine	in=dans la poitrine
+pomme	a=une pomme	other=l’autre pomme	the=la pomme
+pomme de pin	a=une pomme de pin	other=l’autre pomme de pin	the=la pomme de pin
+poupée	a=une poupée	other=l’autre poupée	the=la poupée
+poêle	a=une poêle	other=l’autre poêle	the=la poêle
+radeau	a=un radeau	other=l’autre radeau	the=le radeau
+rampe	a=une rampe	other=l’autre rampe	the=la rampe	to=sur la rampe
+robe	a=une robe	other=l’autre robe	the=la robe
+roue	a=une roue	other=l’autre roue	the=la roue
+rouge	as=rouge	plural=rouges	two=rouges
+rouge ballon	des=des ballons rouges	many=tous les ballons rouges	one=un ballon rouge
+rouge cœur	des=des cœurs rouges	many=tous les cœurs rouges	one=un cœur rouge
+rouge lune	des=des lunes rouges	many=toutes les lunes rouges	one=une lune rouge
+rouge étoile	des=des étoiles rouges	many=toutes les étoiles rouges	one=une étoile rouge
+rouleau à pâtisserie	a=un rouleau à pâtisserie	other=l’autre rouleau à pâtisserie	the=le rouleau à pâtisserie
+ruban adhésif	a=un ruban adhésif	other=l’autre ruban adhésif	the=le ruban adhésif
+sac de couchage	a=un sac de couchage	other=l’autre sac de couchage	the=le sac de couchage
+sac à dos	a=un sac à dos	other=l’autre sac à dos	the=le sac à dos
+sandwich	a=un sandwich	other=l’autre sandwich	the=le sandwich
+savon	a=un savon	other=l’autre savon	the=le savon
+seau	a=un seau	other=l’autre seau	the=le seau
+selle	a=une selle	other=l’autre selle	the=la selle
+serviette	a=une serviette	other=l’autre serviette	the=la serviette
+shampooing	a=un shampooing	other=l’autre shampooing	the=le shampooing
+singe	a=un singe	other=l’autre singe	the=le singe
+stylo	the=le stylo
+tambour	a=un tambour	other=l’autre tambour	the=le tambour
+tasse	a=une tasse	de=de tasse	other=l’autre tasse	the=la tasse
+tee-shirt	a=un tee-shirt	other=l’autre tee-shirt	the=le tee-shirt
+toit jouet	a=un toit jouet	other=l’autre toit jouet	the=le toit jouet
+tomate	a=une tomate	other=l’autre tomate	the=la tomate
+tong	a=une tong	other=l’autre tong	the=la tong
+tournevis	a=un tournevis	other=l’autre tournevis	the=le tournevis
+vache jouet	a=une vache jouet	other=l’autre vache jouet	the=la vache jouet
+valise	a=une valise	other=l’autre valise	the=la valise
+ventre	in=dans le ventre
+verre d’eau	a=un verre d’eau	other=l’autre verre d’eau	the=le verre d’eau
+vert	as=verte	plural=vertes	two=verts
+visage	in=au visage
+voile	a=une voile	other=l’autre voile	the=la voile
+voiture	a=une voiture	other=l’autre voiture	the=la voiture
+volant	a=un volant	other=l’autre volant	the=le volant
+vêtements	the=les vêtements
+écharpe	a=une écharpe	other=l’autre écharpe	the=l’écharpe
+échelle	a=une échelle	other=l’autre échelle	the=l’échelle
+éléphant	a=un éléphant	other=l’autre éléphant	the=l’éléphant
+éponge	a=une éponge	other=l’autre éponge	the=l’éponge
+étagère du bas	the=l’étagère du bas
+étagère du haut	the=l’étagère du haut
+étoile	a=une étoile	other=l’autre étoile	the=l’étoile
+œuf	a=un œuf	other=l’autre œuf	the=l’œuf
+œuf blanc	a=un œuf blanc
+œuf brun	a=un œuf brun

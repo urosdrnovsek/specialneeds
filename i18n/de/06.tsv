@@ -1137,7 +1137,7 @@ f25e2a1d	Geschafft, genau wie Teddy: {0}!
 908e35e7	{0} hat es geschafft: {1}! Durchs Bleiben wurde die Sorge kleiner.
 56e5af9e	{0} ist auf einer mutigen Stufe. Hilf {1}, zu bleiben und zu atmen, bis die Sorge kleiner wird.
 57dc61be	{0} hat Angst vor: {1}. Ziel: {2}. Bau eine Mutleiter: der kleinste Schritt unten, der größte oben.
-51339fc8	{0} möchte: {1}
+51339fc8	{0} möchte {1}
 a71c3361	{0}: „{1}. Ich mache mir Sorgen.“
 6d40dc44	{0}Bleiben und atmen
 0a7e6bcf	Eine leichte Frage beantworten
@@ -1319,7 +1319,7 @@ b600cd16	: {0} hat nicht gesehen, dass du es bewegt hast
 68356e64	{0} findet {1} nicht. Zeig {2}, wo es ist.
 709a1b0a	{0} kann nichts sehen.
 d5f43e09	{0} hat nicht gesehen, wie es bewegt wurde, also dachte {1}, es sei noch am alten Platz. Du hast herausgefunden, was {2} dachte!
-8d29fcca	{0} ist zurück. Wo wird {1} zuerst suchen: {2}? Leg die Gedankenblase auf einen Platz.
+8d29fcca	{0} ist zurück. Wo wird {1} zuerst {2} suchen? Leg die Gedankenblase auf einen Platz.
 bf4e25b5	{0} schaut durchs Fenster!
 92cf4c1d	{0} hat {1} zuletzt hier gesehen: {2}{3}. {4} denkt, es ist noch dort.
 d1aceaf3	{0} hat hier nachgeschaut: {1}, wo {2} es zuletzt gesehen hat. {3} hat nicht gesehen, dass du es bewegt hast.

@@ -384,7 +384,7 @@ a2c5f8d3	Áno, {0} cíti {1}.
 83693d82	Nájdeš: {0}?
 598d6209	Všetko je v košíku. Odnes košík k pokladni zaplatiť.
 20184b05	Nájdi písmeno {0}. {1} ako {2}.
-0c0c8b08	Tu je: {0}.
+0c0c8b08	Tu je {0}.
 00ed69ee	Tu je písmeno {0}.
 ee140506	Písmeno
 3308aa5f	Presuň košík k pokladni.
@@ -598,7 +598,7 @@ ed5c2906	Zmeškal som obed a škvŕka mi v bruchu.
 a54ebdce	plače
 cd8e29bf	moknie v daždi
 af532712	je hladný
-a8c509f2	bojí sa hrmenia
+a8c509f2	sa bojí hrmenia
 4c43df20	je smädný
 e98ce161	Mám narodeniny!
 8f77baeb	Prší na mňa.
@@ -1604,7 +1604,7 @@ d4effadc	Skús túto kartičku.
 30389a45	Našiel si všetky páry ({0})!
 5c4eade6	{0}. Čo príde ďalej?
 f5a4b15a	{0}. Vzor je hotový!
-a25d33b7	Ďalej príde: {0}.
+a25d33b7	Ďalej príde {0}.
 0a546812	Nie {0}. Povedz vzor: {1}, …
 9715c230	Šnúrka s korálkami
 7017a2f2	{0}: ťukni, kam patrí
@@ -1802,8 +1802,8 @@ f27115af	Našiel si všetky ({0})! Pozorné pozeranie.
 bfa735b2	Vidím niečo, {0}
 40988b9c	Vidím niečo, {0}.
 db2ed75e	čo je tu
-7462a094	Je to: {0}. {1} je niečo, {2}.
-55a4c2b6	To je: {0}. Vidím niečo, {1}.
+7462a094	Je to {0}. {1} je niečo, {2}.
+55a4c2b6	To je {0}. Vidím niečo, {1}.
 f0fa8121	Áno! {0} je niečo, {1}.
 8d4125a0	· strana {0} z {1}
 e19d0e61	{0} Otoč stranu.
@@ -1832,7 +1832,7 @@ c92d3309	V košíku sú sendviče, jablká a syr.
 653a6365	Ava má narodeniny! Všade sú balóny.
 527a008d	Je čas ísť spať. Noah si umyje zuby a oblečie pyžamo.
 14ab9526	Prší. Mia si obuje čižmy a chystá sa na prechádzku.
-c953dc8e	Je to: {0}.
+c953dc8e	Je to {0}.
 7ef6d7a2	Leo a babka idú do parku na piknik. Na trávu rozložia deku.
 e9e18b8b	Leo hodí loptu. Šteniatko beží za ňou a sendviče sú v bezpečí!
 440267c7	Noah ide do postele. Ale kde je Macko? Macko nie je na vankúši.
@@ -1843,7 +1843,7 @@ a6d234d9	Noah sa pozrie na poličku a do krabice na hračky. Macko nikde.
 64da9b9f	Ťukni na „Koniec“.
 bbe40b06	Macko chýba. Ach nie!
 715b989a	Macko je pod dekou! Noah ho silno objíme a zaspí.
-500ff250	To je: {0}. Pozri sa ešte raz na obrázok.
+500ff250	To je {0}. Pozri sa ešte raz na obrázok.
 b5a45ad4	To je koniec príbehu. Ťukni na „Koniec“.
 5e8ed392	{0}? {1}
 cc02cedf	Koniec príbehu „{0}“. Ďakujem za spoločné čítanie!
@@ -2028,7 +2028,7 @@ a79b5f30	Macko točí {0}, až na {1}. Si na rade!
 68767475	Macko: {0}
 2cb0e942	Poviem dospelému
 85951d1f	Tento kúsok ({0}) tam už bol. Ktorý je nový?
-6d649afd	Tu je: {0}! Hraj sa.
+6d649afd	Tu je {0}! Hraj sa.
 bc8ca9e9	dieťaťu
 d856ce2a	Dieťa ukáže, pozrie, použije znak, povie alebo použije svoju komunikačnú pomôcku; dospelý ťukne na túto voľbu.
 3a801769	Zvoní požiarny poplach. Je veľmi, veľmi hlasný.

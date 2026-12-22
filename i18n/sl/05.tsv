@@ -25,7 +25,7 @@ d731c626	Danes zasedeno
 cb5424f6	Spremenjeno
 0c78a07f	Izbira knjige
 2db6ca7d	Izberi drugo
-6aa18165	Danes odpade: {0}. Izberi, kaj boš delal namesto tega.
+6aa18165	Danes odpade {0}. Izberi, kaj boš delal namesto tega.
 958c43ff	Učilnica
 57130ea5	Danes zaprto
 0e3c56af	Jedilnica
@@ -49,9 +49,9 @@ b30e78dc	Poglej učiteljevo tablo: kam gre danes »{0}«?
 7a15e7e3	Moj načrt
 004c6e12	Moj načrt (običajni)
 4301ccc0	Moj načrt, {0}: {1}, {2}{3}
-7196ab4b	Danes odpade: {0}. Gre pod »Danes ne«.
-51f4f1d8	Danes odpade: {0}. Gre pod »Danes ne«.
-1ed6717c	Danes odpade: {0}. Kaj bi rad delal namesto tega?
+7196ab4b	Danes odpade {0}. Gre pod »Danes ne«.
+51f4f1d8	Danes odpade {0}. Gre pod »Danes ne«.
+1ed6717c	Danes odpade {0}. Kaj bi rad delal namesto tega?
 e12e52c5	Danes ni glasbe
 80beddf3	Danes ne
 c1e0123e	Danes ne{0}

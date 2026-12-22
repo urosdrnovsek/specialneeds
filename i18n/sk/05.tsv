@@ -25,7 +25,7 @@ d731c626	Dnes obsadené
 cb5424f6	Zmenené
 0c78a07f	Výber knihy
 2db6ca7d	Vybrať niečo iné
-6aa18165	Dnes odpadá: {0}. Vyber si, čo budeš robiť namiesto toho.
+6aa18165	Dnes odpadá {0}. Vyber si, čo budeš robiť namiesto toho.
 958c43ff	Trieda
 57130ea5	Dnes zatvorené
 0e3c56af	Jedáleň
@@ -49,9 +49,9 @@ b30e78dc	Pozri sa na tabuľu učiteľky: kam dnes patrí „{0}“?
 7a15e7e3	Môj plán
 004c6e12	Môj plán (zvyčajný)
 4301ccc0	Môj plán, {0}: {1}, {2}{3}
-7196ab4b	Dnes odpadá: {0}. Patrí to do „Dnes nie“.
-51f4f1d8	Dnes odpadá: {0}. Patrí to do „Dnes nie“.
-1ed6717c	Dnes odpadá: {0}. Čo by si chcel robiť namiesto toho?
+7196ab4b	Dnes odpadá {0}. Patrí to do „Dnes nie“.
+51f4f1d8	Dnes odpadá {0}. Patrí to do „Dnes nie“.
+1ed6717c	Dnes odpadá {0}. Čo by si chcel robiť namiesto toho?
 e12e52c5	Dnes nie je hudobná
 80beddf3	Dnes nie
 c1e0123e	Dnes nie{0}

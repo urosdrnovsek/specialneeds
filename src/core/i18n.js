@@ -42,6 +42,9 @@ export const isLang = code => LANGS.some(l => l.code === code);
 let current = 'en',
   texts = {},
   words = {},
+  natural = {},
+  forms = {},
+  missed = null,
   rules = null;
 const listeners = new Set();
 
@@ -88,16 +91,54 @@ function fill(text, values) {
   return new Raw(out.map((p, i) => (i % 2 === 0 ? esc(p) : flatten(p))).join(''));
 }
 
+// ---------- sentences built around a word ----------
+// "Find the {0}." cannot be put into most languages word for word: the word itself changes (sl žoga →
+// "Poišči žogo", de Ball → "Finde den Ball"). i18n/<code>/natural/sentences.tsv holds the natural sentence with
+// the form it needs ({0:acc}), and natural/forms.tsv the forms of each word. If a word has no such
+// form, the plain translation ("Poišči: žoga") is used instead, so a sentence is never half right.
+// A form name with a capital ({0:Acc}) starts the sentence with a capital letter.
+const FORM = /^((?:\s*<[^>]*>)*\s*)([^<>]*?)((?:\s*<\/\w+>)*\s*)$/;
+function inflect(value, form) {
+  const m = FORM.exec(value instanceof Raw ? flatten(value) : String(value ?? ''));
+  if (!m) return null;
+  const w = m[2].replace(/\u00ad/g, '');
+  // {0:Word}: the word as it is, with a capital at the start of a sentence.
+  let out =
+    form === 'Word' ? w : (forms[w] || forms[w.toLowerCase()])?.[form[0].toLowerCase() + form.slice(1)];
+  if (!out) return null;
+  if (form[0] !== form[0].toLowerCase()) out = out[0].toUpperCase() + out.slice(1);
+  return value instanceof Raw ? new Raw(m[1] + esc(out) + m[3]) : m[1] + out + m[3];
+}
+/** The natural sentence for this text, or null if there is none or a word in it has no such form. */
+function sentence(key, values) {
+  const text = natural[key];
+  if (!text) return null;
+  const all = { ...values };
+  let whole = true;
+  const plain = text.replace(/\{(\w+):(\w+)\}/g, (_, name, form) => {
+    const got = inflect(all[name], form);
+    if (got === null) {
+      whole = false;
+      missed?.(key, form, all[name]);
+    }
+    all[name + '_' + form] = got;
+    return '{' + name + '_' + form + '}';
+  });
+  return whole ? fill(plain, all) : null;
+}
+/** For tests: calls fn(text, form, word) whenever a word has no form a natural sentence needs. */
+export const watchForms = fn => (missed = fn);
+
 /** The text in the current language. Also usable as a template tag: tr`Find the ${thing}`. */
 export function tr(text, values) {
   if (Array.isArray(text) && text.raw) {
     const strings = text,
       args = [...arguments].slice(1),
       key = strings.reduce((k, s, i) => k + s + (i < args.length ? '{' + i + '}' : ''), '');
-    return fill(texts[key] ?? key, Object.assign({}, args));
+    return sentence(key, args) ?? fill(texts[key] ?? key, Object.assign({}, args));
   }
   const found = texts[text];
-  return fill(typeof found === 'string' ? found : text, values);
+  return sentence(text, values) ?? fill(typeof found === 'string' ? found : text, values);
 }
 
 let back = null;
@@ -162,8 +203,11 @@ function apply(entry) {
       for (const k of Object.keys(node)) visit(node, k, node[k], path);
     }
   };
-  const visit = (parent, key, value, path) => {
+  const visit = (parent, key, shown, path) => {
     const here = typeof key === 'number' ? path : key;
+    // Whether a string is translated is decided by its English, not by what an earlier language put there
+    // (fr "gourde", one short word, does not read as words to show; "water bottle" does).
+    const value = originals.get(parent)?.[key] ?? shown;
     if (typeof value === 'string') {
       // '#1': the second item of each list (for tables of [id, name, about] rows).
       if (
@@ -212,6 +256,8 @@ export function useTexts(code, data = {}) {
   current = isLang(code) ? code : 'en';
   texts = current === 'en' ? {} : data.texts || {};
   words = current === 'en' ? {} : data.words || {};
+  natural = current === 'en' ? {} : data.natural || {};
+  forms = current === 'en' ? {} : data.forms || {};
   rules = null;
   back = null;
   for (const entry of tables) apply(entry);

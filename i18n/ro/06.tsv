@@ -488,7 +488,7 @@ b2ba1a90	Toată lumea are. Atinge „Are toată lumea?”.
 f2954ae1	are: {0}
 9dd3ee44	Câte {0} ne trebuie? Numără oamenii, apoi ia atâtea.
 1cc04694	Câte {0} să iei?
-812edbbd	încă nu: {0}
+812edbbd	încă fără {0}
 6f9b5190	Acolo nu stă încă nimeni. {0} e pentru o persoană.
 012f6704	Acum masa mea
 b49a56df	{1} primește: {0}.
@@ -625,7 +625,7 @@ b21f9222	Acum mi-e cald și bine. Mulțumesc!
 8e253411	ursuleț
 52074386	cu
 f4c667a4	{0} și {1}
-15cf35b9	ochi: {0}
+15cf35b9	{0} ochi
 19589d5f	{0} Am: {1}.
 fd473a53	picioare: {0}
 3ecb01a1	{0} Apoi trezește-l.
@@ -1137,7 +1137,7 @@ f25e2a1d	Ai reușit, la fel ca Ursulețul: {0}!
 908e35e7	{0} a reușit: {1}! Grija a scăzut pentru că a rămas.
 56e5af9e	{0} e pe o treaptă curajoasă. Ajută-l pe prietenul tău ({1}) să rămână și să respire până scade grija.
 57dc61be	{0} se teme: {1}. Scop: {2}. Construiește o scară a curajului: pasul cel mai mic jos, cel mai mare sus.
-51339fc8	{0} vrea: {1}
+51339fc8	{0} vrea {1}
 a71c3361	{0}: „{1}. Mi-e cam teamă.”
 6d40dc44	{0}Rămâi și respiră
 0a7e6bcf	Răspund la o întrebare ușoară
@@ -1315,7 +1315,7 @@ b4ab7a84	Coletul acesta e: {colour}
 44afb301	Ai ținut minte ambele reguli și ai schimbat de fiecare dată.
 736df878	Ai schimbat când s-a schimbat semnul. Gândire flexibilă!
 88a59352	: înăuntru e {0} {1}. Atinge ca să-l iei.
-b600cd16	: {0} nu te-a văzut când l-ai mutat
+b600cd16	: {0} nu a văzut mutarea
 68356e64	{0} nu găsește: {1}. Arată-i prietenului tău ({2}) unde e.
 709a1b0a	{0} nu vede.
 d5f43e09	{0} nu l-a văzut mutându-se, așa că {1} credea că e tot la locul vechi. Ai ghicit ce credea {2}!
@@ -1783,7 +1783,7 @@ b58e154e	Lucrăm în echipă
 273c72c9	lucruri de baie
 00b1e4f5	haine
 43d31eb9	lucruri de bucătărie
-eb8c0b6e	Pune la: {0}
+eb8c0b6e	Pune la {0}
 309fa1b5	{0} nu merge la: {1}. Unde merge?
 d70b6968	{0} merge la: {1}.
 a6cc5166	jucării

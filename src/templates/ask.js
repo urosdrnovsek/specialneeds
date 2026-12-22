@@ -183,9 +183,12 @@ export default {
       if (t.phase !== 'ask') return;
       const hasCore = t.strip.some(x => x.core),
         thing = t.strip.find(x => !x.core)?.id;
-      const words = [hasCore ? (t.more ? tr('more') : tr('I want')) : '', thing ? label(thing) : '']
-        .filter(Boolean)
-        .join(' ');
+      const words =
+        hasCore && thing && !t.more
+          ? tr`I want ${label(thing)}`
+          : [hasCore ? (t.more ? tr('more') : tr('I want')) : '', thing ? label(thing) : '']
+              .filter(Boolean)
+              .join(' ');
       const said = words ? `${words[0].toUpperCase()}${words.slice(1)}.` : '';
       if (t.more) {
         if (!hasCore) return;

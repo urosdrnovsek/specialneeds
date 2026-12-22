@@ -1,0 +1,217 @@
+# The forms of each word that the sentences in sentences.tsv ask for: word<TAB>form=word<TAB>…  See i18n/GLOSSARY.md.
+Medo	acc=Medu	to=k Medi
+autić	acc=autić
+auto	acc=auto
+balon	acc=balon
+banana	acc=bananu
+bijelo jaje	acc=bijelo jaje
+bilježnica za crtanje	acc=bilježnicu za crtanje
+boca	acc=bocu
+boca za vodu	acc=bocu za vodu
+brodić	acc=brodić
+brzi otkucaji srca	acc=brze otkucaje srca
+bubanj	acc=bubanj
+cipela	acc=cipelu
+crvena	acc=crvenu	as=crven	plural=crveni	two=crvene
+crvena kutija	acc=crvenu kutiju	in=u crvenoj kutiji	to=u crvenu kutiju
+crvena lopta	des=crvene lopte	many=sve crvene lopte	one=crvena lopta
+crvena mjesec	des=crvene mjesece	many=sve crvene mjesece	one=crveni mjesec
+crvena srce	des=crvena srca	many=sva crvena srca	one=crveno srce
+crvena zvijezda	des=crvene zvijezde	many=sve crvene zvijezde	one=crvena zvijezda
+crveni sanduk	acc=crveni sanduk	in=u crvenom sanduku	to=u crveni sanduk
+crveni žeton	acc=crveni žeton
+cvijet	acc=cvijet
+deka	acc=deku
+donja polica	acc=donju policu
+drvena daska	acc=drvenu dasku
+duga crvena	acc=dugu crvenu
+duga plava	acc=dugu plavu
+duga zelena	acc=dugu zelenu
+duga žuta	acc=dugu žutu
+džepna svjetiljka	acc=džepnu svjetiljku
+fenjer	acc=fenjer
+flaster	acc=flaster
+foto album	acc=foto album
+fotoaparat	acc=fotoaparat
+gornja polica	acc=gornju policu
+haljina	acc=haljinu
+hrana	acc=hranu
+hvataljka	acc=hvataljku	one=jednu hvataljku
+igra	acc=igru
+igračke	acc=igračke
+jabuka	acc=jabuku
+jagoda	acc=jagodu
+jaje	acc=jaje	big=veliko jaje	one=jedno jaje	small=malo jaje
+japanka	acc=japanku
+jastuk	acc=jastuk
+jedro	acc=jedro
+kabanica	acc=kabanicu
+kalup za pijesak	acc=kalup za pijesak
+kanta	acc=kantu
+kanta za zalijevanje	acc=kantu za zalijevanje
+kapa	acc=kapu
+kaput	acc=kaput
+karta	acc=kartu
+karting	acc=karting
+keks	acc=keks
+kist	acc=kist
+kišobran	acc=kišobran
+klada	acc=kladu
+klecava koljena	acc=klecava koljena
+ključ	acc=ključ
+knjiga	acc=knjigu
+kofer	acc=kofer
+kompas	acc=kompas
+konjić igračka	acc=konjića igračku
+kotač	acc=kotač
+košara	acc=košaru	by=kraj košare	in=u košari	to=u košaru
+krastavac	acc=krastavac	big=velik krastavac	one=jedan krastavac	small=mali krastavac
+kratka crvena	acc=kratku crvenu
+kratka plava	acc=kratku plavu
+kratka zelena	acc=kratku zelenu
+kratka žuta	acc=kratku žutu
+kravica igračka	acc=kravicu igračku
+krevet	acc=krevet	by=kraj kreveta	to=na krevet
+krov igračka	acc=krov igračku
+krpica za pranje	acc=krpicu za pranje
+kruh	acc=kruh
+kruška	acc=krušku
+kuhalo za vodu	acc=kuhalo za vodu
+kuhinjske stvari	acc=kuhinjske stvari
+kupaći kostim	acc=kupaći kostim
+kutija	acc=kutiju	by=kraj kutije	in=u kutiji	to=u kutiju
+kutija slagalice	acc=kutiju slagalice
+kutija za jaja	to=u kutiju za jaja
+kutija za užinu	acc=kutiju za užinu
+kuća	acc=kuću
+kućica na drvetu	acc=kućicu na drvetu
+lav	acc=lava
+leptirići u trbuhu	acc=leptiriće u trbuhu
+lice	in=na licu
+likovna grupa	acc=likovnu grupu
+ljepilo	acc=ljepilo
+ljepljiva traka	acc=ljepljivu traku
+ljestve	acc=ljestve
+ljubičasta	acc=ljubičastu	as=ljubičast	plural=ljubičasti	two=ljubičaste
+lopatica	acc=lopaticu
+lopta	acc=loptu
+lopta za plažu	acc=loptu za plažu
+lutka	acc=lutku
+lutka na ruci	acc=lutku na ruci
+majica	acc=majicu
+majmun	acc=majmuna
+mali oklop rakovice	acc=mali oklop rakovice
+maramica	acc=maramicu
+maslac	acc=maslac	big=velik maslac	one=jedan maslac	small=mali maslac
+mače	acc=mače
+medvjedić	acc=medvjedića
+mjesec	acc=mjesec
+mlijeko	acc=mlijeko	big=veliko mlijeko	one=jedno mlijeko	small=malo mlijeko
+mrkva	acc=mrkvu
+naočale za plivanje	acc=naočale za plivanje
+naranča	acc=naranču
+noge	in=u nogama
+oblaci	acc=oblaci	to=prema oblacima
+obruč	acc=obruč	to=u obruč
+odjeća	acc=odjeću
+odvijač	acc=odvijač
+okvir	to=u okvir
+olovka	acc=olovku
+ovčica igračka	acc=ovčicu igračku
+patka	acc=patku
+patkica	acc=patkicu
+pero	acc=pero
+piknik	acc=piknik
+piće	acc=piće
+pjenjača	acc=pjenjaču	one=jednu pjenjaču
+plava	acc=plavu	as=plav	plural=plavi	two=plave
+plava kutija	acc=plavu kutiju	in=u plavoj kutiji	to=u plavu kutiju
+plava lopta	des=plave lopte	many=sve plave lopte	one=plava lopta
+plava mjesec	des=plave mjesece	many=sve plave mjesece	one=plavi mjesec
+plava srce	des=plava srca	many=sva plava srca	one=plavo srce
+plava zvijezda	des=plave zvijezde	many=sve plave zvijezde	one=plava zvijezda
+plavi sanduk	acc=plavi sanduk	in=u plavom sanduku	to=u plavi sanduk
+plavi žeton	acc=plavi žeton
+pleh za kolačiće	to=na pleh za kolačiće
+plivanje	acc=plivanje
+plišani medvjedić	acc=plišanog medvjedića
+prsa	in=u prsima
+prva biljka	acc=prvu biljku
+rajčica	acc=rajčicu	big=veliku rajčicu	one=jednu rajčicu	small=malu rajčicu
+rampa	acc=rampu	to=na rampu
+rukavica	acc=rukavicu
+rukavica s jednim prstom	acc=rukavicu s jednim prstom
+ruke	in=u rukama
+ruksak	acc=ruksak
+ručnik	acc=ručnik
+ružičasti kolačić	acc=ružičasti kolačić
+sapun	acc=sapun
+sat	acc=sat
+sendvič	acc=sendvič
+sir	acc=sir
+sjedalo	acc=sjedalo
+sladoled	acc=sladoled
+sljez bombon	acc=sljez bombon
+slon	acc=slona
+slušalice	acc=slušalice
+smeđe jaje	acc=smeđe jaje
+snježni dan	acc=snježni dan
+sok	acc=sok
+splav	acc=splav
+spužva	acc=spužvu
+srednja biljka	acc=srednju biljku
+stablo	acc=stablo
+stisnute šake	acc=stisnute šake
+stvari za kupaonicu	acc=stvari za kupaonicu
+sunce	acc=sunce
+sunčane naočale	acc=sunčane naočale
+svijeća	acc=svijeću
+svjetiljka	acc=svjetiljku
+tanjur	acc=tanjur	to=na tanjur
+tava	acc=tavu
+torta	acc=tortu
+trbuh	in=u trbuhu
+ukras	acc=ukras
+uže	acc=uže
+valjak za tijesto	acc=valjak za tijesto	one=jedan valjak za tijesto
+vilica	acc=vilicu
+vlakić	acc=vlakić
+volan	acc=volan
+voštana bojica	acc=voštanu bojicu
+vreća za spavanje	acc=vreću za spavanje
+vruće lice	acc=vruće lice
+zadnja biljka	acc=zadnju biljku
+zdjela	acc=zdjelu
+zelena	acc=zelenu	as=zelen	plural=zeleni	two=zelene
+zelena salata	acc=zelenu salatu	big=veliku salatu	one=jednu salatu	small=malu salatu
+zid	acc=zid
+zmaj	acc=zmaja
+zvijezda	acc=zvijezdu
+čarapa	acc=čarapu
+čaša	acc=čašu
+čaša vode	acc=čašu vode
+čekić	acc=čekić
+čeona svjetiljka	acc=čeonu svjetiljku
+čep	acc=čep
+četkica za zube	acc=četkicu za zube
+čizma	acc=čizmu
+šal	acc=šal
+šalica	acc=šalicu
+šampon	acc=šampon
+šetnja po kiši	acc=šetnju po kiši
+šešir za sunce	acc=šešir za sunce
+šišarka	acc=šišarku
+škare	acc=škare
+školjka	acc=školjku
+školski dan	acc=školski dan
+štap	acc=štap
+štene	acc=štene
+žabica igračka	acc=žabicu igračku
+žir	acc=žir
+žlica	acc=žlicu
+žuta	acc=žutu	as=žut	plural=žuti	two=žute
+žuta lopta	des=žute lopte	many=sve žute lopte	one=žuta lopta
+žuta mjesec	des=žute mjesece	many=sve žute mjesece	one=žuti mjesec
+žuta srce	des=žuta srca	many=sva žuta srca	one=žuto srce
+žuta zvijezda	des=žute zvijezde	many=sve žute zvijezde	one=žuta zvijezda
+žuti kolačić	acc=žuti kolačić

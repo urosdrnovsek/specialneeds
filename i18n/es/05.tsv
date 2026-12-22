@@ -6,7 +6,7 @@
 c6493241	 Es {0}.
 97dcd822	, hoy no
 5c257f2a	{0} y {1} han cambiado de sitio.
-2b821b76	{0} en lugar de: {1}.
+2b821b76	{0} en lugar de {1}.
 413cf076	{0}: hoy es {1}, no {2}.
 1dc78fff	{0}: hoy es {1}.
 dc5c874d	{0}: es {1}.
@@ -25,7 +25,7 @@ d731c626	Ocupado hoy
 cb5424f6	Cambiado
 0c78a07f	Elegir un libro
 2db6ca7d	Elegir otra cosa
-6aa18165	Hoy se suspende: {0}. Elige otra cosa para hacer.
+6aa18165	Hoy no hay {0}. Elige otra cosa para hacer.
 958c43ff	Clase
 57130ea5	Cerrado hoy
 0e3c56af	Comedor
@@ -37,8 +37,8 @@ a3b092bb	Salón de actos
 a61d7e71	el saludo
 769669a6	Saludo
 fb5030b0	Necesito un minuto
-4c8e38cd	En lugar de: {0}
-f49f1d5a	En lugar de: {0}. Elige
+4c8e38cd	En lugar de {0}
+f49f1d5a	En lugar de {0}, elige
 9bedd770	Está lloviendo, así que jugamos en el salón de actos.
 56f25346	Hace sol: la comida es un pícnic en el patio.
 1f9e3f5c	Biblioteca cerrada
@@ -49,9 +49,9 @@ b30e78dc	Mira la pizarra del profe: ¿dónde va «{0}» hoy?
 7a15e7e3	Mi plan
 004c6e12	Mi plan (de siempre)
 4301ccc0	Mi plan, {0}: {1}, {2}{3}
-7196ab4b	Hoy se suspende: {0}. Va en «Hoy no».
-51f4f1d8	Hoy se suspende: {0}. Va en «Hoy no».
-1ed6717c	Hoy se suspende: {0}. ¿Qué te gustaría hacer en su lugar?
+7196ab4b	Hoy no hay {0}. Va en «Hoy no».
+51f4f1d8	Hoy no hay {0}. Va en «Hoy no».
+1ed6717c	Hoy no hay {0}. ¿Qué te gustaría hacer en su lugar?
 e12e52c5	Hoy no hay música
 80beddf3	Hoy no
 c1e0123e	Hoy no{0}
@@ -82,12 +82,12 @@ ca5eedd4	elegir un libro
 d63702c6	Hoy (pizarra del profe)
 3ab4c5d9	Hoy, {0}: {1}{2}
 c53fa502	Demasiado mojado hoy
-eff8640b	Hoy seguimos teniendo: {0}.{1}
+eff8640b	Hoy seguimos teniendo {0}.{1}
 f9f44248	¿Qué ha cambiado?
 f793ca32	Qué es diferente hoy
 9c532a48	¿Qué te gustaría hacer en su lugar? Elige una.
 fc1df85f	¿Adónde voy?
-9d756449	Has elegido: {0}. En lugar de: {1}.
+9d756449	Has elegido {0} en lugar de {1}.
 fa0a78b0	¡Tu plan está listo!
 8ea46da5	Tu plan coincide con el de hoy. {0} Todo lo demás es igual.
 # src/templates/clarify.js

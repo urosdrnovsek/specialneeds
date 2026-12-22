@@ -25,7 +25,7 @@ d731c626	Heute besetzt
 cb5424f6	Geändert
 0c78a07f	Buch aussuchen
 2db6ca7d	Etwas anderes wählen
-6aa18165	Heute fällt aus: {0}. Wähl etwas anderes zum Machen.
+6aa18165	Heute fällt {0} aus. Wähl etwas anderes zum Machen.
 958c43ff	Klassenzimmer
 57130ea5	Heute geschlossen
 0e3c56af	Speisesaal
@@ -49,9 +49,9 @@ b30e78dc	Schau auf die Tafel der Lehrkraft: Wohin kommt „{0}“ heute?
 7a15e7e3	Mein Plan
 004c6e12	Mein Plan (wie immer)
 4301ccc0	Mein Plan, {0}: {1}, {2}{3}
-7196ab4b	Heute fällt aus: {0}. Das kommt zu „Heute nicht“.
-51f4f1d8	Heute fällt aus: {0}. Das kommt zu „Heute nicht“.
-1ed6717c	Heute fällt aus: {0}. Was möchtest du stattdessen machen?
+7196ab4b	Heute fällt {0} aus. Das kommt zu „Heute nicht“.
+51f4f1d8	Heute fällt {0} aus. Das kommt zu „Heute nicht“.
+1ed6717c	Heute fällt {0} aus. Was möchtest du stattdessen machen?
 e12e52c5	Heute keine Musik
 80beddf3	Heute nicht
 c1e0123e	Heute nicht{0}

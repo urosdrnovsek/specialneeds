@@ -159,7 +159,7 @@ export default {
       if (missing || total > t.limit) {
         st.wrongId = 'pay';
         st.wrongSay = missing
-          ? tr`The plan still needs a ${missing}.`
+          ? tr`The plan still needs a ${term(missing)}.`
           : tr`That’s ${total}: ${total - t.limit} over the budget. Swap something for a cheaper one.`;
         return 'wrong';
       }

@@ -1,0 +1,214 @@
+# The forms of each word that the sentences in sentences.tsv ask for: word<TAB>form=word<TAB>…  See i18n/GLOSSARY.md.
+Osito	the=a Osito	to=a Osito
+abajo	go=hacia abajo
+abrigo	a=un abrigo	other=el otro abrigo	the=el abrigo
+almohada	a=una almohada	other=la otra almohada	the=la almohada
+amarillo	plural=amarillos
+amarillo corazón	des=corazones amarillos	many=todos los corazones amarillos	one=un corazón amarillo
+amarillo estrella	des=estrellas amarillas	many=todas las estrellas amarillas	one=una estrella amarilla
+amarillo luna	des=lunas amarillas	many=todas las lunas amarillas	one=una luna amarilla
+amarillo pelota	des=pelotas amarillas	many=todas las pelotas amarillas	one=una pelota amarilla
+aro	a=un aro	other=el otro aro	the=el aro	to=al aro
+arriba	go=hacia arriba
+auriculares	a=unos auriculares	other=los otros auriculares	the=los auriculares
+autobús	the=el autobús
+azul	plural=azules
+azul corazón	des=corazones azules	many=todos los corazones azules	one=un corazón azul
+azul estrella	des=estrellas azules	many=todas las estrellas azules	one=una estrella azul
+azul luna	des=lunas azules	many=todas las lunas azules	one=una luna azul
+azul pelota	des=pelotas azules	many=todas las pelotas azules	one=una pelota azul
+balsa	a=una balsa	other=la otra balsa	the=la balsa
+bandeja de magdalenas	in=en la bandeja de magdalenas	to=a la bandeja de magdalenas
+barco	the=el barco
+barco de juguete	a=un barco de juguete	other=el otro barco de juguete	the=el barco de juguete
+batidor	a=un batidor	other=el otro batidor	the=el batidor
+bañador	a=un bañador	other=el otro bañador	the=el bañador
+bebida	a=una bebida	other=la otra bebida	the=la bebida
+bellota	a=una bellota	other=la otra bellota	the=la bellota
+bocadillo	a=un bocadillo	other=el otro bocadillo	the=el bocadillo
+bolígrafo	the=el bolígrafo
+bota	a=una bota	other=la otra bota	the=la bota
+botella	a=una botella	other=la otra botella	the=la botella
+botella de agua	a=una botella de agua	other=la otra botella de agua	the=la botella de agua
+brújula	a=una brújula	other=la otra brújula	the=la brújula
+bufanda	a=una bufanda	other=la otra bufanda	the=la bufanda
+caballo de juguete	a=un caballo de juguete	other=el otro caballo de juguete	the=el caballo de juguete
+caja	a=una caja	by=junto a la caja	in=en la caja	other=la otra caja	the=la caja	to=a la caja
+caja azul	a=una caja azul	in=en la caja azul	other=la otra caja azul	the=la caja azul	to=a la caja azul
+caja del puzle	a=una caja del puzle	other=la otra caja del puzle	the=la caja del puzle
+caja roja	a=una caja roja	in=en la caja roja	other=la otra caja roja	the=la caja roja	to=a la caja roja
+calcetín	a=un calcetín	other=el otro calcetín	the=el calcetín
+cama	a=una cama	by=junto a la cama	other=la otra cama	the=la cama	to=a la cama
+camiseta	a=una camiseta	other=la otra camiseta	the=la camiseta
+caparazón de cangrejito	a=un caparazón de cangrejito	other=el otro caparazón de cangrejito	the=el caparazón de cangrejito
+cara	in=en la cara
+casa del árbol	a=una casa del árbol	other=la otra casa del árbol	the=la casa del árbol
+cepillo de dientes	a=un cepillo de dientes	other=el otro cepillo de dientes	the=el cepillo de dientes
+cera	a=una cera	other=la otra cera	the=la cera
+cesta	a=una cesta	by=junto a la cesta	in=en la cesta	other=la otra cesta	the=la cesta	to=a la cesta
+champú	a=un champú	other=el otro champú	the=el champú
+chancla	a=una chancla	other=la otra chancla	the=la chancla
+chubasquero	a=un chubasquero	other=el otro chubasquero	the=el chubasquero
+cinta adhesiva	a=una cinta adhesiva	other=la otra cinta adhesiva	the=la cinta adhesiva
+coche	a=un coche	other=el otro coche	the=el coche
+coche de juguete	a=un coche de juguete	other=el otro coche de juguete	the=el coche de juguete
+cometa	a=una cometa	other=la otra cometa	the=la cometa
+comida	a=algo de comer	the=la comida
+concha	a=una concha	other=la otra concha	the=la concha
+cosas de cocina	the=las cosas de cocina
+cosas del baño	the=las cosas del baño
+cuaderno de dibujo	a=un cuaderno de dibujo	other=el otro cuaderno de dibujo	the=el cuaderno de dibujo
+cubo	a=un cubo	other=el otro cubo	the=el cubo
+cuchara	a=una cuchara	other=la otra cuchara	the=la cuchara
+cuenco	a=un cuenco	other=el otro cuenco	the=el cuenco
+cuerda	a=una cuerda	other=la otra cuerda	the=la cuerda
+cámara	a=una cámara	other=la otra cámara	the=la cámara
+decoración	a=una decoración	other=la otra decoración	the=la decoración
+derecha	go=a la derecha
+destornillador	a=un destornillador	other=el otro destornillador	the=el destornillador
+el corazón acelerado	the=el corazón acelerado
+el sol	the=el sol
+el árbol	the=el árbol
+elefante	a=un elefante	other=el otro elefante	the=el elefante
+escalera de mano	a=una escalera de mano	other=la otra escalera de mano	the=la escalera de mano
+esponja	a=una esponja	other=la otra esponja	the=la esponja
+estante de abajo	the=el estante de abajo
+estante de arriba	the=el estante de arriba
+estrella	a=una estrella	other=la otra estrella	the=la estrella
+farol	a=un farol	other=el otro farol	the=el farol
+fiambrera	a=una fiambrera	other=la otra fiambrera	the=la fiambrera
+ficha azul	a=una ficha azul
+ficha roja	a=una ficha roja
+fichas azules	the=las fichas azules
+fichas rojas	the=las fichas rojas
+flor	a=una flor	other=la otra flor	the=la flor
+fresa	a=una fresa	other=la otra fresa	the=la fresa
+gafas de natación	a=unas gafas de natación	other=las otras gafas de natación	the=las gafas de natación
+gafas de sol	a=unas gafas de sol	other=las otras gafas de sol	the=las gafas de sol
+galleta	a=una galleta	other=la otra galleta	the=la galleta
+gatito	a=un gatito	other=el otro gatito	the=el gatito
+globo	a=un globo	other=el otro globo	the=el globo
+gorro	a=un gorro	other=el otro gorro	the=el gorro
+guante	a=un guante	other=el otro guante	the=el guante
+helado	a=un helado	other=el otro helado	the=el helado
+hervidor	a=un hervidor	other=el otro hervidor	the=el hervidor
+huevera	in=en la huevera	to=a la huevera
+huevo	a=un huevo	other=el otro huevo	the=el huevo
+huevo blanco	a=un huevo blanco
+huevo moreno	a=un huevo moreno
+huevos blancos	the=los huevos blancos
+huevos morenos	the=los huevos morenos
+izquierda	go=a la izquierda
+jabón	a=un jabón	other=el otro jabón	the=el jabón
+juego	a=un juego	other=el otro juego	the=el juego
+juguetes	the=los juguetes
+kart	a=un kart	other=el otro kart	the=el kart
+la cara caliente	the=la cara caliente
+la casa	the=la casa
+la planta del medio	the=la planta del medio
+la primera planta	the=la primera planta
+la última planta	the=la última planta
+las piernas temblorosas	the=las piernas temblorosas
+leche	a=una leche	other=la otra leche	the=la leche
+lechuga	a=una lechuga	other=la otra lechuga	the=la lechuga
+león	a=un león	other=el otro león	the=el león
+libro	a=un libro	other=el otro libro	the=el libro
+linterna	a=una linterna	other=la otra linterna	the=la linterna
+linterna frontal	a=una linterna frontal	other=la otra linterna frontal	the=la linterna frontal
+llave	a=una llave	other=la otra llave	the=la llave
+los puños apretados	the=los puños apretados
+luna	a=una luna	other=la otra luna	the=la luna
+lámpara	a=una lámpara	other=la otra lámpara	the=la lámpara
+lápiz	a=un lápiz	other=el otro lápiz	the=el lápiz
+magdalena amarilla	a=una magdalena amarilla
+magdalena rosa	a=una magdalena rosa
+magdalenas amarillas	the=las magdalenas amarillas
+magdalenas rosas	the=las magdalenas rosas
+maleta	a=una maleta	other=la otra maleta	the=la maleta
+manopla	a=una manopla	other=la otra manopla	the=la manopla
+manopla de baño	a=una manopla de baño	other=la otra manopla de baño	the=la manopla de baño
+manos	in=en las manos
+manta	a=una manta	other=la otra manta	the=la manta
+mantequilla	a=una mantequilla	other=la otra mantequilla	the=la mantequilla
+manzana	a=una manzana	other=la otra manzana	the=la manzana
+mapa	a=un mapa	other=el otro mapa	the=el mapa
+marco	in=en el marco	to=al marco
+marioneta	a=una marioneta	other=la otra marioneta	the=la marioneta
+mariposas en la tripa	the=las mariposas
+martillo	a=un martillo	other=el otro martillo	the=el martillo
+mochila	a=una mochila	other=la otra mochila	the=la mochila
+molde de arena	a=un molde de arena	other=el otro molde de arena	the=el molde de arena
+mono	a=un mono	other=el otro mono	the=el mono
+muñeca	a=una muñeca	other=la otra muñeca	the=la muñeca
+naranja	a=una naranja	other=la otra naranja	the=la naranja
+nube	a=una nube	other=la otra nube	the=la nube
+nubes	a=unas nubes	other=las otras nubes	the=las nubes	to=a las nubes
+osito	a=un osito	other=el otro osito	the=el osito
+osito de peluche	a=un osito de peluche	other=el otro osito de peluche	the=el osito de peluche
+oveja de juguete	a=una oveja de juguete	other=la otra oveja de juguete	the=la oveja de juguete
+pala	a=una pala	other=la otra pala	the=la pala
+palo	a=un palo	other=el otro palo	the=el palo
+pan	a=un pan	other=el otro pan	the=el pan
+paraguas	a=un paraguas	other=el otro paraguas	the=el paraguas
+pared	a=una pared	other=la otra pared	the=la pared
+patas	in=en las piernas
+pato	a=un pato	other=el otro pato	the=el pato
+pañuelo	a=un pañuelo	the=el pañuelo
+pañuelo de papel	a=un pañuelo de papel	other=el otro pañuelo de papel	the=el pañuelo de papel
+pecho	in=en el pecho
+pegamento	a=un pegamento	other=el otro pegamento	the=el pegamento
+pelota	a=una pelota	other=la otra pelota	the=la pelota
+pelota de playa	a=una pelota de playa	other=la otra pelota de playa	the=la pelota de playa
+pepino	a=un pepino	other=el otro pepino	the=el pepino
+pera	a=una pera	other=la otra pera	the=la pera
+perrito	a=un perrito	other=el otro perrito	the=el perrito
+pincel	a=un pincel	other=el otro pincel	the=el pincel
+pinzas	a=unas pinzas	other=las otras pinzas	the=las pinzas
+piña de pino	a=una piña de pino	other=la otra piña de pino	the=la piña de pino
+plato	a=un plato	other=el otro plato	the=el plato	to=al plato
+pluma	a=una pluma	other=la otra pluma	the=la pluma
+plátano	a=un plátano	other=el otro plátano	the=el plátano
+queso	a=un queso	other=el otro queso	the=el queso
+rampa	a=una rampa	other=la otra rampa	the=la rampa	to=a la rampa
+rana de juguete	a=una rana de juguete	other=la otra rana de juguete	the=la rana de juguete
+regadera	a=una regadera	other=la otra regadera	the=la regadera
+reloj	a=un reloj	other=el otro reloj	the=el reloj
+rodillo	a=un rodillo	other=el otro rodillo	the=el rodillo
+rojo	plural=rojos
+rojo corazón	des=corazones rojos	many=todos los corazones rojos	one=un corazón rojo
+rojo estrella	des=estrellas rojas	many=todas las estrellas rojas	one=una estrella roja
+rojo luna	des=lunas rojas	many=todas las lunas rojas	one=una luna roja
+rojo pelota	des=pelotas rojas	many=todas las pelotas rojas	one=una pelota roja
+ropa	the=la ropa
+rueda	a=una rueda	other=la otra rueda	the=la rueda
+saco de dormir	a=un saco de dormir	other=el otro saco de dormir	the=el saco de dormir
+sartén	a=una sartén	other=la otra sartén	the=la sartén
+sillín	a=un sillín	other=el otro sillín	the=el sillín
+sombrero para el sol	a=un sombrero para el sol	other=el otro sombrero para el sol	the=el sombrero para el sol
+sándwich	a=un sándwich	the=el sándwich
+tabla de madera	a=una tabla de madera	other=la otra tabla de madera	the=la tabla de madera
+tambor	a=un tambor	other=el otro tambor	the=el tambor
+tapón	a=un tapón	other=el otro tapón	the=el tapón
+tarta	a=una tarta	other=la otra tarta	the=la tarta
+taza	a=una taza	other=la otra taza	the=la taza
+taza grande	a=una taza grande	other=la otra taza grande	the=la taza grande
+tejado de juguete	a=un tejado de juguete	other=el otro tejado de juguete	the=el tejado de juguete
+tenedor	a=un tenedor	other=el otro tenedor	the=el tenedor
+tijeras	a=unas tijeras	other=las otras tijeras	the=las tijeras
+tirita	a=una tirita	other=la otra tirita	the=la tirita
+toalla	a=una toalla	other=la otra toalla	the=la toalla
+tomate	a=un tomate	other=el otro tomate	the=el tomate
+tren de juguete	a=un tren de juguete	other=el otro tren de juguete	the=el tren de juguete
+tripa	in=en la tripa
+tronco cortado	a=un tronco cortado	other=el otro tronco cortado	the=el tronco cortado
+vaca de juguete	a=una vaca de juguete	other=la otra vaca de juguete	the=la vaca de juguete
+vaso	a=un vaso	the=el vaso
+vaso de agua	a=un vaso de agua	other=el otro vaso de agua	the=el vaso de agua
+vela	a=una vela	other=la otra vela	the=la vela
+verde	plural=verdes
+vestido	a=un vestido	other=el otro vestido	the=el vestido
+volante	a=un volante	other=el otro volante	the=el volante
+zanahoria	a=una zanahoria	other=la otra zanahoria	the=la zanahoria
+zapato	a=un zapato	other=el otro zapato	the=el zapato
+zumo	a=un zumo	other=el otro zumo	the=el zumo
+álbum de fotos	a=un álbum de fotos	other=el otro álbum de fotos	the=el álbum de fotos

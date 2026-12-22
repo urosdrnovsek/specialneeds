@@ -23,6 +23,15 @@ longer exists, and reports (without failing) texts that are not translated yet: 
 `node tests/i18n-browser.cjs` plays the games with a test translation and reports any English left on screen;
 `tests/next-browser.cjs` checks that every text of the privacy notice is replaced in each language.
 
+- `i18n/<code>/natural/sentences.tsv`: natural versions of the game sentences that have a word put into them,
+  for example sl `83693d82` “Ali najdeš {0:acc}?”. The name after the colon is the form the word needs.
+- `i18n/<code>/natural/forms.tsv`: the forms of each word, `word<TAB>form=word<TAB>…` (žoga → `acc=žogo`).
+  Form names: `acc` object of the sentence (with its article in de), `the` / `a` with the article (fr, es, ro;
+  `a` also de), `nom` subject with its article (de), `to` / `in` / `by` a place with its preposition, `gen`
+  after a negative (sl), `one`, `many`, `des`, `big`, `small`, `two`, `plural`, `as`, `other`, `no`: see where
+  sentences.tsv uses them. A capital (`{0:Acc}`) starts the sentence; `{0:Word}` is the word unchanged.
+  If a word has no such form, the app shows the plain sentence from `01–08.tsv` (with its colon), so both
+  versions need to be right. `npm run test:i18n:natural` plays the games and lists any word without a form.
 - `i18n/<code>/08.tsv`: the market stall, the puppet show and the page description (`src/data/page.js`).
 - `src/data/grammar.js`: the words those two games put together into sentences, with their endings and order
   in each language. Correct a wrong ending or a better verb there. English, de, fr, es and ro turn the
@@ -104,7 +113,8 @@ common noun they meet (block / bead / colour):
 - de: capitalised colour nouns (Rot, Blau), so they read alone and after a colon (“Klotz: Rot”).
 
 Sentences that insert a word where a case ending would be needed use a colon instead
-(sl “Tapni: {0}.”, de “Tippe auf: {0}.”).
+(sl “Tapni: {0}.”, de “Tippe auf: {0}.”). The ones children meet most in the games also have a natural
+version (“Tapni {0:acc}.” → »Tapni žogo.«) in `natural/sentences.tsv`; see Files above.
 
 ## Other conventions
 

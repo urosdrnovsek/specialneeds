@@ -6,7 +6,7 @@
 c6493241	 Are loc {0}.
 97dcd822	, nu azi
 5c257f2a	{0} și {1} și-au schimbat locurile.
-2b821b76	{0} în loc de: {1}.
+2b821b76	{0} în loc de {1}.
 413cf076	{0}: azi {1}, nu {2}.
 1dc78fff	{0}: azi {1}.
 dc5c874d	{0}: {1}.
@@ -25,7 +25,7 @@ d731c626	Ocupată azi
 cb5424f6	Schimbat
 0c78a07f	Alegem o carte
 2db6ca7d	Alege altceva
-6aa18165	Azi nu avem: {0}. Alege altceva de făcut.
+6aa18165	Azi nu avem {0}. Alege altceva de făcut.
 958c43ff	Clasa
 57130ea5	Închisă azi
 0e3c56af	Sala de mese
@@ -37,8 +37,8 @@ a3b092bb	Sala mare
 a61d7e71	salutul de dimineață
 769669a6	Salutul de dimineață
 fb5030b0	Am nevoie de un minut
-4c8e38cd	În loc de: {0}
-f49f1d5a	În loc de: {0}. Alege
+4c8e38cd	În loc de {0}
+f49f1d5a	În loc de {0}, alege
 9bedd770	Plouă, așa că ne jucăm în sala mare.
 56f25346	E soare: prânzul e un picnic pe terenul de joacă.
 1f9e3f5c	Biblioteca închisă
@@ -49,9 +49,9 @@ b30e78dc	Uită-te pe tabla învățătoarei: unde merge azi „{0}”?
 7a15e7e3	Planul meu
 004c6e12	Planul meu (obișnuit)
 4301ccc0	Planul meu, {0}: {1}, {2}{3}
-7196ab4b	Azi nu avem: {0}. Merge la „Nu azi”.
-51f4f1d8	Azi nu avem: {0}. Merge la „Nu azi”.
-1ed6717c	Azi nu avem: {0}. Ce ai vrea să faci în schimb?
+7196ab4b	Azi nu avem {0}. Merge la „Nu azi”.
+51f4f1d8	Azi nu avem {0}. Merge la „Nu azi”.
+1ed6717c	Azi nu avem {0}. Ce ai vrea să faci în schimb?
 e12e52c5	Azi nu e muzică
 80beddf3	Nu azi
 c1e0123e	Nu azi{0}
@@ -82,12 +82,12 @@ ca5eedd4	alegerea unei cărți
 d63702c6	Azi (tabla învățătoarei)
 3ab4c5d9	Azi, {0}: {1}{2}
 c53fa502	Prea ud azi
-eff8640b	Azi tot avem: {0}.{1}
+eff8640b	Azi tot avem {0}.{1}
 f9f44248	Ce s-a schimbat?
 f793ca32	Ce e altfel azi
 9c532a48	Ce ai vrea să faci în schimb? Alege una.
 fc1df85f	Unde merg?
-9d756449	Ai ales: {0}. În loc de: {1}.
+9d756449	Ai ales {0} în loc de {1}.
 fa0a78b0	Planul tău e gata!
 8ea46da5	Planul tău se potrivește cu ziua de azi. {0} Restul e la fel.
 # src/templates/clarify.js

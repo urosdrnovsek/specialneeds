@@ -265,6 +265,62 @@ const placeholders = s =>
     .sort()
     .join(',');
 
+/**
+ * Natural sentences (i18n/<code>/natural/sentences.tsv: id<TAB>text, where {0:acc} asks for a form of the
+ * word put in) and the forms of each word (natural/forms.tsv: word<TAB>acc=…<TAB>to=…). See src/core/i18n.js.
+ */
+function readNatural(code) {
+  const lines = name => {
+    const f = path.join(dir, code, 'natural', name);
+    if (!fs.existsSync(f)) return [];
+    return fs
+      .readFileSync(f, 'utf8')
+      .split('\n')
+      .map((line, i) => ({ cells: line.split('\t'), where: `i18n/${code}/natural/${name}:${i + 1}` }))
+      .filter(l => l.cells[0].trim() && !l.cells[0].startsWith('#'));
+  };
+  const sentences = new Map(),
+    forms = {},
+    wrong = [];
+  for (const { cells, where } of lines('sentences.tsv')) {
+    if (cells.length !== 2) wrong.push(`${where}: expected "id<TAB>text"`);
+    if (sentences.has(cells[0])) wrong.push(`${where}: ${cells[0]} is given twice`);
+    sentences.set(cells[0], { value: cells[1] || '', where });
+  }
+  for (const { cells, where } of lines('forms.tsv')) {
+    const [word, ...rest] = cells;
+    if (forms[word]) wrong.push(`${where}: “${word}” is given twice`);
+    forms[word] = {};
+    for (const cell of rest) {
+      const m = /^([a-z]+)=(\S.*)$/.exec(cell);
+      if (!m) wrong.push(`${where}: expected "form=word", found "${cell}"`);
+      else forms[word][m[1]] = m[2];
+    }
+  }
+  return { sentences, forms, wrong };
+}
+/** Problems with a language's natural sentences: placeholders and form names. */
+function auditNatural(code, byId, t) {
+  const { sentences, forms, wrong } = readNatural(code);
+  const names = new Set(Object.values(forms).flatMap(f => Object.keys(f)));
+  const set = s => [...new Set(placeholders(s).split(','))].join(',');
+  for (const [id, { value, where }] of sentences) {
+    const k = byId.get(id);
+    if (!k || k.one || !t.has(id)) {
+      wrong.push(`${where}: ${id} is not a text with a plain translation`);
+      continue;
+    }
+    const asked = [...value.matchAll(/\{\w+:(\w+)\}/g)].map(m => m[1]);
+    if (!asked.length) wrong.push(`${where}: asks for no form; correct the plain translation instead`);
+    for (const f of asked)
+      if (f !== 'Word' && !names.has(f[0].toLowerCase() + f.slice(1)))
+        wrong.push(`${where}: no word has the form "${f}"`);
+    if (set(value.replace(/\{(\w+):\w+\}/g, '{$1}')) !== set(k.text))
+      wrong.push(`${where}: placeholders differ from the English`);
+  }
+  return wrong;
+}
+
 /** Problems with a language: missing texts, unknown ids, placeholders that differ from the English. */
 function audit(code, keys = readKeys()) {
   const t = readLang(code),
@@ -287,6 +343,7 @@ function audit(code, keys = readKeys()) {
       if (!ok) wrong.push(`${where}: placeholders {${have}} differ from the English {${want}}`);
     }
   }
+  wrong.push(...auditNatural(code, byId, t));
   return { missing, unknown, wrong, count: t.size };
 }
 
@@ -309,7 +366,7 @@ const withEdges = (en, v) =>
     ? Object.fromEntries(Object.entries(v).map(([k, f]) => [k, keepEdges(en, f)]))
     : keepEdges(en, v);
 
-/** dist/locales/<code>.json: { texts: { English: translation }, words: { id: name } }. */
+/** dist/locales/<code>.json: { texts: { English: translation }, words: { id: name }, natural, forms }. */
 function localeJson(code, keys = readKeys()) {
   const t = readLang(code);
   const texts = {},
@@ -320,10 +377,16 @@ function localeJson(code, keys = readKeys()) {
     if (k.vocab) words[k.id.slice(2)] = got.value;
     else texts[k.text] = withEdges(k.text, got.value);
   }
-  return JSON.stringify({ lang: code, texts, words });
+  const { sentences, forms } = readNatural(code),
+    natural = {};
+  for (const k of keys) {
+    const got = sentences.get(k.id);
+    if (got) natural[k.text] = withEdges(k.text, got.value);
+  }
+  return JSON.stringify({ lang: code, texts, words, natural, forms });
 }
 
-module.exports = { LANGS, readKeys, readLang, audit, localeJson, collect, keysFile, idOf };
+module.exports = { LANGS, readKeys, readLang, readNatural, audit, localeJson, collect, keysFile, idOf };
 
 if (require.main === module) {
   const file = path.join(dir, 'keys.tsv');

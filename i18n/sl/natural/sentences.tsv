@@ -1,0 +1,123 @@
+# Natural sentences: id<TAB>text. {0:acc} asks for a form of the word put in (forms.tsv). See i18n/GLOSSARY.md.
+004411d8	To je {0}. Prosil sem za {1:acc}.
+076eb912	Ne, želim {0:acc}. Ups! Oprosti, evo, dam ti {1:acc}.
+0778cf19	»Daj {0:acc} {1}.«
+07c9c050	Medo ti je dal {0:acc}
+0c574be2	Če si želel {0:acc}, tapni »Ne«.
+0cb20f33	Za {0:acc} plačaš {1}. Na pladenj daj kovance, da bo skupaj {2}, potem tapni blagajno.
+0d5bac9f	Podaj mi {0:acc}, prosim.
+0d8e6a98	{0}, ravno prav. Zdaj imaš {1:acc}!
+16c7e9f2	Poglej seznam. Kaj še potrebujemo za {0:acc}?
+2037311c	{0} že ima {1:acc}.
+29db8bd5	Ne, želim {0:acc}
+2c259640	Zelena pomeni naredi: daj {0:acc} {1}.
+2f24a9e3	Dodaj {0:acc}
+309fa1b5	{0:Word} ne spada med {1:acc}. Kam spada?
+336d00e3	Medo: »{1} dobi {0:acc}.«
+352fc80d	Medo: »{0:Acc} kocko sem že porabil.«
+35fab14f	Vzemi ven {0:acc}
+370d8f0a	{0}: primi in nato tapni {1:acc}
+3d4ea816	Medo ti je dal {0:acc}. Ti si prosil za {1:acc}.
+41bd1dcf	{0:Acc} najdeš {1:in}.
+420d826a	Medo postavi {block:acc} kocko na vrh.
+43c871f4	Na vsako prazno mesto daj {0:acc}.
+45430aca	{0}: to Sam čuti {1:in}.
+45ba1204	Korak {0}: {1}. Uporabi {2:acc}.
+466becbf	Poglej {0:by}
+46e6e246	Oprosti, mrmral sem! Rekel sem: »Podaj mi {0:acc}, prosim.«
+473c9b71	Najprej vzemi {0:acc}.
+47c38be2	Poišči {0:acc} in daj v nahrbtnik.
+4926e184	Prosil si za {0:acc} in si se s tem igral.
+4aa8990d	Medo odstrani {0:acc} kocko.
+4acf48cf	{0}: tapni naslednjo rastlino ali tja povleci {1:acc}.
+4b405683	Zdaj tapni {0:acc}.
+4ee0e42a	Medo: »Nimam {0:gen} kocke.«
+51c7e110	Kdo potrebuje {0:acc}?
+5752da17	{0}{1}. Tapni {2:acc}, nato tapni rastlino.
+583584a7	Dobro vprašanje! Prosim, podaj mi {thing:big}.
+58fd30a6	Medo postavi {block:acc} kocko na tla.
+5abc0942	Medo je gledal skozi okno: videl je, da si to dal {0:to}. Videti pomeni vedeti.
+5bc21f44	{0} Medo ti da … {1:acc}?
+61db8c77	 ima {0:acc}
+635b2bc6	{0} {1:acc} {2}
+635f75d5	{0} × {1} daj {2:to}. Nato tapni »Preveri«.
+6407b54e	Vsak ima {0:acc}. Ljudi: {1}, {3}: {2}.
+676ff250	Za načrt še potrebuješ {0:acc}.
+68356e64	{0} ne najde {1:gen}. Pokaži prijatelju ({2}), kje je.
+68c7f956	Tapni {0:acc}.
+6a581afb	Tu vidim samo {0:one}. {1}
+6b2cb6cd	Medo je dal {0:acc} {1:to} in šel ven se igrat. 
+6e3142bb	Preverimo seznam. Imamo v torbi {0:acc}?
+75b43d2e	{0}: »Jaz še potrebujem {1:acc}!«
+75fef1da	{0} je videl, da si to dal {1:to}. {2} ve, da je tam.
+77b22fe6	Vsaki osebi daj {0:acc}. Nato preveri: ima vsak svoje?
+7d4b0039	{0} pravi: »Daj {1:acc} {2}.« Poglej luč!
+7e39f29b	 Daj {0:acc}.
+7f1cf11b	Na pladnju je {0}. Za {1:acc} potrebuješ {2}.
+7f7443f3	Vrstica {0}, kvadratek {1} je na kartici {2:as}.
+812edbbd	še nima {0:gen}
+831d1b9f	{0} ni dovolj. Za {1:acc} potrebuješ {2}.
+83693d82	Ali najdeš {0:acc}?
+8938f4cc	Zdaj tapni {0:acc}.
+8aea9015	Medo: »{0:Two} kocki sem že porabil.«
+8d29fcca	{0} je spet tukaj. Kje bo {1} najprej iskal {2:acc}? Postavi oblaček z mislijo na eno mesto.
+913024f3	{0} Sem postavi {1:acc} kocko.
+91d242d9	Pobarvaj kvadratke, ki so na kartici {0:plural}.
+9218102e	{0} da {1:acc} {2:to} in gre na kosilo. 
+92cf4c1d	{0} je nazadnje videl {1:acc} {2:in}{3}. {4} misli, da je še vedno tam.
+93410b26	{0} je gledal skozi okno in videl, da si to dal {1:to}. Videti pomeni vedeti.
+93fb09d3	{0}: to Sam čuti {1:in}.
+976d1157	Prinesi Medu {0:acc}.
+9a483364	Medo ima dve {0:two} kocki. »Dolgo ali kratko?«
+9b7525b7	Premakni {0:acc} {1:to}.
+9f130179	Medo ti je dal {0:acc}. Je to tisto, kar si želel?
+a0687165	Daj {0:acc} Medu.
+a0710da0	Najdi {0:acc} kocko.
+a1d0c1e9	{0:Acc} daš nazaj v omaro.
+a95b7153	{0} želi {1:acc}. To je {2}.
+aa1df6ef	Kje Sam čuti {0:acc}?
+aaf5f394	{0}{1}Premakni {2:acc} na drugo mesto.
+adcf2240	Ja! {0} spada med {1:acc}.
+b49a56df	{1} dobi {0:acc}.
+b818baf0	Ja! Medo misli, da je še vedno {0:in}. Ni videl, da si to premaknil. Zdaj mu pokaži, kje je.
+b866b997	To je {0}. Poišči {1:acc}.
+b9c28753	Tukaj je {0:one}.
+bf664767	Poišči {0:many}. Ko pogledaš povsod, tapni »Pogledal sem povsod«.
+c1e25ab6	Medo: »{0:Word} kocka. Katere barve?«
+c258e899	Medo je to videl. Zdaj gre Medo na gugalnice: ne vidi več. Še enkrat premakni {0:acc}.
+c4ac1529	Sledil si načrtu in zgradil {0:acc}.
+c564d9d7	Prosim, podaj mi {thing:big}.
+c56ac3d5	Torba je pripravljena za {0:acc}. Preveril si seznam!
+c5bd76ea	Najprej vzemi {0:acc}: tapni {1:acc}.
+cc5845c7	Poglej {0:to}. Preverjaj eno mesto naenkrat: levo, nato desno.
+cce7dc4b	{0}: tapni naslednji del ali tja povleci {1:acc}.
+cd456719	Na seznamu piše: {0}. Daj {1:acc} v torbo.
+cdffda60	{0:Acc} daj {1:to}.
+d1aceaf3	{0} pogleda {1:to}, kjer je {2} to nazadnje videl. {3} ni videl, da si to premaknil.
+d35cd26b	Medo je pogledal {0:to}, kjer je to nazadnje videl. Ni videl, da si to premaknil.
+d6448e31	Tapni {0:acc}, da vzameš {1:acc}, nato tapni drugo mesto.
+d6cab11c	Medo ima dve {0:two} kocki. Reci »{1}« in »{2}«.
+d70b6968	{0:Word} spada med {1:acc}.
+d7feaaad	Dobro vprašanje! Prosim, podaj mi {thing:small}.
+d9ecabd0	Še potrebuješ {0:acc}. Poskusi nekaj cenejšega.
+db090daf	{0} je to videl. Zdaj gre {1} v jedilnico in ne vidi več. Še enkrat premakni {2:acc}.
+df17c190	Ni tam: to si dal {0:to}.
+df32606d	Iz omare vzameš še {0:acc}.
+df4ca348	Prosim, podaj mi {thing:small}.
+e316c216	Tapni {0:acc} in vzemi.
+e3701e32	Ja! {0} misli, da je še vedno {1:in}. {2} ni videl, da si to premaknil. Zdaj pokaži prijatelju ({3}), kje je.
+e3f7de84	{0}{1}. Tapni {2:acc}, nato tapni del.
+e61da78f	Zgradimo {0:acc}! Sledi načrtu: korak 1, 2, 3, 4.
+e68bc614	{0:Word} kocka
+eb8c0b6e	Daj med {0:acc}
+ebc736ab	{0} še potrebuje {1:acc}.
+ec3f8cc8	Kam daš {0:acc}?
+ee935c65	{0} {1}. {2} potrebuje {3:acc}.
+f23c8362	Želim {0:acc}
+f2954ae1	ima {0:acc}
+f3462a84	To je {0:one}. Iščemo {1:des}.
+f7ced32d	Kam boš dal {1:acc} ({0})?
+f99a0a1d	{0} Odstrani {1:acc} kocko.
+fd6a6569	Vsak za Medovo mizo ima {0:acc}. Zdaj ti pripravi naslednjo mizo.
+fe862f53	Spakiral si {0:acc}, {1:acc} in {2:acc}. To so vse tri stvari.
+ff931569	Poišči {0:many}

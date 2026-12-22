@@ -1137,7 +1137,7 @@ f25e2a1d	Tu as réussi, comme Nounours : {0} !
 908e35e7	{0} a réussi : {1} ! En restant, l’inquiétude a baissé.
 56e5af9e	{0} est sur une marche courageuse. Aide {1} à rester et à respirer jusqu’à ce que l’inquiétude diminue.
 57dc61be	{0} a peur : {1}. Objectif : {2}. Construis une échelle du courage : la plus petite étape en bas, la plus grande en haut.
-51339fc8	{0} veut : {1}
+51339fc8	{0} veut {1}
 a71c3361	{0} : « {1}. Je suis inquiet. »
 6d40dc44	{0}Rester et respirer
 0a7e6bcf	Répondre à une question facile
@@ -1315,7 +1315,7 @@ b4ab7a84	Ce colis est : {colour}
 44afb301	Tu as gardé les deux règles en tête et changé à chaque fois.
 736df878	Tu as changé quand le panneau a changé. Pensée flexible !
 88a59352	: {0} {1} est dedans. Touche pour le prendre.
-b600cd16	: {0} ne t’a pas vu le déplacer
+b600cd16	 : {0} ne t’a pas vu le déplacer
 68356e64	{0} ne trouve pas {1}. Montre à {2} où c’est.
 709a1b0a	{0} ne voit pas.
 d5f43e09	{0} ne l’a pas vu bouger, alors {1} pensait qu’il était encore à l’ancienne place. Tu as compris ce que pensait {2} !

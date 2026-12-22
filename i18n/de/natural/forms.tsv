@@ -1,0 +1,211 @@
+# The forms of each word that the sentences in sentences.tsv ask for: word<TAB>form=word<TAB>…  See i18n/GLOSSARY.md.
+Affe	a=einen Affen	acc=den Affen	eins=ein Affe	nom=der Affe	other=der andere Affe
+Apfel	a=einen Apfel	acc=den Apfel	eins=ein Apfel	nom=der Apfel	other=der andere Apfel
+Auto	a=ein Auto	acc=das Auto	eins=ein Auto	nom=das Auto	other=das andere Auto
+Badeanzug	a=einen Badeanzug	acc=den Badeanzug	eins=ein Badeanzug	nom=der Badeanzug	other=der andere Badeanzug
+Badsachen	to=zu den Badsachen
+Ball	a=einen Ball	acc=den Ball	eins=ein Ball	nom=der Ball	other=der andere Ball
+Banane	a=eine Banane	acc=die Banane	eins=eine Banane	nom=die Banane	other=die andere Banane
+Bauch	in=im Bauch
+Baumhaus	a=ein Baumhaus	acc=das Baumhaus	eins=ein Baumhaus	nom=das Baumhaus	other=das andere Baumhaus
+Becher	a=einen Becher	acc=den Becher	eins=ein Becher	no=keinen Becher	nom=der Becher	other=der andere Becher
+Beine	in=in den Beinen
+Bett	a=ein Bett	acc=das Bett	by=am Bett	eins=ein Bett	nom=das Bett	other=das andere Bett	to=ins Bett
+Birne	a=eine Birne	acc=die Birne	eins=eine Birne	nom=die Birne	other=die andere Birne
+Blau	acc=blauen	adj=blauer	as=blau	two=blaue
+Blau Ball	des=blaue Bälle	many=alle blauen Bälle	one=ein blauer Ball
+Blau Herz	des=blaue Herzen	many=alle blauen Herzen	one=ein blaues Herz
+Blau Mond	des=blaue Monde	many=alle blauen Monde	one=ein blauer Mond
+Blau Stern	des=blaue Sterne	many=alle blauen Sterne	one=ein blauer Stern
+Bleistift	a=einen Bleistift	acc=den Bleistift	eins=ein Bleistift	nom=der Bleistift	other=der andere Bleistift
+Blume	a=eine Blume	acc=die Blume	eins=eine Blume	nom=die Blume	other=die andere Blume
+Boot	acc=das Boot	nom=das Boot
+Brot	a=ein Brot	acc=das Brot	eins=ein Brot	nom=das Brot	other=das andere Brot
+Brotdose	a=eine Brotdose	acc=die Brotdose	eins=eine Brotdose	nom=die Brotdose	other=die andere Brotdose
+Brust	in=in der Brust
+Buch	a=ein Buch	acc=das Buch	eins=ein Buch	nom=das Buch	other=das andere Buch
+Bus	acc=den Bus	nom=der Bus
+Butter	a=eine Butter	acc=die Butter	eins=eine Butter	nom=die Butter	other=die andere Butter
+Decke	a=eine Decke	acc=die Decke	eins=eine Decke	nom=die Decke	other=die andere Decke
+Deko	a=eine Deko	acc=die Deko	eins=eine Deko	nom=die Deko	one=eine Deko	other=die andere Deko
+Drachen	a=einen Drachen	acc=den Drachen	eins=ein Drachen	nom=der Drachen	other=der andere Drachen
+Ei	a=ein Ei	acc=das Ei	eins=ein Ei	nom=das Ei	other=das andere Ei
+Eichel	a=eine Eichel	acc=die Eichel	eins=eine Eichel	nom=die Eichel	other=die andere Eichel
+Eierkarton	nom=der Eierkarton	to=in den Eierkarton
+Eimer	a=einen Eimer	acc=den Eimer	eins=ein Eimer	nom=der Eimer	other=der andere Eimer
+Eis	a=ein Eis	acc=das Eis	eins=ein Eis	nom=das Eis	other=das andere Eis
+Elefant	a=einen Elefanten	acc=den Elefanten	eins=ein Elefant	nom=der Elefant	other=der andere Elefant
+Ente	a=eine Ente	acc=die Ente	eins=eine Ente	nom=die Ente	other=die andere Ente
+Erdbeere	a=eine Erdbeere	acc=die Erdbeere	eins=eine Erdbeere	nom=die Erdbeere	other=die andere Erdbeere
+Essen	a=etwas zu essen	acc=etwas zu essen	one=etwas zu essen	to=zum Essen
+Feder	a=eine Feder	acc=die Feder	eins=eine Feder	nom=die Feder	other=die andere Feder
+Flasche	a=eine Flasche	acc=die Flasche	eins=eine Flasche	nom=die Flasche	other=die andere Flasche
+Flipflop	a=einen Flipflop	acc=den Flipflop	eins=ein Flipflop	nom=der Flipflop	other=der andere Flipflop
+Floß	a=ein Floß	acc=das Floß	eins=ein Floß	nom=das Floß	other=das andere Floß
+Fotoalbum	a=ein Fotoalbum	acc=das Fotoalbum	eins=ein Fotoalbum	nom=das Fotoalbum	other=das andere Fotoalbum
+Fäustling	a=einen Fäustling	acc=den Fäustling	eins=ein Fäustling	nom=der Fäustling	other=der andere Fäustling
+Gabel	a=eine Gabel	acc=die Gabel	eins=eine Gabel	nom=die Gabel	other=die andere Gabel
+Gelb	acc=gelben	adj=gelber	as=gelb	two=gelbe
+Gelb Ball	des=gelbe Bälle	many=alle gelben Bälle	one=ein gelber Ball
+Gelb Herz	des=gelbe Herzen	many=alle gelben Herzen	one=ein gelbes Herz
+Gelb Mond	des=gelbe Monde	many=alle gelben Monde	one=ein gelber Mond
+Gelb Stern	des=gelbe Sterne	many=alle gelben Sterne	one=ein gelber Stern
+Gesicht	in=im Gesicht
+Getränk	a=ein Getränk	acc=das Getränk	eins=ein Getränk	nom=das Getränk	one=ein Getränk	other=das andere Getränk
+Gießkanne	a=eine Gießkanne	acc=die Gießkanne	eins=eine Gießkanne	nom=die Gießkanne	other=die andere Gießkanne
+Glas Wasser	a=ein Glas Wasser	acc=das Glas Wasser	eins=ein Glas Wasser	nom=das Glas Wasser	other=das andere Glas Wasser
+Grün	acc=grünen	adj=grüner	as=grün	two=grüne
+Gurke	a=eine Gurke	acc=die Gurke	eins=eine Gurke	nom=die Gurke	other=die andere Gurke
+Hammer	a=einen Hammer	acc=den Hammer	eins=ein Hammer	nom=der Hammer	other=der andere Hammer
+Handpuppe	a=eine Handpuppe	acc=die Handpuppe	eins=eine Handpuppe	nom=die Handpuppe	other=die andere Handpuppe
+Handschuh	a=einen Handschuh	acc=den Handschuh	eins=ein Handschuh	nom=der Handschuh	other=der andere Handschuh
+Handtuch	a=ein Handtuch	acc=das Handtuch	eins=ein Handtuch	nom=das Handtuch	other=das andere Handtuch
+Holzbrett	a=ein Holzbrett	acc=das Holzbrett	eins=ein Holzbrett	nom=das Holzbrett	other=das andere Holzbrett
+Holzklotz	a=einen Holzklotz	acc=den Holzklotz	eins=ein Holzklotz	nom=der Holzklotz	other=der andere Holzklotz
+Hände	in=in den Händen
+Kamera	a=eine Kamera	acc=die Kamera	eins=eine Kamera	nom=die Kamera	other=die andere Kamera
+Karotte	a=eine Karotte	acc=die Karotte	eins=eine Karotte	nom=die Karotte	other=die andere Karotte
+Karte	a=eine Karte	acc=die Karte	eins=eine Karte	nom=die Karte	other=die andere Karte
+Keks	a=einen Keks	acc=den Keks	eins=ein Keks	nom=der Keks	other=der andere Keks
+Kerze	a=eine Kerze	acc=die Kerze	eins=eine Kerze	nom=die Kerze	other=die andere Kerze
+Kissen	a=ein Kissen	acc=das Kissen	eins=ein Kissen	nom=das Kissen	other=das andere Kissen
+Kiste	a=eine Kiste	acc=die Kiste	by=bei der Kiste	eins=eine Kiste	in=in der Kiste	nom=die Kiste	other=die andere Kiste	to=in die Kiste
+Klebeband	a=ein Klebeband	acc=das Klebeband	eins=ein Klebeband	nom=das Klebeband	other=das andere Klebeband
+Kleber	a=einen Kleber	acc=den Kleber	eins=ein Kleber	nom=der Kleber	other=der andere Kleber
+Kleid	a=ein Kleid	acc=das Kleid	eins=ein Kleid	nom=das Kleid	other=das andere Kleid
+Kleidung	to=zur Kleidung
+Koffer	a=einen Koffer	acc=den Koffer	eins=ein Koffer	nom=der Koffer	other=der andere Koffer
+Kompass	a=einen Kompass	acc=den Kompass	eins=ein Kompass	nom=der Kompass	other=der andere Kompass
+Kopfhörer	a=einen Kopfhörer	acc=den Kopfhörer	eins=ein Kopfhörer	nom=der Kopfhörer	other=der andere Kopfhörer
+Korb	a=einen Korb	acc=den Korb	by=beim Korb	eins=ein Korb	in=im Korb	nom=der Korb	other=der andere Korb	to=in den Korb
+Kuchen	a=einen Kuchen	acc=den Kuchen	eins=ein Kuchen	nom=der Kuchen	other=der andere Kuchen
+Kugelschreiber	acc=den Kugelschreiber	nom=der Kugelschreiber
+Käse	a=einen Käse	acc=den Käse	eins=ein Käse	nom=der Käse	other=der andere Käse
+Kätzchen	a=ein Kätzchen	acc=das Kätzchen	eins=ein Kätzchen	nom=das Kätzchen	other=das andere Kätzchen
+Küchensachen	to=zu den Küchensachen
+Lampe	a=eine Lampe	acc=die Lampe	eins=eine Lampe	nom=die Lampe	other=die andere Lampe
+Laterne	a=eine Laterne	acc=die Laterne	eins=eine Laterne	nom=die Laterne	other=die andere Laterne
+Leiter	a=eine Leiter	acc=die Leiter	eins=eine Leiter	nom=die Leiter	other=die andere Leiter
+Lenkrad	a=ein Lenkrad	acc=das Lenkrad	eins=ein Lenkrad	nom=das Lenkrad	other=das andere Lenkrad
+Luftballon	a=einen Luftballon	acc=den Luftballon	eins=ein Luftballon	nom=der Luftballon	other=der andere Luftballon
+Löffel	a=einen Löffel	acc=den Löffel	eins=ein Löffel	no=keinen Löffel	nom=der Löffel	other=der andere Löffel
+Löwe	a=einen Löwen	acc=den Löwen	eins=ein Löwe	nom=der Löwe	other=der andere Löwe
+Mantel	a=einen Mantel	acc=den Mantel	eins=ein Mantel	nom=der Mantel	other=der andere Mantel
+Marshmallow	a=ein Marshmallow	acc=das Marshmallow	eins=ein Marshmallow	nom=das Marshmallow	other=das andere Marshmallow
+Milch	a=eine Milch	acc=die Milch	eins=eine Milch	nom=die Milch	other=die andere Milch
+Mond	a=einen Mond	acc=den Mond	eins=ein Mond	nom=der Mond	other=der andere Mond
+Muffinblech	nom=das Muffinblech	to=auf das Muffinblech
+Muschel	a=eine Muschel	acc=die Muschel	eins=eine Muschel	nom=die Muschel	other=die andere Muschel
+Mütze	a=eine Mütze	acc=die Mütze	eins=eine Mütze	nom=die Mütze	other=die andere Mütze
+Nudelholz	a=ein Nudelholz	acc=das Nudelholz	eins=ein Nudelholz	nom=das Nudelholz	other=das andere Nudelholz
+Orange	a=eine Orange	acc=die Orange	eins=eine Orange	nom=die Orange	other=die andere Orange
+Pfanne	a=eine Pfanne	acc=die Pfanne	eins=eine Pfanne	nom=die Pfanne	other=die andere Pfanne
+Pflaster	a=ein Pflaster	acc=das Pflaster	eins=ein Pflaster	nom=das Pflaster	other=das andere Pflaster
+Pinsel	a=einen Pinsel	acc=den Pinsel	eins=ein Pinsel	nom=der Pinsel	other=der andere Pinsel
+Puppe	a=eine Puppe	acc=die Puppe	eins=eine Puppe	nom=die Puppe	other=die andere Puppe
+Puzzleschachtel	a=eine Puzzleschachtel	acc=die Puzzleschachtel	eins=eine Puzzleschachtel	nom=die Puzzleschachtel	other=die andere Puzzleschachtel
+Rad	a=ein Rad	acc=das Rad	eins=ein Rad	nom=das Rad	other=das andere Rad
+Rahmen	nom=der Rahmen	to=in den Rahmen
+Rampe	a=eine Rampe	acc=die Rampe	eins=eine Rampe	nom=die Rampe	other=die andere Rampe	to=auf die Rampe
+Regenmantel	a=einen Regenmantel	acc=den Regenmantel	eins=ein Regenmantel	nom=der Regenmantel	other=der andere Regenmantel
+Regenschirm	a=einen Regenschirm	acc=den Regenschirm	eins=ein Regenschirm	nom=der Regenschirm	other=der andere Regenschirm
+Reifen	a=einen Reifen	acc=den Reifen	eins=ein Reifen	nom=der Reifen	other=der andere Reifen	to=durch den Reifen
+Rot	acc=roten	adj=roter	as=rot	two=rote
+Rot Ball	des=rote Bälle	many=alle roten Bälle	one=ein roter Ball
+Rot Herz	des=rote Herzen	many=alle roten Herzen	one=ein rotes Herz
+Rot Mond	des=rote Monde	many=alle roten Monde	one=ein roter Mond
+Rot Stern	des=rote Sterne	many=alle roten Sterne	one=ein roter Stern
+Rucksack	a=einen Rucksack	acc=den Rucksack	eins=ein Rucksack	nom=der Rucksack	other=der andere Rucksack
+Saft	a=einen Saft	acc=den Saft	eins=ein Saft	nom=der Saft	other=der andere Saft
+Salat	a=einen Salat	acc=den Salat	eins=ein Salat	nom=der Salat	other=der andere Salat
+Sandförmchen	a=ein Sandförmchen	acc=das Sandförmchen	eins=ein Sandförmchen	nom=das Sandförmchen	other=das andere Sandförmchen
+Sandwich	a=ein Sandwich	acc=das Sandwich	eins=ein Sandwich	nom=das Sandwich	other=das andere Sandwich
+Sattel	a=einen Sattel	acc=den Sattel	eins=ein Sattel	nom=der Sattel	other=der andere Sattel
+Schal	a=einen Schal	acc=den Schal	eins=ein Schal	nom=der Schal	other=der andere Schal
+Schaufel	a=eine Schaufel	acc=die Schaufel	eins=eine Schaufel	nom=die Schaufel	other=die andere Schaufel
+Schere	a=eine Schere	acc=die Schere	eins=eine Schere	nom=die Schere	other=die andere Schere
+Schlafsack	a=einen Schlafsack	acc=den Schlafsack	eins=ein Schlafsack	nom=der Schlafsack	other=der andere Schlafsack
+Schlüssel	a=einen Schlüssel	acc=den Schlüssel	eins=ein Schlüssel	nom=der Schlüssel	other=der andere Schlüssel
+Schmetterlinge im Bauch	acc=die Schmetterlinge im Bauch
+Schneebesen	a=einen Schneebesen	acc=den Schneebesen	eins=ein Schneebesen	nom=der Schneebesen	other=der andere Schneebesen
+Schraubenzieher	a=einen Schraubenzieher	acc=den Schraubenzieher	eins=ein Schraubenzieher	nom=der Schraubenzieher	other=der andere Schraubenzieher
+Schuh	a=einen Schuh	acc=den Schuh	eins=ein Schuh	nom=der Schuh	other=der andere Schuh
+Schwamm	a=einen Schwamm	acc=den Schwamm	eins=ein Schwamm	nom=der Schwamm	other=der andere Schwamm
+Schwimmbrille	a=eine Schwimmbrille	acc=die Schwimmbrille	eins=eine Schwimmbrille	nom=die Schwimmbrille	other=die andere Schwimmbrille
+Schüssel	a=eine Schüssel	acc=die Schüssel	eins=eine Schüssel	nom=die Schüssel	other=die andere Schüssel
+Segel	a=ein Segel	acc=das Segel	eins=ein Segel	nom=das Segel	other=das andere Segel
+Seife	a=eine Seife	acc=die Seife	eins=eine Seife	nom=die Seife	other=die andere Seife
+Seifenkiste	a=eine Seifenkiste	acc=die Seifenkiste	eins=eine Seifenkiste	nom=die Seifenkiste	other=die andere Seifenkiste
+Seil	a=ein Seil	acc=das Seil	eins=ein Seil	nom=das Seil	other=das andere Seil
+Shampoo	a=ein Shampoo	acc=das Shampoo	eins=ein Shampoo	nom=das Shampoo	other=das andere Shampoo
+Skizzenbuch	a=ein Skizzenbuch	acc=das Skizzenbuch	eins=ein Skizzenbuch	nom=das Skizzenbuch	other=das andere Skizzenbuch
+Socke	a=eine Socke	acc=die Socke	eins=eine Socke	nom=die Socke	other=die andere Socke
+Sonnenbrille	a=eine Sonnenbrille	acc=die Sonnenbrille	eins=eine Sonnenbrille	nom=die Sonnenbrille	other=die andere Sonnenbrille
+Sonnenhut	a=einen Sonnenhut	acc=den Sonnenhut	eins=ein Sonnenhut	nom=der Sonnenhut	other=der andere Sonnenhut
+Spiel	a=ein Spiel	acc=das Spiel	eins=ein Spiel	nom=das Spiel	one=ein Spiel	other=das andere Spiel
+Spielsachen	to=zu den Spielsachen
+Spielzeugauto	a=ein Spielzeugauto	acc=das Spielzeugauto	eins=ein Spielzeugauto	nom=das Spielzeugauto	other=das andere Spielzeugauto
+Spielzeugboot	a=ein Spielzeugboot	acc=das Spielzeugboot	eins=ein Spielzeugboot	nom=das Spielzeugboot	other=das andere Spielzeugboot
+Spielzeugdach	a=ein Spielzeugdach	acc=das Spielzeugdach	eins=ein Spielzeugdach	nom=das Spielzeugdach	other=das andere Spielzeugdach
+Spielzeugfrosch	a=einen Spielzeugfrosch	acc=den Spielzeugfrosch	eins=ein Spielzeugfrosch	nom=der Spielzeugfrosch	other=der andere Spielzeugfrosch
+Spielzeugkuh	a=eine Spielzeugkuh	acc=die Spielzeugkuh	eins=eine Spielzeugkuh	nom=die Spielzeugkuh	other=die andere Spielzeugkuh
+Spielzeugpferd	a=ein Spielzeugpferd	acc=das Spielzeugpferd	eins=ein Spielzeugpferd	nom=das Spielzeugpferd	other=das andere Spielzeugpferd
+Spielzeugschaf	a=ein Spielzeugschaf	acc=das Spielzeugschaf	eins=ein Spielzeugschaf	nom=das Spielzeugschaf	other=das andere Spielzeugschaf
+Spielzeugzug	a=einen Spielzeugzug	acc=den Spielzeugzug	eins=ein Spielzeugzug	nom=der Spielzeugzug	other=der andere Spielzeugzug
+Stern	a=einen Stern	acc=den Stern	eins=ein Stern	nom=der Stern	other=der andere Stern
+Stiefel	a=einen Stiefel	acc=den Stiefel	eins=ein Stiefel	nom=der Stiefel	other=der andere Stiefel
+Stirnlampe	a=eine Stirnlampe	acc=die Stirnlampe	eins=eine Stirnlampe	nom=die Stirnlampe	other=die andere Stirnlampe
+Stock	a=einen Stock	acc=den Stock	eins=ein Stock	nom=der Stock	other=der andere Stock
+T-Shirt	a=ein T-Shirt	acc=das T-Shirt	eins=ein T-Shirt	nom=das T-Shirt	other=das andere T-Shirt
+Tannenzapfen	a=einen Tannenzapfen	acc=den Tannenzapfen	eins=ein Tannenzapfen	nom=der Tannenzapfen	other=der andere Tannenzapfen
+Taschenlampe	a=eine Taschenlampe	acc=die Taschenlampe	eins=eine Taschenlampe	nom=die Taschenlampe	other=die andere Taschenlampe
+Taschentuch	a=ein Taschentuch	acc=das Taschentuch	eins=ein Taschentuch	nom=das Taschentuch	other=das andere Taschentuch
+Tasse	a=eine Tasse	acc=die Tasse	eins=eine Tasse	no=keine Tasse	nom=die Tasse	other=die andere Tasse
+Teddy	a=einen Teddy	acc=den Teddy	eins=ein Teddy	nom=der Teddy	other=der andere Teddy	to=zu Teddy
+Teddybär	a=einen Teddybären	acc=den Teddybären	eins=ein Teddybär	nom=der Teddybär	other=der andere Teddybär
+Teller	a=einen Teller	acc=den Teller	eins=ein Teller	no=keinen Teller	nom=der Teller	other=der andere Teller	to=auf den Teller
+Tomate	a=eine Tomate	acc=die Tomate	eins=eine Tomate	nom=die Tomate	other=die andere Tomate
+Trinkflasche	a=eine Trinkflasche	acc=die Trinkflasche	eins=eine Trinkflasche	nom=die Trinkflasche	other=die andere Trinkflasche
+Trommel	a=eine Trommel	acc=die Trommel	eins=eine Trommel	nom=die Trommel	other=die andere Trommel
+Uhr	a=eine Uhr	acc=die Uhr	eins=eine Uhr	nom=die Uhr	other=die andere Uhr
+Verschluss	a=einen Verschluss	acc=den Verschluss	eins=ein Verschluss	nom=der Verschluss	other=der andere Verschluss
+Wachsmalstift	a=einen Wachsmalstift	acc=den Wachsmalstift	eins=ein Wachsmalstift	nom=der Wachsmalstift	other=der andere Wachsmalstift
+Wand	a=eine Wand	acc=die Wand	eins=eine Wand	nom=die Wand	other=die andere Wand
+Waschlappen	a=einen Waschlappen	acc=den Waschlappen	eins=ein Waschlappen	nom=der Waschlappen	other=der andere Waschlappen
+Wasserball	a=einen Wasserball	acc=den Wasserball	eins=ein Wasserball	nom=der Wasserball	other=der andere Wasserball
+Wasserkocher	a=einen Wasserkocher	acc=den Wasserkocher	eins=ein Wasserkocher	nom=der Wasserkocher	other=der andere Wasserkocher
+Welpe	a=einen Welpen	acc=den Welpen	eins=ein Welpe	nom=der Welpe	other=der andere Welpe
+Wolken	acc=die Wolken	nom=die Wolken	to=zu den Wolken
+Zahnbürste	a=eine Zahnbürste	acc=die Zahnbürste	eins=eine Zahnbürste	nom=die Zahnbürste	other=die andere Zahnbürste
+Zange	a=eine Zange	acc=die Zange	eins=eine Zange	nom=die Zange	other=die andere Zange
+blaue Kiste	acc=die blaue Kiste	in=in der blauen Kiste	nom=die blaue Kiste	to=in die blaue Kiste
+blauer Chip	a=einen blauen Chip
+braunes Ei	a=ein braunes Ei
+das Haus	acc=das Haus
+der Baum	acc=den Baum
+die Sonne	acc=die Sonne
+die erste Pflanze	acc=die erste Pflanze
+die letzte Pflanze	acc=die letzte Pflanze
+die mittlere Pflanze	acc=die mittlere Pflanze
+geballte Fäuste	acc=die geballten Fäuste
+gelber Muffin	a=einen gelben Muffin
+heißes Gesicht	acc=das heiße Gesicht
+kleiner Krabbenpanzer	a=einen kleinen Krabbenpanzer	acc=den kleinen Krabbenpanzer	nom=der kleine Krabbenpanzer	other=der andere kleine Krabbenpanzer
+kurz	adj=kurzer
+kurz, Blau	acc=kurzen blauen	nom=kurze blaue
+kurz, Gelb	acc=kurzen gelben	nom=kurze gelbe
+kurz, Grün	acc=kurzen grünen	nom=kurze grüne
+kurz, Rot	acc=kurzen roten	nom=kurze rote
+lang	adj=langer
+lang, Blau	acc=langen blauen	nom=lange blaue
+lang, Gelb	acc=langen gelben	nom=lange gelbe
+lang, Grün	acc=langen grünen	nom=lange grüne
+lang, Rot	acc=langen roten	nom=lange rote
+oberes Regal	acc=das obere Regal
+rosa Muffin	a=einen rosa Muffin
+rote Kiste	acc=die rote Kiste	in=in der roten Kiste	nom=die rote Kiste	to=in die rote Kiste
+roter Chip	a=einen roten Chip
+schneller Herzschlag	acc=den schnellen Herzschlag
+unteres Regal	acc=das untere Regal
+wackelige Beine	acc=die wackeligen Beine
+weißes Ei	a=ein weißes Ei

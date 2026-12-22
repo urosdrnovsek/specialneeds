@@ -1,0 +1,218 @@
+# The forms of each word that the sentences in sentences.tsv ask for: word<TAB>form=word<TAB>…  See i18n/GLOSSARY.md.
+Macko	acc=Macka	to=k Mackovi
+auto	acc=auto
+autíčko	acc=autíčko
+balón	acc=balón
+banán	acc=banán
+baterka	acc=baterku
+biele vajce	acc=biele vajce
+bruško	in=v brušku
+bubon	acc=bubon
+bábika	acc=bábiku
+bábka	acc=bábku
+ceruzka	acc=ceruzku
+chlieb	acc=chlieb
+deka	acc=deku
+desiatový box	acc=desiatový box
+dlhá modrá	acc=dlhú modrú
+dlhá zelená	acc=dlhú zelenú
+dlhá červená	acc=dlhú červenú
+dlhá žltá	acc=dlhú žltú
+dom	acc=dom
+domček na strome	acc=domček na strome
+drevená doska	acc=drevenú dosku
+dáždnik	acc=dáždnik
+džús	acc=džús
+fialová	acc=fialovú	as=fialový	plural=fialové	two=fialové
+formička na piesok	acc=formičku na piesok
+fotoalbum	acc=fotoalbum
+fotoaparát	acc=fotoaparát
+fľaša	acc=fľašu
+fľaša na vodu	acc=fľašu na vodu
+hnedé vajce	acc=hnedé vajce
+hodiny	acc=hodiny
+horná polička	acc=hornú poličku	to=na hornú poličku
+horúca tvár	acc=horúcu tvár
+hra	acc=hru
+hračky	acc=hračky
+hrnček	acc=hrnček
+hruď	in=v hrudi
+hruška	acc=hrušku
+hviezda	acc=hviezdu
+jablko	acc=jablko
+jahoda	acc=jahodu
+jedlo	acc=jedlo
+kabát	acc=kabát
+kanvica	acc=kanvicu
+kačička	acc=kačičku
+kačka	acc=kačku
+kladivo	acc=kladivo
+kliešte	acc=kliešte	one=jedny kliešte
+klobúk proti slnku	acc=klobúk proti slnku
+kniha	acc=knihu
+koleso	acc=koleso
+kompas	acc=kompas
+koník hračka	acc=koníka hračku
+košík	acc=košík	by=pri košíku	in=v košíku	to=do košíka
+krabica	acc=krabicu	by=pri krabici	in=v krabici	to=do krabice
+krabica so skladačkou	acc=krabicu so skladačkou
+krabička na vajcia	to=do krabičky na vajcia
+kravička hračka	acc=kravičku hračku
+krhla	acc=krhlu
+krátka modrá	acc=krátku modrú
+krátka zelená	acc=krátku zelenú
+krátka červená	acc=krátku červenú
+krátka žltá	acc=krátku žltú
+kuchynské veci	acc=kuchynské veci
+kufor	acc=kufor
+kvet	acc=kvet
+kľúč	acc=kľúč
+lampa	acc=lampu
+lampáš	acc=lampáš
+lano	acc=lano
+lepiaca páska	acc=lepiacu pásku
+lepidlo	acc=lepidlo
+lev	acc=leva
+lopatka	acc=lopatku
+lopta	acc=loptu
+loďka	acc=loďku
+lyžica	acc=lyžicu
+macko	acc=macka
+malá schránka kraba	acc=malú schránku kraba
+mapa	acc=mapu
+marshmallow	acc=marshmallow
+maslo	acc=maslo	big=veľké maslo	one=jedno maslo	small=malé maslo
+mačiatko	acc=mačiatko
+mesiac	acc=mesiac
+metlička	acc=metličku	one=jednu metličku
+miska	acc=misku
+mlieko	acc=mlieko	big=veľké mlieko	one=jedno mlieko	small=malé mlieko
+modrá	acc=modrú	as=modrý	plural=modré	two=modré
+modrá hviezda	des=modré hviezdy	many=všetky modré hviezdy	one=modrá hviezda
+modrá krabica	acc=modrú krabicu	in=v modrej krabici	to=do modrej krabice
+modrá lopta	des=modré lopty	many=všetky modré lopty	one=modrá lopta
+modrá mesiac	des=modré mesiace	many=všetky modré mesiace	one=modrý mesiac
+modrá prepravka	acc=modrú prepravku	in=v modrej prepravke	to=do modrej prepravky
+modrá srdce	des=modré srdcia	many=všetky modré srdcia	one=modré srdce
+modrý žetón	acc=modrý žetón
+motokára	acc=motokáru
+motýle v bruchu	acc=motýle v bruchu
+mrkva	acc=mrkvu
+mušľa	acc=mušľu
+mydlo	acc=mydlo
+nohy	in=v nohách
+nožnice	acc=nožnice
+náplasť	acc=náplasť
+nápoj	acc=nápoj
+oblaky	acc=oblaky	to=k oblakom
+oblečenie	acc=oblečenie
+obruč	acc=obruč	to=do obruče
+opica	acc=opicu
+ovečka hračka	acc=ovečku hračku
+ozdoba	acc=ozdobu
+palica	acc=palicu
+palčiak	acc=palčiak
+panvica	acc=panvicu
+paradajka	acc=paradajku	big=veľkú paradajku	one=jednu paradajku	small=malú paradajku
+pierko	acc=pierko
+piknik	acc=piknik
+plachta	acc=plachtu
+plavecké okuliare	acc=plavecké okuliare
+plavky	acc=plavky
+plech na muffiny	to=na plech na muffiny
+plyšový macko	acc=plyšového macka
+plávanie	acc=plávanie
+plážová lopta	acc=plážovú loptu
+plť	acc=plť
+pohár vody	acc=pohár vody
+pohárik	acc=pohárik
+poleno	acc=poleno
+pomaranč	acc=pomaranč
+ponožka	acc=ponožku
+posledná rastlina	acc=poslednú rastlinu
+posteľ	acc=posteľ	by=pri posteli	to=na posteľ
+prechádzka v daždi	acc=prechádzku v daždi
+prostredná rastlina	acc=prostrednú rastlinu
+prvá rastlina	acc=prvú rastlinu
+pršiplášť	acc=pršiplášť
+rampa	acc=rampu	to=na rampu
+rebrík	acc=rebrík
+rukavica	acc=rukavicu
+ruksak	acc=ruksak
+ruky	in=v rukách
+ružový muffin	acc=ružový muffin
+rámik	to=do rámika
+rýchly tlkot srdca	acc=rýchly tlkot srdca
+sedadlo	acc=sedadlo
+sendvič	acc=sendvič
+skicár	acc=skicár
+skrutkovač	acc=skrutkovač
+slnečné okuliare	acc=slnečné okuliare
+slnko	acc=slnko
+slon	acc=slona
+slúchadlá	acc=slúchadlá
+snežný deň	acc=snežný deň
+spacák	acc=spacák
+spodná polička	acc=spodnú poličku	to=na spodnú poličku
+stena	acc=stenu
+strecha hračka	acc=strechu hračku
+strom	acc=strom
+sušienka	acc=sušienku
+sviečka	acc=sviečku
+syr	acc=syr
+tanier	acc=tanier	to=na tanier
+topánka	acc=topánku
+torta	acc=tortu
+trasúce sa nohy	acc=trasúce sa nohy
+tričko	acc=tričko
+tvár	in=na tvári
+uhorka	acc=uhorku	big=veľkú uhorku	one=jednu uhorku	small=malú uhorku
+uterák	acc=uterák
+uzáver	acc=uzáver
+vajce	acc=vajce	big=veľké vajce	one=jedno vajce	small=malé vajce
+valček	acc=valček	one=jeden valček
+vankúš	acc=vankúš
+veci do kúpeľne	acc=veci do kúpeľne
+vedro	acc=vedro
+vidlička	acc=vidličku
+vláčik	acc=vláčik
+volant	acc=volant
+voskovka	acc=voskovku
+vreckovka	acc=vreckovku
+výtvarný krúžok	acc=výtvarný krúžok
+zaťaté päste	acc=zaťaté päste
+zelená	acc=zelenú	as=zelený	plural=zelené	two=zelené
+zmrzlina	acc=zmrzlinu
+zubná kefka	acc=zubnú kefku
+čelovka	acc=čelovku
+červená	acc=červenú	as=červený	plural=červené	two=červené
+červená hviezda	des=červené hviezdy	many=všetky červené hviezdy	one=červená hviezda
+červená krabica	acc=červenú krabicu	in=v červenej krabici	to=do červenej krabice
+červená lopta	des=červené lopty	many=všetky červené lopty	one=červená lopta
+červená mesiac	des=červené mesiace	many=všetky červené mesiace	one=červený mesiac
+červená prepravka	acc=červenú prepravku	in=v červenej prepravke	to=do červenej prepravky
+červená srdce	des=červené srdcia	many=všetky červené srdcia	one=červené srdce
+červený žetón	acc=červený žetón
+čiapka	acc=čiapku
+čižma	acc=čižmu
+šalát	acc=šalát	big=veľký šalát	one=jeden šalát	small=malý šalát
+šampón	acc=šampón
+šarkan	acc=šarkana
+šaty	acc=šaty
+šiška	acc=šišku
+školský deň	acc=školský deň
+špongia	acc=špongiu
+šteniatko	acc=šteniatko
+štetec	acc=štetec
+šál	acc=šál
+šálka	acc=šálku
+žabka	acc=žabku
+žabka hračka	acc=žabku hračku
+žaluď	acc=žaluď
+žinka	acc=žinku
+žltá	acc=žltú	as=žltý	plural=žlté	two=žlté
+žltá hviezda	des=žlté hviezdy	many=všetky žlté hviezdy	one=žltá hviezda
+žltá lopta	des=žlté lopty	many=všetky žlté lopty	one=žltá lopta
+žltá mesiac	des=žlté mesiace	many=všetky žlté mesiace	one=žltý mesiac
+žltá srdce	des=žlté srdcia	many=všetky žlté srdcia	one=žlté srdce
+žltý muffin	acc=žltý muffin
