@@ -1,6 +1,7 @@
 # Natural sentences: id<TAB>text. {0:acc} asks for a form of the word put in (forms.tsv). See i18n/GLOSSARY.md.
 004411d8	Ça, c’est {0:the}. J’ai demandé {1:the}.
 076eb912	Non, je veux {0:the}. Oups ! Pardon, voici {1:the}.
+076fe746	D’habitude, {0:the} n’est pas {1}.
 0778cf19	« Mets {0:the} {1}. »
 07c9c050	Nounours t’a donné {0:the}
 0c0c8b08	Voici {0:the}.
@@ -8,20 +9,28 @@
 0cb20f33	{0:The} coûte {1}. Mets des pièces dans le plateau pour faire {2}, puis touche la caisse.
 0d5bac9f	Passe-moi {0:the}, s’il te plaît.
 0d8e6a98	{0}, c’est juste. {1:The} est à toi !
+118c6592	C’est {1:a}. Et {0} ? Pas vraiment !
 16c5407f	{0:The} pour toi
+18945e72	Fais un monstre {0:with} et {1:with}.
+19589d5f	{0} Moi, je suis un monstre {1:with}.
 1be602e2	{toy:the}
 2037311c	{0} a déjà {1:a}.
 24be6e07	Oui, {0:the}, ça va aussi. Voilà !
 28c31f62	Ensuite, le robot va {0:go}. Ajoute cette flèche.
 29db8bd5	Non, je veux {0:the}
 2c259640	Vert veut dire : fais-le ! Mets {0:the} {1}.
+2c9a372a	{0}. {1:Word} : c’est calmé.
+2cd3d8fc	Budget dépassé. Remplace {0:the} par quelque chose de moins cher.
 2f24a9e3	Ajouter {0:a}
 309fa1b5	{0:The} ne va pas avec {1:the}. Où ça va ?
 336d00e3	Nounours : « {0:A} pour {1}. »
 35fab14f	Enlever {0:a}
 370d8f0a	{0} : à prendre, puis touche {1:the}
+3a686aac	{0:Helps} {1:when}.
 3c652025	Fini ? Nounours range {t:the}… mais tu n’as pas fini !
+3c89970f	Fais un monstre {0:with}, {1:with} et {2:with}.
 3d4ea816	Nounours t’a donné {0:the}. Tu avais demandé {1:the}.
+3fe26674	« {0} », c’est pour un autre signe. Qu’est-ce qui aide {1:when} ?
 41bd1dcf	{0:The}, c’est {1:in}.
 43c871f4	Mets {0:a} dans chaque case vide.
 45430aca	{0} : Sam sent ça {1:in}.
@@ -36,14 +45,21 @@
 500ff250	Ça, c’est {0:the}. Regarde encore l’image.
 51c7e110	À qui faut-il donner {0:the} ?
 55a4c2b6	Ça, c’est {0:the}. Je vois quelque chose {1}.
+570520ac	Fais un monstre {0:with}.
 5752da17	{0}{1}. Touche {2:the}, puis touche une plante.
+57dc61be	{0} a peur {1:of} et veut {2}. Construis une échelle du courage : la plus petite étape en bas, la plus grande en haut.
 5abc0942	Nounours regardait par la fenêtre : il t’a vu le mettre {0:in}. Voir, c’est savoir.
+5b23f8d0	{0} objets correspondent à ce signalement. Le bureau a apporté {1:a}.
 5bc21f44	{0} Nounours te donne… {1:the} ?
+5d1189d7	Le bureau a apporté {0:a}.
 61db8c77	 a {0:a}
+63204e0f	La commande, c’est un monstre {0:with}. Change {1:the}.
+632248eb	« {0:Word} », ça ne va pas {1:onto}. Où Sam le sentirait-il ?
 635b2bc6	{0} {1:the} {2}
 635f75d5	Mets {0} {1} {2:in}. Puis touche « Vérifier ».
 6407b54e	Chacun a {0:a} : {1} personnes, {2} {3}.
-676ff250	Il manque encore {0:a} au plan.
+670b7074	{thing:get}
+676ff250	Il manque encore {0:get} au plan.
 68c7f956	Touche {0:the}.
 6a581afb	Ici, il y a seulement {0:a}. {1}
 6b2cb6cd	Nounours a mis {0:the} {1:in} et est sorti jouer. 
@@ -53,6 +69,7 @@
 75b43d2e	{0} : « Il me manque encore {1:a} ! »
 75fef1da	{0} t’a vu le mettre {1:in}. {2} sait que c’est là.
 77b22fe6	Donne {0:a} à chaque personne. Puis vérifie : tout le monde est servi ?
+77cbc01c	Fais un monstre {0} {1:with}.
 7c4b3c31	Où est {0:other} ? Ici.
 7d4b0039	{0} dit : « Mets {1:the} {2}. » Regarde la lumière !
 7e39f29b	 Donne {0:the}.
@@ -63,17 +80,21 @@
 831d1b9f	{0}, ce n’est pas assez. {1:The} coûte {2}.
 83693d82	Tu trouves {0:the} ?
 8938f4cc	Maintenant, touche {0:the}.
+8980bf18	{0} {1:with}
 8aea9015	Nounours : « J’ai déjà utilisé mes cubes {0:two}. »
 91d242d9	Peins les cases qui sont {0:plural} sur la carte.
 9218102e	{0} a mis {1:the} {2:in} et est parti déjeuner. 
 92cf4c1d	{0} a vu {1:the} pour la dernière fois {2:in}{3}. {4} pense que c’est encore là.
 93410b26	{0} regardait par la fenêtre et t’a vu le mettre {1:in}. Voir, c’est savoir.
-93fb09d3	{0} : Sam sent ça {1:in}.
+93fb09d3	{0:Word} : Sam sent ça {1:in}.
 976d1157	Apporte {0:the} à Nounours.
 9b7525b7	Déplace {0:the} {1:to}.
 9f130179	Nounours t’a donné {0:the}. C’est ce que tu voulais ?
 a0687165	Donne {0:the} à Nounours.
+a15f1687	{0:The} n’a pas {1:no}.
 a1d0c1e9	{0:A} retourne au placard.
+a269e97a	{thing:The}, c’est {group}.
+a5a37213	{0:The} n’est pas {1}.
 a95b7153	{0} a demandé {1:the}, pas {2:the}.
 aa1df6ef	Où Sam sent-il {0:the} ?
 aaf5f394	{0}{1}Déplace {2:the} à un autre endroit.
@@ -91,6 +112,7 @@ cc5845c7	Regarde {0:the}. Vérifie un endroit à la fois : à gauche, puis à dr
 cce7dc4b	{0} : touche la partie suivante ou fais-y glisser {1:the}.
 cd456719	La liste dit : {0}. Mets {1:the} dans le sac.
 cdffda60	{0:The}, ça va {1:to}.
+d074fe40	Bâille… La commande, c’est un monstre {0:with}.
 d0bfa4b3	Nounours est de nouveau calme. {0:The} et les respirations lentes l’ont aidé. Montre à ton adulte ce qui t’aide.
 d1aceaf3	{0} a regardé {1:in}, là où {2} l’a vu pour la dernière fois. {3} ne t’a pas vu le déplacer.
 d35cd26b	Nounours a regardé {0:in}, là où il l’a vu pour la dernière fois. Il ne t’a pas vu le déplacer.
@@ -98,14 +120,17 @@ d369f042	On construit {1:a}. {0:The}, on n’en a pas besoin.
 d4e02f71	{0:The}, ce n’est pas sur la liste.
 d6448e31	Touche {0:the} pour prendre {1:the}, puis touche un autre endroit.
 d70b6968	{0:The} va avec {1:the}.
-d9ecabd0	Il te faut encore {0:a}. Essaie quelque chose de pas cher.
+d7a36764	Voici {0:your} !
+d9ecabd0	Il te faut encore {0:get}. Essaie un prix plus bas.
 db090daf	{0} a vu ça. Maintenant {1} va à la cantine et ne voit plus rien. Déplace encore {2:the}.
+dd1404d3	Ton objet, c’est {v:a}. Mets « {v} » dans le signalement.
 df17c190	Pas là : tu l’as mis {0:in}.
 df32606d	Encore {0:a} du placard.
 e316c216	Touche {0:the} pour prendre l’outil.
 e3701e32	Oui ! {0} pense que c’est encore {1:in}. {2} ne t’a pas vu le déplacer. Maintenant, montre à {3} où c’est.
 e3f7de84	{0}{1}. Touche {2:the}, puis touche une partie.
 e61da78f	On construit {0:a} ! Suis le plan : étape 1, 2, 3, 4.
+e9118118	Fais un monstre {0} {1:with} et {2:with}.
 eb8c0b6e	Mettre avec {0:the}
 ebc736ab	{0} a encore besoin d’{1:a}.
 ec3f8cc8	Où va {0:the} ?
@@ -115,6 +140,7 @@ f23c8362	Je veux {0:the}
 f2954ae1	a {0:a}
 f3462a84	Ça, c’est {0:one}. On cherche {1:des}.
 f7ced32d	Où vas-tu mettre {1:the} {0} ?
+fc118a44	et {0:the}
 fd6a6569	Tout le monde à la table de Nounours a {0:a}. Maintenant, c’est toi qui prépares la table suivante.
 fe862f53	Les trois sont dans le sac : {0:the}, {1:the} et {2:the}.
 ff931569	Trouve {0:many}

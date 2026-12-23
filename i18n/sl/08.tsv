@@ -103,3 +103,52 @@ f2321ce4	jantarni kvadrati
 a144d703	rožnati trikotniki, obrnjeni navzgor
 2f7dcc96	kaže {d}
 f23c8362	Želim {0}
+219136fe	modra plastenka
+f2ef5570	moder nahrbtnik
+987b47e4	modra kapa
+57d6b4e5	rdeča plastenka
+4dc40d04	rdeč nahrbtnik
+fe08e316	rdeča kapa
+72ae0c0f	zelena plastenka
+830c7b25	zelen nahrbtnik
+bc4e0153	zelena kapa
+8980bf18	{0}, vzorec: {1}
+4a029b32	jantarni trikotnik
+b424d30c	jantarni krog
+1cc3cbb1	jantarni kvadrat
+c1974f80	jantarni romb
+a86aa45c	turkizni trikotnik
+32b92979	turkizni krog
+47416dd4	turkizni kvadrat
+1ec3b042	turkizni romb
+5defe9e7	rožnati trikotnik
+68ec52e4	rožnati krog
+b051e568	rožnati kvadrat
+122bd228	rožnati romb
+c2ddcb3e	dve očesi
+be758ff0	tri oči
+69ecbcde	kratke noge
+d1b35b33	dolge noge
+c5aa9ffd	rdeče telo
+b5757948	modro telo
+4c90a489	zeleno telo
+cabd9cf1	vijolično telo
+c0f4379d	sivo telo
+96d0dcd2	Naredi pošast. Barva: {0}.
+77cbc01c	Naredi pošast. Barva: {0}. Deli: {1}.
+e9118118	Naredi pošast. Barva: {0}. Deli: {1} in {2}.
+570520ac	Naredi pošast: {0}.
+18945e72	Naredi pošast: {0} in {1}.
+3c89970f	Naredi pošast: {0}, {1} in {2}.
+2f3628ec	{"one":"{n} jabolko","two":"{n} jabolki","few":"{n} jabolka","other":"{n} jabolk"}
+fb35a95f	{"one":"{n} banano","two":"{n} banani","few":"{n} banane","other":"{n} banan"}
+5e9913e3	{"one":"{n} pico","two":"{n} pici","few":"{n} pice","other":"{n} pic"}
+d4975bd9	{"one":"{n} piškot","two":"{n} piškota","few":"{n} piškote","other":"{n} piškotov"}
+061e2af3	{"one":"{n} jajce","two":"{n} jajci","few":"{n} jajca","other":"{n} jajc"}
+b9c849a5	{"one":"{n} opečenec","two":"{n} opečenca","few":"{n} opečence","other":"{n} opečencev"}
+e24bd2f2	{"one":"{n} korenček","two":"{n} korenčka","few":"{n} korenčke","other":"{n} korenčkov"}
+3b32c19d	{"one":"{n} sok","two":"{n} soka","few":"{n} soke","other":"{n} sokov"}
+1fe42491	{"one":"{n} jagodo","two":"{n} jagodi","few":"{n} jagode","other":"{n} jagod"}
+5c0c04e4	{"one":"{n} sir","two":"{n} sira","few":"{n} sire","other":"{n} sirov"}
+fc118a44	in {0}
+a2d87bde	»{0}« ne spada na nit »{1}«.

@@ -103,3 +103,52 @@ f2321ce4	jantarni kvadrati
 a144d703	ružičasti trokuti okrenuti prema gore
 2f7dcc96	pokazuje {d}
 f23c8362	Želim {0}
+219136fe	plava boca
+f2ef5570	plavi ruksak
+987b47e4	plava šilterica
+57d6b4e5	crvena boca
+4dc40d04	crveni ruksak
+fe08e316	crvena šilterica
+72ae0c0f	zelena boca
+830c7b25	zeleni ruksak
+bc4e0153	zelena šilterica
+8980bf18	{0}, uzorak: {1}
+4a029b32	jantarni trokut
+b424d30c	jantarni krug
+1cc3cbb1	jantarni kvadrat
+c1974f80	jantarni romb
+a86aa45c	tirkizni trokut
+32b92979	tirkizni krug
+47416dd4	tirkizni kvadrat
+1ec3b042	tirkizni romb
+5defe9e7	ružičasti trokut
+68ec52e4	ružičasti krug
+b051e568	ružičasti kvadrat
+122bd228	ružičasti romb
+c2ddcb3e	dva oka
+be758ff0	tri oka
+69ecbcde	kratke noge
+d1b35b33	duge noge
+c5aa9ffd	crveno tijelo
+b5757948	plavo tijelo
+4c90a489	zeleno tijelo
+cabd9cf1	ljubičasto tijelo
+c0f4379d	sivo tijelo
+96d0dcd2	Napravi čudovište. Boja: {0}.
+77cbc01c	Napravi čudovište. Boja: {0}. Dijelovi: {1}.
+e9118118	Napravi čudovište. Boja: {0}. Dijelovi: {1} i {2}.
+570520ac	Napravi čudovište: {0}.
+18945e72	Napravi čudovište: {0} i {1}.
+3c89970f	Napravi čudovište: {0}, {1} i {2}.
+2f3628ec	{"one":"{n} jabuku","few":"{n} jabuke","other":"{n} jabuka"}
+fb35a95f	{"one":"{n} bananu","few":"{n} banane","other":"{n} banana"}
+5e9913e3	{"one":"{n} pizzu","few":"{n} pizze","other":"{n} pizza"}
+d4975bd9	{"one":"{n} keks","few":"{n} keksa","other":"{n} keksa"}
+061e2af3	{"one":"{n} jaje","few":"{n} jaja","other":"{n} jaja"}
+b9c849a5	{"one":"{n} tost","few":"{n} tosta","other":"{n} tostova"}
+e24bd2f2	{"one":"{n} mrkvu","few":"{n} mrkve","other":"{n} mrkvi"}
+3b32c19d	{"one":"{n} sok","few":"{n} soka","other":"{n} sokova"}
+1fe42491	{"one":"{n} jagodu","few":"{n} jagode","other":"{n} jagoda"}
+5c0c04e4	{"one":"{n} sir","few":"{n} sira","other":"{n} sireva"}
+fc118a44	i {0}
+a2d87bde	„{0}” ne ide na nit „{1}”.

@@ -7,26 +7,35 @@ albastru lună	des=luni albastre	many=toate lunile albastre	one=o lună albastr�
 albastru minge	des=mingi albastre	many=toate mingile albastre	one=o minge albastră
 albastru stea	des=stele albastre	many=toate stelele albastre	one=o stea albastră
 album foto	a=un album foto	the=albumul foto
+apa pe față	of=de apa pe față
 aparat foto	a=un aparat foto	the=aparatul foto
-autobuz	the=autobuzul
+apă rece	helps=apa rece ajută
+aruncarea inelelor	the=aruncarea inelelor
+autobuz	a=un autobuz	the=autobuzul
+așază-te	helps=să te așezi ajută
+baloane	the=baloanele
 balon	a=un balon	the=balonul
 banană	a=o banană	the=banana
 bandă adezivă	a=o bandă adezivă	the=banda adezivă
+banner	the=bannerul
 barcă	the=barca
+bingo	the=bingoul
 biscuit	a=un biscuit	the=biscuitul
 bol	a=un bol	the=bolul
+brioșe	the=brioșele
 brioșe galbene	the=brioșele galbene
 brioșe roz	the=brioșele roz
 brioșă galbenă	a=o brioșă galbenă
 brioșă roz	a=o brioșă roz
 broscuță de jucărie	a=o broscuță de jucărie	the=broscuța de jucărie
 brânză	a=brânză	the=brânza
+buline	with=cu buline
 burete	a=un burete	the=buretele
-burtică	in=în burtică
+burtică	in=în burtică	onto=pe burtică
 busolă	a=o busolă	the=busola
 buștean	a=un buștean	the=bușteanul
 bărcuță	a=o bărcuță	the=bărcuța
-băutură	a=o băutură	the=băutura
+băutură	a=o băutură	get=o băutură	the=băutura
 băț	a=un băț	the=bățul
 cadru	in=în cadru	to=în cadru
 caiet de schițe	a=un caiet de schițe	the=caietul de schițe
@@ -39,16 +48,20 @@ casa	the=casa
 castravete	a=un castravete	the=castravetele
 ceas	a=un ceas	the=ceasul
 cerc	a=un cerc	the=cercul	to=prin cerc
+cercuri turcoaz	every=cercurile turcoaz
 cheie	a=o cheie	the=cheia
 ciocan	a=un ciocan	the=ciocanul
 cizmă	a=o cizmă	the=cizma
 clește	a=un clește	the=cleștele
+coarne	the=coarnele	with=cu coarne
 con de brad	a=un con de brad	the=conul de brad
+confetti	the=confettiul
 copacul	the=copacul
 costum de baie	a=un costum de baie	the=costumul de baie
 coș	a=un coș	by=lângă coș	in=în coș	the=coșul	to=în coș
 creion	a=un creion	the=creionul
 creion cerat	a=un creion cerat	the=creionul cerat
+culoare	the=culoarea
 cutia albastră	in=în cutia albastră	the=cutia albastră	to=în cutia albastră
 cutia roșie	in=în cutia roșie	the=cutia roșie	to=în cutia roșie
 cutie	a=o cutie	by=lângă cutie	in=în cutie	the=cutia	to=în cutie
@@ -56,39 +69,53 @@ cutie de ouă	in=în cutia de ouă	to=în cutia de ouă
 cutie de prânz	a=o cutie de prânz	the=cutia de prânz
 cutie de puzzle	a=o cutie de puzzle	the=cutia de puzzle
 cuțit	the=cuțitul
+câinii mari	of=de câinii mari
 căciulă	a=o căciulă	the=căciula
 căluț de jucărie	a=un căluț de jucărie	the=căluțul de jucărie
 căpșună	a=o căpșună	the=căpșuna
 căsuță în copac	a=o căsuță în copac	the=căsuța în copac
 căști	a=căști	the=căștile
 cățeluș	a=un cățeluș	the=cățelușul
-decorațiune	a=o decorațiune	the=decorațiunea
+decorațiune	a=o decorațiune	get=o decorațiune	the=decorațiunea
+dinți ascuțiți	with=cu dinți ascuțiți
+doi ochi	with=cu doi ochi
 dop	a=un dop	the=dopul
 dreapta	go=la dreapta
+dungi	with=cu dungi
 elefant	a=un elefant	the=elefantul
 farfurie	a=o farfurie	the=farfuria	to=pe farfurie
-față	in=pe față
+fața fierbinte	the=fața fierbinte	when=când fața e fierbinte
+față	in=pe față	onto=pe față
 felinar	a=un felinar	the=felinarul
 fierbător	a=un fierbător	the=fierbătorul
 floare	a=o floare	the=floarea
+floricele	the=floricelele
+fluturi în stomac	the=fluturii din stomac	when=când sunt fluturi în stomac
 foarfece	a=o foarfecă	the=foarfeca
 formă de nisip	a=o formă de nisip	the=forma de nisip
 frânghie	a=o frânghie	the=frânghia
 fular	a=un fular	the=fularul
 furculiță	a=o furculiță	the=furculița
+fără coarne	with=fără coarne
+fără pălărie	with=fără pălărie
 galben	two=galbene
 galben inimă	des=inimi galbene	many=toate inimile galbene	one=o inimă galbenă
 galben lună	des=luni galbene	many=toate lunile galbene	one=o lună galbenă
 galben minge	des=mingi galbene	many=toate mingile galbene	one=o minge galbenă
 galben stea	des=stele galbene	many=toate stelele galbene	one=o stea galbenă
+gardul	into=de gard
 ghindă	a=o ghindă	the=ghinda
+gură	the=gura
+gustatul mâncărurilor noi	of=să guste mâncăruri noi
 găleată	a=o găleată	the=găleata
 hartă	a=o hartă	the=harta
+inima bate repede	the=inima care bate repede	when=când inima bate repede
+instalație de lumini	the=instalația de lumini
 jetoane albastre	the=jetoanele albastre
 jetoane roșii	the=jetoanele roșii
 jeton albastru	a=un jeton albastru
 jeton roșu	a=un jeton roșu
-joc	a=un joc	the=jocul
+joc	a=un joc	get=un joc	the=jocul
 jos	go=în jos
 lada albastră	in=în lada albastră	the=lada albastră	to=în lada albastră
 lada roșie	in=în lada roșie	the=lada roșie	to=în lada roșie
@@ -97,6 +124,7 @@ lanternă	a=o lanternă	the=lanterna
 lanternă frontală	a=o lanternă frontală	the=lanterna frontală
 lapte	a=lapte	the=laptele
 leu	a=un leu	the=leul
+limonadă	the=limonada
 lingură	a=o lingură	the=lingura
 lipici	a=lipici	the=lipiciul
 lopată	a=o lopată	the=lopata
@@ -107,19 +135,26 @@ marionetă	a=o marionetă	the=marioneta
 marshmallow	a=un marshmallow	the=marshmallow-ul
 mașinuță	a=o mașinuță	the=mașinuța
 mașină	a=o mașină	the=mașina
+milkshake-uri	the=milkshake-urile
 minge	a=o minge	the=mingea
 minge de plajă	a=o minge de plajă	the=mingea de plajă
 morcov	a=un morcov	the=morcovul
-mâini	in=în mâini
-mâncare	a=ceva de mâncare
+mâini	in=în mâini	onto=pe mâini
+mâncare	a=ceva de mâncare	get=ceva de mâncare
 mănușă	a=o mănușă	the=mănușa
 mănușă cu un deget	a=o mănușă cu un deget	the=mănușa cu un deget
 mănușă de baie	a=o mănușă de baie	the=mănușa de baie
 măr	a=un măr	the=mărul
+nasturi	no=nasturi
 nori	a=nori	the=norii	to=spre nori
+o coajă	no=coajă
+o pernă	no=pernă
+o pălărie	with=cu pălărie
+o stâncă	into=de o stâncă
 oaie de jucărie	a=o oaie de jucărie	the=oaia de jucărie
 ochelari de soare	a=ochelari de soare	the=ochelarii de soare
 ochelari de înot	a=ochelari de înot	the=ochelarii de înot
+ochi	the=ochii
 ou	a=un ou	the=oul
 ou alb	a=un ou alb
 ou maro	a=un ou maro
@@ -132,50 +167,87 @@ pantof	a=un pantof	the=pantoful
 pană	a=o pană	the=pana
 pară	a=o pară	the=para
 pat	a=un pat	by=lângă pat	the=patul	to=în pat
+patru picioare	no=patru picioare
 pelerină de ploaie	a=o pelerină de ploaie	the=pelerina de ploaie
+pene	no=pene
 pensulă	a=o pensulă	the=pensula
 perete	a=un perete	the=peretele
 periuță de dinți	a=o periuță de dinți	the=periuța de dinți
 pernă	a=o pernă	the=perna
-picioare	in=în picioare
-piept	in=în piept
+picioare	in=în picioare	onto=pe picioare	the=picioarele
+picioare lungi	with=cu picioare lungi
+picioare scurte	with=cu picioare scurte
+picioarele tremurânde	the=picioarele tremurânde	when=când picioarele tremură
+piept	in=în piept	onto=pe piept
 pisoi	a=un pisoi	the=pisoiul
 pix	the=pixul
+pizza	the=pizza
+piñata	the=piñata
 planta din mijloc	the=planta din mijloc
 plasture	a=un plasture	the=plasturele
 plută	a=o plută	the=pluta
 portocală	a=o portocală	the=portocala
 prima plantă	the=prima plantă
 prosop	a=un prosop	the=prosopul
+pumnii strânși	the=pumnii strânși	when=când pumnii sunt strânși
 pâine	a=pâine	the=pâinea
+pâine prăjită	the=pâinea prăjită
 pânză	a=o pânză	the=pânza
+pălărie	the=pălăria
 pălărie de soare	a=o pălărie de soare	the=pălăria de soare
 păpușă	a=o păpușă	the=păpușa
+pătrate chihlimbar	every=pătratele chihlimbar
 pătură	a=o pătură	the=pătura
 raftul de jos	the=raftul de jos
 raftul de sus	the=raftul de sus
 rampă	a=o rampă	the=rampa	to=pe rampă
 rață	a=o rață	the=rața
+respirații lente	helps=respirațiile lente ajută
 roată	a=o roată	the=roata
 rochie	a=o rochie	the=rochia
+romburi roz	every=romburile roz
 roșie	a=o roșie	the=roșia
 roșu	two=roșii
 roșu inimă	des=inimi roșii	many=toate inimile roșii	one=o inimă roșie
 roșu lună	des=luni roșii	many=toate lunile roșii	one=o lună roșie
 roșu minge	des=mingi roșii	many=toate mingile roșii	one=o minge roșie
 roșu stea	des=stele roșii	many=toate stelele roșii	one=o stea roșie
+roți	no=roți
 rucsac	a=un rucsac	the=rucsacul
+rucsac albastru cu buline	a=un rucsac albastru cu buline	your=rucsacul tău albastru cu buline
+rucsac albastru cu dungi	a=un rucsac albastru cu dungi	your=rucsacul tău albastru cu dungi
+rucsac albastru cu stele	a=un rucsac albastru cu stele	your=rucsacul tău albastru cu stele
+rucsac roșu cu buline	a=un rucsac roșu cu buline	your=rucsacul tău roșu cu buline
+rucsac roșu cu dungi	a=un rucsac roșu cu dungi	your=rucsacul tău roșu cu dungi
+rucsac roșu cu stele	a=un rucsac roșu cu stele	your=rucsacul tău roșu cu stele
+rucsac verde cu buline	a=un rucsac verde cu buline	your=rucsacul tău verde cu buline
+rucsac verde cu dungi	a=un rucsac verde cu dungi	your=rucsacul tău verde cu dungi
+rucsac verde cu stele	a=un rucsac verde cu stele	your=rucsacul tău verde cu stele
 sac de dormit	a=un sac de dormit	the=sacul de dormit
 salată verde	a=o salată verde	the=salata verde
 sandviș	a=un sandviș	the=sandvișul
 scară	a=o scară	the=scara
+scaun	a=un scaun	the=scaunul
 scoică	a=o scoică	the=scoica
 scândură	a=o scândură	the=scândura
+semințe	no=semințe
 sendviș	a=un sendviș	the=sendvișul
+sendvișuri	the=sendvișurile
+smoothie-uri	the=smoothie-urile
 soarele	the=soarele
 stea	a=o stea	the=steaua
+stele	with=cu stele
 sticlă	a=o sticlă	the=sticla
+sticlă albastră cu buline	a=o sticlă albastră cu buline	your=sticla ta albastră cu buline
+sticlă albastră cu dungi	a=o sticlă albastră cu dungi	your=sticla ta albastră cu dungi
+sticlă albastră cu stele	a=o sticlă albastră cu stele	your=sticla ta albastră cu stele
 sticlă de apă	a=o sticlă de apă	the=sticla de apă
+sticlă roșie cu buline	a=o sticlă roșie cu buline	your=sticla ta roșie cu buline
+sticlă roșie cu dungi	a=o sticlă roșie cu dungi	your=sticla ta roșie cu dungi
+sticlă roșie cu stele	a=o sticlă roșie cu stele	your=sticla ta roșie cu stele
+sticlă verde cu buline	a=o sticlă verde cu buline	your=sticla ta verde cu buline
+sticlă verde cu dungi	a=o sticlă verde cu dungi	your=sticla ta verde cu dungi
+sticlă verde cu stele	a=o sticlă verde cu stele	your=sticla ta verde cu stele
 stropitoare	a=o stropitoare	the=stropitoarea
 stânga	go=la stânga
 suc	a=un suc	the=sucul
@@ -187,22 +259,50 @@ tel	a=un tel	the=telul
 tigaie	a=o tigaie	the=tigaia
 tobă	a=o tobă	the=toba
 tort	a=un tort	the=tortul
+trei ochi	with=cu trei ochi
 trenuleț	a=un trenuleț	the=trenulețul
 tricou	a=un tricou	the=tricoul
+triunghiuri chihlimbar cu vârful în sus	every=triunghiurile chihlimbar cu vârful în sus
+triunghiuri roz cu vârful în sus	every=triunghiurile roz cu vârful în sus
+triunghiuri turcoaz cu vârful în jos	every=triunghiurile turcoaz cu vârful în jos
 ultima plantă	the=ultima plantă
 umbrelă	a=o umbrelă	the=umbrela
+un corp albastru	with=cu corpul albastru
+un corp gri	with=cu corpul gri
+un corp mov	with=cu corpul mov
+un corp roșu	with=cu corpul roșu
+un corp verde	with=cu corpul verde
+un mâner	no=mâner
+un ochi	with=cu un ochi
+un zâmbet mare	with=cu un zâmbet mare
 unt	a=unt	the=untul
 ursuleț	a=un ursuleț	the=ursulețul
 ursuleț de pluș	a=un ursuleț de pluș	the=ursulețul de pluș
+uscătorul de mâini zgomotos	of=de uscătorul de mâini zgomotos
 valiză	a=o valiză	the=valiza
 verde	two=verzi
 volan	a=un volan	the=volanul
+vorbitul în clasă	of=să vorbească în clasă
 văcuță de jucărie	a=o văcuță de jucărie	the=văcuța de jucărie
 zmeu	a=un zmeu	the=zmeul
+îmbrățișează un ursuleț	helps=îmbrățișarea unui ursuleț ajută
 înghețată	a=o înghețată	the=înghețata
+întinde degetele	helps=întinderea degetelor ajută
+întunericul	of=de întuneric
 șa	a=o șa	the=șaua
 șampon	a=un șampon	the=șamponul
+șapcă	a=o șapcă
+șapcă albastră cu buline	a=o șapcă albastră cu buline	your=șapca ta albastră cu buline
+șapcă albastră cu dungi	a=o șapcă albastră cu dungi	your=șapca ta albastră cu dungi
+șapcă albastră cu stele	a=o șapcă albastră cu stele	your=șapca ta albastră cu stele
+șapcă roșie cu buline	a=o șapcă roșie cu buline	your=șapca ta roșie cu buline
+șapcă roșie cu dungi	a=o șapcă roșie cu dungi	your=șapca ta roșie cu dungi
+șapcă roșie cu stele	a=o șapcă roșie cu stele	your=șapca ta roșie cu stele
+șapcă verde cu buline	a=o șapcă verde cu buline	your=șapca ta verde cu buline
+șapcă verde cu dungi	a=o șapcă verde cu dungi	your=șapca ta verde cu dungi
+șapcă verde cu stele	a=o șapcă verde cu stele	your=șapca ta verde cu stele
 șervețel	a=un șervețel	the=șervețelul
+șireturi	no=șireturi
 șlap	a=un șlap	the=șlapul
 șosetă	a=o șosetă	the=șoseta
 șurubelniță	a=o șurubelniță	the=șurubelnița

@@ -5,7 +5,7 @@
 // it cooks that, and the friend says what they really wanted. Ages 3–5 use “I want” + a food;
 // 5–8 add how many; 8–12 order two things joined with “and”. Built on core-word requesting as in
 // aided language (AAC) practice.
-import { tr, localize } from '../../core/i18n.js';
+import { tr, trn, localize } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
@@ -27,6 +27,19 @@ export const FOODS = {
   cheese: { pic: 'cheese', one: 'cheese', many: 'cheeses' }
 };
 localize(FOODS, ['one', 'many']);
+// How many of each, as something asked for or made (“3 apples”): each language has its own forms.
+const COUNTED = {
+  apple: n => trn(n, '{n} apple', '{n} apples'),
+  banana: n => trn(n, '{n} banana', '{n} bananas'),
+  pizza: n => trn(n, '{n} pizza', '{n} pizzas'),
+  egg: n => trn(n, '{n} egg', '{n} eggs'),
+  toast: n => trn(n, '{n} toast', '{n} toasts'),
+  carrot: n => trn(n, '{n} carrot', '{n} carrots'),
+  juice: n => trn(n, '{n} juice', '{n} juices'),
+  cheese: n => trn(n, '{n} cheese', '{n} cheeses'),
+  cookie: n => trn(n, '{n} cookie', '{n} cookies'),
+  strawberry: n => trn(n, '{n} strawberry', '{n} strawberries')
+};
 const WORDS = {
   want: { text: 'I want', pic: '🙋' },
   and: { text: 'and', pic: '➕' }
@@ -38,9 +51,19 @@ const face = (id, mood) => kidSvg(kid(id), mood).replace('viewBox="0 0 140 200"'
 const cardText = c => WORDS[c]?.text || (/^\d$/.test(c) ? c : FOODS[c]?.one || c);
 const cardPic = (c, cls) => (/^\d$/.test(c) ? countTile(+c, cls) : tile(WORDS[c]?.pic || FOODS[c]?.pic, cls));
 /** The message read aloud, in proper words: “I want 3 apples”. */
-const spoken = msg =>
-  msg.map((c, i) => (FOODS[c] && +msg[i - 1] > 1 ? FOODS[c].many : cardText(c))).join(' ');
-const named = ({ food, n }) => (n === 1 ? `1 ${FOODS[food].one}` : `${n} ${FOODS[food].many}`);
+const spoken = msg => {
+  const out = [];
+  for (let i = 0; i < msg.length; i++) {
+    const c = msg[i],
+      next = FOODS[msg[i + 1]];
+    if (/^\d$/.test(c) && next) out.push(named({ food: msg[++i], n: +c }));
+    else if (c === 'want' && next) out.push(tr`I want ${FOODS[msg[++i]].one}`);
+    else if (c === 'and' && next) out.push(tr`and ${FOODS[msg[++i]].one}`);
+    else out.push(cardText(c));
+  }
+  return out.join(' ');
+};
+const named = ({ food, n }) => COUNTED[food](n);
 
 /** What Robo-Chef understands from the message: a list of {food, n}, or null without “I want”. */
 export function hear(msg) {

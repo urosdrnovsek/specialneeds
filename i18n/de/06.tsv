@@ -460,7 +460,7 @@ f7433141	Die Party ist laut und voll. Sam ist alles zu viel. Wo spürt Sam das?
 f0379ae4	Hier ({0}) ist kein Signal zum Beruhigen.
 626628da	geballte Fäuste
 aa1df6ef	Wo spürt Sam das: {0}?
-c70824d7	Bei welchem Signal hilft {0}?
+c70824d7	Bei welchem Signal hilft „{0}“?
 5105ab7d	wackelige Beine
 57c72eda	Hol noch eins aus dem Schrank.
 61db8c77	: hat: {0}
@@ -623,14 +623,9 @@ b21f9222	Jetzt ist mir warm und gemütlich. Danke!
 138383c6	Ja! Lass uns zusammen Ball spielen.
 06fdf888	Lecker, ein Sandwich. Danke!
 8e253411	Teddy
-52074386	mit
-f4c667a4	{0} und {1}
-15cf35b9	{0} Augen
 19589d5f	{0} Ich habe: {1}.
-fd473a53	Beine: {0}
 3ecb01a1	{0} Dann weck es auf.
 c48647ae	⚡ Aufwachen!
-07e3ac34	Körperfarbe {0}
 da3e7755	ein breites Lächeln
 0b07f307	einen Hut
 f28563a4	Farbe
@@ -641,7 +636,6 @@ f507c627	Es passt zur Bestellung. Weck es auf!
 29518d04	Beine
 d121f470	Monsterteile
 8b89346e	Mund
-d5fe4cd3	{0}: keine
 03314496	kein Hut
 6f6c275a	keine Hörner
 9076e26a	ein Auge
@@ -686,8 +680,8 @@ bd111dcb	Eier
 bda42a3d	Pizzas
 e092848d	Robo-Koch hat gemacht, was deine Nachricht sagte. Klare Nachricht, glücklicher Freund!
 08459ca9	Robo-Koch hat gemacht:
-6cc6c7f4	Robo-Koch hat gemacht: {0}. {1} sagt: „Ich wollte: {2}.“
-1f5289d2	Robo-Koch hat gemacht: {0}. {1} sagt: „Danke!“
+6cc6c7f4	Robo-Koch hat {0} gemacht. {1} sagt: „Ich wollte {2}.“
+1f5289d2	Robo-Koch hat {0} gemacht. {1} sagt: „Danke!“
 6d852e58	Robo-Koch. Sprechen: sag die Nachricht
 bf20c89b	Nimm „{0}“ heraus. Tippe in der Nachricht darauf.
 706d394f	Die Nachricht
@@ -794,7 +788,7 @@ a3b35c84	Limonade
 2cd3d8fc	Über dem Budget. Tausch das hier gegen etwas Billigeres: {0}.
 e00dfac4	{0} ZU VIEL
 294ae6ca	BEZAHLT ✔
-f8e4ecb5	Partyplan! Besorge: {0}. Gib höchstens {1} aus.
+f8e4ecb5	Partyplan! Besorge {0}. Gib höchstens {1} aus.
 2d8c5127	Piñata
 62a91401	Popcorn
 1bc93c2a	Ringwurf
@@ -931,7 +925,6 @@ d3448a17	Im Sportunterricht wurdest du als Letzter ins Team gewählt.
 8c33491a	Deine Freundin Maya ist an dir vorbeigegangen und hat nicht zurückgewinkt.
 a8017997	Dein Lehrer hat beim Lesen deiner Arbeit die Stirn gerunzelt.
 f4937b9a	Ist das deins?
-fe4aa68d	{1} in {0}, Muster: {2}
 5b23f8d0	Zu dieser Meldung passen {0} Dinge. Das Fundbüro hat gebracht: {1}.
 4a5be0c7	{word}: tippen, um es herauszunehmen
 f8bafc70	Leere Lücke: {kind}
@@ -939,7 +932,7 @@ bbba8413	Gefunden
 c127bbd4	Gefunden: {thing}
 909f2521	Gefunden!
 d7a36764	Hier ist dein Ding: {0}!
-2e430196	Ich habe verloren: {1} in {0}, Muster: {2}. Könnten Sie bitte nachsehen?
+2e430196	Verloren: {1} Farbe: {0} Muster: {2} Könnten Sie bitte nachsehen?
 07bc6287	Ist es das?
 75a7bf99	Verloren
 91cc2e92	Muster
@@ -956,15 +949,15 @@ fcc9a3cc	Das Fundsachen-Regal
 42700649	Wörter für die Meldung
 19d05f45	Du hast das Ding auf dem Bild verloren. Füll die Meldung aus und läute dann.
 11986fd5	Deine Farbe ist {v}. Setz „{v}“ in die Meldung.
-f8dba46d	Dein Muster ist: {v}. Setz „{v}“ in die Meldung.
+f8dba46d	Dein Muster sind {v}. Setz „{v}“ in die Meldung.
 6304c187	Deine Meldung hatte jedes Detail, also hat das Fundbüro das Richtige gefunden.
 dd1404d3	Dein Ding ist: {v}. Setz „{v}“ in die Meldung.
-c167cab4	{0} um {1}.
-997fa442	{0} kann um {1} anfangen.
-16d6106f	{0} muss {1} sein.
+c167cab4	„{0}“ um {1}.
+997fa442	„{0}“ kann um {1} anfangen.
+16d6106f	„{0}“ muss {1} sein.
 6de78f98	{0} Min. · {1}
-8a9cade1	{0} dauert {1} Minuten und würde mit {2} zusammenstoßen.
-8ae825f7	{0} dauert {1} Minuten: Es würde über 7:00 hinausgehen.
+8a9cade1	„{0}“ dauert {1} Minuten und würde sich mit „{2}“ überschneiden.
+8ae825f7	„{0}“ dauert {1} Minuten: Es würde über 7:00 hinausgehen.
 68869fba	{0}, {1}–{2}
 173285c9	{0}: Tippe jetzt auf eine Startzeit.
 cf3b667b	{0}: tippen, um es zu verschieben
@@ -991,7 +984,7 @@ e9cc832a	Fußball­training
 d138b8b2	Oma kommt zu Besuch
 e4e86dcd	Haus­aufgaben
 32fb6e60	Eine Karte basteln
-6acfe5f2	Verschiebe: {0}. Es nimmt die Zeit, die eine andere Aufgabe braucht. Tippe darauf.
+6acfe5f2	Verschiebe „{0}“: Es nimmt die Zeit, die eine andere Aufgabe braucht. Tippe darauf.
 8c233e5c	Tasche für morgen packen
 f9ae4f82	Klavier üben
 a50a5237	Plane den Nachmittag. Wähle eine Aufgabe, dann eine Startzeit. Prüfe die Regel jeder Aufgabe.
@@ -1013,7 +1006,7 @@ af5496dc	Sauberer Scan. Du hast die Regel im Kopf behalten und deine Arbeit gepr
 024d9072	Auftrag: Markiere alle: {0}. Dann starte die Prüfung.
 78e1790e	Regel
 470146e6	Prüfen
-60a84f69	Scan fertig: alle gefunden: {0}.
+60a84f69	Scan fertig: alle {0} gefunden.
 2346a18e	Signale
 30faa682	Markiere alle: {0}
 6b61e934	Markiert: {0}
@@ -2007,8 +2000,6 @@ ca7ea144	Erwachsene: Geben Sie den Stern an das Kind zurück.
 2245d5ef	in die Kiste
 5da3f465	Große Schaltflächen: größere Schaltflächen und Bilder mit mehr Abstand dazwischen
 a8fb4507	Blick oder Verweilen
-e02ec606	Mach ein Monster in {0}{1}.
-766c7dff	Mach ein Monster{0}.
 164337c8	Brauchte etwas Anleitung
 7ccf8a7c	Gib den Stern jetzt deinem Erwachsenen.
 da5606c9	Zahlenbahn{0}

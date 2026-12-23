@@ -5,7 +5,7 @@
 // not mention are free to choose. Ages 3–5 follow one describing word, 5–8 two, 8–12 three, with
 // “no” (no horns, no hat). Understanding describing words, numbers and “no”.
 import { term } from '../../data/terms.js';
-import { tr, localize, lowerFirst } from '../../core/i18n.js';
+import { tr, localize, lowerFirst, english, N } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
@@ -16,11 +16,14 @@ const O = '#2e3a3f';
 const PAINT = { red: '#e2675b', blue: '#5b8fd9', green: '#6cbf6a', purple: '#9b6bd1', grey: '#b9c2c8' };
 const NUM = ['', 'one', 'two', 'three'];
 localize(NUM, ['']);
-// Each feature: its values and how the order says them.
+// Each feature: its values and how the order says them. Whole phrases, because other languages change the
+// words in them (sl "s tremi očmi", "brez rogov").
+(N('one eye'), N('two eyes'), N('three eyes'), N('short legs'), N('long legs'));
+(N('a red body'), N('a blue body'), N('a green body'), N('a purple body'), N('a grey body'));
 export const PARTS = {
-  colour: { values: ['red', 'blue', 'green', 'purple'], say: v => tr`a ${term(v)} body` },
-  eyes: { values: ['1', '2', '3'], say: v => (v === '1' ? tr('one eye') : tr`${NUM[v]} eyes`) },
-  legs: { values: ['short', 'long'], say: v => tr`${term(v)} legs` },
+  colour: { values: ['red', 'blue', 'green', 'purple'], say: v => tr(`a ${v} body`) },
+  eyes: { values: ['1', '2', '3'], say: v => tr(['', 'one eye', 'two eyes', 'three eyes'][v]) },
+  legs: { values: ['short', 'long'], say: v => tr(`${v} legs`) },
   horns: { values: ['none', 'horns'], say: v => (v === 'none' ? tr('no horns') : tr('horns')) },
   mouth: { values: ['smile', 'teeth'], say: v => (v === 'smile' ? tr('a big smile') : tr('sharp teeth')) },
   hat: { values: ['none', 'hat'], say: v => (v === 'none' ? tr('no hat') : tr('a hat')) }
@@ -36,20 +39,34 @@ const PART_NAME = {
 };
 localize(PART_NAME, '*');
 const valueName = (f, v) =>
-  f === 'colour' ? term(v) : f === 'eyes' ? NUM[v] : v === 'none' ? tr`no ${term(f)}` : term(v);
+  f === 'colour'
+    ? term(v)
+    : f === 'eyes'
+      ? NUM[v]
+      : v === 'none' || (f === 'legs' && !english())
+        ? PARTS[f].say(v)
+        : term(v);
 
 /** What the half-awake monster says when a part does not match the order. */
 export const complaintFor = (order, f) => tr`Yawn… The order says ${PARTS[f].say(order[f])}.`;
 
 /** The order as a sentence: “Make a green monster with three eyes and no horns.” */
 export function orderText(order) {
-  const colour = order.colour;
-  const rest = Object.entries(order)
+  const colour = order.colour && term(order.colour);
+  const [a, b, c] = Object.entries(order)
     .filter(([f]) => f !== 'colour')
     .map(([f, v]) => PARTS[f].say(v));
-  const list = rest.length > 1 ? tr`${rest.slice(0, -1).join(', ')} and ${rest.at(-1)}` : rest[0];
-  const extra = list ? tr(' with ') + list : '';
-  return colour ? tr`Make a ${term(colour)} monster${extra}.` : tr`Make a monster${extra}.`;
+  if (colour)
+    return b
+      ? tr`Make a ${colour} monster with ${a} and ${b}.`
+      : a
+        ? tr`Make a ${colour} monster with ${a}.`
+        : tr`Make a ${colour} monster.`;
+  return c
+    ? tr`Make a monster with ${a}, ${b} and ${c}.`
+    : b
+      ? tr`Make a monster with ${a} and ${b}.`
+      : tr`Make a monster with ${a}.`;
 }
 
 /** The monster, standing on the ground line (y = 190): its feet always touch the ground. Its state is

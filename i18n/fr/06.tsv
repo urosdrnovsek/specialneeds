@@ -25,7 +25,7 @@ d2bd3549	biscuits
 79d41a47	couleur
 9c98327e	Petits pas courageux
 5080fd62	forme
-11a2fd27	lacets
+11a2fd27	des lacets
 bfcb1003	L’heure de l’histoire
 39d88b57	cadre
 a225f6f3	Compte jusqu’à 10
@@ -459,8 +459,8 @@ f7433141	La fête est bruyante et il y a foule. C’est trop pour Sam. Où le se
 98cde497	Aujourd’hui, il y a un contrôle. Sam est inquiet.
 f0379ae4	Ici ({0}), il n’y a pas de signe à calmer.
 626628da	les poings serrés
-aa1df6ef	Où Sam sent-il ça : {0} ?
-c70824d7	Pour quel signe {0} aide-t-il ?
+aa1df6ef	Où Sam sent-il {0} ?
+c70824d7	Pour quel signe « {0} » peut-il aider ?
 5105ab7d	les jambes qui tremblent
 57c72eda	Prends-en un de plus dans le placard.
 61db8c77	: a : {0}
@@ -623,14 +623,9 @@ b21f9222	Bien au chaud maintenant. Merci !
 138383c6	Oui ! Jouons au ballon ensemble.
 06fdf888	Miam, un sandwich. Merci !
 8e253411	nounours
-52074386	avec
-f4c667a4	{0} et {1}
-15cf35b9	{0} yeux
 19589d5f	{0} J’ai : {1}.
-fd473a53	jambes : {0}
 3ecb01a1	{0} Puis réveille-le.
 c48647ae	⚡ Réveille-toi !
-07e3ac34	un corps {0}
 da3e7755	un grand sourire
 0b07f307	un chapeau
 f28563a4	Couleur
@@ -641,7 +636,6 @@ f507c627	Il correspond à la commande. Réveille-le !
 29518d04	Jambes
 d121f470	Pièces du monstre
 8b89346e	Bouche
-d5fe4cd3	pas de {0}
 03314496	pas de chapeau
 6f6c275a	pas de cornes
 9076e26a	un œil
@@ -686,8 +680,8 @@ bd111dcb	œufs
 bda42a3d	pizzas
 e092848d	Robo-Chef a fait ce que disait ton message. Message clair, ami content !
 08459ca9	Robo-Chef a préparé :
-6cc6c7f4	Robo-Chef a préparé : {0}. {1} dit : « Je voulais : {2}. »
-1f5289d2	Robo-Chef a préparé : {0}. {1} dit : « Merci ! »
+6cc6c7f4	Robo-Chef a préparé {0}. {1} dit : « Je voulais {2}. »
+1f5289d2	Robo-Chef a préparé {0}. {1} dit : « Merci ! »
 6d852e58	Robo-Chef. Parler : dis le message
 bf20c89b	Enlève « {0} ». Touche-le dans le message.
 706d394f	Le message
@@ -697,10 +691,10 @@ ccf9c783	toasts
 0f06a039	Ton message : « {0} ». Appuie sur Parler quand il dit la commande.
 33a27999	; rochers : {0}
 439429c9	▶ Go
-fe522e08	La flèche {0} mène à : {1}. Enlève-la.
+fe522e08	La flèche {0} fonce dans {1}. Enlève-la.
 43b3a55d	Flèche {0} : {1}. Touche pour l’enlever.
 0cf604cb	Flèches
-82c6be38	Boum ! La flèche {0} mène à : {1}.
+82c6be38	Boum ! La flèche {0} fonce dans {1}.
 28c31f62	Ensuite, le robot va : {0}. Ajoute cette flèche.
 516b846a	Planifie le chemin du robot jusqu’à la plante avec les flèches. Puis appuie sur Go.
 092c469d	Plan : pose les flèches ici
@@ -794,7 +788,7 @@ a3b35c84	Limonade
 2cd3d8fc	Budget dépassé. Remplace ceci par quelque chose de moins cher : {0}.
 e00dfac4	DÉPASSÉ DE {0}
 294ae6ca	PAYÉ ✔
-f8e4ecb5	Plan de fête ! Prends : {0}. Dépense {1} ou moins.
+f8e4ecb5	Plan de fête ! Prends {0}. Dépense {1} ou moins.
 2d8c5127	Piñata
 62a91401	Pop-corn
 1bc93c2a	Lancer d’anneaux
@@ -931,7 +925,6 @@ d3448a17	En sport, tu as été choisi en dernier pour une équipe.
 8c33491a	Ton amie Maya est passée devant toi sans te faire signe.
 a8017997	Ton maître a froncé les sourcils en lisant ton travail.
 f4937b9a	C’est à toi ?
-fe4aa68d	{1}, couleur : {0}, motif : {2}
 5b23f8d0	{0} objets correspondent à ce signalement. Le bureau a apporté : {1}.
 4a5be0c7	{word} : touche pour l’enlever
 f8bafc70	Case vide : {kind}
@@ -939,7 +932,7 @@ bbba8413	Trouvé
 c127bbd4	Trouvé : {thing}
 909f2521	Trouvé !
 d7a36764	Voici ton objet : {0} !
-2e430196	J’ai perdu : {1}, couleur : {0}, motif : {2}. Vous pouvez vérifier, s’il vous plaît ?
+2e430196	Perdu : {1} Couleur : {0} Motif : {2} Vous pouvez vérifier, s’il vous plaît ?
 07bc6287	C’est ça ?
 75a7bf99	Perdu
 91cc2e92	motif
@@ -955,16 +948,16 @@ fcc9a3cc	L’étagère des objets trouvés
 986a9ca0	Ce que tu as perdu : {thing}
 42700649	Mots pour le signalement
 19d05f45	Tu as perdu l’objet de l’image. Remplis le signalement, puis sonne la cloche.
-11986fd5	Ta couleur : {v}. Mets « {v} » dans le signalement.
-f8dba46d	Ton motif : {v}. Mets « {v} » dans le signalement.
+11986fd5	Ta couleur, c’est le {v}. Mets « {v} » dans le signalement.
+f8dba46d	Ton motif, ce sont les {v}. Mets « {v} » dans le signalement.
 6304c187	Ton signalement avait tous les détails, alors le bureau a trouvé le bon objet.
 dd1404d3	Ton objet : {v}. Mets « {v} » dans le signalement.
-c167cab4	{0} à {1}.
-997fa442	{0} peut commencer à {1}.
-16d6106f	{0} doit être {1}.
+c167cab4	« {0} » à {1}.
+997fa442	« {0} » peut commencer à {1}.
+16d6106f	« {0} » doit être {1}.
 6de78f98	{0} min · {1}
-8a9cade1	{0} dure {1} minutes et empiéterait sur : {2}.
-8ae825f7	{0} dure {1} minutes : ça dépasserait 7 h 00.
+8a9cade1	« {0} » dure {1} minutes et empiéterait sur « {2} ».
+8ae825f7	« {0} » dure {1} minutes : ça dépasserait 7 h 00.
 68869fba	{0}, {1}–{2}
 173285c9	{0} : touche maintenant une heure de début.
 cf3b667b	{0} : touche pour le déplacer
@@ -991,7 +984,7 @@ e9cc832a	Séance de foot
 d138b8b2	Visite de mamie
 e4e86dcd	Devoirs
 32fb6e60	Faire une carte
-6acfe5f2	Déplace : {0}. Elle prend le temps dont une autre tâche a besoin. Touche-la.
+6acfe5f2	Déplace « {0} » : cela prend le temps dont une autre tâche a besoin. Touche cette carte.
 8c233e5c	Préparer le sac pour demain
 f9ae4f82	Piano
 a50a5237	Planifie l’après-midi. Choisis une tâche, puis une heure de début. Vérifie la règle de chaque tâche.
@@ -1010,15 +1003,15 @@ ebdd0966	Emballer le cadeau
 a4c7f403	Tout est marqué. Lance la vérification.
 816b744b	La vérification a échoué. Corrige les signaux qui clignotent, puis relance la vérification.
 af5496dc	Scan parfait. Tu as gardé la règle en tête et vérifié ton travail.
-024d9072	Mission : marque tous les éléments : {0}. Puis lance la vérification.
+024d9072	Mission : marque tous les {0}. Puis lance la vérification.
 78e1790e	Règle
 470146e6	Vérifier
-60a84f69	Scan terminé : tout est trouvé : {0}.
+60a84f69	Scan terminé : les {0} sont trouvés.
 2346a18e	Signaux
-30faa682	Marque tout : {0}
+30faa682	Marque tous les {0}
 6b61e934	Marqués : {0}
 df87b8dc	Cette étiquette lumineuse ne respecte pas la règle. Touche-la pour l’enlever.
-7e58333b	Celui-ci correspond : {0}. Marque-le.
+7e58333b	Celui-ci est un {0}. Marque-le.
 5aa6d881	: étoile
 ed3e77c2	{0} · regarde bien
 1eac5242	Étoiles : {0}
@@ -1138,7 +1131,7 @@ f25e2a1d	Tu as réussi, comme Nounours : {0} !
 56e5af9e	{0} est sur une marche courageuse. Aide {1} à rester et à respirer jusqu’à ce que l’inquiétude diminue.
 57dc61be	{0} a peur : {1}. Objectif : {2}. Construis une échelle du courage : la plus petite étape en bas, la plus grande en haut.
 51339fc8	{0} veut {1}
-a71c3361	{0} : « {1}. Je suis inquiet. »
+a71c3361	{0} : « {1}. Ça m’inquiète un peu. »
 6d40dc44	{0}Rester et respirer
 0a7e6bcf	Répondre à une question facile
 a6f9643d	les gros chiens
@@ -1383,7 +1376,7 @@ b5acc98f	dans une chambre
 e00f352c	dans une armoire
 8420b0a5	dans la cuisine
 c31c9c64	au parc
-bec094de	Il a {0}.
+bec094de	Il y a {0}.
 e4d3aa1d	Il a…
 da7ad7a9	C’est…
 10915837	Ça commence par…
@@ -2007,8 +2000,6 @@ ca7ea144	Adulte : rendez l’étoile à l’enfant.
 2245d5ef	dans la boîte
 5da3f465	Grandes cibles : boutons et images plus grands, plus espacés
 a8fb4507	Regard ou pause
-e02ec606	Fais un monstre {0}{1}.
-766c7dff	Fais un monstre{0}.
 164337c8	A eu besoin d’un peu d’aide
 7ccf8a7c	Passe maintenant l’étoile à ton adulte.
 da5606c9	Piste des nombres{0}

@@ -30,6 +30,9 @@ longer exists, and reports (without failing) texts that are not translated yet: 
   `a` also de), `nom` subject with its article (de), `to` / `in` / `by` a place with its preposition, `gen`
   after a negative (sl), `one`, `many`, `des`, `big`, `small`, `two`, `plural`, `as`, `other`, `no`: see where
   sentences.tsv uses them. A capital (`{0:Acc}`) starts the sentence; `{0:Word}` is the word unchanged.
+  `with` “with …” or “without …” with its preposition (sl `rogovi` → `z rogovi`), `your`, `every`, `get` something
+  to buy, `of` what someone is afraid of, `into` / `onto`, `when` a body clue as a clause, `helps`, `monster`
+  the monster’s colour, `eins` one of it as the subject (de), `go` a direction (de), `body` (es).
   If a word has no such form, the app shows the plain sentence from `01–08.tsv` (with its colon), so both
   versions need to be right. `npm run test:i18n:natural` plays the games and lists any word without a form.
 - `i18n/<code>/08.tsv`: the market stall, the puppet show and the page description (`src/data/page.js`).

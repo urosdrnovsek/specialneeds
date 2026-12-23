@@ -103,8 +103,8 @@ function inflect(value, form) {
   if (!m) return null;
   const w = m[2].replace(/\u00ad/g, '');
   // {0:Word}: the word as it is, with a capital at the start of a sentence.
-  let out =
-    form === 'Word' ? w : (forms[w] || forms[w.toLowerCase()])?.[form[0].toLowerCase() + form.slice(1)];
+  const known = forms[w] || forms[w.toLowerCase()] || forms[w.slice(0, 1).toLowerCase() + w.slice(1)];
+  let out = form === 'Word' ? w : known?.[form[0].toLowerCase() + form.slice(1)];
   if (!out) return null;
   if (form[0] !== form[0].toLowerCase()) out = out[0].toUpperCase() + out.slice(1);
   return value instanceof Raw ? new Raw(m[1] + esc(out) + m[3]) : m[1] + out + m[3];

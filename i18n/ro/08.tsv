@@ -103,3 +103,52 @@ f2321ce4	pătrate chihlimbar
 a144d703	triunghiuri roz cu vârful în sus
 2f7dcc96	indică {d}
 f23c8362	Vreau {0}
+219136fe	sticlă albastră
+f2ef5570	rucsac albastru
+987b47e4	șapcă albastră
+57d6b4e5	sticlă roșie
+4dc40d04	rucsac roșu
+fe08e316	șapcă roșie
+72ae0c0f	sticlă verde
+830c7b25	rucsac verde
+bc4e0153	șapcă verde
+8980bf18	{0}, model: {1}
+4a029b32	triunghi chihlimbar
+b424d30c	cerc chihlimbar
+1cc3cbb1	pătrat chihlimbar
+c1974f80	romb chihlimbar
+a86aa45c	triunghi turcoaz
+32b92979	cerc turcoaz
+47416dd4	pătrat turcoaz
+1ec3b042	romb turcoaz
+5defe9e7	triunghi roz
+68ec52e4	cerc roz
+b051e568	pătrat roz
+122bd228	romb roz
+c2ddcb3e	doi ochi
+be758ff0	trei ochi
+69ecbcde	picioare scurte
+d1b35b33	picioare lungi
+c5aa9ffd	un corp roșu
+b5757948	un corp albastru
+4c90a489	un corp verde
+cabd9cf1	un corp mov
+c0f4379d	un corp gri
+96d0dcd2	Fă un monstru {0}.
+77cbc01c	Fă un monstru {0}: {1}.
+e9118118	Fă un monstru {0}: {1} și {2}.
+570520ac	Fă un monstru: {0}.
+18945e72	Fă un monstru: {0} și {1}.
+3c89970f	Fă un monstru: {0}, {1} și {2}.
+2f3628ec	{"one":"{n} măr","few":"{n} mere","other":"{n} de mere"}
+fb35a95f	{"one":"{n} banană","few":"{n} banane","other":"{n} de banane"}
+5e9913e3	{"one":"{n} pizza","few":"{n} pizze","other":"{n} de pizze"}
+d4975bd9	{"one":"{n} biscuit","few":"{n} biscuiți","other":"{n} de biscuiți"}
+061e2af3	{"one":"{n} ou","few":"{n} ouă","other":"{n} de ouă"}
+b9c849a5	{"one":"{n} felie de pâine prăjită","few":"{n} felii de pâine prăjită","other":"{n} de felii de pâine prăjită"}
+e24bd2f2	{"one":"{n} morcov","few":"{n} morcovi","other":"{n} de morcovi"}
+3b32c19d	{"one":"{n} suc","few":"{n} sucuri","other":"{n} de sucuri"}
+1fe42491	{"one":"{n} căpșună","few":"{n} căpșuni","other":"{n} de căpșuni"}
+5c0c04e4	{"one":"{n} brânză","few":"{n} brânzeturi","other":"{n} de brânzeturi"}
+fc118a44	și {0}
+a2d87bde	„{0}” nu merge pe firul „{1}”.

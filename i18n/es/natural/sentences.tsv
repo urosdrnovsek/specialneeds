@@ -1,6 +1,7 @@
 # Natural sentences: id<TAB>text. {0:acc} asks for a form of the word put in (forms.tsv). See i18n/GLOSSARY.md.
 004411d8	Eso es {0:the}. Yo te pedí {1:the}.
 076eb912	No, quiero {0:the}. ¡Uy! Perdona, aquí tienes {1:the}.
+076fe746	{0:The} no suele estar {1}.
 0778cf19	«Pon {0:the} {1}».
 07c9c050	Osito te ha dado {0:the}
 08e21cad	Cuenta {0:the}.
@@ -9,20 +10,28 @@
 0cb20f33	{0:The} cuesta {1}. Pon monedas en la bandeja hasta tener {2} y luego toca la caja.
 0d5bac9f	Pásame {0:the}, por favor.
 0d8e6a98	{0}, justo. ¡{1:The} ya es para ti!
+118c6592	Es {1:a}. ¿Y {0}? ¡Pues no!
 16c5407f	{0:The} para ti
+18945e72	Haz un monstruo {0:with} y {1:with}.
+19589d5f	{0} Yo soy un monstruo {1:with}.
 1be602e2	{toy:the}
 2037311c	{0} ya tiene {1:a}.
 24be6e07	Sí, {0:the} también está bien. ¡Aquí tienes!
 28c31f62	Luego el robot va {0:go}. Añade esa flecha.
 29db8bd5	No, quiero {0:the}
 2c259640	Verde significa: ¡hazlo! Pon {0:the} {1}.
+2c9a372a	{0}. {1:Word}: ya en calma.
+2cd3d8fc	Te has pasado del presupuesto. Cambia {0:the} por algo más barato.
 2f24a9e3	Añadir {0:a}
 309fa1b5	{0:The} no va con {1:the}. ¿Dónde va?
 336d00e3	Osito: «{0:A} para {1}».
 35fab14f	Quitar {0:a}
 370d8f0a	{0}: cógelo y luego toca {1:the}
+3a686aac	{0:Helps} {1:when}.
 3c652025	¿Terminado? Osito guarda {t:the}… ¡pero tú todavía quieres seguir!
+3c89970f	Haz un monstruo {0:with}, {1:with} y {2:with}.
 3d4ea816	Osito te ha dado {0:the}. Tú pediste {1:the}.
+3fe26674	«{0}» es para otra señal. ¿Qué ayuda {1:when}?
 41bd1dcf	{0:The} está {1:in}.
 43c871f4	Pon {0:a} en cada hueco.
 45430aca	{0}: Sam lo siente {1:in}.
@@ -38,14 +47,21 @@
 500ff250	Eso es {0:the}. Mira otra vez el dibujo.
 51c7e110	¿Quién necesita {0:the}?
 55a4c2b6	Eso es {0:the}. Veo algo {1}.
+570520ac	Haz un monstruo {0:with}.
 5752da17	{0}{1}. Toca {2:the} y luego toca una planta.
+57dc61be	{0} tiene miedo {1:of} y quiere {2}. Construye una escalera valiente: el paso más pequeño abajo y el más grande arriba.
 5abc0942	Osito miraba por la ventana: vio que lo pusiste {0:in}. Ver es saber.
+5b23f8d0	Con esa descripción encajan {0} cosas. La oficina ha traído {1:a}.
 5bc21f44	{0} Osito te da… ¿{1:the}?
+5d1189d7	La oficina ha traído {0:a}.
 61db8c77	 tiene {0:a}
+63204e0f	El pedido es un monstruo {0:with}. Cambia {1:the}.
+632248eb	«{0:Word}» no va {1:onto}. ¿Dónde lo sentiría Sam?
 635b2bc6	{0} {1:the} {2}
 635f75d5	Pon {0} {1} {2:in}. Luego toca «Comprobar».
 6407b54e	Todos tienen {0:a}: {1} personas, {2} {3}.
-676ff250	Al plan todavía le falta {0:a}.
+670b7074	{thing:get}
+676ff250	Al plan todavía le falta {0:get}.
 68c7f956	Toca {0:the}.
 6a581afb	Aquí solo hay {0:a}. {1}
 6b2cb6cd	Osito dejó {0:the} {1:in} y salió a jugar. 
@@ -55,6 +71,7 @@
 75b43d2e	{0}: «¡Todavía necesito {1:a}!»
 75fef1da	{0} vio que lo pusiste {1:in}. {2} sabe que está allí.
 77b22fe6	Da {0:a} a cada persona. Luego comprueba: ¿todos tienen?
+77cbc01c	Haz un monstruo {0} {1:with}.
 7c4b3c31	¿Dónde está {0:other}? Aquí.
 7d4b0039	{0} dice: «Pon {1:the} {2}». ¡Mira la luz!
 7e39f29b	 Da {0:the}.
@@ -63,16 +80,21 @@
 831d1b9f	{0} no es suficiente. {1:The} cuesta {2}.
 83693d82	¿Encuentras {0:the}?
 8938f4cc	Ahora toca {0:the}.
+8980bf18	{0} {1:with}
+8e53dbce	Sam – {0:body}{1}
 91d242d9	Pinta los cuadrados que en la tarjeta son {0:plural}.
 9218102e	{0} dejó {1:the} {2:in} y se fue a comer. 
 92cf4c1d	{0} vio {1:the} por última vez {2:in}{3}. {4} cree que sigue allí.
 93410b26	{0} miraba por la ventana y vio que lo pusiste {1:in}. Ver es saber.
-93fb09d3	{0}: Sam lo siente {1:in}.
+93fb09d3	{0:Word}: Sam lo siente {1:in}.
 976d1157	Llévale {0:the} a Osito.
 9b7525b7	Lleva {0:the} {1:to}.
 9f130179	Osito te ha dado {0:the}. ¿Es lo que querías?
 a0687165	Dale {0:the} a Osito.
+a15f1687	{0:The} no tiene {1:no}.
 a1d0c1e9	{0:A} vuelve al armario.
+a269e97a	{thing:The} es {group}.
+a5a37213	{0:The} no es {1}.
 a95b7153	{0} pidió {1:the}, no {2:the}.
 aa1df6ef	¿Dónde siente Sam {0:the}?
 aaf5f394	{0}{1}Mueve {2:the} a otro sitio.
@@ -90,6 +112,7 @@ cc5845c7	Mira {0:the}. Revisa un sitio cada vez: izquierda y luego derecha.
 cce7dc4b	{0}: toca la siguiente parte o arrastra ahí {1:the}.
 cd456719	La lista dice: {0}. Mete {1:the} en la mochila.
 cdffda60	{0:The} va {1:to}.
+d074fe40	Bostezo… El pedido es un monstruo {0:with}.
 d0bfa4b3	Osito vuelve a estar tranquilo. {0:The} y las respiraciones lentas le han ayudado. Enséñale a tu adulto qué te ayuda.
 d1aceaf3	{0} miró {1:in}, donde {2} lo vio por última vez. {3} no te vio moverlo.
 d35cd26b	Osito miró {0:in}, donde lo vio por última vez. No te vio moverlo.
@@ -97,14 +120,17 @@ d369f042	Construimos {1:a}. No necesitamos {0:the}.
 d4e02f71	{0:The} no está en la lista.
 d6448e31	Toca {0:the} para coger {1:the} y luego toca otro sitio.
 d70b6968	{0:The} va con {1:the}.
-d9ecabd0	Todavía necesitas {0:a}. Prueba algo barato.
+d7a36764	¡Aquí tienes {0:your}!
+d9ecabd0	Todavía necesitas {0:get}. Prueba algo barato.
 db090daf	{0} lo vio. Ahora {1} se va al comedor y ya no ve nada. Mueve otra vez {2:the}.
+dd1404d3	Lo tuyo es {v:a}. Pon «{v}» en la descripción.
 df17c190	Ahí no: lo pusiste {0:in}.
 df32606d	{0:A} más del armario.
 e316c216	Toca {0:the} para coger la herramienta.
 e3701e32	¡Sí! {0} cree que sigue {1:in}. {2} no te vio moverlo. Ahora enséñale a {3} dónde está.
 e3f7de84	{0}{1}. Toca {2:the} y luego toca una parte.
 e61da78f	¡Vamos a construir {0:a}! Sigue el plan: paso 1, 2, 3, 4.
+e9118118	Haz un monstruo {0} {1:with} y {2:with}.
 eb8c0b6e	Poner con {0:the}
 ebc736ab	{0} todavía necesita {1:a}.
 ec3f8cc8	¿Dónde va {0:the}?
@@ -114,6 +140,7 @@ f23c8362	Quiero {0:the}
 f2954ae1	tiene {0:a}
 f3462a84	Eso es {0:one}. Buscamos {1:des}.
 f7ced32d	¿Dónde vas a poner {1:the} {0}?
+fc118a44	y {0:the}
 fd6a6569	Todos en la mesa de Osito tienen {0:a}. Ahora prepara tú la siguiente mesa.
 fe862f53	Las tres cosas están guardadas: {0:the}, {1:the} y {2:the}.
 ff931569	Encuentra {0:many}

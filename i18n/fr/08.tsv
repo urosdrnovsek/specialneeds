@@ -103,3 +103,52 @@ f2321ce4	carrés ambre
 a144d703	triangles roses pointés vers le haut
 2f7dcc96	pointe {d}
 f23c8362	Je veux {0}
+219136fe	gourde bleue
+f2ef5570	sac à dos bleu
+987b47e4	casquette bleue
+57d6b4e5	gourde rouge
+4dc40d04	sac à dos rouge
+fe08e316	casquette rouge
+72ae0c0f	gourde verte
+830c7b25	sac à dos vert
+bc4e0153	casquette verte
+8980bf18	{0}, motif : {1}
+4a029b32	triangle ambre
+b424d30c	cercle ambre
+1cc3cbb1	carré ambre
+c1974f80	losange ambre
+a86aa45c	triangle bleu canard
+32b92979	cercle bleu canard
+47416dd4	carré bleu canard
+1ec3b042	losange bleu canard
+5defe9e7	triangle rose
+68ec52e4	cercle rose
+b051e568	carré rose
+122bd228	losange rose
+c2ddcb3e	deux yeux
+be758ff0	trois yeux
+69ecbcde	jambes courtes
+d1b35b33	jambes longues
+c5aa9ffd	un corps rouge
+b5757948	un corps bleu
+4c90a489	un corps vert
+cabd9cf1	un corps violet
+c0f4379d	un corps gris
+96d0dcd2	Fais un monstre {0}.
+77cbc01c	Fais un monstre {0} : {1}.
+e9118118	Fais un monstre {0} : {1} et {2}.
+570520ac	Fais un monstre : {0}.
+18945e72	Fais un monstre : {0} et {1}.
+3c89970f	Fais un monstre : {0}, {1} et {2}.
+2f3628ec	{"one":"{n} pomme","other":"{n} pommes"}
+fb35a95f	{"one":"{n} banane","other":"{n} bananes"}
+5e9913e3	{"one":"{n} pizza","other":"{n} pizzas"}
+d4975bd9	{"one":"{n} biscuit","other":"{n} biscuits"}
+061e2af3	{"one":"{n} œuf","other":"{n} œufs"}
+b9c849a5	{"one":"{n} toast","other":"{n} toasts"}
+e24bd2f2	{"one":"{n} carotte","other":"{n} carottes"}
+3b32c19d	{"one":"{n} jus","other":"{n} jus"}
+1fe42491	{"one":"{n} fraise","other":"{n} fraises"}
+5c0c04e4	{"one":"{n} fromage","other":"{n} fromages"}
+fc118a44	et {0}
+a2d87bde	« {0} » ne va pas sur le fil « {1} ».

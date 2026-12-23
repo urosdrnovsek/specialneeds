@@ -2,48 +2,75 @@
 Medo	acc=Medu	to=k Medi
 autić	acc=autić
 auto	acc=auto
+bacanje obruča	acc=bacanje obruča
 balon	acc=balon
+baloni	acc=balone
 banana	acc=bananu
+bez rogova	with=bez rogova
+bez šešira	with=bez šešira
 bijelo jaje	acc=bijelo jaje
 bilježnica za crtanje	acc=bilježnicu za crtanje
+bingo	acc=bingo
 boca	acc=bocu
 boca za vodu	acc=bocu za vodu
+boja	acc=boju
 brodić	acc=brodić
-brzi otkucaji srca	acc=brze otkucaje srca
+brzi otkucaji srca	acc=brze otkucaje srca	when=kad srce brzo kuca
 bubanj	acc=bubanj
 cipela	acc=cipelu
-crvena	acc=crvenu	as=crven	plural=crveni	two=crvene
+crvena	acc=crvenu	as=crven	monster=crveno	plural=crveni	two=crvene
+crvena boca s prugama	acc=crvenu bocu s prugama	your=tvoja crvena boca s prugama
+crvena boca s točkicama	acc=crvenu bocu s točkicama	your=tvoja crvena boca s točkicama
+crvena boca sa zvijezdama	acc=crvenu bocu sa zvijezdama	your=tvoja crvena boca sa zvijezdama
 crvena kutija	acc=crvenu kutiju	in=u crvenoj kutiji	to=u crvenu kutiju
 crvena lopta	des=crvene lopte	many=sve crvene lopte	one=crvena lopta
 crvena mjesec	des=crvene mjesece	many=sve crvene mjesece	one=crveni mjesec
 crvena srce	des=crvena srca	many=sva crvena srca	one=crveno srce
 crvena zvijezda	des=crvene zvijezde	many=sve crvene zvijezde	one=crvena zvijezda
+crvena šilterica s prugama	acc=crvenu šiltericu s prugama	your=tvoja crvena šilterica s prugama
+crvena šilterica s točkicama	acc=crvenu šiltericu s točkicama	your=tvoja crvena šilterica s točkicama
+crvena šilterica sa zvijezdama	acc=crvenu šiltericu sa zvijezdama	your=tvoja crvena šilterica sa zvijezdama
+crveni ruksak s prugama	acc=crveni ruksak s prugama	your=tvoj crveni ruksak s prugama
+crveni ruksak s točkicama	acc=crveni ruksak s točkicama	your=tvoj crveni ruksak s točkicama
+crveni ruksak sa zvijezdama	acc=crveni ruksak sa zvijezdama	your=tvoj crveni ruksak sa zvijezdama
 crveni sanduk	acc=crveni sanduk	in=u crvenom sanduku	to=u crveni sanduk
 crveni žeton	acc=crveni žeton
+crveno tijelo	with=s crvenim tijelom
 cvijet	acc=cvijet
 deka	acc=deku
 donja polica	acc=donju policu
 drvena daska	acc=drvenu dasku
+dršku	no=drške
 duga crvena	acc=dugu crvenu
 duga plava	acc=dugu plavu
 duga zelena	acc=dugu zelenu
 duga žuta	acc=dugu žutu
+duge noge	with=s dugim nogama
+dva oka	with=s dva oka
 džepna svjetiljka	acc=džepnu svjetiljku
 fenjer	acc=fenjer
 flaster	acc=flaster
 foto album	acc=foto album
 fotoaparat	acc=fotoaparat
+glasno sušilo za ruke	of=glasnog sušila za ruke
 gornja polica	acc=gornju policu
+govorenje u razredu	of=govoriti u razredu
+gumbe	no=gumba
 haljina	acc=haljinu
-hrana	acc=hranu
+hladna voda	helps=hladna voda pomaže
+hrana	acc=hranu	get=hranu
 hvataljka	acc=hvataljku	one=jednu hvataljku
-igra	acc=igru
+igra	acc=igru	get=igru
 igračke	acc=igračke
+ispruži prste	helps=ispružiti prste pomaže
 jabuka	acc=jabuku
 jagoda	acc=jagodu
 jaje	acc=jaje	big=veliko jaje	one=jedno jaje	small=malo jaje
+jantarni kvadrati	every=jantarne kvadrate
+jantarni trokuti okrenuti prema gore	every=jantarne trokute okrenute prema gore
 japanka	acc=japanku
-jastuk	acc=jastuk
+jastuk	acc=jastuk	no=jastuka
+jedno oko	with=s jednim okom
 jedro	acc=jedro
 kabanica	acc=kabanicu
 kalup za pijesak	acc=kalup za pijesak
@@ -57,19 +84,25 @@ keks	acc=keks
 kist	acc=kist
 kišobran	acc=kišobran
 klada	acc=kladu
-klecava koljena	acc=klecava koljena
+klecava koljena	acc=klecava koljena	when=kad koljena klecaju
 ključ	acc=ključ
 knjiga	acc=knjigu
 kofer	acc=kofer
+kokice	acc=kokice
+kolačići	acc=kolačiće
 kompas	acc=kompas
+konfeti	acc=konfete
 konjić igračka	acc=konjića igračku
+koru	no=kore
 kotač	acc=kotač
+kotače	no=kotača
 košara	acc=košaru	by=kraj košare	in=u košari	to=u košaru
 krastavac	acc=krastavac	big=velik krastavac	one=jedan krastavac	small=mali krastavac
 kratka crvena	acc=kratku crvenu
 kratka plava	acc=kratku plavu
 kratka zelena	acc=kratku zelenu
 kratka žuta	acc=kratku žutu
+kratke noge	with=s kratkim nogama
 kravica igračka	acc=kravicu igračku
 krevet	acc=krevet	by=kraj kreveta	to=na krevet
 krov igračka	acc=krov igračku
@@ -85,14 +118,18 @@ kutija za jaja	to=u kutiju za jaja
 kutija za užinu	acc=kutiju za užinu
 kuća	acc=kuću
 kućica na drvetu	acc=kućicu na drvetu
+kušanje nove hrane	of=kušati novu hranu
+lampice	acc=lampice
 lav	acc=lava
-leptirići u trbuhu	acc=leptiriće u trbuhu
-lice	in=na licu
+leptirići u trbuhu	acc=leptiriće u trbuhu	when=kad su u trbuhu leptirići
+lice	in=na licu	onto=na lice
 likovna grupa	acc=likovnu grupu
+limunada	acc=limunadu
 ljepilo	acc=ljepilo
 ljepljiva traka	acc=ljepljivu traku
 ljestve	acc=ljestve
-ljubičasta	acc=ljubičastu	as=ljubičast	plural=ljubičasti	two=ljubičaste
+ljubičasta	acc=ljubičastu	as=ljubičast	monster=ljubičasto	plural=ljubičasti	two=ljubičaste
+ljubičasto tijelo	with=s ljubičastim tijelom
 lopatica	acc=lopaticu
 lopta	acc=loptu
 lopta za plažu	acc=loptu za plažu
@@ -105,63 +142,92 @@ maramica	acc=maramicu
 maslac	acc=maslac	big=velik maslac	one=jedan maslac	small=mali maslac
 mače	acc=mače
 medvjedić	acc=medvjedića
+milkšejkovi	acc=milkšejkove
 mjesec	acc=mjesec
 mlijeko	acc=mlijeko	big=veliko mlijeko	one=jedno mlijeko	small=malo mlijeko
+mrak	of=mraka
 mrkva	acc=mrkvu
 naočale za plivanje	acc=naočale za plivanje
 naranča	acc=naranču
-noge	in=u nogama
+noge	acc=noge	in=u nogama	onto=na noge
 oblaci	acc=oblaci	to=prema oblacima
 obruč	acc=obruč	to=u obruč
 odjeća	acc=odjeću
 odvijač	acc=odvijač
+ograda	into=u ogradu
 okvir	to=u okvir
 olovka	acc=olovku
 ovčica igračka	acc=ovčicu igračku
+oči	acc=oči
+oštri zubi	with=s oštrim zubima
 patka	acc=patku
 patkica	acc=patkicu
+perje	no=perja
 pero	acc=pero
 piknik	acc=piknik
-piće	acc=piće
+pizza	acc=pizzu
+piñata	acc=piñatu
+piće	acc=piće	get=piće
 pjenjača	acc=pjenjaču	one=jednu pjenjaču
-plava	acc=plavu	as=plav	plural=plavi	two=plave
+plava	acc=plavu	as=plav	monster=plavo	plural=plavi	two=plave
+plava boca s prugama	acc=plavu bocu s prugama	your=tvoja plava boca s prugama
+plava boca s točkicama	acc=plavu bocu s točkicama	your=tvoja plava boca s točkicama
+plava boca sa zvijezdama	acc=plavu bocu sa zvijezdama	your=tvoja plava boca sa zvijezdama
 plava kutija	acc=plavu kutiju	in=u plavoj kutiji	to=u plavu kutiju
 plava lopta	des=plave lopte	many=sve plave lopte	one=plava lopta
 plava mjesec	des=plave mjesece	many=sve plave mjesece	one=plavi mjesec
 plava srce	des=plava srca	many=sva plava srca	one=plavo srce
 plava zvijezda	des=plave zvijezde	many=sve plave zvijezde	one=plava zvijezda
+plava šilterica s prugama	acc=plavu šiltericu s prugama	your=tvoja plava šilterica s prugama
+plava šilterica s točkicama	acc=plavu šiltericu s točkicama	your=tvoja plava šilterica s točkicama
+plava šilterica sa zvijezdama	acc=plavu šiltericu sa zvijezdama	your=tvoja plava šilterica sa zvijezdama
+plavi ruksak s prugama	acc=plavi ruksak s prugama	your=tvoj plavi ruksak s prugama
+plavi ruksak s točkicama	acc=plavi ruksak s točkicama	your=tvoj plavi ruksak s točkicama
+plavi ruksak sa zvijezdama	acc=plavi ruksak sa zvijezdama	your=tvoj plavi ruksak sa zvijezdama
 plavi sanduk	acc=plavi sanduk	in=u plavom sanduku	to=u plavi sanduk
 plavi žeton	acc=plavi žeton
+plavo tijelo	with=s plavim tijelom
 pleh za kolačiće	to=na pleh za kolačiće
 plivanje	acc=plivanje
 plišani medvjedić	acc=plišanog medvjedića
-prsa	in=u prsima
+polagani udisaji	helps=polagani udisaji pomažu
+prsa	in=u prsima	onto=na prsa
+pruge	with=s prugama
 prva biljka	acc=prvu biljku
 rajčica	acc=rajčicu	big=veliku rajčicu	one=jednu rajčicu	small=malu rajčicu
 rampa	acc=rampu	to=na rampu
+rogovi	acc=rogove	with=s rogovima
 rukavica	acc=rukavicu
 rukavica s jednim prstom	acc=rukavicu s jednim prstom
-ruke	in=u rukama
+ruke	in=u rukama	onto=na ruke
 ruksak	acc=ruksak
 ručnik	acc=ručnik
 ružičasti kolačić	acc=ružičasti kolačić
+ružičasti rombovi	every=ružičaste rombove
+ružičasti trokuti okrenuti prema gore	every=ružičaste trokute okrenute prema gore
 sapun	acc=sapun
 sat	acc=sat
 sendvič	acc=sendvič
+sendviči	acc=sendviče
 sir	acc=sir
+sivo tijelo	with=sa sivim tijelom
 sjedalo	acc=sjedalo
+sjedni	helps=sjesti pomaže
+sjemenke	no=sjemenki
 sladoled	acc=sladoled
 sljez bombon	acc=sljez bombon
 slon	acc=slona
 slušalice	acc=slušalice
 smeđe jaje	acc=smeđe jaje
+smoothieji	acc=smoothieje
 snježni dan	acc=snježni dan
 sok	acc=sok
 splav	acc=splav
 spužva	acc=spužvu
 srednja biljka	acc=srednju biljku
 stablo	acc=stablo
-stisnute šake	acc=stisnute šake
+stijena	into=u stijenu
+stisnute šake	acc=stisnute šake	when=kad su šake stisnute
 stvari za kupaonicu	acc=stvari za kupaonicu
 sunce	acc=sunce
 sunčane naočale	acc=sunčane naočale
@@ -169,36 +235,61 @@ svijeća	acc=svijeću
 svjetiljka	acc=svjetiljku
 tanjur	acc=tanjur	to=na tanjur
 tava	acc=tavu
+tirkizni krugovi	every=tirkizne krugove
+tirkizni trokuti okrenuti prema dolje	every=tirkizne trokute okrenute prema dolje
 torta	acc=tortu
-trbuh	in=u trbuhu
-ukras	acc=ukras
+tost	acc=tost
+točkice	with=s točkicama
+transparent	acc=transparent
+trbuh	in=u trbuhu	onto=na trbuh
+tri oka	with=s tri oka
+ukras	acc=ukras	get=ukras
+usta	acc=usta
 uže	acc=uže
 valjak za tijesto	acc=valjak za tijesto	one=jedan valjak za tijesto
+veliki osmijeh	with=s velikim osmijehom
+veliki psi	of=velikih pasa
+vezice	no=vezica
 vilica	acc=vilicu
 vlakić	acc=vlakić
+voda na licu	of=vode na licu
 volan	acc=volan
 voštana bojica	acc=voštanu bojicu
 vreća za spavanje	acc=vreću za spavanje
-vruće lice	acc=vruće lice
+vruće lice	acc=vruće lice	when=kad je lice vruće
 zadnja biljka	acc=zadnju biljku
+zagrli medvjedića	helps=zagrliti medvjedića pomaže
 zdjela	acc=zdjelu
-zelena	acc=zelenu	as=zelen	plural=zeleni	two=zelene
+zelena	acc=zelenu	as=zelen	monster=zeleno	plural=zeleni	two=zelene
+zelena boca s prugama	acc=zelenu bocu s prugama	your=tvoja zelena boca s prugama
+zelena boca s točkicama	acc=zelenu bocu s točkicama	your=tvoja zelena boca s točkicama
+zelena boca sa zvijezdama	acc=zelenu bocu sa zvijezdama	your=tvoja zelena boca sa zvijezdama
 zelena salata	acc=zelenu salatu	big=veliku salatu	one=jednu salatu	small=malu salatu
+zelena šilterica s prugama	acc=zelenu šiltericu s prugama	your=tvoja zelena šilterica s prugama
+zelena šilterica s točkicama	acc=zelenu šiltericu s točkicama	your=tvoja zelena šilterica s točkicama
+zelena šilterica sa zvijezdama	acc=zelenu šiltericu sa zvijezdama	your=tvoja zelena šilterica sa zvijezdama
+zeleni ruksak s prugama	acc=zeleni ruksak s prugama	your=tvoj zeleni ruksak s prugama
+zeleni ruksak s točkicama	acc=zeleni ruksak s točkicama	your=tvoj zeleni ruksak s točkicama
+zeleni ruksak sa zvijezdama	acc=zeleni ruksak sa zvijezdama	your=tvoj zeleni ruksak sa zvijezdama
+zeleno tijelo	with=sa zelenim tijelom
 zid	acc=zid
 zmaj	acc=zmaja
 zvijezda	acc=zvijezdu
+zvijezde	with=sa zvijezdama
 čarapa	acc=čarapu
 čaša	acc=čašu
 čaša vode	acc=čašu vode
 čekić	acc=čekić
 čeona svjetiljka	acc=čeonu svjetiljku
 čep	acc=čep
+četiri noge	no=četiri noge
 četkica za zube	acc=četkicu za zube
 čizma	acc=čizmu
 šal	acc=šal
 šalica	acc=šalicu
 šampon	acc=šampon
 šetnja po kiši	acc=šetnju po kiši
+šešir	acc=šešir	with=sa šeširom
 šešir za sunce	acc=šešir za sunce
 šišarka	acc=šišarku
 škare	acc=škare

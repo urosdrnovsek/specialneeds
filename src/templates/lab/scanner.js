@@ -4,7 +4,7 @@
 // wrong tags, and the child fixes them. Holding a rule in mind while scanning, ignoring near misses,
 // and checking one’s own work: selective attention and self-monitoring.
 import { term } from '../../data/terms.js';
-import { tr, localize, trn, english } from '../../core/i18n.js';
+import { tr, localize, trn, english, N } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
@@ -31,6 +31,10 @@ const RULE_WORDS = {
   'pink-triangle-up': 'pink triangles pointing up'
 };
 localize(RULE_WORDS, '*');
+// One signal, read aloud: whole phrases again.
+(N('teal triangle'), N('teal circle'), N('teal square'), N('teal diamond'));
+(N('amber triangle'), N('amber circle'), N('amber square'), N('amber diamond'));
+(N('pink triangle'), N('pink circle'), N('pink square'), N('pink diamond'));
 
 export const icon = `<svg viewBox="0 0 64 64" aria-hidden="true" class="act-icon"><rect x="4" y="8" width="56" height="44" rx="6" fill="#0f2238" stroke="#2ec4b6" stroke-width="3"/><path d="M16 38L22 26L28 38Z" fill="#ffb347"/><circle cx="40" cy="32" r="6" fill="#2ec4b6"/><circle cx="22" cy="33" r="11" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="22" y="54" width="20" height="5" rx="2" fill="#2ec4b6"/></svg>`;
 
@@ -115,7 +119,7 @@ export default {
             data-act="tag"
             data-arg="${x.i}"
             aria-pressed="${tagged ? 'true' : 'false'}"
-            aria-label="${term(x.c)} ${term(x.s)}${x.s === 'triangle'
+            aria-label="${tr(`${x.c} ${x.s}`)}${x.s === 'triangle'
               ? ' ' + tr('pointing {d}', { d: term(x.d) })
               : ''}"
           >

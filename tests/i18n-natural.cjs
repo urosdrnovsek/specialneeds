@@ -24,6 +24,25 @@ const EXAMPLES = {
   sk: ['Nájdeš loptu?', 'Ťukni na plyšového macka.'],
   hr: ['Možeš li naći loptu?', 'Dodirni plišanog medvjedića.']
 };
+// A monster order and a lost thing: several words that change together.
+const ORDERS = {
+  sl: ['Naredi zeleno pošast s tremi očmi in brez rogov.', 'Okence je prineslo modro plastenko s črtami.'],
+  de: [
+    'Mach ein grünes Monster mit drei Augen und ohne Hörner.',
+    'Das Fundbüro hat eine blaue Flasche mit Streifen gebracht.'
+  ],
+  fr: [
+    'Fais un monstre vert avec trois yeux et sans cornes.',
+    'Le bureau a apporté une gourde bleue à rayures.'
+  ],
+  es: [
+    'Haz un monstruo verde con tres ojos y sin cuernos.',
+    'La oficina ha traído una botella azul de rayas.'
+  ],
+  ro: ['Fă un monstru verde cu trei ochi și fără coarne.', 'Biroul a adus o sticlă albastră cu dungi.'],
+  sk: ['Urob zelenú príšeru s tromi očami a bez rohov.', 'Okienko prinieslo modrú fľašu s pásikmi.'],
+  hr: ['Napravi zeleno čudovište s tri oka i bez rogova.', 'Šalter je donio plavu bocu s prugama.']
+};
 
 globalThis.__testLocales = Object.fromEntries(i18n.LANGS.map(l => [l, 1]));
 const vocab = fs.readFileSync(path.join(root, 'dist/vocabulary-data.js'), 'utf8');
@@ -35,6 +54,8 @@ globalThis.vocabularyData = JSON.parse(vocab.slice(vocab.indexOf('{'), vocab.las
   const { tr, useTexts, watchForms } = await import(src('core/i18n.js'));
   const { label } = await import(src('data/vocab.js'));
   // One language after another in the same page, as when a grown-up changes it: nothing may stay behind.
+  const { orderText } = await import(src('templates/fun/monster.js'));
+  const { thingName } = await import(src('templates/lab/lostdesk.js'));
   for (const lang of LANGS) {
     useTexts(lang, JSON.parse(i18n.localeJson(lang)));
     const missing = new Map(),
@@ -54,6 +75,11 @@ globalThis.vocabularyData = JSON.parse(vocab.slice(vocab.indexOf('{'), vocab.las
       if (m) broken.add(m[0] + ' in ' + String(v).slice(Math.max(0, m.index - 60), m.index + 40));
     };
     assert.deepEqual([tr(FIND, [label('ball')]), tr('Tap the {0}.', [label('teddy-bear')])], EXAMPLES[lang]);
+    const lost = thingName({ type: 'bottle', colour: 'blue', mark: 'stripes' });
+    assert.deepEqual(
+      [orderText({ colour: 'green', eyes: '3', horns: 'none' }), tr('The desk brought a {0}.', [lost])],
+      ORDERS[lang]
+    );
 
     for (const goal of GOALS.filter(g => g.template)) {
       const T = TEMPLATES[goal.template];

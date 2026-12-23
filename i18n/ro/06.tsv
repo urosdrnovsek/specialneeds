@@ -460,7 +460,7 @@ f7433141	Petrecerea e gălăgioasă și aglomerată. Lui Sam i se pare prea mult
 f0379ae4	Aici ({0}) nu e niciun semn de liniștit.
 626628da	pumnii strânși
 aa1df6ef	Unde simte Sam asta: {0}?
-c70824d7	La ce semn ajută {0}?
+c70824d7	La ce semn ajută „{0}”?
 5105ab7d	picioarele tremurânde
 57c72eda	Mai ia unul din dulap.
 61db8c77	: are: {0}
@@ -623,14 +623,9 @@ b21f9222	Acum mi-e cald și bine. Mulțumesc!
 138383c6	Da! Hai să ne jucăm cu mingea.
 06fdf888	Mmm, un sendviș. Mulțumesc!
 8e253411	ursuleț
-52074386	cu
-f4c667a4	{0} și {1}
-15cf35b9	{0} ochi
 19589d5f	{0} Am: {1}.
-fd473a53	picioare: {0}
 3ecb01a1	{0} Apoi trezește-l.
 c48647ae	⚡ Trezește-te!
-07e3ac34	un corp {0}
 da3e7755	un zâmbet mare
 0b07f307	o pălărie
 f28563a4	Culoare
@@ -641,7 +636,6 @@ f507c627	Se potrivește cu comanda. Trezește-l!
 29518d04	Picioare
 d121f470	Părțile monstrului
 8b89346e	Gură
-d5fe4cd3	fără {0}
 03314496	fără pălărie
 6f6c275a	fără coarne
 9076e26a	un ochi
@@ -686,8 +680,8 @@ bd111dcb	ouă
 bda42a3d	pizze
 e092848d	Robo-Bucătarul a făcut ce spunea mesajul tău. Mesaj clar, prieten fericit!
 08459ca9	Robo-Bucătarul a făcut:
-6cc6c7f4	Robo-Bucătarul a făcut: {0}. {1} spune: „Eu voiam: {2}.”
-1f5289d2	Robo-Bucătarul a făcut: {0}. {1} spune: „Mulțumesc!”
+6cc6c7f4	Robo-Bucătarul a făcut {0}. {1} spune: „Eu voiam {2}.”
+1f5289d2	Robo-Bucătarul a făcut {0}. {1} spune: „Mulțumesc!”
 6d852e58	Robo-Bucătar. Vorbește: spune mesajul
 bf20c89b	Scoate „{0}”. Atinge-l în mesaj.
 706d394f	Mesajul
@@ -794,7 +788,7 @@ a3b35c84	Limonadă
 2cd3d8fc	Peste buget. Schimbă asta cu ceva mai ieftin: {0}.
 e00dfac4	PESTE CU {0}
 294ae6ca	PLĂTIT ✔
-f8e4ecb5	Planul petrecerii! Ia: {0}. Cheltuiește cel mult {1}.
+f8e4ecb5	Planul petrecerii! Ia {0}. Cheltuiește cel mult {1}.
 2d8c5127	Piñata
 62a91401	Floricele
 1bc93c2a	Aruncarea inelelor
@@ -930,8 +924,7 @@ d3448a17	La sport ai fost ales ultimul într-o echipă.
 58fdfed4	Prietenul tău nu ți-a răspuns la mesaj de două ore.
 8c33491a	Prietena ta Maya a trecut pe lângă tine și nu ți-a făcut cu mâna.
 a8017997	Învățătorul s-a încruntat când îți citea lucrarea.
-f4937b9a	E al tău?
-fe4aa68d	{1}, culoare: {0}, cu {2}
+f4937b9a	Acesta e lucrul tău?
 5b23f8d0	Descrierii acesteia i se potrivesc {0} lucruri. Biroul a adus: {1}.
 4a5be0c7	{word}: atinge ca să-l scoți
 f8bafc70	Loc gol: {kind}
@@ -939,7 +932,7 @@ bbba8413	Găsit
 c127bbd4	Găsit: {thing}
 909f2521	Găsit!
 d7a36764	Iată lucrul tău: {0}!
-2e430196	Am pierdut: {1}, culoare: {0}, cu {2}. Puteți verifica, vă rog?
+2e430196	Pierdut: {1} Culoare: {0} Model: {2} Puteți verifica, vă rog?
 07bc6287	Asta e?
 75a7bf99	Pierdut
 91cc2e92	model
@@ -956,15 +949,15 @@ fcc9a3cc	Raftul cu obiecte pierdute
 42700649	Cuvinte pentru descriere
 19d05f45	Ai pierdut lucrul din imagine. Completează descrierea, apoi sună clopoțelul.
 11986fd5	Culoarea ta e {v}. Pune „{v}” în descriere.
-f8dba46d	Modelul tău e: {v}. Pune „{v}” în descriere.
+f8dba46d	Modelul tău e cu {v}. Pune „{v}” în descriere.
 6304c187	Descrierea ta avea toate detaliile, așa că biroul a găsit lucrul potrivit.
 dd1404d3	Lucrul tău e: {v}. Pune „{v}” în descriere.
-c167cab4	{0} la {1}.
-997fa442	{0} poate începe la {1}.
-16d6106f	{0} trebuie să fie {1}.
+c167cab4	„{0}” la {1}.
+997fa442	„{0}” poate începe la {1}.
+16d6106f	„{0}” trebuie să fie {1}.
 6de78f98	{0} min · {1}
-8a9cade1	{0} durează {1} minute și s-ar suprapune cu: {2}.
-8ae825f7	{0} durează {1} minute: ar trece de 7:00.
+8a9cade1	„{0}” durează {1} minute și s-ar suprapune cu „{2}”.
+8ae825f7	„{0}” durează {1} minute: ar trece de 7:00.
 68869fba	{0}, {1}–{2}
 173285c9	{0}: acum atinge o oră de început.
 cf3b667b	{0}: atinge ca să-l muți
@@ -991,7 +984,7 @@ e9cc832a	Antre­nament de fotbal
 d138b8b2	Vizita bunicii
 e4e86dcd	Teme
 32fb6e60	Fă o felicitare
-6acfe5f2	Mută: {0}. Ocupă timpul de care are nevoie altă sarcină. Atinge-o.
+6acfe5f2	Mută „{0}”: ocupă timpul de care are nevoie altă sarcină. Atinge cartonașul.
 8c233e5c	Fă-ți ghiozdanul pentru mâine
 f9ae4f82	Exersat la pian
 a50a5237	Planifică după-amiaza. Alege o sarcină, apoi o oră de început. Verifică regula fiecărei sarcini.
@@ -1013,12 +1006,12 @@ af5496dc	Scanare curată. Ai ținut minte regula și ți-ai verificat munca.
 024d9072	Misiune: marchează tot ce e: {0}. Apoi pornește verificarea.
 78e1790e	Regula
 470146e6	Verifică
-60a84f69	Scanare completă: toate găsite: {0}.
+60a84f69	Scanare completă: toate cele {0} găsite.
 2346a18e	Semnale
 30faa682	Marchează tot: {0}
 6b61e934	Marcate: {0}
 df87b8dc	Eticheta care strălucește nu respectă regula. Atinge-o ca s-o scoți.
-7e58333b	Acesta este: {0}. Marchează-l.
+7e58333b	Acesta este un {0}. Marchează-l.
 5aa6d881	: stea
 ed3e77c2	{0} · uită-te atent
 1eac5242	Stele: {0}
@@ -2007,8 +2000,6 @@ ca7ea144	Adult: dați steaua înapoi copilului.
 2245d5ef	în cutie
 5da3f465	Butoane mari: butoane și imagini mai mari, cu mai mult spațiu între ele
 a8fb4507	Privire sau oprire
-e02ec606	Fă un monstru {0}{1}.
-766c7dff	Fă un monstru{0}.
 164337c8	A avut nevoie de puțină îndrumare
 7ccf8a7c	Acum dă steaua adultului tău.
 da5606c9	Pistă cu numere{0}

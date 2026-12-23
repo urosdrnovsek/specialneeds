@@ -16,7 +16,6 @@ f4937b9a	 Is that yours?	src/templates/lab/lostdesk.js
 c6493241	 It is in {0}.	src/templates/changeplan.js
 75485aa7	 Try another bubble.	src/templates/explorer/comic.js
 2dccf9ec	 Which one do you think I meant?	src/templates/clarify.js
-52074386	 with 	src/templates/fun/monster.js
 71de1460	, {0} to {1}	src/templates/track.js
 f89cd0f9	, and {0} {1}	src/templates/fun/fairshare.js
 e62d466b	, calm now	src/templates/fun/bodyclues.js
@@ -48,6 +47,7 @@ ce44b0ea	… a word that rhymes with {0}	* src/templates/fun/frogs.js
 24483b14	· Asked for: {0}	src/templates/tenframe.js
 8d4125a0	· page {0} of {1}	src/templates/story.js
 76cd2036	“{0}” Can you do something about it, or let it float away?	src/templates/explorer/worries.js
+a2d87bde	“{0}” does not go on the thread “{1}”.	src/templates/more/wordweb.js
 74ff2299	“{0}” is a bigger step. It goes higher up the ladder.	src/templates/more/brave.js
 313968ab	“{0}” is a doing word: it goes in the green place.	src/templates/more/puppets.js
 50750b69	“{0}” is a smaller step. It goes lower down.	src/templates/more/brave.js
@@ -129,7 +129,6 @@ a34f3949	{0} · Teddy shows you	src/templates/model.js
 40b0d4fc	{0} · Your turn: do it for real	src/templates/model.js
 5aa46754	{0} {1} {2} is standing by a box on the floor and a window with curtains.	src/templates/missing.js
 5135d259	{0} {1} shared by {2}: {3} each{4}.	src/templates/fun/fairshare.js
-fe4aa68d	{0} {1} with {2}	src/templates/lab/lostdesk.js
 a03d500a	{0} {1}, added by {2}	src/templates/turns.js
 c6ac3db8	{0} {1}: take it back	src/templates/count.js
 0ef13eb6	{0} {1}! Teddy stopped again.	src/templates/ask.js
@@ -141,7 +140,6 @@ ee935c65	{0} {1}. Give {2} the {3}.	src/templates/fun/kindcafe.js
 9fa2a6df	{0} again	* src/templates/lab/wordlab.js
 03bf4d9a	{0} All tidy!	src/templates/more/lights.js
 2037311c	{0} already has a {1}.	src/templates/fun/enough.js
-f4c667a4	{0} and {1}	src/templates/fun/monster.js
 5213b084	{0} and {1} do not rhyme. Listen to the ends: {2}… {3}.	* src/templates/fun/frogs.js
 b765420f	{0} and {1} look alike, but they do not sound the same at the end: {2}… {3}.	* src/templates/fun/frogs.js
 257e3b6e	{0} and {1} make 10!	src/templates/tenframe.js
@@ -172,7 +170,6 @@ d2415f6d	{0} Compare	src/templates/barrier.js
 d5f43e09	{0} did not see it move, so {1} thought it was still in the old place. You worked out what {2} thought!	src/templates/more/teddylook.js
 a15f1687	{0} does not have {1}.	src/templates/more/wordweb.js
 310cb20a	{0} each{1}. Fair! Yum!	src/templates/fun/fairshare.js
-15cf35b9	{0} eyes	src/templates/fun/monster.js
 9478eb9d	{0} feels	src/templates/feel.js
 c5c27aae	{0} feels {1}. Look at the face.	src/templates/feel.js
 eae1eba2	{0} feels {1}. What could you do? Give {2} a kind card.	src/templates/feel.js
@@ -215,7 +212,6 @@ bf4e25b5	{0} is watching through the window! 	src/templates/more/teddylook.js
 85d89b3e	{0} left {1}. That is not enough for one more each. {2}	src/templates/fun/fairshare.js
 ca92ecd3	{0} left {1}. Then ring the bell to eat.	src/templates/fun/fairshare.js
 113f3571	{0} left in the tray	src/templates/fun/enough.js
-fd473a53	{0} legs	src/templates/fun/monster.js
 941a19f2	{0} Let it float away.	src/templates/explorer/worries.js
 55ad5ed8	{0} Let’s try something else.	src/templates/social.js
 a92c7d5e	{0} lines written	src/templates/thermo.js
@@ -287,6 +283,7 @@ b90327f8	{0} wants this one. Can you ask Teddy?	src/templates/explorer/stall.js
 12bcdcce	{0} What else could help?	src/templates/thermo.js
 c8ab5cca	{0} What will you do?	src/templates/missing.js
 b05a3018	{0} What would be kind?	src/templates/feel.js
+8980bf18	{0} with {1}	src/templates/lab/lostdesk.js
 e7c5d8ed	{0} wrongly	* src/templates/lab/wordlab.js
 2e93026f	{0} Yes, that one	src/templates/explorer/stall.js
 f71b6efd	{0} You were a good friend.	src/templates/feel.js
@@ -395,24 +392,34 @@ e386c59d	{"one":"{done} of {n} star","other":"{done} of {n} stars"}	src/screens/
 3191a691	{from} + {add}: {tens} × 10, then {ones} × 1. The snail lands on {to}.	src/templates/more/snail.js
 7b8525a7	{letter} (like {word})	src/screens/grown.js
 ef0c57d2	{list} and {last}	src/screens/play.js
+2f3628ec	{"one":"{n} apple","other":"{n} apples"}	src/templates/fun/robochef.js
+fb35a95f	{"one":"{n} banana","other":"{n} bananas"}	src/templates/fun/robochef.js
 290d566f	{n} breathes slowly and feels calmer.	src/templates/feel.js
+e24bd2f2	{"one":"{n} carrot","other":"{n} carrots"}	src/templates/fun/robochef.js
+5c0c04e4	{"one":"{n} cheese","other":"{n} cheeses"}	src/templates/fun/robochef.js
+d4975bd9	{"one":"{n} cookie","other":"{n} cookies"}	src/templates/fun/robochef.js
+061e2af3	{"one":"{n} egg","other":"{n} eggs"}	src/templates/fun/robochef.js
 0ac2b66b	{n} feels a bit better. A kind friend helps.	src/templates/feel.js
 449ec931	{n} feels safe again.	src/templates/feel.js
 648ff763	{n} got a present.	src/templates/feel.js
 1c0dcd77	{n} is playing with a puppy.	src/templates/feel.js
+3b32c19d	{"one":"{n} juice","other":"{n} juices"}	src/templates/fun/robochef.js
 c05b591d	{"one":"{n} pair","other":"{n} pairs"}	src/screens/grown.js
 e66f0fcf	{"one":"{n} picture","other":"{n} pictures"}	src/screens/grown.js
+5e9913e3	{"one":"{n} pizza","other":"{n} pizzas"}	src/templates/fun/robochef.js
 75c56891	{"one":"{n} short activity, then {treats}.","other":"{n} short activities, then {treats}."}	src/screens/grown.js
 9d78c0b6	{n} smiles even more. Fun is better together!	src/templates/feel.js
 8ef1392f	{"one":"{n} square is not like the card. Look again.","other":"{n} squares are not like the card. Look again."}	src/templates/fun/mosaic.js
 628b8d2b	{"one":"{n} square is still clear.","other":"{n} squares are still clear."}	src/templates/fun/mosaic.js
 33e44603	{"one":"{n} star","other":"{n} stars"}	src/screens/play.js
 51a5da2a	{"one":"{n} step","other":"{n} steps"}	src/screens/grown.js
+1fe42491	{"one":"{n} strawberry","other":"{n} strawberries"}	src/templates/fun/robochef.js
 24ff22b9	{"one":"{n} target in “{goal}” went well on the screen 3 times in a row. Check it in real life before you mark it as learned.","other":"{n} targets in “{goal}” went well on the screen 3 times in a row. Check them in real life before you mark them as learned."}	src/engine/progress.js
 854f89fe	{"one":"{n} task left to plan.","other":"{n} tasks left to plan."}	src/templates/lab/planner.js
 649f4bd1	{n} tells you all about it.	src/templates/feel.js
 39e5a2f6	{"one":"{n} tenth","other":"{n} tenths"}	src/templates/track.js
 33040328	{"one":"{n} thing","other":"{n} things"}	src/screens/grown.js
+b9c849a5	{"one":"{n} toast","other":"{n} toasts"}	src/templates/fun/robochef.js
 7d85c632	{"one":"{n} turn","other":"{n} turns"}	src/screens/grown.js
 5e17a067	{"one":"{n} turn in the last two weeks; {own} with no in-game hint.","other":"{n} turns in the last two weeks; {own} with no in-game hint."}	src/screens/grown.js
 63871b9b	{"one":"{n} turn in two weeks, {own} with no in-game hint","other":"{n} turns in two weeks, {own} with no in-game hint"}	src/screens/grown.js
@@ -476,7 +483,6 @@ daf2640d	3 o’clock, at the cinema in town.	src/templates/lab/chat.js
 545fd23c	8 members	src/templates/lab/chat.js
 86f7e437	a	src/data/goals.js
 b2d2f895	A {0} {1}! Now pass the turn star.	src/templates/turns.js
-07e3ac34	a {0} body	src/templates/fun/monster.js
 0d030df5	A {0}? Hmm, that is not what I said. I mumbled: you can ask me to say it again.	src/templates/clarify.js
 3792e942	A B C ✓	src/art/choices.js
 a96a2448	A bag of {0} {1}	src/templates/count.js
@@ -488,6 +494,7 @@ fe8c45f7	A birthday cake! Thank you!	src/templates/fun/kindcafe.js
 feeb46ba	A birthday party	src/templates/myday.js
 6010cd43	a bit	src/templates/myday.js
 8413bfb6	A blanket! A soft blanket on the grass.	src/templates/story.js
+b5757948	a blue body	src/templates/fun/monster.js
 00f2eb28	a box with sharp holes	src/templates/clarify.js
 86ef5d1f	A bunny suddenly hopped up to {n}!	src/templates/feel.js
 a4598212	A bus ride	src/templates/myday.js
@@ -506,6 +513,8 @@ d8f618a5	A friend gets hurt	src/templates/social.js
 7506b4ae	a fruit	src/templates/more/wordweb.js
 d702ab5e	A full row is 5, and {0} more. 	src/templates/tenframe.js
 9fedcb74	A game for talking about difference and the aids friends use; there is no study of this game itself.	src/data/goals.js
+4c90a489	a green body	src/templates/fun/monster.js
+c0f4379d	a grey body	src/templates/fun/monster.js
 6cf3a671	A grown-up check before playing	src/screens/play.js
 6fc02b45	A guess is not a mistake; asking is what this game practises. This is what happened on the screen; notice whether your child asks when they have not understood in real talk.	src/screens/grown.js
 f0d7c460	a handle	src/templates/more/wordweb.js
@@ -533,10 +542,12 @@ d545b898	A picture shows what happened (the dog chases the cat). The child build
 43e2a8c3	A plaster. That feels better. Thank you!	src/templates/fun/kindcafe.js
 39862f26	A prefix goes at the start.	* src/templates/lab/wordlab.js
 9c14203e	A puppy runs up. Sniff, sniff! The puppy wants a sandwich.	src/templates/story.js
+cabd9cf1	a purple body	src/templates/fun/monster.js
 f5631c09	a quiet book	src/templates/breakcard.js
 f5b8ccbd	A rainy day	src/data/words.js
 c38e5ff1	a rainy walk	src/templates/pack.js
 9c0fa095	A rainy walk	src/templates/story.js
+c5aa9ffd	a red body	src/templates/fun/monster.js
 a8447662	a rock	src/templates/explorer/map.js src/templates/fun/robot.js
 baf08994	A rolling pin makes dough flat. It is a long round roller.	src/templates/clarify.js
 6e373835	a salad	src/templates/clarify.js
@@ -626,7 +637,11 @@ a7053ea7	All three found at {0}. Great looking, explorer!	src/templates/explorer
 e0b032ee	All tidy! You checked the light before every move.	src/templates/more/lights.js
 7382b0b3	All your blocks are on the table	src/templates/barrier.js
 ef4bfd1e	amber	src/data/terms.js
+b424d30c	amber circle	src/templates/lab/scanner.js
+c1974f80	amber diamond	src/templates/lab/scanner.js
+1cc3cbb1	amber square	src/templates/lab/scanner.js
 f2321ce4	amber squares	src/templates/lab/scanner.js
+4a029b32	amber triangle	src/templates/lab/scanner.js
 fd0cbfad	amber triangles pointing up	src/templates/lab/scanner.js
 bf2e1bed	amber-square	src/data/goals.js
 cde0e496	amber-triangle-up	src/data/goals.js
@@ -637,6 +652,7 @@ c92ba01e	An empty plate	src/templates/fun/robochef.js
 8adf8845	An order card describes a monster (“a green monster with three eyes and no horns”). The child builds it from parts and wakes it up; the monster checks itself and says which part does not match the order. Ages 3–5 follow one describing word, 5–8 two, 8–12 three, including “no”.	src/data/goals.js
 9c92ad25	ancient	* src/data/goals.js
 cffa50a3	and	src/templates/follow.js src/templates/fun/robochef.js
+fc118a44	and {0}	src/templates/fun/robochef.js
 6963af2d	and {n} more	src/screens/play.js
 885cd2a5	{"one":"and 1 more word","other":"and {n} more words"}	src/screens/play.js
 64d3cf73	and let go	src/art/choices.js
@@ -817,7 +833,10 @@ af09f7ef	Blend the sounds into a word	* src/templates/worddetective.js
 f537647f	Blow out the candle.	src/templates/calm.js
 4c9a82ce	blue	src/data/terms.js
 7d44bc44	Blue	src/templates/tenframe.js
+f2ef5570	blue backpack	src/templates/lab/lostdesk.js
+219136fe	blue bottle	src/templates/lab/lostdesk.js
 02b79472	blue box	src/templates/more/teddylook.js
+987b47e4	blue cap	src/templates/lab/lostdesk.js
 b96d96e5	blue counter	src/templates/tenframe.js
 4e8bdbe3	blue counters	src/templates/tenframe.js
 1e18f4ec	blue crate	src/templates/more/teddylook.js
@@ -1401,6 +1420,9 @@ bc8a2f8c	grape	src/templates/fun/fairshare.js
 35c4cdb5	grapes	src/templates/fun/fairshare.js
 737c9cdc	Great idea! 🌋	src/templates/lab/chat.js
 bc74f4f0	green	src/data/terms.js
+830c7b25	green backpack	src/templates/lab/lostdesk.js
+72ae0c0f	green bottle	src/templates/lab/lostdesk.js
+bc4e0153	green cap	src/templates/lab/lostdesk.js
 2c259640	Green means do it: put the {0} {1}.	src/templates/more/lights.js
 81875aa3	Green: do it.	src/templates/more/lights.js
 7d1f8f91	grey	src/data/terms.js
@@ -1598,7 +1620,7 @@ bfa735b2	I spy something that {0}	src/templates/spy.js
 36add394	I tripped on the step. Look at my knee.	src/templates/fun/kindcafe.js
 6c34821c	I want	src/templates/ask.js src/templates/fun/robochef.js
 c5575583	I want … {0}.	src/templates/ask.js
-f23c8362	I want {0}	src/templates/ask.js
+f23c8362	I want {0}	src/templates/ask.js src/templates/fun/robochef.js
 8c403dd8	I was {0} with {1}.	src/templates/myday.js
 17448108	I was picked last today.	src/templates/lab/detective.js
 99bb0b53	I was tired	src/templates/myday.js
@@ -1839,6 +1861,7 @@ eaec43a9	Listens to an instruction with 1, 2 or 3 steps, keeps it in mind and do
 d01db5b8	LOL you were so bad	src/templates/lab/chat.js
 2689a5aa	lonely	src/data/goals.js
 bd3027fa	long	src/data/terms.js
+d1b35b33	long legs	src/templates/fun/monster.js
 b8db515e	Look	src/templates/help.js
 bc63bd57	Look {0}.	src/templates/missing.js
 50a54c8e	Look again: does this clue really prove the thought? It gives another explanation.	src/templates/lab/detective.js
@@ -1880,10 +1903,14 @@ e65fe20a	Looks carefully and checks	src/data/goals.js
 585ecb76	Lunch	src/templates/changeplan.js src/templates/myday.js
 a94431ee	Make	* src/templates/more/wordchain.js
 a30d1d5d	Make 10 with real things: 6 spoons on the table, how many more for 10?	src/data/goals.js
-e02ec606	Make a {0} monster{1}.	src/templates/fun/monster.js
+e9118118	Make a {0} monster with {1} and {2}.	src/templates/fun/monster.js
+77cbc01c	Make a {0} monster with {1}.	src/templates/fun/monster.js
+96d0dcd2	Make a {0} monster.	src/templates/fun/monster.js
 9d35a67f	Make a body outline on paper and mark where the child feels big feelings. Practise one calming idea when the child is already calm.	src/data/goals.js
 32fb6e60	Make a card	src/templates/lab/planner.js
-766c7dff	Make a monster{0}.	src/templates/fun/monster.js
+18945e72	Make a monster with {0} and {1}.	src/templates/fun/monster.js
+3c89970f	Make a monster with {0}, {1} and {2}.	src/templates/fun/monster.js
+570520ac	Make a monster with {0}.	src/templates/fun/monster.js
 51fcb247	Make a real picture checklist for the school bag and check it together each evening.	src/data/goals.js
 d525a6da	Make answering easier	src/screens/grown.js
 de9b104a	Make bead strings, or patterns with spoons and forks on the table.	src/data/goals.js
@@ -2041,7 +2068,6 @@ a9e4bf8c	Next sound. Push a counter into the next box. ({0})	* src/templates/sou
 a910125a	Next: {game}.	src/screens/play.js
 49242e1a	Night night, teddy bear. Shh!	src/templates/ask.js
 fd128635	no	src/data/goals.js
-d5fe4cd3	no {0}	src/templates/fun/monster.js
 7196ab4b	No {0} today: it goes in “Not today”.	src/templates/changeplan.js
 51f4f1d8	No {0} today. It goes in “Not today”.	src/templates/changeplan.js
 1ed6717c	No {0} today. What would you like to do instead?	src/templates/changeplan.js
@@ -2262,7 +2288,11 @@ b0f7f128	pink	src/data/terms.js
 54076359	Pink	src/templates/tenframe.js
 5b4e3f23	pink cake	src/templates/tenframe.js
 25557214	pink cakes	src/templates/tenframe.js
+68ec52e4	pink circle	src/templates/lab/scanner.js
+122bd228	pink diamond	src/templates/lab/scanner.js
 9a4246f3	pink diamonds	src/templates/lab/scanner.js
+b051e568	pink square	src/templates/lab/scanner.js
+5defe9e7	pink triangle	src/templates/lab/scanner.js
 a144d703	pink triangles pointing up	src/templates/lab/scanner.js
 7b616433	pink-diamond	src/data/goals.js
 eb4d6cca	pink-triangle-up	src/data/goals.js
@@ -2504,7 +2534,10 @@ f2be0d15	Real art materials with one thing left out: paint and paper without the
 efc38724	Recording… speak now	src/screens/grown.js
 78988010	red	src/data/terms.js
 cc9db3a7	Red	src/templates/tenframe.js
+4dc40d04	red backpack	src/templates/lab/lostdesk.js
+57d6b4e5	red bottle	src/templates/lab/lostdesk.js
 b51122d9	red box	src/templates/more/teddylook.js
+fe08e316	red cap	src/templates/lab/lostdesk.js
 c593ff0f	red counter	src/templates/tenframe.js
 5392922a	red counters	src/templates/tenframe.js
 f2faddf1	red crate	src/templates/more/teddylook.js
@@ -2684,6 +2717,7 @@ c6c5add5	She wasn’t wearing her glasses.	src/templates/lab/detective.js
 85aa3937	Shopping done! Teddy says thank you for helping.	src/templates/find.js
 a0f4ea7d	short	src/data/terms.js
 449f8877	Short cards for trying a game’s idea away from the screen, with real things. Read one, put the device down, and try it when it suits you both.	src/screens/grown.js
+69ecbcde	short legs	src/templates/fun/monster.js
 76c69c0e	Short, simple games with lots of pictures	src/core/age.js
 f82da2de	Shout “BOO!”	src/templates/feel.js
 39d13e0b	Shout at someone	src/templates/thermo.js
@@ -2965,7 +2999,11 @@ b141f0cf	Teaching word meanings directly and using them in play helps vocabulary
 7e4704df	Teaching word meanings directly, with pictures and repeated use, helps young children learn words (Marulis & Neuman, 2010).	src/data/goals.js
 a7df36c6	Teaching word meanings directly, with pictures, real things and repeated chances to use them, helps young children learn words (Marulis & Neuman, 2010, a review of 67 studies). The words still need to be used in everyday life.	src/data/goals.js
 03e06c4b	teal	src/data/terms.js
+32b92979	teal circle	src/templates/lab/scanner.js
 57b1a9aa	teal circles	src/templates/lab/scanner.js
+1ec3b042	teal diamond	src/templates/lab/scanner.js
+47416dd4	teal square	src/templates/lab/scanner.js
+a86aa45c	teal triangle	src/templates/lab/scanner.js
 9600314c	teal triangles pointing down	src/templates/lab/scanner.js
 a82a2a9d	teal-circle	src/data/goals.js
 81e74b11	teal-triangle-down	src/data/goals.js
@@ -3438,6 +3476,7 @@ e0c0a4ac	This pot has a seed. It needs water.	src/rewards/index.js
 2e0e2255	Those look the same. Look again.	src/templates/spotdiff.js
 6f8c37cb	Thought detective	src/data/goals.js
 b802f384	three	src/templates/fun/monster.js
+be758ff0	three eyes	src/templates/fun/monster.js
 52462209	Three slow breaths. Well done.	src/templates/calm.js
 f7935223	throw	src/data/goals.js
 8e3ed9d0	Throw a beanbag into a box.	src/templates/move.js
@@ -3535,6 +3574,7 @@ f99abcfa	twice	src/data/terms.js
 ad782ecd	two	src/templates/fun/monster.js
 6bcd1b60	two arms that pinch	src/templates/clarify.js
 88a7d604	Two cards, and the snail landed exactly on 100. Tens first, then ones!	src/templates/more/snail.js
+c2ddcb3e	two eyes	src/templates/fun/monster.js
 c4ad1c37	Two or three photos from today (or quick drawings), and a listener who was not there.	src/data/homecards.js
 403880c4	Two sets of the same few blocks (start with two each), and a book standing up between you.	src/data/homecards.js
 86a02e14	Two snacks your child likes and can have now.	src/data/homecards.js

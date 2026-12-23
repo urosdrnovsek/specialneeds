@@ -103,3 +103,52 @@ f2321ce4	jantárové štvorce
 a144d703	ružové trojuholníky otočené nahor
 2f7dcc96	ukazuje {d}
 f23c8362	Chcem {0}
+219136fe	modrá fľaša
+f2ef5570	modrý batoh
+987b47e4	modrá šiltovka
+57d6b4e5	červená fľaša
+4dc40d04	červený batoh
+fe08e316	červená šiltovka
+72ae0c0f	zelená fľaša
+830c7b25	zelený batoh
+bc4e0153	zelená šiltovka
+8980bf18	{0}, vzor: {1}
+4a029b32	jantárový trojuholník
+b424d30c	jantárový kruh
+1cc3cbb1	jantárový štvorec
+c1974f80	jantárový kosoštvorec
+a86aa45c	tyrkysový trojuholník
+32b92979	tyrkysový kruh
+47416dd4	tyrkysový štvorec
+1ec3b042	tyrkysový kosoštvorec
+5defe9e7	ružový trojuholník
+68ec52e4	ružový kruh
+b051e568	ružový štvorec
+122bd228	ružový kosoštvorec
+c2ddcb3e	dve oči
+be758ff0	tri oči
+69ecbcde	krátke nohy
+d1b35b33	dlhé nohy
+c5aa9ffd	červené telo
+b5757948	modré telo
+4c90a489	zelené telo
+cabd9cf1	fialové telo
+c0f4379d	sivé telo
+96d0dcd2	Urob príšeru. Farba: {0}.
+77cbc01c	Urob príšeru. Farba: {0}. Časti: {1}.
+e9118118	Urob príšeru. Farba: {0}. Časti: {1} a {2}.
+570520ac	Urob príšeru: {0}.
+18945e72	Urob príšeru: {0} a {1}.
+3c89970f	Urob príšeru: {0}, {1} a {2}.
+2f3628ec	{"one":"{n} jablko","few":"{n} jablká","other":"{n} jabĺk"}
+fb35a95f	{"one":"{n} banán","few":"{n} banány","other":"{n} banánov"}
+5e9913e3	{"one":"{n} pizzu","few":"{n} pizze","other":"{n} pízz"}
+d4975bd9	{"one":"{n} sušienku","few":"{n} sušienky","other":"{n} sušienok"}
+061e2af3	{"one":"{n} vajce","few":"{n} vajcia","other":"{n} vajec"}
+b9c849a5	{"one":"{n} hrianku","few":"{n} hrianky","other":"{n} hrianok"}
+e24bd2f2	{"one":"{n} mrkvu","few":"{n} mrkvy","other":"{n} mrkiev"}
+3b32c19d	{"one":"{n} džús","few":"{n} džúsy","other":"{n} džúsov"}
+1fe42491	{"one":"{n} jahodu","few":"{n} jahody","other":"{n} jahôd"}
+5c0c04e4	{"one":"{n} syr","few":"{n} syry","other":"{n} syrov"}
+fc118a44	a {0}
+a2d87bde	„{0}“ nepatrí na niť „{1}“.

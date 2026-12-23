@@ -4,7 +4,7 @@
 // budget, or something missing, and the till says so; a plan that works sets up the party table.
 // Adding prices, comparing with a limit and trading off choices: applied number skills and planning.
 import { term } from '../../data/terms.js';
-import { tr, localize } from '../../core/i18n.js';
+import { tr, lowerFirst, localize } from '../../core/i18n.js';
 import { html } from '../../core/html.js';
 import { picture } from '../../data/vocab.js';
 import { pickTarget } from '../../engine/session.js';
@@ -67,7 +67,7 @@ export default {
     const total = sum(t);
     if (total > t.limit) {
       const big = Object.values(t.basket).sort((a, b) => b.price - a.price)[0];
-      return tr`Over budget. Swap the ${big.name.toLowerCase()} for something cheaper.`;
+      return tr`Over budget. Swap the ${lowerFirst(big.name)} for something cheaper.`;
     }
     const cat = t.need.find(c => !t.basket[c]);
     if (cat) return tr`You still need a ${term(cat)}. Try a cheap one.`;

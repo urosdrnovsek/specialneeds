@@ -460,7 +460,7 @@ f7433141	Na zabavi je bučno i puno ljudi. Samu je svega previše. Gdje to osje�
 f0379ae4	Ovdje ({0}) nema znaka koji treba smiriti.
 626628da	stisnute šake
 aa1df6ef	Gdje Sam osjeća ovo: {0}?
-c70824d7	Kojem znaku pomaže {0}?
+c70824d7	Kod kojeg znaka pomaže „{0}”?
 5105ab7d	klecava koljena
 57c72eda	Uzmi još jedan iz ormara.
 61db8c77	: ima: {0}
@@ -623,14 +623,9 @@ b21f9222	Sad mi je toplo i ugodno. Hvala!
 138383c6	Da! Igrajmo se loptom zajedno.
 06fdf888	Njam, sendvič. Hvala!
 8e253411	medvje­dić
-52074386	:
-f4c667a4	{0} i {1}
-15cf35b9	{0} oka
 19589d5f	{0} Imam: {1}.
-fd473a53	noge: {0}
 3ecb01a1	{0} Zatim ga probudi.
 c48647ae	⚡ Probudi se!
-07e3ac34	{0} boja tijela
 da3e7755	veliki osmijeh
 0b07f307	šešir
 f28563a4	Boja
@@ -641,7 +636,6 @@ f507c627	Odgovara narudžbi. Probudi ga!
 29518d04	Noge
 d121f470	Dijelovi čudovišta
 8b89346e	Usta
-d5fe4cd3	{0}: ne
 03314496	bez šešira
 6f6c275a	bez rogova
 9076e26a	jedno oko
@@ -666,7 +660,7 @@ be1ce37c	Najprije odaberi posudicu s bojom.
 0fa09fb2	Sunce sja kroz tvoj prozor!
 07328ca4	Prozor odgovara kartici. Pusti sunce unutra!
 7cfa23fd	Tvoj prozor odgovara kartici, kvadratić po kvadratić.
-e4280830	{0} je gladan. Pogledaj narudžbu. Reci Robo-kuharu: složi poruku, zatim pritisni Govori.
+e4280830	{0} želi jesti. Pogledaj narudžbu. Reci Robo-kuharu: složi poruku, zatim pritisni Govori.
 5e327878	{0} – narudžba: {1}
 b69c5dbd	🔊 Govori
 0ca6802e	Dodaj „{0}”.
@@ -686,8 +680,8 @@ bd111dcb	jaja
 bda42a3d	pizze
 e092848d	Robo-kuhar je napravio ono što je rekla tvoja poruka. Jasna poruka, sretan prijatelj!
 08459ca9	Robo-kuhar je napravio:
-6cc6c7f4	Robo-kuhar je napravio: {0}. {1} kaže: „Htio sam: {2}.”
-1f5289d2	Robo-kuhar je napravio: {0}. {1} kaže: „Hvala!”
+6cc6c7f4	Robo-kuhar je napravio {0}. {1} kaže: „Želim {2}.”
+1f5289d2	Robo-kuhar je napravio {0}. {1} kaže: „Hvala!”
 6d852e58	Robo-kuhar. Govori: izgovori poruku
 bf20c89b	Izvadi „{0}”. Dodirni ga u poruci.
 706d394f	Poruka
@@ -794,7 +788,7 @@ a3b35c84	Limunada
 2cd3d8fc	Preko proračuna. Zamijeni ovo nečim jeftinijim: {0}.
 e00dfac4	PREKO ZA {0}
 294ae6ca	PLAĆENO ✔
-f8e4ecb5	Plan zabave! Kupi: {0}. Potroši najviše {1}.
+f8e4ecb5	Plan zabave! Kupi {0}. Potroši najviše {1}.
 2d8c5127	Piñata
 62a91401	Kokice
 1bc93c2a	Bacanje obruča
@@ -802,7 +796,7 @@ f8e4ecb5	Plan zabave! Kupi: {0}. Potroši najviše {1}.
 630757af	Smoothieji
 3e51bb9b	To je {0}: {1} preko proračuna. Zamijeni nešto jeftinijim.
 8bb5cbdc	Trgovina za zabave
-676ff250	Planu još nedostaje: {0}.
+676ff250	Planu još nedostaje {0}.
 62714c2b	Ukupno {0}. Proračun {1}.
 d9ecabd0	Još trebaš: {0}. Probaj nešto jeftino.
 91888877	Odaberi drugi odgovor.
@@ -931,7 +925,6 @@ d3448a17	Na tjelesnom su te posljednjeg izabrali u ekipu.
 8c33491a	Prijateljica Maya prošla je pokraj tebe i nije ti mahnula natrag.
 a8017997	Učitelj se namrštio dok je čitao tvoj rad.
 f4937b9a	Je li to tvoje?
-fe4aa68d	{1}, boja: {0}, uzorak: {2}
 5b23f8d0	Ovoj prijavi odgovara stvari: {0}. Šalter je donio: {1}.
 4a5be0c7	{word}: dodirni da ga izvadiš
 f8bafc70	Prazno mjesto: {kind}
@@ -939,7 +932,7 @@ bbba8413	Pronađeno
 c127bbd4	Pronađeno: {thing}
 909f2521	Pronađeno!
 d7a36764	Evo tvoje stvari: {0}!
-2e430196	Izgubio sam: {1}, boja: {0}, uzorak: {2}. Možete li provjeriti, molim?
+2e430196	Izgubljeno: {1} Boja: {0} Uzorak: {2} Možete li provjeriti, molim?
 07bc6287	Je li ovo to?
 75a7bf99	Izgubljeno
 91cc2e92	uzorak
@@ -955,16 +948,16 @@ fcc9a3cc	Polica s izgubljenim stvarima
 986a9ca0	Što si izgubio: {thing}
 42700649	Riječi za prijavu
 19d05f45	Izgubio si stvar sa slike. Ispuni prijavu, zatim pozvoni.
-11986fd5	Tvoja boja je: {v}. Stavi „{v}” u prijavu.
-f8dba46d	Tvoj uzorak je: {v}. Stavi „{v}” u prijavu.
+11986fd5	Tvoja boja je {v}. Stavi „{v}” u prijavu.
+f8dba46d	Tvoj uzorak su {v}. Stavi „{v}” u prijavu.
 6304c187	Tvoja prijava imala je svaku pojedinost, pa je šalter pronašao pravu stvar.
-dd1404d3	Tvoja stvar je: {v}. Stavi „{v}” u prijavu.
-c167cab4	{0} u {1}.
-997fa442	{0} može početi u {1}.
-16d6106f	{0} mora biti {1}.
+dd1404d3	Tvoja stvar je {v}. Stavi „{v}” u prijavu.
+c167cab4	„{0}” u {1}.
+997fa442	„{0}” može početi u {1}.
+16d6106f	„{0}” mora biti {1}.
 6de78f98	{0} min · {1}
-8a9cade1	{0} traje {1} minuta i sudarilo bi se s: {2}.
-8ae825f7	{0} traje {1} minuta: prešlo bi 7:00.
+8a9cade1	„{0}” traje {1} minuta i preklapalo bi se s „{2}”.
+8ae825f7	„{0}” traje {1} minuta: prešlo bi 7:00.
 68869fba	{0}, {1}–{2}
 173285c9	{0}: sad dodirni vrijeme početka.
 cf3b667b	{0}: dodirni da ga pomakneš
@@ -991,7 +984,7 @@ e9cc832a	Nogometni trening
 d138b8b2	Bakin posjet
 e4e86dcd	Zadaća
 32fb6e60	Napravi čestitku
-6acfe5f2	Pomakni: {0}. Zauzima vrijeme koje treba drugi zadatak. Dodirni ga.
+6acfe5f2	Pomakni „{0}”: zauzima vrijeme koje treba drugi zadatak. Dodirni tu karticu.
 8c233e5c	Spakiraj torbu za sutra
 f9ae4f82	Vježbanje klavira
 a50a5237	Isplaniraj poslijepodne. Odaberi zadatak, zatim vrijeme početka. Provjeri pravilo svakog zadatka.
@@ -1013,12 +1006,12 @@ af5496dc	Čisto skeniranje. Pamtio si pravilo i provjerio svoj rad.
 024d9072	Zadatak: označi sve: {0}. Zatim pokreni provjeru.
 78e1790e	Pravilo
 470146e6	Provjeri
-60a84f69	Skeniranje gotovo: sve pronađeno: {0}.
+60a84f69	Skeniranje gotovo: svi pronađeni, ukupno {0}.
 2346a18e	Signali
 30faa682	Označi sve: {0}
 6b61e934	Označeno: {0}
 df87b8dc	Ta svijetleća oznaka ne odgovara pravilu. Dodirni je da je ukloniš.
-7e58333b	Ovaj je: {0}. Označi ga.
+7e58333b	Ovo je {0}. Označi ga.
 5aa6d881	: zvijezda
 ed3e77c2	{0} · pogledaj pažljivo
 1eac5242	Zvijezde: {0}
@@ -1138,7 +1131,7 @@ f25e2a1d	Uspio si, baš kao Medo: {0}!
 56e5af9e	{0} je na hrabrom koraku. Pomozi prijatelju ({1}) da ostane i diše dok se briga ne smanji.
 57dc61be	{0} se boji: {1}. Cilj: {2}. Izgradi ljestve hrabrosti: najmanji korak dolje, najveći gore.
 51339fc8	{0} želi {1}
-a71c3361	{0}: „{1}. Malo sam zabrinut.”
+a71c3361	{0}: „{1}. Malo me brine.”
 6d40dc44	{0}Ostani i diši
 0a7e6bcf	Odgovorim na jedno lako pitanje
 a6f9643d	veliki psi
@@ -1370,7 +1363,7 @@ be17630a	koru
 1a0ebdb2	an
 c7ecbc9f	životinja
 23396acb	gumbe
-118c6592	{1} i {0}? Baš i ne!
+118c6592	Ovo je {1}. Možeš {0}? Baš i ne!
 0f830bc2	Kartice
 73a98bde	odjeća
 e9ada9f3	jesti
@@ -1396,7 +1389,7 @@ a323a2e1	na farmi
 346785e9	sjemenke
 936f816f	sjediti na tome
 7cb1cc5b	spavati u tome
-fa469f1a	Isplet mrežu za riječ „{0}”. Na svaku nit stavi karticu koja odgovara.
+fa469f1a	Ispleti mrežu za riječ „{0}”. Na svaku nit stavi karticu koja odgovara.
 11961e2e	miješati time
 a307b082	Mreža je gotova: znaš puno o toj riječi!
 57363572	nositi
@@ -2007,8 +2000,6 @@ ca7ea144	Odrasla osoba: vratite zvijezdu djetetu.
 2245d5ef	u kutiju
 5da3f465	Veliki gumbi: veći gumbi i slike s više razmaka između njih
 a8fb4507	Pogled ili zadržavanje
-e02ec606	Napravi čudovište{1}. Boja: {0}.
-766c7dff	Napravi čudovište{0}.
 164337c8	Trebalo je malo vođenja
 7ccf8a7c	Sad dodaj zvijezdu odrasloj osobi.
 da5606c9	Brojevna staza{0}

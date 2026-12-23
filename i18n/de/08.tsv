@@ -103,3 +103,52 @@ f2321ce4	bernsteingelbe Quadrate
 a144d703	rosa Dreiecke mit der Spitze nach oben
 2f7dcc96	zeigt {d}
 f23c8362	Ich möchte {0}
+219136fe	blaue Flasche
+f2ef5570	blauer Rucksack
+987b47e4	blaue Kappe
+57d6b4e5	rote Flasche
+4dc40d04	roter Rucksack
+fe08e316	rote Kappe
+72ae0c0f	grüne Flasche
+830c7b25	grüner Rucksack
+bc4e0153	grüne Kappe
+8980bf18	{0}, Muster: {1}
+4a029b32	bernsteingelbes Dreieck
+b424d30c	bernsteingelber Kreis
+1cc3cbb1	bernsteingelbes Quadrat
+c1974f80	bernsteingelbe Raute
+a86aa45c	petrolfarbenes Dreieck
+32b92979	petrolfarbener Kreis
+47416dd4	petrolfarbenes Quadrat
+1ec3b042	petrolfarbene Raute
+5defe9e7	rosa Dreieck
+68ec52e4	rosa Kreis
+b051e568	rosa Quadrat
+122bd228	rosa Raute
+c2ddcb3e	zwei Augen
+be758ff0	drei Augen
+69ecbcde	kurze Beine
+d1b35b33	lange Beine
+c5aa9ffd	ein roter Körper
+b5757948	ein blauer Körper
+4c90a489	ein grüner Körper
+cabd9cf1	ein lila Körper
+c0f4379d	ein grauer Körper
+96d0dcd2	Mach ein Monster. Farbe: {0}.
+77cbc01c	Mach ein Monster. Farbe: {0}. Teile: {1}.
+e9118118	Mach ein Monster. Farbe: {0}. Teile: {1} und {2}.
+570520ac	Mach ein Monster: {0}.
+18945e72	Mach ein Monster: {0} und {1}.
+3c89970f	Mach ein Monster: {0}, {1} und {2}.
+2f3628ec	{"one":"{n} Apfel","other":"{n} Äpfel"}
+fb35a95f	{"one":"{n} Banane","other":"{n} Bananen"}
+5e9913e3	{"one":"{n} Pizza","other":"{n} Pizzas"}
+d4975bd9	{"one":"{n} Keks","other":"{n} Kekse"}
+061e2af3	{"one":"{n} Ei","other":"{n} Eier"}
+b9c849a5	{"one":"{n} Toast","other":"{n} Toasts"}
+e24bd2f2	{"one":"{n} Karotte","other":"{n} Karotten"}
+3b32c19d	{"one":"{n} Saft","other":"{n} Säfte"}
+1fe42491	{"one":"{n} Erdbeere","other":"{n} Erdbeeren"}
+5c0c04e4	{"one":"{n} Käse","other":"{n} Käse"}
+fc118a44	und {0}
+a2d87bde	„{0}“ gehört nicht an den Faden „{1}“.

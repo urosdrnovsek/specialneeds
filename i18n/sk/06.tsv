@@ -460,7 +460,7 @@ f7433141	Na oslave je hlučno a plno ľudí. Samovi je všetkého priveľa. Kde 
 f0379ae4	Tu ({0}) nie je žiadny signál na upokojenie.
 626628da	zaťaté päste
 aa1df6ef	Kde Sam cíti toto: {0}?
-c70824d7	Na ktorý signál pomáha {0}?
+c70824d7	Pri ktorom signáli pomáha „{0}“?
 5105ab7d	trasúce sa nohy
 57c72eda	Vezmi zo skrinky ešte jeden.
 61db8c77	: má: {0}
@@ -623,14 +623,9 @@ b21f9222	Teraz je mi teplo a príjemne. Ďakujem!
 138383c6	Áno! Poďme sa spolu hrať s loptou.
 06fdf888	Mňam, sendvič. Ďakujem!
 8e253411	macko
-52074386	:
-f4c667a4	{0} a {1}
-15cf35b9	{0} oči
 19589d5f	{0} Mám: {1}.
-fd473a53	nohy: {0}
 3ecb01a1	{0} Potom ju zobuď.
 c48647ae	⚡ Zobuď sa!
-07e3ac34	{0} farba tela
 da3e7755	veľký úsmev
 0b07f307	klobúk
 f28563a4	Farba
@@ -641,7 +636,6 @@ f507c627	Zodpovedá objednávke. Zobuď ju!
 29518d04	Nohy
 d121f470	Časti príšery
 8b89346e	Ústa
-d5fe4cd3	{0}: nie
 03314496	bez klobúka
 6f6c275a	bez rohov
 9076e26a	jedno oko
@@ -666,7 +660,7 @@ be1ce37c	Najprv vyber pohárik s farbou.
 0fa09fb2	Slnko svieti cez tvoje okno!
 07328ca4	Okno sedí s kartičkou. Vpusť slnko!
 7cfa23fd	Tvoje okno sedí s kartičkou, štvorček po štvorčeku.
-e4280830	{0} je hladný. Pozri sa na objednávku. Povedz to Robo-kuchárovi: zlož správu a potom stlač Hovor.
+e4280830	{0} chce jesť. Pozri sa na objednávku. Povedz to Robo-kuchárovi: zlož správu a potom stlač Hovor.
 5e327878	{0} – objednávka: {1}
 b69c5dbd	🔊 Hovor
 0ca6802e	Pridaj „{0}“.
@@ -686,8 +680,8 @@ bd111dcb	vajcia
 bda42a3d	pizze
 e092848d	Robo-kuchár urobil, čo hovorila tvoja správa. Jasná správa, spokojný kamarát!
 08459ca9	Robo-kuchár urobil:
-6cc6c7f4	Robo-kuchár urobil: {0}. {1} hovorí: „Chcel som: {2}.“
-1f5289d2	Robo-kuchár urobil: {0}. {1} hovorí: „Ďakujem!“
+6cc6c7f4	Robo-kuchár urobil {0}. {1} hovorí: „Chcem {2}.“
+1f5289d2	Robo-kuchár urobil {0}. {1} hovorí: „Ďakujem!“
 6d852e58	Robo-kuchár. Hovor: povedz správu
 bf20c89b	Vyber „{0}“. Ťukni naň v správe.
 706d394f	Správa
@@ -794,7 +788,7 @@ a3b35c84	Limonáda
 2cd3d8fc	Nad rozpočet. Vymeň toto za niečo lacnejšie: {0}.
 e00dfac4	NAVYŠE O {0}
 294ae6ca	ZAPLATENÉ ✔
-f8e4ecb5	Plán oslavy! Kúp: {0}. Minú najviac {1}.
+f8e4ecb5	Plán oslavy! Kúp {0}. Minú najviac {1}.
 2d8c5127	Piñata
 62a91401	Pukance
 1bc93c2a	Hádzanie krúžkov
@@ -802,7 +796,7 @@ f8e4ecb5	Plán oslavy! Kúp: {0}. Minú najviac {1}.
 630757af	Smoothie
 3e51bb9b	To je {0}: {1} nad rozpočet. Niečo vymeň za lacnejšie.
 8bb5cbdc	Obchod na oslavy
-676ff250	V pláne ešte chýba: {0}.
+676ff250	V pláne ešte chýba {0}.
 62714c2b	Spolu {0}. Rozpočet {1}.
 d9ecabd0	Ešte potrebuješ: {0}. Skús niečo lacné.
 91888877	Vyber inú odpoveď.
@@ -931,7 +925,6 @@ d3448a17	Na telesnej ťa vybrali do tímu posledného.
 8c33491a	Kamarátka Maya prešla okolo teba a nezakývala ti späť.
 a8017997	Učiteľ sa pri čítaní tvojej práce zamračil.
 f4937b9a	Je to tvoje?
-fe4aa68d	{1}, farba: {0}, vzor: {2}
 5b23f8d0	Tomuto hláseniu zodpovedá vecí: {0}. Okienko prinieslo: {1}.
 4a5be0c7	{word}: ťukni a vyber to
 f8bafc70	Prázdne miesto: {kind}
@@ -939,7 +932,7 @@ bbba8413	Nájdené
 c127bbd4	Nájdené: {thing}
 909f2521	Nájdené!
 d7a36764	Tu je tvoja vec: {0}!
-2e430196	Stratil som: {1}, farba: {0}, vzor: {2}. Môžete sa pozrieť, prosím?
+2e430196	Stratené: {1} Farba: {0} Vzor: {2} Môžete sa pozrieť, prosím?
 07bc6287	Je to ono?
 75a7bf99	Stratené
 91cc2e92	vzor
@@ -955,16 +948,16 @@ fcc9a3cc	Polica so stratenými vecami
 986a9ca0	Čo si stratil: {thing}
 42700649	Slová do hlásenia
 19d05f45	Stratil si vec z obrázka. Vyplň hlásenie a potom zazvoň.
-11986fd5	Tvoja farba je: {v}. Daj do hlásenia „{v}“.
-f8dba46d	Tvoj vzor je: {v}. Daj do hlásenia „{v}“.
+11986fd5	Tvoja farba je {v}. Daj do hlásenia „{v}“.
+f8dba46d	Tvoj vzor sú {v}. Daj do hlásenia „{v}“.
 6304c187	Tvoje hlásenie malo všetky podrobnosti, takže okienko našlo správnu vec.
-dd1404d3	Tvoja vec je: {v}. Daj do hlásenia „{v}“.
-c167cab4	{0} o {1}.
-997fa442	{0} môže začať o {1}.
-16d6106f	{0} musí byť {1}.
+dd1404d3	Tvoja vec je {v}. Daj do hlásenia „{v}“.
+c167cab4	„{0}“ o {1}.
+997fa442	„{0}“ môže začať o {1}.
+16d6106f	„{0}“ musí byť {1}.
 6de78f98	{0} min · {1}
-8a9cade1	{0} trvá {1} minút a narazilo by na: {2}.
-8ae825f7	{0} trvá {1} minút: prekročilo by 7:00.
+8a9cade1	„{0}“ trvá {1} minút a prekrývalo by sa s „{2}“.
+8ae825f7	„{0}“ trvá {1} minút: prekročilo by 7:00.
 68869fba	{0}, {1}–{2}
 173285c9	{0}: teraz ťukni na čas začiatku.
 cf3b667b	{0}: ťukni a presuň to
@@ -991,7 +984,7 @@ e9cc832a	Futbalový tréning
 d138b8b2	Návšteva babky
 e4e86dcd	Domáca úloha
 32fb6e60	Vyrob pohľadnicu
-6acfe5f2	Presuň: {0}. Zaberá čas, ktorý potrebuje iná úloha. Ťukni naň.
+6acfe5f2	Presuň „{0}“: zaberá čas, ktorý potrebuje iná úloha. Ťukni na túto kartičku.
 8c233e5c	Zbaliť tašku na zajtra
 f9ae4f82	Cvičenie na klavíri
 a50a5237	Naplánuj popoludnie. Vyber úlohu, potom čas začiatku. Skontroluj pravidlo každej úlohy.
@@ -1010,15 +1003,15 @@ ebdd0966	Zabaliť darček
 a4c7f403	Všetko je označené. Spusti kontrolu.
 816b744b	Kontrola neprešla. Oprav blikajúce signály a spusti kontrolu znova.
 af5496dc	Čisté skenovanie. Pamätal si na pravidlo a skontroloval si svoju prácu.
-024d9072	Úloha: označ všetky: {0}. Potom spusti kontrolu.
+024d9072	Úloha: označ všetky {0}. Potom spusti kontrolu.
 78e1790e	Pravidlo
 470146e6	Skontrolovať
-60a84f69	Skenovanie dokončené: všetky nájdené: {0}.
+60a84f69	Skenovanie dokončené: všetky nájdené, spolu {0}.
 2346a18e	Signály
-30faa682	Označ všetky: {0}
+30faa682	Označ všetky {0}
 6b61e934	Označené: {0}
 df87b8dc	Táto svietiaca značka nezodpovedá pravidlu. Ťukni na ňu a odstráň ju.
-7e58333b	Tento je: {0}. Označ ho.
+7e58333b	Toto je {0}. Označ ho.
 5aa6d881	: hviezda
 ed3e77c2	{0} · pozri sa pozorne
 1eac5242	Hviezdy: {0}
@@ -1370,7 +1363,7 @@ be17630a	šupku
 1a0ebdb2	an
 c7ecbc9f	zviera
 23396acb	gombíky
-118c6592	{1} a {0}? Veru nie!
+118c6592	Toto je {1}. Môžeš {0}? Veru nie!
 0f830bc2	Kartičky
 73a98bde	oblečenie
 e9ada9f3	jesť
@@ -2007,8 +2000,6 @@ ca7ea144	Dospelý: vráťte hviezdu dieťaťu.
 2245d5ef	do škatule
 5da3f465	Veľké tlačidlá: väčšie tlačidlá a obrázky s väčšími medzerami
 a8fb4507	Pohľad alebo zotrvanie
-e02ec606	Urob príšeru{1}. Farba: {0}.
-766c7dff	Urob príšeru{0}.
 164337c8	Bolo treba trochu viesť
 7ccf8a7c	Teraz podaj hviezdu dospelému.
 da5606c9	Číselná dráha{0}

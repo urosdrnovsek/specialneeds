@@ -1598,3 +1598,11 @@
     max-width: 182px;
   }
 }
+/* The narrowest phones: the wake-up button's longer names (de "Aufwachen!") stay inside the screen. */
+@media (max-width: 340px) {
+  .mon .mon-stage .mon-wake {
+    min-width: 0;
+    padding: 8px 10px;
+    font-size: 1rem;
+  }
+}

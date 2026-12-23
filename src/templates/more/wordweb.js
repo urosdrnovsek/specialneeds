@@ -115,6 +115,11 @@ export function spokesFor(id, step) {
   const all = ['group', 'does', 'where', 'has', 'sound'].filter(s => (s === 'sound' ? english() : w[s]));
   return all.slice(0, [2, 3, 4][step]);
 }
+/** Whether a card is the kind that goes on a thread (“on a farm” answers “You find it…”, “a peel” does not). */
+const suits = (c, s) =>
+  s === 'sound'
+    ? c.startsWith('sound:')
+    : (s === 'where' && c === 'farm') || Object.values(WORDS).some(w => w[s] === c);
 const right = (id, s) => (s === 'sound' ? 'sound:' + id[0] : WORDS[id][s]);
 const cardPic = c => (c.startsWith('sound:') ? '🔤' : CARDS[c][0]);
 /** “a car”, “an apple”. */
@@ -260,15 +265,17 @@ export default {
         st.wrongSay =
           fitsOther >= 0
             ? tr`“${cardText(c)}” is true, but it goes on the thread “${SPOKES[t.spokes[fitsOther]].label}”.`
-            : s === 'sound'
-              ? tr`“${t.id}” starts with “${t.id[0]}”, not ${cardText(c)}.`
-              : s === 'group'
-                ? tr`${cap(aWord(t.id))} is not ${cardText(c)}.`
-                : s === 'where'
-                  ? tr`You do not usually find ${aWord(t.id)} ${cardText(c)}.`
-                  : s === 'does'
-                    ? tr`Can you ${cardText(c).replace(/ it$/, '')} ${aWord(t.id)}? Not really!`
-                    : tr`${cap(aWord(t.id))} does not have ${cardText(c)}.`;
+            : !suits(c, s)
+              ? tr`“${cardText(c)}” does not go on the thread “${SPOKES[s].label}”.`
+              : s === 'sound'
+                ? tr`“${t.id}” starts with “${t.id[0]}”, not ${cardText(c)}.`
+                : s === 'group'
+                  ? tr`${cap(aWord(t.id))} is not ${cardText(c)}.`
+                  : s === 'where'
+                    ? tr`You do not usually find ${aWord(t.id)} ${cardText(c)}.`
+                    : s === 'does'
+                      ? tr`Can you ${cardText(c).replace(/ it$/, '')} ${aWord(t.id)}? Not really!`
+                      : tr`${cap(aWord(t.id))} does not have ${cardText(c)}.`;
         return 'wrong';
       }
       t.web[i] = c;

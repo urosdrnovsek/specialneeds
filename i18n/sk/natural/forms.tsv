@@ -3,10 +3,15 @@ Macko	acc=Macka	to=k Mackovi
 auto	acc=auto
 autíčko	acc=autíčko
 balón	acc=balón
+balóny	acc=balóny
 banán	acc=banán
 baterka	acc=baterku
+bez klobúka	with=bez klobúka
+bez rohov	with=bez rohov
 biele vajce	acc=biele vajce
-bruško	in=v brušku
+bingo	acc=bingo
+bodky	with=s bodkami
+bruško	in=v brušku	onto=na bruško
 bubon	acc=bubon
 bábika	acc=bábiku
 bábka	acc=bábku
@@ -18,42 +23,57 @@ dlhá modrá	acc=dlhú modrú
 dlhá zelená	acc=dlhú zelenú
 dlhá červená	acc=dlhú červenú
 dlhá žltá	acc=dlhú žltú
+dlhé nohy	with=s dlhými nohami
 dom	acc=dom
 domček na strome	acc=domček na strome
 drevená doska	acc=drevenú dosku
+dve oči	with=s dvoma očami
 dáždnik	acc=dáždnik
 džús	acc=džús
-fialová	acc=fialovú	as=fialový	plural=fialové	two=fialové
+farba	acc=farbu
+fialová	acc=fialovú	as=fialový	monster=fialovú	plural=fialové	two=fialové
+fialové telo	with=s fialovým telom
 formička na piesok	acc=formičku na piesok
 fotoalbum	acc=fotoalbum
 fotoaparát	acc=fotoaparát
 fľaša	acc=fľašu
 fľaša na vodu	acc=fľašu na vodu
+gombíky	no=gombíky
+hlučný sušič rúk	of=hlučného sušiča rúk
 hnedé vajce	acc=hnedé vajce
 hodiny	acc=hodiny
 horná polička	acc=hornú poličku	to=na hornú poličku
-horúca tvár	acc=horúcu tvár
-hra	acc=hru
+horúca tvár	acc=horúcu tvár	when=keď je tvár horúca
+hra	acc=hru	get=hru
 hračky	acc=hračky
+hrianka	acc=hrianku
 hrnček	acc=hrnček
-hruď	in=v hrudi
+hruď	in=v hrudi	onto=na hruď
 hruška	acc=hrušku
 hviezda	acc=hviezdu
+hviezdy	with=s hviezdami
+hádzanie krúžkov	acc=hádzanie krúžkov
 jablko	acc=jablko
+jadierka	no=jadierka
 jahoda	acc=jahodu
-jedlo	acc=jedlo
+jedlo	acc=jedlo	get=jedlo
+jedno oko	with=s jedným okom
 kabát	acc=kabát
 kanvica	acc=kanvicu
 kačička	acc=kačičku
 kačka	acc=kačku
 kladivo	acc=kladivo
 kliešte	acc=kliešte	one=jedny kliešte
+klobúk	acc=klobúk	with=s klobúkom
 klobúk proti slnku	acc=klobúk proti slnku
 kniha	acc=knihu
 koleso	acc=koleso
+kolesá	no=kolesá
 kompas	acc=kompas
+konfety	acc=konfety
 koník hračka	acc=koníka hračku
 košík	acc=košík	by=pri košíku	in=v košíku	to=do košíka
+košíčky	acc=košíčky
 krabica	acc=krabicu	by=pri krabici	in=v krabici	to=do krabice
 krabica so skladačkou	acc=krabicu so skladačkou
 krabička na vajcia	to=do krabičky na vajcia
@@ -63,6 +83,7 @@ krátka modrá	acc=krátku modrú
 krátka zelená	acc=krátku zelenú
 krátka červená	acc=krátku červenú
 krátka žltá	acc=krátku žltú
+krátke nohy	with=s krátkymi nohami
 kuchynské veci	acc=kuchynské veci
 kufor	acc=kufor
 kvet	acc=kvet
@@ -73,6 +94,7 @@ lano	acc=lano
 lepiaca páska	acc=lepiacu pásku
 lepidlo	acc=lepidlo
 lev	acc=leva
+limonáda	acc=limonádu
 lopatka	acc=lopatku
 lopta	acc=loptu
 loďka	acc=loďku
@@ -87,39 +109,59 @@ mesiac	acc=mesiac
 metlička	acc=metličku	one=jednu metličku
 miska	acc=misku
 mlieko	acc=mlieko	big=veľké mlieko	one=jedno mlieko	small=malé mlieko
-modrá	acc=modrú	as=modrý	plural=modré	two=modré
+mliečne kokteily	acc=mliečne kokteily
+modrá	acc=modrú	as=modrý	monster=modrú	plural=modré	two=modré
+modrá fľaša s bodkami	acc=modrú fľašu s bodkami	your=tvoja modrá fľaša s bodkami
+modrá fľaša s hviezdami	acc=modrú fľašu s hviezdami	your=tvoja modrá fľaša s hviezdami
+modrá fľaša s pásikmi	acc=modrú fľašu s pásikmi	your=tvoja modrá fľaša s pásikmi
 modrá hviezda	des=modré hviezdy	many=všetky modré hviezdy	one=modrá hviezda
 modrá krabica	acc=modrú krabicu	in=v modrej krabici	to=do modrej krabice
 modrá lopta	des=modré lopty	many=všetky modré lopty	one=modrá lopta
 modrá mesiac	des=modré mesiace	many=všetky modré mesiace	one=modrý mesiac
 modrá prepravka	acc=modrú prepravku	in=v modrej prepravke	to=do modrej prepravky
 modrá srdce	des=modré srdcia	many=všetky modré srdcia	one=modré srdce
+modrá šiltovka s bodkami	acc=modrú šiltovku s bodkami	your=tvoja modrá šiltovka s bodkami
+modrá šiltovka s hviezdami	acc=modrú šiltovku s hviezdami	your=tvoja modrá šiltovka s hviezdami
+modrá šiltovka s pásikmi	acc=modrú šiltovku s pásikmi	your=tvoja modrá šiltovka s pásikmi
+modré telo	with=s modrým telom
+modrý batoh s bodkami	acc=modrý batoh s bodkami	your=tvoj modrý batoh s bodkami
+modrý batoh s hviezdami	acc=modrý batoh s hviezdami	your=tvoj modrý batoh s hviezdami
+modrý batoh s pásikmi	acc=modrý batoh s pásikmi	your=tvoj modrý batoh s pásikmi
 modrý žetón	acc=modrý žetón
 motokára	acc=motokáru
-motýle v bruchu	acc=motýle v bruchu
+motýle v bruchu	acc=motýle v bruchu	when=keď sú v bruchu motýle
 mrkva	acc=mrkvu
 mušľa	acc=mušľu
 mydlo	acc=mydlo
-nohy	in=v nohách
+natiahni prsty	helps=natiahnuť prsty pomáha
+nohy	acc=nohy	in=v nohách	onto=na nohy
 nožnice	acc=nožnice
 náplasť	acc=náplasť
-nápoj	acc=nápoj
+nápoj	acc=nápoj	get=nápoj
+objať macka	helps=objať macka pomáha
 oblaky	acc=oblaky	to=k oblakom
 oblečenie	acc=oblečenie
 obruč	acc=obruč	to=do obruče
+ochutnávanie nového jedla	of=ochutnať nové jedlo
 opica	acc=opicu
+ostré zuby	with=s ostrými zubami
 ovečka hračka	acc=ovečku hračku
-ozdoba	acc=ozdobu
+ozdoba	acc=ozdobu	get=ozdobu
+oči	acc=oči
 palica	acc=palicu
 palčiak	acc=palčiak
 panvica	acc=panvicu
 paradajka	acc=paradajku	big=veľkú paradajku	one=jednu paradajku	small=malú paradajku
+perie	no=perie
 pierko	acc=pierko
 piknik	acc=piknik
+pizza	acc=pizzu
+piñata	acc=piñatu
 plachta	acc=plachtu
 plavecké okuliare	acc=plavecké okuliare
 plavky	acc=plavky
 plech na muffiny	to=na plech na muffiny
+plot	into=do plota
 plyšový macko	acc=plyšového macka
 plávanie	acc=plávanie
 plážová lopta	acc=plážovú loptu
@@ -127,6 +169,7 @@ plť	acc=plť
 pohár vody	acc=pohár vody
 pohárik	acc=pohárik
 poleno	acc=poleno
+pomalé nádychy	helps=pomalé nádychy pomáhajú
 pomaranč	acc=pomaranč
 ponožka	acc=ponožku
 posledná rastlina	acc=poslednú rastlinu
@@ -135,63 +178,102 @@ prechádzka v daždi	acc=prechádzku v daždi
 prostredná rastlina	acc=prostrednú rastlinu
 prvá rastlina	acc=prvú rastlinu
 pršiplášť	acc=pršiplášť
+pukance	acc=pukance
+pásiky	with=s pásikmi
 rampa	acc=rampu	to=na rampu
 rebrík	acc=rebrík
+rohy	acc=rohy	with=s rohmi
+rozprávanie v triede	of=rozprávať v triede
 rukavica	acc=rukavicu
 ruksak	acc=ruksak
-ruky	in=v rukách
+ruky	in=v rukách	onto=na ruky
 ružový muffin	acc=ružový muffin
 rámik	to=do rámika
-rýchly tlkot srdca	acc=rýchly tlkot srdca
+rúčku	no=rúčku
+rýchly tlkot srdca	acc=rýchly tlkot srdca	when=keď srdce rýchlo bije
+sadni si	helps=sadnúť si pomáha
 sedadlo	acc=sedadlo
 sendvič	acc=sendvič
+sendviče	acc=sendviče
+sivé telo	with=so sivým telom
+skala	into=do skaly
 skicár	acc=skicár
 skrutkovač	acc=skrutkovač
 slnečné okuliare	acc=slnečné okuliare
 slnko	acc=slnko
 slon	acc=slona
 slúchadlá	acc=slúchadlá
+smoothie	acc=smoothie
 snežný deň	acc=snežný deň
 spacák	acc=spacák
 spodná polička	acc=spodnú poličku	to=na spodnú poličku
 stena	acc=stenu
 strecha hračka	acc=strechu hračku
 strom	acc=strom
+studená voda	helps=studená voda pomáha
 sušienka	acc=sušienku
+svetielka	acc=svetielka
 sviečka	acc=sviečku
 syr	acc=syr
 tanier	acc=tanier	to=na tanier
+tma	of=tmy
 topánka	acc=topánku
 torta	acc=tortu
-trasúce sa nohy	acc=trasúce sa nohy
+transparent	acc=transparent
+trasúce sa nohy	acc=trasúce sa nohy	when=keď sa nohy trasú
+tri oči	with=s tromi očami
 tričko	acc=tričko
-tvár	in=na tvári
+tvár	in=na tvári	onto=na tvár
 uhorka	acc=uhorku	big=veľkú uhorku	one=jednu uhorku	small=malú uhorku
 uterák	acc=uterák
 uzáver	acc=uzáver
 vajce	acc=vajce	big=veľké vajce	one=jedno vajce	small=malé vajce
 valček	acc=valček	one=jeden valček
-vankúš	acc=vankúš
+vankúš	acc=vankúš	no=vankúš
 veci do kúpeľne	acc=veci do kúpeľne
 vedro	acc=vedro
+veľké psy	of=veľkých psov
+veľký úsmev	with=s veľkým úsmevom
 vidlička	acc=vidličku
 vláčik	acc=vláčik
+voda na tvári	of=vody na tvári
 volant	acc=volant
 voskovka	acc=voskovku
 vreckovka	acc=vreckovku
 výtvarný krúžok	acc=výtvarný krúžok
-zaťaté päste	acc=zaťaté päste
-zelená	acc=zelenú	as=zelený	plural=zelené	two=zelené
+zaťaté päste	acc=zaťaté päste	when=keď sú päste zaťaté
+zelená	acc=zelenú	as=zelený	monster=zelenú	plural=zelené	two=zelené
+zelená fľaša s bodkami	acc=zelenú fľašu s bodkami	your=tvoja zelená fľaša s bodkami
+zelená fľaša s hviezdami	acc=zelenú fľašu s hviezdami	your=tvoja zelená fľaša s hviezdami
+zelená fľaša s pásikmi	acc=zelenú fľašu s pásikmi	your=tvoja zelená fľaša s pásikmi
+zelená šiltovka s bodkami	acc=zelenú šiltovku s bodkami	your=tvoja zelená šiltovka s bodkami
+zelená šiltovka s hviezdami	acc=zelenú šiltovku s hviezdami	your=tvoja zelená šiltovka s hviezdami
+zelená šiltovka s pásikmi	acc=zelenú šiltovku s pásikmi	your=tvoja zelená šiltovka s pásikmi
+zelené telo	with=so zeleným telom
+zelený batoh s bodkami	acc=zelený batoh s bodkami	your=tvoj zelený batoh s bodkami
+zelený batoh s hviezdami	acc=zelený batoh s hviezdami	your=tvoj zelený batoh s hviezdami
+zelený batoh s pásikmi	acc=zelený batoh s pásikmi	your=tvoj zelený batoh s pásikmi
 zmrzlina	acc=zmrzlinu
 zubná kefka	acc=zubnú kefku
+ústa	acc=ústa
 čelovka	acc=čelovku
-červená	acc=červenú	as=červený	plural=červené	two=červené
+červená	acc=červenú	as=červený	monster=červenú	plural=červené	two=červené
+červená fľaša s bodkami	acc=červenú fľašu s bodkami	your=tvoja červená fľaša s bodkami
+červená fľaša s hviezdami	acc=červenú fľašu s hviezdami	your=tvoja červená fľaša s hviezdami
+červená fľaša s pásikmi	acc=červenú fľašu s pásikmi	your=tvoja červená fľaša s pásikmi
 červená hviezda	des=červené hviezdy	many=všetky červené hviezdy	one=červená hviezda
 červená krabica	acc=červenú krabicu	in=v červenej krabici	to=do červenej krabice
 červená lopta	des=červené lopty	many=všetky červené lopty	one=červená lopta
 červená mesiac	des=červené mesiace	many=všetky červené mesiace	one=červený mesiac
 červená prepravka	acc=červenú prepravku	in=v červenej prepravke	to=do červenej prepravky
 červená srdce	des=červené srdcia	many=všetky červené srdcia	one=červené srdce
+červená šiltovka s bodkami	acc=červenú šiltovku s bodkami	your=tvoja červená šiltovka s bodkami
+červená šiltovka s hviezdami	acc=červenú šiltovku s hviezdami	your=tvoja červená šiltovka s hviezdami
+červená šiltovka s pásikmi	acc=červenú šiltovku s pásikmi	your=tvoja červená šiltovka s pásikmi
+červené telo	with=s červeným telom
+červený batoh s bodkami	acc=červený batoh s bodkami	your=tvoj červený batoh s bodkami
+červený batoh s hviezdami	acc=červený batoh s hviezdami	your=tvoj červený batoh s hviezdami
+červený batoh s pásikmi	acc=červený batoh s pásikmi	your=tvoj červený batoh s pásikmi
 červený žetón	acc=červený žetón
 čiapka	acc=čiapku
 čižma	acc=čižmu
@@ -201,9 +283,12 @@ zubná kefka	acc=zubnú kefku
 šaty	acc=šaty
 šiška	acc=šišku
 školský deň	acc=školský deň
+šnúrky	no=šnúrky
 špongia	acc=špongiu
 šteniatko	acc=šteniatko
 štetec	acc=štetec
+štyri nohy	no=štyri nohy
+šupku	no=šupku
 šál	acc=šál
 šálka	acc=šálku
 žabka	acc=žabku

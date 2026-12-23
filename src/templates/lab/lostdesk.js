@@ -60,7 +60,11 @@ const wordPic = (k, v, cls = '') =>
     : k === 'colour'
       ? colourTile(PAINTS[v], cls)
       : markTile(v, cls);
-const name = x => tr`${term(x.colour)} ${term(x.type)} with ${term(x.mark)}`;
+// Whole phrases: the colour agrees with the thing, and stands before or after it, by language.
+(N('blue bottle'), N('red bottle'), N('green bottle'));
+(N('blue backpack'), N('red backpack'), N('green backpack'));
+(N('blue cap'), N('red cap'), N('green cap'));
+export const thingName = x => tr`${tr(`${x.colour} ${x.type}`)} with ${term(x.mark)}`;
 const same = (a, b) => KINDS.every(k => a[k] === b[k]);
 
 export default {
@@ -126,8 +130,8 @@ export default {
         class="lost-mine ${st.done ? 'found' : ''}"
         role="img"
         aria-label="${st.done
-          ? tr('Found: {thing}', { thing: name(t.mine) })
-          : tr('What you lost: {thing}', { thing: name(t.mine) })}"
+          ? tr('Found: {thing}', { thing: thingName(t.mine) })
+          : tr('What you lost: {thing}', { thing: thingName(t.mine) })}"
       >
         <span class="lab-chip">${st.done ? tr('Found') : tr('Lost')}</span>${raw(lostSvg(t.mine))}
       </div>
@@ -212,15 +216,15 @@ export default {
         t.back = wrong;
         t.note =
           fits.length > 1
-            ? tr`${fits.length} things fit that report. The desk brought a ${name(wrong)}.`
-            : tr`The desk brought a ${name(wrong)}.`;
+            ? tr`${fits.length} things fit that report. The desk brought a ${thingName(wrong)}.`
+            : tr`The desk brought a ${thingName(wrong)}.`;
         st.wrongId = 'ring';
         st.wrongSay = t.note + tr(' Is that yours?');
         return 'wrong';
       }
       t.back = null;
       t.note = '';
-      st.sayNow = tr`Here is your ${name(t.mine)}!`;
+      st.sayNow = tr`Here is your ${thingName(t.mine)}!`;
       return 'right';
     }
   },

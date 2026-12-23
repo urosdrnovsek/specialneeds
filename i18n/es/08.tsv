@@ -103,3 +103,52 @@ f2321ce4	cuadrados ámbar
 a144d703	triángulos rosas que apuntan hacia arriba
 2f7dcc96	apunta {d}
 f23c8362	Quiero {0}
+219136fe	botella azul
+f2ef5570	mochila azul
+987b47e4	gorra azul
+57d6b4e5	botella roja
+4dc40d04	mochila roja
+fe08e316	gorra roja
+72ae0c0f	botella verde
+830c7b25	mochila verde
+bc4e0153	gorra verde
+8980bf18	{0}, dibujo: {1}
+4a029b32	triángulo ámbar
+b424d30c	círculo ámbar
+1cc3cbb1	cuadrado ámbar
+c1974f80	rombo ámbar
+a86aa45c	triángulo verde azulado
+32b92979	círculo verde azulado
+47416dd4	cuadrado verde azulado
+1ec3b042	rombo verde azulado
+5defe9e7	triángulo rosa
+68ec52e4	círculo rosa
+b051e568	cuadrado rosa
+122bd228	rombo rosa
+c2ddcb3e	dos ojos
+be758ff0	tres ojos
+69ecbcde	patas cortas
+d1b35b33	patas largas
+c5aa9ffd	un cuerpo rojo
+b5757948	un cuerpo azul
+4c90a489	un cuerpo verde
+cabd9cf1	un cuerpo morado
+c0f4379d	un cuerpo gris
+96d0dcd2	Haz un monstruo {0}.
+77cbc01c	Haz un monstruo {0}: {1}.
+e9118118	Haz un monstruo {0}: {1} y {2}.
+570520ac	Haz un monstruo: {0}.
+18945e72	Haz un monstruo: {0} y {1}.
+3c89970f	Haz un monstruo: {0}, {1} y {2}.
+2f3628ec	{"one":"{n} manzana","other":"{n} manzanas"}
+fb35a95f	{"one":"{n} plátano","other":"{n} plátanos"}
+5e9913e3	{"one":"{n} pizza","other":"{n} pizzas"}
+d4975bd9	{"one":"{n} galleta","other":"{n} galletas"}
+061e2af3	{"one":"{n} huevo","other":"{n} huevos"}
+b9c849a5	{"one":"{n} tostada","other":"{n} tostadas"}
+e24bd2f2	{"one":"{n} zanahoria","other":"{n} zanahorias"}
+3b32c19d	{"one":"{n} zumo","other":"{n} zumos"}
+1fe42491	{"one":"{n} fresa","other":"{n} fresas"}
+5c0c04e4	{"one":"{n} queso","other":"{n} quesos"}
+fc118a44	y {0}
+a2d87bde	«{0}» no va en el hilo «{1}».

@@ -459,8 +459,8 @@ f7433141	La fiesta es ruidosa y está llena de gente. A Sam todo le parece demas
 98cde497	Hoy hay examen. Sam siente preocupación.
 f0379ae4	Aquí ({0}) no hay ninguna señal que calmar.
 626628da	los puños apretados
-aa1df6ef	¿Dónde siente Sam esto: {0}?
-c70824d7	¿Con qué señal ayuda {0}?
+aa1df6ef	¿Dónde siente Sam {0}?
+c70824d7	¿Con qué señal ayuda «{0}»?
 5105ab7d	las piernas temblorosas
 57c72eda	Coge uno más del armario.
 61db8c77	: tiene: {0}
@@ -623,14 +623,9 @@ b21f9222	Ahora estoy calentito. ¡Gracias!
 138383c6	¡Sí! Juguemos juntos a la pelota.
 06fdf888	Ñam, un sándwich. ¡Gracias!
 8e253411	osito
-52074386	con
-f4c667a4	{0} y {1}
-15cf35b9	{0} ojos
 19589d5f	{0} Tengo: {1}.
-fd473a53	patas: {0}
 3ecb01a1	{0} Luego despiértalo.
 c48647ae	⚡ ¡Despierta!
-07e3ac34	un cuerpo {0}
 da3e7755	una gran sonrisa
 0b07f307	un sombrero
 f28563a4	Color
@@ -641,7 +636,6 @@ f507c627	Coincide con el pedido. ¡Despiértalo!
 29518d04	Patas
 d121f470	Piezas del monstruo
 8b89346e	Boca
-d5fe4cd3	sin {0}
 03314496	sin sombrero
 6f6c275a	sin cuernos
 9076e26a	un ojo
@@ -686,8 +680,8 @@ bd111dcb	huevos
 bda42a3d	pizzas
 e092848d	Robo-Chef ha hecho lo que decía tu mensaje. ¡Mensaje claro, amigo feliz!
 08459ca9	Robo-Chef ha hecho:
-6cc6c7f4	Robo-Chef ha hecho: {0}. {1} dice: «Yo quería: {2}».
-1f5289d2	Robo-Chef ha hecho: {0}. {1} dice: «¡Gracias!»
+6cc6c7f4	Robo-Chef ha hecho {0}. {1} dice: «Yo quería {2}».
+1f5289d2	Robo-Chef ha hecho {0}. {1} dice: «¡Gracias!»
 6d852e58	Robo-Chef. Hablar: di el mensaje
 bf20c89b	Quita «{0}». Tócalo en el mensaje.
 706d394f	El mensaje
@@ -697,10 +691,10 @@ ccf9c783	tostadas
 0f06a039	Tu mensaje: «{0}». Pulsa Hablar cuando diga el pedido.
 33a27999	; rocas: {0}
 439429c9	▶ Vamos
-fe522e08	La flecha {0} lleva a: {1}. Quítala.
+fe522e08	La flecha {0} choca con {1}. Quítala.
 43b3a55d	Flecha {0}: {1}. Toca para quitarla.
 0cf604cb	Flechas
-82c6be38	¡Pum! La flecha {0} lleva a: {1}.
+82c6be38	¡Pum! La flecha {0} choca con {1}.
 28c31f62	Luego el robot va: {0}. Añade esa flecha.
 516b846a	Planea con las flechas el camino del robot hasta la planta. Luego pulsa Vamos.
 092c469d	Plan: pon aquí las flechas
@@ -794,7 +788,7 @@ a3b35c84	Limonada
 2cd3d8fc	Te has pasado del presupuesto. Cambia esto por algo más barato: {0}.
 e00dfac4	TE PASAS POR {0}
 294ae6ca	PAGADO ✔
-f8e4ecb5	¡Plan de fiesta! Consigue: {0}. Gasta {1} o menos.
+f8e4ecb5	¡Plan de fiesta! Consigue {0}. Gasta {1} o menos.
 2d8c5127	Piñata
 62a91401	Palomitas
 1bc93c2a	Lanza­miento de aros
@@ -930,8 +924,7 @@ d3448a17	En educación física te eligieron el último para un equipo.
 58fdfed4	Tu amigo lleva dos horas sin contestar a tu mensaje.
 8c33491a	Tu amiga Maya pasó por tu lado y no te devolvió el saludo.
 a8017997	Tu profe frunció el ceño mientras leía tu trabajo.
-f4937b9a	¿Es tuyo?
-fe4aa68d	{1} de color {0} con {2}
+f4937b9a	¿Es lo tuyo?
 5b23f8d0	Con esa descripción encajan {0} cosas. La oficina ha traído: {1}.
 4a5be0c7	{word}: toca para sacarlo
 f8bafc70	Hueco vacío: {kind}
@@ -939,7 +932,7 @@ bbba8413	Encontrado
 c127bbd4	Encontrado: {thing}
 909f2521	¡Encontrado!
 d7a36764	¡Aquí tienes lo tuyo: {0}!
-2e430196	He perdido: {1} de color {0} con {2}. ¿Puede mirar, por favor?
+2e430196	Perdido: {1} Color: {0} Dibujo: {2} ¿Puede mirar, por favor?
 07bc6287	¿Es esto?
 75a7bf99	Perdido
 91cc2e92	dibujo
@@ -956,15 +949,15 @@ fcc9a3cc	La estantería de objetos perdidos
 42700649	Palabras para la descripción
 19d05f45	Has perdido la cosa de la imagen. Rellena la descripción y toca el timbre.
 11986fd5	Tu color es {v}. Pon «{v}» en la descripción.
-f8dba46d	Tu dibujo es: {v}. Pon «{v}» en la descripción.
+f8dba46d	Tu dibujo es de {v}. Pon «{v}» en la descripción.
 6304c187	Tu descripción tenía todos los detalles, así que la oficina encontró lo correcto.
 dd1404d3	Lo tuyo es: {v}. Pon «{v}» en la descripción.
-c167cab4	{0} a las {1}.
-997fa442	{0} puede empezar a las {1}.
-16d6106f	{0} tiene que ser {1}.
+c167cab4	«{0}» a las {1}.
+997fa442	«{0}» puede empezar a las {1}.
+16d6106f	«{0}» tiene que ser {1}.
 6de78f98	{0} min · {1}
-8a9cade1	{0} dura {1} minutos y chocaría con: {2}.
-8ae825f7	{0} dura {1} minutos: pasaría de las 7:00.
+8a9cade1	«{0}» dura {1} minutos y coincidiría con «{2}».
+8ae825f7	«{0}» dura {1} minutos: pasaría de las 7:00.
 68869fba	{0}, {1}–{2}
 173285c9	{0}: ahora toca una hora de inicio.
 cf3b667b	{0}: toca para moverlo
@@ -991,7 +984,7 @@ e9cc832a	Entreno de fútbol
 d138b8b2	Visita de la abuela
 e4e86dcd	Deberes
 32fb6e60	Hacer una tarjeta
-6acfe5f2	Mueve: {0}. Ocupa el tiempo que necesita otra tarea. Tócala.
+6acfe5f2	Mueve «{0}»: ocupa el tiempo que necesita otra tarea. Toca esa tarjeta.
 8c233e5c	Preparar la mochila para mañana
 f9ae4f82	Practicar piano
 a50a5237	Planea la tarde. Elige una tarea y luego una hora de inicio. Comprueba la regla de cada tarea.
@@ -1010,15 +1003,15 @@ ebdd0966	Envolver el regalo
 a4c7f403	Todo marcado. Haz la comprobación.
 816b744b	La comprobación ha fallado. Corrige las señales que parpadean y vuelve a comprobar.
 af5496dc	Escaneo limpio. Recordaste la regla y revisaste tu trabajo.
-024d9072	Misión: marca todos: {0}. Luego haz la comprobación.
+024d9072	Misión: marca todos los {0}. Luego haz la comprobación.
 78e1790e	Regla
 470146e6	Comprobar
-60a84f69	Escaneo completo: todos encontrados: {0}.
+60a84f69	Escaneo completo: los {0} encontrados.
 2346a18e	Señales
-30faa682	Marca todos: {0}
+30faa682	Marca todos los {0}
 6b61e934	Marcados: {0}
 df87b8dc	Esa marca brillante no cumple la regla. Tócala para quitarla.
-7e58333b	Este es: {0}. Márcalo.
+7e58333b	Este es un {0}. Márcalo.
 5aa6d881	: estrella
 ed3e77c2	{0} · mira con atención
 1eac5242	Estrellas: {0}
@@ -1138,7 +1131,7 @@ f25e2a1d	¡Lo has hecho, igual que Osito: {0}!
 56e5af9e	{0} está en un paso valiente. Ayuda a {1} a quedarse y respirar hasta que la preocupación baje.
 57dc61be	{0} tiene miedo: {1}. Objetivo: {2}. Construye una escalera valiente: el paso más pequeño abajo y el más grande arriba.
 51339fc8	{0} quiere {1}
-a71c3361	{0}: «{1}. Estoy preocupado.»
+a71c3361	{0}: «{1}. Me preocupa un poco.»
 6d40dc44	{0}Quédate y respira
 0a7e6bcf	Responder una pregunta fácil
 a6f9643d	los perros grandes
@@ -2007,8 +2000,6 @@ ca7ea144	Adulto: devuelve la estrella al niño.
 2245d5ef	en la caja
 5da3f465	Botones grandes: botones e imágenes más grandes, con más espacio entre ellos
 a8fb4507	Mirada o reposo
-e02ec606	Haz un monstruo {0}{1}.
-766c7dff	Haz un monstruo{0}.
 164337c8	Necesitó algo de guía
 7ccf8a7c	Ahora pasa la estrella a tu adulto.
 da5606c9	Pista de números{0}

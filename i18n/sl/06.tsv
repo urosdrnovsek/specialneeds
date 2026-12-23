@@ -460,7 +460,7 @@ f7433141	Na zabavi je hrupno in polno ljudi. Samu je vsega preveč. Kje to čuti
 f0379ae4	Tu ({0}) ni znaka, ki bi ga bilo treba pomiriti.
 626628da	stisnjene pesti
 aa1df6ef	Kje Sam čuti to: {0}?
-c70824d7	Kateremu znaku pomaga {0}?
+c70824d7	Pri katerem znaku pomaga »{0}«?
 5105ab7d	tresoče se noge
 57c72eda	Iz omare vzemi še enega.
 61db8c77	: ima: {0}
@@ -623,14 +623,9 @@ b21f9222	Zdaj mi je toplo in prijetno. Hvala!
 138383c6	Ja! Igrajva se z žogo.
 06fdf888	Njam, sendvič. Hvala!
 8e253411	medve­dek
-52074386	:
-f4c667a4	{0} in {1}
-15cf35b9	{0} oči
 19589d5f	{0} Imam: {1}.
-fd473a53	noge: {0}
 3ecb01a1	{0} Nato jo zbudi.
 c48647ae	⚡ Zbudi se!
-07e3ac34	{0} barva telesa
 da3e7755	velik nasmeh
 0b07f307	klobuk
 f28563a4	Barva
@@ -641,7 +636,6 @@ f507c627	Ujema se z naročilom. Zbudi jo!
 29518d04	Noge
 d121f470	Deli pošasti
 8b89346e	Usta
-d5fe4cd3	{0}: ne
 03314496	brez klobuka
 6f6c275a	brez rogov
 9076e26a	eno oko
@@ -666,7 +660,7 @@ be1ce37c	Najprej izberi lonček z barvo.
 0fa09fb2	Sonce sije skozi tvoje okno!
 07328ca4	Okno se ujema s kartico. Spusti sonce noter!
 7cfa23fd	Tvoje okno se ujema s kartico, kvadratek za kvadratkom.
-e4280830	{0} je lačen. Poglej naročilo. Povej Robo-kuharju: sestavi sporočilo, nato pritisni Govori.
+e4280830	{0} želi jesti. Poglej naročilo. Povej Robo-kuharju: sestavi sporočilo, nato pritisni Govori.
 5e327878	{0} – naročilo: {1}
 b69c5dbd	🔊 Govori
 0ca6802e	Dodaj »{0}«.
@@ -686,8 +680,8 @@ bd111dcb	jajca
 bda42a3d	pice
 e092848d	Robo-kuhar je naredil, kar je reklo tvoje sporočilo. Jasno sporočilo, vesel prijatelj!
 08459ca9	Robo-kuhar je naredil:
-6cc6c7f4	Robo-kuhar je naredil: {0}. {1} pravi: »Želel sem: {2}.«
-1f5289d2	Robo-kuhar je naredil: {0}. {1} pravi: »Hvala!«
+6cc6c7f4	Robo-kuhar je naredil {0}. {1} pravi: »Želim {2}.«
+1f5289d2	Robo-kuhar je naredil {0}. {1} pravi: »Hvala!«
 6d852e58	Robo-kuhar. Govori: povej sporočilo
 bf20c89b	Odstrani »{0}«. Tapni ga v sporočilu.
 706d394f	Sporočilo
@@ -794,7 +788,7 @@ a3b35c84	Limonada
 2cd3d8fc	Čez proračun. Zamenjaj {0} za nekaj cenejšega.
 e00dfac4	ČEZ ZA {0}
 294ae6ca	PLAČANO ✔
-f8e4ecb5	Načrt za zabavo! Kupi: {0}. Porabi največ {1}.
+f8e4ecb5	Načrt za zabavo! Kupi {0}. Porabi največ {1}.
 2d8c5127	Piñata
 62a91401	Pokovka
 1bc93c2a	Metanje obročev
@@ -802,7 +796,7 @@ f8e4ecb5	Načrt za zabavo! Kupi: {0}. Porabi največ {1}.
 630757af	Smutiji
 3e51bb9b	To je {0}: {1} čez proračun. Nekaj zamenjaj za cenejše.
 8bb5cbdc	Trgovina za zabave
-676ff250	Načrtu še manjka: {0}.
+676ff250	Načrtu še manjka {0}.
 62714c2b	Skupaj {0}. Proračun {1}.
 d9ecabd0	Še potrebuješ: {0}. Poskusi s cenejšim.
 91888877	Izberi drug odgovor.
@@ -931,7 +925,6 @@ d3448a17	Pri športni vzgoji so te v ekipo izbrali zadnjega.
 8c33491a	Prijateljica Maya je šla mimo tebe in ti ni pomahala nazaj.
 a8017997	Učitelj se je med branjem tvojega dela namrščil.
 f4937b9a	Je to tvoje?
-fe4aa68d	{1}, barva: {0}, vzorec: {2}
 5b23f8d0	Temu poročilu ustreza stvari: {0}. Okence je prineslo: {1}.
 4a5be0c7	{word}: tapni, da ga vzameš ven
 f8bafc70	Prazno mesto: {kind}
@@ -939,7 +932,7 @@ bbba8413	Najdeno
 c127bbd4	Najdeno: {thing}
 909f2521	Najdeno!
 d7a36764	Tukaj je tvoje: {0}!
-2e430196	Izgubil sem: {1}, barva: {0}, vzorec: {2}. Lahko pogledate, prosim?
+2e430196	Izgubljeno: {1} Barva: {0} Vzorec: {2} Lahko pogledate, prosim?
 07bc6287	Je to to?
 75a7bf99	Izgubljeno
 91cc2e92	vzorec
@@ -955,16 +948,16 @@ fcc9a3cc	Polica z izgubljenimi stvarmi
 986a9ca0	Kaj si izgubil: {thing}
 42700649	Besede za poročilo
 19d05f45	Izgubil si stvar s slike. Izpolni poročilo, nato pozvoni.
-11986fd5	Tvoja barva je: {v}. V poročilo daj »{v}«.
-f8dba46d	Tvoj vzorec je: {v}. V poročilo daj »{v}«.
+11986fd5	Tvoja barva je {v}. V poročilo daj »{v}«.
+f8dba46d	Tvoj vzorec so {v}. V poročilo daj »{v}«.
 6304c187	Tvoje poročilo je imelo vse podrobnosti, zato je okence našlo pravo stvar.
-dd1404d3	Tvoja stvar je: {v}. V poročilo daj »{v}«.
-c167cab4	{0} ob {1}.
-997fa442	{0} se lahko začne ob {1}.
-16d6106f	{0} mora biti {1}.
+dd1404d3	Tvoja stvar je {v}. V poročilo daj »{v}«.
+c167cab4	»{0}« ob {1}.
+997fa442	»{0}« se lahko začne ob {1}.
+16d6106f	»{0}« mora biti na vrsti {1}.
 6de78f98	{0} min · {1}
-8a9cade1	{0} traja {1} minut in bi trčilo v: {2}.
-8ae825f7	{0} traja {1} minut: šlo bi čez 7:00.
+8a9cade1	»{0}« traja {1} minut in bi se prekrivalo z »{2}«.
+8ae825f7	»{0}« traja {1} minut: šlo bi čez 7:00.
 68869fba	{0}, {1}–{2}
 173285c9	{0}: zdaj tapni začetni čas.
 cf3b667b	{0}: tapni, da ga premakneš
@@ -991,7 +984,7 @@ e9cc832a	Nogometni trening
 d138b8b2	Obisk babice
 e4e86dcd	Domača naloga
 32fb6e60	Naredi voščilnico
-6acfe5f2	Premakni: {0}. Zaseda čas, ki ga potrebuje drugo opravilo. Tapni ga.
+6acfe5f2	Premakni »{0}«: zaseda čas, ki ga potrebuje drugo opravilo. Tapni ta kartonček.
 8c233e5c	Spakiraj torbo za jutri
 f9ae4f82	Vaja klavirja
 a50a5237	Načrtuj popoldne. Izberi opravilo, nato začetni čas. Preveri pravilo vsakega opravila.
@@ -1013,12 +1006,12 @@ af5496dc	Čisto skeniranje. Pravilo si imel v mislih in preveril svoje delo.
 024d9072	Naloga: označi vse, kar ustreza: {0}. Nato zaženi preverjanje.
 78e1790e	Pravilo
 470146e6	Preveri
-60a84f69	Skeniranje končano: vse najdeno: {0}.
+60a84f69	Skeniranje končano: vsi najdeni, skupaj {0}.
 2346a18e	Signali
 30faa682	Označi vse: {0}
 6b61e934	Označeno: {0}
 df87b8dc	Ta svetleča oznaka ne ustreza pravilu. Tapni jo, da jo odstraniš.
-7e58333b	Ta ustreza: {0}. Označi ga.
+7e58333b	To je {0}. Označi ga.
 5aa6d881	: zvezda
 ed3e77c2	{0} · dobro poglej
 1eac5242	Zvezde: {0}
@@ -1370,7 +1363,7 @@ be17630a	olupek
 1a0ebdb2	an
 c7ecbc9f	žival
 23396acb	gumbi
-118c6592	{1}: ali {0}? Ne ravno!
+118c6592	To je {1}. Lahko {0}? Ne ravno!
 0f830bc2	Kartice
 73a98bde	oblačilo
 e9ada9f3	ješ
@@ -2007,8 +2000,6 @@ ca7ea144	Odrasli: vrnite zvezdo otroku.
 2245d5ef	v škatlo
 5da3f465	Veliki gumbi: večji gumbi in slike z več prostora med njimi
 a8fb4507	Pogled ali mirovanje
-e02ec606	Naredi pošast{1}. Barva: {0}.
-766c7dff	Naredi pošast{0}.
 164337c8	Potrebnega je bilo nekaj vodenja
 7ccf8a7c	Zdaj podaj zvezdo odraslemu.
 da5606c9	Številska steza{0}
