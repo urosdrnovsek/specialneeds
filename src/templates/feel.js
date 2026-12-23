@@ -3,7 +3,7 @@
 // tap). A kind action changes the friend's face; an unkind one is explained, and the child tries again.
 // Every feeling is fine to have.
 import { term } from '../data/terms.js';
-import { tr, localize } from '../core/i18n.js';
+import { tr, localize, lowerFirst, sourceOf } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { picture } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
@@ -61,7 +61,7 @@ export const HELPS = {
   }
 };
 localize(HELPS, '*');
-const fill = (words, t) => words.replaceAll('{n}', t.friend.name);
+const fill = (words, t) => tr(sourceOf(words), { n: t.friend.name });
 
 /** A simple round face for each feeling, for the answer cards. */
 function feelFace(mood) {
@@ -103,7 +103,7 @@ export default {
       ...r.shuffle(pool).slice(0, state.child.calm ? 1 : 2 + bandStep(state.child))
     ]);
     const kind = r.shuffle(['good', 'bad']);
-    return { target, friend, prop, story: story.replace('{n}', friend.name), choices, kind, answered: false };
+    return { target, friend, prop, story: fill(story, { friend }), choices, kind, answered: false };
   },
   say: t =>
     t.answered
@@ -111,7 +111,7 @@ export default {
       : tr`${t.story} How does ${t.friend.name} feel?`,
   model: t =>
     t.answered
-      ? tr`Kind: ${fill(HELPS[t.target].good[1], t).toLowerCase()}.`
+      ? tr`Kind: ${lowerFirst(fill(HELPS[t.target].good[1], t))}.`
       : tr`${t.friend.name} feels ${term(t.target)}. Look at the face.`,
   cue: t =>
     t.answered ? '[data-act="kind"][data-arg="good"]' : `[data-act="feeling"][data-arg="${t.target}"]`,

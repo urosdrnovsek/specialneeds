@@ -11,7 +11,7 @@
 // Ages 8–12 play in the art club's studio, and a friend (the one whose course it is) helps instead
 // of Teddy.
 // Every answer is a good one. The grown-up can see which way the child chose (it is kept with the turn).
-import { tr, localize, N } from '../core/i18n.js';
+import { tr, localize, lowerFirst, N } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { pickTarget } from '../engine/session.js';
 import { bandOf } from '../core/age.js';
@@ -270,7 +270,7 @@ export default {
     const s = SCENES[t.scene];
     if (t.phase === 'choose')
       return tr`Any of these works: “${s.ask}”, ${s.use.toLowerCase()}, ask for help, or say you are finished.`;
-    if (t.phase === 'look') return tr`Look ${SPOTS[t.hidden].word.toLowerCase()}.`;
+    if (t.phase === 'look') return tr`Look ${lowerFirst(SPOTS[t.hidden].word)}.`;
     if (!t.held) return tr`Tap the ${toolWord(t.tool)} to pick it up.`;
     const next = s.parts.find(p => t.parts.includes(p.id) && !t.done.includes(p.id));
     return next ? tr`Now tap ${next.word}.` : '';
@@ -357,7 +357,7 @@ export default {
         </button>
         ${t.how === 'help'
           ? html`<p class="ms-note">
-              ${tr`Found ${SPOTS[t.hidden].word.toLowerCase()}, together with ${helper(t)}.`}
+              ${tr`Found ${lowerFirst(SPOTS[t.hidden].word)}, together with ${helper(t)}.`}
             </p>`
           : ''}
       </div>

@@ -72,8 +72,8 @@ daeabe3b	Ursulețul ascultă.
 420d826a	Ursulețul pune deasupra cubul {block}.
 4aa8990d	Ursulețul ia cubul {0}.
 c1e25ab6	Ursulețul: „Un cub {0}. Ce culoare?”
-4ee0e42a	Ursulețul: „Nu am niciun cub de culoarea asta: {0}.”
-352fc80d	Ursulețul: „Am folosit deja cubul de culoarea asta: {0}.”
+4ee0e42a	Ursulețul: „Nu am niciun cub {0}.”
+352fc80d	Ursulețul: „Am folosit deja cubul {0}.”
 8aea9015	Ursulețul: „Am folosit deja cuburile de culoarea asta: {0}.”
 ceee2ac6	Ursulețul: „Cel lung sau cel scurt?”
 1ab0773b	Turnul lui Ursulețul
@@ -206,8 +206,8 @@ ff0e9dc7	{0}Aruncă-i lui
 1b913bf1	{0}Aruncă-i prietenului care
 dd3abc51	Ochelarii Avei o ajută pe Ava să vadă clar.
 6ea0cc22	Bastonul alb al lui Ben îl ajută pe Ben să-și găsească drumul.
-7e68c806	Iată: {0}, prietenul care {1}.
-2ad91dbe	Iată: {0}.
+7e68c806	Aici e {0}, copilul care {1}.
+2ad91dbe	Aici e {0}.
 2220d3b8	Scaunul cu rotile al lui Leo îl duce pe Leo peste tot.
 727605a6	Titirezul antistres al lui Lily o ajută pe Lily să rămână calmă și pregătită.
 37efd0eb	Tableta Miei spune cuvintele pe care le alege Mia.

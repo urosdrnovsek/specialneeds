@@ -9,7 +9,7 @@ c6493241	 C’est {0}.
 2b821b76	{0} à la place de : {1}.
 413cf076	{0} : aujourd’hui {1}, pas {2}.
 1dc78fff	{0} : aujourd’hui {1}.
-dc5c874d	{0} : {1}.
+dc5c874d	{0}, c’est {1}.
 d84ea56f	{0} est maintenant en position {1}.
 393f4ae4	{0} est en position {1} aujourd’hui.
 72116c15	{0} : comme d’habitude, {1}.
@@ -152,7 +152,7 @@ dcfe74b7	{0} plus {1} font {2}
 b779a802	{0} : mettre sur l’assiette
 4ed7417f	{0}. Oui ! {1}. {2}
 c5124b0d	🔔 Prêt
-a96a2448	Un sac de {0} × {1}
+a96a2448	Un sac avec {0} {1}
 cd3ca8da	Crac, crac ! Nounours casse chaque œuf dans le bol et fait des crêpes.
 01676c93	Miam, miam ! Nounours croque un morceau de chacun.
 177534ac	Encore un. Compte avec moi : {0}.

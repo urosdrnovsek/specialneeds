@@ -272,7 +272,7 @@ afdef153	Die Wände brauchen einen Boden zum Stehen.
 d369f042	Für das hier ({1}) brauchen wir das nicht: {0}.
 c4ac1529	Du bist dem Plan gefolgt und hast gebaut: {0}.
 7d188e15	Der Plan
-4e4cb699	Noch zu finden: {0}. Schau dir die Formen auf der Liste an.
+4e4cb699	Finde noch {0}. Schau dir die Formen auf der Liste an.
 409c9dd9	{thing}: gefunden
 fe862f53	Alle drei sind eingepackt: {0}, {1} und {2}.
 a7053ea7	Alle drei gefunden {0}. Toll geschaut, Entdecker!
@@ -365,7 +365,7 @@ c8eea3b1	{n} hat Geburtstagsfeier.
 017814d8	Freundlich: {0}.
 7df2aa9d	Über {n} lachen
 3f8aba8d	Auslachen macht einen traurigen Freund noch trauriger.
-1eca3a68	Schau dir noch einmal das Gesicht an: {0}.
+1eca3a68	Schau {0} noch einmal ins Gesicht.
 0399fba1	Wegschauen und nichts sagen
 7346078b	Schubsen und schreien
 fa0dcf58	Schubsen tut weh, und dann sind zwei wütend.
@@ -380,7 +380,6 @@ e77fff50	Jemand hat {n} den Ball weggenommen und gibt ihn nicht zurück.
 35b2c577	Dann hat {n} niemanden, mit dem die Überraschung geteilt werden kann.
 ead815e7	Was könntest du tun?
 a2c5f8d3	Ja, {0} fühlt sich {1}.
-600bd58a	Piep! Teddy bezahlt. Dinge: {0}.
 83693d82	Findest du: {0}?
 598d6209	Alles ist im Korb. Bring den Korb zur Kasse zum Bezahlen.
 20184b05	Finde den Buchstaben {0}. {1} wie {2}.
@@ -522,7 +521,7 @@ ca92ecd3	{0} übrig {1}. Dann läute die Glocke zum Essen.
 412cf2cd	Cupcakes
 afe8c9aa	Essen!
 e907df3d	Jeder hat {0}. Läute die Glocke!
-304cdcad	Jeder hat {0}. Die übrigen {1} gehen an {2}.
+304cdcad	Jeder hat {0}. Die übrigen {1} gehen {2}.
 5f8fbab8	Für später
 d504343a	für die Vögel
 4fb2e6f1	Gib {0} noch eins.
@@ -538,7 +537,7 @@ c2687535	Leg sie in die Für-später-Dose.
 de7c6137	Zum Essen läuten
 252c577d	Sandwiches
 1f30b144	für später aufgehoben
-7adec950	Teile die {0} {1} gerecht auf: Tippe auf einen Freund, um ihm eins zu geben. Was übrig bleibt, geht an {2}. Dann läute die Glocke.
+7adec950	Teile die {0} {1} gerecht auf: Tippe auf einen Freund, um ihm eins zu geben. Was übrig bleibt, geht {2}. Dann läute die Glocke.
 163d6f4e	Teile die {0} {1} gerecht auf: Tippe auf einen Freund, um ihm eins zu geben. Dann läute die Glocke.
 28ed81de	Nimm {0} eins weg
 61a26259	{0}: leer.
@@ -1202,7 +1201,7 @@ f454cc86	Sorge
 a95b7153	{0} wollte: {1}, nicht {2}.
 85ac35df	{0} Neues Licht: {1}.
 70403a4d	{0} von {1} geschafft
-c5767f48	{0} hat gesagt: {1}.
+c5767f48	{0} möchte es {1}.
 7d4b0039	{0} sagt: „{1} {2}, bitte.“ Schau auf das Licht!
 e0b032ee	Alles aufgeräumt! Du hast vor jedem Zug auf das Licht geschaut.
 55823efb	Erledigt!
@@ -1281,7 +1280,6 @@ b361cebe	Tippe auf den Kreisel.
 5e7dcd81	, goldener Rand
 001884b8	Noch {0}
 40163aac	{0} Pakete zum Verschicken
-714b0b49	{0}Sortiere nach: {1}. Steck das erste Paket in den richtigen Sack.
 a99ae11e	🎨 Nach FARBE sortieren
 6275f94c	🔷 Nach FORM sortieren
 af4bd35d	Alles verschickt! Los geht der Lieferwagen.
@@ -1294,11 +1292,8 @@ b9dc63b7	Nimm zuerst das Paket.
 02162f2a	Er hat einen goldenen Rand, also Form.
 6c949400	Kein goldener Rand, also Farbe.
 ffb708c7	Kein goldener Rand: nach Farbe sortieren. Seine Farbe: {colour}.
-36fe1aa6	Paket: {1}, {0}{2}
 4fc3e547	nach Farbe sortieren
 0f495a58	nach Form sortieren
-a5e061a6	Sack {1}, {0}: {2} Pakete
-e835e27b	der Sack {shape}, {colour}.
 86d6246f	Das Schild sagt Farbe. Dieses Paket ist: {colour}.
 2b238c2f	Das Schild sagt Form. Dieses Paket hat die Form: {shape}.
 b77adde4	Das Schild: {0}
@@ -1597,7 +1592,7 @@ d4effadc	Versuch diese Karte.
 30389a45	Du hast alle {0} Paare gefunden!
 5c4eade6	{0}. Was kommt als Nächstes?
 f5a4b15a	{0}. Du hast das Muster fertig!
-a25d33b7	Als Nächstes kommt: {0}.
+a25d33b7	Als Nächstes kommt {0}.
 0a546812	Nicht {0}. Sag das Muster: {1}, …
 9715c230	Die Perlenkette
 7017a2f2	{0}: Tippe, wohin es kommt
@@ -1972,7 +1967,6 @@ b1d9e5ec	Die Hand geben
 5bea1a86	Die Hände drücken
 71de1460	, von {0} bis {1}
 94f1b5d5	, hier ist deine Spielfigur
-a03d500a	{1} in {0}, gelegt von {2}
 7e43c236	{0}: Jede Farbe ist erlaubt.
 e637eac2	{0}: {1} von {2}
 f9d02c9e	{0}. Stell die Figur auf {1}.
@@ -1982,7 +1976,6 @@ caae2f4a	{0}Du bist dran: dreh!
 ff2ee6d3	{box}: {a}: {na}, {b}: {nb}, leer: {ne}
 39e5a2f6	{"one":"{n} Zehntel","other":"{n} Zehntel"}
 d6bf928f	⭐ Gib den Stern {0}
-b2d2f895	Ein {1} in {0}! Jetzt gib den Stern weiter.
 33c8b2f1	ein Turm
 af72b4ab	ein Zug
 c1388282	ans Ende
@@ -2005,7 +1998,6 @@ a8fb4507	Blick oder Verweilen
 da5606c9	Zahlenbahn{0}
 81c361bc	Partner zeigt
 afe1e6e2	Partner­gestütztes Zeigen
-828ae05f	Zeig auf den {1} in {0}, den letzten.
 8590a781	Bleibt der Zeiger etwa eine Sekunde auf einer Auswahl, wird sie gewählt (Augensteuerung und Kopfmaus).
 41fc3726	Dreh zuerst den Kreisel.
 0658fb9c	Drücken … und loslassen
@@ -2023,7 +2015,6 @@ a79b5f30	Teddy dreht {0}, bis {1}. Du bist dran!
 bc8ca9e9	dem Kind
 d856ce2a	Das Kind zeigt, schaut, gebärdet, spricht oder nutzt seine Kommunikationshilfe; ein Erwachsener tippt diese Wahl an.
 3a801769	Der Feueralarm klingelt. Er ist sehr, sehr laut.
-dc1f8d80	dem Erwachsenen
 4fb950e6	Der Erwachsene
 6705b1b4	dem Erwachsenen
 abd21808	Dann: Malen
@@ -2047,8 +2038,6 @@ e28c5dc6	Warte: Du bist dran. Der Stern zeigt, wer dran ist.
 c6853ff3	Wir haben es zusammen gelöst
 6b8098fb	Was könnte helfen?
 251d5486	Was hat dein Erwachsener dazugelegt? Zeig den neuen {0}.
-5b484e01	Ja! Der Erwachsene hat einen {1} in {0} dazugelegt.
-8af56de6	dir
 905cb326	Du
 09ff1209	Geschafft: {0}! Zusammen, abwechselnd: {1} × {2}!
 076fe746	Das findet man normalerweise nicht {1}: {0}.

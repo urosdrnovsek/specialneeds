@@ -2,7 +2,7 @@
 // Letter variant: the same shop sells letters ("Find the letter s, s like sun").
 // After the last thing, the child takes the full basket to the till (drag it, or tap the till) and
 // Teddy pays, so the shopping trip has an end.
-import { tr } from '../core/i18n.js';
+import { tr, trn } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { picture, label } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
@@ -140,7 +140,11 @@ export default {
     pay(t, st, arg, activity) {
       if (t.phase !== 'pay') return;
       t.phase = 'paid';
-      st.sayNow = tr`Beep! Teddy pays for ${activity.bag.length} things.`;
+      st.sayNow = trn(
+        activity.bag.length,
+        'Beep! Teddy pays for {n} thing.',
+        'Beep! Teddy pays for {n} things.'
+      );
       return 'right';
     }
   },

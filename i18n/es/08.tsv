@@ -152,3 +152,28 @@ e24bd2f2	{"one":"{n} zanahoria","other":"{n} zanahorias"}
 5c0c04e4	{"one":"{n} queso","other":"{n} quesos"}
 fc118a44	y {0}
 a2d87bde	«{0}» no va en el hilo «{1}».
+7701360a	bloque rojo
+66b03a3a	bloque azul
+72c97570	bloque amarillo
+c4169d5a	bloque verde
+cc2164df	vagón rojo
+a8ed9f7c	vagón azul
+00628da7	vagón amarillo
+a7c501cf	vagón verde
+1588b026	{0}, puesto por ti
+07cdf7f8	{0}, puesto por el adulto
+d6385c9b	¡Un {0}! Ahora pasa la estrella.
+33e6c6a2	Señala el último: {0}.
+d965f721	¡Sí! El adulto añadió un {0}.
+b1ebf74e	Ordena por COLOR. Mete el primer paquete en la saca correcta.
+d421c090	Ordena por FORMA. Mete el primer paquete en la saca correcta.
+d1d6a8f3	{"one":"¡Pip! Osito paga {n} cosa.","other":"¡Pip! Osito paga {n} cosas."}
+34dfa8b7	estrella roja
+296418b0	estrella azul
+fa7ba8fe	luna roja
+5dff0b09	luna azul
+b54b7e8b	la saca de la estrella roja.
+2fbce8d3	La saca de la estrella roja: {0} paquetes
+9efa41ef	la saca de la luna azul.
+f224e2d2	La saca de la luna azul: {0} paquetes
+fc9ef3fd	Paquete: {0}{1}

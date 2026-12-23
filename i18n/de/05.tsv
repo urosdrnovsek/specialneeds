@@ -12,7 +12,7 @@ c6493241	 Es findet {0} statt.
 dc5c874d	{0} ist {1}.
 d84ea56f	{0} ist jetzt an Stelle {1}.
 393f4ae4	{0} ist heute an Stelle {1}.
-72116c15	{0} ist wie immer: {1}.
+72116c15	{0} ist wie immer {1}.
 f34760b3	{0} ist wie immer.
 40ab0c06	{0} Verschieb die Karte.
 ab19e627	{0} bleibt {1}, wie immer.
@@ -152,7 +152,7 @@ dcfe74b7	{0} plus {1} ist {2}
 b779a802	{0}: auf den Teller legen
 4ed7417f	{0}. Ja! {1}. {2}
 c5124b0d	🔔 Fertig
-a96a2448	Eine Tüte mit {0} × {1}
+a96a2448	{0} {1} in einer Tüte
 cd3ca8da	Knack, knack! Teddy schlägt jedes Ei in die Schüssel und macht Pfannkuchen.
 01676c93	Mampf, mampf! Teddy beißt von jedem einmal ab.
 177534ac	Noch eins. Zähl mit mir: {0}.

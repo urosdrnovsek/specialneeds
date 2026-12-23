@@ -109,6 +109,20 @@ function inflect(value, form) {
   if (form[0] !== form[0].toLowerCase()) out = out[0].toUpperCase() + out.slice(1);
   return value instanceof Raw ? new Raw(m[1] + esc(out) + m[3]) : m[1] + out + m[3];
 }
+/**
+ * A word after a number ("5 apples"): the form it takes there (`xone`, `xtwo`, `xfew`, `xother`), or null.
+ * object: the counted things are the object of the sentence (sl "imaš 1 žogo"): `yone`… where that differs.
+ */
+export function counted(n, value, object = false) {
+  if (current === 'en') return null;
+  rules ||= new Intl.PluralRules(current);
+  const count = rules.select(n);
+  const got = (object ? inflect(value, 'y' + count) : null) ?? inflect(value, 'x' + count);
+  if (got === null) missed?.('{n} {thing}', 'x' + count, value);
+  return got;
+}
+/** The same, with the word as it is when it has no such form. */
+export const countWord = (n, value, object) => counted(n, value, object) ?? value;
 /** The natural sentence for this text, or null if there is none or a word in it has no such form. */
 function sentence(key, values) {
   const text = natural[key];

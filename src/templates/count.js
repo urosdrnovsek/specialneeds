@@ -2,7 +2,7 @@
 // one (each is counted out loud), can take one back, and rings the bell when the plate is ready.
 // Older children (targets like '6+7'): Teddy already has a bag of 6 and wants 13, so the child counts
 // on from 6 (5–8), or works out the missing number in 6 + ? = 13 (8–12).
-import { tr, localize, english } from '../core/i18n.js';
+import { tr, localize, english, counted, countWord } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { picture, label } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
@@ -21,9 +21,12 @@ const USE = {
 localize(USE, '*');
 const useOf = id => USE[id] || ['eat', tr('Munch, munch! Teddy takes a bite of each one.')];
 
-// English adds an s; other languages have no plural forms for picture words yet, so they show the count.
-const plural = (n, id) =>
-  english() ? `${n} ${label(id)}${n === 1 ? '' : label(id).endsWith('s') ? '' : 's'}` : `${n} × ${label(id)}`;
+// English adds an s; other languages have their own forms after a number (i18n/<code>/natural/forms.tsv).
+const plural = (n, id, object) => {
+  if (english()) return `${n} ${label(id)}${n === 1 ? '' : label(id).endsWith('s') ? '' : 's'}`;
+  const form = counted(n, label(id), object);
+  return form ? `${n} ${form}` : `${n} × ${label(id)}`;
+};
 const dots = n =>
   html`<span class="dots" aria-hidden="true">${Array.from({ length: n }, () => html`<i></i>`)}</span>`;
 
@@ -55,7 +58,7 @@ export default {
       ? tr`Teddy has ${t.have} and wants ${t.n}. How many more? Put them on, then ring.`
       : t.have
         ? tr`Teddy has ${t.have} and wants ${t.n}. Count on from ${t.have}, then ring the bell.`
-        : tr`Teddy wants ${plural(t.n, t.thing)}. ${t.n === 1 ? tr('Put it') : tr('Put them')} on the plate, then ring the bell.`,
+        : tr`Teddy wants ${plural(t.n, t.thing, true)}. ${t.n === 1 ? tr('Put it') : tr('Put them')} on the plate, then ring the bell.`,
   model: t =>
     t.moved.length < t.add
       ? tr`One more. Count with me: ${t.have + t.moved.length + 1}.`
@@ -105,7 +108,7 @@ export default {
               ? html`<span
                   class="count-bag"
                   role="img"
-                  aria-label="${tr`A bag of ${t.have} ${label(t.thing)}`}"
+                  aria-label="${tr`A bag of ${t.have} ${countWord(t.have, label(t.thing))}`}"
                   >${picture(t.thing)}<b>${t.have}</b></span
                 >`
               : ''}

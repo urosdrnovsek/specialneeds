@@ -152,3 +152,28 @@ e24bd2f2	{"one":"{n} Karotte","other":"{n} Karotten"}
 5c0c04e4	{"one":"{n} Käse","other":"{n} Käse"}
 fc118a44	und {0}
 a2d87bde	„{0}“ gehört nicht an den Faden „{1}“.
+7701360a	roter Baustein
+66b03a3a	blauer Baustein
+72c97570	gelber Baustein
+c4169d5a	grüner Baustein
+cc2164df	roter Waggon
+a8ed9f7c	blauer Waggon
+00628da7	gelber Waggon
+a7c501cf	grüner Waggon
+1588b026	{0}, von dir gelegt
+07cdf7f8	{0}, vom Erwachsenen gelegt
+d6385c9b	{0}! Jetzt gib den Stern weiter.
+33e6c6a2	Zeig auf das letzte Teil: {0}.
+d965f721	Ja! Der Erwachsene hat dazugelegt: {0}.
+b1ebf74e	Sortiere nach FARBE. Steck das erste Paket in den richtigen Sack.
+d421c090	Sortiere nach FORM. Steck das erste Paket in den richtigen Sack.
+d1d6a8f3	{"one":"Piep! Teddy bezahlt {n} Ding.","other":"Piep! Teddy bezahlt {n} Dinge."}
+34dfa8b7	roter Stern
+296418b0	blauer Stern
+fa7ba8fe	roter Mond
+5dff0b09	blauer Mond
+b54b7e8b	der Sack mit dem roten Stern.
+2fbce8d3	Der Sack mit dem roten Stern: {0} Pakete
+9efa41ef	der Sack mit dem blauen Mond.
+f224e2d2	Der Sack mit dem blauen Mond: {0} Pakete
+fc9ef3fd	Paket: {0}{1}

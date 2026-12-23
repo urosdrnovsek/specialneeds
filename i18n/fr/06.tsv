@@ -272,7 +272,7 @@ afdef153	Les murs ont besoin d’un plancher pour tenir.
 d369f042	Pour ça ({1}), on n’a pas besoin de ceci : {0}.
 c4ac1529	Tu as suivi le plan et construit : {0}.
 7d188e15	Le plan
-4e4cb699	Encore à trouver : {0}. Regarde les formes sur la liste.
+4e4cb699	Trouves-en encore {0}. Regarde les formes sur la liste.
 409c9dd9	{thing} : trouvé
 fe862f53	Les trois sont dans le sac : {0}, {1} et {2}.
 a7053ea7	Les trois trouvés {0}. Bien regardé, explorateur !
@@ -380,7 +380,6 @@ e77fff50	Quelqu’un a pris le ballon de {n} et ne veut pas le rendre.
 35b2c577	Alors {n} n’a personne avec qui partager la surprise.
 ead815e7	Que pourrais-tu faire ?
 a2c5f8d3	Oui, {0} ressent : {1}.
-600bd58a	Bip ! Nounours paie. Articles : {0}.
 83693d82	Tu trouves : {0} ?
 598d6209	Tout est dans le panier. Porte le panier à la caisse pour payer.
 20184b05	Trouve la lettre {0}. {1}, comme {2}.
@@ -1202,7 +1201,7 @@ f454cc86	Inquiétude
 a95b7153	{0} a demandé : {1}, pas {2}.
 85ac35df	{0} Nouvelle lumière : {1}.
 70403a4d	{0} sur {1} faits
-c5767f48	{0} a dit : {1}.
+c5767f48	{0} veut que ça aille {1}.
 7d4b0039	{0} dit : « {1} {2}, s’il te plaît. » Regarde la lumière !
 e0b032ee	Tout est rangé ! Tu as regardé la lumière avant chaque geste.
 55823efb	C’est fait !
@@ -1281,7 +1280,6 @@ b361cebe	Touche la roue.
 5e7dcd81	, bord doré
 001884b8	Encore {0}
 40163aac	Colis à poster : {0}
-714b0b49	{0}Trie par : {1}. Poste le premier colis dans le bon sac.
 a99ae11e	🎨 Trier par COULEUR
 6275f94c	🔷 Trier par FORME
 af4bd35d	Tout est posté ! La camionnette s’en va.
@@ -1294,16 +1292,13 @@ b9dc63b7	Prends d’abord le colis.
 02162f2a	Il a un bord doré, donc la forme.
 6c949400	Pas de bord doré, donc la couleur.
 ffb708c7	Pas de bord doré : trie par couleur. Sa couleur : {colour}.
-36fe1aa6	Colis : {1} {0}{2}
 4fc3e547	trier par couleur
 0f495a58	trier par forme
-a5e061a6	Sac {1} {0} : {2} colis
-e835e27b	le sac {shape} {colour}.
-86d6246f	Le panneau dit couleur. Ce colis est : {colour}.
+86d6246f	Le panneau dit couleur. Ce colis est {colour}.
 2b238c2f	Le panneau dit forme. Ce colis a la forme : {shape}.
 b77adde4	Le panneau : {0}
 a6a2da2c	Ce colis a un bord doré : trie par forme. Sa forme : {shape}.
-b4ab7a84	Ce colis est : {colour}
+b4ab7a84	Ce colis est {colour}
 6eab8eb0	Ce colis est : {shape}
 44afb301	Tu as gardé les deux règles en tête et changé à chaque fois.
 736df878	Tu as changé quand le panneau a changé. Pensée flexible !
@@ -1597,7 +1592,7 @@ d4effadc	Essaie cette carte.
 30389a45	Tu as trouvé les {0} paires !
 5c4eade6	{0}. Qu’est-ce qui vient ensuite ?
 f5a4b15a	{0}. Tu as fini le motif !
-a25d33b7	Ensuite vient : {0}.
+a25d33b7	Ensuite, c’est {0}.
 0a546812	Pas {0}. Dis le motif : {1}, …
 9715c230	Le collier de perles
 7017a2f2	{0} : touche où il va
@@ -1791,7 +1786,7 @@ cc5845c7	Regarde : {0}. Vérifie un endroit à la fois : à gauche, puis à droi
 a18b5c3d	Deuxième image
 2e0e2255	Ils ont l’air pareils. Regarde encore.
 cd00a148	Oui ! Encore {0}.
-f27115af	Tu les as toutes trouvées ({0}) ! Bien regardé.
+f27115af	Tu as trouvé les {0} ! Bien regardé.
 bfa735b2	Je vois quelque chose {0}
 40988b9c	Je vois quelque chose {0}.
 db2ed75e	qui est ici
@@ -1972,7 +1967,6 @@ b1d9e5ec	Se serrer la main
 5bea1a86	Serrer mes mains
 71de1460	, de {0} à {1}
 94f1b5d5	, ton pion est ici
-a03d500a	{1} {0}, posé par {2}
 7e43c236	{0} : n’importe quelle couleur.
 e637eac2	{0} : {1} sur {2}
 f9d02c9e	{0}. Pose le pion sur {1}.
@@ -1982,7 +1976,6 @@ caae2f4a	{0}À toi : fais tourner !
 ff2ee6d3	{box} : {a} : {na}, {b} : {nb}, vides : {ne}
 39e5a2f6	{"one":"{n} dixième","other":"{n} dixièmes"}
 d6bf928f	⭐ Passe l’étoile {0}
-b2d2f895	Un {1} {0} ! Maintenant, passe l’étoile.
 33c8b2f1	une tour
 af72b4ab	un train
 c1388282	au bout
@@ -2005,7 +1998,6 @@ a8fb4507	Regard ou pause
 da5606c9	Piste des nombres{0}
 81c361bc	Le partenaire pointe
 afe1e6e2	Pointage assisté par un partenaire
-828ae05f	Montre le {1} {0}, le dernier.
 8590a781	Laisser le pointeur environ une seconde sur un choix le sélectionne (commande oculaire et pointeurs de tête).
 41fc3726	Fais d’abord tourner la roue.
 0658fb9c	Serre… et relâche
@@ -2023,7 +2015,6 @@ a79b5f30	Nounours fait {0}, jusqu’à {1}. À toi !
 bc8ca9e9	à l’enfant
 d856ce2a	L’enfant pointe, regarde, signe, dit ou utilise son aide à la communication ; un adulte touche ce choix.
 3a801769	L’alarme incendie sonne. Elle est très, très forte.
-dc1f8d80	l’adulte
 4fb950e6	L’adulte
 6705b1b4	à l’adulte
 abd21808	Ensuite : peinture
@@ -2047,8 +2038,6 @@ e28c5dc6	Attends : c’est ton tour. L’étoile montre à qui c’est le tour.
 c6853ff3	Nous l’avons fait ensemble
 6b8098fb	Qu’est-ce qui pourrait aider ?
 251d5486	Qu’a ajouté ton adulte ? Montre le nouveau {0}.
-5b484e01	Oui ! L’adulte a ajouté un {1} {0}.
-8af56de6	toi
 905cb326	Toi
 09ff1209	Bravo : {0} ! Ensemble, chacun son tour : {1} × {2} !
 076fe746	On ne trouve pas ça d’habitude {1} : {0}.

@@ -5,6 +5,7 @@
 0778cf19	«Pon {0:the} {1}».
 07c9c050	Osito te ha dado {0:the}
 08e21cad	Cuenta {0:the}.
+09fa9a0c	Pon {0:the} {1}.
 0c0c8b08	Aquí está {0:the}.
 0c574be2	Si querías {0:the}, toca «No».
 0cb20f33	{0:The} cuesta {1}. Pon monedas en la bandeja hasta tener {2} y luego toca la caja.
@@ -18,18 +19,24 @@
 2037311c	{0} ya tiene {1:a}.
 24be6e07	Sí, {0:the} también está bien. ¡Aquí tienes!
 28c31f62	Luego el robot va {0:go}. Añade esa flecha.
+28ed81de	Quita uno {0:from}
 29db8bd5	No, quiero {0:the}
+2a13a47d	Volver {0:back}
+2b238c2f	El cartel dice forma. En este paquete hay {shape:a}.
 2c259640	Verde significa: ¡hazlo! Pon {0:the} {1}.
 2c9a372a	{0}. {1:Word}: ya en calma.
 2cd3d8fc	Te has pasado del presupuesto. Cambia {0:the} por algo más barato.
 2f24a9e3	Añadir {0:a}
 309fa1b5	{0:The} no va con {1:the}. ¿Dónde va?
 336d00e3	Osito: «{0:A} para {1}».
+33e6c6a2	Señala {0:the}, el último.
 35fab14f	Quitar {0:a}
 370d8f0a	{0}: cógelo y luego toca {1:the}
+37af938d	{0:Full}.
 3a686aac	{0:Helps} {1:when}.
 3c652025	¿Terminado? Osito guarda {t:the}… ¡pero tú todavía quieres seguir!
 3c89970f	Haz un monstruo {0:with}, {1:with} y {2:with}.
+3d3439fa	Esa tarjeta va con «{0:Word}». {1}
 3d4ea816	Osito te ha dado {0:the}. Tú pediste {1:the}.
 3fe26674	«{0}» es para otra señal. ¿Qué ayuda {1:when}?
 41bd1dcf	{0:The} está {1:in}.
@@ -67,6 +74,7 @@
 6b2cb6cd	Osito dejó {0:the} {1:in} y salió a jugar. 
 6d649afd	¡Aquí está {0:the}! A jugar.
 6e3142bb	Revisemos la lista. ¿Está {0:the} en la mochila?
+6eab8eb0	En este paquete hay {shape:a}
 7462a094	Es {0:the}. {1:The} es algo {2}.
 75b43d2e	{0}: «¡Todavía necesito {1:a}!»
 75fef1da	{0} vio que lo pusiste {1:in}. {2} sabe que está allí.
@@ -77,11 +85,13 @@
 7e39f29b	 Da {0:the}.
 7f1cf11b	En la bandeja hay {0}. {1:The} cuesta {2}.
 7f910ff5	Eso no es {0:a}. Si no conoces la palabra, puedes preguntarme qué es.
+82996ab3	: pintado {0:with}
 831d1b9f	{0} no es suficiente. {1:The} cuesta {2}.
 83693d82	¿Encuentras {0:the}?
 8938f4cc	Ahora toca {0:the}.
 8980bf18	{0} {1:with}
 8e53dbce	Sam – {0:body}{1}
+8e76e32d	{name} toca {instrument:play}
 91d242d9	Pinta los cuadrados que en la tarjeta son {0:plural}.
 9218102e	{0} dejó {1:the} {2:in} y se fue a comer. 
 92cf4c1d	{0} vio {1:the} por última vez {2:in}{3}. {4} cree que sigue allí.
@@ -89,16 +99,20 @@
 93fb09d3	{0:Word}: Sam lo siente {1:in}.
 976d1157	Llévale {0:the} a Osito.
 9b7525b7	Lleva {0:the} {1:to}.
+9c8e2a07	¡Ya conoces {0:the}! Está ahí, en la encimera.
 9f130179	Osito te ha dado {0:the}. ¿Es lo que querías?
 a0687165	Dale {0:the} a Osito.
+a0fedd73	¡Sí! {0:The} está {1}.
 a15f1687	{0:The} no tiene {1:no}.
 a1d0c1e9	{0:A} vuelve al armario.
 a269e97a	{thing:The} es {group}.
 a5a37213	{0:The} no es {1}.
 a95b7153	{0} pidió {1:the}, no {2:the}.
 aa1df6ef	¿Dónde siente Sam {0:the}?
+aa7c7414	La luz es {0:light}
 aaf5f394	{0}{1}Mueve {2:the} a otro sitio.
 adcf2240	¡Sí! {0:The} va con {1:the}.
+b3da75a5	Eso es {0}. Pon {1:the} {2}.
 b49a56df	{0:A} para {1}.
 b818baf0	¡Sí! Osito cree que sigue {0:in}. No te vio moverlo. Ahora enséñale dónde está.
 b866b997	Eso es {0:the}. Busca {1:the}.
@@ -135,10 +149,12 @@ eb8c0b6e	Poner con {0:the}
 ebc736ab	{0} todavía necesita {1:a}.
 ec3f8cc8	¿Dónde va {0:the}?
 ee935c65	{0} {1}. Dale {3:the} a {2}.
+f0379ae4	{0:In} no hay ninguna señal que calmar.
 f0a46c82	{0} {1}. {2:The} no ayuda con eso.
 f23c8362	Quiero {0:the}
 f2954ae1	tiene {0:a}
 f3462a84	Eso es {0:one}. Buscamos {1:des}.
+f486673f	Mira a Osito: {0:a} para cada persona.
 f7ced32d	¿Dónde vas a poner {1:the} {0}?
 fc118a44	y {0:the}
 fd6a6569	Todos en la mesa de Osito tienen {0:a}. Ahora prepara tú la siguiente mesa.

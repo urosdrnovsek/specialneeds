@@ -4,7 +4,7 @@
 // that builds turn-taking and joint attention (as in JASPER) has good support for young autistic
 // children; the help comes from the grown-up playing along, and the app only gives the structure.
 import { term } from '../data/terms.js';
-import { tr, localize } from '../core/i18n.js';
+import { tr, localize, N } from '../core/i18n.js';
 import { html } from '../core/html.js';
 import { pickTarget } from '../engine/session.js';
 import { ICONS } from '../art/scenes.js';
@@ -17,6 +17,16 @@ export const BUILDS = {
   train: { name: 'a train', piece: 'carriage', where: 'at the end' }
 };
 localize(BUILDS, ['name', 'piece', 'where']);
+// A colour and its piece are one phrase, because their endings change together in most languages.
+N('red block');
+N('blue block');
+N('yellow block');
+N('green block');
+N('red carriage');
+N('blue carriage');
+N('yellow carriage');
+N('green carriage');
+export const pieceName = (t, colour) => tr(`${colour} ${t.target === 'train' ? 'carriage' : 'block'}`);
 
 export default {
   id: 'turns',
@@ -49,8 +59,7 @@ export default {
         : tr`Grown-up’s turn. Grown-up: choose a ${p} and put it down.`;
   },
   model(t) {
-    if (t.phase === 'look')
-      return tr`Point to the ${term(t.pieces.at(-1).colour)} ${t.b.piece}, the last one.`;
+    if (t.phase === 'look') return tr`Point to the ${pieceName(t, t.pieces.at(-1).colour)}, the last one.`;
     if (t.phase === 'pass') return tr('Give the star to the other player.');
     return tr`${t.turn === 'child' ? tr('You') : tr('The grown-up')} can choose any colour.`;
   },
@@ -85,7 +94,7 @@ export default {
                 data-act="add"
                 data-arg="${who}:${c}"
                 data-drag="${who}:${c}"
-                aria-label="${term(c)} ${term(t.b.piece)}"
+                aria-label="${pieceName(t, c)}"
                 ${t.turn === who && t.phase === 'place' ? '' : 'disabled'}
               ></button>`
           )}
@@ -110,7 +119,9 @@ export default {
                 style="--c:${COLOURS[p.colour]}"
                 data-act="look"
                 data-arg="${i}"
-                aria-label="${tr`${term(p.colour)} ${t.b.piece}, added by ${p.by === 'child' ? tr('you') : tr('the grown-up')}`}"
+                aria-label="${p.by === 'child'
+                  ? tr`${pieceName(t, p.colour)}, added by you`
+                  : tr`${pieceName(t, p.colour)}, added by the grown-up`}"
               ></button>`
           )}
         </div>
@@ -145,7 +156,7 @@ export default {
         return 'say';
       }
       t.phase = 'pass';
-      st.sayNow = tr`A ${term(colour)} ${t.b.piece}! Now pass the turn star.`;
+      st.sayNow = tr`A ${pieceName(t, colour)}! Now pass the turn star.`;
       return 'step';
     },
     look(t, st, arg) {
@@ -157,7 +168,7 @@ export default {
         return 'miss';
       }
       t.phase = 'pass';
-      st.sayNow = tr`Yes! The grown-up added a ${term(t.pieces[i].colour)} ${t.b.piece}.`;
+      st.sayNow = tr`Yes! The grown-up added a ${pieceName(t, t.pieces[i].colour)}.`;
       return 'step';
     },
     pass(t) {

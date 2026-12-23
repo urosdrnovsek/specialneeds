@@ -152,3 +152,28 @@ e24bd2f2	{"one":"{n} mrkvu","few":"{n} mrkvy","other":"{n} mrkiev"}
 5c0c04e4	{"one":"{n} syr","few":"{n} syry","other":"{n} syrov"}
 fc118a44	a {0}
 a2d87bde	„{0}“ nepatrí na niť „{1}“.
+7701360a	červená kocka
+66b03a3a	modrá kocka
+72c97570	žltá kocka
+c4169d5a	zelená kocka
+cc2164df	červený vozeň
+a8ed9f7c	modrý vozeň
+00628da7	žltý vozeň
+a7c501cf	zelený vozeň
+1588b026	{0}, tvoj ťah
+07cdf7f8	{0}, ťah dospelého
+d6385c9b	{0}! Teraz podaj hviezdu.
+33e6c6a2	Ukáž posledný kúsok: {0}.
+d965f721	Áno! Dospelý pridal: {0}.
+b1ebf74e	Trieď podľa FARBY. Prvý balík daj do správneho vreca.
+d421c090	Trieď podľa TVARU. Prvý balík daj do správneho vreca.
+d1d6a8f3	{"one":"Píp! Macko platí {n} vec.","few":"Píp! Macko platí {n} veci.","other":"Píp! Macko platí {n} vecí."}
+34dfa8b7	červená hviezda
+296418b0	modrá hviezda
+fa7ba8fe	červený mesiac
+5dff0b09	modrý mesiac
+b54b7e8b	vrece s červenou hviezdou.
+2fbce8d3	Vrece s červenou hviezdou: balíky: {0}
+9efa41ef	vrece s modrým mesiacom.
+f224e2d2	Vrece s modrým mesiacom: balíky: {0}
+fc9ef3fd	Balík: {0}{1}

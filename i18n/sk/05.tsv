@@ -12,7 +12,7 @@ c6493241	 Je {0}.
 dc5c874d	{0} je {1}.
 d84ea56f	{0} je teraz na {1}. mieste.
 393f4ae4	{0} je dnes na {1}. mieste.
-72116c15	{0} je ako zvyčajne: {1}.
+72116c15	{0} je ako zvyčajne {1}.
 f34760b3	{0} je ako zvyčajne.
 40ab0c06	{0} Presuň kartu.
 ab19e627	{0} zostáva {1}, ako zvyčajne.
@@ -152,7 +152,7 @@ dcfe74b7	{0} plus {1} je {2}
 b779a802	{0}: polož na tanier
 4ed7417f	{0}. Áno! {1}. {2}
 c5124b0d	🔔 Hotovo
-a96a2448	Vrecko: {0} × {1}
+a96a2448	{0} {1} vo vrecku
 cd3ca8da	Krach, krach! Macko rozbije každé vajce do misky a urobí palacinky.
 01676c93	Ham, ham! Macko si z každého odhryzne.
 177534ac	Ešte jeden. Počítaj so mnou: {0}.
@@ -164,7 +164,7 @@ c9da1f59	Macko odráža loptičky!
 f9bc5d6e	Macko stavia vežu!
 558d65e5	Macko má {0} a chce {1}. Počítaj ďalej od {2} a potom zazvoň.
 716497ac	Macko má {0} a chce {1}. Koľko ešte? Polož ich a potom zazvoň.
-c6b85a74	Macko chce: {0}. {1} na tanier a potom zazvoň.
+c6b85a74	Macko chce {0}. {1} na tanier a potom zazvoň.
 06cc01e9	Mackov tanier: {0}
 b03932c6	To je {0}. Zazvoň.
 69aa5128	To je {0}. Macko chce {1}.

@@ -129,7 +129,6 @@ a34f3949	{0} · Teddy shows you	src/templates/model.js
 40b0d4fc	{0} · Your turn: do it for real	src/templates/model.js
 5aa46754	{0} {1} {2} is standing by a box on the floor and a window with curtains.	src/templates/missing.js
 5135d259	{0} {1} shared by {2}: {3} each{4}.	src/templates/fun/fairshare.js
-a03d500a	{0} {1}, added by {2}	src/templates/turns.js
 c6ac3db8	{0} {1}: take it back	src/templates/count.js
 0ef13eb6	{0} {1}! Teddy stopped again.	src/templates/ask.js
 f0a46c82	{0} {1}. A {2} does not help with that.	src/templates/fun/kindcafe.js
@@ -293,6 +292,8 @@ f71b6efd	{0} You were a good friend.	src/templates/feel.js
 f93c7100	{0}, {1}. Hop!	* src/templates/fun/frogs.js
 bc824ee4	{0}, {1}. That's the next line!	* src/templates/fun/frogs.js
 56ee5ed2	{0}, {1}. They both start with {2}.	* src/templates/sounds.js
+07cdf7f8	{0}, added by the grown-up	src/templates/turns.js
+1588b026	{0}, added by you	src/templates/turns.js
 0d8e6a98	{0}, just right. The {1} is yours!	src/templates/explorer/coins.js
 f5e542db	{0}, like {1}. Find {2} more that start with {3}.	* src/templates/sounds.js
 cdb45d28	{0}, place {1}: {2}	src/templates/spotdiff.js
@@ -357,7 +358,6 @@ e3f7de84	{0}{1} with the {2}: tap it, then tap a part.	src/templates/missing.js
 aaf5f394	{0}{1}Move the {2} to another place.	src/templates/more/teddylook.js
 7fc3f160	{0}Get your counter to {1}! Spin the spinner.	src/templates/track.js
 5fa037b4	{0}Hot thought:	src/templates/lab/detective.js
-714b0b49	{0}Sort by {1}. Post the first parcel in the right bag.	src/templates/more/sorter.js
 6d40dc44	{0}Stay and breathe	src/templates/more/brave.js
 0834a770	{0}Stop here	src/templates/more/snail.js
 ff0e9dc7	{0}Throw to	src/templates/catch.js
@@ -482,7 +482,7 @@ c89ebf97	😀 Yes, I did it!	src/templates/move.js
 daf2640d	3 o’clock, at the cinema in town.	src/templates/lab/chat.js
 545fd23c	8 members	src/templates/lab/chat.js
 86f7e437	a	src/data/goals.js
-b2d2f895	A {0} {1}! Now pass the turn star.	src/templates/turns.js
+d6385c9b	A {0}! Now pass the turn star.	src/templates/turns.js
 0d030df5	A {0}? Hmm, that is not what I said. I mumbled: you can ask me to say it again.	src/templates/clarify.js
 3792e942	A B C ✓	src/art/choices.js
 a96a2448	A bag of {0} {1}	src/templates/count.js
@@ -780,7 +780,7 @@ fefe2393	bed	src/templates/ask.js
 0f5adece	bedtime	src/data/goals.js
 e3cb8bd6	Bedtime	src/data/words.js
 917ee46d	bee	* src/data/goals.js
-600bd58a	Beep! Teddy pays for {0} things.	src/templates/find.js
+d1d6a8f3	{"one":"Beep! Teddy pays for {n} thing.","other":"Beep! Teddy pays for {n} things."}	src/templates/find.js
 aa5aaa77	Beep? Robo-Chef waits for “I want” at the start.	src/templates/fun/robochef.js
 da28f7f4	Beep? The message is empty. Add word cards.	src/templates/fun/robochef.js
 cc4f632a	Beep? Want what? Add a food card.	src/templates/fun/robochef.js
@@ -834,12 +834,16 @@ f537647f	Blow out the candle.	src/templates/calm.js
 4c9a82ce	blue	src/data/terms.js
 7d44bc44	Blue	src/templates/tenframe.js
 f2ef5570	blue backpack	src/templates/lab/lostdesk.js
+66b03a3a	blue block	src/templates/turns.js
 219136fe	blue bottle	src/templates/lab/lostdesk.js
 02b79472	blue box	src/templates/more/teddylook.js
 987b47e4	blue cap	src/templates/lab/lostdesk.js
+a8ed9f7c	blue carriage	src/templates/turns.js
 b96d96e5	blue counter	src/templates/tenframe.js
 4e8bdbe3	blue counters	src/templates/tenframe.js
 1e18f4ec	blue crate	src/templates/more/teddylook.js
+5dff0b09	blue moon	src/templates/more/sorter.js
+296418b0	blue star	src/templates/more/sorter.js
 7db99ef4	Body clues	src/data/goals.js src/templates/fun/bodyclues.js
 1f7a75f5	Boom, boom, boom! Teddy dances.	src/templates/ask.js
 96e93030	Boom!	src/templates/ask.js src/templates/breakcard.js
@@ -1421,8 +1425,10 @@ bc8a2f8c	grape	src/templates/fun/fairshare.js
 737c9cdc	Great idea! 🌋	src/templates/lab/chat.js
 bc74f4f0	green	src/data/terms.js
 830c7b25	green backpack	src/templates/lab/lostdesk.js
+c4169d5a	green block	src/templates/turns.js
 72ae0c0f	green bottle	src/templates/lab/lostdesk.js
 bc4e0153	green cap	src/templates/lab/lostdesk.js
+a7c501cf	green carriage	src/templates/turns.js
 2c259640	Green means do it: put the {0} {1}.	src/templates/more/lights.js
 81875aa3	Green: do it.	src/templates/more/lights.js
 7d1f8f91	grey	src/data/terms.js
@@ -2251,7 +2257,7 @@ cffacb59	painted a picture	src/templates/myday.js
 d69cc39c	Painting	src/templates/changeplan.js src/templates/missing.js
 4e520d93	Painting: the brush is missing	src/screens/grown.js
 8090200a	pancakes	src/data/goals.js src/templates/clarify.js
-36fe1aa6	Parcel: {0} {1}{2}	src/templates/more/sorter.js
+fc9ef3fd	Parcel: {0}{1}	src/templates/more/sorter.js
 cf6698e4	Parcels have a colour and a shape. The sign says how to sort them into the mail bags: by colour or by shape. When the bell rings the sign changes, and the child has to switch rules (a red moon goes to the red bag by colour, but to the moon bag by shape). Ages 3–5 switch once, 5–8 twice; 8–12 follow two rules at once: gold-bordered parcels by shape, the others by colour.	src/data/goals.js
 06cd17d4	Part {0}: {1}{2}	src/templates/myday.js
 81c361bc	Partner points	src/data/answer.js
@@ -2367,7 +2373,7 @@ f79a2842	Point	src/engine/help.js
 678aeefd	Point to each colour as you read the sentence. If the puppets do the wrong thing, ask: “Who is chasing in the picture? Which place is for the one who does it?”	src/data/goals.js
 70f988aa	Point to each picture on the list and say it. If the child closes the bag too soon, the game checks the list with them.	src/data/goals.js
 267f0827	Point to picture {0} and tell it: “{1}”	src/templates/myday.js
-828ae05f	Point to the {0} {1}, the last one.	src/templates/turns.js
+33e6c6a2	Point to the {0}, the last one.	src/templates/turns.js
 af6cc8e3	Point to the landmark first, then talk through the clue: “The hut… left of the hut.”	src/data/goals.js
 68efe5ed	Point to the next person without a cup and wait. If two cups land at one place, ask that person “How many do you have?” and let your child take one back.	src/data/homecards.js
 370f8a3f	Point to the next picture and wait. If needed, start the sentence (“I went down…”) and let them finish it in their own way.	src/data/homecards.js
@@ -2535,13 +2541,17 @@ efc38724	Recording… speak now	src/screens/grown.js
 78988010	red	src/data/terms.js
 cc9db3a7	Red	src/templates/tenframe.js
 4dc40d04	red backpack	src/templates/lab/lostdesk.js
+7701360a	red block	src/templates/turns.js
 57d6b4e5	red bottle	src/templates/lab/lostdesk.js
 b51122d9	red box	src/templates/more/teddylook.js
 fe08e316	red cap	src/templates/lab/lostdesk.js
+cc2164df	red carriage	src/templates/turns.js
 c593ff0f	red counter	src/templates/tenframe.js
 5392922a	red counters	src/templates/tenframe.js
 f2faddf1	red crate	src/templates/more/teddylook.js
 d215383c	Red Light, Purple Light circle-time games, with rules that change and get harder, improved preschool children’s self-regulation in a randomised trial (Tominey & McClelland, 2011); a later trial found gains in the same direction that were not statistically significant (McClelland et al., 2019). Results in a game may not show in class.	src/data/goals.js
+fa7ba8fe	red moon	src/templates/more/sorter.js
+34dfa8b7	red star	src/templates/more/sorter.js
 794e99b8	Red: stop! Keep still.	src/templates/more/lights.js
 181f0955	refill	* src/data/goals.js
 6436dc70	reluctant	* src/data/goals.js
@@ -2806,7 +2816,9 @@ b355b3d0	Something is different today. Look at your plan and the teacher’s boa
 46e6e246	Sorry, I mumbled! I said: “Pass me the {0}, please.”	src/templates/clarify.js
 22959ede	Sorry!	src/art/choices.js
 4fc3e547	sort by colour	src/templates/more/sorter.js
+b1ebf74e	Sort by COLOUR. Post the first parcel in the right bag.	src/templates/more/sorter.js
 0f495a58	sort by shape	src/templates/more/sorter.js
+d421c090	Sort by SHAPE. Post the first parcel in the right bag.	src/templates/more/sorter.js
 4eb2b11f	Sort socks or toys one way, then say “Now let’s sort them a different way!”	src/data/goals.js
 e72502cd	Sorts clues for and against a hot thought, then picks a balanced thought that fits all the clues.	src/data/goals.js
 9baa378c	Sorts things into groups	src/data/goals.js
@@ -3172,7 +3184,6 @@ dcb80a8b	That word tells the size.	src/templates/explorer/stall.js
 ec2db220	That’s so kind, thank you!	src/templates/lab/chat.js
 645fb95f	the {0}	src/templates/help.js
 0a9eb891	The {0}	src/templates/missing.js
-a5e061a6	The {0} {1} bag: {2} parcels	src/templates/more/sorter.js
 df6e9ca0	The {0} {1} the {2}.	src/templates/more/puppets.js
 e7721788	The {0} {1}.	src/templates/more/puppets.js
 0cb20f33	The {0} costs {1}. Put coins in the tray to make {2}, then tap the till.	src/templates/explorer/coins.js
@@ -3195,7 +3206,6 @@ abcaabe8	The {0}, {1} of {2} steps done	src/templates/explorer/raft.js
 6d649afd	The {0}! Play with it.	src/templates/thermo.js
 5e8ed392	The {0}? {1}	src/templates/story.js
 72f275e3	The {0}. Now give it to Teddy.	src/templates/calm.js
-e835e27b	the {colour} {shape} bag.	src/templates/more/sorter.js
 337bf18b	the {place}	src/templates/follow.js
 1be602e2	the {toy}	src/templates/more/teddylook.js
 2cc97b1b	The afternoon	src/templates/lab/planner.js
@@ -3215,6 +3225,8 @@ c564d9d7	The big {thing}, please.	src/templates/clarify.js
 ab8716d2	The big pad: {0}{1}	* src/templates/fun/frogs.js
 5b523d92	The big puzzle	src/templates/breakcard.js
 f752d321	the birds	src/templates/fun/fairshare.js
+f224e2d2	The blue moon bag: {0} parcels	src/templates/more/sorter.js
+9efa41ef	the blue moon bag.	src/templates/more/sorter.js
 94b10039	The brave ladder is ready!	src/templates/more/brave.js
 05c55095	The brave ladder, bottom rung first	src/templates/more/brave.js
 690a93e9	The bridge	* src/templates/explorer/bridge.js
@@ -3259,7 +3271,6 @@ cc02cedf	The end of “{0}”. Thank you for reading together!	src/templates/sto
 3ed6a2f9	the first plant	src/templates/missing.js
 4350b4d0	The games	src/screens/play.js
 ff64b36d	The garden: {0} by {1} squares. The robot is at column {2}, row {3}; the plant at column {4}, row {5}	src/templates/fun/robot.js
-dc1f8d80	the grown-up	src/templates/turns.js
 4fb950e6	The grown-up	src/templates/turns.js
 6705b1b4	the grown‑up	src/templates/turns.js
 e5cc0c77	the hall	src/templates/changeplan.js
@@ -3333,6 +3344,8 @@ c25a7f78	The puzzle is long and tricky.	src/templates/breakcard.js
 acc914aa	The puzzle is too hard.	src/templates/calm.js
 b35e70b0	The quiet corner	src/templates/breakcard.js
 475c35a5	The quiz had new work we only started yesterday.	src/templates/lab/detective.js
+2fbce8d3	The red star bag: {0} parcels	src/templates/more/sorter.js
+b54b7e8b	the red star bag.	src/templates/more/sorter.js
 54ea65c3	The report fits only your thing. Ring the bell.	src/templates/lab/lostdesk.js
 ea8c4af5	The robot followed your plan of {0} arrows to the plant.	src/templates/fun/robot.js
 1345b4b2	{"one":"The robot stopped {n} square away from the plant. Change the plan.","other":"The robot stopped {n} squares away from the plant. Change the plan."}	src/templates/fun/robot.js
@@ -3906,8 +3919,10 @@ d074fe40	Yawn… The order says {0}.	src/templates/fun/monster.js
 4a289821	Yay, see you Tuesday! ⚽	src/templates/lab/chat.js
 96de5543	yellow	src/data/terms.js
 3526f607	Yellow	src/templates/tenframe.js
+72c97570	yellow block	src/templates/turns.js
 5dee9f63	yellow cake	src/templates/tenframe.js
 d73f2937	yellow cakes	src/templates/tenframe.js
+00628da7	yellow carriage	src/templates/turns.js
 fb360f9c	yes	src/data/terms.js
 3c7124ea	Yes please! Thanks 😊	src/templates/lab/chat.js
 a2c5f8d3	Yes, {0} feels {1}.	src/templates/feel.js
@@ -3933,13 +3948,12 @@ e8a7cb3f	Yes! The {0} goes in the basket. That is everything!	src/templates/find
 adcf2240	Yes! The {0} goes with the {1}.	src/templates/sort.js
 a0fedd73	Yes! The {0} is {1}.	src/templates/place.js
 f0fa8121	Yes! The {0} is something that {1}.	src/templates/spy.js
-5b484e01	Yes! The grown-up added a {0} {1}.	src/templates/turns.js
+d965f721	Yes! The grown-up added a {0}.	src/templates/turns.js
 2a5bfa0a	Yes! The letter {0}.	src/templates/find.js
 08ad0a3a	Yes! The letter {0}. That is everything!	src/templates/find.js
 d723fbfc	Yes! The water was so cold!	src/templates/explorer/comic.js
 af1c2129	Yes! What time?	src/templates/lab/chat.js
 9a76f0cd	Yes. Tap the balloon and breathe out slowly.	src/templates/explorer/worries.js
-8af56de6	you	src/templates/turns.js
 905cb326	You	src/templates/turns.js
 b0b4fa73	You asked clearly, so Teddy brought just what your friend wanted!	src/templates/explorer/stall.js
 1155c561	You asked for a break, rested, and came back!	src/templates/breakcard.js

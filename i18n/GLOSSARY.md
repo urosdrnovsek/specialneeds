@@ -33,6 +33,12 @@ longer exists, and reports (without failing) texts that are not translated yet: 
   `with` “with …” or “without …” with its preposition (sl `rogovi` → `z rogovi`), `your`, `every`, `get` something
   to buy, `of` what someone is afraid of, `into` / `onto`, `when` a body clue as a clause, `helps`, `monster`
   the monster’s colour, `eins` one of it as the subject (de), `go` a direction (de), `body` (es).
+  `xone` / `xtwo` / `xfew` / `xother` the word after a number (sl 1 `žoga`, 2 `žogi`, 3 `žoge`, 5 `žog`; `yone`,
+  `yfew` as an object where that differs: „imaš 1 žogo“). Friends' names have `dat`, `acc`, `gen` and `with`
+  (Mia → Mii, Mio, Mie, z Mio; ro `help`, `move`, `push`, `pull` with “-l pe / -o pe”); a child's own name has
+  no forms, so its sentences stay plain. Numbers have `stars`, `pairs`, `diffs`, `all` (sl 5 → vseh 5 zvezd).
+  `is` a colour of a masculine thing, `light` of the traffic light, `was` / `new` / `full` / `back` / `end`: see
+  the sentences that use them.
   If a word has no such form, the app shows the plain sentence from `01–08.tsv` (with its colon), so both
   versions need to be right. `npm run test:i18n:natural` plays the games and lists any word without a form.
 - `i18n/<code>/08.tsv`: the market stall, the puppet show and the page description (`src/data/page.js`).
@@ -63,9 +69,9 @@ longer exists, and reports (without failing) texts that are not translated yet: 
 “Your child” is written neutrally where the language allows (sl otrok, de Ihr Kind, fr votre enfant, es tu
 hijo o hija, ro copilul dumneavoastră, sk vaše dieťa, hr vaše dijete).
 
-Names of the friends (Maja, Leo, Mia, Sam, Ava, Noah, Zara, Ben, Lily) are not translated. Because they
-are inserted as `{name}`, sentences avoid case endings on them (for example sl “{name} – igre” rather
-than a possessive).
+Names of the friends (Leo, Mia, Sam, Ava, Noah, Zara, Ben, Lily) are not translated, but get their case
+endings from `forms.tsv`. A child's own name can be anything, so sentences with it avoid case endings (for
+example sl “{name} – igre” rather than a possessive).
 
 ## Terms
 

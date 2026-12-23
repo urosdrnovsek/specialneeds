@@ -3,7 +3,7 @@
 // grown-up using the map. Teaching story structure with picture cards and retelling (narrative
 // intervention) is promising for children with language difficulties; the evidence is still
 // emerging. The app cannot hear the retelling: the grown-up listens and taps when it is done.
-import { tr, localize } from '../core/i18n.js';
+import { tr, localize, lowerFirst } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { picture } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
@@ -166,7 +166,7 @@ export default {
       if (!(i >= t.placed && i < PARTS.length)) return;
       if (i !== t.placed) {
         st.wrongId = arg;
-        st.wrongSay = tr`That card is the ${PARTS[i][2].toLowerCase()}. ${PARTS[t.placed][3]}`;
+        st.wrongSay = tr`That card is the ${lowerFirst(PARTS[i][2])}. ${PARTS[t.placed][3]}`;
         return 'wrong';
       }
       t.placed++;

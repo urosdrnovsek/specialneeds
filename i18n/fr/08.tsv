@@ -152,3 +152,28 @@ e24bd2f2	{"one":"{n} carotte","other":"{n} carottes"}
 5c0c04e4	{"one":"{n} fromage","other":"{n} fromages"}
 fc118a44	et {0}
 a2d87bde	« {0} » ne va pas sur le fil « {1} ».
+7701360a	cube rouge
+66b03a3a	cube bleu
+72c97570	cube jaune
+c4169d5a	cube vert
+cc2164df	wagon rouge
+a8ed9f7c	wagon bleu
+00628da7	wagon jaune
+a7c501cf	wagon vert
+1588b026	{0}, posé par toi
+07cdf7f8	{0}, posé par l’adulte
+d6385c9b	Un {0} ! Maintenant, passe l’étoile.
+33e6c6a2	Montre le dernier : {0}.
+d965f721	Oui ! L’adulte a ajouté un {0}.
+b1ebf74e	Trie par COULEUR. Poste le premier colis dans le bon sac.
+d421c090	Trie par FORME. Poste le premier colis dans le bon sac.
+d1d6a8f3	{"one":"Bip ! Nounours paie {n} article.","other":"Bip ! Nounours paie {n} articles."}
+34dfa8b7	étoile rouge
+296418b0	étoile bleue
+fa7ba8fe	lune rouge
+5dff0b09	lune bleue
+b54b7e8b	le sac à l’étoile rouge.
+2fbce8d3	Le sac à l’étoile rouge : {0} colis
+9efa41ef	le sac à la lune bleue.
+f224e2d2	Le sac à la lune bleue : {0} colis
+fc9ef3fd	Colis : {0}{1}

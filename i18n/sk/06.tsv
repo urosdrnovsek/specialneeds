@@ -272,7 +272,7 @@ afdef153	Steny potrebujú podlahu, na ktorej budú stáť.
 d369f042	Na toto ({1}) nepotrebujeme: {0}.
 c4ac1529	Držal si sa plánu a postavil si: {0}.
 7d188e15	Plán
-4e4cb699	Ešte treba nájsť: {0}. Pozri sa na tvary v zozname.
+4e4cb699	Nájdi ešte {0}. Pozri sa na tvary v zozname.
 409c9dd9	{thing}: nájdené
 fe862f53	Všetky tri sú zbalené: {0}, {1} a {2}.
 a7053ea7	Všetky tri nájdené {0}. Výborne si sa pozeral, objaviteľ!
@@ -375,12 +375,11 @@ f82da2de	Zakričať „BÚ!“
 8286db3c	Keď zakričíš „bú“, vystrašený kamarát sa zľakne ešte viac.
 3b9b844a	Niekto hlasno udrie na veľký bubon. {n} je celkom blízko.
 e0c140b8	{n} sa hrá s autíčkom a niekto ho schmatne.
-e77fff50	{n} má loptu, ale niekto mu ju vezme a nechce ju vrátiť.
+e77fff50	{n} má loptu, ale niekto ju vezme a nechce ju vrátiť.
 4e35021d	To by kamaráta ({n}) zarmútilo. Veselé chvíle sú krajšie, keď sa o ne podelíme.
 35b2c577	Potom {n} nemá s kým zdieľať prekvapenie.
 ead815e7	Čo by si mohol urobiť?
 a2c5f8d3	Áno, {0} cíti {1}.
-600bd58a	Píp! Macko platí. Veci: {0}.
 83693d82	Nájdeš: {0}?
 598d6209	Všetko je v košíku. Odnes košík k pokladni zaplatiť.
 20184b05	Nájdi písmeno {0}. {1} ako {2}.
@@ -481,7 +480,7 @@ c403deba	Prázdna stolička: tu ešte nikto nesedí
 7a919e98	Dosť pre všetkých!
 fd6a6569	Každý pri Mackovom stole má: {0}. Teraz priprav ďalší stôl ty.
 6407b54e	Každý má: {0}. Ľudí: {1}, {3}: {2}.
-8291a892	{"one":"Každý má svoje a na podnose zostalo: {n} ({thing}). Vráť to do skrinky.","few":"Každý má svoje a na podnose zostali: {n} ({thing}). Vráť ich do skrinky.","other":"Každý má svoje a na podnose zostalo: {n} ({thing}). Vráť ich do skrinky."}
+8291a892	{"one":"Každý má svoje a na podnose je ešte {n} {thing}. Vráť to do skrinky.","few":"Každý má svoje a na podnose sú ešte {n} {thing}. Vráť ich do skrinky.","other":"Každý má svoje a na podnose je ešte {n} {thing}. Vráť ich do skrinky."}
 9fee787e	Každý má svoje. Pozri: {0} si ide sadnúť!
 b2ba1a90	Každý má svoje. Ťukni na „Má každý svoje?“.
 77b22fe6	Daj každému: {0}. Potom skontroluj: má každý svoje?
@@ -505,9 +504,9 @@ f557e929	lyžica
 36cdb164	Stôl na desiatu
 c8d127f3	Podnos je prázdny.{0}
 f486673f	Pozeraj sa na Macka: každému jeden ({0}).
-cdf4bc81	Vzal si {1}: {0}.
+cdf4bc81	Teraz máš {0} {1}.
 ad00c690	pohárik
-f89cd0f9	, a ešte {0} ({1})
+f89cd0f9	, a ešte {0} {1}
 5135d259	{1}: {0}, rozdelené medzi {2}: každý dostane {3}{4}.
 310cb20a	Každý po {0}{1}. Spravodlivo! Mňam!
 221c72b7	{0} má priveľa. Vráť jeden.
@@ -522,7 +521,7 @@ ca92ecd3	Zostalo ({1}): {0}. Potom zazvoň na jedenie.
 412cf2cd	košíčky
 afe8c9aa	Jedzme!
 e907df3d	Každý má {0}. Zazvoň!
-304cdcad	Každý má {0}. Zvyšné ({1}) idú {2}.
+304cdcad	Každý má {0}. Zvýši {1}. Daj ich {2}.
 5f8fbab8	Na neskôr
 d504343a	pre vtáčiky
 4fb2e6f1	Daj ešte jeden: {0}.
@@ -537,9 +536,9 @@ d14fefe8	Vráť jeden ({1}), ktoré má {0}; nech je zase {2}
 c2687535	Daj ich do krabičky na neskôr.
 de7c6137	Zazvoň na jedenie
 252c577d	sendviče
-1f30b144	odložené na neskôr
-7adec950	Spravodlivo rozdeľ ({1}): {0}. Ťukni na kamaráta a daj mu jeden. Zvyšné idú {2}. Potom zazvoň.
-163d6f4e	Spravodlivo rozdeľ ({1}): {0}. Ťukni na kamaráta a daj mu jeden. Potom zazvoň.
+1f30b144	na neskôr
+7adec950	Spravodlivo rozdeľ {0} {1}. Ťukni na kamaráta a daj mu jeden. Čo zvýši, pôjde {2}. Potom zazvoň.
+163d6f4e	Spravodlivo rozdeľ {0} {1}. Ťukni na kamaráta a daj mu jeden. Potom zazvoň.
 28ed81de	Vezmi jeden späť: {0}
 61a26259	{0}: prázdne.
 f752d321	vtáčikom
@@ -704,7 +703,7 @@ da734ae4	Vyber poslednú šípku a skús inú cestu.
 2def0e02	plot
 ff64b36d	Záhrada: {0} krát {1} políčok. Robot je v stĺpci {2}, riadku {3}; rastlina v stĺpci {4}, riadku {5}
 66e83863	Plán dosiahne rastlinu. Stlač Choď!
-ea8c4af5	Robot nasledoval tvoj plán až k rastline. Šípky: {0}.
+ea8c4af5	Robot išiel podľa tvojich šípok až k rastline. Bolo ich {0}.
 1345b4b2	{"one":"Robot zastal {n} políčko od rastliny. Zmeň plán.","few":"Robot zastal {n} políčka od rastliny. Zmeň plán.","other":"Robot zastal {n} políčok od rastliny. Zmeň plán."}
 069e2463	{"one":"Tvoj plán má {n} šípku. Stlač Choď a vyskúšaj ho.","few":"Tvoj plán má {n} šípky. Stlač Choď a vyskúšaj ho.","other":"Tvoj plán má {n} šípok. Stlač Choď a vyskúšaj ho."}
 d53e21cf	„Pomôž mi, prosím!“ {0}
@@ -847,7 +846,7 @@ bd592add	Jasné, kreslíš skvele!
 ec2db220	To je také milé, ďakujem!
 f5f8a218	Najprv premýšľaj: to by mohlo kamaráta ({0}) raniť. 😟
 fe2bc242	Najprv premýšľaj: kamarát ({0}) by sa cítil vylúčený. 😔
-703b9f7d	Najprv premýšľaj: to nesúvisí s tým, čo povedal kamarát ({0}). Mohol by sa cítiť prehliadnutý. 😕
+703b9f7d	Najprv premýšľaj: to nesúvisí s tým, čo hovorí {0}. Vyzerá to, akoby ťa to nezaujímalo. 😕
 513cc48b	Smola! Všetci ste sa naozaj snažili. Nabudúce!
 8d15815e	Mohli by sme ho nechať vybuchnúť octom a sódou bikarbónou!
 eff0fac9	Zápas sme prehrali 0 : 3 😞
@@ -1022,7 +1021,7 @@ ed3e77c2	{0} · pozri sa pozorne
 701c483f	Mriežka
 877b74b9	Pozri sa znova. Keď si zapamätáš, ťukni na Schovať.
 84ed1874	Vráť hviezdy na miesto.
-47c38d59	Zapamätaj si, kde sú hviezdy ({0}). Potom ťukni na Schovať.
+47c38d59	Zapamätaj si miesta {0} hviezd. Potom ťukni na Schovať.
 8497ac3b	Riadok {0}, políčko {1}{2}
 0b732d46	Povedz, kde sú hviezdy: „horný roh, stred…“. Potom ťukni na Schovať.
 8c69c127	Povedz, kde boli: „horný roh, stred…“. Potom ťukni na to políčko.
@@ -1202,7 +1201,7 @@ f454cc86	Obavy
 a95b7153	{0} chce: {1}, nie {2}.
 85ac35df	{0} Nové svetlo: {1}.
 70403a4d	Hotovo: {0} z {1}
-c5767f48	{0} hovorí: {1}.
+c5767f48	{0} chce, aby to išlo {1}.
 7d4b0039	{0} hovorí: „{1} {2}, prosím.“ Pozri sa na svetlo!
 e0b032ee	Všetko je upratané! Pred každým ťahom si sa pozrel na svetlo.
 55823efb	Hotovo!
@@ -1281,7 +1280,6 @@ b361cebe	Ťukni na koleso.
 5e7dcd81	, zlatý okraj
 001884b8	Ešte: {0}
 40163aac	Balíky na odoslanie: {0}
-714b0b49	{0}Trieď podľa: {1}. Prvý balík daj do správneho vreca.
 a99ae11e	🎨 Trieď podľa FARBY
 6275f94c	🔷 Trieď podľa TVARU
 af4bd35d	Všetko je odoslané! Dodávka odchádza.
@@ -1294,17 +1292,14 @@ b9dc63b7	Najprv vezmi balík.
 02162f2a	Má zlatý okraj, takže tvar.
 6c949400	Bez zlatého okraja, takže farba.
 ffb708c7	Bez zlatého okraja: trieď podľa farby. Jeho farba: {colour}.
-36fe1aa6	Balík: {1}, {0}{2}
 4fc3e547	trieď podľa farby
 0f495a58	trieď podľa tvaru
-a5e061a6	Vrece {1}, {0}: balíky: {2}
-e835e27b	vrece {shape}, {colour}.
 86d6246f	Značka hovorí farba. Tento balík je: {colour}.
-2b238c2f	Značka hovorí tvar. Tento balík má tvar: {shape}.
+2b238c2f	Značka hovorí tvar. Na tomto balíku je {shape}.
 b77adde4	Značka: {0}
 a6a2da2c	Tento balík má zlatý okraj: trieď podľa tvaru. Jeho tvar: {shape}.
 b4ab7a84	Tento balík je: {colour}
-6eab8eb0	Tento balík je: {shape}
+6eab8eb0	Na tomto balíku je {shape}
 44afb301	Pamätal si si obe pravidlá a zakaždým si prepol.
 736df878	Prepol si, keď sa značka zmenila. Pružné myslenie!
 88a59352	: je v nej {0} {1}. Ťukni a vezmi to.
@@ -1707,7 +1702,7 @@ f1f1aad0	„Áno! Môžeš dať ďalšiu kocku.“
 092af1c9	{0} na hojdačke
 90e2b2f6	{0} Čo môže {1} povedať alebo urobiť?
 f5e14d63	{a} a {b} do seba omylom narazia. Džús sa vyleje.
-b1b84368	Spoločenská hra: {b} vyhrá, {a} prehrá.
+b1b84368	V spoločenskej hre {b} vyhrá a {a} prehrá.
 504daf34	{a} sa chce hrať naháňačku. {b} chce hrať futbal.
 30166187	{b} nevie, že sa {a} chce hrať.
 76cd37a1	{b} má nový obrázok a ukazuje ho. {a} sa pozerá.
@@ -1972,7 +1967,6 @@ b1d9e5ec	Podám ruku
 5bea1a86	Stisnem si dlane
 71de1460	, od {0} po {1}
 94f1b5d5	, tu je tvoja figúrka
-a03d500a	{1} ({0}), kto: {2}
 7e43c236	{0}: akákoľvek farba je v poriadku.
 e637eac2	{0}: {1} z {2}
 f9d02c9e	{0}. Polož figúrku na {1}.
@@ -1982,7 +1976,6 @@ caae2f4a	{0}Si na rade: zatoč!
 ff2ee6d3	{box}: {a}: {na}, {b}: {nb}, prázdne: {ne}
 39e5a2f6	{"one":"{n} desatina","few":"{n} desatiny","other":"{n} desatín"}
 d6bf928f	⭐ Podaj hviezdu {0}
-b2d2f895	Super: {1} ({0})! Teraz podaj hviezdu.
 33c8b2f1	veža
 af72b4ab	vlak
 c1388282	na koniec
@@ -2005,7 +1998,6 @@ a8fb4507	Pohľad alebo zotrvanie
 da5606c9	Číselná dráha{0}
 81c361bc	Ukazuje partner
 afe1e6e2	Ukazovanie s pomocou partnera
-828ae05f	Ukáž posledný kúsok ({1}, {0}).
 8590a781	Ak ukazovateľ zostane na možnosti asi sekundu, vyberie ju (ovládanie pohľadom a hlavou).
 41fc3726	Najprv zatoč kolesom.
 0658fb9c	Stisni… a pusti
@@ -2015,7 +2007,7 @@ afe1e6e2	Ukazovanie s pomocou partnera
 5e56e88e	Ťuknutia a ťahanie. Každé ťahanie funguje aj ako ťuknutie a potom ťuknutie.
 a747615c	Macko je v cieli! Teraz dokonči aj ty.
 a79b5f30	Macko točí {0}, až na {1}. Si na rade!
-5b833ec6	Macko: {0}, až na {1}.
+5b833ec6	Macko dostal na kolese {0}, je na {1}. 
 68767475	Macko: {0}
 2cb0e942	Poviem dospelému
 85951d1f	Tento kúsok ({0}) tam už bol. Ktorý je nový?
@@ -2023,7 +2015,6 @@ a79b5f30	Macko točí {0}, až na {1}. Si na rade!
 bc8ca9e9	dieťaťu
 d856ce2a	Dieťa ukáže, pozrie, použije znak, povie alebo použije svoju komunikačnú pomôcku; dospelý ťukne na túto voľbu.
 3a801769	Zvoní požiarny poplach. Je veľmi, veľmi hlasný.
-dc1f8d80	dospelý
 4fb950e6	Dospelý
 6705b1b4	dospelému
 abd21808	Potom: maľovanie
@@ -2047,16 +2038,14 @@ e28c5dc6	Počkaj: si na rade ty. Hviezda ukazuje, kto je na rade.
 c6853ff3	Spoločne krok za krokom
 6b8098fb	Čo by mohlo pomôcť?
 251d5486	Čo pridal dospelý? Ukáž nový kúsok ({0}).
-5b484e01	Áno! Dospelý pridal: {1} ({0}).
-8af56de6	ty
 905cb326	Ty
 09ff1209	Hotovo: {0}! Spolu, striedavo: {1} × {2}!
 076fe746	Toto zvyčajne nenájdeš {1}: {0}.
 4b9b15ac	Nájdeš to {0}.
 6f1d1111	Nájdeš to…
-babeeb67	Si v cieli: {0}! Dobre zahrané. Macko hovorí: „Dobrá hra!“
-102e58cb	Na kolese: {0}
-5dd174df	{"one":"Na kolese: {amount}. Posuň sa o {n} políčko. Cestou počítaj čísla.","few":"Na kolese: {amount}. Posuň sa o {n} políčka. Cestou počítaj čísla.","other":"Na kolese: {amount}. Posuň sa o {n} políčok. Cestou počítaj čísla."}
+babeeb67	Si v cieli, na čísle {0}! Dobre zahrané. Macko hovorí: „Dobrá hra!“
+102e58cb	Na kolese je {0}
+5dd174df	{"one":"Na kolese je {amount}. Posuň sa o {n} políčko. Cestou počítaj čísla.","few":"Na kolese je {amount}. Posuň sa o {n} políčka. Cestou počítaj čísla.","other":"Na kolese je {amount}. Posuň sa o {n} políčok. Cestou počítaj čísla."}
 5369bd39	Tvoja figúrka na štarte{0}
 0a4218a0	Si na rade! Vezmi kúsok ({0}) a polož ho {1}.
 174b9aec	Si na rade! Vezmi kúsok ({0}) a polož ho.

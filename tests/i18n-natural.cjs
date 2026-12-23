@@ -43,6 +43,32 @@ const ORDERS = {
   sk: ['Urob zelenú príšeru s tromi očami a bez rohov.', 'Okienko prinieslo modrú fľašu s pásikmi.'],
   hr: ['Napravi zeleno čudovište s tri oka i bez rogova.', 'Šalter je donio plavu bocu s prugama.']
 };
+// A friend's name with its ending, and a word after a number (1, 2, 3 and 5 of them).
+const ENDINGS = {
+  sl: ['Vrzi žogo Mii.', '1 banana, 2 banani, 3 banane, 5 banan', 'Rdeč vagon! Zdaj podaj zvezdo.'],
+  de: [
+    'Wirf den Ball zu Mia.',
+    '1 Banane, 2 Bananen, 3 Bananen, 5 Bananen',
+    'Ein roter Waggon! Jetzt gib den Stern weiter.'
+  ],
+  fr: [
+    'Lance le ballon à Mia.',
+    '1 banane, 2 bananes, 3 bananes, 5 bananes',
+    'Un wagon rouge ! Maintenant, passe l’étoile.'
+  ],
+  es: [
+    'Lanza la pelota a Mia.',
+    '1 plátano, 2 plátanos, 3 plátanos, 5 plátanos',
+    '¡Un vagón rojo! Ahora pasa la estrella.'
+  ],
+  ro: [
+    'Aruncă-i mingea lui Mia.',
+    '1 banană, 2 banane, 3 banane, 5 banane',
+    'Un vagon roșu! Acum dă mai departe steaua.'
+  ],
+  sk: ['Hoď loptu Mii.', '1 banán, 2 banány, 3 banány, 5 banánov', 'Červený vozeň! Teraz podaj hviezdu.'],
+  hr: ['Baci loptu Miji.', '1 banana, 2 banane, 3 banane, 5 banana', 'Crveni vagon! Sad dodaj zvijezdu.']
+};
 
 globalThis.__testLocales = Object.fromEntries(i18n.LANGS.map(l => [l, 1]));
 const vocab = fs.readFileSync(path.join(root, 'dist/vocabulary-data.js'), 'utf8');
@@ -51,7 +77,7 @@ globalThis.vocabularyData = JSON.parse(vocab.slice(vocab.indexOf('{'), vocab.las
 (async () => {
   const { TEMPLATES } = await import(src('templates/index.js'));
   const { GOALS } = await import(src('data/goals.js'));
-  const { tr, useTexts, watchForms } = await import(src('core/i18n.js'));
+  const { tr, countWord, useTexts, watchForms } = await import(src('core/i18n.js'));
   const { label } = await import(src('data/vocab.js'));
   // One language after another in the same page, as when a grown-up changes it: nothing may stay behind.
   const { orderText } = await import(src('templates/fun/monster.js'));
@@ -79,6 +105,15 @@ globalThis.vocabularyData = JSON.parse(vocab.slice(vocab.indexOf('{'), vocab.las
     assert.deepEqual(
       [orderText({ colour: 'green', eyes: '3', horns: 'none' }), tr('The desk brought a {0}.', [lost])],
       ORDERS[lang]
+    );
+    const bananas = [1, 2, 3, 5].map(n => `${n} ${countWord(n, tr('bananas'))}`).join(', ');
+    assert.deepEqual(
+      [
+        tr('Throw the ball to {0}.', ['Mia']),
+        bananas,
+        tr('A {0}! Now pass the turn star.', [tr('red carriage')])
+      ],
+      ENDINGS[lang]
     );
 
     for (const goal of GOALS.filter(g => g.template)) {

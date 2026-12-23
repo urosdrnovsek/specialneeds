@@ -1,5 +1,13 @@
 # The forms of each word that the sentences in sentences.tsv ask for: word<TAB>form=word<TAB>…  See i18n/GLOSSARY.md.
-Ursulețul	the=Ursulețul	to=la Ursuleț
+Ava	help=ajut-o pe Ava	lui=lui Ava	move=mut-o pe Ava	pull=o tragi pe Ava	push=împinge-o pe Ava
+Ben	help=ajută-l pe Ben	lui=lui Ben	move=mută-l pe Ben	pull=îl tragi pe Ben	push=împinge-l pe Ben
+Leo	help=ajută-l pe Leo	lui=lui Leo	move=mută-l pe Leo	pull=îl tragi pe Leo	push=împinge-l pe Leo
+Lily	help=ajut-o pe Lily	lui=lui Lily	move=mut-o pe Lily	pull=o tragi pe Lily	push=împinge-o pe Lily
+Mia	help=ajut-o pe Mia	lui=lui Mia	move=mut-o pe Mia	pull=o tragi pe Mia	push=împinge-o pe Mia
+Noah	help=ajută-l pe Noah	lui=lui Noah	move=mută-l pe Noah	pull=îl tragi pe Noah	push=împinge-l pe Noah
+Sam	help=ajută-l pe Sam	lui=lui Sam	move=mută-l pe Sam	pull=îl tragi pe Sam	push=împinge-l pe Sam
+Ursulețul	lui=Ursulețului	the=Ursulețul	to=la Ursuleț
+Zara	help=ajut-o pe Zara	lui=lui Zara	move=mut-o pe Zara	pull=o tragi pe Zara	push=împinge-o pe Zara
 acoperiș de jucărie	a=un acoperiș de jucărie	the=acoperișul de jucărie
 albastru	two=albastre
 albastru inimă	des=inimi albastre	many=toate inimile albastre	one=o inimă albastră
@@ -14,15 +22,18 @@ aruncarea inelelor	the=aruncarea inelelor
 autobuz	a=un autobuz	the=autobuzul
 așază-te	helps=să te așezi ajută
 baloane	the=baloanele
-balon	a=un balon	the=balonul
-banană	a=o banană	the=banana
+balon	a=un balon	other=celălalt balon	the=balonul
+banane	xfew=banane	xone=banană	xother=de banane
+banană	a=o banană	other=cealaltă banană	the=banana
 bandă adezivă	a=o bandă adezivă	the=banda adezivă
 banner	the=bannerul
 barcă	the=barca
 bingo	the=bingoul
-biscuit	a=un biscuit	the=biscuitul
+biscuit	a=un biscuit	the=biscuitul	xfew=biscuiți	xone=biscuit	xother=de biscuiți
+biscuiți	xfew=biscuiți	xone=biscuit	xother=de biscuiți
+boabe de strugure	xfew=boabe de strugure	xone=boabă de strugure	xother=de boabe de strugure
 bol	a=un bol	the=bolul
-brioșe	the=brioșele
+brioșe	the=brioșele	xfew=brioșe	xone=brioșă	xother=de brioșe
 brioșe galbene	the=brioșele galbene
 brioșe roz	the=brioșele roz
 brioșă galbenă	a=o brioșă galbenă
@@ -37,9 +48,9 @@ buștean	a=un buștean	the=bușteanul
 bărcuță	a=o bărcuță	the=bărcuța
 băutură	a=o băutură	get=o băutură	the=băutura
 băț	a=un băț	the=bățul
-cadru	in=în cadru	to=în cadru
+cadru	full=cadrul e plin	in=în cadru	to=în cadru
 caiet de schițe	a=un caiet de schițe	the=caietul de schițe
-cană	a=o cană	the=cana
+cană	a=o cană	other=cealaltă cană	the=cana
 cană mare	a=o cană mare	the=cana mare
 carapace de crab mic	a=o carapace de crab mic	the=carapacea de crab mic
 cart	a=un cart	the=cartul
@@ -61,34 +72,45 @@ costum de baie	a=un costum de baie	the=costumul de baie
 coș	a=un coș	by=lângă coș	in=în coș	the=coșul	to=în coș
 creion	a=un creion	the=creionul
 creion cerat	a=un creion cerat	the=creionul cerat
+cub albastru	the=cubul albastru
+cub de construcție	xfew=cuburi de construcție	xone=cub de construcție	xother=de cuburi de construcție
+cub galben	the=cubul galben
+cub roșu	the=cubul roșu
+cub verde	the=cubul verde
 culoare	the=culoarea
+cupcake	xfew=cupcakes	xone=cupcake	xother=de cupcakes
 cutia albastră	in=în cutia albastră	the=cutia albastră	to=în cutia albastră
 cutia roșie	in=în cutia roșie	the=cutia roșie	to=în cutia roșie
 cutie	a=o cutie	by=lângă cutie	in=în cutie	the=cutia	to=în cutie
-cutie de ouă	in=în cutia de ouă	to=în cutia de ouă
+cutie de ouă	full=cutia de ouă e plină	in=în cutia de ouă	to=în cutia de ouă
 cutie de prânz	a=o cutie de prânz	the=cutia de prânz
 cutie de puzzle	a=o cutie de puzzle	the=cutia de puzzle
 cuțit	the=cuțitul
 câinii mari	of=de câinii mari
-căciulă	a=o căciulă	the=căciula
+căciulă	a=o căciulă	other=cealaltă căciulă	the=căciula
 căluț de jucărie	a=un căluț de jucărie	the=căluțul de jucărie
-căpșună	a=o căpșună	the=căpșuna
+căpșuni	xfew=căpșuni	xone=căpșună	xother=de căpșuni
+căpșună	a=o căpșună	the=căpșuna	xfew=căpșuni	xone=căpșună	xother=de căpșuni
 căsuță în copac	a=o căsuță în copac	the=căsuța în copac
 căști	a=căști	the=căștile
 cățeluș	a=un cățeluș	the=cățelușul
+cățelușul meu	about=cățelușul meu
 decorațiune	a=o decorațiune	get=o decorațiune	the=decorațiunea
+dintele meu	about=dintele meu
 dinți ascuțiți	with=cu dinți ascuțiți
 doi ochi	with=cu doi ochi
 dop	a=un dop	the=dopul
+dragonul meu	about=dragonul meu
 dreapta	go=la dreapta
 dungi	with=cu dungi
 elefant	a=un elefant	the=elefantul
 farfurie	a=o farfurie	the=farfuria	to=pe farfurie
+farfurii	xfew=farfurii	xone=farfurie	xother=de farfurii
 fața fierbinte	the=fața fierbinte	when=când fața e fierbinte
 față	in=pe față	onto=pe față
 felinar	a=un felinar	the=felinarul
 fierbător	a=un fierbător	the=fierbătorul
-floare	a=o floare	the=floarea
+floare	a=o floare	other=cealaltă floare	the=floarea
 floricele	the=floricelele
 fluturi în stomac	the=fluturii din stomac	when=când sunt fluturi în stomac
 foarfece	a=o foarfecă	the=foarfeca
@@ -110,6 +132,7 @@ gustatul mâncărurilor noi	of=să guste mâncăruri noi
 găleată	a=o găleată	the=găleata
 hartă	a=o hartă	the=harta
 inima bate repede	the=inima care bate repede	when=când inima bate repede
+inimă	a=o inimă
 instalație de lumini	the=instalația de lumini
 jetoane albastre	the=jetoanele albastre
 jetoane roșii	the=jetoanele roșii
@@ -117,34 +140,41 @@ jeton albastru	a=un jeton albastru
 jeton roșu	a=un jeton roșu
 joc	a=un joc	get=un joc	the=jocul
 jos	go=în jos
+la păsări	from=de la păsări
 lada albastră	in=în lada albastră	the=lada albastră	to=în lada albastră
 lada roșie	in=în lada roșie	the=lada roșie	to=în lada roșie
 lampă	a=o lampă	the=lampa
 lanternă	a=o lanternă	the=lanterna
 lanternă frontală	a=o lanternă frontală	the=lanterna frontală
-lapte	a=lapte	the=laptele
+lapte	a=laptele	the=laptele
 leu	a=un leu	the=leul
 limonadă	the=limonada
+linguri	xfew=linguri	xone=lingură	xother=de linguri
 lingură	a=o lingură	the=lingura
 lipici	a=lipici	the=lipiciul
 lopată	a=o lopată	the=lopata
 lumânare	a=o lumânare	the=lumânarea
-lună	a=o lună	the=luna
+lună	a=o lună	other=cealaltă lună	the=luna
+magazinul aglomerat	back=la magazin
 maimuță	a=o maimuță	the=maimuța
+marea	about=mare
 marionetă	a=o marionetă	the=marioneta
 marshmallow	a=un marshmallow	the=marshmallow-ul
 mașinuță	a=o mașinuță	the=mașinuța
 mașină	a=o mașină	the=mașina
+meciul nostru de fotbal	about=meciul nostru de fotbal
+mere	xfew=mere	xone=măr	xother=de mere
 milkshake-uri	the=milkshake-urile
-minge	a=o minge	the=mingea
+minge	a=o minge	other=cealaltă minge	the=mingea	xfew=mingi	xone=minge	xother=de mingi
 minge de plajă	a=o minge de plajă	the=mingea de plajă
-morcov	a=un morcov	the=morcovul
+morcov	a=un morcov	the=morcovul	xfew=morcovi	xone=morcov	xother=de morcovi
+mov	light=mov
 mâini	in=în mâini	onto=pe mâini
 mâncare	a=ceva de mâncare	get=ceva de mâncare
 mănușă	a=o mănușă	the=mănușa
 mănușă cu un deget	a=o mănușă cu un deget	the=mănușa cu un deget
 mănușă de baie	a=o mănușă de baie	the=mănușa de baie
-măr	a=un măr	the=mărul
+măr	a=un măr	other=celălalt măr	the=mărul	xfew=mere	xone=măr	xother=de mere
 nasturi	no=nasturi
 nori	a=nori	the=norii	to=spre nori
 o coajă	no=coajă
@@ -155,13 +185,16 @@ oaie de jucărie	a=o oaie de jucărie	the=oaia de jucărie
 ochelari de soare	a=ochelari de soare	the=ochelarii de soare
 ochelari de înot	a=ochelari de înot	the=ochelarii de înot
 ochi	the=ochii
-ou	a=un ou	the=oul
+ora de muzică	back=la ora de muzică
+ora de scris	back=la scris
+ou	a=un ou	the=oul	xfew=ouă	xone=ou	xother=de ouă
 ou alb	a=un ou alb
 ou maro	a=un ou maro
 ouă albe	the=ouăle albe
 ouă maro	the=ouăle maro
 pahar	a=un pahar	the=paharul
 pahar cu apă	a=un pahar cu apă	the=paharul cu apă
+pahare	xfew=pahare	xone=pahar	xother=de pahare
 palton	a=un palton	the=paltonul
 pantof	a=un pantof	the=pantoful
 pană	a=o pană	the=pana
@@ -170,7 +203,7 @@ pat	a=un pat	by=lângă pat	the=patul	to=în pat
 patru picioare	no=patru picioare
 pelerină de ploaie	a=o pelerină de ploaie	the=pelerina de ploaie
 pene	no=pene
-pensulă	a=o pensulă	the=pensula
+pensulă	a=o pensulă	the=pensula	with=cu pensula
 perete	a=un perete	the=peretele
 periuță de dinți	a=o periuță de dinți	the=periuța de dinți
 pernă	a=o pernă	the=perna
@@ -186,10 +219,11 @@ piñata	the=piñata
 planta din mijloc	the=planta din mijloc
 plasture	a=un plasture	the=plasturele
 plută	a=o plută	the=pluta
-portocală	a=o portocală	the=portocala
+portocală	a=o portocală	the=portocala	xfew=portocale	xone=portocală	xother=de portocale
 prima plantă	the=prima plantă
 prosop	a=un prosop	the=prosopul
 pumnii strânși	the=pumnii strânși	when=când pumnii sunt strânși
+puzzle-ul cel mare	back=la puzzle-ul cel mare
 pâine	a=pâine	the=pâinea
 pâine prăjită	the=pâinea prăjită
 pânză	a=o pânză	the=pânza
@@ -198,16 +232,16 @@ pălărie de soare	a=o pălărie de soare	the=pălăria de soare
 păpușă	a=o păpușă	the=păpușa
 pătrate chihlimbar	every=pătratele chihlimbar
 pătură	a=o pătură	the=pătura
-raftul de jos	the=raftul de jos
-raftul de sus	the=raftul de sus
+raftul de jos	one=raftul de jos	the=raftul de jos
+raftul de sus	one=raftul de sus	the=raftul de sus
 rampă	a=o rampă	the=rampa	to=pe rampă
-rață	a=o rață	the=rața
+rață	a=o rață	other=cealaltă rață	the=rața	xfew=rațe	xone=rață	xother=de rațe
 respirații lente	helps=respirațiile lente ajută
 roată	a=o roată	the=roata
 rochie	a=o rochie	the=rochia
 romburi roz	every=romburile roz
 roșie	a=o roșie	the=roșia
-roșu	two=roșii
+roșu	light=roșie	two=roșii
 roșu inimă	des=inimi roșii	many=toate inimile roșii	one=o inimă roșie
 roșu lună	des=luni roșii	many=toate lunile roșii	one=o lună roșie
 roșu minge	des=mingi roșii	many=toate mingile roșii	one=o minge roșie
@@ -224,6 +258,7 @@ rucsac verde cu buline	a=un rucsac verde cu buline	your=rucsacul tău verde cu b
 rucsac verde cu dungi	a=un rucsac verde cu dungi	your=rucsacul tău verde cu dungi
 rucsac verde cu stele	a=un rucsac verde cu stele	your=rucsacul tău verde cu stele
 sac de dormit	a=un sac de dormit	the=sacul de dormit
+sala de mese	back=în sala de mese
 salată verde	a=o salată verde	the=salata verde
 sandviș	a=un sandviș	the=sandvișul
 scară	a=o scară	the=scara
@@ -232,10 +267,10 @@ scoică	a=o scoică	the=scoica
 scândură	a=o scândură	the=scândura
 semințe	no=semințe
 sendviș	a=un sendviș	the=sendvișul
-sendvișuri	the=sendvișurile
+sendvișuri	the=sendvișurile	xfew=sendvișuri	xone=sendviș	xother=de sendvișuri
 smoothie-uri	the=smoothie-urile
 soarele	the=soarele
-stea	a=o stea	the=steaua
+stea	a=o stea	other=cealaltă stea	the=steaua
 stele	with=cu stele
 sticlă	a=o sticlă	the=sticla
 sticlă albastră cu buline	a=o sticlă albastră cu buline	your=sticla ta albastră cu buline
@@ -254,10 +289,10 @@ suc	a=un suc	the=sucul
 sucitor	a=un sucitor	the=sucitorul
 sus	go=în sus
 săpun	a=un săpun	the=săpunul
-tava de brioșe	in=pe tava de brioșe	to=pe tava de brioșe
+tava de brioșe	full=tava de brioșe e plină	in=pe tava de brioșe	to=pe tava de brioșe
 tel	a=un tel	the=telul
 tigaie	a=o tigaie	the=tigaia
-tobă	a=o tobă	the=toba
+tobă	a=o tobă	other=cealaltă tobă	the=toba
 tort	a=un tort	the=tortul
 trei ochi	with=cu trei ochi
 trenuleț	a=un trenuleț	the=trenulețul
@@ -275,17 +310,22 @@ un corp verde	with=cu corpul verde
 un mâner	no=mâner
 un ochi	with=cu un ochi
 un zâmbet mare	with=cu un zâmbet mare
-unt	a=unt	the=untul
+unt	a=untul	the=untul
 ursuleț	a=un ursuleț	the=ursulețul
-ursuleț de pluș	a=un ursuleț de pluș	the=ursulețul de pluș
+ursuleț de pluș	a=un ursuleț de pluș	other=celălalt ursuleț de pluș	the=ursulețul de pluș
 uscătorul de mâini zgomotos	of=de uscătorul de mâini zgomotos
+vagon albastru	the=vagonul albastru
+vagon galben	the=vagonul galben
+vagon roșu	the=vagonul roșu
+vagon verde	the=vagonul verde
 valiză	a=o valiză	the=valiza
-verde	two=verzi
+verde	light=verde	two=verzi
 volan	a=un volan	the=volanul
 vorbitul în clasă	of=să vorbească în clasă
 văcuță de jucărie	a=o văcuță de jucărie	the=văcuța de jucărie
 zmeu	a=un zmeu	the=zmeul
 îmbrățișează un ursuleț	helps=îmbrățișarea unui ursuleț ajută
+în cutia pentru mai târziu	from=din cutia pentru mai târziu
 înghețată	a=o înghețată	the=înghețata
 întinde degetele	helps=întinderea degetelor ajută
 întunericul	of=de întuneric

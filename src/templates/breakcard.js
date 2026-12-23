@@ -4,7 +4,7 @@
 // breathes with him until he is calm. Then the break is over: the child brings Teddy back and they
 // finish what he was doing together. Asking for a break instead of getting upset, and then coming back,
 // is functional communication training. Other talking-board words get a natural answer, not a "wrong".
-import { tr, localize } from '../core/i18n.js';
+import { tr, localize, lowerFirst } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { picture } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
@@ -194,7 +194,7 @@ export default {
           class="brk-place brk-task ${finishing ? 'ready' : ''}"
           ${t.phase === 'back' && inCorner
             ? html`data-drop="task" data-act="back" role="button" tabindex="0"
-              aria-label="${tr`Back to ${t.b.name.toLowerCase()}`}"`
+              aria-label="${tr`Back to ${lowerFirst(t.b.name)}`}"`
             : ''}
           ${finishing ? html`data-drop="finish"` : ''}
         >

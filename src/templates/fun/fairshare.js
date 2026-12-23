@@ -5,7 +5,7 @@
 // between two friends, 5–8 between up to three, and 8–12 also meet leftovers: what cannot be shared
 // fairly goes to the birds. Early division by dealing out, as in Building Blocks-style maths play.
 // Ages 8–12 share at a table in the school café instead of on a picnic blanket.
-import { tr, localize } from '../../core/i18n.js';
+import { tr, localize, countWord } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
@@ -106,8 +106,8 @@ export default {
     const many = t.treat[2];
     if (!sum(t.plates))
       return t.step === 2
-        ? tr`Share the ${t.total} ${many} fairly: tap a friend to give them one. Any left over go to ${at(t).spare}. Then ring the bell.`
-        : tr`Share the ${t.total} ${many} fairly: tap a friend to give them one. Then ring the bell.`;
+        ? tr`Share the ${t.total} ${countWord(t.total, many, true)} fairly: tap a friend to give them one. Any left over go to ${at(t).spare}. Then ring the bell.`
+        : tr`Share the ${t.total} ${countWord(t.total, many, true)} fairly: tap a friend to give them one. Then ring the bell.`;
     return tr`${basket} left ${at(t).in}. Then ring the bell to eat.`;
   },
   model(t) {
@@ -300,5 +300,5 @@ export default {
     if (drop === 'birds') return this.act.bird(t, st);
   },
   praise: t =>
-    tr`${t.total} ${t.treat[2]} shared by ${t.people}: ${t.each} each${t.left ? `, ${t.left} ${t.place === 'cafe' ? tr('saved for later') : tr('for the birds')}` : ''}.`
+    tr`${t.total} ${countWord(t.total, t.treat[2])} shared by ${t.people}: ${t.each} each${t.left ? `, ${t.left} ${t.place === 'cafe' ? tr('saved for later') : tr('for the birds')}` : ''}.`
 };

@@ -12,7 +12,7 @@ c6493241	 Održava se {0}.
 dc5c874d	{0} je {1}.
 d84ea56f	{0} je sad na {1}. mjestu.
 393f4ae4	{0} je danas na {1}. mjestu.
-72116c15	{0} je kao i obično: {1}.
+72116c15	{0} je kao i obično {1}.
 f34760b3	{0} je kao i obično.
 40ab0c06	{0} Premjesti karticu.
 ab19e627	{0} ostaje {1}, kao i obično.
@@ -152,7 +152,7 @@ dcfe74b7	{0} plus {1} je {2}
 b779a802	{0}: stavi na tanjur
 4ed7417f	{0}. Da! {1}. {2}
 c5124b0d	🔔 Gotovo
-a96a2448	Vrećica: {0} × {1}
+a96a2448	{0} {1} u vrećici
 cd3ca8da	Krc, krc! Medo razbije svako jaje u zdjelu i napravi palačinke.
 01676c93	Njam, njam! Medo zagrize svaki.
 177534ac	Još jedan. Broji sa mnom: {0}.
@@ -164,7 +164,7 @@ c9da1f59	Medo odbija loptice!
 f9bc5d6e	Medo gradi toranj!
 558d65e5	Medo ima {0} i želi {1}. Broji dalje od {2}, a zatim pozvoni.
 716497ac	Medo ima {0} i želi {1}. Koliko još? Stavi ih, a zatim pozvoni.
-c6b85a74	Medo želi: {0}. {1} na tanjur, a zatim pozvoni.
+c6b85a74	Medo želi {0}. {1} na tanjur, a zatim pozvoni.
 06cc01e9	Medin tanjur: {0}
 b03932c6	To je {0}. Pozvoni.
 69aa5128	To je {0}. Medo želi {1}.

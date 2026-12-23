@@ -9,7 +9,7 @@
 // once; 5–8 switch twice; 8–12 use the border rule: parcels with a gold border go by shape, others by
 // colour, mixed together.
 import { term } from '../../data/terms.js';
-import { tr } from '../../core/i18n.js';
+import { tr, N } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
@@ -20,6 +20,14 @@ export const BAGS = [
   { colour: 'red', shape: 'star', fill: '#e2675b' },
   { colour: 'blue', shape: 'moon', fill: '#5b8fd9' }
 ];
+// Whole phrases: the colour's ending goes with the shape in most languages.
+N('red star');
+N('blue star');
+N('red moon');
+N('blue moon');
+N('the red star bag.');
+N('the blue moon bag.');
+const picture = q => tr(`${q.colour} ${q.shape}`);
 const SHAPES = {
   star: 'M20 6L24 15L34 16L26.5 22.5L29 32L20 27L11 32L13.5 22.5L6 16L16 15Z',
   moon: 'M26 6A14 14 0 1 0 26 34A11 11 0 1 1 26 6Z'
@@ -80,14 +88,19 @@ export default {
     if (rule === 'border')
       return tr('Gold border: sort by SHAPE. No gold border: sort by COLOUR. Post the first parcel.');
     const change = t.at > 0 && t.rule[t.at - 1] !== rule;
-    return tr`${change ? tr('Ding! The sign changed. ') : ''}Sort by ${term(rule).toUpperCase()}. Post the first parcel in the right bag.`;
+    return (
+      (change ? tr('Ding! The sign changed. ') : '') +
+      (rule === 'colour'
+        ? tr('Sort by COLOUR. Post the first parcel in the right bag.')
+        : tr('Sort by SHAPE. Post the first parcel in the right bag.'))
+    );
   },
   model(t) {
     const p = t.parcels[t.at];
     if (!p) return '';
     const rule = t.rule[t.at] === 'border' ? (p.gold ? 'shape' : 'colour') : t.rule[t.at];
     const b = BAGS[bagFor(p, t.rule[t.at])];
-    return tr`${t.rule[t.at] === 'border' ? (p.gold ? tr('It has a gold border, so shape. ') : tr('No gold border, so colour. ')) : ''}${rule === 'colour' ? tr('This parcel is {colour}', { colour: term(p.colour) }) : tr('This parcel is a {shape}', { shape: term(p.shape) })}: ${tr('the {colour} {shape} bag.', { colour: term(b.colour), shape: term(b.shape) })}`;
+    return tr`${t.rule[t.at] === 'border' ? (p.gold ? tr('It has a gold border, so shape. ') : tr('No gold border, so colour. ')) : ''}${rule === 'colour' ? tr('This parcel is {colour}', { colour: term(p.colour) }) : tr('This parcel is a {shape}', { shape: term(p.shape) })}: ${tr(`the ${b.colour} ${b.shape} bag.`)}`;
   },
   cue(t) {
     const p = t.parcels[t.at];
@@ -127,9 +140,9 @@ export default {
                   data-act="parcel"
                   data-drag="parcel"
                   aria-pressed="${t.held ? 'true' : 'false'}"
-                  aria-label="${tr`Parcel: ${term(q.colour)} ${term(q.shape)}${q.gold ? tr(', gold border') : ''}`}"
+                  aria-label="${tr`Parcel: ${picture(q)}${q.gold ? tr(', gold border') : ''}`}"
                 >
-                  ${raw(parcelSvg(q, 64))}<span>${term(q.colour)} ${term(q.shape)}</span>
+                  ${raw(parcelSvg(q, 64))}<span>${picture(q)}</span>
                 </button>`
               : raw(`<span class="post-parcel wait" aria-hidden="true">${parcelSvg(q, 34)}</span>`)
           )}
@@ -143,7 +156,9 @@ export default {
               data-act="bag"
               data-arg="${i}"
               data-drop="bag${i}"
-              aria-label="${tr`The ${term(b.colour)} ${term(b.shape)} bag: ${t.bags[i].length} parcels`}"
+              aria-label="${b.colour === 'red'
+                ? tr`The red star bag: ${t.bags[i].length} parcels`
+                : tr`The blue moon bag: ${t.bags[i].length} parcels`}"
             >
               <svg viewBox="0 0 80 70" aria-hidden="true" class="post-bag-svg">
                 <path d="M10 14H70L64 66H16Z" fill="${b.fill}" stroke="${O}" stroke-width="3" />

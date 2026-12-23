@@ -152,3 +152,28 @@ e24bd2f2	{"one":"{n} mrkvu","few":"{n} mrkve","other":"{n} mrkvi"}
 5c0c04e4	{"one":"{n} sir","few":"{n} sira","other":"{n} sireva"}
 fc118a44	i {0}
 a2d87bde	„{0}” ne ide na nit „{1}”.
+7701360a	crvena kocka
+66b03a3a	plava kocka
+72c97570	žuta kocka
+c4169d5a	zelena kocka
+cc2164df	crveni vagon
+a8ed9f7c	plavi vagon
+00628da7	žuti vagon
+a7c501cf	zeleni vagon
+1588b026	{0}, tvoj potez
+07cdf7f8	{0}, potez odrasle osobe
+d6385c9b	{0}! Sad dodaj zvijezdu.
+33e6c6a2	Pokaži zadnji komad: {0}.
+d965f721	Da! Odrasla osoba dodala je: {0}.
+b1ebf74e	Razvrstaj po BOJI. Prvi paket stavi u pravu vreću.
+d421c090	Razvrstaj po OBLIKU. Prvi paket stavi u pravu vreću.
+d1d6a8f3	{"one":"Pip! Medo plaća {n} stvar.","few":"Pip! Medo plaća {n} stvari.","other":"Pip! Medo plaća {n} stvari."}
+34dfa8b7	crvena zvijezda
+296418b0	plava zvijezda
+fa7ba8fe	crveni mjesec
+5dff0b09	plavi mjesec
+b54b7e8b	vreća s crvenom zvijezdom.
+2fbce8d3	Vreća s crvenom zvijezdom: paketa: {0}
+9efa41ef	vreća s plavim mjesecom.
+f224e2d2	Vreća s plavim mjesecom: paketa: {0}
+fc9ef3fd	Paket: {0}{1}

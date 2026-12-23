@@ -272,7 +272,7 @@ afdef153	Pereții au nevoie de podea pe care să stea.
 d369f042	Pentru asta ({1}) nu ne trebuie: {0}.
 c4ac1529	Ai urmat planul și ai construit: {0}.
 7d188e15	Planul
-4e4cb699	Mai sunt de găsit: {0}. Uită-te la formele de pe listă.
+4e4cb699	Mai găsește {0}. Uită-te la formele de pe listă.
 409c9dd9	{thing}: găsit
 fe862f53	Toate trei sunt împachetate: {0}, {1} și {2}.
 a7053ea7	Toate trei găsite {0}. Te-ai uitat foarte bine, explorator!
@@ -365,7 +365,7 @@ c8eea3b1	E petrecerea de ziua lui {n}.
 017814d8	Drăguț: {0}.
 7df2aa9d	Să râzi de {n}
 3f8aba8d	Râsul îl întristează și mai tare pe un prieten trist.
-1eca3a68	Uită-te din nou la față: {0}.
+1eca3a68	Uită-te din nou la fața lui {0}.
 0399fba1	Să te uiți în altă parte și să nu spui nimic
 7346078b	Să împingi și să țipi
 fa0dcf58	Împinsul doare, și apoi sunt doi supărați.
@@ -376,11 +376,10 @@ f82da2de	Să strigi „BAU!”
 3b9b844a	Cineva a bătut într-o tobă mare chiar lângă {n}.
 e0c140b8	Cineva i-a luat lui {n} mașinuța.
 e77fff50	Cineva i-a luat mingea lui {n} și nu vrea să i-o dea înapoi.
-4e35021d	Asta l-ar întrista pe {n}. Momentele fericite sunt mai frumoase împărțite.
+4e35021d	{n} s-ar întrista. Momentele fericite sunt mai frumoase împărțite.
 35b2c577	Atunci {n} nu are cu cine să împartă surpriza.
 ead815e7	Ce ai putea face?
 a2c5f8d3	Da, {0} simte {1}.
-600bd58a	Bip! Ursulețul plătește. Lucruri: {0}.
 83693d82	Poți găsi: {0}?
 598d6209	Totul e în coș. Du coșul la casă ca să plătești.
 20184b05	Găsește litera {0}. {1}, ca în {2}.
@@ -481,7 +480,7 @@ c403deba	Scaun gol: aici nu stă încă nimeni
 7a919e98	Destul pentru toți!
 fd6a6569	Fiecare la masa Ursulețului are: {0}. Acum pregătești tu masa următoare.
 6407b54e	Fiecare are: {0}. Oameni: {1}, {3}: {2}.
-8291a892	{"one":"Toată lumea are, iar pe tavă a rămas: {n} ({thing}). Pune-l înapoi în dulap.","few":"Toată lumea are, iar pe tavă au rămas: {n} ({thing}). Pune-le înapoi în dulap.","other":"Toată lumea are, iar pe tavă au rămas: {n} ({thing}). Pune-le înapoi în dulap."}
+8291a892	{"one":"Toată lumea are, iar pe tavă a rămas {n} {thing}. Pune înapoi în dulap.","few":"Toată lumea are, iar pe tavă au rămas {n} {thing}. Pune-le înapoi în dulap.","other":"Toată lumea are, iar pe tavă au rămas {n} {thing}. Pune-le înapoi în dulap."}
 9fee787e	Toată lumea are. Uite: {0} vine să se așeze!
 b2ba1a90	Toată lumea are. Atinge „Are toată lumea?”.
 77b22fe6	Dă-i fiecărei persoane: {0}. Apoi verifică: are toată lumea?
@@ -505,9 +504,9 @@ f557e929	lingură
 36cdb164	Masa de gustare
 c8d127f3	Tava e goală.{0}
 f486673f	Urmărește-l pe Ursuleț: câte unul pentru fiecare ({0}).
-cdf4bc81	Ai luat {1}: {0}.
+cdf4bc81	Ai luat {0} {1}.
 ad00c690	pahar
-f89cd0f9	, și {0} ({1})
+f89cd0f9	, și {0} {1}
 5135d259	{1}: {0}, împărțite la {2}: câte {3} fiecare{4}.
 310cb20a	Câte {0} fiecare{1}. Corect! Mmm!
 221c72b7	{0} are prea multe. Pune unul înapoi.
@@ -522,7 +521,7 @@ ca92ecd3	Au rămas {0} {1}. Apoi sună clopoțelul ca să mâncați.
 412cf2cd	brioșe
 afe8c9aa	Să mâncăm!
 e907df3d	Fiecare are {0}. Sună clopoțelul!
-304cdcad	Fiecare are {0}. Cele {1} rămase merg la {2}.
+304cdcad	Fiecare are {0}. Cele {1} rămase merg {2}.
 5f8fbab8	Pentru mai târziu
 d504343a	pentru păsări
 4fb2e6f1	Mai dă-i unul lui {0}.
@@ -537,9 +536,9 @@ d14fefe8	Pune înapoi unul dintre {1} lui {0}, {2}
 c2687535	Pune-le în cutia pentru mai târziu.
 de7c6137	Sună ca să mâncați
 252c577d	sendvișuri
-1f30b144	păstrate pentru mai târziu
-7adec950	Împarte corect ({1}): {0}. Atinge un prieten ca să-i dai unul. Ce rămâne merge la {2}. Apoi sună clopoțelul.
-163d6f4e	Împarte corect ({1}): {0}. Atinge un prieten ca să-i dai unul. Apoi sună clopoțelul.
+1f30b144	pentru mai târziu
+7adec950	Împarte corect {0} {1}. Atinge un prieten ca să-i dai unul. Ce rămâne merge {2}. Apoi sună clopoțelul.
+163d6f4e	Împarte corect {0} {1}. Atinge un prieten ca să-i dai unul. Apoi sună clopoțelul.
 28ed81de	Ia unul înapoi de la {0}
 61a26259	{0}: gol.
 f752d321	la păsări
@@ -655,7 +654,7 @@ a35c8c15	Copiază asta
 be1ce37c	Mai întâi alege un borcan cu vopsea.
 9fc3ddd5	Borcane cu vopsea
 91d242d9	Colorează pătratele care pe cartonaș sunt: {0}.
-7f7443f3	Rândul {0}, pătratul {1} pe cartonaș: {2}.
+7f7443f3	Pe cartonaș, pătratul {1} de pe rândul {0} e {2}.
 1f73866e	Cartonașul: {0}
 0fa09fb2	Soarele strălucește prin fereastra ta!
 07328ca4	Fereastra se potrivește cu cartonașul. Lasă soarele să intre!
@@ -704,7 +703,7 @@ da734ae4	Scoate ultima săgeată și încearcă alt drum.
 2def0e02	gardul
 ff64b36d	Grădina: {0} pe {1} pătrate. Robotul e în coloana {2}, rândul {3}; planta în coloana {4}, rândul {5}
 66e83863	Planul ajunge la plantă. Apasă Pornește!
-ea8c4af5	Robotul ți-a urmat planul până la plantă. Săgeți: {0}.
+ea8c4af5	Robotul ți-a urmat planul cu {0} săgeți până la plantă.
 1345b4b2	{"one":"Robotul s-a oprit la {n} pătrat de plantă. Schimbă planul.","few":"Robotul s-a oprit la {n} pătrate de plantă. Schimbă planul.","other":"Robotul s-a oprit la {n} de pătrate de plantă. Schimbă planul."}
 069e2463	{"one":"Planul tău are {n} săgeată. Apasă Pornește ca să-l încerci.","few":"Planul tău are {n} săgeți. Apasă Pornește ca să-l încerci.","other":"Planul tău are {n} de săgeți. Apasă Pornește ca să-l încerci."}
 d53e21cf	„Ajutor, te rog!” {0}
@@ -845,9 +844,9 @@ bd592add	Sigur, desenezi super!
 97c32d07	Mersi, asta ajută 🙂
 4f0c917e	Mersi! Încep diseară 🎨
 ec2db220	Ce drăguț, mulțumesc!
-f5f8a218	Gândește-te întâi: asta l-ar putea răni pe {0}. 😟
-fe2bc242	Gândește-te întâi: {0} s-ar simți lăsat deoparte. 😔
-703b9f7d	Gândește-te întâi: asta nu are legătură cu ce a spus {0}. S-ar putea simți ignorat. 😕
+f5f8a218	Gândește-te întâi: {0} ar putea suferi din cauza asta. 😟
+fe2bc242	Gândește-te întâi: {0} s-ar simți pe dinafară. 😔
+703b9f7d	Gândește-te întâi: asta nu are legătură cu ce a spus {0}. Pare că nu te interesează. 😕
 513cc48b	Ghinion! Ați jucat toți foarte bine. Data viitoare!
 8d15815e	L-am putea face să erupă cu oțet și bicarbonat!
 eff0fac9	Am pierdut meciul cu 3–0 😞
@@ -1202,7 +1201,7 @@ f454cc86	Grijă
 a95b7153	{0} a cerut: {1}, nu {2}.
 85ac35df	{0} Lumină nouă: {1}.
 70403a4d	{0} din {1} gata
-c5767f48	{0} a spus: {1}.
+c5767f48	{0} vrea să fie {1}.
 7d4b0039	{0} spune: „{1} {2}, te rog.” Uită-te la lumină!
 e0b032ee	Totul e strâns! Te-ai uitat la lumină înainte de fiecare mutare.
 55823efb	Gata!
@@ -1281,7 +1280,6 @@ b361cebe	Atinge roata.
 5e7dcd81	, margine aurie
 001884b8	Mai sunt {0}
 40163aac	Colete de trimis: {0}
-714b0b49	{0}Sortează după: {1}. Pune primul colet în sacul potrivit.
 a99ae11e	🎨 Sortează după CULOARE
 6275f94c	🔷 Sortează după FORMĂ
 af4bd35d	Totul e trimis! Duba pleacă.
@@ -1294,16 +1292,13 @@ b9dc63b7	Mai întâi ia coletul.
 02162f2a	Are margine aurie, deci formă.
 6c949400	Fără margine aurie, deci culoare.
 ffb708c7	Fără margine aurie: sortează după culoare. Culoarea lui: {colour}.
-36fe1aa6	Colet: {1} {0}{2}
 4fc3e547	sortează după culoare
 0f495a58	sortează după formă
-a5e061a6	Sacul {1} {0}: {2} colete
-e835e27b	sacul {shape} {colour}.
-86d6246f	Semnul spune culoare. Coletul acesta e: {colour}.
+86d6246f	Semnul spune culoare. Coletul acesta e {colour}.
 2b238c2f	Semnul spune formă. Coletul acesta are forma: {shape}.
 b77adde4	Semnul: {0}
 a6a2da2c	Coletul acesta are margine aurie: sortează după formă. Forma lui: {shape}.
-b4ab7a84	Coletul acesta e: {colour}
+b4ab7a84	Coletul acesta e {colour}
 6eab8eb0	Coletul acesta e: {shape}
 44afb301	Ai ținut minte ambele reguli și ai schimbat de fiecare dată.
 736df878	Ai schimbat când s-a schimbat semnul. Gândire flexibilă!
@@ -1597,7 +1592,7 @@ d4effadc	Încearcă acest cartonaș.
 30389a45	Ai găsit toate cele {0} perechi!
 5c4eade6	{0}. Ce urmează?
 f5a4b15a	{0}. Ai terminat modelul!
-a25d33b7	Urmează: {0}.
+a25d33b7	Urmează {0}.
 0a546812	Nu {0}. Spune modelul: {1}, …
 9715c230	Șiragul de mărgele
 7017a2f2	{0}: atinge unde merge
@@ -1734,7 +1729,7 @@ f85e4d72	Adu un scaun la masă pentru {b}.
 e2b68e7e	Alegem ce ne jucăm
 6e7f75c9	Faci singur tot proiectul
 fb264c43	Cinci! Acum e rândul lui {a} la leagăn.
-f4fb555a	Dă-i trusa de prim ajutor prietenului tău ({b}).
+f4fb555a	Dă-i lui {b} trusa de prim ajutor.
 36317e95	Agață pe perete desenul lui {b}.
 350cbc16	Agață desenul aici
 74ea3663	Ideea 1
@@ -1791,7 +1786,7 @@ cc5845c7	Uită-te la: {0}. Verifică un loc pe rând: stânga, apoi dreapta.
 a18b5c3d	A doua imagine
 2e0e2255	Arată la fel. Mai uită-te o dată.
 cd00a148	Da! Încă {0}.
-f27115af	Le-ai găsit pe toate ({0})! Te-ai uitat atent.
+f27115af	Ai găsit toate cele {0}! Te-ai uitat atent.
 bfa735b2	Văd ceva {0}
 40988b9c	Văd ceva {0}.
 db2ed75e	care e aici
@@ -1972,7 +1967,6 @@ b1d9e5ec	Dau mâna
 5bea1a86	Îmi strâng mâinile
 71de1460	, de la {0} la {1}
 94f1b5d5	, aici e pionul tău
-a03d500a	{1} {0}, pus de {2}
 7e43c236	{0}: orice culoare e bună.
 e637eac2	{0}: {1} din {2}
 f9d02c9e	{0}. Pune pionul pe {1}.
@@ -1982,7 +1976,6 @@ caae2f4a	{0}E rândul tău: învârte!
 ff2ee6d3	{box}: {a}: {na}, {b}: {nb}, goale: {ne}
 39e5a2f6	{"one":"{n} zecime","few":"{n} zecimi","other":"{n} de zecimi"}
 d6bf928f	⭐ Dă steaua {0}
-b2d2f895	Un {1} {0}! Acum dă mai departe steaua.
 33c8b2f1	un turn
 af72b4ab	un tren
 c1388282	la capăt
@@ -2005,7 +1998,6 @@ a8fb4507	Privire sau oprire
 da5606c9	Pistă cu numere{0}
 81c361bc	Partenerul arată
 afe1e6e2	Indicare asistată de partener
-828ae05f	Arată ultimul {1}, cel {0}.
 8590a781	Dacă lăsați indicatorul pe o opțiune circa o secundă, aceasta se alege (privire și indicatoare de cap).
 41fc3726	Mai întâi învârte roata.
 0658fb9c	Strânge… și dă drumul
@@ -2023,7 +2015,6 @@ a79b5f30	Ursulețul învârte {0}, până la {1}. E rândul tău!
 bc8ca9e9	copilului
 d856ce2a	Copilul arată, privește, semnează, spune sau își folosește mijlocul de comunicare; un adult atinge acea opțiune.
 3a801769	Sună alarma de incendiu. E foarte, foarte tare.
-dc1f8d80	adult
 4fb950e6	Adultul
 6705b1b4	adultului
 abd21808	Apoi: pictură
@@ -2047,8 +2038,6 @@ e28c5dc6	Stai: e rândul tău. Steaua arată al cui e rândul.
 c6853ff3	Am lucrat împreună
 6b8098fb	Ce ar putea ajuta?
 251d5486	Ce a adăugat adultul tău? Arată noul {0}.
-5b484e01	Da! Adultul a adăugat un {1} {0}.
-8af56de6	tine
 905cb326	Tu
 09ff1209	Gata: {0}! Împreună, pe rând: {1} × {2}!
 076fe746	De obicei nu găsești asta {1}: {0}.

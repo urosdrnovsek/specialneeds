@@ -1,47 +1,81 @@
 # Natural sentences: id<TAB>text. {0:acc} asks for a form of the word put in (forms.tsv). See i18n/GLOSSARY.md.
 004411d8	Toto je {0}. Ja som chcel {1:acc}.
+00b15aa9	{name:with}
+012d2a2a	Pohojdaj hojdačku a napočítaj {b:dat} päť hojdnutí!
+0493e802	Pomôž {0:dat} na 1. priečku
 076eb912	Nie, chcem {0:acc}. Ups! Prepáč, dám ti {1:acc}.
 076fe746	{0:Word} zvyčajne nie je {1}.
 0778cf19	„Daj {0:acc} {1}.“
 07c9c050	Macko ti dal {0:acc}
+08e21cad	Spočítaj {0:acc}.
+0a4218a0	Si na rade! Polož {0:acc} {1:to}.
 0c574be2	Ak si chcel {0:acc}, ťukni na „Nie“.
 0cb20f33	Za {0:acc} zaplatíš {1}. Daj mince na tácku, aby bolo spolu {2}, a potom ťukni na pokladnicu.
 0d5bac9f	Podaj mi {0:acc}, prosím.
 0d8e6a98	{0}, presne tak. Teraz máš {1:acc}!
+160d821d	Koľko {0:xother}?
+16c5407f	{0:Your}
 16c7e9f2	Pozri sa na zoznam. Čo ešte potrebujeme na {0:acc}?
+174b9aec	Si na rade! Vyber a polož {0:acc}.
 18945e72	Urob príšeru {0:with} a {1:with}.
 19589d5f	{0} Ja som príšera {1:with}.
+1cc04694	Koľko {0:xother} vziať?
+1d33c7c1	Na konci {0:end}.
+1eca3a68	Pozri sa {0:dat} ešte raz do tváre.
 2037311c	{0} už má {1:acc}.
+22fd94b0	Pozdrav {name:acc}.
+251d5486	Čo pridal dospelý? Ukáž {0:new}.
+267e8afb	{name:With}:
+28ed81de	Vezmi jeden späť {0:from}
 29db8bd5	Nie, chcem {0:acc}
+2a13a47d	Späť {0:back}
+2b821b76	{0} namiesto {1:gen}.
 2c259640	Zelená znamená: urob to! Daj {0:acc} {1}.
 2c9a372a	{0}. {1:Word}: už pokojne.
 2cd3d8fc	Nad rozpočet. Vymeň {0:acc} za niečo lacnejšie.
 2f24a9e3	Pridať {0:acc}
+30389a45	Našiel si {0:pairs}!
 309fa1b5	{0:Word} nepatrí medzi {1:acc}. Kam patrí?
+31011bca	Ehm… ja predsa hovorím o {0:about}.
+31f951f4	Na rade je dospelý. Dospelý: vyberte a položte {0:acc}.
+326db921	Hrať všetko {name:with}
+331c0d6d	Áno, {0}! {1}Teraz zaplň prázdne miesta {2:with}.
 336d00e3	Macko: „{1} dostane {0:acc}.“
+33e6c6a2	Ukáž {0:acc} na konci.
 352fc80d	Macko: „{0:Acc} kocku som už použil.“
 35fab14f	Vybrať {0:acc}
 370d8f0a	{0}: zdvihni a potom ťukni na {1:acc}
+37af938d	{0:Full}.
 3a686aac	{0:Helps}, {1:when}.
+3b78c0e5	{1:Word} ich je ešte {0}.
 3c652025	Hotovo? Macko odkladá {t:acc}… ale ty to ešte chceš!
 3c89970f	Urob príšeru {0:with}, {1:with} a {2:with}.
+3d3439fa	Táto kartička patrí k časti „{0:Word}“. {1}
 3d4ea816	Macko ti dal {0:acc}. Ty si prosil o {1:acc}.
 3fe26674	„{0}“ je na iný signál. Čo pomáha, {1:when}?
 41bd1dcf	{0:Acc} nájdeš {1:in}.
 420d826a	Macko kladie navrch {block:acc} kocku.
 43c871f4	Na každé prázdne miesto daj {0:acc}.
+453dc007	Plné: 10! Koľko {0:xother} si pridal?
 45430aca	{0}: to Sam cíti {1:in}.
 45ba1204	Krok {0}: {1}. Použi {2:acc}.
 466becbf	Pozri sa {0:by}
 46e6e246	Prepáč, zamrmlal som! Povedal som: „Podaj mi {0:acc}, prosím.“
+47231f24	{0:with}
 473c9b71	Najprv vezmi {0:acc}.
 47c38be2	Nájdi {0:acc} a daj do batohu.
+47fbd2fc	Spočítaj {0:acc}: {1}.
 4926e184	Prosil si o {0:acc} a hral si sa s tým.
+49a895bc	Hoď loptu {0:dat}.
 4aa8990d	Macko berie {0:acc} kocku.
 4acf48cf	{0}: ťukni na ďalšiu rastlinu alebo tam potiahni {1:acc}.
 4b405683	Teraz ťukni na {0:acc}.
+4c8e38cd	Namiesto {0:gen}
+4e35021d	To by {n:acc} zarmútilo. Veselé chvíle sú krajšie, keď sa o ne podelíme.
 4ee0e42a	Macko: „Nemám {0:acc} kocku.“
+4fb2e6f1	Daj {0:dat} ešte jeden.
 51c7e110	Kto potrebuje {0:acc}?
+56e5af9e	{0} je na odvážnom kroku. Pomôž {1:dat} zostať a dýchať, kým sa obavy nezmenšia.
 570520ac	Urob príšeru {0:with}.
 5752da17	{0}{1}. Ťukni na {2:acc}, potom na rastlinu.
 57dc61be	{0} sa bojí {1:of} a chce {2}. Postav rebrík odvahy: najmenší krok dole, najväčší hore.
@@ -52,6 +86,7 @@
 5bc21f44	{0} Macko ti dá… {1:acc}?
 5d1189d7	Okienko prinieslo {0:acc}.
 61db8c77	 má {0:acc}
+62040213	Rebrík je hotový! Pomôž {0:dat} na prvú priečku.
 63204e0f	Objednaná je príšera {0:with}. Zmeň {1:acc}.
 632248eb	„{0:Word}“ nepatrí {1:onto}. Kde by to Sam cítil?
 635b2bc6	{0} {1:acc} {2}
@@ -62,24 +97,37 @@
 68356e64	{0} nevie nájsť {1:acc}. Ukáž kamarátovi ({2}), kde to je.
 68c7f956	Ťukni na {0:acc}.
 6a581afb	Tu vidím len {0:one}. {1}
+6aa18165	Vyber si, čo budeš robiť namiesto {0:gen}.
+6b109420	Nájdi {0:diffs}.
 6b2cb6cd	Macko dal {0:acc} {1:to} a išiel sa von hrať. 
 6e3142bb	Skontrolujme zoznam. Máme v taške {0:acc}?
+72e41e12	Koľko {0:xother} si pridal? {1} a koľko je 10?
+74beb0de	Posuň {0:acc} vyššie
 75b43d2e	{0}: „Ja ešte potrebujem {1:acc}!“
 75fef1da	{0} videl, že si to dal {1:to}. {2} vie, že je to tam.
 77b22fe6	Daj každému {0:acc}. Potom skontroluj: má každý svoje?
 77cbc01c	Urob {0:monster} príšeru {1:with}.
+7c4b3c31	Kde je {0:other}? Tu.
 7d4b0039	{0} hovorí: „Daj {1:acc} {2}.“ Pozri sa na svetlo!
+7df2aa9d	Vysmievať sa {n:dat}
 7e39f29b	 Daj {0:acc}.
 7f1cf11b	Na tácke je {0}. Za {1:acc} zaplatíš {2}.
 7f7443f3	Riadok {0}, štvorček {1} je na kartičke {2:as}.
+7fc2f620	Na rade je dospelý. Dospelý: položte {0:acc} {1:to}.
 812edbbd	ešte nemá {0:acc}
+82996ab3	: namaľované {0:with}
 82c6be38	Bum! Šípka {0} narazí {1:into}.
 831d1b9f	{0} nestačí. Za {1:acc} zaplatíš {2}.
 83693d82	Nájdeš {0:acc}?
+85951d1f	{0:Was}?
+85d89b3e	{1:Word} ich je ešte {0}. To nestačí, aby každý dostal ešte jeden. {2}
+86d6246f	Značka hovorí farba. Tento balík je {colour:is}.
 8938f4cc	Teraz ťukni na {0:acc}.
 8980bf18	{0} {1:with}
+8a5eb15e	Obavy sa zmenšili. Pomôž {0:dat} na ďalšiu priečku.
 8aea9015	Macko: „{0:Two} kocky som už použil.“
 8d29fcca	{0} je späť. Kde bude {1} najprv hľadať {2:acc}? Polož bublinu s myšlienkou na jedno miesto.
+8e76e32d	{name} hrá {instrument:play}
 913024f3	{0} Polož sem {1:acc} kocku.
 91d242d9	Vyfarbi štvorčeky, ktoré sú na kartičke {0:plural}.
 9218102e	{0} dal {1:acc} {2:to} a išiel na obed. 
@@ -88,18 +136,30 @@
 93fb09d3	{0:Word}: to Sam cíti {1:in}.
 96d0dcd2	Urob {0:monster} príšeru.
 976d1157	Prines Mackovi {0:acc}.
+9963f9c7	{0:Stars} na správnom mieste!
 9a483364	Macko má dve {0:two} kocky. „Tú dlhú, alebo tú krátku?“
 9b7525b7	Presuň {0:acc} {1:to}.
+9bc1da29	Tu to je! Ďakujem, že si to ukázal {0:dat}.
+9c8e2a07	Veď {0:acc} poznáš! Je to tam na linke.
+9d756449	Namiesto {1:gen} si vybral {0:acc}.
+9dd3ee44	Koľko {0:xother} potrebujeme? Spočítaj ľudí a potom vezmi toľko.
 9f130179	Macko ti dal {0:acc}. Je to to, čo si chcel?
+9faed9e7	Hrať {game} {name:with}
 a0687165	Daj Mackovi {0:acc}.
 a0710da0	Nájdi {0:acc} kocku.
 a15f1687	{0} nemá {1:no}.
 a1d0c1e9	{0:Acc} vraciaš do skrinky.
+a39b76e9	Pohojdaj {0:acc} na hojdačke
+a7ef5cb0	Hráš sa {friend:with}
 a95b7153	{0} chce {1:acc}, nie {2:acc}.
 aa1df6ef	Kde Sam cíti {0:acc}?
+aa7c7414	Svetlo je {0:light}
+aa7ce8be	Zaplň prázdne miesta {0:with}, aby bolo 10.
 aaf5f394	{0}{1}Presuň {2:acc} na iné miesto.
 adcf2240	Áno! {0} patrí medzi {1:acc}.
+af7e8d62	Stiahnuť {b:acc} z hojdačky
 b49a56df	{1} dostane {0:acc}.
+b4ab7a84	Tento balík je {colour:is}
 b818baf0	Áno! Macko si myslí, že je to stále {0:in}. Nevidel, že si to presunul. Teraz mu ukáž, kde to je.
 b866b997	To je {0}. Nájdi {1:acc}.
 b9c28753	Tu je {0:one}.
@@ -110,41 +170,64 @@ c4ac1529	Držal si sa plánu a postavil si {0:acc}.
 c564d9d7	Podaj mi, prosím, {thing:big}.
 c56ac3d5	Taška je pripravená na {0:acc}. Skontroloval si zoznam!
 c5bd76ea	Najprv vezmi {0:acc}: ťukni na {1:acc}.
+ca92ecd3	{1:Word} ich je ešte {0}. Potom zazvoň na jedenie.
+cb3e855d	Daj {0:dat} ešte jeden. {1} má {2}.
 cc5845c7	Pozri sa {0:to}. Kontroluj jedno miesto po druhom: vľavo, potom vpravo.
 cce7dc4b	{0}: ťukni na ďalšiu časť alebo tam potiahni {1:acc}.
 cd456719	Na zozname je: {0}. Daj {1:acc} do tašky.
 cdffda60	{0:Acc} daj {1:to}.
+cf6d66ba	{1:Word} ich je ešte {0}. Každý môže dostať viac.
 d074fe40	Zív… Objednaná je príšera {0:with}.
+d0bfa4b3	Macko je znova pokojný. {0:Word} a pomalé dýchanie pomáhajú. Ukáž dospelému, čo pomáha tebe.
+d14fefe8	Vráť {1:one} od {0:gen} {2:into}
 d1aceaf3	{0} sa pozrel {1:to}, kde to {2} naposledy videl. {3} nevidel, že si to presunul.
 d35cd26b	Macko sa pozrel {0:to}, kde to naposledy videl. Nevidel, že si to presunul.
 d369f042	Staviame {1:acc}. Na to nepotrebujeme {0:acc}.
+d4e02f71	{0:Word}? To nie je na zozname.
+d6385c9b	{0:Word}! Teraz podaj hviezdu.
 d6448e31	Ťukni na {0:acc} a vezmi {1:acc}. Potom ťukni na iné miesto.
+d6873fd0	Ďakujem za hru {friend:with}.
 d6cab11c	Macko má dve {0:two} kocky. Povedz „{1}“ a „{2}“.
 d70b6968	{0:Word} patrí medzi {1:acc}.
 d7a36764	Tu je {0:your}!
 d7feaaad	Dobrá otázka! Podaj mi, prosím, {thing:small}.
+d965f721	Áno! Dospelý pridal {0:acc}.
 d9ecabd0	Ešte potrebuješ {0:get}. Skús niečo lacné.
 db090daf	{0} to videl. Teraz ide {1} do jedálne a už nič nevidí. Znova presuň {2:acc}.
+dcc2de5b	{b:Acc} to ešte stále bolí a nikto nie je nablízku.
 df17c190	Nie tam: dal si to {0:to}.
 df32606d	Zo skrinky berieš ešte {0:acc}.
 df4ca348	Podaj mi, prosím, {thing:small}.
 e316c216	Ťukni na {0:acc} a vezmi.
 e3701e32	Áno! {0} si myslí, že je to stále {1:in}. {2} nevidel, že si to presunul. Teraz ukáž kamarátovi ({3}), kde to je.
 e3f7de84	{0}{1}. Ťukni na {2:acc}, potom na časť.
+e424a042	Šepkať s kamarátmi o {b:dat}
 e61da78f	Postavme {0:acc}! Drž sa plánu: krok 1, 2, 3, 4.
 e68bc614	{0:Word} kocka
 e9118118	Urob {0:monster} príšeru {1:with} a {2:with}.
+eae1eba2	{0} cíti {1}. Čo môžeš urobiť? Daj {2:dat} milú kartičku.
 eb8c0b6e	Daj medzi {0:acc}
 ebc736ab	{0} ešte potrebuje {1:acc}.
 ec3f8cc8	Kam dáš {0:acc}?
 ee935c65	{0} {1}. {2} potrebuje {3:acc}.
+eff8640b	Dnes stále máme {0:acc}.{1}
+f0379ae4	{0:In} nie je žiadny signál na upokojenie.
+f0a46c82	{0} {1}. {2:Word} s tým nepomôže.
 f23c8362	Chcem {0:acc}
+f27115af	Našiel si {0:all}! Dobre si sa pozeral.
 f2954ae1	má {0:acc}
 f3462a84	To je {0:one}. Hľadáme {1:des}.
+f486673f	Pozeraj sa na Macka: každému {0:one}.
+f49f1d5a	Vyber namiesto {0:gen}
+f4fb555a	Daj {b:dat} lekárničku.
+f5f8a218	Najprv premýšľaj: to by mohlo {0:acc} raniť. 😟
 f7ced32d	Kam dáš {1:acc} ({0})?
+f85e4d72	Prines k stolu stoličku pre {b:acc}.
 f99a0a1d	{0} Zober {1:acc} kocku.
+faa4fc8b	Posuň {0:acc} o priečku vyššie.
 fc118a44	a {0:acc}
 fd6a6569	Každý pri Mackovom stole má {0:acc}. Teraz priprav ďalší stôl ty.
+fe2bc242	Najprv premýšľaj: tým by sme {0:acc} vylúčili. 😔
 fe522e08	Šípka {0} narazí {1:into}. Vyber ju.
 fe862f53	Zbalil si {0:acc}, {1:acc} a {2:acc}. To sú všetky tri veci.
 ff931569	Nájdi {0:many}

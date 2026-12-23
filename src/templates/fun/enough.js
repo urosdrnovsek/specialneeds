@@ -9,7 +9,7 @@
 // Ages 3–5 start with two people, 5–8 with three and 8–12 with four. Ages 8–12 count first and
 // take that many from the cupboard, so they may need to fetch one more or put one back.
 // Teaching follows explicit modelling, small steps and concrete objects (see the goal's evidence).
-import { tr, localize, trn } from '../../core/i18n.js';
+import { tr, localize, trn, countWord, english } from '../../core/i18n.js';
 import { html, raw } from '../../core/html.js';
 import { pickTarget } from '../../engine/session.js';
 import { rng } from '../../core/util.js';
@@ -124,14 +124,14 @@ export default {
   doneSay(t) {
     const n = sitting(t).length,
       th = THINGS[t.thing];
-    return tr`Everyone has one ${th.one}: ${n} people, ${n} ${th.many}.`;
+    return tr`Everyone has one ${th.one}: ${n} people, ${n} ${countWord(n, th.many)}.`;
   },
   donePic: t => thingSvg(t.thing, 'ec-done-pic'),
   model(t) {
     const th = THINGS[t.thing];
     if (t.phase === 'watch') return tr('Tap “Show me” and watch Teddy.');
     if (t.phase === 'count')
-      return tr`Count the people: ${sitting(t).length}. Take ${sitting(t).length} ${th.many}.`;
+      return tr`Count the people: ${sitting(t).length}. Take ${sitting(t).length} ${countWord(sitting(t).length, th.many, true)}.`;
     const left = needs(t);
     if (left.length) return tr`${name(t, left[0])} still needs one ${th.one}.`;
     return tr('Everyone has one. Tap “Does everyone have one?”.');
@@ -267,7 +267,7 @@ export default {
       t.stack = +n;
       t.taken = +n;
       t.phase = 'set';
-      st.sayNow = tr`You took ${n} ${THINGS[t.thing].many}.`;
+      st.sayNow = tr`You took ${n} ${countWord(n, THINGS[t.thing].many, true)}.`;
       return 'step';
     },
     ecPick(t, st) {
@@ -348,7 +348,7 @@ export default {
           t.stack,
           'Everyone has one, and {n} {thing} is left in the tray. Put it back in the cupboard.',
           'Everyone has one, and {n} {thing} are left in the tray. Put them back in the cupboard.',
-          { thing: t.stack === 1 ? th.one : th.many }
+          { thing: countWord(t.stack, t.stack === 1 && english() ? th.one : th.many) }
         );
         return 'step';
       }

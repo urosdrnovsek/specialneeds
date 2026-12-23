@@ -9,10 +9,10 @@ c6493241	 Are loc {0}.
 2b821b76	{0} în loc de {1}.
 413cf076	{0}: azi {1}, nu {2}.
 1dc78fff	{0}: azi {1}.
-dc5c874d	{0}: {1}.
+dc5c874d	„{0}” este {1}.
 d84ea56f	{0} e acum pe locul {1}.
 393f4ae4	{0} e azi pe locul {1}.
-72116c15	{0} e ca de obicei: {1}.
+72116c15	„{0}” este, ca de obicei, {1}.
 f34760b3	{0} e ca de obicei.
 40ab0c06	{0} Mută cartonașul.
 ab19e627	{0} rămâne {1}, ca de obicei.
@@ -152,7 +152,7 @@ dcfe74b7	{0} plus {1} fac {2}
 b779a802	{0}: pune pe farfurie
 4ed7417f	{0}. Da! {1}. {2}
 c5124b0d	🔔 Gata
-a96a2448	O pungă cu {0} × {1}
+a96a2448	O pungă cu {0} {1}
 cd3ca8da	Crac, crac! Ursulețul sparge fiecare ou în castron și face clătite.
 01676c93	Nam, nam! Ursulețul mușcă din fiecare.
 177534ac	Încă unul. Numără cu mine: {0}.

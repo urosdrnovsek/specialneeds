@@ -272,7 +272,7 @@ afdef153	Zidovi trebaju pod na kojem stoje.
 d369f042	Za ovo ({1}) ne trebamo: {0}.
 c4ac1529	Pratio si plan i sagradio: {0}.
 7d188e15	Plan
-4e4cb699	Još za pronaći: {0}. Pogledaj oblike na popisu.
+4e4cb699	Pronađi još {0}. Pogledaj oblike na popisu.
 409c9dd9	{thing}: pronađeno
 fe862f53	Sve tri su spakirane: {0}, {1} i {2}.
 a7053ea7	Sve tri pronađene {0}. Odlično gledanje, istraživaču!
@@ -380,7 +380,6 @@ e77fff50	{n} ima loptu, ali netko je uzme i ne želi je vratiti.
 35b2c577	Onda {n} nema s kim podijeliti iznenađenje.
 ead815e7	Što bi mogao učiniti?
 a2c5f8d3	Da, {0} osjeća {1}.
-600bd58a	Pip! Medo plaća. Stvari: {0}.
 83693d82	Možeš li naći: {0}?
 598d6209	Sve je u košari. Odnesi košaru na blagajnu platiti.
 20184b05	Pronađi slovo {0}. {1}, kao {2}.
@@ -481,7 +480,7 @@ c403deba	Prazna stolica: ovdje još nitko ne sjedi
 7a919e98	Dovoljno za sve!
 fd6a6569	Svatko za Medinim stolom ima: {0}. Sad ti pripremi sljedeći stol.
 6407b54e	Svatko ima: {0}. Ljudi: {1}, {3}: {2}.
-8291a892	{"one":"Svatko ima svoje, a na pladnju je ostalo: {n} ({thing}). Vrati u ormar.","few":"Svatko ima svoje, a na pladnju su ostala: {n} ({thing}). Vrati ih u ormar.","other":"Svatko ima svoje, a na pladnju je ostalo: {n} ({thing}). Vrati ih u ormar."}
+8291a892	{"one":"Svatko ima svoje, a na pladnju je još {n} {thing}. Vrati to u ormar.","few":"Svatko ima svoje, a na pladnju su još {n} {thing}. Vrati to u ormar.","other":"Svatko ima svoje, a na pladnju je još {n} {thing}. Vrati to u ormar."}
 9fee787e	Svatko ima svoje. Gledaj: {0} dolazi sjesti!
 b2ba1a90	Svatko ima svoje. Dodirni „Ima li svatko svoje?”.
 77b22fe6	Daj svakoj osobi: {0}. Zatim provjeri: ima li svatko svoje?
@@ -505,9 +504,9 @@ f557e929	žlica
 36cdb164	Stol za užinu
 c8d127f3	Pladanj je prazan.{0}
 f486673f	Gledaj Medu: svakome po jedan ({0}).
-cdf4bc81	Uzeo si {1}: {0}.
+cdf4bc81	Sada imaš {0} {1}.
 ad00c690	čaša
-f89cd0f9	, i još {0} ({1})
+f89cd0f9	, i još {0} {1}
 5135d259	{1}: {0}, podijeljeno na {2}: svatko dobiva {3}{4}.
 310cb20a	Svatko po {0}{1}. Pošteno! Njam!
 221c72b7	{0} ima previše. Vrati jedan.
@@ -522,7 +521,7 @@ ca92ecd3	Ostalo ih je ({1}): {0}. Zatim pozvoni za jelo.
 412cf2cd	kolačići
 afe8c9aa	Jedimo!
 e907df3d	Svatko ima {0}. Pozvoni!
-304cdcad	Svatko ima {0}. Preostali ({1}) idu {2}.
+304cdcad	Svatko ima {0}. Ostaje još {1}. Daj ih {2}.
 5f8fbab8	Za poslije
 d504343a	za ptice
 4fb2e6f1	Daj još jedan: {0}.
@@ -537,9 +536,9 @@ d14fefe8	Vrati jedan ({1}) koji ima {0}; neka bude opet {2}
 c2687535	Stavi ih u kutiju za poslije.
 de7c6137	Pozvoni za jelo
 252c577d	sendviči
-1f30b144	spremljeno za poslije
-7adec950	Pošteno podijeli ({1}): {0}. Dodirni prijatelja da mu daš jedan. Preostali idu {2}. Zatim pozvoni.
-163d6f4e	Pošteno podijeli ({1}): {0}. Dodirni prijatelja da mu daš jedan. Zatim pozvoni.
+1f30b144	za poslije
+7adec950	Pošteno podijeli {0} {1}. Dodirni prijatelja da mu daš jedan. Što ostane, ide {2}. Zatim pozvoni.
+163d6f4e	Pošteno podijeli {0} {1}. Dodirni prijatelja da mu daš jedan. Zatim pozvoni.
 28ed81de	Uzmi jedan natrag: {0}
 61a26259	{0}: prazno.
 f752d321	pticama
@@ -704,7 +703,7 @@ da734ae4	Izvadi zadnju strelicu i pokušaj drugi put.
 2def0e02	ograda
 ff64b36d	Vrt: {0} puta {1} polja. Robot je u stupcu {2}, redu {3}; biljka u stupcu {4}, redu {5}
 66e83863	Plan stiže do biljke. Pritisni Kreni!
-ea8c4af5	Robot je slijedio tvoj plan do biljke. Strelice: {0}.
+ea8c4af5	Robot je slijedio tvoje strelice do biljke. Bilo ih je {0}.
 1345b4b2	{"one":"Robot je stao {n} polje od biljke. Promijeni plan.","few":"Robot je stao {n} polja od biljke. Promijeni plan.","other":"Robot je stao {n} polja od biljke. Promijeni plan."}
 069e2463	{"one":"Tvoj plan ima {n} strelicu. Pritisni Kreni da ga isprobaš.","few":"Tvoj plan ima {n} strelice. Pritisni Kreni da ga isprobaš.","other":"Tvoj plan ima {n} strelica. Pritisni Kreni da ga isprobaš."}
 d53e21cf	„Pomozi, molim te!” {0}
@@ -847,7 +846,7 @@ bd592add	Naravno, odlično crtaš!
 ec2db220	To je tako ljubazno, hvala!
 f5f8a218	Najprije razmisli: to bi moglo povrijediti prijatelja ({0}). 😟
 fe2bc242	Najprije razmisli: prijatelj ({0}) osjećao bi se isključeno. 😔
-703b9f7d	Najprije razmisli: to nije o onome što je rekao prijatelj ({0}). Mogao bi se osjećati zanemareno. 😕
+703b9f7d	Najprije razmisli: to nije o onome što govori {0}. Čini se kao da te to ne zanima. 😕
 513cc48b	Šteta! Svi ste se jako trudili. Idući put!
 8d15815e	Mogli bismo ga natjerati da eruptira octom i sodom bikarbonom!
 eff0fac9	Izgubili smo utakmicu 3 : 0 😞
@@ -1022,7 +1021,7 @@ ed3e77c2	{0} · pogledaj pažljivo
 701c483f	Mreža
 877b74b9	Pogledaj opet. Dodirni Sakrij kad zapamtiš.
 84ed1874	Vrati zvijezde na mjesto.
-47c38d59	Zapamti gdje su zvijezde ({0}). Zatim dodirni Sakrij.
+47c38d59	Zapamti mjesta {0} zvijezda. Zatim dodirni Sakrij.
 8497ac3b	Red {0}, polje {1}{2}
 0b732d46	Reci gdje su zvijezde: „gornji kut, sredina…”. Zatim dodirni Sakrij.
 8c69c127	Reci gdje su bile: „gornji kut, sredina…”. Zatim dodirni to polje.
@@ -1202,7 +1201,7 @@ f454cc86	Briga
 a95b7153	{0} traži: {1}, ne {2}.
 85ac35df	{0} Novo svjetlo: {1}.
 70403a4d	Gotovo: {0} od {1}
-c5767f48	{0} kaže: {1}.
+c5767f48	{0} želi da to ide {1}.
 7d4b0039	{0} kaže: „{1} {2}, molim.” Pogledaj svjetlo!
 e0b032ee	Sve je pospremljeno! Prije svakog poteza pogledao si svjetlo.
 55823efb	Gotovo!
@@ -1281,7 +1280,6 @@ b361cebe	Dodirni kolo.
 5e7dcd81	, zlatni rub
 001884b8	Još: {0}
 40163aac	Paketa za slanje: {0}
-714b0b49	{0}Razvrstaj po: {1}. Prvi paket stavi u pravu vreću.
 a99ae11e	🎨 Razvrstaj po BOJI
 6275f94c	🔷 Razvrstaj po OBLIKU
 af4bd35d	Sve je poslano! Kombi odlazi.
@@ -1294,17 +1292,14 @@ b9dc63b7	Najprije uzmi paket.
 02162f2a	Ima zlatni rub, dakle oblik.
 6c949400	Bez zlatnog ruba, dakle boja.
 ffb708c7	Bez zlatnog ruba: razvrstaj po boji. Njegova boja: {colour}.
-36fe1aa6	Paket: {1}, {0}{2}
 4fc3e547	razvrstaj po boji
 0f495a58	razvrstaj po obliku
-a5e061a6	Vreća {1}, {0}: paketa: {2}
-e835e27b	vreća {shape}, {colour}.
 86d6246f	Znak kaže boja. Ovaj paket je: {colour}.
-2b238c2f	Znak kaže oblik. Ovaj paket ima oblik: {shape}.
+2b238c2f	Znak kaže oblik. Na ovom paketu je {shape}.
 b77adde4	Znak: {0}
 a6a2da2c	Ovaj paket ima zlatni rub: razvrstaj po obliku. Njegov oblik: {shape}.
 b4ab7a84	Ovaj paket je: {colour}
-6eab8eb0	Ovaj paket je: {shape}
+6eab8eb0	Na ovom paketu je {shape}
 44afb301	Pamtio si oba pravila i svaki put se prebacio.
 736df878	Prebacio si se kad se znak promijenio. Fleksibilno razmišljanje!
 88a59352	: u njoj je {0} {1}. Dodirni da uzmeš.
@@ -1707,14 +1702,14 @@ f1f1aad0	„Da! Možeš staviti sljedeću kocku.”
 092af1c9	{0} na ljuljački
 90e2b2f6	{0} Što {1} može reći ili učiniti?
 f5e14d63	{a} i {b} se slučajno sudare. Sok se prolije.
-b1b84368	Društvena igra: {b} pobijedi, {a} izgubi.
+b1b84368	U društvenoj igri {b} pobijedi, a {a} izgubi.
 504daf34	{a} se želi igrati lovice. {b} želi igrati nogomet.
 30166187	{b} ne zna da se {a} želi igrati.
 76cd37a1	{b} ima novi crtež i pokazuje ga. {a} gleda.
 43d1c2d0	{b} opet ruča bez društva.
 d11f0e18	{b} se osjeća tužno i usamljeno.
 84970061	{b} utihne i prestane pomagati.
-6fa68a02	{b} gradi toranj. {a} se želi igrati s njim.
+6fa68a02	{b} gradi toranj. {a} se također želi igrati.
 f290dc3f	{b} se ljuti, a odjeća je mokra.
 d94b841c	{b} se ljuti: „To je i moj projekt!”
 4d7f6af0	{b} je u školi prvi tjedan i na ručku sjedi bez društva.
@@ -1972,7 +1967,6 @@ b1d9e5ec	Rukujem se
 5bea1a86	Stisnem dlanove
 71de1460	, od {0} do {1}
 94f1b5d5	, ovdje je tvoja figura
-a03d500a	{1} ({0}), tko: {2}
 7e43c236	{0}: bilo koja boja je u redu.
 e637eac2	{0}: {1} od {2}
 f9d02c9e	{0}. Stavi figuru na {1}.
@@ -1982,7 +1976,6 @@ caae2f4a	{0}Ti si na redu: zavrti!
 ff2ee6d3	{box}: {a}: {na}, {b}: {nb}, prazno: {ne}
 39e5a2f6	{"one":"{n} desetinka","few":"{n} desetinke","other":"{n} desetinki"}
 d6bf928f	⭐ Dodaj zvijezdu {0}
-b2d2f895	Super: {1} ({0})! Sad dodaj zvijezdu.
 33c8b2f1	toranj
 af72b4ab	vlak
 c1388282	na kraj
@@ -2005,7 +1998,6 @@ a8fb4507	Pogled ili zadržavanje
 da5606c9	Brojevna staza{0}
 81c361bc	Pokazuje partner
 afe1e6e2	Pokazivanje uz pomoć partnera
-828ae05f	Pokaži zadnji komad ({1}, {0}).
 8590a781	Ako pokazivač ostane na izboru oko sekundu, izbor se odabire (pogled i pokazivači glavom).
 41fc3726	Najprije zavrti kolo.
 0658fb9c	Stisni… i pusti
@@ -2015,7 +2007,7 @@ afe1e6e2	Pokazivanje uz pomoć partnera
 5e56e88e	Dodiri i povlačenja. Svako povlačenje radi i kao dodir, pa dodir.
 a747615c	Medo je na cilju! Sad završi i ti.
 a79b5f30	Medo vrti {0}, do {1}. Ti si na redu!
-5b833ec6	Medo: {0}, do {1}.
+5b833ec6	Medo je zavrtio {0} i sad je na {1}. 
 68767475	Medo: {0}
 2cb0e942	Kažem odrasloj osobi
 85951d1f	Taj komad ({0}) već je bio tamo. Koji je novi?
@@ -2023,7 +2015,6 @@ a79b5f30	Medo vrti {0}, do {1}. Ti si na redu!
 bc8ca9e9	djetetu
 d856ce2a	Dijete pokaže, pogleda, pokaže znakom, kaže ili upotrijebi svoje komunikacijsko pomagalo; odrasla osoba dodirne taj izbor.
 3a801769	Zvoni protupožarni alarm. Jako, jako je glasan.
-dc1f8d80	odrasla osoba
 4fb950e6	Odrasla osoba
 6705b1b4	odrasloj osobi
 abd21808	Zatim: slikanje
@@ -2047,16 +2038,14 @@ e28c5dc6	Čekaj: ti si na redu. Zvijezda pokazuje tko je na redu.
 c6853ff3	Zajedno, korak po korak
 6b8098fb	Što bi moglo pomoći?
 251d5486	Što je dodala odrasla osoba? Pokaži novi komad ({0}).
-5b484e01	Da! Odrasla osoba dodala je: {1} ({0}).
-8af56de6	ti
 905cb326	Ti
 09ff1209	Gotovo: {0}! Zajedno, naizmjence: {1} × {2}!
 076fe746	To obično ne nalaziš {1}: {0}.
 4b9b15ac	To nalaziš {0}.
 6f1d1111	To nalaziš…
-babeeb67	Na cilju si: {0}! Dobro odigrano. Medo kaže: „Dobra igra!”
-102e58cb	Na kolu: {0}
-5dd174df	{"one":"Na kolu: {amount}. Pomakni se {n} polje. Usput broji brojeve.","few":"Na kolu: {amount}. Pomakni se {n} polja. Usput broji brojeve.","other":"Na kolu: {amount}. Pomakni se {n} polja. Usput broji brojeve."}
+babeeb67	Na cilju si, na broju {0}! Dobro odigrano. Medo kaže: „Dobra igra!”
+102e58cb	Na kolu je {0}
+5dd174df	{"one":"Na kolu je {amount}. Pomakni se {n} polje. Usput broji brojeve.","few":"Na kolu je {amount}. Pomakni se {n} polja. Usput broji brojeve.","other":"Na kolu je {amount}. Pomakni se {n} polja. Usput broji brojeve."}
 5369bd39	Tvoja figura na početku{0}
 0a4218a0	Ti si na redu! Uzmi komad ({0}) i stavi ga {1}.
 174b9aec	Ti si na redu! Uzmi komad ({0}) i stavi ga.

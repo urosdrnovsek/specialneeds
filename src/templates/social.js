@@ -5,7 +5,7 @@
 // (social narratives) are a recognised support; practising the same words in real play matters most.
 // After the kind words, the child acts the story out: builds the tower together, pushes the swing,
 // brings the first aid box, hangs up the drawing, wipes up the spilled juice.
-import { tr, localize } from '../core/i18n.js';
+import { tr, localize, sourceOf } from '../core/i18n.js';
 import { html, raw } from '../core/html.js';
 import { picture } from '../data/vocab.js';
 import { pickTarget } from '../engine/session.js';
@@ -168,7 +168,7 @@ export const DO = {
   }
 };
 localize(DO, '*');
-const fill = (s, t) => s.replace(/\{a\}/g, t.a.name).replace(/\{b\}/g, t.b.name);
+const fill = (s, t) => tr(sourceOf(s), { a: t.a.name, b: t.b.name });
 
 export default {
   id: 'social',

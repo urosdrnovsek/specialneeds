@@ -12,7 +12,7 @@ c6493241	 Es {0}.
 dc5c874d	{0}: es {1}.
 d84ea56f	{0} va ahora en el puesto {1}.
 393f4ae4	{0} va hoy en el puesto {1}.
-72116c15	{0} es igual que siempre: {1}.
+72116c15	{0} es, como siempre, {1}.
 f34760b3	{0} es igual que siempre.
 40ab0c06	{0} Mueve la tarjeta.
 ab19e627	{0} sigue siendo {1}, como siempre.
@@ -152,7 +152,7 @@ dcfe74b7	{0} más {1} son {2}
 b779a802	{0}: poner en el plato
 4ed7417f	{0}. ¡Sí! {1}. {2}
 c5124b0d	🔔 Listo
-a96a2448	Una bolsa con {0} × {1}
+a96a2448	Una bolsa con {0} {1}
 cd3ca8da	¡Crac, crac! Osito casca cada huevo en el bol y hace tortitas.
 01676c93	¡Ñam, ñam! Osito le da un mordisco a cada uno.
 177534ac	Uno más. Cuenta conmigo: {0}.
@@ -240,7 +240,7 @@ ea511a19	El bocadillo vacío de Leo
 8ae08f57	la playa
 562c58eb	La playa es una tontería.
 9c61c5c3	Este sigue el tema: «{0}»
-31011bca	Eh… estaba hablando de esto: {0}.
+31011bca	Eh… estaba hablando de {0}.
 7690042b	¡Fuimos a la playa!
 18ed0b07	¡Ganamos nuestro partido de fútbol!
 d0507444	¡Muy bien! ¿Metiste algún gol?

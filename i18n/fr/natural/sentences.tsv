@@ -4,6 +4,7 @@
 076fe746	D’habitude, {0:the} n’est pas {1}.
 0778cf19	« Mets {0:the} {1}. »
 07c9c050	Nounours t’a donné {0:the}
+09fa9a0c	Mets {0:the} {1}.
 0c0c8b08	Voici {0:the}.
 0c574be2	Si tu voulais {0:the}, touche « Non ».
 0cb20f33	{0:The} coûte {1}. Mets des pièces dans le plateau pour faire {2}, puis touche la caisse.
@@ -14,21 +15,31 @@
 18945e72	Fais un monstre {0:with} et {1:with}.
 19589d5f	{0} Moi, je suis un monstre {1:with}.
 1be602e2	{toy:the}
+1eca3a68	Regarde encore le visage {0:de}.
+1ed6717c	{0:No} aujourd’hui. Qu’est-ce que tu aimerais faire à la place ?
 2037311c	{0} a déjà {1:a}.
 24be6e07	Oui, {0:the}, ça va aussi. Voilà !
 28c31f62	Ensuite, le robot va {0:go}. Ajoute cette flèche.
+28ed81de	Reprends-en un {0:from}
 29db8bd5	Non, je veux {0:the}
+2a13a47d	Retour {0:back}
+2b238c2f	Le panneau dit forme. Sur ce colis, il y a {shape:a}.
+2b821b76	{0} à la place {1:de}.
 2c259640	Vert veut dire : fais-le ! Mets {0:the} {1}.
 2c9a372a	{0}. {1:Word} : c’est calmé.
 2cd3d8fc	Budget dépassé. Remplace {0:the} par quelque chose de moins cher.
 2f24a9e3	Ajouter {0:a}
 309fa1b5	{0:The} ne va pas avec {1:the}. Où ça va ?
+31011bca	Euh… je parlais {0:about}.
 336d00e3	Nounours : « {0:A} pour {1}. »
+33e6c6a2	Montre {0:the}, le dernier.
 35fab14f	Enlever {0:a}
 370d8f0a	{0} : à prendre, puis touche {1:the}
+37af938d	{0:Full}.
 3a686aac	{0:Helps} {1:when}.
 3c652025	Fini ? Nounours range {t:the}… mais tu n’as pas fini !
 3c89970f	Fais un monstre {0:with}, {1:with} et {2:with}.
+3d3439fa	Cette carte va avec « {0:Word} ». {1}
 3d4ea816	Nounours t’a donné {0:the}. Tu avais demandé {1:the}.
 3fe26674	« {0} », c’est pour un autre signe. Qu’est-ce qui aide {1:when} ?
 41bd1dcf	{0:The}, c’est {1:in}.
@@ -42,8 +53,10 @@
 4926e184	Tu as demandé {0:the}, et tu as joué avec.
 4acf48cf	{0} : touche la plante suivante ou fais-y glisser {1:the}.
 4b405683	Maintenant, touche {0:the}.
+4c8e38cd	À la place {0:de}
 500ff250	Ça, c’est {0:the}. Regarde encore l’image.
 51c7e110	À qui faut-il donner {0:the} ?
+51f4f1d8	{0:No} aujourd’hui. Ça va dans « Pas aujourd’hui ».
 55a4c2b6	Ça, c’est {0:the}. Je vois quelque chose {1}.
 570520ac	Fais un monstre {0:with}.
 5752da17	{0}{1}. Touche {2:the}, puis touche une plante.
@@ -62,9 +75,12 @@
 676ff250	Il manque encore {0:get} au plan.
 68c7f956	Touche {0:the}.
 6a581afb	Ici, il y a seulement {0:a}. {1}
+6aa18165	Choisis une autre activité à la place {0:de}.
 6b2cb6cd	Nounours a mis {0:the} {1:in} et est sorti jouer. 
 6d649afd	Voilà {0:the} ! Joue avec.
 6e3142bb	Vérifions la liste. Est-ce que tu vois {0:the} dans le sac ?
+6eab8eb0	Sur ce colis, il y a {shape:a}
+7196ab4b	{0:No} aujourd’hui : ça va dans « Pas aujourd’hui ».
 7462a094	C’est {0:the}. {1:The}, c’est quelque chose {2}.
 75b43d2e	{0} : « Il me manque encore {1:a} ! »
 75fef1da	{0} t’a vu le mettre {1:in}. {2} sait que c’est là.
@@ -77,11 +93,13 @@
 7f7443f3	Ligne {0}, la case {1} est {2:as} sur la carte.
 7f910ff5	Ce n’est pas {0:a}. Si tu ne connais pas le mot, tu peux me demander ce que c’est.
 812edbbd	pas encore {0:de}
+82996ab3	 : peint {0:with}
 831d1b9f	{0}, ce n’est pas assez. {1:The} coûte {2}.
 83693d82	Tu trouves {0:the} ?
 8938f4cc	Maintenant, touche {0:the}.
 8980bf18	{0} {1:with}
 8aea9015	Nounours : « J’ai déjà utilisé mes cubes {0:two}. »
+8e76e32d	{name} joue {instrument:play}
 91d242d9	Peins les cases qui sont {0:plural} sur la carte.
 9218102e	{0} a mis {1:the} {2:in} et est parti déjeuner. 
 92cf4c1d	{0} a vu {1:the} pour la dernière fois {2:in}{3}. {4} pense que c’est encore là.
@@ -89,16 +107,22 @@
 93fb09d3	{0:Word} : Sam sent ça {1:in}.
 976d1157	Apporte {0:the} à Nounours.
 9b7525b7	Déplace {0:the} {1:to}.
+9c8e2a07	Tu connais {0:the} ! C’est juste là, sur le plan de travail.
+9d756449	Tu as choisi {0:the} à la place {1:de}.
 9f130179	Nounours t’a donné {0:the}. C’est ce que tu voulais ?
 a0687165	Donne {0:the} à Nounours.
+a0fedd73	Oui ! {0:The} est {1}.
 a15f1687	{0:The} n’a pas {1:no}.
 a1d0c1e9	{0:A} retourne au placard.
 a269e97a	{thing:The}, c’est {group}.
+a2c5f8d3	Oui, {0} ressent {1:a}.
 a5a37213	{0:The} n’est pas {1}.
 a95b7153	{0} a demandé {1:the}, pas {2:the}.
 aa1df6ef	Où Sam sent-il {0:the} ?
+aa7c7414	La lumière est {0:light}
 aaf5f394	{0}{1}Déplace {2:the} à un autre endroit.
 adcf2240	Oui ! {0:The} va avec {1:the}.
+b3da75a5	Ça, c’est {0}. Mets {1:the} {2}.
 b49a56df	{0:A} pour {1}.
 b818baf0	Oui ! Nounours pense que c’est encore {0:in}. Il ne t’a pas vu le déplacer. Maintenant, montre-lui où c’est.
 b866b997	Ça, c’est {0:the}. Trouve {1:the}.
@@ -107,6 +131,7 @@ bf664767	Trouve {0:many}. Quand tu as regardé partout, touche « J’ai regard�
 c258e899	Nounours a vu ça. Maintenant Nounours va aux balançoires : il ne voit plus rien. Déplace encore {0:the}.
 c4ac1529	Tu as suivi le plan et construit {0:the}.
 c5bd76ea	Prends d’abord {0:the} : touche {1:the}.
+c5c27aae	{0} ressent {1:a}. Regarde le visage.
 c953dc8e	C’est {0:the}.
 cc5845c7	Regarde {0:the}. Vérifie un endroit à la fois : à gauche, puis à droite.
 cce7dc4b	{0} : touche la partie suivante ou fais-y glisser {1:the}.
@@ -131,14 +156,18 @@ e3701e32	Oui ! {0} pense que c’est encore {1:in}. {2} ne t’a pas vu le dépl
 e3f7de84	{0}{1}. Touche {2:the}, puis touche une partie.
 e61da78f	On construit {0:a} ! Suis le plan : étape 1, 2, 3, 4.
 e9118118	Fais un monstre {0} {1:with} et {2:with}.
+eae1eba2	{0} ressent {1:a}. Que pourrais-tu faire ? Donne une carte gentille à {2}.
 eb8c0b6e	Mettre avec {0:the}
 ebc736ab	{0} a encore besoin d’{1:a}.
 ec3f8cc8	Où va {0:the} ?
 ee935c65	{0} {1}. Donne {3:the} à {2}.
+f0379ae4	{0:In}, il n’y a pas de signe à calmer.
 f0a46c82	{0} {1}. {2:The}, ça n’aide pas pour ça.
 f23c8362	Je veux {0:the}
 f2954ae1	a {0:a}
 f3462a84	Ça, c’est {0:one}. On cherche {1:des}.
+f486673f	Regarde Nounours : {0:a} pour chaque personne.
+f49f1d5a	Choisis à la place {0:de}
 f7ced32d	Où vas-tu mettre {1:the} {0} ?
 fc118a44	et {0:the}
 fd6a6569	Tout le monde à la table de Nounours a {0:a}. Maintenant, c’est toi qui prépares la table suivante.

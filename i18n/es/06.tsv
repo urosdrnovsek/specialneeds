@@ -272,7 +272,7 @@ afdef153	Las paredes necesitan un suelo donde apoyarse.
 d369f042	Para esto ({1}) no necesitamos esto: {0}.
 c4ac1529	Has seguido el plan y has construido: {0}.
 7d188e15	El plan
-4e4cb699	Quedan por encontrar: {0}. Mira las formas de la lista.
+4e4cb699	Encuentra {0} más. Mira las formas de la lista.
 409c9dd9	{thing}: encontrado
 fe862f53	Las tres están guardadas: {0}, {1} y {2}.
 a7053ea7	Las tres encontradas {0}. ¡Muy bien mirado, explorador!
@@ -365,7 +365,7 @@ c8eea3b1	Es la fiesta de cumpleaños de {n}.
 017814d8	Amable: {0}.
 7df2aa9d	Reírte de {n}
 3f8aba8d	Reírse de un amigo triste lo pone peor.
-1eca3a68	Vuelve a mirar la cara: {0}.
+1eca3a68	Vuelve a mirar la cara de {0}.
 0399fba1	Mirar a otro lado y no decir nada
 7346078b	Empujar y gritar
 fa0dcf58	Empujar hace daño y luego hay dos enfadados.
@@ -380,7 +380,6 @@ e77fff50	Alguien le quitó la pelota a {n} y no se la devuelve.
 35b2c577	Entonces {n} no tiene con quién compartir la sorpresa.
 ead815e7	¿Qué podrías hacer?
 a2c5f8d3	Sí, {0} siente {1}.
-600bd58a	¡Pip! Osito paga. Cosas: {0}.
 83693d82	¿Encuentras: {0}?
 598d6209	Todo está en la cesta. Lleva la cesta a la caja para pagar.
 20184b05	Busca la letra {0}. {1}, como {2}.
@@ -522,7 +521,7 @@ ca92ecd3	Quedan {0} {1}. Luego toca la campana para comer.
 412cf2cd	magdalenas
 afe8c9aa	¡A comer!
 e907df3d	Todos tienen {0}. ¡Toca la campana!
-304cdcad	Todos tienen {0}. Los {1} que sobran van para {2}.
+304cdcad	Todos tienen {0}. Los {1} que sobran van {2}.
 5f8fbab8	Para después
 d504343a	para los pájaros
 4fb2e6f1	Dale uno más a {0}.
@@ -538,8 +537,8 @@ c2687535	Ponlos en la caja para después.
 de7c6137	Toca la campana para comer
 252c577d	sándwiches
 1f30b144	guardados para después
-7adec950	Reparte los {0} {1} de forma justa: toca a un amigo para darle uno. Los que sobren van para {2}. Luego toca la campana.
-163d6f4e	Reparte los {0} {1} de forma justa: toca a un amigo para darle uno. Luego toca la campana.
+7adec950	Reparte {0} {1} de forma justa: toca a un amigo para darle uno. Los que sobren van {2}. Luego toca la campana.
+163d6f4e	Reparte {0} {1} de forma justa: toca a un amigo para darle uno. Luego toca la campana.
 28ed81de	Quítale uno a {0}
 61a26259	{0}: vacío.
 f752d321	para los pájaros
@@ -655,7 +654,7 @@ a35c8c15	Copia esto
 be1ce37c	Primero elige un bote de pintura.
 9fc3ddd5	Botes de pintura
 91d242d9	Pinta los cuadrados que en la tarjeta son de este color: {0}.
-7f7443f3	Fila {0}, cuadrado {1} en la tarjeta: {2}.
+7f7443f3	En la tarjeta, el cuadrado {1} de la fila {0} es {2}.
 1f73866e	La tarjeta: {0}
 0fa09fb2	¡El sol brilla a través de tu ventana!
 07328ca4	La ventana coincide con la tarjeta. ¡Deja entrar el sol!
@@ -1202,7 +1201,7 @@ f454cc86	Preocupación
 a95b7153	{0} pidió: {1}, no {2}.
 85ac35df	{0} Nueva luz: {1}.
 70403a4d	{0} de {1} hechos
-c5767f48	{0} dijo: {1}.
+c5767f48	{0} quiere que vaya {1}.
 7d4b0039	{0} dice: «{1} {2}, por favor.» ¡Mira la luz!
 e0b032ee	¡Todo recogido! Miraste la luz antes de cada movimiento.
 55823efb	¡Hecho!
@@ -1281,7 +1280,6 @@ b361cebe	Toca la ruleta.
 5e7dcd81	, borde dorado
 001884b8	Quedan {0}
 40163aac	Paquetes por enviar: {0}
-714b0b49	{0}Ordena por: {1}. Mete el primer paquete en la saca correcta.
 a99ae11e	🎨 Ordenar por COLOR
 6275f94c	🔷 Ordenar por FORMA
 af4bd35d	¡Todo enviado! Ahí va la furgoneta.
@@ -1294,16 +1292,13 @@ b9dc63b7	Primero coge el paquete.
 02162f2a	Tiene borde dorado, así que forma.
 6c949400	Sin borde dorado, así que color.
 ffb708c7	Sin borde dorado: ordena por color. Su color: {colour}.
-36fe1aa6	Paquete: {1} {0}{2}
 4fc3e547	ordenar por color
 0f495a58	ordenar por forma
-a5e061a6	Saca {1} {0}: {2} paquetes
-e835e27b	la saca {shape} {colour}.
-86d6246f	El cartel dice color. Este paquete es: {colour}.
+86d6246f	El cartel dice color. Este paquete es {colour}.
 2b238c2f	El cartel dice forma. Este paquete tiene la forma: {shape}.
 b77adde4	El cartel: {0}
 a6a2da2c	Este paquete tiene borde dorado: ordena por forma. Su forma: {shape}.
-b4ab7a84	Este paquete es: {colour}
+b4ab7a84	Este paquete es {colour}
 6eab8eb0	Este paquete es: {shape}
 44afb301	Recordaste las dos reglas y cambiaste cada vez.
 736df878	Cambiaste cuando cambió el cartel. ¡Pensamiento flexible!
@@ -1597,7 +1592,7 @@ d4effadc	Prueba esta carta.
 30389a45	¡Has encontrado las {0} parejas!
 5c4eade6	{0}. ¿Qué viene después?
 f5a4b15a	{0}. ¡Has terminado el patrón!
-a25d33b7	Después viene: {0}.
+a25d33b7	Después va {0}.
 0a546812	No {0}. Di el patrón: {1}, …
 9715c230	La tira de cuentas
 7017a2f2	{0}: toca dónde va
@@ -1791,7 +1786,7 @@ cc5845c7	Mira: {0}. Revisa un sitio cada vez: izquierda y luego derecha.
 a18b5c3d	Segundo dibujo
 2e0e2255	Parecen iguales. Mira otra vez.
 cd00a148	¡Sí! Quedan {0}.
-f27115af	¡Las has encontrado todas ({0})! Qué buena vista.
+f27115af	¡Has encontrado las {0}! Qué buena vista.
 bfa735b2	Veo algo {0}
 40988b9c	Veo algo {0}.
 db2ed75e	que está aquí
@@ -1972,7 +1967,6 @@ b1d9e5ec	Darse la mano
 5bea1a86	Apretar las manos
 71de1460	, de {0} a {1}
 94f1b5d5	, aquí está tu ficha
-a03d500a	{1} {0}, puesto por {2}
 7e43c236	{0}: cualquier color vale.
 e637eac2	{0}: {1} de {2}
 f9d02c9e	{0}. Pon la ficha en el {1}.
@@ -1982,7 +1976,6 @@ caae2f4a	{0}Te toca: ¡gira!
 ff2ee6d3	{box}: {a}: {na}, {b}: {nb}, vacías: {ne}
 39e5a2f6	{"one":"{n} décima","other":"{n} décimas"}
 d6bf928f	⭐ Pasa la estrella {0}
-b2d2f895	¡Un {1} {0}! Ahora pasa la estrella.
 33c8b2f1	una torre
 af72b4ab	un tren
 c1388282	al final
@@ -2005,7 +1998,6 @@ a8fb4507	Mirada o reposo
 da5606c9	Pista de números{0}
 81c361bc	El acompañante señala
 afe1e6e2	Señalar con ayuda de un acompañante
-828ae05f	Señala el {1} {0}, el último.
 8590a781	Dejar el puntero sobre una opción durante un segundo la elige (mirada y punteros de cabeza).
 41fc3726	Primero gira la ruleta.
 0658fb9c	Aprieta… y suelta
@@ -2023,7 +2015,6 @@ a79b5f30	Osito saca {0}, hasta el {1}. ¡Te toca!
 bc8ca9e9	al niño
 d856ce2a	El niño señala, mira, signa, dice o usa su sistema de comunicación; un adulto toca esa opción.
 3a801769	Suena la alarma de incendios. Es muy, muy fuerte.
-dc1f8d80	el adulto
 4fb950e6	El adulto
 6705b1b4	al adulto
 abd21808	Después: pintura
@@ -2047,8 +2038,6 @@ e28c5dc6	Espera: es tu turno. La estrella muestra de quién es el turno.
 c6853ff3	Lo hicimos juntos
 6b8098fb	¿Qué podría ayudar?
 251d5486	¿Qué añadió tu adulto? Señala el {0} nuevo.
-5b484e01	¡Sí! El adulto añadió un {1} {0}.
-8af56de6	ti
 905cb326	Tú
 09ff1209	¡Listo: {0}! Por turnos: {1} × {2}.
 076fe746	Esto no suele estar {1}: {0}.

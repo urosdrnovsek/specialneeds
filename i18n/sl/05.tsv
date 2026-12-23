@@ -12,7 +12,7 @@ c6493241	 Poteka {0}.
 dc5c874d	{0} je {1}.
 d84ea56f	{0} je zdaj na {1}. mestu.
 393f4ae4	{0} je danes na {1}. mestu.
-72116c15	{0} je enako kot običajno: {1}.
+72116c15	{0} je kot običajno {1}.
 f34760b3	{0} je enako kot običajno.
 40ab0c06	{0} Premakni kartico.
 ab19e627	{0} ostane {1}, kot običajno.
@@ -152,7 +152,7 @@ dcfe74b7	{0} plus {1} je {2}
 b779a802	{0}: daj na krožnik
 4ed7417f	{0}. Ja! {1}. {2}
 c5124b0d	🔔 Pripravljeno
-a96a2448	Vrečka: {0} × {1}
+a96a2448	{0} {1} v vrečki
 cd3ca8da	Krek, krek! Medo razbije vsako jajce v skledo in speče palačinke.
 01676c93	Njam, njam! Medo od vsakega malo odgrizne.
 177534ac	Še eno. Štej z mano: {0}.
@@ -164,7 +164,7 @@ c9da1f59	Medo odbija žoge!
 f9bc5d6e	Medo gradi stolp!
 558d65e5	Medo ima {0} in jih želi {1}. Štej naprej od {2}, potem pozvoni.
 716497ac	Medo ima {0} in jih želi {1}. Koliko še? Daj jih na krožnik, potem pozvoni.
-c6b85a74	Medo želi: {0}. {1} na krožnik, potem pozvoni.
+c6b85a74	Medo želi {0}. {1} na krožnik, potem pozvoni.
 06cc01e9	Medov krožnik: {0}
 b03932c6	To je {0}. Pozvoni.
 69aa5128	To je {0}. Medo jih želi {1}.

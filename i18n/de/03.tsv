@@ -122,7 +122,7 @@ b16861a7	ist nicht in dieser App
 5586cbd5	braucht mehr gelernte Buchstaben
 # src/rewards/index.js
 7766e534	{count} geplatzt
-8e76e32d	{name} spielt: {instrument}
+8e76e32d	{name} spielt {instrument}
 06d3b146	eine Blume
 64110922	ein Samen
 f83fdeda	ein Trieb

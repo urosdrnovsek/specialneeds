@@ -152,3 +152,28 @@ e24bd2f2	{"one":"{n} morcov","few":"{n} morcovi","other":"{n} de morcovi"}
 5c0c04e4	{"one":"{n} brânză","few":"{n} brânzeturi","other":"{n} de brânzeturi"}
 fc118a44	și {0}
 a2d87bde	„{0}” nu merge pe firul „{1}”.
+7701360a	cub roșu
+66b03a3a	cub albastru
+72c97570	cub galben
+c4169d5a	cub verde
+cc2164df	vagon roșu
+a8ed9f7c	vagon albastru
+00628da7	vagon galben
+a7c501cf	vagon verde
+1588b026	{0}, pus de tine
+07cdf7f8	{0}, pus de adult
+d6385c9b	Un {0}! Acum dă mai departe steaua.
+33e6c6a2	Arată ultimul: {0}.
+d965f721	Da! Adultul a adăugat un {0}.
+b1ebf74e	Sortează după CULOARE. Pune primul colet în sacul potrivit.
+d421c090	Sortează după FORMĂ. Pune primul colet în sacul potrivit.
+d1d6a8f3	{"one":"Bip! Ursulețul plătește {n} lucru.","few":"Bip! Ursulețul plătește {n} lucruri.","other":"Bip! Ursulețul plătește {n} de lucruri."}
+34dfa8b7	stea roșie
+296418b0	stea albastră
+fa7ba8fe	lună roșie
+5dff0b09	lună albastră
+b54b7e8b	sacul cu steaua roșie.
+2fbce8d3	Sacul cu steaua roșie: {0} colete
+9efa41ef	sacul cu luna albastră.
+f224e2d2	Sacul cu luna albastră: {0} colete
+fc9ef3fd	Colet: {0}{1}

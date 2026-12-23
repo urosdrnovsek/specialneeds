@@ -1,20 +1,22 @@
 # The forms of each word that the sentences in sentences.tsv ask for: word<TAB>form=word<TAB>…  See i18n/GLOSSARY.md.
 Affe	a=einen Affen	acc=den Affen	eins=ein Affe	nom=der Affe	other=der andere Affe
-Apfel	a=einen Apfel	acc=den Apfel	eins=ein Apfel	nom=der Apfel	other=der andere Apfel
+Apfel	a=einen Apfel	acc=den Apfel	eins=ein Apfel	nom=der Apfel	other=der andere Apfel	xone=Apfel	xother=Äpfel
 Augen	acc=die Augen
 Auto	a=ein Auto	acc=das Auto	eins=ein Auto	nom=das Auto	other=das andere Auto
 Badeanzug	a=einen Badeanzug	acc=den Badeanzug	eins=ein Badeanzug	nom=der Badeanzug	other=der andere Badeanzug
 Badsachen	to=zu den Badsachen
-Ball	a=einen Ball	acc=den Ball	eins=ein Ball	nom=der Ball	other=der andere Ball
+Ball	a=einen Ball	acc=den Ball	eins=ein Ball	nom=der Ball	other=der andere Ball	xone=Ball	xother=Bälle
 Banane	a=eine Banane	acc=die Banane	eins=eine Banane	nom=die Banane	other=die andere Banane
+Bananen	xone=Banane	xother=Bananen
 Bauch	in=im Bauch	onto=auf den Bauch
 Baumhaus	a=ein Baumhaus	acc=das Baumhaus	eins=ein Baumhaus	nom=das Baumhaus	other=das andere Baumhaus
-Becher	a=einen Becher	acc=den Becher	eins=ein Becher	no=keinen Becher	nom=der Becher	other=der andere Becher
+Baustein	xone=Baustein	xother=Bausteine
+Becher	a=einen Becher	acc=den Becher	eins=ein Becher	no=keinen Becher	nom=der Becher	other=der andere Becher	xone=Becher	xother=Becher
 Beine	acc=die Beine	in=in den Beinen	onto=auf die Beine
 Bett	a=ein Bett	acc=das Bett	by=am Bett	eins=ein Bett	nom=das Bett	other=das andere Bett	to=ins Bett
 Bingo	acc=das Bingo
 Birne	a=eine Birne	acc=die Birne	eins=eine Birne	nom=die Birne	other=die andere Birne
-Blau	acc=blauen	adj=blauer	as=blau	monster=blaues	two=blaue
+Blau	acc=blauen	adj=blauer	as=blau	is=blau	monster=blaues	two=blaue
 Blau Ball	des=blaue Bälle	many=alle blauen Bälle	one=ein blauer Ball
 Blau Herz	des=blaue Herzen	many=alle blauen Herzen	one=ein blaues Herz
 Blau Mond	des=blaue Monde	many=alle blauen Monde	one=ein blauer Mond
@@ -28,18 +30,23 @@ Brust	in=in der Brust	onto=auf die Brust
 Buch	a=ein Buch	acc=das Buch	eins=ein Buch	nom=das Buch	other=das andere Buch
 Bus	acc=den Bus	eins=ein Bus	nom=der Bus
 Butter	a=eine Butter	acc=die Butter	eins=eine Butter	nom=die Butter	other=die andere Butter
-Cupcakes	acc=die Cupcakes
+Cupcake	xone=Cupcake	xother=Cupcakes
+Cupcakes	acc=die Cupcakes	xone=Cupcake	xother=Cupcakes
+Das große Puzzle	back=zum großen Puzzle
 Decke	a=eine Decke	acc=die Decke	eins=eine Decke	nom=die Decke	other=die andere Decke
 Deko	a=eine Deko	acc=die Deko	eins=eine Deko	get=eine Deko	nom=die Deko	one=eine Deko	other=die andere Deko
+Der Speisesaal	back=in den Speisesaal
+Der volle Laden	back=in den vollen Laden
 Drachen	a=einen Drachen	acc=den Drachen	eins=ein Drachen	nom=der Drachen	other=der andere Drachen
-Ei	a=ein Ei	acc=das Ei	eins=ein Ei	nom=das Ei	other=das andere Ei
+Ei	a=ein Ei	acc=das Ei	eins=ein Ei	nom=das Ei	other=das andere Ei	xone=Ei	xother=Eier
 Eichel	a=eine Eichel	acc=die Eichel	eins=eine Eichel	nom=die Eichel	other=die andere Eichel
 Eierkarton	nom=der Eierkarton	to=in den Eierkarton
 Eimer	a=einen Eimer	acc=den Eimer	eins=ein Eimer	nom=der Eimer	other=der andere Eimer
 Eis	a=ein Eis	acc=das Eis	eins=ein Eis	nom=das Eis	other=das andere Eis
 Elefant	a=einen Elefanten	acc=den Elefanten	eins=ein Elefant	nom=der Elefant	other=der andere Elefant
-Ente	a=eine Ente	acc=die Ente	eins=eine Ente	nom=die Ente	other=die andere Ente
-Erdbeere	a=eine Erdbeere	acc=die Erdbeere	eins=eine Erdbeere	nom=die Erdbeere	other=die andere Erdbeere
+Ente	a=eine Ente	acc=die Ente	eins=eine Ente	nom=die Ente	other=die andere Ente	xone=Ente	xother=Enten
+Erdbeere	a=eine Erdbeere	acc=die Erdbeere	eins=eine Erdbeere	nom=die Erdbeere	other=die andere Erdbeere	xone=Erdbeere	xother=Erdbeeren
+Erdbeeren	xone=Erdbeere	xother=Erdbeeren
 Essen	a=etwas zu essen	acc=etwas zu essen	get=etwas zu essen	one=etwas zu essen	to=zum Essen
 Farbe	acc=die Farbe
 Feder	a=eine Feder	acc=die Feder	eins=eine Feder	nom=die Feder	other=die andere Feder
@@ -51,7 +58,7 @@ Floß	a=ein Floß	acc=das Floß	eins=ein Floß	nom=das Floß	other=das andere Fl
 Fotoalbum	a=ein Fotoalbum	acc=das Fotoalbum	eins=ein Fotoalbum	nom=das Fotoalbum	other=das andere Fotoalbum
 Fäustling	a=einen Fäustling	acc=den Fäustling	eins=ein Fäustling	nom=der Fäustling	other=der andere Fäustling
 Gabel	a=eine Gabel	acc=die Gabel	eins=eine Gabel	nom=die Gabel	other=die andere Gabel
-Gelb	acc=gelben	adj=gelber	as=gelb	two=gelbe
+Gelb	acc=gelben	adj=gelber	as=gelb	is=gelb	two=gelbe
 Gelb Ball	des=gelbe Bälle	many=alle gelben Bälle	one=ein gelber Ball
 Gelb Herz	des=gelbe Herzen	many=alle gelben Herzen	one=ein gelbes Herz
 Gelb Mond	des=gelbe Monde	many=alle gelben Monde	one=ein gelber Mond
@@ -61,12 +68,13 @@ Getränk	a=ein Getränk	acc=das Getränk	eins=ein Getränk	get=ein Getränk	nom=
 Gießkanne	a=eine Gießkanne	acc=die Gießkanne	eins=eine Gießkanne	nom=die Gießkanne	other=die andere Gießkanne
 Girlande	acc=die Girlande
 Glas Wasser	a=ein Glas Wasser	acc=das Glas Wasser	eins=ein Glas Wasser	nom=das Glas Wasser	other=das andere Glas Wasser
-Grün	acc=grünen	adj=grüner	as=grün	monster=grünes	two=grüne
+Grün	acc=grünen	adj=grüner	as=grün	is=grün	light=grün	monster=grünes	two=grüne
 Gurke	a=eine Gurke	acc=die Gurke	eins=eine Gurke	nom=die Gurke	other=die andere Gurke
 Hammer	a=einen Hammer	acc=den Hammer	eins=ein Hammer	nom=der Hammer	other=der andere Hammer
 Handpuppe	a=eine Handpuppe	acc=die Handpuppe	eins=eine Handpuppe	nom=die Handpuppe	other=die andere Handpuppe
 Handschuh	a=einen Handschuh	acc=den Handschuh	eins=ein Handschuh	nom=der Handschuh	other=der andere Handschuh
 Handtuch	a=ein Handtuch	acc=das Handtuch	eins=ein Handtuch	nom=das Handtuch	other=das andere Handtuch
+Herz	eins=ein Herz
 Holzbrett	a=ein Holzbrett	acc=das Holzbrett	eins=ein Holzbrett	nom=das Holzbrett	other=das andere Holzbrett
 Holzklotz	a=einen Holzklotz	acc=den Holzklotz	eins=ein Holzklotz	nom=der Holzklotz	other=der andere Holzklotz
 Hut	acc=den Hut
@@ -74,9 +82,10 @@ Hände	in=in den Händen	onto=auf die Hände
 Hörner	acc=die Hörner	with=mit Hörnern
 Kamera	a=eine Kamera	acc=die Kamera	eins=eine Kamera	nom=die Kamera	other=die andere Kamera
 Kappe	eins=eine Kappe
-Karotte	a=eine Karotte	acc=die Karotte	eins=eine Karotte	nom=die Karotte	other=die andere Karotte
+Karotte	a=eine Karotte	acc=die Karotte	eins=eine Karotte	nom=die Karotte	other=die andere Karotte	xone=Karotte	xother=Karotten
 Karte	a=eine Karte	acc=die Karte	eins=eine Karte	nom=die Karte	other=die andere Karte
-Keks	a=einen Keks	acc=den Keks	eins=ein Keks	nom=der Keks	other=der andere Keks
+Keks	a=einen Keks	acc=den Keks	eins=ein Keks	nom=der Keks	other=der andere Keks	xone=Keks	xother=Kekse
+Kekse	xone=Keks	xother=Kekse
 Kerne	no=keine Kerne
 Kerze	a=eine Kerze	acc=die Kerze	eins=eine Kerze	nom=die Kerze	other=die andere Kerze
 Kissen	a=ein Kissen	acc=das Kissen	eins=ein Kissen	nom=das Kissen	other=das andere Kissen
@@ -101,26 +110,32 @@ Laterne	a=eine Laterne	acc=die Laterne	eins=eine Laterne	nom=die Laterne	other=d
 Leiter	a=eine Leiter	acc=die Leiter	eins=eine Leiter	nom=die Leiter	other=die andere Leiter
 Lenkrad	a=ein Lenkrad	acc=das Lenkrad	eins=ein Lenkrad	nom=das Lenkrad	other=das andere Lenkrad
 Lichterkette	acc=die Lichterkette
-Lila	monster=lila
+Lila	is=lila	light=lila	monster=lila
 Limonade	acc=die Limonade
 Luftballon	a=einen Luftballon	acc=den Luftballon	eins=ein Luftballon	nom=der Luftballon	other=der andere Luftballon
 Luftballons	acc=die Luftballons
-Löffel	a=einen Löffel	acc=den Löffel	eins=ein Löffel	no=keinen Löffel	nom=der Löffel	other=der andere Löffel
+Löffel	a=einen Löffel	acc=den Löffel	eins=ein Löffel	no=keinen Löffel	nom=der Löffel	other=der andere Löffel	xone=Löffel	xother=Löffel
 Löwe	a=einen Löwen	acc=den Löwen	eins=ein Löwe	nom=der Löwe	other=der andere Löwe
+Mama	with=mit Mama
 Mantel	a=einen Mantel	acc=den Mantel	eins=ein Mantel	nom=der Mantel	other=der andere Mantel
 Marshmallow	a=ein Marshmallow	acc=das Marshmallow	eins=ein Marshmallow	nom=das Marshmallow	other=das andere Marshmallow
 Milch	a=eine Milch	acc=die Milch	eins=eine Milch	nom=die Milch	other=die andere Milch
 Milchshakes	acc=die Milchshakes
 Mond	a=einen Mond	acc=den Mond	eins=ein Mond	nom=der Mond	other=der andere Mond
 Muffinblech	nom=das Muffinblech	to=auf das Muffinblech
+Muffins	xone=Muffin	xother=Muffins
 Mund	acc=den Mund
 Muschel	a=eine Muschel	acc=die Muschel	eins=eine Muschel	nom=die Muschel	other=die andere Muschel
+Musikstunde	back=zur Musikstunde
 Mütze	a=eine Mütze	acc=die Mütze	eins=eine Mütze	nom=die Mütze	other=die andere Mütze
 Nudelholz	a=ein Nudelholz	acc=das Nudelholz	eins=ein Nudelholz	nom=das Nudelholz	other=das andere Nudelholz
-Orange	a=eine Orange	acc=die Orange	eins=eine Orange	nom=die Orange	other=die andere Orange
+Oma	with=mit Oma
+Opa	with=mit Opa
+Orange	a=eine Orange	acc=die Orange	eins=eine Orange	is=orange	nom=die Orange	other=die andere Orange	xone=Orange	xother=Orangen
+Papa	with=mit Papa
 Pfanne	a=eine Pfanne	acc=die Pfanne	eins=eine Pfanne	nom=die Pfanne	other=die andere Pfanne
 Pflaster	a=ein Pflaster	acc=das Pflaster	eins=ein Pflaster	nom=das Pflaster	other=das andere Pflaster
-Pinsel	a=einen Pinsel	acc=den Pinsel	eins=ein Pinsel	nom=der Pinsel	other=der andere Pinsel
+Pinsel	a=einen Pinsel	acc=den Pinsel	eins=ein Pinsel	nom=der Pinsel	other=der andere Pinsel	with=mit dem Pinsel
 Pizza	acc=die Pizza
 Piñata	acc=die Piñata
 Popcorn	acc=das Popcorn
@@ -134,7 +149,7 @@ Regenmantel	a=einen Regenmantel	acc=den Regenmantel	eins=ein Regenmantel	nom=der
 Regenschirm	a=einen Regenschirm	acc=den Regenschirm	eins=ein Regenschirm	nom=der Regenschirm	other=der andere Regenschirm
 Reifen	a=einen Reifen	acc=den Reifen	eins=ein Reifen	nom=der Reifen	other=der andere Reifen	to=durch den Reifen
 Ringwurf	acc=den Ringwurf
-Rot	acc=roten	adj=roter	as=rot	monster=rotes	two=rote
+Rot	acc=roten	adj=roter	as=rot	is=rot	light=rot	monster=rotes	two=rote
 Rot Ball	des=rote Bälle	many=alle roten Bälle	one=ein roter Ball
 Rot Herz	des=rote Herzen	many=alle roten Herzen	one=ein rotes Herz
 Rot Mond	des=rote Monde	many=alle roten Monde	one=ein roter Mond
@@ -145,7 +160,7 @@ Saft	a=einen Saft	acc=den Saft	eins=ein Saft	nom=der Saft	other=der andere Saft
 Salat	a=einen Salat	acc=den Salat	eins=ein Salat	nom=der Salat	other=der andere Salat
 Sandförmchen	a=ein Sandförmchen	acc=das Sandförmchen	eins=ein Sandförmchen	nom=das Sandförmchen	other=das andere Sandförmchen
 Sandwich	a=ein Sandwich	acc=das Sandwich	eins=ein Sandwich	nom=das Sandwich	other=das andere Sandwich
-Sandwiches	acc=die Sandwiches
+Sandwiches	acc=die Sandwiches	xone=Sandwich	xother=Sandwiches
 Sattel	a=einen Sattel	acc=den Sattel	eins=ein Sattel	nom=der Sattel	other=der andere Sattel
 Schal	a=einen Schal	acc=den Schal	eins=ein Schal	nom=der Schal	other=der andere Schal
 Schaufel	a=eine Schaufel	acc=die Schaufel	eins=eine Schaufel	nom=die Schaufel	other=die andere Schaufel
@@ -156,6 +171,7 @@ Schmetterlinge im Bauch	acc=die Schmetterlinge im Bauch	when=wenn Schmetterlinge
 Schneebesen	a=einen Schneebesen	acc=den Schneebesen	eins=ein Schneebesen	nom=der Schneebesen	other=der andere Schneebesen
 Schnürsenkel	no=keine Schnürsenkel
 Schraubenzieher	a=einen Schraubenzieher	acc=den Schraubenzieher	eins=ein Schraubenzieher	nom=der Schraubenzieher	other=der andere Schraubenzieher
+Schreibzeit	back=zum Schreiben
 Schuh	a=einen Schuh	acc=den Schuh	eins=ein Schuh	nom=der Schuh	other=der andere Schuh
 Schwamm	a=einen Schwamm	acc=den Schwamm	eins=ein Schwamm	nom=der Schwamm	other=der andere Schwamm
 Schwimmbrille	a=eine Schwimmbrille	acc=die Schwimmbrille	eins=eine Schwimmbrille	nom=die Schwimmbrille	other=die andere Schwimmbrille
@@ -194,9 +210,10 @@ Taschentuch	a=ein Taschentuch	acc=das Taschentuch	eins=ein Taschentuch	nom=das T
 Tasse	a=eine Tasse	acc=die Tasse	eins=eine Tasse	no=keine Tasse	nom=die Tasse	other=die andere Tasse
 Teddy	a=einen Teddy	acc=den Teddy	eins=ein Teddy	nom=der Teddy	other=der andere Teddy	to=zu Teddy
 Teddybär	a=einen Teddybären	acc=den Teddybären	eins=ein Teddybär	nom=der Teddybär	other=der andere Teddybär
-Teller	a=einen Teller	acc=den Teller	eins=ein Teller	no=keinen Teller	nom=der Teller	other=der andere Teller	to=auf den Teller
+Teller	a=einen Teller	acc=den Teller	eins=ein Teller	no=keinen Teller	nom=der Teller	other=der andere Teller	to=auf den Teller	xone=Teller	xother=Teller
 Toast	acc=den Toast
 Tomate	a=eine Tomate	acc=die Tomate	eins=eine Tomate	nom=die Tomate	other=die andere Tomate
+Trauben	xone=Traube	xother=Trauben
 Trinkflasche	a=eine Trinkflasche	acc=die Trinkflasche	eins=eine Trinkflasche	nom=die Trinkflasche	other=die andere Trinkflasche
 Trommel	a=eine Trommel	acc=die Trommel	eins=eine Trommel	nom=die Trommel	other=die andere Trommel
 Uhr	a=eine Uhr	acc=die Uhr	eins=eine Uhr	nom=die Uhr	other=die andere Uhr
@@ -211,6 +228,8 @@ Welpe	a=einen Welpen	acc=den Welpen	eins=ein Welpe	nom=der Welpe	other=der ander
 Wolken	acc=die Wolken	nom=die Wolken	to=zu den Wolken
 Zahnbürste	a=eine Zahnbürste	acc=die Zahnbürste	eins=eine Zahnbürste	nom=die Zahnbürste	other=die andere Zahnbürste
 Zange	a=eine Zange	acc=die Zange	eins=eine Zange	nom=die Zange	other=die andere Zange
+an die Vögel	from=den Vögeln
+auf dem Tisch	to=auf den Tisch
 bernsteingelbe Dreiecke mit der Spitze nach oben	every=bernsteingelben Dreiecke mit der Spitze nach oben
 bernsteingelbe Quadrate	every=bernsteingelben Quadrate
 bernsteingelbes Dreieck nach oben	eins=ein bernsteingelbes Dreieck nach oben
@@ -222,12 +241,15 @@ blaue Kappe mit Punkten	a=eine blaue Kappe mit Punkten	your=deine blaue Kappe mi
 blaue Kappe mit Sternen	a=eine blaue Kappe mit Sternen	your=deine blaue Kappe mit Sternen
 blaue Kappe mit Streifen	a=eine blaue Kappe mit Streifen	your=deine blaue Kappe mit Streifen
 blaue Kiste	acc=die blaue Kiste	in=in der blauen Kiste	nom=die blaue Kiste	to=in die blaue Kiste
+blauer Baustein	a=einen blauen Baustein	acc=den blauen Baustein	nom=ein blauer Baustein
 blauer Chip	a=einen blauen Chip
 blauer Rucksack mit Punkten	a=einen blauen Rucksack mit Punkten	your=dein blauer Rucksack mit Punkten
 blauer Rucksack mit Sternen	a=einen blauen Rucksack mit Sternen	your=dein blauer Rucksack mit Sternen
 blauer Rucksack mit Streifen	a=einen blauen Rucksack mit Streifen	your=dein blauer Rucksack mit Streifen
+blauer Waggon	a=einen blauen Waggon	acc=den blauen Waggon	nom=ein blauer Waggon
 braunes Ei	a=ein braunes Ei
 das Haus	acc=das Haus
+das Meer	about=vom Meer
 der Baum	acc=den Baum
 der Zaun	into=gegen den Zaun
 der laute Händetrockner	of=vor dem lauten Händetrockner
@@ -256,8 +278,11 @@ eine Schale	no=keine Schale
 einen Griff	no=keinen Griff
 einen Hut	with=mit einem Hut
 einen Teddy drücken	helps=einen Teddy drücken hilft
+es hat Spaß gemacht	end=hat es Spaß gemacht
 geballte Fäuste	acc=die geballten Fäuste	when=wenn die Fäuste geballt sind
+gelber Baustein	a=einen gelben Baustein	acc=den gelben Baustein	nom=ein gelber Baustein
 gelber Muffin	a=einen gelben Muffin
+gelber Waggon	a=einen gelben Waggon	acc=den gelben Waggon	nom=ein gelber Waggon
 große Hunde	of=vor großen Hunden
 grüne Flasche mit Punkten	a=eine grüne Flasche mit Punkten	your=deine grüne Flasche mit Punkten
 grüne Flasche mit Sternen	a=eine grüne Flasche mit Sternen	your=deine grüne Flasche mit Sternen
@@ -265,13 +290,22 @@ grüne Flasche mit Streifen	a=eine grüne Flasche mit Streifen	your=deine grüne
 grüne Kappe mit Punkten	a=eine grüne Kappe mit Punkten	your=deine grüne Kappe mit Punkten
 grüne Kappe mit Sternen	a=eine grüne Kappe mit Sternen	your=deine grüne Kappe mit Sternen
 grüne Kappe mit Streifen	a=eine grüne Kappe mit Streifen	your=deine grüne Kappe mit Streifen
+grüner Baustein	a=einen grünen Baustein	acc=den grünen Baustein	nom=ein grüner Baustein
 grüner Rucksack mit Punkten	a=einen grünen Rucksack mit Punkten	your=dein grüner Rucksack mit Punkten
 grüner Rucksack mit Sternen	a=einen grünen Rucksack mit Sternen	your=dein grüner Rucksack mit Sternen
 grüner Rucksack mit Streifen	a=einen grünen Rucksack mit Streifen	your=dein grüner Rucksack mit Streifen
+grüner Waggon	a=einen grünen Waggon	acc=den grünen Waggon	nom=ein grüner Waggon
 heißes Gesicht	acc=das heiße Gesicht	when=wenn das Gesicht heiß ist
 hinsetzen	helps=hinsetzen hilft
 hoch	go=nach oben
+ich habe ein Pflaster bekommen	end=habe ich ein Pflaster bekommen
+ich war müde	end=war ich müde
+ich war traurig	end=war ich traurig
+im Korb	to=in den Korb
 im Unterricht sprechen	of=davor, im Unterricht zu sprechen,
+in den Korb	to=in den Korb
+in die Für-später-Dose	from=aus der Für-später-Dose
+in die Kiste	to=in die Kiste
 kein Hut	with=ohne Hut
 keine Hörner	with=ohne Hörner
 kleiner Krabbenpanzer	a=einen kleinen Krabbenpanzer	acc=den kleinen Krabbenpanzer	nom=der kleine Krabbenpanzer	other=der andere kleine Krabbenpanzer
@@ -290,6 +324,14 @@ lang, Rot	acc=langen roten	nom=lange rote
 lange Beine	with=mit langen Beinen
 langsame Atemzüge	helps=langsame Atemzüge helfen
 links	go=nach links
+mein Bruder	with=mit meinem Bruder
+mein Drache	about=von meinem Drachen
+mein Freund	with=mit meinem Freund
+mein Welpe	about=von meinem Welpen
+mein Zahn	about=von meinem Zahn
+meine Lehrerin	with=mit meiner Lehrerin
+meine Schwester	with=mit meiner Schwester
+neben dem Korb	to=neben den Korb
 neues Essen probieren	of=davor, neues Essen zu probieren,
 oberes Regal	acc=das obere Regal
 petrolfarbene Dreiecke mit der Spitze nach unten	every=petrolfarbenen Dreiecke mit der Spitze nach unten
@@ -309,15 +351,22 @@ rote Kappe mit Punkten	a=eine rote Kappe mit Punkten	your=deine rote Kappe mit P
 rote Kappe mit Sternen	a=eine rote Kappe mit Sternen	your=deine rote Kappe mit Sternen
 rote Kappe mit Streifen	a=eine rote Kappe mit Streifen	your=deine rote Kappe mit Streifen
 rote Kiste	acc=die rote Kiste	in=in der roten Kiste	nom=die rote Kiste	to=in die rote Kiste
+roter Baustein	a=einen roten Baustein	acc=den roten Baustein	nom=ein roter Baustein
 roter Chip	a=einen roten Chip
 roter Rucksack mit Punkten	a=einen roten Rucksack mit Punkten	your=dein roter Rucksack mit Punkten
 roter Rucksack mit Sternen	a=einen roten Rucksack mit Sternen	your=dein roter Rucksack mit Sternen
 roter Rucksack mit Streifen	a=einen roten Rucksack mit Streifen	your=dein roter Rucksack mit Streifen
+roter Waggon	a=einen roten Waggon	acc=den roten Waggon	nom=ein roter Waggon
 runter	go=nach unten
 schneller Herzschlag	acc=den schnellen Herzschlag	when=wenn das Herz schnell schlägt
 spitze Zähne	with=mit spitzen Zähnen
+unser Fußballspiel	about=von unserem Fußballspiel
+unter dem Tisch	to=unter den Tisch
 unteres Regal	acc=das untere Regal
 vier Beine	no=keine vier Beine
 wackelige Beine	acc=die wackeligen Beine	when=wenn die Beine wackeln
 weißes Ei	a=ein weißes Ei
+wir haben uns umarmt	end=haben wir uns umarmt
+wir sind nach Hause gegangen	end=sind wir nach Hause gegangen
 zwei Augen	with=mit zwei Augen
+Äpfel	xone=Apfel	xother=Äpfel

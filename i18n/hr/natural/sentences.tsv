@@ -1,49 +1,83 @@
 # Natural sentences: id<TAB>text. {0:acc} asks for a form of the word put in (forms.tsv). See i18n/GLOSSARY.md.
 004411d8	To je {0}. Ja sam tražio {1:acc}.
+00b15aa9	{name:with}
+012d2a2a	Guraj ljuljačku i odbroji {b:dat} pet zamaha!
 024d9072	Zadatak: označi sve {0:every}. Zatim pokreni provjeru.
+0493e802	Pomozi {0:dat} na prvu prečku
 076eb912	Ne, želim {0:acc}. Ups! Oprosti, dat ću ti {1:acc}.
 076fe746	{0:Word} obično nije {1}.
 0778cf19	„Stavi {0:acc} {1}.”
 07c9c050	Medo ti je dao {0:acc}
+08e21cad	Prebroji {0:acc}.
+0a4218a0	Ti si na redu! Stavi {0:acc} {1:to}.
 0c574be2	Ako si želio {0:acc}, dodirni „Ne”.
 0cb20f33	Za {0:acc} plaćaš {1}. Stavi kovanice na pladanj da bude ukupno {2}, a zatim dodirni blagajnu.
 0d5bac9f	Dodaj mi {0:acc}, molim te.
 0d8e6a98	{0}, točno. Sada imaš {1:acc}!
+160d821d	Koliko {0:xother}?
+16c5407f	{0:Your}
 16c7e9f2	Pogledaj popis. Što nam još treba za {0:acc}?
+174b9aec	Ti si na redu! Izaberi i stavi {0:acc}.
 18945e72	Napravi čudovište {0:with} i {1:with}.
 19589d5f	{0} Ja sam čudovište {1:with}.
+1cc04694	Koliko {0:xother} uzeti?
+1d33c7c1	Na kraju {0:end}.
+1eca3a68	Još jednom pogledaj {0:acc} u lice.
 2037311c	{0} već ima {1:acc}.
+22fd94b0	Pozdravi {name:acc}.
+251d5486	Što je dodala odrasla osoba? Pokaži {0:new}.
+267e8afb	{name:With}:
+28ed81de	Uzmi jedan natrag {0:from}
 29db8bd5	Ne, želim {0:acc}
+2a13a47d	Natrag {0:back}
+2b821b76	{0} umjesto {1:gen}.
 2c259640	Zeleno znači: učini to! Stavi {0:acc} {1}.
 2c9a372a	{0}. {1:Word}: sad mirno.
 2cd3d8fc	Preko proračuna. Zamijeni {0:acc} nečim jeftinijim.
 2f24a9e3	Dodaj {0:acc}
+30389a45	Pronašao si {0:pairs}!
 309fa1b5	{0:Word} ne ide među {1:acc}. Kamo ide?
 30faa682	Označi sve {0:every}
+31011bca	Hm… pa ja pričam o {0:about}.
+31f951f4	Na redu je odrasla osoba. Odrasla osoba: izaberite i stavite {0:acc}.
+326db921	Igraj sve {name:with}
+331c0d6d	Da, {0}! {1}Sad popuni prazna mjesta {2:with}.
 336d00e3	Medo: „{1} dobiva {0:acc}.”
+33e6c6a2	Pokaži {0:acc} na kraju.
 352fc80d	Medo: „{0:Acc} kocku već sam iskoristio.”
 35fab14f	Izvadi {0:acc}
 370d8f0a	{0}: podigni, zatim dodirni {1:acc}
+37af938d	{0:Full}.
 3a686aac	{0:Helps} {1:when}.
+3b78c0e5	{1:Word} ih je još {0}.
 3c652025	Gotovo? Medo sprema {t:acc}… ali ti to još želiš!
 3c89970f	Napravi čudovište {0:with}, {1:with} i {2:with}.
+3d3439fa	Ta kartica ide u dio „{0:Word}”. {1}
 3d4ea816	Medo ti je dao {0:acc}. Ti si tražio {1:acc}.
 3fe26674	„{0}” je za drugi znak. Što pomaže {1:when}?
 41bd1dcf	{0:Acc} ćeš naći {1:in}.
 420d826a	Medo stavlja {block:acc} kocku na vrh.
 43c871f4	Na svako prazno mjesto stavi {0:acc}.
+453dc007	Puno: 10! Koliko {0:xother} si dodao?
 45430aca	{0}: to Sam osjeća {1:in}.
 45ba1204	Korak {0}: {1}. Upotrijebi {2:acc}.
 466becbf	Pogledaj {0:by}
 46e6e246	Oprosti, mrmljao sam! Rekao sam: „Dodaj mi {0:acc}, molim te.”
+47231f24	{0:with}
 473c9b71	Najprije uzmi {0:acc}.
 47c38be2	Pronađi {0:acc} i stavi u ruksak.
+47fbd2fc	Prebroji {0:acc}: {1}.
 4926e184	Tražio si {0:acc} i igrao si se s tim.
+49a895bc	Baci loptu {0:dat}.
 4aa8990d	Medo miče {0:acc} kocku.
 4acf48cf	{0}: dodirni sljedeću biljku ili onamo povuci {1:acc}.
 4b405683	Sada dodirni {0:acc}.
+4c8e38cd	Umjesto {0:gen}
+4e35021d	To bi rastužilo {n:acc}. Sretni trenuci ljepši su kad se dijele.
 4ee0e42a	Medo: „Nemam {0:acc} kocku.”
+4fb2e6f1	Daj {0:dat} još jedan.
 51c7e110	Tko treba {0:acc}?
+56e5af9e	{0} je na hrabrom koraku. Pomozi {1:dat} da ostane i diše dok se briga ne smanji.
 570520ac	Napravi čudovište {0:with}.
 5752da17	{0}{1}. Dodirni {2:acc}, zatim dodirni biljku.
 57dc61be	{0} se boji {1:of} i želi {2}. Izgradi ljestve hrabrosti: najmanji korak dolje, najveći gore.
@@ -54,6 +88,7 @@
 5bc21f44	{0} Medo ti daje… {1:acc}?
 5d1189d7	Šalter je donio {0:acc}.
 61db8c77	 ima {0:acc}
+62040213	Ljestve su spremne! Pomozi {0:dat} na prvu prečku.
 63204e0f	Naručeno je čudovište {0:with}. Promijeni {1:acc}.
 632248eb	„{0:Word}” ne ide {1:onto}. Gdje bi to Sam osjetio?
 635b2bc6	{0} {1:acc} {2}
@@ -64,24 +99,37 @@
 68356e64	{0} ne može naći {1:acc}. Pokaži prijatelju ({2}) gdje je.
 68c7f956	Dodirni {0:acc}.
 6a581afb	Ovdje vidim samo {0:one}. {1}
+6aa18165	Izaberi što ćeš raditi umjesto {0:gen}.
+6b109420	Pronađi {0:diffs}.
 6b2cb6cd	Medo je stavio {0:acc} {1:to} i otišao se van igrati. 
 6e3142bb	Provjerimo popis. Imamo li u torbi {0:acc}?
+72e41e12	Koliko {0:xother} si dodao? {1} i koliko je 10?
+74beb0de	Pomakni {0:acc} gore
 75b43d2e	{0}: „Ja još trebam {1:acc}!”
 75fef1da	{0} je vidio da si to stavio {1:to}. {2} zna da je tamo.
 77b22fe6	Daj svakoj osobi {0:acc}. Zatim provjeri: ima li svatko svoje?
 77cbc01c	Napravi {0:monster} čudovište {1:with}.
+7c4b3c31	Gdje je {0:other}? Ovdje.
 7d4b0039	{0} kaže: „Stavi {1:acc} {2}.” Pogledaj svjetlo!
+7df2aa9d	Rugati se {n:dat}
 7e39f29b	 Daj {0:acc}.
 7f1cf11b	Na pladnju je {0}. Za {1:acc} plaćaš {2}.
 7f7443f3	Red {0}, kvadratić {1} na kartici je {2:as}.
+7fc2f620	Na redu je odrasla osoba. Odrasla osoba: stavite {0:acc} {1:to}.
 812edbbd	još nema {0:acc}
+82996ab3	: obojeno {0:with}
 82c6be38	Bum! Strelica {0} udara {1:into}.
 831d1b9f	{0} nije dovoljno. Za {1:acc} plati {2}.
 83693d82	Možeš li naći {0:acc}?
+85951d1f	{0:Was}?
+85d89b3e	{1:Word} ih je još {0}. To nije dovoljno da svatko dobije još jedan. {2}
+86d6246f	Znak kaže boja. Ovaj paket je {colour:is}.
 8938f4cc	Sad dodirni {0:acc}.
 8980bf18	{0} {1:with}
+8a5eb15e	Briga se smanjila. Pomozi {0:dat} na sljedeću prečku.
 8aea9015	Medo: „{0:Two} kocke već sam iskoristio.”
 8d29fcca	{0} se vratio. Gdje će {1} najprije tražiti {2:acc}? Stavi oblačić s mislima na jedno mjesto.
+8e76e32d	{name} svira {instrument:play}
 913024f3	{0} Stavi ovdje {1:acc} kocku.
 91d242d9	Oboji kvadratiće koji su na kartici {0:plural}.
 9218102e	{0} stavlja {1:acc} {2:to} i ide na ručak. 
@@ -90,18 +138,30 @@
 93fb09d3	{0:Word}: to Sam osjeća {1:in}.
 96d0dcd2	Napravi {0:monster} čudovište.
 976d1157	Odnesi Medi {0:acc}.
+9963f9c7	{0:Stars} na pravom mjestu!
 9a483364	Medo ima dvije {0:two} kocke. „Dugu ili kratku?”
 9b7525b7	Premjesti {0:acc} {1:to}.
+9bc1da29	Evo ga! Hvala što si to pokazao {0:dat}.
+9c8e2a07	Pa {0:acc} poznaš! Tamo je na pultu.
+9d756449	Umjesto {1:gen} izabrao si {0:acc}.
+9dd3ee44	Koliko {0:xother} trebamo? Prebroji ljude, zatim uzmi toliko.
 9f130179	Medo ti je dao {0:acc}. Je li to ono što si želio?
+9faed9e7	Igraj {game} {name:with}
 a0687165	Daj Medi {0:acc}.
 a0710da0	Pronađi {0:acc} kocku.
 a15f1687	{0} nema {1:no}.
 a1d0c1e9	{0:Acc} vraćaš u ormar.
+a39b76e9	Guraj {0:acc} na ljuljački
+a7ef5cb0	Igraš se {friend:with}
 a95b7153	{0} želi {1:acc}, ne {2:acc}.
 aa1df6ef	Gdje Sam osjeća {0:acc}?
+aa7c7414	Svjetlo je {0:light}
+aa7ce8be	Popuni prazna mjesta {0:with} da bude 10.
 aaf5f394	{0}{1}Premjesti {2:acc} na drugo mjesto.
 adcf2240	Da! {0} ide među {1:acc}.
+af7e8d62	Povuci {b:acc} s ljuljačke
 b49a56df	{1} dobiva {0:acc}.
+b4ab7a84	Ovaj paket je {colour:is}
 b818baf0	Da! Medo misli da je još {0:in}. Nije vidio da si to premjestio. Sad mu pokaži gdje je.
 b866b997	To je {0}. Pronađi {1:acc}.
 b9c28753	Evo, ovdje je {0:one}.
@@ -112,41 +172,64 @@ c4ac1529	Pratio si plan i sagradio {0:acc}.
 c564d9d7	Molim te, dodaj mi {thing:big}.
 c56ac3d5	Torba je spremna za {0:acc}. Provjerio si popis!
 c5bd76ea	Najprije uzmi {0:acc}: dodirni {1:acc}.
+ca92ecd3	{1:Word} ih je još {0}. Zatim pozvoni za jelo.
+cb3e855d	Daj {0:dat} još jedan. {1} ima {2}.
 cc5845c7	Pogledaj {0:acc}. Provjeravaj jedno po jedno mjesto: lijevo, pa desno.
 cce7dc4b	{0}: dodirni sljedeći dio ili onamo povuci {1:acc}.
 cd456719	Na popisu piše: {0}. Stavi {1:acc} u torbu.
 cdffda60	{0:Acc} stavi {1:to}.
+cf6d66ba	{1:Word} ih je još {0}. Svatko može dobiti više.
 d074fe40	Zijev… Naručeno je čudovište {0:with}.
+d0bfa4b3	Medo je opet miran. {0:Word} i polagano disanje pomažu. Pokaži odrasloj osobi što tebi pomaže.
+d14fefe8	Vrati {1:one} od {0:gen} {2:into}
 d1aceaf3	{0} je pogledao {1:to}, gdje je {2} to zadnji put vidio. {3} nije vidio da si to premjestio.
 d35cd26b	Medo je pogledao {0:to}, gdje je to zadnji put vidio. Nije vidio da si to premjestio.
 d369f042	Gradimo {1:acc}. Za to ne trebamo {0:acc}.
+d4e02f71	{0:Word}? Toga nema na popisu.
+d6385c9b	{0:Word}! Sad dodaj zvijezdu.
 d6448e31	Dodirni {0:acc} da uzmeš {1:acc}, zatim dodirni drugo mjesto.
+d6873fd0	Hvala na igri {friend:with}.
 d6cab11c	Medo ima dvije {0:two} kocke. Reci „{1}” i „{2}”.
 d70b6968	{0:Word} ide među {1:acc}.
 d7a36764	Evo, {0:your}!
 d7feaaad	Dobro pitanje! Molim te, dodaj mi {thing:small}.
+d965f721	Da! Odrasla osoba dodala je {0:acc}.
 d9ecabd0	Kupi još {0:get}. Probaj nešto jeftino.
 db090daf	{0} je to vidio. Sad {1} ide u blagovaonicu i više ne vidi. Opet premjesti {2:acc}.
+dcc2de5b	{b:Acc} još uvijek boli, a nikoga nema.
 df17c190	Nije tamo: to si stavio {0:to}.
 df32606d	Iz ormara uzimaš još {0:acc}.
 df4ca348	Molim te, dodaj mi {thing:small}.
 e316c216	Dodirni {0:acc} i uzmi.
 e3701e32	Da! {0} misli da je još {1:in}. {2} nije vidio da si to premjestio. Sad pokaži prijatelju ({3}) gdje je.
 e3f7de84	{0}{1}. Dodirni {2:acc}, zatim dodirni dio.
+e424a042	Šaputaj s prijateljima o {b:dat}
 e61da78f	Gradimo {0:acc}! Prati plan: korak 1, 2, 3, 4.
 e68bc614	{0:Word} kocka
 e9118118	Napravi {0:monster} čudovište {1:with} i {2:with}.
+eae1eba2	{0} osjeća {1}. Što možeš učiniti? Daj {2:dat} ljubaznu karticu.
 eb8c0b6e	Stavi među {0:acc}
 ebc736ab	{0} još treba {1:acc}.
 ec3f8cc8	Kamo ćeš staviti {0:acc}?
 ee935c65	{0} {1}. {2} treba {3:acc}.
+eff8640b	Danas i dalje imamo {0:acc}.{1}
+f0379ae4	{0:In} nema znaka koji treba smiriti.
+f0a46c82	{0} {1}. {2:Word} u tome ne pomaže.
 f23c8362	Želim {0:acc}
+f27115af	Pronašao si {0:all}! Dobro si gledao.
 f2954ae1	ima {0:acc}
 f3462a84	To je {0:one}. Tražimo {1:des}.
+f486673f	Gledaj Medu: svakome po {0:one}.
+f49f1d5a	Izaberi umjesto {0:gen}
+f4fb555a	Daj {b:dat} kutiju prve pomoći.
+f5f8a218	Najprije razmisli: to bi moglo povrijediti {0:acc}. 😟
 f7ced32d	Kamo ćeš staviti {1:acc} ({0})?
+f85e4d72	Donesi stolicu za stol za {b:acc}.
 f99a0a1d	{0} Makni {1:acc} kocku.
+faa4fc8b	Pomakni {0:acc} jednu prečku gore.
 fc118a44	i {0:acc}
 fd6a6569	Svatko za Medinim stolom ima {0:acc}. Sad ti pripremi sljedeći stol.
+fe2bc242	Najprije razmisli: time bismo isključili {0:acc}. 😔
 fe522e08	Strelica {0} udara {1:into}. Izvadi je.
 fe862f53	Spakirao si {0:acc}, {1:acc} i {2:acc}. To su sve tri stvari.
 ff931569	Pronađi {0:many}
